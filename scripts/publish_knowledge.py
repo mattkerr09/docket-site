@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate and publish the SEO knowledge feed.
 
-The *judgement* in keeping this current is not automatable: deciding that a
+The *judgment* in keeping this current is not automatable: deciding that a
 newly announced crawler matters, or that a piece of advice has been superseded,
 means reading primary sources and thinking. That happens in the improvement
 loop. This script is the gate that stands between that thinking and the live

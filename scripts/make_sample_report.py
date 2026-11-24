@@ -117,7 +117,7 @@ def _cut_below_facts(im) -> int:
 
 
 def _pil():
-    """Pillow's Image. This script runs under a temp HOME so the engine never sees the licence, which also hides the
+    """Pillow's Image. This script runs under a temp HOME so the engine never sees the license, which also hides the
     user site-packages where Pillow is installed. Pillow is not the engine; look for it under the real home."""
     import os
     import pwd

@@ -191,7 +191,7 @@
           },
           {
             "name": "_ATTRIBUTABLE",
-            "expression": "re.compile('\\\\b(?:since|established|founded|licen[cs]ed|certified|insured|guarantee|warranty|years of experience|open \\\\d|available 24|we (?:measured|surveyed|tested|analysed|analyzed|counted|sampled|read)|our (?:research|data|study|survey|testing|analysis|sample|measurement)|according to|n\\\\s*=\\\\s*\\\\d+|sample of \\\\d+|median|average of|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\\\s+\\\\d{4}|v\\\\d+\\\\.\\\\d+|version \\\\d)\\\\b', re.I)",
+            "expression": "re.compile('\\\\b(?:since|established|founded|licen[cs]ed|certified|insured|guarantee|warranty|years of experience|open \\\\d|available 24|we (?:measured|surveyed|tested|analyzed|analyzed|counted|sampled|read)|our (?:research|data|study|survey|testing|analysis|sample|measurement)|according to|n\\\\s*=\\\\s*\\\\d+|sample of \\\\d+|median|average of|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\\\s+\\\\d{4}|v\\\\d+\\\\.\\\\d+|version \\\\d)\\\\b', re.I)",
             "value": null,
             "source": {
               "file": "backend/seo_engine/checks/ai_visibility.py",
@@ -213,7 +213,7 @@
             }
           },
           {
-            "expression": "\\b(?:since|established|founded|licen[cs]ed|certified|insured|guarantee|warranty|years of experience|open \\d|available 24|we (?:measured|surveyed|tested|analysed|analyzed|counted|sampled|read)|our (?:research|data|study|survey|testing|analysis|sample|measurement)|according to|n\\s*=\\s*\\d+|sample of \\d+|median|average of|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{4}|v\\d+\\.\\d+|version \\d)\\b",
+            "expression": "\\b(?:since|established|founded|licen[cs]ed|certified|insured|guarantee|warranty|years of experience|open \\d|available 24|we (?:measured|surveyed|tested|analyzed|analyzed|counted|sampled|read)|our (?:research|data|study|survey|testing|analysis|sample|measurement)|according to|n\\s*=\\s*\\d+|sample of \\d+|median|average of|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{4}|v\\d+\\.\\d+|version \\d)\\b",
             "source": {
               "file": "backend/seo_engine/checks/ai_visibility.py",
               "function": "<module>",
@@ -230,7 +230,7 @@
             "severity": "Severity.MEDIUM",
             "title": "'Content lacks the specifics AI engines quote'",
             "detail": "f'Only {specific} of {len(substantial)} substantial pages contain concrete, verifiable detail (prices, dates, credentials, measurable claims). Answer engines preferentially cite specifics because they are attributable; generic marketing adjectives give them nothing to repeat.'",
-            "fix": "'Replace vague claims with facts: real price ranges, the year you started, licence numbers, service-area names, response times, warranty terms.'",
+            "fix": "'Replace vague claims with facts: real price ranges, the year you started, license numbers, service-area names, response times, warranty terms.'",
             "urls": "ctx.urls_of(vague)",
             "count": "len(vague)",
             "source": {
@@ -267,7 +267,7 @@
       "why": "A bare promise gives a reader little to check. The test looks for a concrete claim with enough context to understand its basis.",
       "guide": "/learn/ai-search-visibility/",
       "condition": {
-        "text": "The test needs at least 3 indexable pages with at least 250 words each and a supported prose language. A page qualifies as specific only when its prose matches both a number pattern and an attribution pattern. Currency amounts and percentages can supply the number. A bare number needs at least 2 digits, with comma-grouped forms also recognised. Research wording, a start date, a qualification or a version can supply the context. A finding appears when the share of qualifying pages is below 0.3. For example, a 250-word service page can enter the sample when it is indexable and its language is supported.",
+        "text": "The test needs at least 3 indexable pages with at least 250 words each and a supported prose language. A page qualifies as specific only when its prose matches both a number pattern and an attribution pattern. Currency amounts and percentages can supply the number. A bare number needs at least 2 digits, with comma-grouped forms also recognized. Research wording, a start date, a qualification or a version can supply the context. A finding appears when the share of qualifying pages is below 0.3. For example, a 250-word service page can enter the sample when it is indexable and its language is supported.",
         "source": {
           "file": "backend/seo_engine/checks/ai_visibility.py",
           "function": "citable_facts",
@@ -2644,8 +2644,8 @@
           {
             "check_id": "'ai.weak_sameas'",
             "severity": "Severity.LOW",
-            "title": "f'Only {len(matched)} recognised profile{plural_s(len(matched))} in sameAs' if matched else 'sameAs names no profile on a site this audit recognises'",
-            "detail": "f\"More corroborating profiles make the entity easier for a model to resolve confidently. Currently linked: {', '.join(sorted(matched)) or 'none recognised'}.\"",
+            "title": "f'Only {len(matched)} recognized profile{plural_s(len(matched))} in sameAs' if matched else 'sameAs names no profile on a site this audit recognizes'",
+            "detail": "f\"More corroborating profiles make the entity easier for a model to resolve confidently. Currently linked: {', '.join(sorted(matched)) or 'none recognized'}.\"",
             "fix": "'Add the remaining official profiles. LinkedIn and Google Business Profile carry the most weight for local businesses.'",
             "urls": "[ctx.homepage.url if ctx.homepage else ctx.site.origin]",
             "source": {
@@ -2678,11 +2678,11 @@
         "scope": "shared UI only, not check thresholds"
       },
       "question": "Does your markup identify your business?",
-      "answer": "It looks for business identity markup and recognised profile links in sameAs.",
-      "why": "The distinction between your business and an organisation you discuss matters here. A profile link is useful as an identity statement only when it names the same business, so adding unrelated recognised hosts would make the markup less accurate.",
+      "answer": "It looks for business identity markup and recognized profile links in sameAs.",
+      "why": "The distinction between your business and an organization you discuss matters here. A profile link is useful as an identity statement only when it names the same business, so adding unrelated recognized hosts would make the markup less accurate.",
       "guide": "/how-to/fix-sameas-that-claims-the-wrong-accounts/",
       "condition": {
-        "text": "The check reads owned identity nodes in JSON-LD from the first 60 indexable pages. It collects sameAs as either a string or a list. If no identity is found there, it checks the wider indexable set for served identity types, other markup and script-built types before reporting absence. With an identity present, an empty sameAs set is reported separately from fewer than 3 recognised profile hosts. For example, an identity with fewer than 3 recognised profile hosts can need review even when sameAs is present.",
+        "text": "The check reads owned identity nodes in JSON-LD from the first 60 indexable pages. It collects sameAs as either a string or a list. If no identity is found there, it checks the wider indexable set for served identity types, other markup and script-built types before reporting absence. With an identity present, an empty sameAs set is reported separately from fewer than 3 recognized profile hosts. For example, an identity with fewer than 3 recognized profile hosts can need review even when sameAs is present.",
         "source": {
           "file": "backend/seo_engine/checks/ai_visibility.py",
           "function": "entity",
@@ -2691,7 +2691,7 @@
         }
       },
       "pages": {
-        "text": "Identity declarations belong to the business described by the page. The check walks owned nodes rather than treating every organisation mentioned in an article as the site's business.",
+        "text": "Identity declarations belong to the business described by the page. The check walks owned nodes rather than treating every organization mentioned in an article as the site's business.",
         "source": {
           "file": "backend/seo_engine/checks/ai_visibility.py",
           "function": "entity",
@@ -2700,7 +2700,7 @@
         }
       },
       "reports": {
-        "text": "Missing business identity can be high severity, absent profile links medium and weak recognised coverage low. A recognised host is a pattern match, not proof that the account belongs to you. Existing identity elsewhere can suppress a claim that the site has none.",
+        "text": "Missing business identity can be high severity, absent profile links medium and weak recognized coverage low. A recognized host is a pattern match, not proof that the account belongs to you. Existing identity elsewhere can suppress a claim that the site has none.",
         "source": {
           "file": "backend/seo_engine/checks/ai_visibility.py",
           "function": "entity",
@@ -2730,10 +2730,10 @@
       "faq": [
         {
           "question": "How many profile hosts does my business identity need in this check?",
-          "answer": "The weak-coverage case applies below 3 recognised profile hosts. Declare only accounts your business owns.",
+          "answer": "The weak-coverage case applies below 3 recognized profile hosts. Declare only accounts your business owns.",
           "fact": {
             "field": "condition",
-            "text": "3 recognised profile hosts",
+            "text": "3 recognized profile hosts",
             "source": {
               "file": "backend/seo_engine/checks/ai_visibility.py",
               "function": "entity",
@@ -2758,7 +2758,7 @@
         },
         {
           "question": "Is missing business markup more serious than weak profile coverage?",
-          "answer": "Yes. The absence of business identity can receive high severity. Weak recognised profile coverage is low.",
+          "answer": "Yes. The absence of business identity can receive high severity. Weak recognized profile coverage is low.",
           "fact": {
             "field": "reports",
             "text": "high severity",
@@ -3053,7 +3053,7 @@
             "requires_full_crawl": "True",
             "severity": "Severity.MEDIUM",
             "title": "'Content is not structured as answers to questions'",
-            "detail": "f'Only {question_pages} of {len(substantial)} substantial pages use question-form headings. AI answer engines assemble responses by lifting self-contained passages; a page organised around questions gives them an obvious passage to lift, and a page of undifferentiated prose does not.'",
+            "detail": "f'Only {question_pages} of {len(substantial)} substantial pages use question-form headings. AI answer engines assemble responses by lifting self-contained passages; a page organized around questions gives them an obvious passage to lift, and a page of undifferentiated prose does not.'",
             "fix": "'Add H2s phrased exactly as customers ask them, and answer each in the first two sentences underneath before elaborating. Keep the answer complete on its own. The model will quote the paragraph, not the page.'",
             "urls": "ctx.urls_of(missing)",
             "count": "len(missing)",
@@ -3598,7 +3598,7 @@
         }
       },
       "pages": {
-        "text": "The sample is substantial indexable content. A date on a shared organisation or website node does not stand in for the date of the page being read.",
+        "text": "The sample is substantial indexable content. A date on a shared organization or website node does not stand in for the date of the page being read.",
         "source": {
           "file": "backend/seo_engine/checks/ai_visibility.py",
           "function": "freshness_signal",
@@ -4257,7 +4257,7 @@
       "why": "Browsers can show useful content that a plain document request does not contain. Comparing those views helps explain why a visitor's screenshot and the audit can disagree without either view being fabricated.",
       "guide": "/how-to/javascript-seo-audit/",
       "condition": {
-        "text": "The check reads which pages the crawler marked as needing JavaScript for their main content. It leaves out addresses recognised as intentionally excluded from search. If no pages remain, there is no finding. It uses the crawler's earlier observations. There is no separate word-count or timing limit here.",
+        "text": "The check reads which pages the crawler marked as needing JavaScript for their main content. It leaves out addresses recognized as intentionally excluded from search. If no pages remain, there is no finding. It uses the crawler's earlier observations. There is no separate word-count or timing limit here.",
         "source": {
           "file": "backend/seo_engine/checks/ai_visibility.py",
           "function": "rendering",
@@ -4487,7 +4487,7 @@
       },
       "question": "Can an audit see every AI visibility control?",
       "answer": "It explains an AI visibility control that cannot be checked from outside the site.",
-      "why": "An outside audit can only report what it can observe. A provider's private control needs review inside that account. Record the access policy there and use public requests to check the behaviour they can show.",
+      "why": "An outside audit can only report what it can observe. A provider's private control needs review inside that account. Record the access policy there and use public requests to check the behavior they can show.",
       "guide": "/learn/ai-search-visibility/",
       "condition": {
         "text": "This is an explanatory notice rather than a page-content test. It reads the saved access table and suppresses the notice when that nonempty table blocks every citation-critical crawler. Otherwise the notice explains that an outside audit cannot observe the relevant provider-side control. There is no numeric score, content ratio or page-length cutoff in this test.",
@@ -4527,7 +4527,7 @@
       },
       "guide_title": "AI search visibility, explained",
       "review": {
-        "text": "Keep an account-setting review separate from a public request test. A person with access to the provider can confirm a private choice that a crawler cannot observe. Record who checked that choice and what policy it represents without inventing an outside measurement. Revisit the setting through the same account when policy changes, while using public responses only to confirm the access behaviour they can actually expose.",
+        "text": "Keep an account-setting review separate from a public request test. A person with access to the provider can confirm a private choice that a crawler cannot observe. Record who checked that choice and what policy it represents without inventing an outside measurement. Revisit the setting through the same account when policy changes, while using public responses only to confirm the access behavior they can actually expose.",
         "source": {
           "file": "backend/seo_engine/checks/ai_visibility.py",
           "function": "unmeasurable_optout",
@@ -4976,7 +4976,7 @@
       "why": "Logo text is also the name of a link for someone who cannot see the image. The check keeps that naming job separate from the choice to use a graphic in the first place.",
       "guide": "/how-to/what-your-site-says-you-are-called/",
       "condition": {
-        "text": "At least 3 successful pages are needed. A page counts as identified when it has a logo or a homepage link whose text contains recognised brand words. Coverage below 0.5 can produce an absence finding when the crawl supports absence claims. Logos with empty or weak alternative text are checked separately. A text link naming the business can count even without an image logo. For example, a site with 3 successful pages has enough pages to begin this comparison.",
+        "text": "At least 3 successful pages are needed. A page counts as identified when it has a logo or a homepage link whose text contains recognized brand words. Coverage below 0.5 can produce an absence finding when the crawl supports absence claims. Logos with empty or weak alternative text are checked separately. A text link naming the business can count even without an image logo. For example, a site with 3 successful pages has enough pages to begin this comparison.",
         "source": {
           "file": "backend/seo_engine/checks/brand.py",
           "function": "logo",
@@ -5024,7 +5024,7 @@
       "faq": [
         {
           "question": "Can a business-name text link count instead of an image logo?",
-          "answer": "Yes. A text link can identify the business without an image. Its wording must contain recognised brand terms.",
+          "answer": "Yes. A text link can identify the business without an image. Its wording must contain recognized brand terms.",
           "fact": {
             "field": "condition",
             "text": "text link",
@@ -7309,7 +7309,7 @@
             "severity": "Severity.MEDIUM",
             "title": "f'Your brand name appears {len(distinct)} different ways'",
             "detail": "\"Software learns your company name from your title tags, your Organization schema, your og:site_name and your logo's alt text. These disagree, so a knowledge panel, a shared link preview and an AI assistant's citation can each show a different name. Found: \" + '; '.join(examples) + '.'",
-            "fix": "'Pick the exact string you want to be known by (including capitalisation and whether the legal suffix is part of it) and use it verbatim in the Organization schema `name`, the og:site_name and the suffix of every title tag. The logo link may keep a navigational word: `aria-label=\"Acme home\"` tells a screen-reader user where the link goes, and is not a second brand name.'",
+            "fix": "'Pick the exact string you want to be known by (including capitalization and whether the legal suffix is part of it) and use it verbatim in the Organization schema `name`, the og:site_name and the suffix of every title tag. The logo link may keep a navigational word: `aria-label=\"Acme home\"` tells a screen-reader user where the link goes, and is not a second brand name.'",
             "evidence": "{'variants': [{'name': n, 'seen': variants[n], 'sources': sources[n][:3]} for n in distinct[:6]]}",
             "count": "len(distinct)",
             "requires_full_crawl": "False",
@@ -7344,10 +7344,10 @@
       },
       "question": "Does your site use a consistent business name?",
       "answer": "It compares declared business names while allowing common forms of the same name.",
-      "why": "Title suffixes and business schema nodes can claim to name the same owner. Reviewing those declarations together helps reveal a template still carrying an earlier name, while the normalisation guards reduce ordinary spelling noise.",
+      "why": "Title suffixes and business schema nodes can claim to name the same owner. Reviewing those declarations together helps reveal a template still carrying an earlier name, while the normalization guards reduce ordinary spelling noise.",
       "guide": "/how-to/what-your-site-says-you-are-called/",
       "condition": {
-        "text": "The check needs at least 3 successful pages and samples the first 40 pages for title, social and logo signals, alongside business schema. Candidate names longer than 60 characters are discarded. Weak variants normally need at least the larger of 2 occurrences or a 0.08 share of the total, while authoritative declarations are retained. Normalisation, writing-system grouping, containment and initialism handling remove apparent differences before distinct names are reported. For example, a name longer than 60 characters is left out of the candidate list.",
+        "text": "The check needs at least 3 successful pages and samples the first 40 pages for title, social and logo signals, alongside business schema. Candidate names longer than 60 characters are discarded. Weak variants normally need at least the larger of 2 occurrences or a 0.08 share of the total, while authoritative declarations are retained. Normalization, writing-system grouping, containment and initialism handling remove apparent differences before distinct names are reported. For example, a name longer than 60 characters is left out of the candidate list.",
         "source": {
           "file": "backend/seo_engine/checks/brand.py",
           "function": "name_consistency",
@@ -7854,7 +7854,7 @@
             "check_id": "'brand.positioning'",
             "severity": "Severity.MEDIUM",
             "title": "'No consistent message across your pages'",
-            "detail": "f'Across {len(pages)} pages with meta descriptions, almost no vocabulary is shared: beyond your own name, hardly a word appears on even half of them. That is the signature of pages written one at a time with no agreed answer to what the company does. A visitor landing on any two of them meets two different businesses, and a language model summarising your site has nothing consistent to say.'",
+            "detail": "f'Across {len(pages)} pages with meta descriptions, almost no vocabulary is shared: beyond your own name, hardly a word appears on even half of them. That is the signature of pages written one at a time with no agreed answer to what the company does. A visitor landing on any two of them meets two different businesses, and a language model summarizing your site has nothing consistent to say.'",
             "fix": "'Write one sentence naming what you do and who for, then make sure the words in it appear in the description of every significant page. This is not keyword stuffing. It is having a position.'",
             "evidence": "{'descriptions': [p.meta_description[:110] for p in pages[:4]]}",
             "urls": "ctx.urls_of(pages[:4])",
@@ -7891,7 +7891,7 @@
       },
       "question": "Do your page summaries share a clear message?",
       "answer": "It checks for shared subject words across page descriptions.",
-      "why": "Meta descriptions summarise individual pages. Shared terms can show a common subject. Give each description enough detail to explain its own page.",
+      "why": "Meta descriptions summarize individual pages. Shared terms can show a common subject. Give each description enough detail to explain its own page.",
       "guide": "/how-to/fix-a-site-that-says-something-different-every-page/",
       "condition": {
         "text": "The test needs at least 6 indexable pages with nonempty meta descriptions and a supported prose language. It counts meaningful words by page, removing common words and brand terms. Shared words need the larger of 3 appearances or the integer part of a 0.3 share of the sample. At least 2 shared terms suppress the finding. A nonbrand term on at least half the pages also suppresses it. For example, finding 2 qualifying shared terms is enough to suppress this finding.",
@@ -8362,7 +8362,7 @@
             "check_id": "'brand.social_consistency'",
             "severity": "Severity.LOW if declared_anywhere else Severity.MEDIUM",
             "title": "f'{len(missing)} social profile{plural_s(len(missing))} you link to {is_are(len(missing))} missing from your schema' if declared_anywhere else f'You link to {len(missing)} social profile{plural_s(len(missing))} but declare none in schema'",
-            "detail": "'The `sameAs` property in your Organization schema is how Google and AI assistants confirm that this website and those accounts are the same organisation. It is one of the strongest entity signals available and it is free. You are already linking these profiles. They are simply not declared.'",
+            "detail": "'The `sameAs` property in your Organization schema is how Google and AI assistants confirm that this website and those accounts are the same organization. It is one of the strongest entity signals available and it is free. You are already linking these profiles. They are simply not declared.'",
             "fix": "'Add every official profile URL to the `sameAs` array of your Organization schema on the homepage: \"sameAs\": [' + ', '.join((f'\"{by_platform[p]}\"' for p in missing)) + '].'",
             "evidence": "{'undeclared': [by_platform[p] for p in missing[:6]], 'declared': sorted(declared)[:6], 'declared_by_script': sorted(scripted)[:6]}",
             "count": "len(missing)",
@@ -8454,7 +8454,7 @@
       },
       "guide_title": "Not every social link on your site is yours",
       "review": {
-        "text": "Compare the actual account addresses as well as their platforms. A platform match can hide a stale account or another organisation's profile, while a missing platform can reveal a declaration gap. Keep only accounts that identify the business in its own markup. Review repeated footer links and served identity nodes together, then inspect any script-built declarations separately before assuming that an initial-source omission means the account was never declared.",
+        "text": "Compare the actual account addresses as well as their platforms. A platform match can hide a stale account or another organization's profile, while a missing platform can reveal a declaration gap. Keep only accounts that identify the business in its own markup. Review repeated footer links and served identity nodes together, then inspect any script-built declarations separately before assuming that an initial-source omission means the account was never declared.",
         "source": {
           "file": "backend/seo_engine/checks/brand.py",
           "function": "social_consistency",
@@ -8540,7 +8540,7 @@
       "id": "brand.visual_consistency",
       "lane": "brand",
       "lane_label": "Brand consistency",
-      "title": "Typography and colour consistency",
+      "title": "Typography and color consistency",
       "slug": "brand-visual-consistency",
       "source": {
         "file": "backend/seo_engine/checks/brand.py",
@@ -9742,9 +9742,9 @@
           {
             "check_id": "'brand.colour_drift'",
             "severity": "Severity.LOW",
-            "title": "f'{len(clusters)} group{plural_s(len(clusters))} of near-identical colours in your CSS'",
-            "detail": "'These are colours close enough that no visitor could tell them apart, defined separately. That is what brand drift looks like in a stylesheet: a value gets copied and nudged rather than referenced, and a year later the brand blue has four spellings. Palette size is not the problem. A design system legitimately defines hundreds of values. Two of them being the same colour is.'",
-            "fix": "'Check whether each value in a group is doing a different job. If they are steps in an elevation or shade ramp (a surface and the surface above it) or the same colour tuned for a different theme, such as dark mode or high contrast, that is deliberate and there is nothing to fix; this audit cannot tell that apart from the same colour written twice. If they are two spellings of one colour, keep the one already referenced most often and point the others at it, so the next change moves all of them together.'",
+            "title": "f'{len(clusters)} group{plural_s(len(clusters))} of near-identical colors in your CSS'",
+            "detail": "'These are colors close enough that no visitor could tell them apart, defined separately. That is what brand drift looks like in a stylesheet: a value gets copied and nudged rather than referenced, and a year later the brand blue has four spellings. Palette size is not the problem. A design system legitimately defines hundreds of values. Two of them being the same color is.'",
+            "fix": "'Check whether each value in a group is doing a different job. If they are steps in an elevation or shade ramp (a surface and the surface above it) or the same color tuned for a different theme, such as dark mode or high contrast, that is deliberate and there is nothing to fix; this audit cannot tell that apart from the same color written twice. If they are two spellings of one color, keep the one already referenced most often and point the others at it, so the next change moves all of them together.'",
             "evidence": "{'groups': [{'colours': g} for g in clusters[:12]]}",
             "count": "len(clusters)",
             "requires_full_crawl": "False",
@@ -9758,8 +9758,8 @@
           {
             "check_id": "'brand.visual_unreadable'",
             "severity": "Severity.NOTICE",
-            "title": "'Typeface and colour counts were not measured on this site'",
-            "detail": "f'This audit counts typefaces and brand colours from the CSS a page ships, and across all {pages} pages checked it found none it could read. {why} Nothing here is wrong with your site. This says what this audit could not see, so that a silent check is not mistaken for a clean one.'",
+            "title": "'Typeface and color counts were not measured on this site'",
+            "detail": "f'This audit counts typefaces and brand colors from the CSS a page ships, and across all {pages} pages checked it found none it could read. {why} Nothing here is wrong with your site. This says what this audit could not see, so that a silent check is not mistaken for a clean one.'",
             "fix": "'Nothing to do. If you want the typeface count and your styles live on a separate asset domain, your own design system or browser dev tools will give you a better answer than a crawler would.'",
             "urls": "[]",
             "count": "pages",
@@ -9794,11 +9794,11 @@
         "scope": "shared UI only, not check thresholds"
       },
       "question": "Does your site mix too many visual styles?",
-      "answer": "It counts typefaces and groups nearly identical colours from readable styles.",
+      "answer": "It counts typefaces and groups nearly identical colors from readable styles.",
       "why": "Small differences in style values can be hard to spot by eye while still leaving separate declarations to maintain. The report gives you concrete values to inspect instead of claiming that a count alone proves poor design.",
       "guide": "/learn/brand-consistency/",
       "condition": {
-        "text": "The sample needs at least 3 readable pages with font or colour data. Pages left unread because of a stylesheet cap are removed. Too few remaining pages stops the comparison. More than 4 font families produces a low-severity finding. Groups of very similar colours also produce a low finding. Each colour must be within 10.0 RGB distance units and 0.01 opacity units of every other colour in its group. RGB distance is the straight-line distance between the colour channel values. Opacity is measured as a fraction of full opacity. For example, exactly 4 font families stay within the font-count limit.",
+        "text": "The sample needs at least 3 readable pages with font or color data. Pages left unread because of a stylesheet cap are removed. Too few remaining pages stops the comparison. More than 4 font families produces a low-severity finding. Groups of very similar colors also produce a low finding. Each color must be within 10.0 RGB distance units and 0.01 opacity units of every other color in its group. RGB distance is the straight-line distance between the color channel values. Opacity is measured as a fraction of full opacity. For example, exactly 4 font families stay within the font-count limit.",
         "source": {
           "file": "backend/seo_engine/checks/brand.py",
           "function": "visual_consistency",
@@ -9816,7 +9816,7 @@
         }
       },
       "reports": {
-        "text": "Typeface counts and colour groups are clues for a design review. It does not render screenshots, measure contrast or establish that every close colour pair is accidental. A purposeful colour or font difference can be valid.",
+        "text": "Typeface counts and color groups are clues for a design review. It does not render screenshots, measure contrast or establish that every close color pair is accidental. A purposeful color or font difference can be valid.",
         "source": {
           "file": "backend/seo_engine/checks/brand.py",
           "function": "visual_consistency",
@@ -9825,7 +9825,7 @@
         }
       },
       "fix": {
-        "text": "Compare the listed families and colour groups with your intended styles. Remove unused families and consolidate values that were meant to be identical. Keep deliberate differences such as opacity states. Inspect a representative page after editing the shared stylesheet so that a numerical cleanup does not remove a useful visual distinction.",
+        "text": "Compare the listed families and color groups with your intended styles. Remove unused families and consolidate values that were meant to be identical. Keep deliberate differences such as opacity states. Inspect a representative page after editing the shared stylesheet so that a numerical cleanup does not remove a useful visual distinction.",
         "source": {
           "file": "backend/seo_engine/checks/brand.py",
           "function": "visual_consistency",
@@ -9835,7 +9835,7 @@
       },
       "guide_title": "Brand consistency: the question no crawler asks",
       "review": {
-        "text": "Compare the reported style values with your actual design choices. Slightly different colours may be accidental copies or intentional states, and separate fonts may belong to distinct content roles. Keep a value when its purpose is clear. Where duplication was accidental, change the shared declaration and inspect representative content afterwards, including text placed over backgrounds that used the previous colour or typeface choice.",
+        "text": "Compare the reported style values with your actual design choices. Slightly different colors may be accidental copies or intentional states, and separate fonts may belong to distinct content roles. Keep a value when its purpose is clear. Where duplication was accidental, change the shared declaration and inspect representative content afterwards, including text placed over backgrounds that used the previous color or typeface choice.",
         "source": {
           "file": "backend/seo_engine/checks/brand.py",
           "function": "visual_consistency",
@@ -9873,8 +9873,8 @@
           }
         },
         {
-          "question": "Does the visual-style check measure colour contrast?",
-          "answer": "No. It groups colours and counts fonts; it does not measure contrast. Screenshots are outside its scope.",
+          "question": "Does the visual-style check measure color contrast?",
+          "answer": "No. It groups colors and counts fonts; it does not measure contrast. Screenshots are outside its scope.",
           "fact": {
             "field": "reports",
             "text": "measure contrast",
@@ -10788,7 +10788,7 @@
             "severity": "Severity.MEDIUM",
             "title": "f\"{len(hits)} page{plural_s(len(hits))} {verb('read', len(hits))} as generic AI-generated copy\"",
             "detail": "f'''Multiple stock phrases that mark unedited LLM output. Google's helpful-content systems target exactly this, and readers pattern-match it instantly. Example: \"{hits[0][1][0]}\" on {hits[0][0].url}'''",
-            "fix": "\"Rewrite in the business's own voice with specifics only you have: real prices, real timelines, named neighbourhoods, actual customer situations.\"",
+            "fix": "\"Rewrite in the business's own voice with specifics only you have: real prices, real timelines, named neighborhoods, actual customer situations.\"",
             "urls": "[p.url for (p, _) in hits][:25]",
             "count": "len(hits)",
             "source": {
@@ -14383,7 +14383,7 @@
         },
         {
           "question": "How many articles are needed to check missing date markup?",
-          "answer": "The sample needs at least 3 articles. Recognised section listings can be excluded from article selection.",
+          "answer": "The sample needs at least 3 articles. Recognized section listings can be excluded from article selection.",
           "fact": {
             "field": "condition",
             "text": "3 articles",
@@ -14857,7 +14857,7 @@
       "why": "Readers need a way to understand who publishes a page and how to reach them. These observable signals can help with that task, but the code's presence checks do not turn a byline into proof of expertise.",
       "guide": "/learn/trust-and-authorship-signals/",
       "condition": {
-        "text": "The test looks for about and contact pages, an enquiry form with at least 2 fields, and a recognised privacy policy. Missing contact details raise the trust-page finding from low to medium severity. Author names can come from markup or bylines in up to 2000 characters from each of the first 40 successful pages. At least 3 indexable pages with article markup are needed for the missing-author finding. For example, an enquiry form with 2 fields can satisfy the contact-route test.",
+        "text": "The test looks for about and contact pages, an enquiry form with at least 2 fields, and a recognized privacy policy. Missing contact details raise the trust-page finding from low to medium severity. Author names can come from markup or bylines in up to 2000 characters from each of the first 40 successful pages. At least 3 indexable pages with article markup are needed for the missing-author finding. For example, an enquiry form with 2 fields can satisfy the contact-route test.",
         "source": {
           "file": "backend/seo_engine/checks/content.py",
           "function": "eeat",
@@ -14884,7 +14884,7 @@
         }
       },
       "fix": {
-        "text": "Publish accurate information about the business and give visitors a working contact route. Attach the real author or responsible organisation to articles. Keep the privacy page linked where people can find it. Check forms and schema before adding duplicate pages merely to satisfy a path-based cue.",
+        "text": "Publish accurate information about the business and give visitors a working contact route. Attach the real author or responsible organization to articles. Keep the privacy page linked where people can find it. Check forms and schema before adding duplicate pages merely to satisfy a path-based cue.",
         "source": {
           "file": "backend/seo_engine/checks/content.py",
           "function": "eeat",
@@ -15181,7 +15181,7 @@
       "why": "Content can be present after loading and absent from the first response. That distinction explains the check without assuming that every reader executes the same scripts or that a missing initial body means the page has no useful content at all.",
       "guide": "/how-to/javascript-seo-audit/",
       "condition": {
-        "text": "The check reads the crawler's JavaScript-dependent flag and leaves out URLs recognised as intentionally excluded from search. Any remaining affected pages can produce a finding. Severity is high when their share of indexable pages is greater than 0.5, and medium otherwise. The ratio uses the indexable page set, so it does not treat failed responses as readable content. For example, an affected share of exactly 0.5 stays in the medium-severity group.",
+        "text": "The check reads the crawler's JavaScript-dependent flag and leaves out URLs recognized as intentionally excluded from search. Any remaining affected pages can produce a finding. Severity is high when their share of indexable pages is greater than 0.5, and medium otherwise. The ratio uses the indexable page set, so it does not treat failed responses as readable content. For example, an affected share of exactly 0.5 stays in the medium-severity group.",
         "source": {
           "file": "backend/seo_engine/checks/content.py",
           "function": "js_rendering",
@@ -16033,7 +16033,7 @@
       "why": "Your language attribute states how the page should be read. Names, link lists and bilingual passages can confuse a simple text comparison, which is why the code includes guards for each of those patterns.",
       "guide": "/how-to/fix-lang-attribute-mismatch/",
       "condition": {
-        "text": "The page needs a language declaration and at least 40 words for language detection. Listing-like text with an anchor share of at least 0.7 is excluded. Name-heavy text is excluded when at least 40 usable words have a capitalised share of at least 0.55. A title favouring the declared language can suppress a mismatch. Bilingual text is accepted when its declared-language share reaches at least 0.4 of the competing language's share. For example, a page with fewer than 40 words cannot enter the language-detection comparison.",
+        "text": "The page needs a language declaration and at least 40 words for language detection. Listing-like text with an anchor share of at least 0.7 is excluded. Name-heavy text is excluded when at least 40 usable words have a capitalized share of at least 0.55. A title favouring the declared language can suppress a mismatch. Bilingual text is accepted when its declared-language share reaches at least 0.4 of the competing language's share. For example, a page with fewer than 40 words cannot enter the language-detection comparison.",
         "source": {
           "file": "backend/seo_engine/checks/content.py",
           "function": "lang_mismatch",
@@ -16251,7 +16251,7 @@
       },
       "question": "Can this audit judge your site's prose language?",
       "answer": "It states when language-dependent copy checks were skipped.",
-      "why": "Clear limits matter when a report contains a mixture of measured results and withheld judgements. Naming the language limit helps you see where the tool's answer ends and a reader who knows the language must take over.",
+      "why": "Clear limits matter when a report contains a mixture of measured results and withheld judgments. Naming the language limit helps you see where the tool's answer ends and a reader who knows the language must take over.",
       "guide": "/how-to/fix-lang-attribute-mismatch/",
       "condition": {
         "text": "The check asks whether the site's prose language is supported. A supported language ends the test without a finding. Otherwise it names the detected language and explains the limit. It assigns no content-quality score or sentence-length cutoff.",
@@ -16291,7 +16291,7 @@
       },
       "guide_title": "hreflang and html lang mismatch",
       "review": {
-        "text": "Separate a withheld judgement from a clean result in your review notes. A page can have well-formed markup while its prose remains outside the tool's language coverage. Keep a fluent person's review attached to the copy decisions that need it. Changing an attribute to a supported language without changing the actual language would misdescribe the page and would not supply the missing understanding this notice identifies.",
+        "text": "Separate a withheld judgment from a clean result in your review notes. A page can have well-formed markup while its prose remains outside the tool's language coverage. Keep a fluent person's review attached to the copy decisions that need it. Changing an attribute to a supported language without changing the actual language would misdescribe the page and would not supply the missing understanding this notice identifies.",
         "source": {
           "file": "backend/seo_engine/checks/content.py",
           "function": "language_scope",
@@ -18429,7 +18429,7 @@
         }
       },
       "pages": {
-        "text": "Only pages with enough prose and usable sentences enter the calculation. It does not assign a school reading age or analyse the meaning of technical terms.",
+        "text": "Only pages with enough prose and usable sentences enter the calculation. It does not assign a school reading age or analyze the meaning of technical terms.",
         "source": {
           "file": "backend/seo_engine/checks/content.py",
           "function": "readability",
@@ -20969,7 +20969,7 @@
       "why": "A visitor may need to call, write or book rather than complete a form. Keeping those routes in the check prevents a site with a working off-site booking service from being treated as unable to take enquiries.",
       "guide": "/how-to/cta-findings-that-miss-the-form/",
       "condition": {
-        "text": "An enquiry form with 6 or more counted fields is flagged as long. The check also reviews key pages for forms, direct contact links, recognised booking or messaging services and useful contact-page links. If every target lacks a route, it can report no way to make contact. That absence claim needs a supported prose language. Field counting can still run in other languages.",
+        "text": "An enquiry form with 6 or more counted fields is flagged as long. The check also reviews key pages for forms, direct contact links, recognized booking or messaging services and useful contact-page links. If every target lacks a route, it can report no way to make contact. That absence claim needs a supported prose language. Field counting can still run in other languages.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "form_friction",
@@ -20978,7 +20978,7 @@
         }
       },
       "pages": {
-        "text": "Form scanning reads indexable pages. Contact-route review uses the homepage and pages recognised as selling, falling back to up to 5 shallow indexable pages when no such targets are found.",
+        "text": "Form scanning reads indexable pages. Contact-route review uses the homepage and pages recognized as selling, falling back to up to 5 shallow indexable pages when no such targets are found.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "form_friction",
@@ -20987,7 +20987,7 @@
         }
       },
       "reports": {
-        "text": "Long forms are medium severity. No contact route across the target set is high. The check recognises several routes besides an embedded form and does not judge whether every field is necessary for your actual service.",
+        "text": "Long forms are medium severity. No contact route across the target set is high. The check recognizes several routes besides an embedded form and does not judge whether every field is necessary for your actual service.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "form_friction",
@@ -21031,7 +21031,7 @@
         },
         {
           "question": "Can a booking service count as a way to contact my business?",
-          "answer": "Yes. Recognised booking or messaging services can qualify alongside forms and contact links. An embedded form is not the only route.",
+          "answer": "Yes. Recognized booking or messaging services can qualify alongside forms and contact links. An embedded form is not the only route.",
           "fact": {
             "field": "condition",
             "text": "booking or messaging services",
@@ -21278,7 +21278,7 @@
         }
       },
       "pages": {
-        "text": "The check searches the site's page inventory for recognised path shapes. A useful page under an unusual address may not match those shapes even when its content helps visitors make a decision.",
+        "text": "The check searches the site's page inventory for recognized path shapes. A useful page under an unusual address may not match those shapes even when its content helps visitors make a decision.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "funnel",
@@ -21287,7 +21287,7 @@
         }
       },
       "reports": {
-        "text": "The finding names the missing content groups. It does not establish that a business needs a large publishing programme or that adding a section will create demand for its services.",
+        "text": "The finding names the missing content groups. It does not establish that a business needs a large publishing program or that adding a section will create demand for its services.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "funnel",
@@ -21306,7 +21306,7 @@
       },
       "guide_title": "Conversion audit",
       "review": {
-        "text": "Compare the apparent content groups with actual customer questions. A path can look educational while holding little help, and a useful comparison may live outside the recognised path list. Keep the decision tied to what the business can explain accurately. Before creating a section, identify a missing answer and the page that should provide it, rather than assuming a larger page inventory is itself a better buying experience.",
+        "text": "Compare the apparent content groups with actual customer questions. A path can look educational while holding little help, and a useful comparison may live outside the recognized path list. Keep the decision tied to what the business can explain accurately. Before creating a section, identify a missing answer and the page that should provide it, rather than assuming a larger page inventory is itself a better buying experience.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "funnel",
@@ -21317,7 +21317,7 @@
       "faq": [
         {
           "question": "How many pages are needed to check educational and comparison sections?",
-          "answer": "The site needs at least 6 indexable pages. Recognised educational and comparison paths then supply the clues.",
+          "answer": "The site needs at least 6 indexable pages. Recognized educational and comparison paths then supply the clues.",
           "fact": {
             "field": "condition",
             "text": "6 indexable pages",
@@ -21897,7 +21897,7 @@
       "why": "A page title and the headline a visitor reaches should make sense together. The code checks a visible part of that relationship without claiming to know the full intent of a search or the visitor's next action.",
       "guide": "/learn/conversion-audit/",
       "condition": {
-        "text": "The check runs for a supported prose language and requires both a title and a nonempty main heading. Common page-kind words, simple plurals and recognised equivalent contact phrases are normalised. On a sample of at least 5 successful pages, headings present on at least a 0.6 share are treated as shared furniture. The first remaining heading is preferred. A meaningful-word overlap below 0.2 produces a finding, except for a title made only of brand words. For example, a meaningful-word overlap of exactly 0.2 does not fall below the mismatch limit.",
+        "text": "The check runs for a supported prose language and requires both a title and a nonempty main heading. Common page-kind words, simple plurals and recognized equivalent contact phrases are normalized. On a sample of at least 5 successful pages, headings present on at least a 0.6 share are treated as shared furniture. The first remaining heading is preferred. A meaningful-word overlap below 0.2 produces a finding, except for a title made only of brand words. For example, a meaningful-word overlap of exactly 0.2 does not fall below the mismatch limit.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "message_match",
@@ -22246,7 +22246,7 @@
       "why": "An action label tells a visitor what they can do next. A form or link can already serve that job, which is why the presence test allows more than a single style of sales button.",
       "guide": "/how-to/cta-findings-that-miss-the-form/",
       "condition": {
-        "text": "The test needs a supported prose language. A recognised call to action or a form with at least 2 fields counts as a next step. Pages without either are reported separately. When actions exist, it checks whether all their labels are generic, such as Submit or Continue. Ordinary links are kept out of that label test. For example, a form with 2 fields can count as a next step without a separate action button.",
+        "text": "The test needs a supported prose language. A recognized call to action or a form with at least 2 fields counts as a next step. Pages without either are reported separately. When actions exist, it checks whether all their labels are generic, such as Submit or Continue. Ordinary links are kept out of that label test. For example, a form with 2 fields can count as a next step without a separate action button.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "calls_to_action",
@@ -22255,7 +22255,7 @@
         }
       },
       "pages": {
-        "text": "Targets are the homepage and recognised selling pages intended for search. When none match, the check uses up to 5 shallow indexable pages. It reads recorded action labels and forms. Completing a purchase or submitting an enquiry needs a separate test.",
+        "text": "Targets are the homepage and recognized selling pages intended for search. When none match, the check uses up to 5 shallow indexable pages. It reads recorded action labels and forms. Completing a purchase or submitting an enquiry needs a separate test.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "calls_to_action",
@@ -22264,7 +22264,7 @@
         }
       },
       "reports": {
-        "text": "Missing actions are high severity and weak labels medium. It does not test whether the destination completes a sale, whether an off-site service works or whether a particular button colour attracts attention.",
+        "text": "Missing actions are high severity and weak labels medium. It does not test whether the destination completes a sale, whether an off-site service works or whether a particular button color attracts attention.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "calls_to_action",
@@ -22509,7 +22509,7 @@
         "scope": "shared UI only, not check thresholds"
       },
       "question": "Does your site explain cost or how to get a quote?",
-      "answer": "It looks for a pricing route or recognisable cost language.",
+      "answer": "It looks for a pricing route or recognizable cost language.",
       "why": "Cost can be explained as a price, a range or a route to an estimate. The check includes quote language because a business can be transparent about the next step without publishing a fixed amount for work that varies.",
       "guide": "/learn/conversion-audit/",
       "condition": {
@@ -22814,7 +22814,7 @@
         "scope": "shared UI only, not check thresholds"
       },
       "question": "Do your selling pages show reasons to trust you?",
-      "answer": "It looks for recognised proof language on key conversion pages.",
+      "answer": "It looks for recognized proof language on key conversion pages.",
       "why": "A visitor may want to see work examples or real customer experiences before making contact. Check the truth and relevance of any claim you publish. The phrase test can only locate wording for you to review.",
       "guide": "/learn/conversion-audit/",
       "condition": {
@@ -22827,7 +22827,7 @@
         }
       },
       "pages": {
-        "text": "Targets are the indexable homepage and selling pages, or up to 5 shallow indexable pages when the site has no recognised selling targets.",
+        "text": "Targets are the indexable homepage and selling pages, or up to 5 shallow indexable pages when the site has no recognized selling targets.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "social_proof",
@@ -22855,7 +22855,7 @@
       },
       "guide_title": "Conversion audit",
       "review": {
-        "text": "Review each proof statement for its basis and relevance to the offer beside it. A recognised review word may describe the topic of a discussion. Keep the source and permission record for published reviews. State qualifications accurately and confirm their current scope. Check that approved examples still apply when an offer changes.",
+        "text": "Review each proof statement for its basis and relevance to the offer beside it. A recognized review word may describe the topic of a discussion. Keep the source and permission record for published reviews. State qualifications accurately and confirm their current scope. Check that approved examples still apply when an offer changes.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "social_proof",
@@ -23766,7 +23766,7 @@
       "why": "A visible phone label can look correct while its hidden destination contains different text. Checking that destination matters because tapping a link uses the destination, not the words displayed beside it.",
       "guide": "/how-to/fix-phone-links-that-will-not-dial/",
       "condition": {
-        "text": "The check decodes phone-link destinations and separates pasted markup, placeholder runs, written extensions, other letters and missing international context. Repeated identical digits are placeholders when there are at least 7 digits. A local-format number without a leading plus or phone-context parameter is reported separately. At least 2 recognised hreflang regions raise that last case from low to medium severity. Extension and placeholder patterns have their own exact formats in the source. For example, a phone target made of at least 7 identical digits can be flagged as a placeholder.",
+        "text": "The check decodes phone-link destinations and separates pasted markup, placeholder runs, written extensions, other letters and missing international context. Repeated identical digits are placeholders when there are at least 7 digits. A local-format number without a leading plus or phone-context parameter is reported separately. At least 2 recognized hreflang regions raise that last case from low to medium severity. Extension and placeholder patterns have their own exact formats in the source. For example, a phone target made of at least 7 identical digits can be flagged as a placeholder.",
         "source": {
           "file": "backend/seo_engine/checks/conversion.py",
           "function": "unusable_phone",
@@ -26954,7 +26954,7 @@
             "check_id": "'index.canonical_conflict'",
             "severity": "Severity.HIGH",
             "title": "f\"{len(conflicting)} page{plural_s(len(conflicting))} {verb('declare', len(conflicting))} more than one canonical URL\"",
-            "detail": "'Each of these pages carries two or more rel=canonical tags naming different URLs, so the page contradicts itself about where it really lives. This audit does not guess which one a search engine honours. The point is that the declaration cannot do what either tag intends. The usual cause is a template that adds a self-canonical on top of one a plugin or syndication partner already set.'",
+            "detail": "'Each of these pages carries two or more rel=canonical tags naming different URLs, so the page contradicts itself about where it really lives. This audit does not guess which one a search engine honors. The point is that the declaration cannot do what either tag intends. The usual cause is a template that adds a self-canonical on top of one a plugin or syndication partner already set.'",
             "fix": "\"Leave exactly one rel=canonical per page. If this is syndicated content, note that Google does not recommend the canonical element for avoiding duplication by syndication partners (see the reference), so blocking indexing on the partner's copy is usually the better arrangement.\"",
             "urls": "ctx.urls_of(conflicting)",
             "count": "len(conflicting)",
@@ -27067,7 +27067,7 @@
       "why": "A canonical is a statement about which address should represent content. Checking the actual target matters because a syntactically valid tag can still name another domain, an excluded page or an address that redirects back to the source.",
       "guide": "/how-to/fix-conflicting-canonicals/",
       "condition": {
-        "text": "The check reads canonical declarations from indexable pages. Distinct target strings after trailing-slash handling identify conflicts. It separates off-site targets from hosts whose last 2 domain labels match, recognises declared syndication, and checks saved targets for indexability. Redirect aliases and default-index spellings are treated differently from a genuinely different page. A non-self canonical can produce a low-severity result when a stronger target problem was not already reported. For example, hosts sharing their last 2 domain labels receive different handling from an unrelated off-site host.",
+        "text": "The check reads canonical declarations from indexable pages. Distinct target strings after trailing-slash handling identify conflicts. It separates off-site targets from hosts whose last 2 domain labels match, recognizes declared syndication, and checks saved targets for indexability. Redirect aliases and default-index spellings are treated differently from a genuinely different page. A non-self canonical can produce a low-severity result when a stronger target problem was not already reported. For example, hosts sharing their last 2 domain labels receive different handling from an unrelated off-site host.",
         "source": {
           "file": "backend/seo_engine/checks/indexability.py",
           "function": "canonicals",
@@ -27104,7 +27104,7 @@
       },
       "guide_title": "How to fix conflicting canonical tags",
       "review": {
-        "text": "Compare the canonical target with the intended relationship between the pages. An alias, a syndicated article and an accidental off-site template value need different decisions. Keep details of redirects and target directives together. When the destination was not crawled, inspect it before assigning a status or indexing judgement. Update shared host settings carefully so that a correction on ordinary pages does not erase an intentional partner relationship.",
+        "text": "Compare the canonical target with the intended relationship between the pages. An alias, a syndicated article and an accidental off-site template value need different decisions. Keep details of redirects and target directives together. When the destination was not crawled, inspect it before assigning a status or indexing judgment. Update shared host settings carefully so that a correction on ordinary pages does not erase an intentional partner relationship.",
         "source": {
           "file": "backend/seo_engine/checks/indexability.py",
           "function": "canonicals",
@@ -28744,7 +28744,7 @@
       "why": "Identical bodies can appear because of duplicate publishing, multiple address forms or a server serving a substitute response. Understanding which case applies is necessary before deciding whether to merge content or repair delivery.",
       "guide": "/how-to/identical-content-three-causes/",
       "condition": {
-        "text": "Body comparison ignores pages with fewer than 50 words and hashes lowercased text with normalised whitespace. Groups sharing a single nonempty canonical are excluded. A separate substitution case needs at least 5 pages across at least 4 sections with no page above 200 words. Duplicate titles and descriptions are grouped independently. Redirect scheme splits and regional alternatives change the explanation rather than turning all identical text into the same diagnosis. For example, a page with exactly 50 words is long enough for the body-text comparison.",
+        "text": "Body comparison ignores pages with fewer than 50 words and hashes lowercased text with normalized whitespace. Groups sharing a single nonempty canonical are excluded. A separate substitution case needs at least 5 pages across at least 4 sections with no page above 200 words. Duplicate titles and descriptions are grouped independently. Redirect scheme splits and regional alternatives change the explanation rather than turning all identical text into the same diagnosis. For example, a page with exactly 50 words is long enough for the body-text comparison.",
         "source": {
           "file": "backend/seo_engine/checks/indexability.py",
           "function": "duplicates",
@@ -28753,7 +28753,7 @@
         }
       },
       "pages": {
-        "text": "The check reads body text and metadata from pages with usable content. Body matching ignores capitalisation and extra spaces, then compares the resulting text exactly. A separate test compares the subjects suggested by titles.",
+        "text": "The check reads body text and metadata from pages with usable content. Body matching ignores capitalization and extra spaces, then compares the resulting text exactly. A separate test compares the subjects suggested by titles.",
         "source": {
           "file": "backend/seo_engine/checks/indexability.py",
           "function": "duplicates",
@@ -30608,7 +30608,7 @@
             "check_id": "'index.crawl_delay_skipped'",
             "severity": "Severity.NOTICE",
             "title": "'This audit did not wait the Crawl-delay your robots.txt asks for'",
-            "detail": "f'robots.txt asks crawlers that honour it to wait {site.robots_crawl_delay:g} seconds between requests. You chose to skip that wait for your own site, so this audit read it at its normal pace; every Disallow rule was still followed. Google does not read Crawl-delay at all, so this says nothing about how Google crawls the site.'",
+            "detail": "f'robots.txt asks crawlers that honor it to wait {site.robots_crawl_delay:g} seconds between requests. You chose to skip that wait for your own site, so this audit read it at its normal pace; every Disallow rule was still followed. Google does not read Crawl-delay at all, so this says nothing about how Google crawls the site.'",
             "fix": "'Nothing to do. Leave the option off when auditing a site that is not yours.'",
             "urls": "[site.robots_url]",
             "source": {
@@ -30677,7 +30677,7 @@
         }
       },
       "reports": {
-        "text": "The report distinguishes policy restrictions, parsing problems and an audit that did not honour the requested wait. A failed robots request cannot prove which individual allow or disallow rule would apply if the file were readable.",
+        "text": "The report distinguishes policy restrictions, parsing problems and an audit that did not honor the requested wait. A failed robots request cannot prove which individual allow or disallow rule would apply if the file were readable.",
         "source": {
           "file": "backend/seo_engine/checks/indexability.py",
           "function": "robots_blocks_all",
@@ -30735,7 +30735,7 @@
         },
         {
           "question": "Does an ignored crawl-delay request mean the site blocks every crawler?",
-          "answer": "No. The crawl-delay wait concerns a notice about audit behaviour. It is separate from a policy blocking search crawlers.",
+          "answer": "No. The crawl-delay wait concerns a notice about audit behavior. It is separate from a policy blocking search crawlers.",
           "fact": {
             "field": "condition",
             "text": "crawl-delay wait",
@@ -34281,7 +34281,7 @@
             "check_id": "'intl.hreflang_bad_code'",
             "severity": "Severity.MEDIUM",
             "title": "f'{len(bad)} invalid hreflang code{plural_s(len(bad))}'",
-            "detail": "f'''An hreflang value is a language, optionally a script, optionally a country. A value a search engine cannot resolve is silently dropped: the tag is simply ignored, with no error anywhere to tell you. Example: hreflang=\"{code}\": {reason}. The most common instance of this is 'en-uk': the United Kingdom's country code is GB, so 'en-uk' does nothing at all. Capitalisation is not one of these problems: 'af-za' and 'af-ZA' are the same tag, and this audit does not report either.'''",
+            "detail": "f'''An hreflang value is a language, optionally a script, optionally a country. A value a search engine cannot resolve is silently dropped: the tag is simply ignored, with no error anywhere to tell you. Example: hreflang=\"{code}\": {reason}. The most common instance of this is 'en-uk': the United Kingdom's country code is GB, so 'en-uk' does nothing at all. Capitalization is not one of these problems: 'af-za' and 'af-ZA' are the same tag, and this audit does not report either.'''",
             "fix": "'Correct the codes to valid language-country pairs, and use x-default for the fallback version.'",
             "urls": "[u for (u, _, _) in bad][:25]",
             "count": "len(bad)",
@@ -34297,7 +34297,7 @@
             "check_id": "'intl.hreflang_deprecated_lang'",
             "severity": "Severity.LOW",
             "title": "f\"{len(codes)} hreflang code{plural_s(len(codes))} use{('' if len(codes) > 1 else 's')} a superseded language subtag\"",
-            "detail": "\"These are well-formed and name a real language by an old code. IANA's language subtag registry marks them deprecated and gives the value to use instead: \" + '; '.join((f\"'{l}' is the old code for {name}, now '{pref}'\" for (l, pref, name) in pairs[:4])) + f'. Example here: hreflang=\"{first[1]}\". Whether a given search engine still honours the old form is not something this audit can test from outside, so this is a tidy-up rather than a fault, but the registry is unambiguous about which one is current.'",
+            "detail": "\"These are well-formed and name a real language by an old code. IANA's language subtag registry marks them deprecated and gives the value to use instead: \" + '; '.join((f\"'{l}' is the old code for {name}, now '{pref}'\" for (l, pref, name) in pairs[:4])) + f'. Example here: hreflang=\"{first[1]}\". Whether a given search engine still honors the old form is not something this audit can test from outside, so this is a tidy-up rather than a fault, but the registry is unambiguous about which one is current.'",
             "fix": "'Replace the language subtag with the current one, keeping the region and the URL exactly as they are: ' + ', '.join((f'{l}- becomes {pref}-' for (l, pref, _n) in pairs[:4])) + '. Update the return tags on the target pages in the same change, or the pair stops matching.'",
             "urls": "[u for (u, _c, _l, _p, _n) in superseded][:25]",
             "count": "len(codes)",
@@ -34313,7 +34313,7 @@
             "check_id": "'intl.hreflang_unsupported_region'",
             "severity": "Severity.LOW",
             "title": "f'{len(regions)} hreflang region code{plural_s(len(regions))} Google does not support'",
-            "detail": "f\"These tags are correct. BCP 47 allows a UN M.49 numeric area code where a country code would go, so {', '.join(regions[:8])}{('…' if len(regions) > 8 else '')} {('are' if len(regions) > 1 else 'is')} well-formed there, and other consumers may honour {('them' if len(regions) > 1 else 'it')}, as written here, in {examples[0]}{(f' and {len(examples) - 1} other tag' if len(examples) > 1 else '')}{(plural_s(len(examples) - 1) if len(examples) > 2 else '')}. Google is not one of them. Its hreflang documentation says only ISO 639-1 languages and ISO 3166-1 alpha-2 regions are supported, and names es-419 as an example of a code that is not. Google discards the annotation, so the alternate it points at goes unlinked, which is worth knowing, because a numeric area code is something you only write on purpose.\"",
+            "detail": "f\"These tags are correct. BCP 47 allows a UN M.49 numeric area code where a country code would go, so {', '.join(regions[:8])}{('…' if len(regions) > 8 else '')} {('are' if len(regions) > 1 else 'is')} well-formed there, and other consumers may honor {('them' if len(regions) > 1 else 'it')}, as written here, in {examples[0]}{(f' and {len(examples) - 1} other tag' if len(examples) > 1 else '')}{(plural_s(len(examples) - 1) if len(examples) > 2 else '')}. Google is not one of them. Its hreflang documentation says only ISO 639-1 languages and ISO 3166-1 alpha-2 regions are supported, and names es-419 as an example of a code that is not. Google discards the annotation, so the alternate it points at goes unlinked, which is worth knowing, because a numeric area code is something you only write on purpose.\"",
             "fix": "'If the audience really is a multi-country region, there is no single tag for it: name the countries you care about, one hreflang each, all pointing at the same page: es-MX, es-AR, es-CO. Keep x-default for everyone else. If only the language matters, drop the region and use the bare language tag.'",
             "urls": "[u for (u, _c, _r) in unsupported_region][:25]",
             "count": "len(regions)",
@@ -34328,8 +34328,8 @@
           {
             "check_id": "'intl.hreflang_unrecognised_region'",
             "severity": "Severity.NOTICE",
-            "title": "f'{len(regions)} hreflang region code{plural_s(len(regions))} this audit does not recognise'",
-            "detail": "f\"These are well-formed, and the language part is fine. It is the country part this audit cannot place. This audit checks regions against IANA's language subtag registry, which is the ISO 3166-1 country codes plus the UN M.49 numeric areas that BCP 47 allows. Not recognised here: {', '.join(examples[:8])}{('…' if len(examples) > 8 else '')}. A code that is not in the registry is almost always a typo, and a search engine will drop the tag, but this audit's copy of the registry has a date and ISO 3166-1 does occasionally assign a new code, so this is reported as something to look at rather than as a fault, and it does not affect your score.\"",
+            "title": "f'{len(regions)} hreflang region code{plural_s(len(regions))} this audit does not recognize'",
+            "detail": "f\"These are well-formed, and the language part is fine. It is the country part this audit cannot place. This audit checks regions against IANA's language subtag registry, which is the ISO 3166-1 country codes plus the UN M.49 numeric areas that BCP 47 allows. Not recognized here: {', '.join(examples[:8])}{('…' if len(examples) > 8 else '')}. A code that is not in the registry is almost always a typo, and a search engine will drop the tag, but this audit's copy of the registry has a date and ISO 3166-1 does occasionally assign a new code, so this is reported as something to look at rather than as a fault, and it does not affect your score.\"",
             "fix": "\"Check each region against the ISO 3166-1 alpha-2 list. If the code is correct and simply newer than this audit's table, nothing needs changing; if it is a typo, correct it on this page and in the return tag on the page it points at, or the pair stops matching.\"",
             "urls": "[u for (u, _c, _r) in unknown_region][:25]",
             "count": "len(regions)",
@@ -34344,9 +34344,9 @@
           {
             "check_id": "'intl.hreflang_unrecognised_lang'",
             "severity": "Severity.NOTICE",
-            "title": "f'{len(codes)} hreflang language code{plural_s(len(codes))} this audit does not recognise'",
-            "detail": "f\"These are well-formed and may be perfectly valid. This audit's language table covers the common ISO 639-1 codes and does not include every language that BCP 47 allows, including three-letter codes for languages with no two-letter form. Not recognised here: {', '.join(codes[:8])}{('…' if len(codes) > 8 else '')}. This is a limit of the tool, not a fault in your markup, so it does not affect your score.\"",
-            "fix": "'Nothing to do unless one of these is a typo. Check any you do not recognise against the IANA language subtag registry.'",
+            "title": "f'{len(codes)} hreflang language code{plural_s(len(codes))} this audit does not recognize'",
+            "detail": "f\"These are well-formed and may be perfectly valid. This audit's language table covers the common ISO 639-1 codes and does not include every language that BCP 47 allows, including three-letter codes for languages with no two-letter form. Not recognized here: {', '.join(codes[:8])}{('…' if len(codes) > 8 else '')}. This is a limit of the tool, not a fault in your markup, so it does not affect your score.\"",
+            "fix": "'Nothing to do unless one of these is a typo. Check any you do not recognize against the IANA language subtag registry.'",
             "urls": "[u for (u, _) in unknown][:25]",
             "count": "len(codes)",
             "evidence": "{'unrecognised': codes[:20]}",
@@ -34379,7 +34379,7 @@
         },
         "scope": "shared UI only, not check thresholds"
       },
-      "question": "Are your hreflang codes recognised?",
+      "question": "Are your hreflang codes recognized?",
       "answer": "It separates malformed, superseded, unsupported and unrecognised language-region codes.",
       "why": "A language code states which audience an alternate page serves. Keeping unknown values separate from known mistakes avoids replacing a legitimate declaration on the strength of an incomplete lookup table.",
       "guide": "/how-to/fix-invalid-hreflang-codes/",
@@ -35519,7 +35519,7 @@
       "why": "A correctly written alternate link can still name an address that does not serve an indexable page. Checking the measured destination adds details beyond code spelling and reciprocal tags.",
       "guide": "/how-to/hreflang-targets-that-look-dead/",
       "condition": {
-        "text": "Targets are matched to saved pages using the exact address and trailing-slash alternatives. Unmeasured targets are skipped. Refused responses and zero-status failures are reported as unchecked rather than dead. Other responses with HTTP status 400 or above, addresses known to redirect away and pages carrying noindex can enter the unusable-target finding. The code uses saved redirect history to recognise an alternate address that was not the final page. For example, a measured HTTP status 400 can enter the unusable-target finding after refusal handling.",
+        "text": "Targets are matched to saved pages using the exact address and trailing-slash alternatives. Unmeasured targets are skipped. Refused responses and zero-status failures are reported as unchecked rather than dead. Other responses with HTTP status 400 or above, addresses known to redirect away and pages carrying noindex can enter the unusable-target finding. The code uses saved redirect history to recognize an alternate address that was not the final page. For example, a measured HTTP status 400 can enter the unusable-target finding after refusal handling.",
         "source": {
           "file": "backend/seo_engine/checks/international.py",
           "function": "hreflang_targets",
@@ -36567,7 +36567,7 @@
       "why": "Broken and untestable destinations need different decisions. Keeping those outcomes separate helps you repair actual address errors without deleting a useful source because its server rejected an automated request.",
       "guide": "/how-to/fix-broken-outbound-links/",
       "condition": {
-        "text": "The test uses saved external statuses, excluding image probes and recognised share-intent links. Doubled-scheme addresses are reported separately. Links to related own hosts are separated from third-party links. HTTP status 400 or above, or a zero status, can be broken only after refusal handling. Known refusal codes, HTTP statuses at or above 600 and recorded hangups are treated as unverified instead. Source links are collected for the remaining broken targets. For example, HTTP status 600 or above stays unverified under this test.",
+        "text": "The test uses saved external statuses, excluding image probes and recognized share-intent links. Doubled-scheme addresses are reported separately. Links to related own hosts are separated from third-party links. HTTP status 400 or above, or a zero status, can be broken only after refusal handling. Known refusal codes, HTTP statuses at or above 600 and recorded hangups are treated as unverified instead. Source links are collected for the remaining broken targets. For example, HTTP status 600 or above stays unverified under this test.",
         "source": {
           "file": "backend/seo_engine/checks/links.py",
           "function": "broken_external",
@@ -37495,10 +37495,10 @@
       },
       "question": "Can visitors find the pages that sell?",
       "answer": "It finds non-homepage selling pages with exactly a single observed internal inlink.",
-      "why": "A service or product page needs a route from other useful parts of the site. The check gives extra attention to pages recognised as selling, while leaving the owner to decide which specific pages matter to the business.",
+      "why": "A service or product page needs a route from other useful parts of the site. The check gives extra attention to pages recognized as selling, while leaving the owner to decide which specific pages matter to the business.",
       "guide": "/how-to/fix-your-money-pages-first/",
       "condition": {
-        "text": "Enough crawl coverage is needed to judge internal links. The check selects pages with readable content and a recognised selling-page address, leaving out the homepage. Exactly 1 observed incoming link qualifies. For example, a service page linked only from its menu can qualify. Business importance still needs your review.",
+        "text": "Enough crawl coverage is needed to judge internal links. The check selects pages with readable content and a recognized selling-page address, leaving out the homepage. Exactly 1 observed incoming link qualifies. For example, a service page linked only from its menu can qualify. Business importance still needs your review.",
         "source": {
           "file": "backend/seo_engine/checks/links.py",
           "function": "money_page_reachability",
@@ -37516,7 +37516,7 @@
         }
       },
       "reports": {
-        "text": "The finding is medium severity. Its scope is the recognised selling pages with a measured single source, rather than a complete inventory of every URL that can contribute to an enquiry or purchase.",
+        "text": "The finding is medium severity. Its scope is the recognized selling pages with a measured single source, rather than a complete inventory of every URL that can contribute to an enquiry or purchase.",
         "source": {
           "file": "backend/seo_engine/checks/links.py",
           "function": "money_page_reachability",
@@ -37574,7 +37574,7 @@
         },
         {
           "question": "How serious is a selling page with only one measured source link?",
-          "answer": "The result has medium severity. Confirm that the recognised address really serves an important selling role before adding links.",
+          "answer": "The result has medium severity. Confirm that the recognized address really serves an important selling role before adding links.",
           "fact": {
             "field": "reports",
             "text": "medium severity",
@@ -37817,7 +37817,7 @@
       },
       "guide_title": "Fixing navigation that only exists after JavaScript runs",
       "review": {
-        "text": "Inspect links in the initial source without judging the menu only after it opens. Text can be readable while the routes between pages are assembled later by scripts. Keep the content-rendering question separate from the navigation question. Test a representative inner page after changing the menu component, and confirm that its anchors carry real destinations even before optional browser interactions enhance their appearance or behaviour.",
+        "text": "Inspect links in the initial source without judging the menu only after it opens. Text can be readable while the routes between pages are assembled later by scripts. Keep the content-rendering question separate from the navigation question. Test a representative inner page after changing the menu component, and confirm that its anchors carry real destinations even before optional browser interactions enhance their appearance or behavior.",
         "source": {
           "file": "backend/seo_engine/checks/links.py",
           "function": "nav_not_in_html",
@@ -38666,7 +38666,7 @@
       "why": "Different listing pages can contain different entries. A canonical that names an unnumbered page can make a different statement from the content the visitor is reading, which is the relationship this test asks you to inspect.",
       "guide": "/how-to/fix-paginated-pages-that-canonicalise-to-page-1/",
       "condition": {
-        "text": "At least 2 successful pages with recognised numbered pagination URLs are needed. The patterns cover page path segments and page or p query parameters. A paginated page enters the finding when it has a canonical whose address does not match one of those pagination patterns. The test checks the shape of the canonical target, not whether the target contains the same list items. For example, a numbered listing needs at least 2 successfully crawled pages before this comparison can run.",
+        "text": "At least 2 successful pages with recognized numbered pagination URLs are needed. The patterns cover page path segments and page or p query parameters. A paginated page enters the finding when it has a canonical whose address does not match one of those pagination patterns. The test checks the shape of the canonical target, not whether the target contains the same list items. For example, a numbered listing needs at least 2 successfully crawled pages before this comparison can run.",
         "source": {
           "file": "backend/seo_engine/checks/links.py",
           "function": "pagination",
@@ -38714,7 +38714,7 @@
       "faq": [
         {
           "question": "How many numbered listing pages are needed for the pagination check?",
-          "answer": "The sample requires 2 successful pages or more with recognised numbered addresses. Smaller sets do not enter this comparison.",
+          "answer": "The sample requires 2 successful pages or more with recognized numbered addresses. Smaller sets do not enter this comparison.",
           "fact": {
             "field": "condition",
             "text": "2 successful pages",
@@ -40597,7 +40597,7 @@
         }
       },
       "reports": {
-        "text": "Applicable and not-applicable outcomes are passes. An undetermined outcome is a notice. A pass here describes scope, not a judgement that every local business detail is complete or correct.",
+        "text": "Applicable and not-applicable outcomes are passes. An undetermined outcome is a notice. A pass here describes scope, not a judgment that every local business detail is complete or correct.",
         "source": {
           "file": "backend/seo_engine/checks/local_seo.py",
           "function": "local_gate",
@@ -40606,7 +40606,7 @@
         }
       },
       "fix": {
-        "text": "Read the details behind the scope result. Correct misleading business markup or location text if it describes the wrong organisation. If the site is a browser-built shell, improve readable content before expecting a confident scope decision. Review individual local findings separately once the business context is established.",
+        "text": "Read the details behind the scope result. Correct misleading business markup or location text if it describes the wrong organization. If the site is a browser-built shell, improve readable content before expecting a confident scope decision. Review individual local findings separately once the business context is established.",
         "source": {
           "file": "backend/seo_engine/checks/local_seo.py",
           "function": "local_gate",
@@ -42508,7 +42508,7 @@
             "severity": "Severity.LOW",
             "title": "'No map embed on the contact page'",
             "detail": "'An embedded map reinforces the location signal and removes friction for customers trying to find you.'",
-            "fix": "\"Embed a Google Map centred on your Google Business Profile listing (use the profile's own embed code so the two are explicitly linked).\"",
+            "fix": "\"Embed a Google Map centered on your Google Business Profile listing (use the profile's own embed code so the two are explicitly linked).\"",
             "urls": "ctx.urls_of(contact_pages)",
             "source": {
               "file": "backend/seo_engine/checks/local_seo.py",
@@ -42559,7 +42559,7 @@
       "why": "The routes a customer can use depend on the service. Separating calls, texts, physical visits and forms keeps the suggested change tied to the contact choice the business actually offers.",
       "guide": "/how-to/fix-inconsistent-name-address-phone/",
       "condition": {
-        "text": "The check requires supported prose and local-business applicability. Across the first 40 indexable pages, it looks for phone or text-message links when plain numbers are present. A map can be recognised from iframe hosts or a saved map flag. The missing-map case needs a contact page and a locally served market. Form absence is checked across all indexable pages, rather than only the initial sample. For example, a phone printed only outside the first 40 sampled pages can be missed by the tappable-number test.",
+        "text": "The check requires supported prose and local-business applicability. Across the first 40 indexable pages, it looks for phone or text-message links when plain numbers are present. A map can be recognized from iframe hosts or a saved map flag. The missing-map case needs a contact page and a locally served market. Form absence is checked across all indexable pages, rather than only the initial sample. For example, a phone printed only outside the first 40 sampled pages can be missed by the tappable-number test.",
         "source": {
           "file": "backend/seo_engine/checks/local_seo.py",
           "function": "contact_signals",
@@ -42596,7 +42596,7 @@
       },
       "guide_title": "How to fix inconsistent name, address and phone",
       "review": {
-        "text": "Review the contact method the business actually offers. A text-only route should not be rewritten to invite calls, and a service-area business should not invent a place for customers to visit. Keep maps, forms and phone links aligned with those real choices. Inspect the shared contact component after editing and verify the destination or form behaviour independently from the audit's presence flags.",
+        "text": "Review the contact method the business actually offers. A text-only route should not be rewritten to invite calls, and a service-area business should not invent a place for customers to visit. Keep maps, forms and phone links aligned with those real choices. Inspect the shared contact component after editing and verify the destination or form behavior independently from the audit's presence flags.",
         "source": {
           "file": "backend/seo_engine/checks/local_seo.py",
           "function": "contact_signals",
@@ -45044,7 +45044,7 @@
       "why": "A local page needs to make sense to someone checking whether the service reaches them. The market gate narrows that question so that an irrelevant office location is not forced into every title.",
       "guide": "/how-to/where-an-audit-looks-for-your-address/",
       "condition": {
-        "text": "Local-business status and a local market are required. The check searches address text from the first 40 indexable pages, using up to 4000 characters each. It reads all indexable titles for recognised place names and the business's own places. At least 4 titled pages with no location mention produce medium severity. No recognised postal code produces low severity. For example, 4 titled local pages with no recognised place mention can reach the title finding.",
+        "text": "Local-business status and a local market are required. The check searches address text from the first 40 indexable pages, using up to 4000 characters each. It reads all indexable titles for recognized place names and the business's own places. At least 4 titled pages with no location mention produce medium severity. No recognized postal code produces low severity. For example, 4 titled local pages with no recognized place mention can reach the title finding.",
         "source": {
           "file": "backend/seo_engine/checks/local_seo.py",
           "function": "geo_targeting",
@@ -48170,7 +48170,7 @@
             "severity": "Severity.MEDIUM",
             "title": "f'No physical address found {ctx.scope(60).where()}'",
             "detail": "'No street address appears in the page text. If you serve customers at a location, this is a major local-ranking gap. If you are a service-area business without a storefront, that is fine, but you should still name the areas you serve in plain text.'",
-            "fix": "'Add the full address to the footer and contact page, formatted exactly as it appears on your Google Business Profile. Service-area businesses should list the towns and neighbourhoods served instead.'",
+            "fix": "'Add the full address to the footer and contact page, formatted exactly as it appears on your Google Business Profile. Service-area businesses should list the towns and neighborhoods served instead.'",
             "urls": "[ctx.homepage.url if ctx.homepage else ctx.site.origin]",
             "source": {
               "file": "backend/seo_engine/checks/local_seo.py",
@@ -48221,7 +48221,7 @@
       "why": "A business may have several valid departments or premises. Group numbers and addresses by the place or team they belong to. Then look for conflicting details about the same contact route.",
       "guide": "/how-to/fix-inconsistent-name-address-phone/",
       "condition": {
-        "text": "The site must qualify for local business tests. Contact details are sampled across up to 60 pages intended for search. Several phone checks need at least 7 digits. More than 2 different phone numbers can produce an inconsistency finding unless multiple locations are recognised. A set with more than 3 address variants can produce a low finding when they describe a single place. Missing-phone and missing-address claims also depend on language, coverage and service area. For example, exactly 2 varying phone numbers stay within the count limit for the inconsistency test.",
+        "text": "The site must qualify for local business tests. Contact details are sampled across up to 60 pages intended for search. Several phone checks need at least 7 digits. More than 2 different phone numbers can produce an inconsistency finding unless multiple locations are recognized. A set with more than 3 address variants can produce a low finding when they describe a single place. Missing-phone and missing-address claims also depend on language, coverage and service area. For example, exactly 2 varying phone numbers stay within the count limit for the inconsistency test.",
         "source": {
           "file": "backend/seo_engine/checks/local_seo.py",
           "function": "nap_consistency",
@@ -48269,7 +48269,7 @@
       "faq": [
         {
           "question": "How many different phone numbers can trigger local contact inconsistency?",
-          "answer": "The count must exceed 2 different phone numbers. Multiple recognised locations can explain that variation and suppress the case.",
+          "answer": "The count must exceed 2 different phone numbers. Multiple recognized locations can explain that variation and suppress the case.",
           "fact": {
             "field": "condition",
             "text": "2 different phone numbers",
@@ -50782,7 +50782,7 @@
       "why": "Real customer experiences can help a visitor understand a service. The wording needs context and a sound source. Finding a review phrase leaves its authenticity for a person to verify.",
       "guide": "",
       "condition": {
-        "text": "The test needs a supported prose language and a site that qualifies for local business checks. It reads up to 3000 text characters from each of the first 25 pages intended for search. Review markup is checked across all indexable pages. It checks whether review phrases are negated or supported by other details. A business identified as LocalBusiness with no recognised reviews can receive a medium finding. Visible reviews of supported items without review markup can receive a low finding. Check eligibility before marking up ordinary business testimonials. For example, wording outside the first 3000 text characters can be missed in a sampled page's review search.",
+        "text": "The test needs a supported prose language and a site that qualifies for local business checks. It reads up to 3000 text characters from each of the first 25 pages intended for search. Review markup is checked across all indexable pages. It checks whether review phrases are negated or supported by other details. A business identified as LocalBusiness with no recognized reviews can receive a medium finding. Visible reviews of supported items without review markup can receive a low finding. Check eligibility before marking up ordinary business testimonials. For example, wording outside the first 3000 text characters can be missed in a sampled page's review search.",
         "source": {
           "file": "backend/seo_engine/checks/local_seo.py",
           "function": "reviews",
@@ -53116,7 +53116,7 @@
             "severity": "Severity.HIGH",
             "title": "'No LocalBusiness schema on a local business site' if _kind == 'LocalBusiness' else f'No {_kind} schema on a site with a physical presence'",
             "detail": "('The site reads as a local business but has no LocalBusiness markup. ' if _kind == 'LocalBusiness' else f'The site publishes a physical address but declares no {_kind} markup. ') + 'This is the single highest-leverage fix for local visibility: it tells Google your exact name, address, phone, hours and service area in a form it can trust, ' + ('and it is what connects the website to your Google Business Profile.' if _kind == 'LocalBusiness' else 'and it is what connects the website to the entity Google shows in a knowledge panel.')",
-            "fix": "\"Add LocalBusiness schema to the homepage and contact page. If schema.org has a more specific type under LocalBusiness that genuinely describes this organisation, use that instead. A precise type tells Google more than the generic one. Pick it from schema.org's own list rather than from memory; the type is a factual claim about what this organisation is.\" if _kind == 'LocalBusiness' else f'Add {_kind} schema to the homepage and contact page. It carries the same name, address, phone and hours as LocalBusiness would, under the type that actually describes this organisation.'",
+            "fix": "\"Add LocalBusiness schema to the homepage and contact page. If schema.org has a more specific type under LocalBusiness that genuinely describes this organization, use that instead. A precise type tells Google more than the generic one. Pick it from schema.org's own list rather than from memory; the type is a factual claim about what this organization is.\" if _kind == 'LocalBusiness' else f'Add {_kind} schema to the homepage and contact page. It carries the same name, address, phone and hours as LocalBusiness would, under the type that actually describes this organization.'",
             "urls": "[ctx.homepage.url if ctx.homepage else ctx.site.origin]",
             "source": {
               "file": "backend/seo_engine/checks/local_seo.py",
@@ -53147,7 +53147,7 @@
             "severity": "Severity.HIGH",
             "title": "'Business markup is typed \"Organization\" instead of \"LocalBusiness\"'",
             "detail": "'The site publishes a full address in schema but declares itself a generic Organization. Local pack results, map placement and the open/closed label are driven by LocalBusiness (and its subtypes) specifically: a plain Organization does not qualify for any of them.'",
-            "fix": "'Change \"@type\": \"Organization\" to the most specific type under LocalBusiness that genuinely describes this organisation, then add openingHours and geo. Pick the type from schema.org\\'s own list rather than from memory; the type is a factual claim about what this organisation is.'",
+            "fix": "'Change \"@type\": \"Organization\" to the most specific type under LocalBusiness that genuinely describes this organization, then add openingHours and geo. Pick the type from schema.org\\'s own list rather than from memory; the type is a factual claim about what this organization is.'",
             "urls": "[ctx.homepage.url if ctx.homepage else ctx.site.origin]",
             "source": {
               "file": "backend/seo_engine/checks/local_seo.py",
@@ -53196,7 +53196,7 @@
       },
       "question": "Does your local business markup fit the business?",
       "answer": "It checks local identity markup and important fields while respecting business type and ownership.",
-      "why": "A business type is a claim about what the site represents. Accurate values matter more than adding empty keys, and a different legitimate identity type can be the correct choice for a physical organisation.",
+      "why": "A business type is a claim about what the site represents. Accurate values matter more than adding empty keys, and a different legitimate identity type can be the correct choice for a physical organization.",
       "guide": "/how-to/when-a-field-is-there-and-still-missing/",
       "condition": {
         "text": "After local applicability, the check reads owned and listed local nodes, preferring the business's own nodes. It reviews address, telephone or phone, hours, coordinates or map, URL, image or logo, and price range. Empty values count as missing. The most complete candidate supplies the gap list. Script-built types, organisation-with-address cases and specialised identity types can suppress or change a missing-LocalBusiness claim.",
@@ -53226,7 +53226,7 @@
         }
       },
       "fix": {
-        "text": "Choose the identity type that matches the organisation. Fill applicable fields with real details and keep them aligned with visible contact information. Do not add invented opening hours or prices to complete a list. Review whether each node describes your business or someone listed on the site before changing shared markup.",
+        "text": "Choose the identity type that matches the organization. Fill applicable fields with real details and keep them aligned with visible contact information. Do not add invented opening hours or prices to complete a list. Review whether each node describes your business or someone listed on the site before changing shared markup.",
         "source": {
           "file": "backend/seo_engine/checks/local_seo.py",
           "function": "local_schema",
@@ -53598,7 +53598,7 @@
             "check_id": "'mar.pixel_staged'",
             "severity": "Severity.HIGH",
             "title": "f'{names} {is_are(len(staged))} on the page but cannot fire'",
-            "detail": "f'The {names} snippet is in the page source with no account ID reaching its init call. The usual cause is a placeholder behind a guard like `if (PIXEL_ID)` that was never filled in.\\n\\nThis is worse than having no pixel, because it looks installed. Nothing is sent, no error appears, and the platform reports zero conversions while spend continues. If a campaign is running or about to start, it is optimising against no data and no retargeting audience is building.'",
+            "detail": "f'The {names} snippet is in the page source with no account ID reaching its init call. The usual cause is a placeholder behind a guard like `if (PIXEL_ID)` that was never filled in.\\n\\nThis is worse than having no pixel, because it looks installed. Nothing is sent, no error appears, and the platform reports zero conversions while spend continues. If a campaign is running or about to start, it is optimizing against no data and no retargeting audience is building.'",
             "fix": "\"Put the real account ID into the snippet, then confirm it fires: load the page and check a request goes to the vendor, or use the platform's own helper (Meta Pixel Helper, Google Tag Assistant). If the pixel is staged deliberately until launch, that is fine. This finding is here so the state is a decision rather than a surprise.\"",
             "urls": "pages[:25]",
             "count": "len(pages)",
@@ -53614,7 +53614,7 @@
             "requires_full_crawl": "True",
             "severity": "Severity.NOTICE",
             "title": "'No advertising pixels installed'",
-            "detail": "'No Meta Pixel, Google Ads tag, LinkedIn Insight Tag or equivalent was found in the page source, and no tag manager is installed that could be loading one. If you are not running paid campaigns, this is fine and no action is needed. If you are, or plan to, then conversions cannot be attributed, retargeting audiences cannot be built, and the platforms cannot optimise delivery, which typically costs far more than the setup would.'",
+            "detail": "'No Meta Pixel, Google Ads tag, LinkedIn Insight Tag or equivalent was found in the page source, and no tag manager is installed that could be loading one. If you are not running paid campaigns, this is fine and no action is needed. If you are, or plan to, then conversions cannot be attributed, retargeting audiences cannot be built, and the platforms cannot optimize delivery, which typically costs far more than the setup would.'",
             "fix": "'Install the pixel for each platform you advertise on before the campaign starts. Audiences need time to build. Deploy through Google Tag Manager so adding the next platform does not need a code change.'",
             "urls": "[ctx.site.final_origin or ctx.site.origin]",
             "source": {
@@ -54445,7 +54445,7 @@
       "why": "Finding a tag in HTML shows that it was installed. Event delivery and data quality need their own checks inside the analytics service. Use the named tag to decide what to test next.",
       "guide": "/how-to/analytics-findings-name-the-tag/",
       "condition": {
-        "text": "The check uses trackers found in server responses and available browser output. Tag-manager-only setups, tags waiting for consent and recognised built-in analytics receive their own explanations. Comparable readable pages are checked for a tagged share below 0.85. Uneven browser coverage can prevent a fair comparison. Retired Universal Analytics tags are checked separately, with different wording when another analytics tool is present. For example, comparable tagged coverage of exactly 0.85 does not fall below the gap threshold.",
+        "text": "The check uses trackers found in server responses and available browser output. Tag-manager-only setups, tags waiting for consent and recognized built-in analytics receive their own explanations. Comparable readable pages are checked for a tagged share below 0.85. Uneven browser coverage can prevent a fair comparison. Retired Universal Analytics tags are checked separately, with different wording when another analytics tool is present. For example, comparable tagged coverage of exactly 0.85 does not fall below the gap threshold.",
         "source": {
           "file": "backend/seo_engine/checks/martech.py",
           "function": "analytics",
@@ -54855,10 +54855,10 @@
       },
       "question": "Do tracking tags have visible privacy controls?",
       "answer": "It looks for a consent banner and privacy policy alongside detected tracking.",
-      "why": "What this observes is between tracking code and the controls or policy the site exposes. A presence test can flag a missing piece for review, while the behaviour of that control still needs to be checked directly.",
+      "why": "What this observes is between tracking code and the controls or policy the site exposes. A presence test can flag a missing piece for review, while the behavior of that control still needs to be checked directly.",
       "guide": "/learn/marketing-tag-audit/",
       "condition": {
-        "text": "Detected advertising pixels or the recognised session-recording tools trigger the banner-presence condition. If none of the successful pages has a saved consent-banner flag, a medium finding is emitted. Any detected analytics or advertising tracking also prompts a privacy-policy presence check, with another medium finding when the policy is not found. Legal requirements for each visitor need a separate review.",
+        "text": "Detected advertising pixels or the recognized session-recording tools trigger the banner-presence condition. If none of the successful pages has a saved consent-banner flag, a medium finding is emitted. Any detected analytics or advertising tracking also prompts a privacy-policy presence check, with another medium finding when the policy is not found. Legal requirements for each visitor need a separate review.",
         "source": {
           "file": "backend/seo_engine/checks/martech.py",
           "function": "consent",
@@ -54895,7 +54895,7 @@
       },
       "guide_title": "Marketing tag audit",
       "review": {
-        "text": "Inspect the behaviour behind the banner, not only its visible presence. A policy link and an accept button do not show which scripts load before a choice. Keep the stated privacy practices aligned with actual tracking. Review the site with the people responsible for those practices, and test changed choices as well as the initial visit before treating a configuration update as a complete resolution of the concern.",
+        "text": "Inspect the behavior behind the banner, not only its visible presence. A policy link and an accept button do not show which scripts load before a choice. Keep the stated privacy practices aligned with actual tracking. Review the site with the people responsible for those practices, and test changed choices as well as the initial visit before treating a configuration update as a complete resolution of the concern.",
         "source": {
           "file": "backend/seo_engine/checks/martech.py",
           "function": "consent",
@@ -54906,7 +54906,7 @@
       "faq": [
         {
           "question": "Which tracking tools trigger the consent-banner presence check?",
-          "answer": "Detected advertising pixels or recognised session-recording tools trigger it. Missing banner flags across successful pages can then produce a finding.",
+          "answer": "Detected advertising pixels or recognized session-recording tools trigger it. Missing banner flags across successful pages can then produce a finding.",
           "fact": {
             "field": "condition",
             "text": "session-recording tools",
@@ -54920,7 +54920,7 @@
         },
         {
           "question": "Does finding a banner prove that tracking waits for consent?",
-          "answer": "No. Banner detection cannot establish that the right tags wait for a choice. Its behaviour needs separate review.",
+          "answer": "No. Banner detection cannot establish that the right tags wait for a choice. Its behavior needs separate review.",
           "fact": {
             "field": "reports",
             "text": "the right tags",
@@ -55203,11 +55203,11 @@
         "scope": "shared UI only, not check thresholds"
       },
       "question": "Can visitors choose to hear from you again?",
-      "answer": "It looks for recognised email tools, signup forms or invitation wording.",
+      "answer": "It looks for recognized email tools, signup forms or invitation wording.",
       "why": "Visitors may want updates without making an enquiry. This test looks for a route that appears to support that choice, while leaving the business to decide whether an email list fits its service.",
       "guide": "/learn/email-capture-audit/",
       "condition": {
-        "text": "The check needs a supported prose language. A recognised email-platform tracker ends the test without a finding. Otherwise it reads up to 40 readable pages for a signup-form flag or signup wording. Text searches use up to 8000 characters plus action labels. At least 5 indexable pages with no signup signal produce a low finding. For example, a site with 5 indexable pages can receive the finding when no signup signal is found.",
+        "text": "The check needs a supported prose language. A recognized email-platform tracker ends the test without a finding. Otherwise it reads up to 40 readable pages for a signup-form flag or signup wording. Text searches use up to 8000 characters plus action labels. At least 5 indexable pages with no signup signal produce a low finding. For example, a site with 5 indexable pages can receive the finding when no signup signal is found.",
         "source": {
           "file": "backend/seo_engine/checks/martech.py",
           "function": "email_capture",
@@ -55225,7 +55225,7 @@
         }
       },
       "reports": {
-        "text": "The finding is low severity. A recognised tool or invitation can satisfy the presence condition without proving that the form works, and a business may deliberately choose not to run a mailing list.",
+        "text": "The finding is low severity. A recognized tool or invitation can satisfy the presence condition without proving that the form works, and a business may deliberately choose not to run a mailing list.",
         "source": {
           "file": "backend/seo_engine/checks/martech.py",
           "function": "email_capture",
@@ -55234,7 +55234,7 @@
         }
       },
       "fix": {
-        "text": "If updates are useful to your visitors, provide a clear invitation and explain what they will receive. Check that the form reaches the intended list and honours the choices you state. Keep enquiry forms separate where their purpose differs. Do not add a mailing platform solely because the audit reports an optional opportunity.",
+        "text": "If updates are useful to your visitors, provide a clear invitation and explain what they will receive. Check that the form reaches the intended list and honors the choices you state. Keep enquiry forms separate where their purpose differs. Do not add a mailing platform solely because the audit reports an optional opportunity.",
         "source": {
           "file": "backend/seo_engine/checks/martech.py",
           "function": "email_capture",
@@ -55244,7 +55244,7 @@
       },
       "guide_title": "Email capture audit",
       "review": {
-        "text": "Follow a signup invitation through to the intended list and confirm what a subscriber is told. A recognised phrase can be present in a discussion rather than a working invitation. Keep subscription choices clear and distinct from a service enquiry where their purposes differ. If the business deliberately does not send updates, record that choice instead of adding an unwanted workflow merely to remove an optional finding.",
+        "text": "Follow a signup invitation through to the intended list and confirm what a subscriber is told. A recognized phrase can be present in a discussion rather than a working invitation. Keep subscription choices clear and distinct from a service enquiry where their purposes differ. If the business deliberately does not send updates, record that choice instead of adding an unwanted workflow merely to remove an optional finding.",
         "source": {
           "file": "backend/seo_engine/checks/martech.py",
           "function": "email_capture",
@@ -55268,11 +55268,11 @@
           }
         },
         {
-          "question": "Can a recognised email-platform tracker satisfy the capture check?",
-          "answer": "Yes. The presence of a recognised email-platform tracker clears this test. It does not establish that a signup form works.",
+          "question": "Can a recognized email-platform tracker satisfy the capture check?",
+          "answer": "Yes. The presence of a recognized email-platform tracker clears this test. It does not establish that a signup form works.",
           "fact": {
             "field": "condition",
-            "text": "recognised email-platform tracker",
+            "text": "recognized email-platform tracker",
             "source": {
               "file": "backend/seo_engine/checks/martech.py",
               "function": "email_capture",
@@ -56200,7 +56200,7 @@
       "why": "Link labels help a reader decide whether a destination is useful before opening it. Counting labels without context cannot judge every design, but it can point to links that deserve a direct inspection.",
       "guide": "/how-to/fix-vague-and-empty-link-text/",
       "condition": {
-        "text": "The check reads link labels on pages intended for search. It skips page fragments, script links, email links and phone links. A plain Download label is allowed when it points to a recognised file or download route. Other labels are checked against a list of vague wording. Empty labels produce a finding only when there are more than 3 empty labels. A vague label can be reported whenever one is found. For example, exactly 3 empty labels stay within the empty-label count limit.",
+        "text": "The check reads link labels on pages intended for search. It skips page fragments, script links, email links and phone links. A plain Download label is allowed when it points to a recognized file or download route. Other labels are checked against a list of vague wording. Empty labels produce a finding only when there are more than 3 empty labels. A vague label can be reported whenever one is found. For example, exactly 3 empty labels stay within the empty-label count limit.",
         "source": {
           "file": "backend/seo_engine/checks/onpage.py",
           "function": "anchors",
@@ -56218,7 +56218,7 @@
         }
       },
       "reports": {
-        "text": "Both vague and empty-label findings are low severity. A recognised download destination has a different purpose from an ordinary content link, which is why its short label is not automatically treated as vague.",
+        "text": "Both vague and empty-label findings are low severity. A recognized download destination has a different purpose from an ordinary content link, which is why its short label is not automatically treated as vague.",
         "source": {
           "file": "backend/seo_engine/checks/onpage.py",
           "function": "anchors",
@@ -56262,7 +56262,7 @@
         },
         {
           "question": "Is a Download link label always considered vague?",
-          "answer": "No. A download route or recognised file can justify a plain Download label. Its destination changes the interpretation.",
+          "answer": "No. A download route or recognized file can justify a plain Download label. Its destination changes the interpretation.",
           "fact": {
             "field": "condition",
             "text": "download route",
@@ -56691,7 +56691,7 @@
       },
       "guide_title": "How to write meta descriptions",
       "review": {
-        "text": "Compare the description with the content it summarises. A technically present value can still be copied, stale or vague. Keep the useful point early and avoid adding claims simply to fill space. After editing a shared description template, inspect pages with different subjects so that a fix for an empty value does not replace accurate page-specific summaries with the same generic statement across the site.",
+        "text": "Compare the description with the content it summarizes. A technically present value can still be copied, stale or vague. Keep the useful point early and avoid adding claims simply to fill space. After editing a shared description template, inspect pages with different subjects so that a fix for an empty value does not replace accurate page-specific summaries with the same generic statement across the site.",
         "source": {
           "file": "backend/seo_engine/checks/onpage.py",
           "function": "descriptions",
@@ -57129,7 +57129,7 @@
       "why": "Heading levels describe relationships between parts of a page. Visual styling alone does not provide that structure, so the check looks at actual markup rather than assuming large text is a main heading.",
       "guide": "/how-to/fix-heading-structure/",
       "condition": {
-        "text": "Pages with readable content are checked for a missing main heading or multiple different main headings. Capitalisation and extra spaces are ignored when comparing heading text. A page with at least 300 words and no deeper subheadings can produce a missing-subheading finding. Using a third-level heading with no second-level heading produces a skipped-level notice. The check reads the heading markup. For example, a 300-word article with only a main heading can reach the missing-subheading finding.",
+        "text": "Pages with readable content are checked for a missing main heading or multiple different main headings. Capitalization and extra spaces are ignored when comparing heading text. A page with at least 300 words and no deeper subheadings can produce a missing-subheading finding. Using a third-level heading with no second-level heading produces a skipped-level notice. The check reads the heading markup. For example, a 300-word article with only a main heading can reach the missing-subheading finding.",
         "source": {
           "file": "backend/seo_engine/checks/onpage.py",
           "function": "headings",
@@ -57166,7 +57166,7 @@
       },
       "guide_title": "How to fix heading structure",
       "review": {
-        "text": "Read the outline independently of font size and colour. A styled paragraph does not become a heading merely because it looks prominent. Keep the structure tied to the relationships between sections. When a shared header supplies a repeated heading, distinguish that furniture from the main subject before editing, and inspect the final markup so that a visual adjustment does not leave the document hierarchy harder to follow.",
+        "text": "Read the outline independently of font size and color. A styled paragraph does not become a heading merely because it looks prominent. Keep the structure tied to the relationships between sections. When a shared header supplies a repeated heading, distinguish that furniture from the main subject before editing, and inspect the final markup so that a visual adjustment does not leave the document hierarchy harder to follow.",
         "source": {
           "file": "backend/seo_engine/checks/onpage.py",
           "function": "headings",
@@ -57270,7 +57270,7 @@
       "id": "onpage.images",
       "lane": "onpage",
       "lane_label": "On-page SEO",
-      "title": "Image optimisation",
+      "title": "Image optimization",
       "slug": "onpage-images",
       "source": {
         "file": "backend/seo_engine/checks/onpage.py",
@@ -57556,7 +57556,7 @@
       },
       "question": "Do your images have the markup they need?",
       "answer": "It checks missing alternative text, dimensions and lazy loading on image-heavy pages.",
-      "why": "Image markup can supply a text alternative and reserve space before loading. Those jobs differ from choosing when to fetch an image, which is why the code reports them separately rather than describing every image issue as a single optimisation.",
+      "why": "Image markup can supply a text alternative and reserve space before loading. Those jobs differ from choosing when to fetch an image, which is why the code reports them separately rather than describing every image issue as a single optimization.",
       "guide": "/how-to/fix-image-seo-problems/",
       "condition": {
         "text": "The test reads image resources on indexable pages and excludes detected beacons. An absent alt attribute with a nonempty image URL enters the missing-alt finding. Intentionally empty alt text is allowed by this presence test. At least 3 images without saved dimensions marks a page for the dimensions finding. A set of at least 8 images with none marked lazy produces the lazy-loading finding. These are separate conditions with separate affected page sets. For example, 3 images with no recorded dimensions are enough for the dimensions finding.",
@@ -58563,7 +58563,7 @@
       "why": "A title states what a page is about in a small space. Missing or repetitive wording gives little guidance, while a long value can bury the useful distinction between this page and another.",
       "guide": "/how-to/write-title-tags-that-fit/",
       "condition": {
-        "text": "Pages with readable content are checked for missing titles, including an empty title element. Display width below 25 half-width character units is short and above 65 half-width character units is long. A title such as 'Home' falls below the short limit. The engine counts wide and fullwidth Unicode characters twice and all other characters once. For the keyword test, the engine removes recognised brand text, then keeps words of at least 4 letters. A word repeated at least 4 times is flagged. Repeated brand fragments at the end can also be removed before counting.",
+        "text": "Pages with readable content are checked for missing titles, including an empty title element. Display width below 25 half-width character units is short and above 65 half-width character units is long. A title such as 'Home' falls below the short limit. The engine counts wide and fullwidth Unicode characters twice and all other characters once. For the keyword test, the engine removes recognized brand text, then keeps words of at least 4 letters. A word repeated at least 4 times is flagged. Repeated brand fragments at the end can also be removed before counting.",
         "source": {
           "file": "backend/seo_engine/checks/onpage.py",
           "function": "titles",
@@ -59709,7 +59709,7 @@
       "why": "An image-heavy page offers a concrete place to inspect format choices. The check uses that concentration as a review cue, while leaving the actual tradeoff between quality, compatibility and file size to the owner.",
       "guide": "/how-to/serve-images-in-modern-formats/",
       "condition": {
-        "text": "The test reads successful pages and selects image resources whose URL path ends in JPEG or PNG after the query string is removed. A saved modern-source flag excludes an image from the legacy set. At least 4 remaining images on a page are needed for that page to enter the finding. The count is then totalled across qualifying pages, rather than reporting every isolated older-format image. For example, 4 JPEG images with no recognised newer-format alternative can qualify a page for review.",
+        "text": "The test reads successful pages and selects image resources whose URL path ends in JPEG or PNG after the query string is removed. A saved modern-source flag excludes an image from the legacy set. At least 4 remaining images on a page are needed for that page to enter the finding. The count is then totalled across qualifying pages, rather than reporting every isolated older-format image. For example, 4 JPEG images with no recognized newer-format alternative can qualify a page for review.",
         "source": {
           "file": "backend/seo_engine/checks/performance.py",
           "function": "modern_images",
@@ -59771,7 +59771,7 @@
         },
         {
           "question": "Can a JPEG image with a newer source alternative be excluded?",
-          "answer": "Yes. A JPEG or PNG image can be left out when a modern alternative is recognised. Review the actual delivered picture separately.",
+          "answer": "Yes. A JPEG or PNG image can be left out when a modern alternative is recognized. Review the actual delivered picture separately.",
           "fact": {
             "field": "condition",
             "text": "JPEG or PNG",
@@ -60029,7 +60029,7 @@
             "severity": "Severity.MEDIUM",
             "title": "f\"{len(heavy)} page{plural_s(len(heavy))} {verb('send', len(heavy))} more than {kb(HTML_VERY_HEAVY)} KB of HTML\"",
             "detail": "f\"Largest: {('at least ' if worst.body_truncated else '')}{kb(worst.html_bytes)} KB on {worst.url}. That is the HTML document alone, before images, CSS or JavaScript. On a phone connection this delays the first paint by seconds.\"",
-            "fix": "'Usually caused by inlined CSS/JS or an entire product catalogue rendered into one page. Move inline blocks to cached external files and paginate long listings.'",
+            "fix": "'Usually caused by inlined CSS/JS or an entire product catalog rendered into one page. Move inline blocks to cached external files and paginate long listings.'",
             "urls": "ctx.urls_of(sorted(heavy, key=lambda p: -p.html_bytes))",
             "count": "len(heavy)",
             "source": {
@@ -61222,7 +61222,7 @@
             "check_id": "'perf.ttfb_site'",
             "severity": "Severity.HIGH",
             "title": "f'Server responses are slow across the site (median {med:.2f}s)'",
-            "detail": "f'Median time to first byte is {med:.2f}s against a {TTFB_GOOD}s target. TTFB is the floor for Largest Contentful Paint: no amount of front-end optimisation can produce a fast page on top of a slow server.'",
+            "detail": "f'Median time to first byte is {med:.2f}s against a {TTFB_GOOD}s target. TTFB is the floor for Largest Contentful Paint: no amount of front-end optimization can produce a fast page on top of a slow server.'",
             "fix": "'In order of typical payoff: enable full-page caching, put a CDN in front of the site, check for slow database queries on the main templates, and move off shared hosting if the host is the bottleneck.'",
             "urls": "ctx.urls_of(sorted(ctx.ok_pages, key=lambda p: -p.ttfb))",
             "count": "len(ctx.ok_pages)",
@@ -61329,7 +61329,7 @@
       },
       "guide_title": "How to reduce server response time (TTFB)",
       "review": {
-        "text": "Compare first and repeat requests for the same page types. A warm result may reveal a cache effect that varies between visits. Check how many positive samples were available before relying on the median. Review server work and cache behaviour for slow templates. Repeat comparable measurements after editing.",
+        "text": "Compare first and repeat requests for the same page types. A warm result may reveal a cache effect that varies between visits. Check how many positive samples were available before relying on the median. Review server work and cache behavior for slow templates. Repeat comparable measurements after editing.",
         "source": {
           "file": "backend/seo_engine/checks/performance.py",
           "function": "ttfb",
@@ -63736,7 +63736,7 @@
       "why": "Declared ratings and visible reviews should describe the same thing. The check uses browser output when available to review a possible mismatch. Without that output, it leaves the result unknown.",
       "guide": "/how-to/fix-structured-data-that-does-not-match-the-page/",
       "condition": {
-        "text": "The check reads aggregate-rating markup on pages intended for search. It leaves out recognised off-page rating arrangements for supported software types. Page text is searched for stored rating words. If none match, saved browser output is checked when available. Without that output, the result stays unknown. A loaded page still lacking the wording can produce the stronger finding.",
+        "text": "The check reads aggregate-rating markup on pages intended for search. It leaves out recognized off-page rating arrangements for supported software types. Page text is searched for stored rating words. If none match, saved browser output is checked when available. Without that output, the result stays unknown. A loaded page still lacking the wording can produce the stronger finding.",
         "source": {
           "file": "backend/seo_engine/checks/structured.py",
           "function": "schema_mismatch",
@@ -63763,7 +63763,7 @@
         }
       },
       "fix": {
-        "text": "Confirm the subject and values of each declared rating. Compare them with the public page and any recognised off-page rating arrangement. Show the supporting review or remove an unsupported declaration. When browser output was unavailable, inspect the loaded page before deciding whether the rating is hidden.",
+        "text": "Confirm the subject and values of each declared rating. Compare them with the public page and any recognized off-page rating arrangement. Show the supporting review or remove an unsupported declaration. When browser output was unavailable, inspect the loaded page before deciding whether the rating is hidden.",
         "source": {
           "file": "backend/seo_engine/checks/structured.py",
           "function": "schema_mismatch",
@@ -63773,7 +63773,7 @@
       },
       "guide_title": "Structured data that says what the page does not",
       "review": {
-        "text": "Compare a declared rating with the visible material that belongs to it. A review word elsewhere may concern another subject. Keep track of which pages had a loaded-browser comparison. Inspect any recognised off-page arrangement before removing it. Use only ratings you can verify against their source.",
+        "text": "Compare a declared rating with the visible material that belongs to it. A review word elsewhere may concern another subject. Keep track of which pages had a loaded-browser comparison. Inspect any recognized off-page arrangement before removing it. Use only ratings you can verify against their source.",
         "source": {
           "file": "backend/seo_engine/checks/structured.py",
           "function": "schema_mismatch",
@@ -64361,7 +64361,7 @@
       "why": "Coverage and correctness are separate questions. Knowing where markup appears helps locate a template gap, while the type and completeness checks still need to establish whether the declarations fit the content.",
       "guide": "/how-to/fix-structured-data-errors/",
       "condition": {
-        "text": "Pages intended for search are checked for JSON-LD, microdata and recognised script-built types. No detected markup produces high severity. Missing identity and identity built only by scripts get different explanations. At least 5 indexable pages without breadcrumb markup produce a low finding. Coverage above zero but below 0.4 produces another low finding. With no indexable pages, coverage stays unknown. For example, markup coverage of exactly 0.4 stays outside the partial-coverage finding.",
+        "text": "Pages intended for search are checked for JSON-LD, microdata and recognized script-built types. No detected markup produces high severity. Missing identity and identity built only by scripts get different explanations. At least 5 indexable pages without breadcrumb markup produce a low finding. Coverage above zero but below 0.4 produces another low finding. With no indexable pages, coverage stays unknown. For example, markup coverage of exactly 0.4 stays outside the partial-coverage finding.",
         "source": {
           "file": "backend/seo_engine/checks/structured.py",
           "function": "missing_schema",
@@ -64398,7 +64398,7 @@
       },
       "guide_title": "How to fix structured data errors",
       "review": {
-        "text": "Inspect several page templates to see where declarations originate. A shared business object and a page-specific content object describe different things, even when both count toward coverage. Keep their roles accurate when extending markup. After adding a type, review its properties and visible subject separately, because a presence result can improve while the new node still contains empty fields or describes another organisation.",
+        "text": "Inspect several page templates to see where declarations originate. A shared business object and a page-specific content object describe different things, even when both count toward coverage. Keep their roles accurate when extending markup. After adding a type, review its properties and visible subject separately, because a presence result can improve while the new node still contains empty fields or describes another organization.",
         "source": {
           "file": "backend/seo_engine/checks/structured.py",
           "function": "missing_schema",
@@ -64437,7 +64437,7 @@
         },
         {
           "question": "Is identity markup built only by scripts treated like served identity?",
-          "answer": "No. The report rates script-only identity medium, with a separate explanation for absence. Served JSON-LD and microdata are also recognised.",
+          "answer": "No. The report rates script-only identity medium, with a separate explanation for absence. Served JSON-LD and microdata are also recognized.",
           "fact": {
             "field": "reports",
             "text": "script-only identity medium",
@@ -64720,7 +64720,7 @@
       "why": "Structured declarations should follow the content the reader can actually use. Counting locally answered questions protects that relationship and keeps an index of links from being described as a complete answer page.",
       "guide": "/how-to/fix-structured-data-errors/",
       "condition": {
-        "text": "Pages already declaring FAQPage are excluded. A remaining page needs at least 3 headings recognised as questions. Heading text and linked destinations are checked. A question that sends readers elsewhere may be navigation. Review the local answer before adding markup. The count does not verify facts or promise a search display feature. For example, 3 accepted question headings can qualify a page that has no FAQPage declaration.",
+        "text": "Pages already declaring FAQPage are excluded. A remaining page needs at least 3 headings recognized as questions. Heading text and linked destinations are checked. A question that sends readers elsewhere may be navigation. Review the local answer before adding markup. The count does not verify facts or promise a search display feature. For example, 3 accepted question headings can qualify a page that has no FAQPage declaration.",
         "source": {
           "file": "backend/seo_engine/checks/structured.py",
           "function": "opportunities",
@@ -64768,7 +64768,7 @@
       "faq": [
         {
           "question": "How many question headings suggest an FAQ markup opportunity?",
-          "answer": "At least 3 headings must be recognised as questions. Their answers should already belong to the page before markup is added.",
+          "answer": "At least 3 headings must be recognized as questions. Their answers should already belong to the page before markup is added.",
           "fact": {
             "field": "condition",
             "text": "3 headings",
@@ -65163,7 +65163,7 @@
         }
       },
       "pages": {
-        "text": "The check reads price declarations, page text and saved browser output. It recognises different punctuation in amounts. You still need to confirm the currency, billing period and offer. It performs no currency conversion.",
+        "text": "The check reads price declarations, page text and saved browser output. It recognizes different punctuation in amounts. You still need to confirm the currency, billing period and offer. It performs no currency conversion.",
         "source": {
           "file": "backend/seo_engine/checks/structured.py",
           "function": "price_not_visible",
@@ -65502,7 +65502,7 @@
             "severity": "Severity.NOTICE",
             "title": "f'Missing {len(missing_basics)} baseline security header{plural_s(len(missing_basics))}'",
             "detail": "f\"Not set: {', '.join(missing_basics)}. These are low-risk to add and are checked by most security scorecards.\"",
-            "fix": "'Add them at the web server or CDN. If your host cannot send headers (GitHub Pages cannot), then Referrer-Policy can be set in the page itself with a meta tag, which browsers honour. There is no meta equivalent for X-Content-Type-Options, so on such a host that one cannot be set at all and is not worth chasing.'",
+            "fix": "'Add them at the web server or CDN. If your host cannot send headers (GitHub Pages cannot), then Referrer-Policy can be set in the page itself with a meta tag, which browsers honor. There is no meta equivalent for X-Content-Type-Options, so on such a host that one cannot be set at all and is not worth chasing.'",
             "urls": "[ctx.site.final_origin or ctx.site.origin]",
             "count": "len(missing_basics)",
             "source": {
@@ -65517,7 +65517,7 @@
             "severity": "Severity.LOW",
             "title": "'No HSTS header'",
             "detail": "'Strict-Transport-Security tells browsers to use HTTPS for this site from now on, closing the window where a first visit over http:// could be intercepted.'",
-            "fix": "'Add the header at your web server or CDN: start with a short max-age, confirm nothing breaks, then raise it. If your host cannot send headers (GitHub Pages cannot), HSTS cannot be set at all. Unlike Referrer-Policy there is no meta tag browsers honour for it, so on such a host this one waits until you move somewhere that can send it.'",
+            "fix": "'Add the header at your web server or CDN: start with a short max-age, confirm nothing breaks, then raise it. If your host cannot send headers (GitHub Pages cannot), HSTS cannot be set at all. Unlike Referrer-Policy there is no meta tag browsers honor for it, so on such a host this one waits until you move somewhere that can send it.'",
             "urls": "[ctx.site.final_origin or ctx.site.origin]",
             "source": {
               "file": "backend/seo_engine/checks/security.py",
@@ -65549,8 +65549,8 @@
         "scope": "shared UI only, not check thresholds"
       },
       "question": "Does your secure site send baseline headers?",
-      "answer": "It checks selected response headers and recognises some equivalent protections.",
-      "why": "Equivalent protections can live in different places. Recognising a browser-enforced suffix or an HTML referrer declaration avoids asking for a duplicate solely because a particular response-header key was absent.",
+      "answer": "It checks selected response headers and recognizes some equivalent protections.",
+      "why": "Equivalent protections can live in different places. Recognizing a browser-enforced suffix or an HTML referrer declaration avoids asking for a duplicate solely because a particular response-header key was absent.",
       "guide": "/how-to/fix-missing-security-headers/",
       "condition": {
         "text": "The check runs on HTTPS sites. Missing strict-transport-security produces a low finding unless the final host's suffix is in the source's preload list, in which case the code reports a pass for that case. It also checks x-content-type-options and referrer-policy. A nonempty meta referrer declaration in the first 25 successful pages can satisfy the referrer-policy presence test. Missing baseline headers produce a notice. For example, a nonempty meta referrer value in the first 25 successful pages can satisfy that header-presence test.",
@@ -65562,7 +65562,7 @@
         }
       },
       "pages": {
-        "text": "The check reads saved security headers, the final host and sampled meta declarations. It checks presence and recognised alternatives. Review each value to see whether the policy suits the site.",
+        "text": "The check reads saved security headers, the final host and sampled meta declarations. It checks presence and recognized alternatives. Review each value to see whether the policy suits the site.",
         "source": {
           "file": "backend/seo_engine/checks/security.py",
           "function": "headers",
@@ -65571,7 +65571,7 @@
         }
       },
       "reports": {
-        "text": "HSTS absence is low, recognised suffix coverage a pass and missing baseline headers a notice. The report is a focused configuration check, not a complete security assessment of the application.",
+        "text": "HSTS absence is low, recognized suffix coverage a pass and missing baseline headers a notice. The report is a focused configuration check, not a complete security assessment of the application.",
         "source": {
           "file": "backend/seo_engine/checks/security.py",
           "function": "headers",
@@ -65590,7 +65590,7 @@
       },
       "guide_title": "How to fix missing security headers",
       "review": {
-        "text": "Inspect header values after confirming their presence. A key can exist while applying an unsuitable policy, and a shared proxy can supply values independently of the page template. Keep the recognised equivalent cases in view before adding duplicates. Review representative responses after configuration changes and check the hosts covered by a transport policy, rather than assuming that a presence-only result completes a broader application security review.",
+        "text": "Inspect header values after confirming their presence. A key can exist while applying an unsuitable policy, and a shared proxy can supply values independently of the page template. Keep the recognized equivalent cases in view before adding duplicates. Review representative responses after configuration changes and check the hosts covered by a transport policy, rather than assuming that a presence-only result completes a broader application security review.",
         "source": {
           "file": "backend/seo_engine/checks/security.py",
           "function": "headers",
@@ -67965,7 +67965,7 @@
         }
       },
       "fix": {
-        "text": "Review the intended preview style and add an appropriate card-type declaration where missing. Keep its title, description and image consistent with the page. Inspect existing fields before inserting duplicates through another plugin or template. Test the source output and any platform preview separately, recognising that external caches can preserve earlier metadata.",
+        "text": "Review the intended preview style and add an appropriate card-type declaration where missing. Keep its title, description and image consistent with the page. Inspect existing fields before inserting duplicates through another plugin or template. Test the source output and any platform preview separately, recognizing that external caches can preserve earlier metadata.",
         "source": {
           "file": "backend/seo_engine/checks/social.py",
           "function": "twitter_card",

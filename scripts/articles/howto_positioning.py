@@ -93,12 +93,12 @@ time it can be caught cheaply is as each page goes up.</p>
 
 <p>Whether the sentence you settled on is <em>correct</em>. An audit can see that your pages
 share vocabulary, or that they do not. It cannot tell you that you have positioned the business
-well, or that the thing you repeat is the thing worth repeating. Those are judgements about a
+well, or that the thing you repeat is the thing worth repeating. Those are judgments about a
 company, and no crawler has an opinion on them.</p>
 
 <p>It is also a measurement with a floor: a site with only a handful of descriptions has not
 said enough for the question to mean anything, and a site covering many subjects spreads its
-terms out legitimately. A check worth trusting here sets its bar at a recognisable thread rather
+terms out legitimately. A check worth trusting here sets its bar at a recognizable thread rather
 than a majority, and the one behind this page was loosened after being unfair to a real site,
 which is the correct direction for a test to move when it disagrees with reality.</p>
 
@@ -131,7 +131,7 @@ which is the correct direction for a test to move when it disagrees with reality
              "worse. There is no moment where somebody does the wrong thing."),
             ("Can a tool tell me whether my positioning is any good?",
              "No. It can see whether your pages share vocabulary. Whether the sentence you "
-             "settled on is the right one is a judgement about a company, and no crawler has "
+             "settled on is the right one is a judgment about a company, and no crawler has "
              "an opinion on it."),
         ],
     )

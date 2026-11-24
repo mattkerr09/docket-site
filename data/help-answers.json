@@ -24,20 +24,20 @@
     "id": "platforms",
     "stage": "Before you buy",
     "question": "Will it run on my computer?",
-    "answer": "The desktop app runs on {PLATFORMS}. You need an internet connection to the site you audit and to the payment provider for licence activation and checks.",
+    "answer": "The desktop app runs on {PLATFORMS}. You need an internet connection to the site you audit and to the payment provider for license activation and checks.",
     "source": {
       "source_path": "/download/",
-      "claim": ["{MACOS} or later, {MAC_HW}", "64-bit Windows", "An internet connection to the site you are auditing, and to our payment provider when the licence is activated and re-checked."]
+      "claim": ["{MACOS} or later, {MAC_HW}", "64-bit Windows", "An internet connection to the site you are auditing, and to our payment provider when the license is activated and re-checked."]
     }
   },
   {
-    "id": "licence",
+    "id": "license",
     "stage": "Before you buy",
-    "question": "How many computers does a licence cover?",
-    "answer": "One licence covers {LICENCE_COVERS}. Activating a computer uses a place on that licence. Deactivate one to move it to another computer.",
+    "question": "How many computers does a license cover?",
+    "answer": "One license covers {LICENCE_COVERS}. Activating a computer uses a place on that license. Deactivate one to move it to another computer.",
     "source": {
       "source_path": "/legal/terms/",
-      "claim": ["One licence covers {LICENCE_COVERS}.", "Activating Docket on a computer uses one of them; deactivate one to move it to another."]
+      "claim": ["One license covers {LICENCE_COVERS}.", "Activating Docket on a computer uses one of them; deactivate one to move it to another."]
     }
   },
   {
@@ -104,28 +104,28 @@
     "id": "windows",
     "stage": "After you install",
     "question": "Where do I get the Windows app?",
-    "answer": "The download page links to the Windows installer. Docket is also in the Microsoft Store{STORE_NOTE}, free to download, with the licence bought in the app.",
+    "answer": "The download page links to the Windows installer. Docket is also in the Microsoft Store{STORE_NOTE}, free to download, with the license bought in the app.",
     "source": {
       "source_path": "/download/",
-      "claim": ["On Windows, the Windows installer", "On Windows, Docket is also in the Microsoft Store{STORE_NOTE}: free to download, with the licence bought in the app."]
+      "claim": ["On Windows, the Windows installer", "On Windows, Docket is also in the Microsoft Store{STORE_NOTE}: free to download, with the license bought in the app."]
     }
   },
   {
     "id": "activate",
     "stage": "After you install",
     "question": "Where is my key, and how do I activate?",
-    "answer": "Your licence key arrives by email with your receipt. Paste the key into the field the app shows, then run your audit.",
+    "answer": "Your license key arrives by email with your receipt. Paste the key into the field the app shows, then run your audit.",
     "help_answer": "Use the key sent with your purchase receipt. Enter it in the app's key field to unlock the full audit.",
     "source": {
       "source_path": "/download/",
-      "claim": ["The licence key arrives with your receipt.", "Paste the key into the field the app shows, and run your first audit."]
+      "claim": ["The license key arrives with your receipt.", "Paste the key into the field the app shows, and run your first audit."]
     }
   },
   {
     "id": "lost-computer",
     "stage": "After you install",
     "question": "What if my computer dies before I deactivate it?",
-    "answer": "Email {SUPPORT_EMAIL} if a Mac or PC is lost or dies before you can deactivate it. Support can release that place on your licence.",
+    "answer": "Email {SUPPORT_EMAIL} if a Mac or PC is lost or dies before you can deactivate it. Support can release that place on your license.",
     "source": {
       "source_path": "/legal/terms/",
       "claim": ["If a Mac or PC is lost or dies before you deactivate it, email {SUPPORT_EMAIL} and we release the seat."]
@@ -185,7 +185,7 @@
     "id": "private-support",
     "stage": "After you install",
     "question": "Where do I ask about my purchase?",
-    "answer": "Email {SUPPORT_EMAIL} about a licence, refund or payment, or reply to your receipt. Keep these requests private because they carry your name and order reference.",
+    "answer": "Email {SUPPORT_EMAIL} about a license, refund or payment, or reply to your receipt. Keep these requests private because they carry your name and order reference.",
     "source": {
       "source_path": "/contact/",
       "claim": ["Email {SUPPORT_EMAIL}, or reply to your receipt.", "These carry an order reference and a name, so never a public issue"]

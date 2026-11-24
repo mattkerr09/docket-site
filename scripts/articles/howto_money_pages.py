@@ -7,7 +7,7 @@ matters more than the feature: the lift orders findings WITHIN a severity band
 and is deliberately too small to cross one.
 
 Complements /learn/priority-model/, which is about the formula. This is about
-which pages the formula should favour, and why knowing that is the owner's job
+which pages the formula should favor, and why knowing that is the owner's job
 rather than the tool's.
 
 No numeric literals. The multiplier lives in the engine and is published, with
@@ -89,7 +89,7 @@ email to find out what something costs loses the ones who will not.</li>
 
 <p>It does not tell you which pages earn. No crawler can see your revenue, and any tool that
 claims to rank by business value without being told what your business is has guessed. The
-weighting recognises the shape of a commercial page (a path like <code>/pricing</code> or
+weighting recognizes the shape of a commercial page (a path like <code>/pricing</code> or
 <code>/contact</code>), which covers the common case and misses a site that names things
 differently. That is a floor, not a census: it can miss a money page, and it will not promote
 one that is not.</p>
@@ -122,7 +122,7 @@ one that is not.</p>
              "whether the contact route actually works, whether it states the price, and "
              "whether it loads on your customers' connections rather than yours."),
             ("Can a tool work out which pages earn on its own?",
-             "Not really. It can recognise the shape of a commercial page from its path, which "
+             "Not really. It can recognize the shape of a commercial page from its path, which "
              "covers the common case and misses sites that name things differently. Keep your "
              "own list. It is the information you have and the tool does not."),
         ],

@@ -34,7 +34,7 @@ Keep content analysis separate from a crawl of the whole site.</p>
 Read those requirements before changing a live setup. An outside check may fit when you cannot add a plugin.</p>
 <div class="callout" id="check-engine"><h2>Check Engine: an outside site audit</h2>
 <p>We make Check Engine. It audits public pages from your Mac or Windows PC, whether the site uses WordPress or another system.
-You do not need to add a plugin to the site. Its free result shows a score, every problem by name, worst first, and the main problem in full with its fix; the full plan and report exports need a licence.</p>
+You do not need to add a plugin to the site. Its free result shows a score, every problem by name, worst first, and the main problem in full with its fix; the full plan and report exports need a license.</p>
 <p>It does not sit beside your post while you write. Use a plugin's content analysis if that is where you need help.
 For public-page repairs across a site, try the desktop audit on a small set of pages you know.</p>
 {buy_block('wordpress-compared', anchor=False)}</div>

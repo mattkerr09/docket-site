@@ -39,7 +39,7 @@ def google_source(label: str = "Google Links report", url: str = LINKS) -> str:
 def backlink_audit() -> Path:
     body = f"""
 <p id="measured-answer">To do a backlink audit, list who links to your site, check the links
-you do not recognise, and leave most of them alone.
+you do not recognize, and leave most of them alone.
 Start with {source_link("Google Search Console's Links report", LINKS)}, read {EVIDENCE['read']},
 which shows a sample with up to {EVIDENCE['table_rows']:,} rows per table.
 Disavow only in the narrow case in {source_link("Google's disavow guide", DISAVOW)}: many spammy,
@@ -55,9 +55,9 @@ the date. Treat it as a sample, not a complete list of backlinks. {google_source
 <li><strong>Sort by linking site.</strong> In your saved list, group or sort the rows by the
 site linking to you. Our method uses Google's linking-site view so you can review each
 source together. {google_source()}</li>
-<li><strong>Check the sites you do not recognise.</strong> Open the linking pages where
+<li><strong>Check the sites you do not recognize.</strong> Open the linking pages where
 available and read the links in context. An unfamiliar name alone is not a reason to remove
-a link. Google suggests checking whether you recognise your top linking sites.
+a link. Google suggests checking whether you recognize your top linking sites.
 {google_source()}</li>
 <li><strong>Read the link text.</strong> Go to <strong>Links report &gt; External links &gt;
 Top linking text</strong>. Look at the words used to link to you alongside the sites you
@@ -145,7 +145,7 @@ Google warns that incorrect use can harm your site's performance in search.
 Try to get the links removed first. {google_source("Google disavow guide", DISAVOW)}</p>
 <p>Google defines link spam by the aim of manipulating rankings. Its examples include buying
 or selling links for rankings and excessive link exchanges. That is a more useful test than
-whether you recognise a domain name. {google_source("Google spam policies", SPAM)}</p>
+whether you recognize a domain name. {google_source("Google spam policies", SPAM)}</p>
 
 <h2>What Check Engine does and does not do here</h2>
 <p>Check Engine does not audit backlinks. It reads the public graph for referring-domain
@@ -182,7 +182,7 @@ equity</a> for how internal links connect the pages that receive backlinks.</p>
         faq=[
             ("Which Search Console view should I open first for a backlink audit?",
              "Open Links, then External links, then Top linking sites for your own verified "
-             "site. Export the sample and review the linking sites you do not recognise. "
+             "site. Export the sample and review the linking sites you do not recognize. "
              + google_source()),
             ("Does a missing open-graph result mean my small site has no backlinks?",
              f"No. In our run on {EVIDENCE['read']}, {EVIDENCE['own_found'].lower()} of our own "

@@ -4,7 +4,7 @@
 A gap analysis of every capability in the app against every page here found two
 whole lanes with no coverage at all. This is the larger one: six checks that ran
 on every audit since the lane was written, described nowhere except as six rows
-in the catalogue table.
+in the catalog table.
 
 **Every check name and the count come from `data/checks.csv`**, which is
 exported from the shipped engine. Typing "six checks" here would put the number

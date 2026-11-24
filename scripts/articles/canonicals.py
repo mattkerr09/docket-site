@@ -2,11 +2,11 @@
 """Canonical tags: what rel=canonical does, and how it is usually got wrong.
 
 Canonicals attract more stale folklore than any other piece of head markup:
-advice written against 2011 behaviour is still repeated as current, and the
+advice written against 2011 behavior is still repeated as current, and the
 single most consequential fact (that Google treats the tag as a hint and
 overrides it routinely) is the one most often left out.
 
-So every claim on this page about Google's actual behaviour is read from
+So every claim on this page about Google's actual behavior is read from
 Google's own documentation on a stated date and carries a link, in the pattern
 comparisons.py uses for claims about competitors. A page correcting folklore
 that asks to be taken on trust is just more folklore.
@@ -132,7 +132,7 @@ as letting it merge the information it holds for individual URLs (links to them 
 them) into a single preferred URL. A link earned by <code>?utm_source=newsletter</code>
 can end up counted towards the clean URL instead of stranded on a variant. Crawling works
 the same way: the canonical is crawled most regularly and the duplicates less often, which
-on a large catalogue decides whether new products are found this week or next month.</p>
+on a large catalog decides whether new products are found this week or next month.</p>
 
 <p>What it is not is a redirect. Both URLs still resolve, both still return 200, and a
 visitor who lands on the duplicate stays on the duplicate. The tag operates on indexing

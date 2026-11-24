@@ -28,7 +28,7 @@ those fired, not at the registered name.
 an HTTP *status* can be classified, and `CrawlResult.external_status` stores an
 integer per URL and nothing else. A request that never completed is recorded as
 zero and counted as broken, including the host that deliberately closed the
-connection, which `fetcher.is_connection_refusal` exists to recognise and which
+connection, which `fetcher.is_connection_refusal` exists to recognize and which
 the checks over the site's OWN pages do treat as a refusal. That asymmetry is
 stated on the page rather than smoothed over.
 
@@ -132,7 +132,7 @@ moved, link to its new home."</em></p>
 
 <h2>A refusal is not a defect</h2>
 
-<p>Stated flatly, because it is the centre of this page: <strong>a site that refuses an
+<p>Stated flatly, because it is the center of this page: <strong>a site that refuses an
 automated request is not a dead site.</strong> A status code in the client-error range
 describes what happened to <em>this request</em>. It is not a property of the resource.</p>
 

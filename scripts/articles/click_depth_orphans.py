@@ -186,7 +186,7 @@ would have reported. That list is precisely what the crawl cannot support, and p
 would hand you a number to act on while claiming not to. What it quotes instead is how many
 URLs were never fetched.</p>
 
-<p>This behaviour was bought with a wrong answer. Measured on a London gelateria on {G_DATE},
+<p>This behavior was bought with a wrong answer. Measured on a London gelateria on {G_DATE},
 at a cap of {G_CRAWLED} pages: {G_ORPHANS} of those pages were reported as orphans, while the
 crawl's own log recorded {G_SKIPPED} further URLs discovered and never fetched. Roughly
 two-fifths of the link graph had not been looked at, and the pages that would have carried the
@@ -220,7 +220,7 @@ convention on both flags.</p>
 
 <h2>What the LOW severity is telling you</h2>
 
-<p>Deep pages are reported at LOW, below orphans at MEDIUM, and that ordering is a judgement
+<p>Deep pages are reported at LOW, below orphans at MEDIUM, and that ordering is a judgment
 rather than a measurement. The finding's detail says buried pages "get crawled less often and
 are read as less important", and that "anything commercially valuable should be within three
 clicks". No citation is attached to that finding, unlike others in the same file which carry a

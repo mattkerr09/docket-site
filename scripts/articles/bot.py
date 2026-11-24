@@ -5,7 +5,7 @@ Exists because the crawler's user agent pointed at `docket.audit/bot`, and
 and followed the link found nothing. The user agent now points here (app
 commit that changed `fetcher.USER_AGENT`, 2026-09-23).
 
-⚠️ EVERY CLAIM HERE IS THE ENGINE'S BEHAVIOUR, READ FROM ITS SOURCE, and every
+⚠️ EVERY CLAIM HERE IS THE ENGINE'S BEHAVIOR, READ FROM ITS SOURCE, and every
 figure comes from `data/limits.json`, which `collect_limits.py` reads from
 `CrawlConfig` and `Crawler` — nothing is typed. In particular:
 
@@ -77,7 +77,7 @@ only to the site being audited. An offline audit (<code>docket audit --offline</
 seconds between requests to your site from each of them.</li>
 <li>If your robots.txt sets a <code>Crawl-delay</code>, Docket waits that long instead, up to
 {lim["robots_delay_cap_seconds"]} seconds between requests.</li>
-<li>If your server answers 429 or 503, it slows down, and honours a <code>Retry-After</code>
+<li>If your server answers 429 or 503, it slows down, and honors a <code>Retry-After</code>
 header. If refusals keep coming, it stops and says so in the report.</li>
 <li>An audit reads {lim["ui_default_pages"]} pages by default, and stops crawling new pages after
 {lim["wall_clock_minutes"]} minutes whatever it has reached.</li>

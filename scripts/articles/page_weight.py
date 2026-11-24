@@ -188,7 +188,7 @@ here.</p>
 <p>The KB in both is decimal: a thousand bytes, not the {BINARY_KB} a lot of tools mean by the
 same two letters. Docket publishes every measured size through one divisor, which exists because
 two findings once described the same page in two units inside the same report, each correct in
-its own file and disagreeing with its neighbour. If you convert Docket's KB yourself, divide by
+its own file and disagreeing with its neighbor. If you convert Docket's KB yourself, divide by
 a thousand and you will land where it did.</p>
 
 <h2>When the number is a floor and not a size</h2>
@@ -295,7 +295,7 @@ cached across pages and the same bytes are paid for again on every navigation. M
 linked files removes them from the document entirely.</li>
 <li><strong>Base64 images inlined into the markup.</strong> An encoded image is larger than the
 file it came from, and it lands in the one budget that counts here.</li>
-<li><strong>A whole listing rendered into one page.</strong> An entire catalogue, or navigation
+<li><strong>A whole listing rendered into one page.</strong> An entire catalog, or navigation
 that prints thousands of links before the content starts. The fix is pagination, and it usually
 helps more than the byte count suggests.</li>
 </ol>

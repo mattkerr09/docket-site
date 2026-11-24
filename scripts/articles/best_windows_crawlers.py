@@ -31,11 +31,11 @@ def _rows():
     sf = COMPETITORS['screaming-frog']
     rows = [
         ('Check Engine SEO', 'Windows (64-bit) and Mac', None,
-         'A full audit with no key: the score, the problem count for each area and the main problem with its fix. The full plan and report exports need a licence.',
+         'A full audit with no key: the score, the problem count for each area and the main problem with its fix. The full plan and report exports need a license.',
          'It has no custom extraction and no team accounts. Scheduled re-audits run only while the app is open and the computer is awake.',
          (('Check Engine pricing', '/pricing/'),), READ_NEW),
         ('Screaming Frog SEO Spider', 'Windows, macOS and Linux', f'${sf["annual_low"]} a year per user.',
-         'Free to download with no sign up; crawls up to 500 URLs in one crawl. A licence removes that limit.',
+         'Free to download with no sign up; crawls up to 500 URLs in one crawl. A license removes that limit.',
          'The page says it identifies over 300 SEO issues. It is the reference crawler for raw crawl data.',
          (('SEO Spider', 'https://www.screamingfrog.co.uk/seo-spider/'),), READ_NEW),
         ('Sitebulb', 'Windows 10 or 11 and macOS Sonoma or later', 'Lite $18 a month with 10,000 URLs per audit; Pro $42 a month with 500,000 URLs per audit.',
@@ -110,14 +110,14 @@ These are stated facts from those pages; we ran none of the other seven apps, so
 <a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a>.</p>
 <h2>Choosing for a Windows machine</h2>
 <p>Start with what the free version lets you finish. A crawl cap that stops before the end of your site leaves pages unchecked, so write down the size of the site first.
-Then check how the app is sold: a yearly licence or a monthly plan renews, while a one-time price does not, but says nothing about how long updates last.</p>
+Then check how the app is sold: a yearly license or a monthly plan renews, while a one-time price does not, but says nothing about how long updates last.</p>
 <p>If the same team also uses a Mac, look at the Where it runs column: several of these apps run on both. Sitebulb publishes a memory minimum and a recommendation in its system requirements;
 read them before you start a large audit. For crawl-limit and price comparisons across Mac, Windows and cloud tools, see
 <a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives for Mac and Windows</a>, and for tools sold once,
 <a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a>.</p>
 <div class="callout" id="check-engine"><h2>Check Engine: Windows and Mac, sold once</h2>
 <p>Check Engine runs {N_CHECKS} checks and orders repairs by impact and effort. It is {PRICE_COMPACT}, one payment and no subscription, with a {REFUND_DAYS}-day refund and no conditions.
-The free version shows a score, every problem by name, worst first, and the main problem in full with its fix; the full plan and report exports need a licence.</p>
+The free version shows a score, every problem by name, worst first, and the main problem in full with its fix; the full plan and report exports need a license.</p>
 {buy_block('best-windows-crawlers', try_app='best-windows-crawlers-try-free', anchor=False)}</div>
 '''
     return render(

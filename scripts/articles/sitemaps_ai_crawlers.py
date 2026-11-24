@@ -2,7 +2,7 @@
 """Do AI crawlers read sitemaps?
 
 ⚠️ WHY THIS PAGE EXISTS AND WHAT IT MUST NOT BECOME. The spine is a fact about
-the FILE FORMAT, not about crawler behaviour: a `Sitemap:` line is a non-group
+the FILE FORMAT, not about crawler behavior: a `Sitemap:` line is a non-group
 record (RFC 9309 §2.2.4, read at the source on 2026-10-19), so it sits outside
 the `User-agent` group mechanism and there is no such thing as a per-crawler
 sitemap. The measurement shows how many sites are in a position where that
@@ -112,7 +112,7 @@ needs your server logs, not somebody else's robots.txt.</p>
 <code>Sitemap:</code> line is a non-group record. It sits outside the <code>User-agent</code>
 grouping altogether, so there is no per-crawler sitemap and no way to offer one to a search engine
 while withholding it from an AI crawler in the same file.</p>
-<p><strong>Publishing one is close to background behaviour.</strong> {sm_pct}% of the
+<p><strong>Publishing one is close to background behavior.</strong> {sm_pct}% of the
 {readable:,} readable robots.txt files in our {SURVEYED_HUMAN} survey carry a
 <code>Sitemap:</code> line. Among the {blk_any:,} sites that block at least one of the
 {n_crawlers} AI crawlers we track, {blk_any_pct}% still do: slightly <em>fewer</em>, not more.</p>
@@ -179,7 +179,7 @@ a little wider than these two percentages show. Both of those observations make 
 interesting, which is why they are here.</p>
 
 <p>The honest reading is duller and more useful than a gotcha. Publishing a sitemap is near-universal
-background behaviour, and deciding to block an AI crawler barely moves it. That is the finding. A
+background behavior, and deciding to block an AI crawler barely moves it. That is the finding. A
 <code>Sitemap:</code> line is typically written once, by whoever set the site up or by whatever
 generated the file, and it is never revisited. A per-crawler <code>Disallow</code> block is written
 later, by somebody thinking hard about one specific question, who does not scroll up. The file ends
@@ -240,7 +240,7 @@ re-survey, and {SPOTCHECK_FILES} files cannot confirm {readable:,}.</p>
 {attempted:,} sites attempted, and a site whose robots.txt we could not read contributes to neither
 the numerator nor the denominator. "Blocking" means the file expresses a denial for that token:
 the same definition, and the same {n_crawlers} tokens, used across our directives work. No figure on
-this page describes a crawler's behaviour.</p>
+this page describes a crawler's behavior.</p>
 
 <p>Related, and deliberately not repeated here: the tokens that parse but match nothing are counted
 in <a href="/index/ai-directives/">the AI directives index</a>. Which crawler does what, and how to
@@ -286,7 +286,7 @@ visibility</a>.</p>
              f"{blk_any_sm:,} publish a Sitemap: line ({blk_any_pct}%), against {sm_pct}% across all "
              f"{readable:,} readable files. Among the {blk_cit:,} blocking a citation crawler "
              f"specifically it is {blk_cit_pct}%. There is no gotcha in those numbers: publishing a "
-             f"sitemap is background behaviour that blocking barely moves."),
+             f"sitemap is background behavior that blocking barely moves."),
             ("Is a Sitemap: line a leak if I block a crawler?",
              f"No. If the same file carries Disallow: / for that crawler, a compliant crawler does "
              f"not request your sitemap URL either, because it sits under the same disallowed path. "

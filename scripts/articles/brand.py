@@ -33,7 +33,7 @@ we measured, the machine-readable version of "this is us" was simply missing.</p
 
 <h2>The finding that is not a matter of taste</h2>
 
-<p>Most brand questions are judgement calls. This one is not: either your
+<p>Most brand questions are judgment calls. This one is not: either your
 <code>Organization</code> schema declares your social profiles in <code>sameAs</code> or it
 does not.</p>
 
@@ -70,8 +70,8 @@ its Open Graph tags entirely has no <code>og:site_name</code> to be consistent w
 <a href="/how-to/fix-missing-open-graph-tags/">a different fix</a>.</li>
 <li><strong>Logo</strong>: whether the logo's alt text names the company.
 {F.brand_logo_unnamed()} of the sites we measured had a logo whose alt text did not.</li>
-<li><strong>Typography and colour</strong>: how many typefaces the pages ship, and which
-colours in your CSS are indistinguishable from each other.</li>
+<li><strong>Typography and color</strong>: how many typefaces the pages ship, and which
+colors in your CSS are indistinguishable from each other.</li>
 <li><strong>Positioning</strong>: whether the pages make a consistent claim about what the
 company does, or a different one each time.</li>
 <li><strong>Voice</strong>: whether the reading level and sentence length hold steady across
@@ -82,38 +82,38 @@ the site or lurch between pages written years apart.</li>
 <p>The area is weighted lightly in the score on purpose. An inconsistent wordmark is a real
 problem and it is not a <code>noindex</code>; it should never dominate a grade.</p>
 
-<h2>Two colours nobody can tell apart</h2>
+<h2>Two colors nobody can tell apart</h2>
 
 <p>Docket fetches the stylesheets your pages link, deduplicated across the crawl, and counts
-the typefaces and colours they actually declare. The median site in this sample ships
+the typefaces and colors they actually declare. The median site in this sample ships
 {F.brand_median_typefaces():.0f} typefaces; the widest ships {F.brand_max_typefaces()}.</p>
 
-<p>What it reports about colour is not palette size. It used to be (anything over 24 distinct
+<p>What it reports about color is not palette size. It used to be (anything over 24 distinct
 values), and that rule died the moment Docket could see real stylesheets, because one very
 well-run site came back with 485. Every shade ramp, every semantic token, every dark-mode
-pair. The old finding claimed a wide palette meant colours were being written as literals
+pair. The old finding claimed a wide palette meant colors were being written as literals
 instead of referenced from a shared set, and the data says the reverse: a centralised design
 system declares <em>more</em> values precisely because it is centralised.</p>
 
 <p>So the count is gone rather than re-tuned, because raising a threshold until the false
 positives stop is fitting the rule to the sample. What Docket reports instead is groups of
-colours no visitor could tell apart, defined separately: <code>#005fcc</code> and
+colors no visitor could tell apart, defined separately: <code>#005fcc</code> and
 <code>#0066cc</code> in the same stylesheet. That is what drift actually looks like: a value
 gets copied and nudged rather than referenced, and a year later the brand blue has four
 spellings. It does not care how big your palette is.
 {F.brand_with_drift()} of the {F.brand_drift_frame()} sites had at least one such group.</p>
 
 <p>Getting that right took two corrections worth repeating, because both produced confident
-nonsense first. Ignoring the alpha channel made every opacity variant of one colour look like
+nonsense first. Ignoring the alpha channel made every opacity variant of one color look like
 drift: <code>rgba(0,0,0,.1)</code> is a hairline and <code>rgba(0,0,0,.5)</code> is a scrim,
 and treating them as the same put 49 "near-identical pairs" on a 26-colour palette. And
-grouping colours by chaining (A is close to B, B to C) walked from a pale lavender to a grey
-one indistinguishable step at a time and called them one colour. Every member of a group now
+grouping colors by chaining (A is close to B, B to C) walked from a pale lavender to a grey
+one indistinguishable step at a time and called them one color. Every member of a group now
 has to be indistinguishable from every other member.</p>
 
 <h2>Where other tools are better than this</h2>
 
-<p>If typography and colour governance is the actual problem you have, a design-system tool
+<p>If typography and color governance is the actual problem you have, a design-system tool
 beats an SEO crawler at it and it is not close. Figma's published libraries, a token pipeline,
 or a linter running against your own stylesheets all read the source of truth rather than
 inferring it from shipped pages, and they catch a drifting value before it is deployed rather
@@ -173,13 +173,13 @@ broken for years because no tool was looking.</p>
             ("What is sameAs in schema markup?",
              "A property of Organization schema listing the other places on the web that are "
              "the same entity: your LinkedIn, Instagram, Wikipedia entry. It is how a search "
-             "engine knows those accounts and your website are one organisation, and it is an "
+             "engine knows those accounts and your website are one organization, and it is an "
              "input to knowledge panels. Linking a profile in your footer tells a human; "
              "sameAs tells the machine."),
             ("Do SEO tools check brand consistency?",
              "Crawlers generally do not. They answer whether a machine can read and index "
              "the page. Docket runs six brand checks as one of its areas. If typography and "
-             "colour governance is your real problem, though, a design-system tool reads your "
+             "color governance is your real problem, though, a design-system tool reads your "
              "tokens directly and will beat any crawler at it."),
             ("Why does my audit say typefaces were not measured?",
              "Docket fetches the stylesheets your pages link, so this is now uncommon. It "
@@ -187,12 +187,12 @@ broken for years because no tool was looking.</p>
              "which keeps stylesheet fetches to the site you audit and so skips styles served from "
              "an asset domain. The notice says which, and exists so a silent check is not "
              "mistaken for a clean one: it is a gap in the tool, not a finding about you."),
-            ("What is brand colour drift?",
-             "Two colours close enough that nobody could tell them apart, defined separately "
+            ("What is brand color drift?",
+             "Two colors close enough that nobody could tell them apart, defined separately "
              "in your CSS: #005fcc and #0066cc, say. It happens when a value is copied and "
              "nudged rather than referenced from a shared custom property, and it compounds. "
              "Palette size is not the issue: a design system legitimately defines hundreds of "
-             "values, and two of them being the same colour is still a mistake."),
+             "values, and two of them being the same color is still a mistake."),
         ],
     )
 

@@ -85,7 +85,7 @@ whether to keep it, improve it, merge it or remove it.</p>
 <h2>Where Check Engine fits</h2>
 <p>We make Check Engine. It runs {N_CHECKS} checks across {N_LANES} areas on your computer
 and ranks repairs by impact and effort. Its free version shows the score, every problem by name
-and the top problem in full with its fix. The full plan and report exports need a licence.</p>
+and the top problem in full with its fix. The full plan and report exports need a license.</p>
 <p>Use Ahrefs Free if its verified-site allowance covers the crawl you need. Consider a
 paid Ahrefs plan when its listed limits and included tools fit your work. Try Check Engine
 when you want a local fix plan for a public site. It has no backlink or keyword index, no
@@ -101,7 +101,7 @@ Check that you can find the reported problem and carry out its repair. After mak
 change, repeat the check on the same pages. Save the crawl settings with the result so you
 can explain a difference in coverage as well as a difference in findings.</p>
 <p>For a different crawl setup, see <a href="/vs/screaming-frog-alternative/">Check Engine vs Screaming Frog</a>.
-For Check Engine's licence and refund terms, read <a href="/pricing/">our pricing page</a>.</p>
+For Check Engine's license and refund terms, read <a href="/pricing/">our pricing page</a>.</p>
 <p>If you are weighing other tools too, these pages answer the questions buyers ask next:
 <a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives for Mac and Windows</a>,
 <a href="/vs/sitebulb-alternative/">the Sitebulb alternative comparison</a>,

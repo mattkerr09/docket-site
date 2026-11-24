@@ -150,7 +150,7 @@ in publishers and in whoever copied a block list from one.</p>
 
 <h2>Perplexity is blocked {gap}× more often than OpenAI's search crawler</h2>
 <p><code>PerplexityBot</code> was disallowed by {perplexity} sites. <code>OAI-SearchBot</code>
-was disallowed by {oai}. That gap is not a rounding artefact: {len(targeted)} sites block
+was disallowed by {oai}. That gap is not a rounding artifact: {len(targeted)} sites block
 Perplexity specifically while allowing OpenAI's search crawler through, which is a deliberate
 editorial position rather than a misconfiguration.</p>
 <p>These include large news and media sites.</p>
@@ -177,7 +177,7 @@ win by default. It is table stakes you can lose by accident.</p>
 <h3>{s['uses_content_signal']} sites use Content-signal</h3>
 <p><code>Content-signal</code> is a newer, Cloudflare-backed convention for stating intent
 declaratively. A large programming Q&amp;A site's file reads
-<code>Content-signal: search=no, ai-train=no</code>. No crawler is obliged to honour it. It is
+<code>Content-signal: search=no, ai-train=no</code>. No crawler is obliged to honor it. It is
 worth watching because it separates <em>what you permit</em> from <em>which user-agent
 happens to be asking</em>, which is exactly the distinction robots.txt handles badly.</p>
 
@@ -188,7 +188,7 @@ access negotiated commercially instead. It is a reminder that robots.txt describ
 not always practice.</p>
 
 <h2>Method</h2>
-<p>One <code>GET</code> to <code>https://&lt;host&gt;/robots.txt</code> per site, serialised
+<p>One <code>GET</code> to <code>https://&lt;host&gt;/robots.txt</code> per site, serialized
 with a delay: a smaller footprint than one person visiting the homepage. Rules were parsed
 with Docket's <a href="https://www.rfc-editor.org/rfc/rfc9309">RFC 9309</a> implementation, which does longest-match resolution, <code>*</code>
 wildcards and <code>$</code> anchors. A site counts as blocking a crawler when that crawler

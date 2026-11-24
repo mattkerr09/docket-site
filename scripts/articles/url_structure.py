@@ -109,7 +109,7 @@ use of session IDs in URLs and consider using cookies instead."</p>
 <p>Finding <code>index.url_uppercase</code>, at LOW. Any uppercase letter anywhere in the path
 fires it. Not the host, which is case-insensitive by definition; not the query string. Just the
 path. The stated reason is that a path is case-sensitive on most servers, so two casings of the
-same page can both be indexed, and the fix is to standardise on lowercase and redirect the
+same page can both be indexed, and the fix is to standardize on lowercase and redirect the
 mixed-case versions permanently.</p>
 
 <p>Sourced, again on {READ_ON}: "Like any other HTTP client following {STD}, Google

@@ -106,7 +106,7 @@ words:</p>
 
 <p>That left {na} blocking file on each page, down from {nb}, and Docket stopped reporting the
 page. Nothing visible changed, because the stylesheets I moved were not needed for the first
-screen. Whether a stylesheet is needed for the first screen is the one judgement here, and a
+screen. Whether a stylesheet is needed for the first screen is the one judgment here, and a
 crawler cannot make it for you.</p>
 
 <h2>What Docket counts, and what it cannot see</h2>

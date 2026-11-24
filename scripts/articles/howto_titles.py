@@ -2,12 +2,12 @@
 """How to find and fix duplicate title tags.
 
 The reason this page needed a VERIFIED block and the HTTPS how-to did not: that
-one is written from our own server's behaviour, which we could read directly.
+one is written from our own server's behavior, which we could read directly.
 This one is entirely about what *Google* does, and title-tag advice is the most
 folklore-heavy corner of SEO there is. "Keep it under 60 characters" is repeated
 everywhere and is not what Google's documentation says. A page whose argument is
 that the received wisdom is wrong cannot itself be received wisdom, so every
-statement about Google's behaviour below is read from a named source on a named
+statement about Google's behavior below is read from a named source on a named
 date and nothing else is stated as fact.
 
 Two claims deliberately did NOT make the page because they could not be sourced
@@ -66,7 +66,7 @@ VERIFIED: list[tuple[str, str]] = [
     ("Google confirmed in March 2026 that it is running a limited test of "
      "AI-generated headlines in web search results",
      "https://www.searchenginejournal.com/google-ai-headlines-in-search/570208/"),
-    ("Google's spam policies enumerate sixteen behaviours that can lower a ranking "
+    ("Google's spam policies enumerate sixteen behaviors that can lower a ranking "
      "or trigger a manual action, and duplicate or repeated titles is not one",
      "https://developers.google.com/search/docs/essentials/spam-policies"),
     ("Google says not to use the first page of a paginated sequence as the "
@@ -98,7 +98,7 @@ def _verified_note() -> str:
                       for what, url in VERIFIED_LATER)
     return (f'<p class="verified-note"><strong>Read {CHECKED_ON_HUMAN}.</strong> '
             f'Every statement above about how Google behaves was read from these '
-            f'pages on that date: {items}. Search behaviour moves and these will '
+            f'pages on that date: {items}. Search behavior moves and these will '
             f'age. Where a number here is contested, both numbers are on the page '
             f'with the reason they differ, rather than the one that argues better.'
             f'</p>'
@@ -110,7 +110,7 @@ def _verified_note() -> str:
 def duplicate_titles() -> Path:
     body = f"""
 <p class="lede">Duplicate title tags are a real problem, and most of the advice about them is
-wrong about why. They are not a penalty. Google's spam policies enumerate sixteen behaviours
+wrong about why. They are not a penalty. Google's spam policies enumerate sixteen behaviors
 that can cost a site its ranking, and a repeated title is not one of them. The damage is
 quieter than that. Google is left to guess which of several identical-looking pages answers a
 query, and you have given away the one line of the search result you get to write.</p>
@@ -328,7 +328,7 @@ number 304.</p>
              "Google's page on title links does not say what it does with a second title element, so the "
              "safe course is to emit one."),
             ("Do duplicate title tags cause a Google penalty?",
-             "No. Google's spam policies enumerate sixteen behaviours that can lower a "
+             "No. Google's spam policies enumerate sixteen behaviors that can lower a "
              "ranking or trigger a manual action, and duplicate or repeated titles is not "
              "among them. The real cost is that Google has to decide which of several "
              "near-identical pages answers a query and will sometimes pick the wrong one, "

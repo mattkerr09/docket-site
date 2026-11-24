@@ -24,7 +24,7 @@ import comparisons
 ROOT = Path(__file__).resolve().parent.parent
 KEY = "ai-assistants-mcp"
 SOURCES = ("https://www.screamingfrog.co.uk/seo-spider/pricing/", "https://sitebulb.com/pricing/")
-MCP_SENTENCE = "Check Engine's MCP server runs the free audit with no licence key."
+MCP_SENTENCE = "Check Engine's MCP server runs the free audit with no license key."
 RIVAL_SENTENCE = ("Screaming Frog lists its MCP Server as a paid feature, and Sitebulb lists MCP access "
                   "on its paid plans and offers a trial.")
 

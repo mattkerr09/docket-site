@@ -54,7 +54,7 @@ def check_site(site, opened):
     thanks = words((site / "thank-you/index.html").read_text())
     assert "needs it to show the full report and fix plan." in thanks
     terms = words((site / "legal/terms/index.html").read_text())
-    assert "the licence key that shows the full report and fix plan." in terms
+    assert "the license key that shows the full report and fix plan." in terms
     for route in ("download", "help", "faq"):
         text = words((site / route / "index.html").read_text())
         assert R.KEY_REPORT_INSTRUCTION in text, route

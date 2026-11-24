@@ -18,7 +18,7 @@ destructively:
 ⚠️ NO SITE IS NAMED: third-party gate.
 
 ⚠️ THE NARROWNESS IS DELIBERATE AND MUST BE STATED: a two-URL pair and several
-colour variants of one product both survive the filter, as does any large group
+color variants of one product both survive the filter, as does any large group
 whose shared body is substantial rather than placeholder-sized.
 
 ⚠️ NUMERALS: 301 is NOT in verify_numbers' status block: write "a permanent
@@ -45,7 +45,7 @@ undo by noticing.</strong></p>
 
 <h2>One: URL variants of the same page</h2>
 
-<p>A trailing slash and no trailing slash. A query string a filter added. A colour a customer can
+<p>A trailing slash and no trailing slash. A query string a filter added. A color a customer can
 still buy. These are genuinely one page reachable several ways, they compete with each other for
 one result, and consolidating them is what the finding exists for.</p>
 
@@ -99,7 +99,7 @@ handing out a placeholder. Nothing is duplicated; the tool simply was not shown 
 </ul>
 
 <p>The filter is deliberately narrow so the ordinary case survives it. A two-URL pair is untouched.
-Several colour variants of one product are untouched, because they sit in one section and carry
+Several color variants of one product are untouched, because they sit in one section and carry
 full bodies. So is any large group whose shared body is substantial rather than placeholder-sized:
 a real templated page with real content is a real duplicate-content problem.</p>
 
@@ -182,7 +182,7 @@ wrong &rarr;</a>.</p>
              "No. If every page in the group names one canonical, the site has already resolved "
              "it and one URL gets indexed. A group whose members declare different canonicals, "
              "or none, is the one that matters."),
-            ("Are product colour variants duplicate content?",
+            ("Are product color variants duplicate content?",
              "They can be, and they are the ordinary case the rule is built to keep. They sit in "
              "one section and carry full bodies, so they are treated as genuine variants rather "
              "than as a server problem."),

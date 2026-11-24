@@ -75,7 +75,7 @@ involved.</p>
 <p>A <code>noindex</code> travels in one of two places: a robots meta element in the HTML, or an
 <code>X-Robots-Tag</code> response header. Both arrive <em>inside a response</em>, after the server has sent the page.</p>
 
-<p>A search engine that honours the directive keeps the page out of its results. The tag cannot
+<p>A search engine that honors the directive keeps the page out of its results. The tag cannot
 prevent a crawler from receiving the text.</p>
 
 <p>The interaction runs the other way as well, and it is the reason the two controls should never be
@@ -92,7 +92,7 @@ removal instruction.</p>
 <thead><tr><th>Control</th><th>Stops indexing</th><th>Stops fetching</th><th>Who has to co-operate</th></tr></thead>
 <tbody>
 <tr><td><code>noindex</code> (meta robots or <code>X-Robots-Tag</code>)</td>
-<td><strong>Yes</strong>, in search engines that honour it</td>
+<td><strong>Yes</strong>, in search engines that honor it</td>
 <td><strong>No.</strong> The page is requested and served in full first</td>
 <td>The indexer, after it already holds your page</td></tr>
 <tr><td><code>Disallow</code> in robots.txt, per user-agent token</td>
@@ -106,7 +106,7 @@ removal instruction.</p>
 </tbody>
 </table>
 
-<p>Crawlers choose whether to honour robots.txt. Your server enforces a block.</p>
+<p>Crawlers choose whether to honor robots.txt. Your server enforces a block.</p>
 
 <h2>Which crawler you are refusing matters more than whether you refuse</h2>
 
@@ -146,7 +146,7 @@ sites refusing <code>OAI-SearchBot</code>, <strong>{both}</strong> refuse <code>
 (<strong>{overlap}%</strong>). Only <strong>{search_only}</strong> sites in the whole sample gave up
 search while still permitting training.</p>
 
-<p>An overlap that tight is not the residue of many separate judgements. It is the signature of a
+<p>An overlap that tight is not the residue of many separate judgments. It is the signature of a
 single blanket switch: somebody decided to refuse training, the control they reached for said "AI
 bots", and citation went out with it. Nearly nobody chose that trade, and the ones who did are a
 rounding error. Separating the decision per crawler is the whole of the fix, and it costs nothing but
@@ -154,7 +154,7 @@ attention.</p>
 
 <h2>The limit, stated plainly</h2>
 
-<p>robots.txt has no teeth. It is a published request that well-behaved crawlers choose to honour, and
+<p>robots.txt has no teeth. It is a published request that well-behaved crawlers choose to honor, and
 a crawler that ignores it faces nothing but its own operator's policy. Anything that must be refused
 rather than asked has to be refused at the server or the CDN, which is exactly why the edge figure
 above is the one worth acting on, and why a robots.txt audit on its own cannot tell you what your site

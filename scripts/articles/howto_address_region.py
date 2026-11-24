@@ -13,7 +13,7 @@ Promised on the how-to hub. Sourced from `local_seo.py`, registered checks
   * `_address_key` (~1102): the fix (appending chrome) created the next bug.
     Flattened text has no punctuation between regions, so the breadcrumb ran
     into the footer address and one address published identically on every page
-    was reported as thirty-one variations, with the advice to standardise on
+    was reported as thirty-one variations, with the advice to standardize on
     one format. THE FIX FOR THE BLINDNESS CREATED THE OVER-REACH.
   * `_looks_like_street_line` (~1090): "contains a digit anywhere" was not
     enough: a not-found breadcrumb reads "Home 404". The test is the FIRST
@@ -23,7 +23,7 @@ Promised on the how-to hub. Sourced from `local_seo.py`, registered checks
     report stated as fact that the business published none.
 
 ⚠️ NO SITE IS NAMED AND NO ADDRESS IS PRINTED: third-party gate plus
-verify_numbers. The union is "a membership organisation", the roofing company
+verify_numbers. The union is "a membership organization", the roofing company
 is "a roofing company", the fixture is "a test fixture".
 
 ⚠️ NOT A CONTRADICTION of /how-to/fix-sameas-that-claims-the-wrong-accounts/,
@@ -92,9 +92,9 @@ Nothing in flattened text marks where a breadcrumb stops and a building name sta
 component came back as the breadcrumb plus the building name, and because the breadcrumb differs
 on every page, so did the address.</p>
 
-<p>A membership organisation publishes exactly one address, identically, in the footer of every
+<p>A membership organization publishes exactly one address, identically, in the footer of every
 page. We told it that <strong>thirty-one address variations appeared across its site</strong>, and
-advised it to standardise on one exact format everywhere. It already had.</p>
+advised it to standardize on one exact format everywhere. It already had.</p>
 
 <h2>What fixed it, and what the fix cost</h2>
 

@@ -68,7 +68,7 @@ such as &ldquo;Street&rdquo; and &ldquo;St&rdquo;, or &ldquo;Suite 2&rdquo; and 
 <p>Both are left alone on a business with more than one place, or a page that links to its locations, because
 a number for each branch is correct. Docket also looks at where a number sits. A number in the page chrome,
 in the structured data, behind a <code>tel:</code> link or on a contact page is read as the site's own. A
-number quoted once in body copy, such as another organisation's helpline, is not counted against you when the
+number quoted once in body copy, such as another organization's helpline, is not counted against you when the
 site has said which numbers are its own.</p>
 
 <h2>The fix</h2>

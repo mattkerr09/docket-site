@@ -113,7 +113,7 @@ shapes point at different work. A handful of pages is consistent with links tagg
 every page is consistent with something in a template, and <strong>a template would be one fix
 rather than many</strong>.</p>
 <p><strong>We did not measure any consequence.</strong> This counts what the HTML emits. What an
-analytics tool then does with it is documented behaviour, not something this survey observed: the
+analytics tool then does with it is documented behavior, not something this survey observed: the
 mechanism is explained on <a href="/learn/marketing-tag-audit/">the marketing tag audit</a>.</p>
 </div>
 
@@ -246,7 +246,7 @@ question, and not one this survey measured: that is
 <a href="/learn/canonical-tags/">canonical tags</a>, and when the signals disagree,
 <a href="/how-to/fix-conflicting-canonicals/">fixing conflicting canonicals</a>. Docket runs the
 internal-UTM check as part of its tracking area, alongside the rest of
-<a href="/learn/conversion-audit/">the conversion checks</a>; the full catalogue is
+<a href="/learn/conversion-audit/">the conversion checks</a>; the full catalog is
 <a href="/learn/what-docket-checks/">what Docket checks</a>, and the area-by-area walkthrough is
 <a href="/learn/seo-audit/">the SEO audit</a>.</p>
 
@@ -310,7 +310,7 @@ contribution is the count and the shape.</li>
             ("Did you measure the damage to analytics attribution?",
              f"No. The survey counted what {sample} hosts emit in their HTML. It did not observe a "
              f"single session, a single re-attribution, or a single lost conversion. What an "
-             f"analytics tool does with a tagged internal link is documented behaviour, not "
+             f"analytics tool does with a tagged internal link is documented behavior, not "
              f"something this survey measured, and the mechanism is explained on the marketing tag "
              f"audit page rather than here."),
             ("Is tagging an internal link always a mistake?",

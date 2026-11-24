@@ -10,7 +10,7 @@ it iterates (`AuditContext.content_bearing` in
 `tests/test_a_page_with_thirty_three_subheadings_has_subheadings.py`, whose
 docstring records the false finding that produced the current condition.
 
-WHAT SECTION 9 CAUGHT, all of it in the brief's favour except where noted:
+WHAT SECTION 9 CAUGHT, all of it in the brief's favor except where noted:
 
 ⚠️ THE REGISTERED TITLE IS ONE CHECK; IT EMITS FOUR FINDING IDS.
    `onpage.h1_missing` (MEDIUM), `onpage.h1_multiple` (LOW),
@@ -145,14 +145,14 @@ nothing else: not the paragraphs beneath them, not what the page is for.</p>
 
 <p>So it cannot tell you the thing that matters most: <strong>whether a heading describes the
 section under it.</strong> A page can pass every heading finding Docket has and still be
-organised under headings that say "Overview", "More", "Details" and "Other". That page has a
+organized under headings that say "Overview", "More", "Details" and "Other". That page has a
 perfect outline and a useless one, and no crawler will flag it, because a crawler has nothing to
 compare the words against.</p>
 
 <p>It also does not know what the page is <em>for</em>. A checkout step, a category listing and a
 long guide want different heading structures, and the check applies the same conditions to all
 three, exempting pages on word count alone. A clean run here means your heading elements are
-present and in a plausible order, not that your page is well organised.</p>
+present and in a plausible order, not that your page is well organized.</p>
 
 <h2>What the check computes, from the source</h2>
 
@@ -362,7 +362,7 @@ href="/learn/what-docket-checks/">what Docket checks</a>.</p>
             ("Does Docket check whether my headings are any good?",
              "No, and nor can any tool that reads markup. It can tell you a heading "
              "element is present, absent or out of order. It cannot tell you that your "
-             "subheadings say Overview, More and Other. That judgement is yours and it is "
+             "subheadings say Overview, More and Other. That judgment is yours and it is "
              "worth more than every finding on this page."),
         ],
     )

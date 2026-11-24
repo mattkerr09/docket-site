@@ -50,7 +50,7 @@ ending in the word "homepage", so that somebody navigating by voice or by screen
 where the link goes rather than just a word. That is exactly what a link's accessible name is
 for.</p>
 
-<p>The check read that string as a brand name, decided the organisation called itself several
+<p>The check read that string as a brand name, decided the organization called itself several
 different things, and advised putting the chosen name verbatim in the logo's alt text. Following
 that instruction would have swapped a correct description of a destination for a bare brand word
 and told a screen-reader user nothing about where the link leads. <strong>The finding was false
@@ -198,7 +198,7 @@ measures and where dedicated tools beat an SEO crawler at it.</p>
              "should say so. They have different jobs."),
             ("My audit says my brand appears two ways, but one is just our initials.",
              "Then the tool is wrong. An initialism and its expansion are the same name, and a "
-             "check that cannot recognise that is comparing strings rather than names."),
+             "check that cannot recognize that is comparing strings rather than names."),
             ("Does a region in my title suffix count as an inconsistent name?",
              "It should not. Extra context after your company name is a decision about your "
              "titles. A tool that only reads the two ends of a title can mistake the region for "

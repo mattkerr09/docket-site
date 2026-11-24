@@ -28,7 +28,7 @@ identical block for the whole set and putting it on every language version.</p>
 <h2>The rule, in one sentence</h2>
 
 <p>If page A declares page B as an alternate, B must declare A in return. A declaration that
-goes one way is discarded. Not downgraded, not partially honoured: <strong>ignored</strong>,
+goes one way is discarded. Not downgraded, not partially honored: <strong>ignored</strong>,
 and the wrong language version keeps being served to the wrong country.</p>
 
 <p>This is why it is the hardest hreflang error to find by eye. Open the English page: the tag
@@ -100,7 +100,7 @@ the declarations against each other. Docket does that during the crawl and repor
 pair that fails (which page points where, and which page does not point back) because
 "hreflang errors: 4" is not something anybody can act on.</p>
 
-<p>It reports this at HIGH severity for a reason: a broken set is not a missed optimisation.
+<p>It reports this at HIGH severity for a reason: a broken set is not a missed optimization.
 It is a feature that is fully implemented, looks correct on inspection, and does nothing.</p>
 
 <h2>What a real crawl caught</h2>

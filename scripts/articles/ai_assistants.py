@@ -95,7 +95,7 @@ and shows your score and every problem by name, worst first, with the worst one 
 <div class="wrap-tbl"><table class="cmp">
 <caption>What the connector and the desktop app check</caption>
 <thead><tr><th scope="col"> </th><th scope="col">The connector in Claude</th>
-<th scope="col">Docket, free</th><th scope="col">Docket, with a licence</th></tr></thead>
+<th scope="col">Docket, free</th><th scope="col">Docket, with a license</th></tr></thead>
 <tbody>
 <tr><th scope="row">Pages</th><td>One per check</td><td>The whole site</td><td>The whole site</td></tr>
 <tr><th scope="row">What it shows</th><td>Score, the problems on that page, the first fix</td>
@@ -105,12 +105,12 @@ and shows your score and every problem by name, worst first, with the worst one 
 <tr><th scope="row">Works in</th><td>claude.ai, Claude Desktop, mobile, Claude Code</td>
 <td>The app, Claude Desktop extension, Claude Code</td><td>The same</td></tr>
 <tr><th scope="row">Price</th><td>Free</td><td>Free</td><td>{PRICE_COMPACT}. See the
-<a href="#licence">licence and current price</a> below.</td></tr>
+<a href="#licence">license and current price</a> below.</td></tr>
 </tbody></table></div>
 {free_result_figure()}
 
 <h2>Audits through MCP</h2>
-<p>Docket's MCP server runs the free audit with no licence key. {FREE_LINE}</p>
+<p>Docket's MCP server runs the free audit with no license key. {FREE_LINE}</p>
 <p>Screaming Frog lists its MCP Server as a paid feature, and Sitebulb lists MCP access on its paid plans
 and offers a trial.</p>
 {_verified_note("ai-assistants-mcp", closing="")}
@@ -118,7 +118,7 @@ and offers a trial.</p>
 <h2>Claude Desktop: install the extension</h2>
 <p>Download the extension for your computer: {links}. Then, in Claude Desktop, open Settings, choose
 Extensions under Desktop app in the newer layout, click Advanced settings and then Install Extension, and
-pick the file. Leave the licence key setting empty for the free version, or paste the key from your Docket
+pick the file. Leave the license key setting empty for the free version, or paste the key from your Docket
 receipt for every finding. These steps are from <a href="{CLAUDE_DESKTOP_HELP}" rel="nofollow noopener">Anthropic&rsquo;s
 help page</a>, read {when}.</p>
 
@@ -181,10 +181,10 @@ an audit does contact, and how to turn the optional parts off, is on the
 <a href="/legal/privacy/">privacy page</a>.</li>
 </ul>
 
-<h2 id="licence">What a Docket SEO licence includes</h2>
-<p>A licence opens every finding from the app&rsquo;s {N_CHECKS} checks, ranked, with the markup to paste.
+<h2 id="licence">What a Docket SEO license includes</h2>
+<p>A license opens every finding from the app&rsquo;s {N_CHECKS} checks, ranked, with the markup to paste.
 It also opens the full result in the Claude Desktop extension and the local engine used by Claude Code.
-Those audits run on your computer. The remote connector&rsquo;s five free checks need no licence.</p>
+Those audits run on your computer. The remote connector&rsquo;s five free checks need no license.</p>
 <p>{price_sentence()} No subscription. {FOUNDING_LINE}</p>
 
 <h2>Missing a check?</h2>
@@ -202,7 +202,7 @@ Please leave private site details out of a public issue.</p>
         cat="ai-assistants", slug="",
         title="Docket SEO in Claude and ChatGPT",
         desc=("Check one page free with the Docket SEO connector in Claude. "
-              "Crawl the whole site on your Mac or PC, free, then open every finding with a licence."),
+              "Crawl the whole site on your Mac or PC, free, then open every finding with a license."),
         h1="Docket SEO in Claude and ChatGPT",
         crumb='<a href="/">Docket</a> / AI assistants',
         body=body,

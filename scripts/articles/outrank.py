@@ -96,7 +96,7 @@ typed. No key, no account, no index. Docket infers your subject from your own pa
 through question and commercial framings, and then checks which of those questions your site
 answers, which theirs does, and which neither does.</p>
 
-<p>The requests are capped, serialised and delayed between calls. It is somebody else's public
+<p>The requests are capped, serialized and delayed between calls. It is somebody else's public
 endpoint and the run finishes in about a minute without registering as load anywhere.</p>
 
 <h2>What this deliberately does not do</h2>
@@ -123,7 +123,7 @@ the run tells you how many it dropped rather than quietly shortening the list.</
 <p>Work the list top-down and stop when the winnability score falls off. The third kind of
 opening is usually the highest-scoring and the least obvious: publishing one page of numbers
 only you have (your own testing, your own customers, your own measurements) earns more
-citation in AI answers than ten pages summarising what everyone already wrote.</p>
+citation in AI answers than ten pages summarizing what everyone already wrote.</p>
 
 <p>The second kind is the cheapest ground on the board and the easiest to act on this week.
 Write the page, put the question in the heading, answer it in the first paragraph.</p>

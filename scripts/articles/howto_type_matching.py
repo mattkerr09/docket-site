@@ -24,7 +24,7 @@ Promised on the how-to hub. Sourced from `ai_visibility.py`, registered check
 consultancy"; the profiles are described, never named.
 
 ⚠️ DISTINGUISH FROM /how-to/schema-type-is-a-claim/ (531), which is about the
-type you SHOULD declare. This is a tool failing to recognise a type correctly
+type you SHOULD declare. This is a tool failing to recognize a type correctly
 declared, and being more specific is what tripped it. Said on the page.
 
 ⚠️ SAME COMMIT corrects /learn/sameas-entity-signals/, whose checklist says to
@@ -147,7 +147,7 @@ credibility of a finding people would otherwise act on.</p>
 You would be making your markup less true so a report goes quiet. The tool is the thing that is
 wrong.</li>
 <li><strong>Adding a second, generic node beside the specific one.</strong> Now two blocks
-describe one organisation, and anything reading them has to decide which you meant.</li>
+describe one organization, and anything reading them has to decide which you meant.</li>
 <li><strong>Filling the array to clear the line.</strong> Profiles you do not control are a claim
 about somebody else's accounts.
 <a href="/how-to/fix-sameas-that-claims-the-wrong-accounts/">Whose accounts are in your sameAs
@@ -184,7 +184,7 @@ what you are &rarr;</a>.</p>
              "Check which type you declared. Schema.org types inherit, so a specific business "
              "type is an Organization, but a tool comparing the declared type against a list of "
              "names will miss every subtype. Declaring the accurate type is what trips it."),
-            ("Should I change my schema type to Organization so tools recognise it?",
+            ("Should I change my schema type to Organization so tools recognize it?",
              "No. That makes your markup less accurate so a report goes quiet. The specific type "
              "is correct and carries the same properties; the tool is what needs fixing."),
             ("Two findings in one report disagree about my site. Which is right?",

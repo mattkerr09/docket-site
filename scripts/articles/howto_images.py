@@ -13,7 +13,7 @@ the repo instead. The brief said width/height belongs to `/how-to/fix-layout-shi
 and that this page is `onpage.images` only. But `onpage.img_no_dimensions` is
 emitted BY `onpage.images`, and it is the OWNER of that remedy: `perf.cls_risk`
 carries `same_fix_as="onpage.img_no_dimensions"` and defers to it. So the
-dimensions finding cannot be handed to the neighbour: the neighbour hands it
+dimensions finding cannot be handed to the neighbor: the neighbor hands it
 here. This page therefore names it, states which of its own findings the check
 weights highest, and sends the reader to the CLS page for the causes and the
 fix, which is that page's subject and is not restated.
@@ -66,10 +66,10 @@ READ = "19 October 2026"
 def howto_images() -> Path:
     body = f"""
 <p class="lede">An audit hands you a page of image findings and you have a few hundred images.
-The useful question is not whether they are all optimised. It is which of those findings came
+The useful question is not whether they are all optimized. It is which of those findings came
 from something a crawler actually measured, and which piece of image advice has been repeated
 so often that nobody checks it any more. Docket's check here is
-<code>onpage.images</code>, "Image optimisation", and the most useful thing to say about it is
+<code>onpage.images</code>, "Image optimization", and the most useful thing to say about it is
 what it cannot see.</p>
 
 <h2>It never looks at the picture</h2>
@@ -198,7 +198,7 @@ page, not the other way round.</p>
 
 <h2>The image findings that are not this check</h2>
 
-<p>Docket splits image work across areas, and two neighbours will show up in the same report
+<p>Docket splits image work across areas, and two neighbors will show up in the same report
 with the word "image" in them.</p>
 
 <ul>

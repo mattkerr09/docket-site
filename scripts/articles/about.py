@@ -114,7 +114,7 @@ application is not. If your policy requires reading the code, Docket will not pa
 <h2>How you can check any of this</h2>
 
 <p>The Mac download is signed with an Apple Developer ID, which carries its holder's legal name,
-and notarised by Apple. You do not have to take that on
+and notarized by Apple. You do not have to take that on
 faith. After downloading the {DMG_SIZE} disk image:</p>
 
 <pre><code>codesign -dv --verbose=4 "/Volumes/{VOLUME}/Check Engine SEO.app"
@@ -143,7 +143,7 @@ authors do. The fixes that have shipped, with the release and the day, are on
 separate products with their own sites, and none of them shares code or data with Docket.</p>
 
 <h2>Writing or making videos about Docket?</h2>
-<p>Kerr &amp; Company, the company that sells Docket, runs an affiliate programme that pays a
+<p>Kerr &amp; Company, the company that sells Docket, runs an affiliate program that pays a
 commission on each sale, using a personal code the buyer enters at checkout instead of a tracking
 link. The rates, the payout terms and the disclosure you owe your readers are on
 <a href="https://kerrandcompanyholdings.com/affiliates/">the affiliates page</a>.</p>
@@ -166,7 +166,7 @@ link. The rates, the payout terms and the disclosure you owe your readers are on
         faq=[
             ("Who makes Docket?",
              f"Matthew Kerr, one person, in {SELLER_CITY}; the publisher is his company, {SELLER}. There is no team. "
-             "The macOS download is signed with an Apple Developer ID and notarised, so "
+             "The macOS download is signed with an Apple Developer ID and notarized, so "
              "the legal name on the certificate can be checked with codesign before you "
              "install anything."),
             ("Does Docket send my site data anywhere?",
@@ -190,7 +190,7 @@ link. The rates, the payout terms and the disclosure you owe your readers are on
 
 def contact() -> Path:
     body = f"""
-<p class="lede">Email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a> for anything private: your licence, a refund, a billing question. For a finding you think is wrong, a
+<p class="lede">Email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a> for anything private: your license, a refund, a billing question. For a finding you think is wrong, a
 bug or a feature, use the public issue tracker,
 <a href="{ISSUES}">github.com/mattkerr09/docket-site/issues</a>: it is read by the person who
 writes the code, and the answer helps whoever asks next.</p>
@@ -225,7 +225,7 @@ now a check we run on our own build, and it will be a check in the app.</p>
 
 <div class="wrap-tbl"><table class="cmp"><thead><tr>
 <th>If you want to</th><th>Use</th></tr></thead><tbody>
-<tr><td>Ask about your licence, a refund or a payment</td>
+<tr><td>Ask about your license, a refund or a payment</td>
 <td>Email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>, or reply to your receipt.
 These carry an order reference and a name, so never a public issue</td></tr>
 <tr><td>Report a wrong or confusing finding</td>
@@ -270,7 +270,7 @@ the correction gets written down where the mistake was made.</p>
     return render(
         cat="contact", slug="",
         title="Contact Docket: report a bug or a wrong finding",
-        desc=(f"Email {SUPPORT_EMAIL} about your licence or a refund; use the GitHub "
+        desc=(f"Email {SUPPORT_EMAIL} about your license or a refund; use the GitHub "
               "issue tracker for bugs, wrong findings and feature requests."),
         h1="Contact",
         crumb='<a href="/">Docket</a> / Contact',
@@ -283,7 +283,7 @@ the correction gets written down where the mistake was made.</p>
              "beside the finding. Those two things let the same crawl be reproduced, which "
              "is the difference between a report that can be fixed and one that cannot."),
             ("Is there a support email address?",
-             f"Yes: {SUPPORT_EMAIL}, for your licence, a refund or a payment. The site "
+             f"Yes: {SUPPORT_EMAIL}, for your license, a refund or a payment. The site "
              "once listed hello@docketseo.app, which could not receive mail (the domain "
              "had no MX record then), so that address is gone for good. Bugs and wrong "
              "findings are better on the public issue tracker, where the answer helps "

@@ -49,7 +49,7 @@ rating looks like.</p>
 
 <p><strong>A price the page does not show.</strong> Far more common, and usually accidental: the
 price changes in the database and the JSON-LD keeps the old one. The rich result then advertises
-a number you will not honour. The visitor arrives expecting it, and nobody finds out until
+a number you will not honor. The visitor arrives expecting it, and nobody finds out until
 somebody complains, because the page itself is right.</p>
 
 <h2>What an audit can and cannot tell you</h2>

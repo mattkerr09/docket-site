@@ -5,7 +5,7 @@
 `/learn/marketing-tag-audit/` owns the lane: it lists every martech check and
 argues the coverage question: is the tag on every page. This page takes one
 check off that list and reads it line by line, because this particular check is
-the one whose *name* misleads. "Email list building" sounds like a judgement
+the one whose *name* misleads. "Email list building" sounds like a judgment
 about a form. It is not one. The two pages link to each other rather than
 repeating.
 
@@ -117,7 +117,7 @@ against a site that is not in English, find nothing and report the absence as a 
 
 <p><strong>Second, the tag.</strong> It collects the site's trackers and stops if any of
 {esps} is among them. That set is not a shortlist of good tools. It is every email
-platform the tracker table can recognise, all {len(ESPS)} of them. A site running any other
+platform the tracker table can recognize, all {len(ESPS)} of them. A site running any other
 email service gets no credit for it here and falls through to the word search.</p>
 
 <p><strong>Third, the words.</strong> It walks the first {SCAN_CAP} indexable pages and, for

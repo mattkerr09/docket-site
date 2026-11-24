@@ -153,7 +153,7 @@ Its detail names how many of your substantial pages use question-form headings, 
 argues the case:</p>
 
 <blockquote><p>AI answer engines assemble responses by lifting self-contained passages; a
-page organised around questions gives them an obvious passage to lift, and a page of
+page organized around questions gives them an obvious passage to lift, and a page of
 undifferentiated prose does not.</p></blockquote>
 
 <p>Its fix text asks for two things:</p>
@@ -166,7 +166,7 @@ will quote the paragraph, not the page.</p></blockquote>
 figure or day in the first sentence), and it attaches the URLs of the pages that failed,
 capped for readability, with the true total carried alongside. Only the failing pages: it
 used to attach every page considered, which sent people to rewrite pages that were already
-fine, and the test that pins the current behaviour is
+fine, and the test that pins the current behavior is
 <code>tests/test_finding_urls.py</code>.</p>
 
 <p>It is also marked as requiring a full crawl: on a partial crawl it is withheld and
@@ -231,7 +231,7 @@ the second yourself by reading the page.</p>
 </tbody></table></div>
 
 <p>The sibling is the interesting one. <code>ai.citable_facts</code> wants a figure joined to
-an attribution (a measurement someone could dispute, a date, a licence, a price), and it
+an attribution (a measurement someone could dispute, a date, a license, a price), and it
 counts a bare number as nothing, because "ten tips for this year" is a number with nothing
 behind it. A page can pass extractability and fail that one: perfectly quotable structure
 wrapped around nothing worth quoting. It can also fail extractability and pass that one,
@@ -349,9 +349,9 @@ being worse.</li>
              "nav and footer, while the word count that decides which pages count is taken "
              "from main content with those regions stripped. One site-wide footer heading "
              "ending in a question mark satisfies the test on every page of the site."),
-            ("Is adding question headings the same as AI optimisation?",
+            ("Is adding question headings the same as AI optimization?",
              "Not according to the vendors. Google states there are no additional "
-             "requirements or special optimisations needed to appear in its AI features, and "
+             "requirements or special optimizations needed to appear in its AI features, and "
              "no special structured data. OpenAI documents which crawler surfaces pages in "
              "ChatGPT search and documents nothing about how a page is selected. Question "
              "headings help a reader find the answer, which is a good enough reason on its "

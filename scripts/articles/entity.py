@@ -56,18 +56,18 @@ def entity_sameas() -> Path:
     body = f"""
 <p class="lede"><code>sameAs</code> is the schema.org property that tells a search engine or
 a language model that this website, that LinkedIn page and that Wikipedia entry are all the
-same organisation. It is the cheapest entity signal available (a list of URLs you already
+same organization. It is the cheapest entity signal available (a list of URLs you already
 own), and <strong>{100 - m['pct_same']}% of the {m['n']} major sites we measured do not have
 it.</strong></p>
 
 <p>We fetched the homepage of every site in the Docket Index on {m['collected']}, pulled out
 the JSON-LD, and looked for two things: an Organization-family type, and a
-<code>sameAs</code> property. {m['org']} sites ({m['pct_org']}%) declare an organisation.
+<code>sameAs</code> property. {m['org']} sites ({m['pct_org']}%) declare an organization.
 Only {m['same']} ({m['pct_same']}%) declare <code>sameAs</code>.</p>
 
 <p>The gap between those numbers is the interesting part. {m['org_no_same']} sites (
 {m['pct_org_no_same']}% of everyone who bothered with Organization schema at all) went to
-the trouble of describing themselves as an organisation and then omitted the one property
+the trouble of describing themselves as an organization and then omitted the one property
 that connects that description to anything else.</p>
 
 {_table(m)}
@@ -95,7 +95,7 @@ entities until something joins them.</p>
 
 <p>Two things follow. Knowledge panels get their social links from resolved entity data, and
 a language model asked to name a supplier is more likely to reach a business it can pin to a
-real organisation than one that is only a domain.</p>
+real organization than one that is only a domain.</p>
 
 <h2>Why reference sites are near the bottom</h2>
 
@@ -170,7 +170,7 @@ nothing.</p>
 {{
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "YOUR ORGANISATION NAME",
+  "name": "YOUR ORGANIZATION NAME",
   "url": "https://example.com/",
   "sameAs": [
     "https://www.linkedin.com/company/YOUR-COMPANY/",
@@ -181,13 +181,13 @@ nothing.</p>
 &lt;/script&gt;</code></pre>
 
 <p>Every value is a placeholder on purpose. A pasteable block with plausible-looking URLs in it
-is how a factual claim about somebody else's organisation ends up in somebody's markup.</p>
+is how a factual claim about somebody else's organization ends up in somebody's markup.</p>
 
 <h2>Which URLs belong in it, and which do not</h2>
 
 <ul>
-<li><strong>In:</strong> profiles your organisation controls and that represent the
-organisation itself: LinkedIn company page, GitHub organisation, X account, YouTube channel,
+<li><strong>In:</strong> profiles your organization controls and that represent the
+organization itself: LinkedIn company page, GitHub organization, X account, YouTube channel,
 Crunchbase, and a Wikipedia or Wikidata entry if one exists.</li>
 <li><strong>Out:</strong> anything about you rather than you. A news article, a review, a
 podcast appearance: those are <code>subjectOf</code>. Padding the array with press mentions
@@ -230,7 +230,7 @@ its <a href="/learn/ai-search-visibility/">AI search visibility</a> area.</p>
         # query, which is the duplication rule.
         title=f"sameAs schema: the signal {100 - m['pct_same']}% of major sites skip",
         desc=(f"sameAs tells search engines that your site, your LinkedIn and your Wikipedia "
-              f"entry are one organisation. We measured {m['n']} major sites: "
+              f"entry are one organization. We measured {m['n']} major sites: "
               f"{m['pct_same']}% declare it."),
         # ⚠️ WAS "why half the web skips it". The measurement is of major sites,
         # not of the web, and the page's own body says so two paragraphs down.
@@ -244,7 +244,7 @@ its <a href="/learn/ai-search-visibility/">AI search visibility</a> area.</p>
              "It lists other URLs that represent the same entity: your LinkedIn page, your "
              "Wikipedia article, your Google Business Profile. It lets a search engine or "
              "language model confirm that those accounts and your website are one "
-             "organisation rather than several unrelated ones."),
+             "organization rather than several unrelated ones."),
             ("Where should sameAs go?",
              "On the homepage, inside your Organization node. The homepage is what resolves "
              "a site's primary entity, so markup on an About page alone is largely wasted."),

@@ -281,7 +281,7 @@ are very good at it and Docket does not attempt that scale.</li>
 with a site audit attached. The question is "where do I stand against everyone else", and
 nothing on a desktop can answer it, because the answer requires having crawled the web.</li>
 <li><strong>Auditors</strong>: where Docket sits. The question is "what should I change, in
-what order", which is a judgement rather than a dataset, and it is the one that needs no
+what order", which is a judgment rather than a dataset, and it is the one that needs no
 subscription because the data it needs is your own site.</li>
 </ul>
 
@@ -431,7 +431,7 @@ money.</p>
              "and be wrong."),
             ("/learn/conversion-audit/", "Conversion audit: 9 checks on your landing pages",
              "Ranking and then failing to say what to do next costs the same as not "
-             "ranking. The 9 mechanical checks, and the judgement calls Docket "
+             "ranking. The 9 mechanical checks, and the judgment calls Docket "
              "refuses to make for you."),
             ("/learn/marketing-tag-audit/", "Marketing tag audit: is your tracking on every page?",
              "Tags are installed on templates; sites grow pages built from other "
@@ -471,7 +471,7 @@ money.</p>
 
 
 def checks_page() -> Path:
-    """Every check, from the shipped catalogue, not a hand-maintained list.
+    """Every check, from the shipped catalog, not a hand-maintained list.
 
     Generated from `data/checks.csv`, which is exported from the engine's
     own registry. A hand-written feature list drifts from the product within a
@@ -709,7 +709,7 @@ def write_llms_txt() -> None:
         f"crawlers; and {knowledge_source} serves a knowledge file. Offline mode turns all "
         f"{F.optional_connectors_word()} off. Checking links to other sites, and rendering a "
         "few pages as a browser would, also reach the sites and services those pages link "
-        "to or load. The licence key is checked with the payment provider when it is "
+        "to or load. The license key is checked with the payment provider when it is "
         f"activated and about once a day after that. {app_requests}")]
     out += ["", wrap(f"Docket is written by Matthew Kerr and sold by {SELLER}, of "
                      f"{seller_address()}.")]
@@ -746,7 +746,7 @@ def write_llms_txt() -> None:
     out += ["", "## Requirements", ""]
     out += facts(
         f"A Mac with {MAC_HW} running {MACOS} or later. {NO_BUILDS}",
-        f"The Mac app is {size_article(DMG_SIZE)} {DMG_SIZE} download, signed with a Developer ID and notarised "
+        f"The Mac app is {size_article(DMG_SIZE)} {DMG_SIZE} download, signed with a Developer ID and notarized "
         f"by Apple.",
         (f"Or a PC with 64-bit Windows: the installer is {size_article(WIN_SETUP_SIZE)} {WIN_SETUP_SIZE} download, signed by "
          f"{WIN_PUBLISHER}.") if WINDOWS else "",
@@ -757,16 +757,16 @@ def write_llms_txt() -> None:
          "Claude Desktop and the ChatGPT desktop app can audit a site with it. Setup: "
          f"{BASE}/how-to/audit-your-site-from-an-ai-assistant/"))
 
-    out += ["", "## Price and licence", ""]
+    out += ["", "## Price and license", ""]
     out += facts(
         f"{price_sentence()} Priced in US dollars. There is no renewal date and nothing to cancel.",
         html.unescape(re.sub(r"<[^>]+>", "", CHECKOUT_HELP)),
         f"{FREE_LINE} The free version needs no key and no account, and runs the same "
         f"full audit; buying opens the audit already run, with no second crawl.",
-        f"The licence key arrives by email with the receipt and is pasted into the app "
-        f"once. One licence covers {F.licence_covers()}: activating Docket on a "
-        f"computer uses one, and deactivating one moves the licence to another.",
-        "The licence belongs to the person or company that paid. It covers any number of "
+        f"The license key arrives by email with the receipt and is pasted into the app "
+        f"once. One license covers {F.licence_covers()}: activating Docket on a "
+        f"computer uses one, and deactivating one moves the license to another.",
+        "The license belongs to the person or company that paid. It covers any number of "
         "websites, including clients' sites, and the work can be billed to those clients. "
         "The application itself may not be resold, sublicensed or redistributed.")
 
@@ -776,7 +776,7 @@ def write_llms_txt() -> None:
         "full purchase price goes back to the payment method it came from.",
         f"To ask, write to {SUPPORT_EMAIL} or reply to the receipt {PROCESSOR} "
         f"sends.",
-        "A refund revokes the licence key, and within about a day the copy goes back to "
+        "A refund revokes the license key, and within about a day the copy goes back to "
         "the free version.")
 
     out += ["", "## What it does not do", ""]
@@ -843,7 +843,7 @@ def write_llms_txt() -> None:
          "can reach, read and quote a site: crawler access, server-side rendering and "
          "entity clarity"),
         ("About Docket", f"{BASE}/about/", "who builds it and what it cannot do"),
-        ("Contact", f"{BASE}/contact/", f"{SUPPORT_EMAIL} for a licence or a refund; the "
+        ("Contact", f"{BASE}/contact/", f"{SUPPORT_EMAIL} for a license or a refund; the "
          "GitHub issue tracker for bugs and wrong findings"),
         ("The Docket crawler", f"{BASE}/bot/", "what Docket's audit crawler requests and "
          "the robots.txt rule that asks it to stay out"))
@@ -867,7 +867,7 @@ def write_llms_txt() -> None:
     out += links(
         ("Privacy policy", f"{BASE}/legal/privacy/", "every request the app makes and who "
          "receives it, and the third-party scripts this website loads"),
-        ("Terms of use", f"{BASE}/legal/terms/", "licence, price, delivery, refunds, "
+        ("Terms of use", f"{BASE}/legal/terms/", "license, price, delivery, refunds, "
          "liability and governing law"),
         ("Refund policy", f"{BASE}/legal/refunds/", "thirty days, no conditions; how to "
          "ask, and what happens to the copy afterwards"))
@@ -1278,7 +1278,7 @@ def thank_you() -> Path:
     Three costs, and the third is the expensive one:
       - no sale is countable in analytics, ads or no ads;
       - a Meta `Purchase` event has nowhere to fire, so a campaign has nothing to
-        optimise toward, and the symptom of that reads as "the pixel is broken",
+        optimize toward, and the symptom of that reads as "the pixel is broken",
         which sends somebody to debug the pixel while the real fault is a missing
         page;
       - the buyer is dropped at peak intent with no idea what happens next, which
@@ -1286,8 +1286,8 @@ def thank_you() -> Path:
 
     ⚠️ WHAT THIS PAGE DELIBERATELY DOES NOT SAY, and why each was left out:
 
-      - **No licence key, and no activation steps.** Docket's site mentions a key
-        exactly zero times, and the shipped 1.1.57 build exposes no licence route
+      - **No license key, and no activation steps.** Docket's site mentions a key
+        exactly zero times, and the shipped 1.1.57 build exposes no license route
         at all: every feature is already open. Telling a buyer to "activate" would
         describe a mechanism that does not exist in the product they just paid for.
       - **No delivery time.** Not "within a minute", not "shortly". No purchase has
@@ -1316,7 +1316,7 @@ def thank_you() -> Path:
 
     NO DUAL-VENDOR CLAUSE HERE, unlike Crisp and Outlier. Their pages keep Polar
     true for customers who bought before the cutover; Docket has none. Measured
-    before writing this: the Polar account shows ZERO orders and ZERO licence
+    before writing this: the Polar account shows ZERO orders and ZERO license
     keys ever issued. A reassurance aimed at customers who do not exist is noise
     on a page that has to be exact.
 
@@ -1332,15 +1332,15 @@ than Docket.</p>
      an empty box under "your payment went through" reads as a failure. Filled
      with textContent, never innerHTML. The value arrives in a query string, so
      it is attacker-controllable and this URL is the kind of thing people forward. -->
-<p id="ty-key-wrap" hidden><strong>Your licence key:</strong>
+<p id="ty-key-wrap" hidden><strong>Your license key:</strong>
   <code id="ty-key" style="user-select:all"></code>
-  <br><small>Also in your email. Paste it into <strong>Enter licence key</strong>.</small></p>
+  <br><small>Also in your email. Paste it into <strong>Enter license key</strong>.</small></p>
 
-<h2 id="ty-key-head">Your licence key is in that email</h2>
+<h2 id="ty-key-head">Your license key is in that email</h2>
 <p>Docket needs it to show the full report and fix plan. Open the app, click
-<strong>Enter licence key</strong> in the title bar, and paste it in. From a
-terminal, <code>docket licence --key YOUR-KEY</code> does the same thing.</p>
-<p>One licence covers __COVERS__. The key is stored on your own computer.</p>
+<strong>Enter license key</strong> in the title bar, and paste it in. From a
+terminal, <code>docket license --key YOUR-KEY</code> does the same thing.</p>
+<p>One license covers __COVERS__. The key is stored on your own computer.</p>
 <p><a class="btn" href="/download/">Download Docket</a></p>
 
 <h2>If something is wrong</h2>
@@ -1410,7 +1410,7 @@ _THANK_YOU_JS = """
   if (key && $('ty-key') && $('ty-key-wrap')) {
     $('ty-key').textContent = key;          // textContent, never innerHTML
     $('ty-key-wrap').hidden = false;
-    if ($('ty-key-head')) $('ty-key-head').textContent = 'Your licence key';
+    if ($('ty-key-head')) $('ty-key-head').textContent = 'Your license key';
   }
 
   // Plausible "Purchase" with revenue, once per payment_id. The amount is the
@@ -1553,7 +1553,7 @@ data-ev-button="pricing-page">Get the {DMG_SIZE} Mac download</a>{(f' or <a href
 
 <h2>What you get</h2>
 <ul>
-<li>A Docket licence for life, in US dollars, with no renewal date. Use it on {F.licence_covers()},
+<li>A Docket license for life, in US dollars, with no renewal date. Use it on {F.licence_covers()},
 and move it by deactivating one.</li>
 <li>No limit on sites. Audit your own, a client's or a prospect's, as often as you want, and
 bill clients for the work. Nothing is counted per page or per site.</li>
@@ -1570,7 +1570,7 @@ Pay the whole amount at once.</p>
 <h2>When the price changes</h2>
 <p>The sale applies to everything bought through {FOUNDING_END_DAY_US}; the price from {FOUNDING_AFTER_DAY}
 applies to everything bought after it. Either way you pay once. Nothing is taken on the day the price changes, nothing renews,
-and a licence bought in the sale is never asked to pay the difference later.</p>
+and a license bought in the sale is never asked to pay the difference later.</p>
 
 <h2>If Docket turns out not to suit you</h2>
 <p>Within {REFUND_DAYS} days of the receipt date, write to the support address or reply to the
@@ -1588,14 +1588,14 @@ you are unsure, open the full sample report first; it shows what an audit hands 
 {windows_waitlist("pricing")}
 
 <h2>Writing or making videos about Docket?</h2>
-<p>Kerr &amp; Company, the company that sells Docket, runs an affiliate programme that pays a
+<p>Kerr &amp; Company, the company that sells Docket, runs an affiliate program that pays a
 commission on each sale, using a personal code the buyer enters at checkout instead of a tracking
 link. The rates, the payout terms and the disclosure you owe your readers are on the affiliates page
 of the Kerr &amp; Company site (kerrandcompanyholdings.com/affiliates), linked from the footer.</p>
 """
     return render(
         cat="", slug="pricing",
-        title="Docket pricing and licence",
+        title="Docket pricing and license",
         desc=f"{price_sentence()} For {MACS}. No subscription.",
         h1="Docket pricing",
         crumb='<a href="/">Docket</a> / Pricing',

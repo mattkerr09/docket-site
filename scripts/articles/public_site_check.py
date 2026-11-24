@@ -62,7 +62,7 @@ def public_site_check() -> Path:
 It checks a public body&rsquo;s site against WCAG {WCAG} Level A and AA, sorts posted documents by its Title II date,
 and writes a plain-words board report as a PDF.</p>
 <p>For towns, counties, school districts, libraries and special districts.
-<strong>It works without a Docket SEO licence.</strong> A clerk can hand the report to a council or board.</p>
+<strong>It works without a Docket SEO license.</strong> A clerk can hand the report to a council or board.</p>
 <p class="tool-free">Checked {CHECKED}.</p>
 
 <aside class="tool-out" aria-label="Limits">
@@ -71,8 +71,8 @@ and writes a plain-words board report as a PDF.</p>
 </aside>
 
 <div class="buy-block">
-<p><strong>${PSC_PRICE} once per licence.</strong> Unlimited sites on that computer. Updates included. 30-day refund.
-For Mac and 64-bit Windows. No Docket SEO licence needed.</p>
+<p><strong>${PSC_PRICE} once per license.</strong> Unlimited sites on that computer. Updates included. 30-day refund.
+For Mac and 64-bit Windows. No Docket SEO license needed.</p>
 {buy}
 </div>
 

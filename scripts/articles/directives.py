@@ -237,7 +237,7 @@ token character, so the directive is read as <code>img</code>.
 <code>bigsur.ai</code> (also on that list, also broken, this time by the dot) accounts for
 another {_token_sites(d, 'bigsur.ai')}.</p>
 
-<p>Our favourite is still {len(_nbsp_hosts(d))} sites (including
+<p>Our favorite is still {len(_nbsp_hosts(d))} sites (including
 <strong>chatgpt.com itself</strong>) writing <code>perplexity&#8209;user</code> with a U+2011
 non-breaking hyphen where the ASCII one belongs. It renders identically in every editor we
 tried and survives copy-paste out of a styled document, so the rule reads as
@@ -269,7 +269,7 @@ expected the top 10,000 to say the same thing or worse. It says the opposite.</p
 <p>Of the <strong>{any_ai:,} sites</strong> here that block at least one of nine AI crawlers,
 <strong>{tr_only:,} ({s['pct_training_only']}%) blocked training crawlers and left the
 search crawlers alone.</strong> That is the deliberate, well-informed split, and it is the
-majority behaviour. Only {cit_hit:,} took the citation hit.</p>
+majority behavior. Only {cit_hit:,} took the citation hit.</p>
 
 <div class="callout">
 <div class="callout-title">What this changes</div>
@@ -441,7 +441,7 @@ against the community
 <a href="https://github.com/ai-robots-txt/ai.robots.txt">ai.robots.txt</a> set, and that set
 is itself behind vendor documentation. We read six vendor pages on {collected} and found
 <code>{'</code>, <code>'.join(d['list_gap'])}</code> all documented by their vendors that day and all missing
-from it. Naming one of those is correct behaviour, so we excluded them rather than count them
+from it. Naming one of those is correct behavior, so we excluded them rather than count them
 as dead. We also removed Awario's crawlers from the population: they are real, and our own
 pattern for "AI-intent" had swept them in, which would have inflated this page's headline by
 close to 300 sites.</p>

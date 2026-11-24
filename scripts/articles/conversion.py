@@ -3,11 +3,11 @@
 
 The second of the two lanes the gap analysis found uncovered. `cvr.dead_contact`
 had `/learn/dead-contact-address/`; the other eight had nothing but a row in the
-catalogue table.
+catalog table.
 
 This lane is the one most likely to be dismissed as fluff, so the page leads with
 what a crawler can honestly judge and states plainly what it cannot. Conversion
-work is mostly judgement and testing, and a tool that implied otherwise would be
+work is mostly judgment and testing, and a tool that implied otherwise would be
 selling the thing this site exists to argue against.
 
 **Check names and count come from `data/checks.csv`**, exported from the
@@ -76,7 +76,7 @@ MEDIUM and not higher.</p>
 <p><strong>"The site only serves buyers who are already ready"</strong>, at LOW. This is
 the interesting one. Every page was built to sell to somebody who has already decided;
 nothing addressed a person still working out whether they want the thing at all. That is a
-real gap and it is also a judgement, which is why it is reported at LOW and phrased as an
+real gap and it is also a judgment, which is why it is reported at LOW and phrased as an
 observation rather than an instruction. You may be running that strategy deliberately.</p>
 
 <h2>Message match is the one people fix first</h2>
@@ -123,7 +123,7 @@ traffic you already earned.</p>
              f"proof, message match and dead contact details. What it leaves to you.")
             if SITE_BRAND == "checkengine"
             else (f"The {len(rows)} conversion checks in Docket's audit (calls to action, social "
-                  "proof, message match, dead contact details), and the judgement calls "
+                  "proof, message match, dead contact details), and the judgment calls "
                   "it refuses to make for you.")
         ),
         h1="Conversion audit",

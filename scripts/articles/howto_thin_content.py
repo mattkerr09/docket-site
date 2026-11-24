@@ -144,7 +144,7 @@ the thin band is what it tells the reader, and Docket cannot judge that.</p>
 <ul>
 <li><strong>Whether a page is useful.</strong> It counts words. A contact page, a definition or a
 price list can be complete and short. A long page can be thin in everything but length.</li>
-<li><strong>Whether a short page is meant to be short.</strong> It skips section indexes it can recognise
+<li><strong>Whether a short page is meant to be short.</strong> It skips section indexes it can recognize
 by their links, but it cannot tell a deliberately brief page from an unfinished one. That is for you to
 decide, page by page.</li>
 <li><strong>What a page looks like after JavaScript runs.</strong> It reads the served HTML, so a page
@@ -172,7 +172,7 @@ page, ranked with the rest; see how that compares with <a href="/vs/">other audi
         faq=[
             ("What is thin content?",
              "A page with too little on it to answer what the reader came for. Docket flags short pages as "
-             "candidates, and the judgement about whether one is really thin is yours."),
+             "candidates, and the judgment about whether one is really thin is yours."),
             ("How many words should a page have?",
              "Google says it has no preferred word count. A page should give a substantial, complete description "
              "of its topic, and some topics take three lines."),

@@ -26,7 +26,7 @@ check on a fixture carrying exactly that markup plus a visible byline:
 name, and `_BYLINE_CUES` replaced the bare-substring prose test) with
 `tests/test_the_author_markup_we_tell_you_to_add_satisfies_the_check.py`
 written first and seen to fail. ⚠️ IF THAT CHECK CHANGES AGAIN, THIS SECTION
-CHANGES WITH IT: it describes behaviour, not history.
+CHANGES WITH IT: it describes behavior, not history.
 
 The schema.org reading ("author" is a property, expected types Person and
 Organization) is from https://schema.org/author, read the same day.
@@ -66,7 +66,7 @@ whether the pages that say who you are exist at all. Docket's check for this is
 <code>content.eeat</code>, "Trust and authorship signals". This page is about the distance
 between those two sentences, because that distance is the whole answer.</p>
 
-<h2>The honest centre, before anything else</h2>
+<h2>The honest center, before anything else</h2>
 
 <p>A byline is not expertise. Markup is not trust. Docket can see whether a page carries a word
 that looks like attribution, and whether your site has an About page, a Contact page and a privacy
@@ -140,7 +140,7 @@ would silence the check on nearly every site, which would be the worse bug of th
 <p>That was the third check in a single day with the same shape: it knew one form of the thing,
 and reported the absence of every other form as the absence of the thing. It is worth naming
 because it is the failure mode of every rule-based audit tool, including this one, and the only
-defence is measuring against sites that plainly have what they are accused of lacking.</p>
+defense is measuring against sites that plainly have what they are accused of lacking.</p>
 
 <h3>The authorship half, and what it is really testing</h3>
 
@@ -148,7 +148,7 @@ defence is measuring against sites that plainly have what they are accused of la
 or more pages carrying article markup and no author signal anywhere. An author signal is one of
 two things: the page's JSON-LD carries an <code>author</code> property naming somebody, or the
 body text carries a byline phrase: "written by", "posted by", "author:" and a couple of
-neighbours.</p>
+neighbors.</p>
 
 <p><strong>That is the corrected version, and the correction is worth the space.</strong> The
 markup test used to ask the wrong question, and it asked it of the exact snippet the finding
@@ -229,7 +229,7 @@ narrower published wording is the one to act on, and it is the one linked above.
 
 <p><code>content.eeat</code> does not read <code>sameAs</code>, and nothing in it connects an
 author's name to an identity anywhere else. Docket does check <code>sameAs</code>, in a separate
-check in the AI visibility area, but that one reads the <em>organisation's</em> node. It asks
+check in the AI visibility area, but that one reads the <em>organization's</em> node. It asks
 whether the business resolves to something a model already knows about, not whether your writer
 does. Neither check resolves a named author to a real identity, which is the honest position:
 <a href="/learn/sameas-entity-signals/">what sameAs does and who should declare it</a> is a
@@ -240,7 +240,7 @@ different question from whether your articles carry a byline.</p>
 <p>The trust-pages half is genuinely worth clearing, and it is an afternoon's work. Add the three
 pages. Put real information on them. The name of the person who answers the phone, an address if
 you have one, what the company actually is. If your enquiry page is called something other than
-Contact, that is fine and Docket will recognise it, but a visitor searching your nav for the word
+Contact, that is fine and Docket will recognize it, but a visitor searching your nav for the word
 might not.</p>
 
 <p>The authorship half deserves the weight its severity gives it, which is not much. Do the thing

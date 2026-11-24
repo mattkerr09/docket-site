@@ -54,7 +54,7 @@ PLUGINS = (
          'PRO site audit with Search Console-backed recommendations, scan history and CSV export.',
          'PRO $49.00 a year for one site, ex VAT; renews at the same price.', '49', True,
          'https://www.seopress.org/pricing/',
-         'Keep content analysis separate from the paid Site Audit. The WordPress changelog names scan history, live progress and CSV export for the audit. All PRO licences include white label.',
+         'Keep content analysis separate from the paid Site Audit. The WordPress changelog names scan history, live progress and CSV export for the audit. All PRO licenses include white label.',
          ('WordPress listing', 'https://wordpress.org/plugins/wp-seopress/')),
     tool('The SEO Framework', 'WordPress plugin', 'The plugin is free; no site audit named on the pages read.',
          'SEO setup; the Monitor extension page was not read.',
@@ -105,8 +105,8 @@ CRAWLERS = (
     tool('Screaming Frog SEO Spider', 'Desktop', 'Free: 500 URLs per crawl.',
          'Crawler for over 300 SEO issues.', '$279 a year in the USD view, per user.', 279, True,
          'https://www.screamingfrog.co.uk/seo-spider/',
-         'This is the reference tool, included so its limits sit beside the alternatives. A licence lasts one year and each user needs a licence. A crawl that reaches the free limit has not checked every URL.',
-         ('Licence prices', 'https://www.screamingfrog.co.uk/seo-spider/pricing/')),
+         'This is the reference tool, included so its limits sit beside the alternatives. A license lasts one year and each user needs a license. A crawl that reaches the free limit has not checked every URL.',
+         ('License prices', 'https://www.screamingfrog.co.uk/seo-spider/pricing/')),
     tool('SEO PowerSuite WebSite Auditor', 'Desktop, Windows, Apple and Linux', 'Free: 500 URLs and one project.',
          'Website audit report with issues and repair tips.', 'Professional suite $349.00 a year; stand-alone price not read.', 349, True,
          'https://www.link-assistant.com/pricing.html',
@@ -162,7 +162,7 @@ CRAWLERS = (
 
 WHITE_LABEL = (
     tool('SEOPress PRO', 'WordPress plugin', 'Free plugin; white label needs PRO.',
-         'White label and Site audit included in all PRO licences.', '$49.00 a year for one site, ex VAT.', 49, False,
+         'White label and Site audit included in all PRO licenses.', '$49.00 a year for one site, ex VAT.', 49, False,
          'https://www.seopress.org/pricing/',
          'This is a WordPress plugin rather than a client reporting portal. Its pricing page includes both white label and Site audit in PRO. Confirm the report layout you need before treating plugin branding as a client handoff.'),
     tool('Netpeak Spider Pro', 'Desktop, Windows and macOS', 'Free crawl: 500 URLs; white-label reports are Pro only.',

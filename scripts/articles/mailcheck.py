@@ -103,7 +103,7 @@ out is the version of this article we expected to write.</p>
 
 <p>Only <strong>{F.mail_publishing_pct()}% of the sites that answered publish an email address
 at all</strong>. Among the largest sites on the web, the contact address has very nearly
-disappeared: replaced by a form, a help centre, or nothing.</p>
+disappeared: replaced by a form, a help center, or nothing.</p>
 
 <p>That reframes the risk rather than removing it. A dead address is a failure available only
 to sites that still publish one, and the sites that still publish one are small: the
@@ -213,7 +213,7 @@ is a guarantee of failure.</p>
 coverage is uneven and who gets mapped is not random: a shop nobody added is not in this
 survey. A <code>website</code> tag sometimes points at a social page or a chain's national
 site rather than the business's own domain; those are excluded, and the exclusion is a
-judgement we made. {F.small_cities()} UK cities is not the world, and shops are not every kind
+judgment we made. {F.small_cities()} UK cities is not the world, and shops are not every kind
 of small business. The number to take from this is the contrast in the table, not
 {F.small_dead_pct()}% as a rate for small businesses everywhere.</p>
 

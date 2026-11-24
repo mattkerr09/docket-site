@@ -3,7 +3,7 @@
 Promised on the how-to hub. Sourced from the registered check
 `brand.social_consistency`, whose docstring records the miss this is built on:
 on a newsroom, every social link found was a reporter's own account or a cited
-source, and the finding told the organisation to declare them as its own
+source, and the finding told the organization to declare them as its own
 identity. With a pasteable snippet naming a private individual's profile.
 
 ⚠️ THE NEWSROOM IS NOT NAMED. The deploy's third-party gate refuses pages
@@ -28,14 +28,14 @@ from render import render  # noqa: E402
 def sameas() -> Path:
     body = """
 <p class="lede"><code>sameAs</code> is how you tell a search engine that this website, that
-LinkedIn page and that Instagram account are one organisation. It is an identity claim, not a
+LinkedIn page and that Instagram account are one organization. It is an identity claim, not a
 list of links you happen to have, and the difference matters, because the wrong entry is worse
 than a missing one.</p>
 
 <h2>The advice that would have caused harm</h2>
 
 <p>A tool crawls a newsroom, collects every social link it finds, and reports that those
-profiles are missing from the organisation's <code>sameAs</code>. Reasonable-sounding, and
+profiles are missing from the organization's <code>sameAs</code>. Reasonable-sounding, and
 completely wrong: on that site the social links were reporters' own accounts and links to cited
 sources. The suggested markup (ready to paste) would have declared a named journalist's
 personal profile, and somebody else's video, as the publisher's own identity.</p>
@@ -53,7 +53,7 @@ published, not somebody's identity. Only a profile URL can be a <code>sameAs</co
 <p><strong>A profile you own appears across the site, because it sits in the template.</strong>
 Your accounts are in the footer, so they turn up on every page crawled. A reporter's account
 appears on that reporter's articles. A cited source appears once. The ones that belong to the
-organisation are the ones that repeat.</p>
+organization are the ones that repeat.</p>
 
 <h2>Why position does not work and repetition does</h2>
 
@@ -70,7 +70,7 @@ the site actually does.</p>
 
 <h2>Checking yours</h2>
 
-<p>Look at the <code>sameAs</code> block in your organisation markup and ask of each entry:
+<p>Look at the <code>sameAs</code> block in your organization markup and ask of each entry:
 is this a profile, and is it ours? Then look at what you are <em>missing</em>. The accounts in
 your own footer that never made it into the markup are the ones worth adding, and they are
 usually the whole answer.</p>
@@ -97,7 +97,7 @@ citing a check is worth more for saying so than for implying the check has alway
         faq=[
             ("What is sameAs for?",
              "It tells search engines that a website and a set of social profiles are one "
-             "organisation. It is an identity claim rather than a list of links you happen to "
+             "organization. It is an identity claim rather than a list of links you happen to "
              "have on the page."),
             ("Is a missing sameAs worse than a wrong one?",
              "No: the other way round. A missing entry costs a little entity evidence. A "

@@ -3,7 +3,7 @@
 
 ⚠️ EVERY COMMAND AND EVERY QUOTED LINE ON THIS PAGE WAS RUN AGAINST THE SHIPPED
 BINARY at /Applications/Docket.app/Contents/Resources/docket/docket, installed
-from the notarised 1.3.44 DMG on 2026-09-08, not against the source tree, which
+from the notarized 1.3.44 DMG on 2026-09-08, not against the source tree, which
 behaves differently in the one way that matters most here.
 
 Measured, in that order:
@@ -45,7 +45,7 @@ freshness lie rule 5 catches for competitor prices, pointed at ourselves.
 The asymmetry is the way out. **"Last run on 2026-09-08" never becomes false.**
 "Measured against 1.3.44" becomes false the moment 1.3.45 ships. So the page
 carries the date, which stays true forever, and points the reader at their own
-handshake for the version, which is a live product behaviour rather than a
+handshake for the version, which is a live product behavior rather than a
 claim about a past run, and is a stronger falsifier than our stamp anyway.
 
 The frozen basis lives here instead, where it cannot mislead a customer:
@@ -143,9 +143,9 @@ on the web cannot. There, custom connections are for business workspaces and nee
 HTTPS server, and Docket runs on your own computer rather than on the internet.</p>
 
 <p class="note"><strong>Every tool answer on this page was produced by calling a shipped,
-notarised build</strong> on {MEASURED_HUMAN} (the handshake, the tool list and what an
+notarized build</strong> on {MEASURED_HUMAN} (the handshake, the tool list and what an
 unactivated copy returns), not a development checkout, which behaves differently in the one
-way that matters most here (see the licence section below). Your own copy reports its version in the MCP handshake, so you can check this
+way that matters most here (see the license section below). Your own copy reports its version in the MCP handshake, so you can check this
 page against what you actually have; if it disagrees, the page is wrong and we want to hear
 about it.</p>
 
@@ -176,7 +176,7 @@ person is watching. And <code>offline</code> turns off the optional checks (no P
 call, no DNS lookup of your mail domains) though the link check and rendering still reach
 the sites your pages link to or load.</p>
 
-<h2>It is the same engine, and the same licence</h2>
+<h2>It is the same engine, and the same license</h2>
 
 <p>Nothing about this is a cloud service. The crawl runs on your computer exactly as it does when you
 click the button, there is no API key, and there is no per-call charge. Your assistant is
@@ -186,7 +186,7 @@ talking to the app you bought, not to us.</p>
 and the result is the overall score and every problem by name, worst first, and the top problem in full, with a note saying
 what the paid version adds. <code>list_checks</code> works either way, because it crawls
 nothing. A free audit is not kept, so the three tools that read kept audits have nothing to read
-until the copy is activated, and they say so. Activate once with <code>docket licence --key YOUR-KEY</code>, or in the app, and the
+until the copy is activated, and they say so. Activate once with <code>docket license --key YOUR-KEY</code>, or in the app, and the
 audit tool returns every finding from then on.
 Docket is {PRICE_COMPACT}, so there is no seat to add for the assistant.</p>
 
@@ -213,12 +213,12 @@ command line.</p>
              "the same way, because Docket speaks the protocol over stdio."),
             ("Does using Docket through MCP cost extra?",
              "No. There is no API key and no per-call charge. The crawl runs on your own computer, "
-             "the assistant is talking to the copy of Docket you bought, and the licence is "
+             "the assistant is talking to the copy of Docket you bought, and the license is "
              "the same one-time purchase."),
             ("Can an assistant audit a site if Docket is not activated?",
              "Yes, the free version. The audit runs, and the assistant gets the overall score, every "
              "problem by name, worst first, and the top problem in full with its fix. Activating the "
-             "copy, in the app or with docket licence, makes the same tool return every finding."),
+             "copy, in the app or with docket license, makes the same tool return every finding."),
             ("Does Docket work with ChatGPT?",
              "In the ChatGPT desktop app, yes: add Docket under Settings, MCP servers, as a STDIO "
              "server with the command above and the argument mcp. ChatGPT on the web cannot run "

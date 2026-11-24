@@ -521,7 +521,7 @@ def exposure_assessed(slug: str) -> int:
 
 
 def exposure_substitutable_pct(slug: str) -> str:
-    """Formatted, because "0.0%" reads like a rounding artefact and "0%" reads
+    """Formatted, because "0.0%" reads like a rounding artifact and "0%" reads
     like a finding — and the finding is what it is."""
     pct = exposure(slug)["substitutable_pct"]
     return f"{pct:.0f}" if pct == int(pct) else f"{pct:.1f}"
@@ -532,10 +532,10 @@ def exposure_band(slug: str, band: str) -> int:
 
 
 def exposure_defence(slug: str, fragment: str) -> int:
-    """How many pages carry the defence whose description contains `fragment`.
+    """How many pages carry the defense whose description contains `fragment`.
 
     Matched on a fragment rather than the full sentence so rewording the
-    defence text in the app does not silently zero a number on the site.
+    defense text in the app does not silently zero a number on the site.
     """
     for description, count in exposure(slug)["defence_counts"].items():
         if fragment in description:
@@ -845,7 +845,7 @@ def _annual(slug: str) -> tuple:
         "$18-$42/mo ($180-$425/yr)"        -> $216-$5,100/yr   (the yearly
                                               figures multiplied again)
         "$29-$99/mo or $290-$990 lifetime" -> $348-$11,880/yr  (a lifetime
-                                              licence, annualised)
+                                              license, annualised)
         "$29-$489/mo ($25-$422 annual)"    -> $300-$5,868/yr
 
     The first of those is published: the download page's three-year cost table
@@ -1389,7 +1389,7 @@ def download() -> dict:
 
 
 def licence_activations() -> int:
-    """How many machines one licence activates, from `data/licence.json`.
+    """How many machines one license activates, from `data/licence.json`.
 
     ⚠️ ONE PLACE, BECAUSE IT WAS TYPED IN TWO AND THEY DISAGREED. The terms
     page said "up to three machines" in one paragraph and "any machine you own
@@ -1405,9 +1405,9 @@ def licence_activations() -> int:
 
 
 def licence_covers() -> str:
-    """What one licence covers, in the words Docket's Dodo licence email uses (read back 2026-11-04T09:29:49Z: "Covers
+    """What one license covers, in the words Docket's Dodo license email uses (read back 2026-11-04T09:29:49Z: "Covers
     up to 3 computers at a time, Mac or Windows."). One phrase for every page, because the site said "3 Macs" in some
-    places, "three machines" in others and "no seats" in three, while a licence activates on a Mac or a Windows PC
+    places, "three machines" in others and "no seats" in three, while a license activates on a Mac or a Windows PC
     and the limit is enforced (Matthew's full audit, 2026-11-04, row 2)."""
     return f"up to {licence_activations()} computers at a time, Mac or Windows"
 

@@ -361,8 +361,8 @@ def hero_card(src: str, *, try_app: str) -> str:
                    f'data-ev-button="{src}-mac">Get the Mac version</a>.</p>')
         if SITE_BRAND == "checkengine":
             out.append(f'<p class="hero-note win-installer-note">{WIN_INSTALLER_NOTE}</p>')
-    out.append('<p class="hero-pills"><span class="pill">Notarised by Apple</span> '
-               '<span class="pill">One licence, all your sites</span></p>')
+    out.append('<p class="hero-pills"><span class="pill">Notarized by Apple</span> '
+               '<span class="pill">One license, all your sites</span></p>')
     out.append('</div>')
     return "".join(out)
 
@@ -619,7 +619,7 @@ def body() -> str:
 <!-- Placed above the Index because it is the one thing here no other tool does,
      and it was buried as one card in a three-card comparison. Every claim below
      is a mechanism the engine actually performs; the count is derived from the
-     exported catalogue rather than typed. -->
+     exported catalog rather than typed. -->
 <section class="sec"><div class="wrap-wide">
 <div class="sec-head">
   <h2>Can an AI answer even reach you?</h2>
@@ -726,7 +726,7 @@ def body() -> str:
     {CONNECTORS_WORD_CAP} optional checks fetch data Docket cannot produce alone and are on by
     default, so Google PageSpeed is sent the addresses of your homepage and top pages, and
     Google's autocomplete your site's topic words; <code>--offline</code> turns all
-    {CONNECTORS_WORD} off. The licence is checked with our payment provider about once a day.</p></div>
+    {CONNECTORS_WORD} off. The license is checked with our payment provider about once a day.</p></div>
   <div class="card"><div class="card-ico">{ICONS['order']}</div>
     <h3>A CLI, and an MCP server for your AI assistant</h3>
     <p><code>docket audit</code> exits non-zero on a critical issue, such as a noindexed homepage or a
@@ -780,7 +780,7 @@ different orders of magnitude.</p></div>
     <td>{AG["ahrefs-survey-project"]["scope"]}</td></tr>
 </tbody></table></div>
 <div style="max-width:44rem;margin-inline:auto">
-<p>One month at the published agency rate buys at least {agency_multiple("webfx-audit")} Docket licences.
+<p>One month at the published agency rate buys at least {agency_multiple("webfx-audit")} Docket licenses.
 The bottom of the most common one-off project band buys at least {agency_multiple("ahrefs-survey-project")}.
 Docket is bought once and run as often as you like.</p>
 <p>And what you get back is the thing you were paying for: every finding says how bad it is, how
@@ -844,7 +844,7 @@ crawled twice.</p>
 <p><a class="btn" href="{download_url('home-free-block')}" data-ev="Download"
 data-ev-button="home-free-block">Download Docket for Mac</a></p>
 {PHONE_LINK}
-<p class="sub-fine">{MACOS} or later, {MAC_HW}, {DMG_SIZE}, notarised by Apple.</p>
+<p class="sub-fine">{MACOS} or later, {MAC_HW}, {DMG_SIZE}, notarized by Apple.</p>
 </div></section>
 """
 
@@ -864,17 +864,17 @@ FAQ = [
     ("What if it isn't for me?",
      "Ask for a refund within 30 days of buying and you get your money back. No conditions "
      f"and no questions. Write to {SUPPORT_EMAIL}, or reply to the receipt the payment "
-     "processor emails you. The licence key is revoked, so the copy goes back to the free version."),
-    ("How many computers does one licence cover?",
+     "processor emails you. The license key is revoked, so the copy goes back to the free version."),
+    ("How many computers does one license cover?",
      f"{F.licence_covers()[0].upper()}{F.licence_covers()[1:]}. Activating Docket on a computer uses one; "
-     f"deactivate it to move the licence to another. On a Mac: {MAC_HW}, {MACOS} or later."),
+     f"deactivate it to move the license to another. On a Mac: {MAC_HW}, {MACOS} or later."),
     ("Are updates included?",
      "Yes. While Docket is on version 1.x, every update is free and installs through the "
      "app's own updater. Whether a future 2.0 is a paid upgrade has not been decided; if it "
      "ever is, the copy you paid for keeps working."),
     ("Can I use it for client work?",
      "Yes. Audit any number of sites (yours, a client's, a prospect's or a competitor's) "
-     "and charge clients for the work. The licence belongs to the person or company that "
+     "and charge clients for the work. The license belongs to the person or company that "
      "paid; it may not be resold or sublicensed."),
     ("Does it run on Windows?",
      (f"Yes. Docket {RELEASE} has an installer for 64-bit Windows, {WIN_SETUP_SIZE}, signed by "
@@ -898,7 +898,7 @@ FAQ = [
      "docketseo.app/data/knowledge.json. Offline mode turns all "
      f"{CONNECTORS_WORD} off, and every report names the ones that ran. Checking your "
      "links to other sites, and rendering a few pages as a browser would, also reach the "
-     "sites and services those pages link to or load. The licence key is checked with our "
+     "sites and services those pages link to or load. The license key is checked with our "
      "payment provider when you activate it and about once a day after that."),
     ("How is Docket different from Screaming Frog?",
      # ⚠️ Kept from the earlier answer, whose history matters: it used to say

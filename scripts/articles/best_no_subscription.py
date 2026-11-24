@@ -19,7 +19,7 @@ OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe ev
 #: name, where it runs, how it is sold, free version, refund, detail, sources. Alphabetical on purpose: no ranking.
 TOOLS = (
     ('Check Engine SEO', 'Mac (Apple silicon or Intel) and Windows', None,
-     'A full audit with no key: the score, the problem count for each area and the main problem with its fix. The full plan and report exports need a licence.',
+     'A full audit with no key: the score, the problem count for each area and the main problem with its fix. The full plan and report exports need a license.',
      None,
      'It has no custom extraction and no team accounts. Scheduled re-audits run only while the app is open and the computer is awake.',
      (('Check Engine pricing', '/pricing/'),)),
@@ -27,9 +27,9 @@ TOOLS = (
      'Not stated on the page read.', '30-day money-back guarantee, from the deal terms.',
      'The terms here are the deal page\'s: lifetime access and all future updates, 200+ SEO and accessibility checks. The vendor\'s own price page was not read, so confirm it before you buy.',
      (('Earlybird deal page', 'https://earlybird.so/products/bumblecrawl'),)),
-    ('Scrutiny', 'macOS only', '$149 one-off licence, per user.',
+    ('Scrutiny', 'macOS only', '$149 one-off license, per user.',
      'Free use with exporting disabled.', 'Not stated on the page read.',
-     'A native Mac crawler. The page says a licence from version 7 upgrades to version 12 with no upgrade fee. The page also offers bulk and educational discounts.',
+     'A native Mac crawler. The page says a license from version 7 upgrades to version 12 with no upgrade fee. The page also offers bulk and educational discounts.',
      (('Scrutiny for Mac', 'https://peacockmedia.software/mac/scrutiny/'),)),
     ('SEO Site Auditor (AppKatz)', 'Windows 10 and 11', '$9.99 one-time, with unlimited scans and reports.',
      'A 14-day free trial, no card.', 'Not stated on the page read.',
@@ -41,7 +41,7 @@ TOOLS = (
      (('SEOPilot pricing', 'https://seopilot.online/'),)),
     ('SiteAuditLint', 'Windows', 'Pro $99 one-time with unlimited URLs; Agency $159 one-time.',
      '100 URLs per crawl, basic checks and CSV export.', 'Not stated on the page read.',
-     'A Windows desktop app that runs locally. Pro adds an action plan ranked by impact and effort, audit history and comparison, and PDF reports. The page says there is no subscription and no licence key.',
+     'A Windows desktop app that runs locally. Pro adds an action plan ranked by impact and effort, audit history and comparison, and PDF reports. The page says there is no subscription and no license key.',
      (('SiteAuditLint', 'https://www.siteauditlint.com/'),)),
 )
 
@@ -110,14 +110,14 @@ where it does not, the table says so.</p>
 <p>Where a tool runs also changes what you pay. A Windows-only app is no use on a Mac. A web service usually crawls from its own servers rather than from your computer,
 which matters if the site is behind a login or on a private network.</p>
 <h2>What the subscription tools cost, for contrast</h2>
-<p>Screaming Frog's paid licence is ${sf['annual_low']} a year, read {sf_day}. Ahrefs plans that include Site Audit run ${lo} to ${hi} a month, read {ah_day}.
-The entry price of each tool in the table above is below one year of Screaming Frog's licence, but they are not the same products: Screaming Frog is a crawler with a free tier
+<p>Screaming Frog's paid license is ${sf['annual_low']} a year, read {sf_day}. Ahrefs plans that include Site Audit run ${lo} to ${hi} a month, read {ah_day}.
+The entry price of each tool in the table above is below one year of Screaming Frog's license, but they are not the same products: Screaming Frog is a crawler with a free tier
 that has a URL cap, and Ahrefs is a cloud suite. See <a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives for Mac and Windows</a>
 and <a href="/vs/ahrefs-site-audit-alternative/">the cheaper Ahrefs Site Audit alternative comparison</a>.</p>
 <div class="callout" id="check-engine"><h2>Check Engine: sold once, on Mac and Windows</h2>
 <p>Check Engine runs {N_CHECKS} checks across {N_LANES} areas and orders repairs by impact and effort.
 It is {PRICE_COMPACT}, one payment and no subscription, with a {REFUND_DAYS}-day refund and no conditions.
-The free version shows a score, every problem by name, worst first, and the main problem in full with its fix; the full plan and report exports need a licence.</p>
+The free version shows a score, every problem by name, worst first, and the main problem in full with its fix; the full plan and report exports need a license.</p>
 {buy_block('best-no-subscription', try_app='best-no-subscription-try-free', anchor=False)}</div>
 <p>For a Mac-only comparison, read <a href="/mac-seo-audit-tool/">SEO audit tools for Mac and what each costs over three years</a>.
 For free limits, see <a href="/best/free-seo-audit-tools/">free SEO audit tools and their limits</a>.</p>
@@ -135,7 +135,7 @@ For free limits, see <a href="/best/free-seo-audit-tools/">free SEO audit tools 
             ('Which one-time SEO audit tool works on a Mac?',
              'Check Engine runs on Mac and Windows, Scrutiny runs on macOS only, and BumbleCrawl lists Windows and macOS on its lifetime-deal page. SEOPilot runs in the browser. SiteAuditLint and SEO Site Auditor are Windows apps.'),
             ('Does a one-time price include future updates?',
-             'It depends on the vendor. Of the passages read, Scrutiny says a version 7 licence upgrades to version 12 with no upgrade fee, and the BumbleCrawl deal page lists all future updates. Ask each vendor before you buy.'),
+             'It depends on the vendor. Of the passages read, Scrutiny says a version 7 license upgrades to version 12 with no upgrade fee, and the BumbleCrawl deal page lists all future updates. Ask each vendor before you buy.'),
         ])
 
 

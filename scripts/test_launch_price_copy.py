@@ -199,7 +199,7 @@ def check_comparisons(site):
     seoptimer = visible((site / "vs/seoptimer-alternative/index.html").read_text())
     assert f"from month {C._months_past_docket(C._SEOPT_LO)} it has cost more" in seoptimer
     home = visible((site / "index.html").read_text())
-    assert f"at least {R.agency_multiple('webfx-audit')} check engine licences" in home
+    assert f"at least {R.agency_multiple('webfx-audit')} check engine licenses" in home
     mac = visible((site / "mac-seo-audit-tool/index.html").read_text())
     for _, _, _, _, saving in M._cost_rows():
         if saving.startswith("at least"):

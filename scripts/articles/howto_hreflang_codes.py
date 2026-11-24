@@ -145,7 +145,7 @@ standard, neither a country) produces no finding at all. Note too that the langu
 region-slot case is caught only when that language is English: <code>de-en</code> is reported,
 <code>de-fr</code> is not.</p>
 
-<p><strong>Capitalisation is not an error, and Docket will not pretend it is.</strong> {RFC}
+<p><strong>Capitalization is not an error, and Docket will not pretend it is.</strong> {RFC}
 {S_CASE} is unambiguous: "At all times, language tags and their subtags, including private use
 and extensions, are to be treated as case insensitive". The standard recommends uppercase
 regions as a convention, and a convention is not a defect. This is in the code because Docket
@@ -181,7 +181,7 @@ codes that aren't listed in those standards, such as es-419, aren't supported."<
 <code>es-419</code>, because {BCP} explicitly permits {M49} numerics in the region slot, and
 that sentence of Google's says Google does not. Both are accurately reported here: the value is
 well-formed under the standard and unsupported by one search engine. Docket checks the standard,
-so a value like that leaves the audit silently, and silence is not a promise that Google honours
+so a value like that leaves the audit silently, and silence is not a promise that Google honors
 it.</p>
 
 <h2>Retired subtags: a tidy-up, not a fault</h2>
@@ -194,7 +194,7 @@ ji -&gt; yi   Yiddish         jw -&gt; jv   Javanese
 mo -&gt; ro   Moldavian       bh -&gt; bih  Bihari languages</code></pre>
 
 <p>This finding exists because of a specific piece of dishonesty. A global retailer publishing
-<code>in-ID</code> across its hreflang block was told Docket did not recognise the language:
+<code>in-ID</code> across its hreflang block was told Docket did not recognize the language:
 true of Docket's table, and useless, because <code>in</code> is not an unknown language. It is
 the superseded subtag for Indonesian and the registry names its replacement. A notice saying
 "our fault, nothing to do" was sitting on something with a documented answer.</p>
@@ -206,7 +206,7 @@ the pages at the other end in the same edit, or the pair stops lining up. That p
 the subject of <a href="/how-to/fix-hreflang-return-tags/">how to fix hreflang return
 tags</a>, and it is the more expensive failure of the two.</p>
 
-<h2>When Docket says it does not recognise a language</h2>
+<h2>When Docket says it does not recognize a language</h2>
 
 <p>Docket's language table holds {N_TABLE} two-letter subtags: the {N_CURRENT_TWO_LETTER}
 current in the registry as of <code>File-Date</code> {REGISTRY_DATE}, plus <code>bh</code>,
@@ -220,7 +220,7 @@ missing from an earlier, shorter version of the table; a real multilingual site 
 language was unrecognised, and the fix was to widen the table rather than to soften the wording.
 Docket cannot tell your typo from our short list, so it says which of the two it is claiming.</p>
 
-<p>The honest use of that notice: read the codes it lists, and check any you do not recognise
+<p>The honest use of that notice: read the codes it lists, and check any you do not recognize
 yourself against the <a href="{IANA_URL}">{IANA}</a>. That file is plain text and searchable in
 a browser.</p>
 
@@ -268,14 +268,14 @@ rather than from the manual.</p>
              "No. The standard states that language tags and their subtags are to be treated as "
              "case insensitive at all times. Uppercase regions are a recommended convention, "
              "not a requirement, and af-za and af-ZA are the same tag. Docket reports neither."),
-            ("Why does Docket say it does not recognise a language code I know is real?",
+            ("Why does Docket say it does not recognize a language code I know is real?",
              "Because its language table is two-letter only, and some languages have no "
              "two-letter form: Cebuano is the usual example. That finding is a notice carrying "
              "a tool-limit flag: it scores nothing and stays off the fix list, because it is a "
              "statement about the tool rather than about your markup."),
             ("Is a deprecated language subtag like in-ID broken?",
              "It is out of date rather than broken. The registry marks it deprecated and names "
-             "the current subtag, id for Indonesian. Whether a given search engine still honours "
+             "the current subtag, id for Indonesian. Whether a given search engine still honors "
              "the old form cannot be measured from outside, so Docket reports it at LOW as a "
              "tidy-up and makes no claim about what any engine does with it."),
             ("Will Docket catch every invalid country code in my hreflang tags?",

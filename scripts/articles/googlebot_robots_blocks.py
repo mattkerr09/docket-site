@@ -273,7 +273,7 @@ because the page was never read. If your goal is that a page not appear, robots.
 instrument, and the tag side of that argument is
 <a href="/learn/does-noindex-stop-ai-crawlers/">whether noindex stops a crawler</a>.</li>
 <li><strong>robots.txt binds only crawlers that read it and comply.</strong> It is a published
-request, honoured by the crawlers that choose to honour it. A denial is not a lock.</li>
+request, honored by the crawlers that choose to honor it. A denial is not a lock.</li>
 <li><strong>Allowing a crawler in the file does not mean your server will serve it.</strong> A CDN
 rule, a bot-protection product or a rate limiter can refuse a request that robots.txt permits, and
 nothing in the file will show it. If that is your situation, the diagnosis is on

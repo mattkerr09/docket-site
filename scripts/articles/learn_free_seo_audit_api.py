@@ -32,7 +32,7 @@ The response says {quote("Quota exceeded for quota metric 'Queries' and limit 'Q
 <p>If you want a site audit on your own computer, the local command-line help lists JSON, CSV, SARIF and JUnit among its output choices. You do not have to run a web service just to ask the command for a result. An example command using the JSON choice is:</p>
 <pre><code>checkengine audit https://example.com -f json</code></pre>
 <p>This example shows the command shape. We ran the help commands for this article; we did not run this example audit. Use the URL you intend to inspect, and decide how much of the site your review needs to cover before relying on its result.</p>
-<p>Use <code>-f csv</code> if your next step works with CSV. The help describes <code>-f sarif</code> for systems that list findings as alerts, and <code>-f junit</code> for a test-report panel. Pick the format your next tool can read. The licence limits are below.</p>
+<p>Use <code>-f csv</code> if your next step works with CSV. The help describes <code>-f sarif</code> for systems that list findings as alerts, and <code>-f junit</code> for a test-report panel. Pick the format your next tool can read. The license limits are below.</p>
 
 <h2>A local API: keep it on this machine</h2>
 <p><code>checkengine serve</code> runs the local API used by the desktop app. The help lists
@@ -49,7 +49,7 @@ The response says {quote("Quota exceeded for quota metric 'Queries' and limit 'Q
 
 <h2>Which results are free?</h2>
 <p>The site's free-result description gives you your score and every problem by name, worst first, with the worst one in full. The paid version adds the fix for every other problem, in the order to fix them, with the markup to paste and the PDF report.</p>
-<p>The developer guide says full findings and SARIF and JUnit files need a licence key. Choosing JSON leaves those licence limits in place. The help gives no full list of free CSV or local API results, so check access before building a workflow around them.</p>
+<p>The developer guide says full findings and SARIF and JUnit files need a license key. Choosing JSON leaves those license limits in place. The help gives no full list of free CSV or local API results, so check access before building a workflow around them.</p>
 <p>That leaves a practical choice. Try Google's service for the performance result its docs describe. Use the local audit command when you want script output from the installed app. Use the local API when your code needs to talk to that running app, or MCP when an assistant is doing the reading. In each case, decide what result you need before treating free as a description of the whole workflow.</p>
 
 <h2>Source note</h2>

@@ -51,7 +51,7 @@ def _more_free_tools() -> str:
         '<p class="verified-note">Checked on Seobility\'s, SEOptimer\'s and Google\'s own pages: Seobility and PageSpeed Insights on 22 November 2026, '
         'SEOptimer on 9 November 2026 (read by hand). Each row links the page used.</p>\n'
         '<p>Check Engine\'s free app is a different kind of free: a full audit of your site with no key, showing the score, the problem count for each area '
-        'and the main problem with its fix. The full plan and the report exports need a licence.</p>')
+        'and the main problem with its fix. The full plan and the report exports need a license.</p>')
 
 
 #: A searcher who lands here from "search engine checker" (Search Console, 28 days to 21 Nov 2026: 71 impressions at 41.1; Bing's top
@@ -106,7 +106,7 @@ can repeat the check on the same page.</p>
 <p>SEO Spider is downloaded desktop software. Its free version allows up to 500 URLs in a
 single crawl. If the pages you need fit that limit, try it before paying for a crawler.
 If the crawl reaches the limit, do not treat the unread part of the site as checked.</p>
-<p>A licence is {_SF_YEAR} a year in the USD view. That is a yearly charge. For more options, see
+<p>A license is {_SF_YEAR} a year in the USD view. That is a yearly charge. For more options, see
 <a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives for Mac and Windows</a>.</p>
 {checked("Screaming Frog", ("Free crawl and USD licence", "https://www.screamingfrog.co.uk/seo-spider/"))}
 

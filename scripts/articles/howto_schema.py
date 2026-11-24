@@ -44,7 +44,7 @@ descriptions happen to contain one, which is why it survives spot-checking.</p>
 <h2>The site never says who it is</h2>
 
 <p>A site can carry Article markup on every post and Product markup on every listing and still
-never declare the organisation behind them. That is the entity search engines attach
+never declare the organization behind them. That is the entity search engines attach
 everything else to: the thing that makes "who published this" answerable.</p>
 
 <p>Docket reports this at HIGH when a site uses structured data but omits an
@@ -81,7 +81,7 @@ nine.</p>
 set, and filling the required ones matters far more than adding optional ones to types that
 already qualify.</p>
 
-<h2>Coverage, which is a judgement rather than an error</h2>
+<h2>Coverage, which is a judgment rather than an error</h2>
 
 <p>Reported at LOW deliberately. A site where a minority of pages carry markup is not broken.
 Plenty of pages have no rich result to earn. What the number is for is noticing when the

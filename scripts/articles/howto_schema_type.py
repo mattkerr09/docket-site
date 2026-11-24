@@ -1,4 +1,4 @@
-"""A schema type is a factual claim about what your organisation is.
+"""A schema type is a factual claim about what your organization is.
 
 Promised on the how-to hub. Sourced from `local_seo.py` (registered check
 `local.schema`) whose docstrings record three connected failures:
@@ -36,16 +36,16 @@ from render import render  # noqa: E402
 def schema_type() -> Path:
     body = """
 <p class="lede">Structured data is not decoration. A type declaration is a machine-readable
-sentence saying <em>this organisation is a thing of this kind</em>, and a search engine reads it
+sentence saying <em>this organization is a thing of this kind</em>, and a search engine reads it
 as a claim you have made about yourself. Which is why an audit that suggests the wrong type, and
 hands you a block to paste, is doing something more serious than being unhelpful.</p>
 
 <h2>The snippet that told everyone they were a plumber</h2>
 
-<p>This one is ours, and it is the worst thing in the catalogue.</p>
+<p>This one is ours, and it is the worst thing in the catalog.</p>
 
 <p>The suggested-markup builder produced a complete, valid, ready-to-paste JSON-LD block. It
-declared the organisation a plumbing firm, gave it a plumbing company's name, a street address in
+declared the organization a plumbing firm, gave it a plumbing company's name, a street address in
 a city on another continent and a pair of geographic coordinates to match. And it interpolated the
 audited site's own URL and logo into the same block.</p>
 
@@ -81,7 +81,7 @@ actually underneath the thing being named.</p>
 
 <p>The test for whether the local-business checks apply at all is deliberately loose. It keys on
 signals like a published street address, which universities, government offices, hospitals,
-libraries and museums all have. That looseness is correct: those organisations <em>do</em> have
+libraries and museums all have. That looseness is correct: those organizations <em>do</em> have
 local-search work to do, and excluding them would help nobody.</p>
 
 <p>But the output of the check is markup that makes a claim. <strong>Being generous about applying
@@ -95,7 +95,7 @@ precisely the thing the rule exists to prevent.</strong></p>
 <h2>Choosing your own type</h2>
 
 <ul>
-<li><strong>Start from what the organisation is, not from what SEO advice mentions.</strong>
+<li><strong>Start from what the organization is, not from what SEO advice mentions.</strong>
 <code>LocalBusiness</code> is a common answer because it is a commonly recommended one, not
 because it is usually right.</li>
 <li><strong>Read the hierarchy before picking a subtype.</strong> Check that your type actually
@@ -121,7 +121,7 @@ a tool to know and the one that buys the rest of the block its credibility.</li>
 
 <h2>When this matters most</h2>
 
-<p>Structured data that misdescribes your organisation is not a missed opportunity. It is a
+<p>Structured data that misdescribes your organization is not a missed opportunity. It is a
 statement search engines can act on, and the consequences run from ignored markup to manual action
 depending on how far the claim is from the truth. Two cases deserve care:</p>
 
@@ -129,7 +129,7 @@ depending on how far the claim is from the truth. Two cases deserve care:</p>
 <li><strong>Coordinates and addresses.</strong> A wrong location claim is the one most likely to
 be used and most likely to hurt.</li>
 <li><strong>Types that imply regulation</strong>: medical, financial, educational. Claiming to be
-a kind of organisation you are not is a different order of error from a missing property.</li>
+a kind of organization you are not is a different order of error from a missing property.</li>
 </ul>
 
 <h2>The fixes that make it worse</h2>
@@ -148,7 +148,7 @@ than one wrong one.</li>
 
 <p>Declare the type the report named, fill in your real address, and you are done. The finding
 clears whether or not the type is accurate, because no crawler can verify what kind of
-organisation you are. <strong>The check can see the shape of your claim and never its truth</strong>,
+organization you are. <strong>The check can see the shape of your claim and never its truth</strong>,
 which is exactly why the recommendation has to be careful in a way the validation cannot be.</p>
 
 <h2>Where this sits in an audit</h2>
@@ -168,7 +168,7 @@ you &rarr;</a>. For the other ways structured data goes wrong, see
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / Schema types',
         body=body,
         faq=[
-            ("Is LocalBusiness the right schema type for any organisation with an address?",
+            ("Is LocalBusiness the right schema type for any organization with an address?",
              "No. Universities, government offices, hospitals, libraries and museums all publish "
              "addresses, and none of them is a LocalBusiness in schema.org's hierarchy. The "
              "accurate type carries the same fields."),
@@ -180,7 +180,7 @@ you &rarr;</a>. For the other ways structured data goes wrong, see
              "and a tool that interpolates your real domain makes the example data below it read "
              "as researched."),
             ("What should I use if no type fits precisely?",
-             "Go up rather than sideways. Organization is true of every organisation and claims "
+             "Go up rather than sideways. Organization is true of every organization and claims "
              "nothing false, and a wrong specific type is worse than a right general one."),
             ("Does the wrong type actually cause harm?",
              "It can. Markup is read as a claim you made, so a type implying a regulated "

@@ -90,7 +90,7 @@ second because you know what your form does.</li>
 <h2>The same mistake, wearing a different coat</h2>
 
 <p>The check that looks for a route to contact you had this too, and its version shows how the
-fault survives a first fix. It recognised contact routes by anchor text and URL slugs: the
+fault survives a first fix. It recognized contact routes by anchor text and URL slugs: the
 English words people use for a contact page. On an English site that works. On any other site it
 sees nothing, and reports that visitors have no way to get in touch.</p>
 
@@ -146,7 +146,7 @@ Nothing about the page got better and one thing got slightly worse.</p>
 
 <p>Which is the argument for reading a finding rather than clearing it. <strong>A rule simple
 enough to be trustworthy is always simple enough to be satisfied dishonestly</strong>, and the
-only defence is that you know what your page is for and the tool does not.</p>
+only defense is that you know what your page is for and the tool does not.</p>
 
 <h2>Where this sits in an audit</h2>
 
@@ -180,7 +180,7 @@ not &rarr;</a>.</p>
              "Not on its own. An email signup is worth having, but a page whose only ask is to "
              "join a list is usually a page that forgot to ask for the sale."),
             ("My audit says my pages have no way to contact me, but they do. Why?",
-             "Checks that recognise contact links by their wording only see the language they "
+             "Checks that recognize contact links by their wording only see the language they "
              "were written for. Forms and mailto, tel and message links are language "
              "independent, which is why those are counted first."),
             ("Should I add a button just to clear the finding?",

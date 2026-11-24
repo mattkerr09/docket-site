@@ -24,8 +24,8 @@ READINGS = {'rq-conductor': [("contentkingapp.com now redirects to Conductor's M
  'rq-screaming-frog': [('Screaming Frog SEO Spider is desktop software; the free version allows '
                         '500 URLs per crawl',
                         'https://www.screamingfrog.co.uk/seo-spider/'),
-                       ('A licence costs $279 a year in the USD view or £199 a year in the GBP '
-                        'view; licences last one year',
+                       ('A license costs $279 a year in the USD view or £199 a year in the GBP '
+                        'view; licenses last one year',
                         'https://www.screamingfrog.co.uk/seo-spider/pricing/')],
  'rq-semrush': [('Semrush SEO includes Site Audit, 5 websites to monitor and 500 keywords to track '
                  'daily; $139.00 a month on monthly billing or $117.33 a month billed annually',

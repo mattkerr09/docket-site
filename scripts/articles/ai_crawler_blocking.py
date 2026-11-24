@@ -492,7 +492,7 @@ be an error page or an empty body counts as readable and blocks nothing, as it d
 October.</li>
 <li><strong>One vantage point.</strong> One computer asked on one day. A site that serves
 different files to different visitors would not show it.</li>
-<li><strong>Requests, not behaviour.</strong> Nothing here says whether any crawler obeyed any
+<li><strong>Requests, not behavior.</strong> Nothing here says whether any crawler obeyed any
 file, or whether blocking one changed anyone's traffic.</li>
 </ul>
 

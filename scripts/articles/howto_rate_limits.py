@@ -55,13 +55,13 @@ it again, slower. If it goes away, it was about you.</p>
 <h2>A throttle names a wait; a refusal names a door</h2>
 
 <p>HTTP 429 means too many requests, and HTTP 503 means not right now. Both are temporary and
-both are usually <em>correct behaviour</em> by a server that is protecting itself. A 403 is a
+both are usually <em>correct behavior</em> by a server that is protecting itself. A 403 is a
 different sentence: it says this requester is not allowed, and it will still say that tomorrow
 at a slower pace.</p>
 
 <p>The tell that settles it is the <code>Retry-After</code> header. A server that sends one is
 naming a time to come back: it is scheduling the crawler, not refusing it. Well-behaved
-crawlers honour it and return. A rate limit with a <code>Retry-After</code> is not a visibility
+crawlers honor it and return. A rate limit with a <code>Retry-After</code> is not a visibility
 problem at all.</p>
 
 <p>Docket got this wrong for a while and it is worth saying how, because the error is easy to
@@ -111,7 +111,7 @@ crawl-delay. The tokens were dead; the consequence was invented; and the severit
 rested entirely on the consequence.</p>
 
 <p>So when a finding tells you what something <em>costs</em>, check whether the tool measured the
-cost or inferred it. Inferring it means modelling the fallback behaviour of whatever reads the
+cost or inferred it. Inferring it means modelling the fallback behavior of whatever reads the
 file, and most tools do not.</p>
 
 <h2>When none of this matters</h2>

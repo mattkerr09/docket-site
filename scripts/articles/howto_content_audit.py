@@ -30,7 +30,7 @@ The crawler is Site Audit, whose {source_link("product page", AUDIT)} lists {ISS
 almost every audit that stalls stalls here.</li>
 <li><strong>What is each page for?</strong> One page per intent. Two pages chasing the same
 thing compete with each other and split whatever authority they earn.</li>
-<li><strong>Is it good enough to rank?</strong> Depth against what already ranks: a judgement,
+<li><strong>Is it good enough to rank?</strong> Depth against what already ranks: a judgment,
 not a measurement, and the part no tool finishes for you.</li>
 <li><strong>Can it be seen at all?</strong> Indexable, in the HTML, not duplicated, not orphaned.
 Entirely mechanical, and where most of the real damage hides.</li>
@@ -145,7 +145,7 @@ one is at <a href="/how-to/fix-thin-content-pages/">how to fix thin content page
              "No, and one that claims to is scoring a proxy. Tools are reliable on the "
              "mechanical questions: is it indexable, is it duplicated, is it in the HTML, "
              "and those are worth clearing first, because they are cheap and they support "
-             "everything else. The judgement about depth stays yours."),
+             "everything else. The judgment about depth stays yours."),
         ],
     )
 

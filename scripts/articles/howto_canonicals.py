@@ -136,7 +136,7 @@ findings for each test page, with a correct self-referencing canonical as the co
         modified="2026-11-21",  # Added the local crawl findings and fixes.
         faq=[
             ("What happens if a page has two canonical tags?",
-             "Google's documented behaviour is to ignore conflicting canonical tags and "
+             "Google's documented behavior is to ignore conflicting canonical tags and "
              "choose a URL itself. Two tools each writing the tag leaves you with less "
              "control over indexing than having neither."),
             ("Can a canonical tag point to a noindex page?",

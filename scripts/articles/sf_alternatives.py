@@ -42,7 +42,7 @@ It has no custom extraction. It renders a sample of pages in WebKit rather than 
 {free_result_figure()}
 <p>Our <a href="/vs/screaming-frog-alternative/">published free audit</a>, recorded on 9 November 2026 on our own company site, read {_RUN['pages']} pages in {speed_words(_RUN['seconds'])} and found {_RUN['problems']} problems.
 The score was {_RUN['score']} out of 100. This small run does not show large-site coverage, and we did not run the rivals for this comparison.</p>
-<p>The free app shows a score, counts and the main problem with its fix. The full repair plan and reports need a licence.
+<p>The free app shows a score, counts and the main problem with its fix. The full repair plan and reports need a license.
 Scheduled re-audits run only while the app is open and the computer is awake.</p>
 {buy_block('sf-alternatives-page', try_app='sf-alternatives-page-try-free', anchor=False)}</div>
 <h2>Check a result you can verify</h2>

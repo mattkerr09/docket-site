@@ -129,7 +129,7 @@ def check_history(site):
     llms_page = (site / "learn/what-is-llms-txt/index.html").read_text()
     assert f'<a href="/llms.txt">{NEW_HOST}/llms.txt</a>' in llms_page
     substitution = words((site / "learn/ai-substitution/index.html").read_text())
-    assert f"On {NEW_HOST} it is the defence holding most of the site up." in substitution
+    assert f"On {NEW_HOST} it is the defense holding most of the site up." in substitution
     assistants = words((site / "ai-assistants/index.html").read_text())
     assert f"Check {NEW_HOST}/pricing/ for SEO problems" in assistants
     for route in ("vs/ahrefs-site-audit-alternative", "vs/seoptimer-alternative"):

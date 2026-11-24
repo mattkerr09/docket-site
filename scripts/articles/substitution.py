@@ -49,14 +49,14 @@ answers the question forever, and no amount of writing it better changes that.</
 of strength:</p>
 
 <div class="wrap-tbl"><table class="cmp">
-<thead><tr><th>Defence</th><th>Why an answer cannot take it</th></tr></thead>
+<thead><tr><th>Defense</th><th>Why an answer cannot take it</th></tr></thead>
 <tbody>
 <tr><td>Data of your own</td><td>An assistant answering from your numbers has to name you.
 It converts a lost click into a citation, which is a better outcome than the visit</td></tr>
 <tr><td>A transaction</td><td>It can describe your service. It cannot book it, buy it or
 quote it</td></tr>
 <tr><td>Something to operate</td><td>The value is in the doing. A calculator cannot be
-summarised into having been used</td></tr>
+summarized into having been used</td></tr>
 <tr><td>Value behind a login</td><td>What is gated is not in a training set</td></tr>
 <tr><td>A physical place</td><td>Geography is not substitutable by a language model</td></tr>
 <tr><td>Media</td><td>A video loses most of what it is when flattened to text</td></tr>
@@ -74,7 +74,7 @@ one.</p>
 
 <p>Our site scores worse, and that is the honest position rather than a modest one. Docket's
 site is mostly explanation (that is what a site selling an audit tool tends to be), and the
-defence holding most of it up is original data. The page most at risk is the one
+defense holding most of it up is original data. The page most at risk is the one
 explaining what an SEO audit is, which is exactly the shape an assistant answers without a
 click. We know what to do about it and it is not an SEO fix.</p>
 
@@ -98,7 +98,7 @@ calculator.</p>
 
 <p><strong>The retailer scored "media" on 32 of its
 {F.exposure_assessed('retailer')} pages</strong>, and every single hit was the Google
-Tag Manager noscript iframe. A defence that fires on every site running GTM defends nothing.
+Tag Manager noscript iframe. A defense that fires on every site running GTM defends nothing.
 It now counts a <code>&lt;video&gt;</code> or <code>&lt;audio&gt;</code> element, or an iframe
 on a known media host. That number is
 {F.exposure_defence('retailer', 'media')} today.</p>
@@ -161,7 +161,7 @@ way. That is the uncomfortable part and it is why the fix is structural.</p>
 <h2>What to do with a high number</h2>
 
 <ol>
-<li><strong>Publish something only you can measure.</strong> The one defence that converts a
+<li><strong>Publish something only you can measure.</strong> The one defense that converts a
 lost click into a citation. It does not have to be big: a survey of 40 customers is data
 nobody else has. Ours are <a href="/index/ai-directives/">a robots.txt survey</a> and
 <a href="/learn/sameas-entity-signals/">an entity one</a>, and they are the reason most of
@@ -209,10 +209,10 @@ number in a sentence cannot tell you when it has stopped being true.</p>
              "AI answers will erode any particular site. A risk of 0.85 means the page's "
              "value is 85% deliverable elsewhere: a statement about the page, not a "
              "forecast."),
-            ("What is the strongest defence against AI substitution?",
+            ("What is the strongest defense against AI substitution?",
              "Data of your own. An assistant answering from your numbers has to name you, "
              "which turns a lost click into a citation: a better outcome than the visit "
-             "you were going to lose. On docketseo.app it is the defence holding most "
+             "you were going to lose. On docketseo.app it is the defense holding most "
              "of the site up."),
             ("Will writing better content help?",
              "Not for this. A brilliantly written explainer and a mediocre one are equally "

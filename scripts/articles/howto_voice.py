@@ -55,7 +55,7 @@ its job.</p>
 
 <p>It matters when the pages are supposed to be doing the <em>same</em> job. Two service pages
 that read as though they come from different companies make a visitor moving between them do
-work that should not exist. Something summarising your site (a person skimming, or a model
+work that should not exist. Something summarizing your site (a person skimming, or a model
 writing a sentence about you) has no consistent register to reproduce, and produces the average
 of several, which sounds like nobody.</p>
 
@@ -63,7 +63,7 @@ of several, which sounds like nobody.</p>
 
 <p><strong>Rewriting everything to one sentence length.</strong> That is not a voice, it is a
 metronome. The measure would improve and the writing would get worse, which is the clearest sign
-you are optimising a proxy rather than the thing it stands for.</p>
+you are optimizing a proxy rather than the thing it stands for.</p>
 
 <p><strong>Running the site through something that homogenises prose.</strong> You will pass and
 you will sound like every other site that did the same. The register you end up with is the
@@ -85,7 +85,7 @@ that survives contact with a deadline.</p>
 <h2>What an audit cannot tell you</h2>
 
 <p>Whether your writing is any good. Whether the difference it found is deliberate. Whether the
-voice you settled on is the right one for the people you are selling to. Those are judgements,
+voice you settled on is the right one for the people you are selling to. Those are judgments,
 and a measurement that claimed to make them would be worth less than one that admits it counts
 sentences.</p>
 
@@ -114,7 +114,7 @@ and <a href="/learn/brand-consistency/">a longer argument</a>.</p>
              "different companies."),
             ("Should I rewrite everything to the same sentence length?",
              "That is not a voice, it is a metronome. The measure would improve and the "
-             "writing would get worse, which is the clearest sign of optimising a proxy "
+             "writing would get worse, which is the clearest sign of optimizing a proxy "
              "instead of the thing it stands for."),
             ("What is the practical fix?",
              "Group pages by the job they do rather than by navigation, and make each group "

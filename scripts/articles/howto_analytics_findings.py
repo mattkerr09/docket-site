@@ -121,7 +121,7 @@ path.</li>
 
 <ul>
 <li><strong>Installing a second analytics product to clear a finding.</strong> You now have two
-sources of truth that will disagree, and a slower site, because a report did not recognise the one
+sources of truth that will disagree, and a slower site, because a report did not recognize the one
 you had.</li>
 <li><strong>Removing a retired tag before the replacement is verified.</strong> The retired tag may
 be the only thing still collecting. Confirm the new one is receiving data first.</li>
@@ -131,7 +131,7 @@ is harder to notice than under-counting and corrupts every comparison you make a
 
 <h2>How to pass this check without measuring anything</h2>
 
-<p>Put a tag container on every page. Every page now carries something an audit recognises as
+<p>Put a tag container on every page. Every page now carries something an audit recognizes as
 analytics infrastructure, the coverage number goes to full, and the container can be configured to
 load nothing at all.</p>
 
@@ -176,7 +176,7 @@ and what the area deliberately does not do) see
              "a template; missing everywhere means nothing is being measured at all."),
             ("Should I add a second analytics tool to clear the finding?",
              "No. You would gain two sources of truth that disagree and a slower site, because a "
-             "report did not recognise the one you already had."),
+             "report did not recognize the one you already had."),
         ],
     )
 

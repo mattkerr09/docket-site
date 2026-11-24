@@ -71,7 +71,7 @@ is honest: rewriting a page is not a settings change.</p>
 <p>The fix text is a single sentence, and it is the part worth reading twice:</p>
 
 <blockquote><p>Rewrite in the business's own voice with specifics only you have: real prices, real
-timelines, named neighbourhoods, actual customer situations.</p></blockquote>
+timelines, named neighborhoods, actual customer situations.</p></blockquote>
 
 <p>That is not a style note. Stock phrasing is a symptom; the disease is that the page contains
 nothing a competitor could not have written. Prices, timelines, place names and real customer
@@ -81,7 +81,7 @@ the sentence to be about.</p>
 
 <h2>Why two phrases, and the entry that was removed</h2>
 
-<p>The threshold is the check's defence against convicting ordinary writing, and it was very
+<p>The threshold is the check's defense against convicting ordinary writing, and it was very
 nearly not enough.</p>
 
 <p>The list once contained an ordinary English connective that predates the language models by a
@@ -234,7 +234,7 @@ version of the question is
              "matched partly on a reader's words. That gap is known and recorded."),
             ("What should I do if my pages are flagged?",
              "The check's own advice is to rewrite in the business's own voice with "
-             "specifics only you have: real prices, real timelines, named neighbourhoods, "
+             "specifics only you have: real prices, real timelines, named neighborhoods, "
              "actual customer situations. Those are the things a model cannot invent for "
              "you, and supplying them usually displaces the stock phrasing by itself."),
         ],

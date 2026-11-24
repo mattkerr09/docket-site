@@ -34,9 +34,9 @@ def answers() -> list[dict]:
     # This launch fix is confined to scripts; the source claim still matches /download/.
     for item in records:
         if item["id"] == "activate":
-            item["answer"] = "Your licence key arrives by email with your receipt. {KEY_REPORT_INSTRUCTION}"
+            item["answer"] = "Your license key arrives by email with your receipt. {KEY_REPORT_INSTRUCTION}"
             item["help_answer"] = "Use the key sent with your purchase receipt. {KEY_REPORT_INSTRUCTION}"
-            item["source"]["claim"] = ["The licence key arrives with your receipt.", "{KEY_REPORT_INSTRUCTION}"]
+            item["source"]["claim"] = ["The license key arrives with your receipt.", "{KEY_REPORT_INSTRUCTION}"]
     return records
 
 
@@ -66,7 +66,7 @@ Start with the task below. Each link goes to the guide that explains it.</p>
 <ul>
 <li><a href="/pricing/">Check the price and what a purchase includes</a>.</li>
 <li><a href="/download/">Find the key on your receipt and paste it into the app</a>.</li>
-<li><a href="/legal/terms/">Read the licence rules and how to move to another computer</a>.</li>
+<li><a href="/legal/terms/">Read the license rules and how to move to another computer</a>.</li>
 <li><a href="/legal/refunds/">Read the refund policy and how to ask</a>.</li>
 </ul>
 
@@ -105,7 +105,7 @@ Start with the task below. Each link goes to the guide that explains it.</p>
 
 def support() -> Path:
     body = f"""
-<p class="lede">Need help with a licence, refund or payment? Email
+<p class="lede">Need help with a license, refund or payment? Email
 <a href="mailto:{R.SUPPORT_EMAIL}">{R.SUPPORT_EMAIL}</a>, or reply to your receipt.
 Keep those details private. <a href="/contact/">More: contact options</a>.</p>
 
@@ -125,12 +125,12 @@ if it supports your case.</li>
 For a Mac or Windows report, include your macOS or Windows version.
 <a href="/contact/">More: reporting a crash or bug</a>.</p>
 
-<h2>A licence or payment problem</h2>
+<h2>A license or payment problem</h2>
 <p>Email <a href="mailto:{R.SUPPORT_EMAIL}">{R.SUPPORT_EMAIL}</a> or reply to your receipt.
 These requests carry a name and order reference, so keep them out of the public tracker.
 <a href="/contact/">More: private contact</a>.</p>
 <ul>
-<li><a href="/legal/terms/">Licence rules, moving computers and a lost or broken computer</a>.</li>
+<li><a href="/legal/terms/">License rules, moving computers and a lost or broken computer</a>.</li>
 <li><a href="/legal/refunds/">Refund rules, how to ask and what happens to your copy</a>.</li>
 </ul>
 
@@ -146,8 +146,8 @@ answer. If Docket is wrong, the correction is written down where the mistake was
 For purchase and setup questions, <a href="/faq/">read the FAQ</a>.</p>
 """
     return R.render(
-        cat="support", slug="", title="Docket support: licence, billing and bug reports",
-        desc="Get Docket support for a licence, payment or site audit finding. Find what to send with a bug report and links to the refund and licence rules.",
+        cat="support", slug="", title="Docket support: license, billing and bug reports",
+        desc="Get Docket support for a license, payment or site audit finding. Find what to send with a bug report and links to the refund and license rules.",
         h1="Get help with Docket",
         crumb='<a href="/">Docket</a> / <a href="/help/">Help</a> / Support',
         body=R.with_next_step(body, "page-support", short=True), schema_type="ContactPage",
@@ -161,14 +161,14 @@ def faq() -> Path:
     body = """
 <p class="lede">Can you try Docket before paying, and what happens after you install it?
 The answers below cover the purchase, your first audit and where to get help.</p>
-<p>Start with trying the app, its price, your computer and the licence. Then read about setup,
+<p>Start with trying the app, its price, your computer and the license. Then read about setup,
 reports and problems after installing. Each answer links to the page with the full details.</p>
 <p>Want a guide for a task? <a href="/help/">Choose a help guide</a>.
 Need to report a problem? <a href="/support/">Contact support</a>.</p>
 """
     return R.render(
         cat="faq", slug="", title="Docket FAQ: buying, setup and your first audit",
-        desc="Questions about buying Docket and running a site audit. Read about the free version, price, licence, Mac and Windows setup, reports and support.",
+        desc="Questions about buying Docket and running a site audit. Read about the free version, price, license, Mac and Windows setup, reports and support.",
         h1="Before you buy and after you install",
         crumb='<a href="/">Docket</a> / <a href="/help/">Help</a> / FAQ',
         body=R.with_next_step(body, "page-faq", short=True), schema_type="", faq=[question_answer(item) for item in items],

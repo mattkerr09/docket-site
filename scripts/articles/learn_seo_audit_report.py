@@ -81,14 +81,14 @@ The score describes the pages reached. Finish the crawl before judging the whole
 <thead><tr><th>Area</th><th>Score</th><th>Issues</th></tr></thead><tbody>{''.join(areas)}</tbody></table></div>
 
 <h2>The action plan starts with Build, then Polish</h2>
-<p>The action plan places the colour work under Build. The rest sits under Polish, in the order shown below. This is the report's order, including notices that ask for a check rather than a repair. Read each explanation before treating the list as a set of changes to make.</p>
+<p>The action plan places the color work under Build. The rest sits under Polish, in the order shown below. This is the report's order, including notices that ask for a check rather than a repair. Read each explanation before treating the list as a set of changes to make.</p>
 <div class="wrap-tbl"><table data-table="plan"><caption>The action plan</caption>
 <thead><tr><th>Order</th><th style="width:5rem;min-width:5rem;padding:0.6rem 1rem">Stage</th><th>Finding, in the report's words</th></tr></thead><tbody>{plan}</tbody></table></div>
 
 <h2>Read the finding, not only its heading</h2>
-<p>These findings include the report's full detail and fix text. The colour finding is useful because it asks you to check intent. Similar colours can be deliberate. The headline finding gives the actual search title and page headline, so you can decide whether a visitor would find the change of wording confusing.</p>
+<p>These findings include the report's full detail and fix text. The color finding is useful because it asks you to check intent. Similar colors can be deliberate. The headline finding gives the actual search title and page headline, so you can decide whether a visitor would find the change of wording confusing.</p>
 {''.join(findings)}
-<p>The report recommends adding an official profile, with no guarantee of a search position. The title example also needs a person's judgement. Shared words can help make a promise clear, but the wording still has to describe what the page offers.</p>
+<p>The report recommends adding an official profile, with no guarantee of a search position. The title example also needs a person's judgment. Shared words can help make a promise clear, but the wording still has to describe what the page offers.</p>
 
 <h2>What this audit could not measure</h2>
 <p>The report separates these limits from work that could recover score points. Its explanation is:

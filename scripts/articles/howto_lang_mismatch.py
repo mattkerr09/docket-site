@@ -62,10 +62,10 @@ automated check that reads the body will tell you the page is Dutch. It is not. 
 
 <p>Docket now catches one shape of this and says so: when most of a page's words sit inside
 link text, the page is a listing rather than a piece of writing, and the finding is withheld.
-That covers a catalogue, an index or a directory: the titles are links. <strong>It does not
+That covers a catalog, an index or a directory: the titles are links. <strong>It does not
 cover foreign prose that is not links</strong>, such as a quoted introduction or a pasted
-review in running text, so the fault above is still one you have to recognise yourself. The
-guard was added because this check was wrong about a real library catalogue.</p>
+review in running text, so the fault above is still one you have to recognize yourself. The
+guard was added because this check was wrong about a real library catalog.</p>
 
 <h2>Which one you have, in one minute</h2>
 

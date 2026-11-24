@@ -114,7 +114,7 @@ by itself. Real fixes are made in the pages and documents.</p>
              f"{T['standard']}. The interim final rule changed only the dates."),
             ("Do old PDFs on a town website have to be made accessible?",
              "Not if they were posted before your date, unless people still use them to apply for, get or take part "
-             "in a service, programme or activity. Documents posted after your date have to meet the standard."),
+             "in a service, program or activity. Documents posted after your date have to meet the standard."),
         ],
     )
 

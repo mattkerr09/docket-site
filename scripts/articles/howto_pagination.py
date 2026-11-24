@@ -39,7 +39,7 @@ statement about the page, and it is false. Page two is not another copy of page 
 different items.</p>
 
 <p>The cost is not the archive page itself, which nobody was searching for. It is everything
-<strong>only reachable from it</strong>. On a catalogue or a blog with a long back-file, the
+<strong>only reachable from it</strong>. On a catalog or a blog with a long back-file, the
 deeper pages are the only route to most of the site. A canonical is a hint. If a crawler treats these pages as duplicates, it
 may stop fetching them, and the items only reachable through them may stop being crawled too.</p>
 

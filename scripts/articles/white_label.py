@@ -37,7 +37,7 @@ Ask for a sample from the same plan you would buy. A PDF without a vendor's name
 A plugin's white-label setting may solve a WordPress task without covering the same handoff as a cloud reporting tool.</p>
 <div class="callout" id="check-engine"><h2>Check Engine: our branded report exports</h2>
 <p>The paid app replaces Check Engine's name and logo with your agency's name and logo on PDF and HTML reports, with a Prepared by line.
-A licence covers {F.licence_covers()}, and the refund period is {REFUND_DAYS} days.
+A license covers {F.licence_covers()}, and the refund period is {REFUND_DAYS} days.
 It has no client portal, custom report domain, editable report templates or rank tracking.</p>
 <figure class="shot"><img src="{br['src']}" width="{br['width']}" height="{br['height']}" loading="lazy" decoding="async"
 alt="A real audit report with a placeholder logo and the name {escape(br['name'])}.">

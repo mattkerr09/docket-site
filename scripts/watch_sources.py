@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Have the primary sources moved since the knowledge feed was last compiled?
 
-`publish_knowledge.py` says the honest thing: *"The judgement in keeping this
+`publish_knowledge.py` says the honest thing: *"The judgment in keeping this
 current is not automatable — deciding that a newly announced crawler matters, or
 that a piece of advice has been superseded, means reading primary sources and
 thinking."* That is true and this does not pretend otherwise.

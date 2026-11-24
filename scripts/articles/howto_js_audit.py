@@ -53,7 +53,7 @@ surface with a separate failure mode.</p>
 
 <p>Then look at the body text inside those bytes, not the byte count. A big HTML payload with
 almost nothing readable in it is exactly the shape you are hunting. A page can be 200 KB of
-markup and carry forty words a reader would recognise.</p>
+markup and carry forty words a reader would recognize.</p>
 
 <h2>Step 2: render the same URL and compare</h2>
 

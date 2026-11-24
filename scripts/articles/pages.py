@@ -289,7 +289,7 @@ Our <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_FRE
 <ol class="steps" id="buy">
 <li><strong>Download</strong> the app, free to try: <a href="{download_url('download-steps')}" data-ev="Download"
 data-ev-button="download-steps">Docket {RELEASE} for Mac</a>, {DMG_SIZE}.{(f' On an Intel Mac, <a href="{download_url("download-steps-intel", to=INTEL_DMG)}" data-ev="Download" data-ev-button="download-steps-intel">the Intel version</a>.') if INTEL else ''}{(f' On Windows, <a href="{download_url("download-steps-windows", to=WIN_SETUP)}" data-ev="Download" data-ev-button="download-steps-windows">the Windows installer</a>, {WIN_SETUP_SIZE}.') if WINDOWS else ''}</li>
-<li><strong>Buy once</strong> when you are ready. The licence key
+<li><strong>Buy once</strong> when you are ready. The license key
 arrives with your receipt.{buy_block("download-steps", sample=True, big=True, sale_first=True)}
 <p class="hero-note">{bundle_link("docket-download-bundle", "download-bundle", lead="Or all three of our apps, Docket SEO, Crisp and Outlier, for")}.</p></li>
 <li>{KEY_REPORT_INSTRUCTION}
@@ -308,7 +308,7 @@ in each area, to send to a client or a colleague.</p>
 {DMG_SIZE}{(' for the Mac, ' + WIN_SETUP_SIZE + ' for Windows') if WINDOWS else ''}. No subscription, no crawl credits, no per-seat pricing. Audit as many sites as
 you like, for as long as you like. There is no account to create. The app sends three anonymous counts,
 once per copy and per event. Activating
-your licence checks the key with our payment provider once, and about once a day after that.
+your license checks the key with our payment provider once, and about once a day after that.
 The crawl and the report stay on your {'computer' if WINDOWS else 'Mac'}. {CONNECTORS_WORD_CAP} optional checks, on by default,
 reach outside it, among them Google PageSpeed, which is sent the addresses of your homepage and
 top pages, and Google's autocomplete, which is sent your site's topic words;
@@ -363,7 +363,7 @@ above are not overpriced for what they do; they are rented rather than owned.</p
 
 <h2>Checking what you downloaded</h2>
 
-<p>The Mac app is signed with a Developer&nbsp;ID and notarised by Apple, so macOS verifies it
+<p>The Mac app is signed with a Developer&nbsp;ID and notarized by Apple, so macOS verifies it
 with Apple before it opens and you need do nothing. The Linux tarball has no equivalent. It is
 a plain archive from a URL, so every release publishes
 <a href="{SUMS}">SHA256SUMS</a> covering all of its artifacts:</p>
@@ -375,16 +375,16 @@ grep linux SHA256SUMS | shasum -a 256 -c -</code></pre>
 <p>Be clear about what that proves and what it does not. It proves the file arrived intact and
 is the one this release published. It does <strong>not</strong> prove authorship: the checksums
 sit on the same release as the tarball, so anyone able to replace one could replace the other.
-Apple's notarisation of the Mac build is a genuinely stronger guarantee, and pretending the two
+Apple's notarization of the Mac build is a genuinely stronger guarantee, and pretending the two
 are equivalent would be exactly the kind of claim this tool exists to catch.</p>
 
 <h2>Opening it</h2>
-<p>Double-click it. Docket is signed with a Developer&nbsp;ID and notarised by Apple, so
+<p>Double-click it. Docket is signed with a Developer&nbsp;ID and notarized by Apple, so
 macOS opens it without a security warning and without any of the right-click or Terminal
 workarounds that unsigned software needs.</p>
 
 <h2>What happens on first launch</h2>
-<p>Docket opens and starts its local audit engine. If you have bought it, paste the licence key
+<p>Docket opens and starts its local audit engine. If you have bought it, paste the license key
 from your receipt email once. Either way the app shows a single field: type a domain,
 press Run audit, and watch it crawl. There is no onboarding, no project setup and no plan
 selection, because none of those are necessary for the thing you came to do.</p>
@@ -396,7 +396,7 @@ engine unpacks itself". That was an explanation nobody had measured, and timing 
 the shipped bundle put its startup at a fifth of a second with no unpacking step to be found.
 The delay is real and the reason given for it was invented, so the reason is gone.</p>
 
-<p>There is no security prompt to get past: the app is notarised, so macOS verifies it with
+<p>There is no security prompt to get past: the app is notarized, so macOS verifies it with
 Apple and opens it.</p>
 
 <h2>The command line</h2>
@@ -486,7 +486,7 @@ Googlebot constantly. Everything is reported as "claimed" until you pass <code>-
 which does the reverse-DNS-then-forward-lookup check
 <a href="https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot">Google
 documents</a>. It is off by default because it is a DNS round trip per distinct IP. Lines that
-are not in a recognised format are counted and reported rather than skipped, because a parser
+are not in a recognized format are counted and reported rather than skipped, because a parser
 that quietly drops a third of a file produces confident numbers about the rest.</p>
 
 <p><a href="/vs/screaming-frog-alternative/">Screaming Frog</a> sells a dedicated
@@ -515,13 +515,13 @@ takes longer, and if it is outside the part of the ranks Docket reads, Docket sa
 inventing a number. <code>--referring</code> streams the whole graph, several gigabytes, to list the
 domains linking in; it takes minutes and writes nothing to disk.</p>
 
-<h3><code>docket checks</code>, <code>serve</code>, <code>mcp</code>, <code>licence</code> and <code>version</code></h3>
+<h3><code>docket checks</code>, <code>serve</code>, <code>mcp</code>, <code>license</code> and <code>version</code></h3>
 <p><code>checks</code> prints every check the engine runs, grouped by area, with its id and title.
 <code>serve</code> runs the local API the desktop app talks to, on 127.0.0.1, which is also
 how you would drive Docket from your own scripts. <code>mcp</code> speaks the Model Context
 Protocol over stdio, so an AI assistant can run audits and read kept ones
-(<a href="/for/developers/#mcp">the config to paste</a>). <code>licence --key</code> activates this
-copy and <code>licence</code> on its own shows its state. <code>version</code> prints the version.</p>
+(<a href="/for/developers/#mcp">the config to paste</a>). <code>license --key</code> activates this
+copy and <code>license</code> on its own shows its state. <code>version</code> prints the version.</p>
 
 <h2>Requirements and limits</h2>
 <ul>
@@ -536,7 +536,7 @@ it is not: there is no Linux desktop app, only the CLI, and <code>--render</code
 there. The renderer is a WebKit helper that exists only on macOS, so on Linux Docket reports
 that rendering was requested and did not happen rather than quietly skipping it.</li>
 <li><strong>An internet connection to the site you are auditing</strong>, and to our payment
-provider when the licence is activated and re-checked.</li>
+provider when the license is activated and re-checked.</li>
 <li><strong>Crawls are bounded</strong> by page count, depth, wall-clock time and response
 size. The defaults are deliberately polite; you can raise them.</li>
 </ul>
@@ -558,7 +558,7 @@ says which checks did not run rather than quietly scoring them.</p>
 <p>Docket also asks {LEGACY_HOST + "/updater.json" if SITE_BRAND == "checkengine" else HOST} when it opens, and every thirty minutes while it stays open,
 whether a newer version exists, and tells you if there is one. It sends nothing but the request
 itself, it never installs anything without you saying yes, and <code>Check for Updates…</code>
-in the Docket menu does the same thing on demand. It also makes a licence check and sends three
+in the Docket menu does the same thing on demand. It also makes a license check and sends three
 anonymous app counts. The <a href="/legal/privacy/">privacy page</a> lists each request and how to
 turn the counts off.</p>
 
@@ -611,7 +611,7 @@ finding genuinely carries different weight depending on how the business gets fo
 <p>Missing <code>LocalBusiness</code> schema is close to fatal for a business that lives on
 "near me" searches and completely irrelevant to a SaaS company selling to another country. A
 slow product page costs an ecommerce site money on every session and costs a reference site
-almost nothing. Neither of those is a judgement about how good the site is; they are facts
+almost nothing. Neither of those is a judgment about how good the site is; they are facts
 about which door customers come through.</p>
 
 <p>The place this matters most is the middle of the list. Critical findings are critical for
@@ -636,7 +636,7 @@ run on a macOS runner.</p>
 <h2><a href="/for/ecommerce/">For online shops</a></h2>
 <p>We audited ten large retailers before writing this one, and the result contradicted the
 pitch: none had broken product markup. What did show up, and where Screaming Frog is the
-better tool for a catalogue.</p>
+better tool for a catalog.</p>
 
 <h2><a href="/for/local-business/">For local businesses</a></h2>
 <p>Why you are not in the map pack: LocalBusiness schema, NAP consistency, and the geo
@@ -711,14 +711,14 @@ audits and want a lead generation tool, that is what the subscription buys.</p>
 <p>The other tools that put your name on a report, and what each costs, are set side by side in
 <a href="/best/white-label-seo-audit-tools/">white-label SEO audit tools for agencies</a>.</p>
 
-<p>The cost that hurts an agency is usually not the licence. It is the per-seat and
+<p>The cost that hurts an agency is usually not the license. It is the per-seat and
 per-crawl metering that makes you think twice before auditing a prospect. Docket is a one-time
 download that runs on your machine, so a pre-sales audit costs you nothing but the ten minutes
 it takes.</p>
 
 <h2>The pre-sales audit problem</h2>
 <p>Cloud SEO platforms meter crawls. That is a reasonable way to price infrastructure, and it
-has a predictable effect on behaviour: you ration audits. You crawl a prospect's site once
+has a predictable effect on behavior: you ration audits. You crawl a prospect's site once
 rather than properly, you skip the re-crawl that would verify a fix, and you hesitate before
 running a speculative audit on a lead that may not convert.</p>
 <p>Running locally removes the calculation entirely. Audit every lead. Audit them again after
@@ -751,7 +751,7 @@ during the working week, not one that needs unattended overnight runs.</p>
 <h2>Competitor comparison for pitches</h2>
 <p>Attach competitor URLs to a client site and Docket audits them on the same settings, then
 shows where the client leads and trails area by area, plus the issues <em>every</em>
-competitor has already fixed. That last list is the most persuasive artefact in the tool,
+competitor has already fixed. That last list is the most persuasive artifact in the tool,
 because it converts "you should do this" into "everyone you compete with already did".</p>
 
 <h2>Handing the fix list to a developer</h2>
@@ -823,7 +823,7 @@ __AGENCY_FORM__
         faq=[
             ("Can I use Docket for client work?",
              "Yes. " + (founding_price_sentence() if FOUNDING_OPEN else f"Docket is {PRICE_COMPACT}.")
-             + " There is no per-crawl charge; one licence covers " + F.licence_covers() + ". You can audit as many client and "
+             + " There is no per-crawl charge; one license covers " + F.licence_covers() + ". You can audit as many client and "
              "prospect sites as you like and charge for the work."),
             ("Can I white-label the report?",
              "Yes, in the paid version. Add your agency's name and logo under Reports, then Report "
@@ -861,8 +861,8 @@ command line yet.</p>
 
 <p>On a hosted runner it runs Docket's free version, which needs no key: the score, every
 problem by name, the most important problem in full, and the exit code. That is enough to
-gate a deploy. The full findings and the SARIF and JUnit files below need a licence key, and a
-licence activates on {F.licence_covers()}. A fresh hosted runner is a new computer each time, so
+gate a deploy. The full findings and the SARIF and JUnit files below need a license key, and a
+license activates on {F.licence_covers()}. A fresh hosted runner is a new computer each time, so
 use the key on a self-hosted runner, which keeps its one activation.</p>
 
 <h2>Where the binary actually is</h2>
@@ -893,7 +893,7 @@ jobs:
           fail-on: critical</code></pre>
 
 <p>No runtime to install, no <code>pip install</code>, no lockfile to resolve. On macOS the
-download is the {DMG_SIZE} app, notarised by Apple, so nothing has to be talked past Gatekeeper. Process
+download is the {DMG_SIZE} app, notarized by Apple, so nothing has to be talked past Gatekeeper. Process
 overhead was {F.ci_overhead_seconds()}s of the wall-clock in every run measured; effectively all
 of the time is the crawl itself, at about {F.ci_seconds_per_page()} seconds per page.</p>
 
@@ -943,7 +943,7 @@ was impossible is worse than one that fails, because the team believes the gate 
 <h2>Findings on the Security tab instead of in the log</h2>
 
 <p>An exit code tells a build to stop and nothing else, so whoever sees red opens the log and
-reads text. With a licence key in <code>DOCKET_LICENCE_KEY</code>, <code>-f sarif</code> writes SARIF 2.1.0, the format GitHub, GitLab and Azure all
+reads text. With a license key in <code>DOCKET_LICENCE_KEY</code>, <code>-f sarif</code> writes SARIF 2.1.0, the format GitHub, GitLab and Azure all
 ingest, and the findings become listed alerts with their severity, their description and the
 fix attached:</p>
 
@@ -983,7 +983,7 @@ red tests.</p>
 <h2>The older action, for SARIF and JUnit on macOS</h2>
 
 <p><code>mattkerr09/docket-audit-action</code> is the one to use. This site's own repository also
-carries an action, for an Apple silicon macOS runner with a licence key, that writes the SARIF or
+carries an action, for an Apple silicon macOS runner with a license key, that writes the SARIF or
 JUnit file for you:</p>
 
 <pre><code>      - uses: mattkerr09/docket-site@{RELEASE}
@@ -1010,7 +1010,7 @@ hundred pull requests in a month.</p>
 
 <p>Worth saying plainly: that is a recurring cost on a tool sold as a one-time
 {PRICE_COMPACT}, and it is GitHub's, not ours. If it bothers you, gate on merges to main rather
-than every push, or run the job on a computer you already own. There is no per-seat price, but a licence
+than every push, or run the job on a computer you already own. There is no per-seat price, but a license
 covers {F.licence_covers()}, and a runner that activates the key uses one of them: keep one self-hosted
 runner, or deactivate the key when a runner is retired.</p>
 
@@ -1061,10 +1061,10 @@ and <code>compare_audits</code> says what changed between two audits of the same
 
 <p>What the assistant gets depends on the copy. An unactivated copy returns the free version: the
 score, every problem by name, worst first, and the most important problem in full with
-its fix. With a licence the same call returns every finding and the ranked plan. There is no API key
+its fix. With a license the same call returns every finding and the ranked plan. There is no API key
 and no per-call charge, because the audit runs in the app you installed.</p>
 
-<p class="note"><strong>Checked on {MCP_CHECKED_HUMAN}</strong> against a notarised copy of the current download, by
+<p class="note"><strong>Checked on {MCP_CHECKED_HUMAN}</strong> against a notarized copy of the current download, by
 speaking the protocol to it directly: the handshake names <code>docket</code> and the app's own version,
 <code>tools/list</code> returns exactly these five tools, and an <code>audit_site</code> call on an
 unactivated copy returned the score, the counts for all {N_LANES} areas and the top problem in full.
@@ -1202,7 +1202,7 @@ does that properly with custom extraction and Docket does not do it at all. We
 <a href="/learn/audit-tool-accuracy/">decided against building it</a> rather than shipping a
 worse version of a mature feature, and for inventory-scale auditing that decision means
 Screaming Frog is the right tool. Its crawl has no page ceiling either, which matters when a
-catalogue runs to six figures.</p>
+catalog runs to six figures.</p>
 
 <p>For keyword and competitor product research, Ahrefs and Semrush own search-volume indexes
 that Docket has no equivalent of and is not trying to build.</p>
@@ -1211,12 +1211,12 @@ that Docket has no equivalent of and is not trying to build.</p>
 
 <p>The four areas a crawler does not cover, which on an ecommerce site are: whether an AI
 answer <a href="/learn/ai-substitution/">replaces the page</a> a customer would have visited;
-whether your <a href="/learn/brand-consistency/">brand is consistent</a> across a catalogue
+whether your <a href="/learn/brand-consistency/">brand is consistent</a> across a catalog
 built by several teams over several years; whether the checkout path's copy actually converts;
 and whether your <a href="/learn/dead-contact-address/">contact address can receive mail</a>,
 which for a shop taking returns is not a small thing.</p>
 
-<p>Plus the deploy gate. A catalogue site ships constantly, and
+<p>Plus the deploy gate. A catalog site ships constantly, and
 <a href="/for/developers/">a noindex reaching production</a> is the mistake that costs the most
 and is noticed the latest.</p>
 
@@ -1252,9 +1252,9 @@ and is noticed the latest.</p>
              "believing any tool that accuses you of this."),
             ("Can Docket extract prices from every product page?",
              "No. Screaming Frog does that with custom extraction and it is the right tool "
-             "for auditing a catalogue against a feed. Docket deliberately does not compete "
+             "for auditing a catalog against a feed. Docket deliberately does not compete "
              "there. It also has a page ceiling per crawl, which matters for a large "
-             "catalogue."),
+             "catalog."),
         ],
     )
 
@@ -1425,7 +1425,7 @@ Docket reads both in the same pass as everything else: one check, not a strategy
 JavaScript</a>. ChatGPT's crawler fetched JavaScript files in {v['chatgpt_js']}% of requests
 and Claude's in {v['claude_js']}%, and neither executed them. Applebot and Gemini are the
 exceptions, because both sit on infrastructure that already renders. That is their
-measurement, published {v['published']} and read on {v['read_on']}; we cannot reproduce it, and if crawler behaviour has
+measurement, published {v['published']} and read on {v['read_on']}; we cannot reproduce it, and if crawler behavior has
 moved since, the argument below moves with it.</p>
 
 <p>What Docket shows you is your own side of that. It fetched a large SaaS homepage twice, once as a
@@ -1537,7 +1537,7 @@ years.</p>
 <h2>Why the price is a number rather than a plan</h2>
 
 <p>{_R.price_sentence()} {FREE_CLAUSE.capitalize()}. No per-seat price, no
-crawl credits, no renewal date: one licence covers {F.licence_covers()}. You price a SaaS product yourself, so you know what a
+crawl credits, no renewal date: one license covers {F.licence_covers()}. You price a SaaS product yourself, so you know what a
 recurring line item does to a buying decision at a company that already has eleven of
 them.</p>
 
@@ -1594,7 +1594,7 @@ The <a href="/legal/privacy/">privacy page</a> lists them and how to turn them o
              "than Docket measuring."),
             ("Is Docket really a one-time purchase?",
              "Yes. " + (founding_price_sentence() if FOUNDING_OPEN else f"{PRICE_COMPACT}.")
-             + f" Every 1.x update is included. One licence covers {F.licence_covers()}, and there is no "
+             + f" Every 1.x update is included. One license covers {F.licence_covers()}, and there is no "
              f"per-seat price, no crawl credits and no account. Audit history is stored on your computer in ~/.docket/ as "
              f"plain JSON. The app sends three anonymous counts, with no site address or audit result."),
         ],
@@ -1657,7 +1657,7 @@ declaration that goes one way is ignored entirely, and every tag looks correct i
 
 <h2>Invalid hreflang codes</h2>
 <p>A separate failure from the one above: the tag is present and points both ways, but the
-value inside it is not a language code anyone recognises. What the check really validates,
+value inside it is not a language code anyone recognizes. What the check really validates,
 and the region codes it waves through.
 <a href="/how-to/fix-invalid-hreflang-codes/">What is actually checked &rarr;</a></p>
 
@@ -1950,7 +1950,7 @@ it is describing and the reason is worth reading.
 <h2>Auditing from an AI assistant</h2>
 <p>Docket speaks the Model Context Protocol over stdio, so an assistant can run an audit on
 your own computer and read the findings back as structured data. No API key, no cloud, and the
-same one-time licence: the assistant is talking to the copy you own.
+same one-time license: the assistant is talking to the copy you own.
 <a href="/how-to/audit-your-site-from-an-ai-assistant/">How to set it up &rarr;</a></p>
 
 <h2>Gating a deploy on regressions</h2>
@@ -2257,9 +2257,9 @@ and this website.</p>
 <p>Nothing about the sites you audit reaches us, Kerr &amp; Company: the crawl and the report
 stay on your computer. The requests that do leave it are listed below with who receives each one,
 and the ones that come to us are anonymous app counts, requests for the public update, price and knowledge files on this
-website and, on a copy with no licence, a question to an offer server we run. What our payment
-provider receives on our behalf is your licence key and a name for each Mac you activate it on.
-There is no account or crash reporting. The licence key is checked with our
+website and, on a copy with no license, a question to an offer server we run. What our payment
+provider receives on our behalf is your license key and a name for each Mac you activate it on.
+There is no account or crash reporting. The license key is checked with our
 payment provider when you activate it and about once a day after that.</p>
 <p>An earlier version of this policy said the only network requests the app makes are to the
 website you ask it to audit, and the next one named three kinds of destination. Neither was
@@ -2269,8 +2269,8 @@ unless you switch them off.</p>
 
 <h3>What it does by default</h3>
 <ul>
-<li><strong>The licence check, to Dodo Payments.</strong> Dodo handles our checkout and issues
-the licence keys. When you activate Docket, the app sends Dodo your licence key and a name for
+<li><strong>The license check, to Dodo Payments.</strong> Dodo handles our checkout and issues
+the license keys. When you activate Docket, the app sends Dodo your license key and a name for
 that activation: <code>Docket @</code> followed by the computer's hostname: on a Mac, the network name
 macOS usually builds from the computer's name; on Windows, the computer name. After that it sends the key with that activation's
 id about once a day, when the app opens or an audit starts, and again if you deactivate. None
@@ -2282,7 +2282,7 @@ nothing but the request for that file. If you accept an update, the new build is
 from this site's releases on GitHub, and nothing installs without you saying yes. No switch
 turns the check off.</li>
 <li><strong>The offer, to this website and to our offer server.</strong> Only on a copy with no
-licence key, and only while its activation screen is open, the app asks
+license key, and only while its activation screen is open, the app asks
 <code>docketseo.app/offer.json</code> whether a sale is open, and asks
 <code>kerr-lead-agent.kerrco.workers.dev</code>, a server we run, whether the sale is still
 open, sending only this site&rsquo;s name. That is how it avoids showing an offer that has ended.
@@ -2325,7 +2325,7 @@ load, such as analytics or advertising pixels, is requested too.</li>
 lookups, topic suggestions, the knowledge refresh and the edge-access checks. In the app it is
 the box labelled &ldquo;Keep it private: only contact this site&rdquo;, and on the
 command line it is <code>--offline</code>. It also keeps stylesheet fetches to the site you
-audit. It does not turn off the licence check, the update check, the link check or rendering.
+audit. It does not turn off the license check, the update check, the link check or rendering.
 Unticking &ldquo;Also check that links to other sites still work&rdquo; in the app, or
 <code>--no-link-check</code>, turns off the link check, and rendering can be turned off only on
 the command line, with <code>--render 0</code>. There is no separate switch for each of the
@@ -2364,7 +2364,7 @@ removes them permanently.</p>
 <p>Each is sent once per copy and per event. Each sends only the event name, the app version
 and the kind of computer: Mac, Windows or Linux. It is a single HTTPS GET, like a page request,
 to <code>mcp.docketseo.app/app-event</code>, with a User-Agent header, no cookie and no body.</p>
-<p>These counts never send any web address or the site you audit, results or reports, your licence key,
+<p>These counts never send any web address or the site you audit, results or reports, your license key,
 any ID or name, or anything from your files. Like any page request, the receiving server sees your
 internet address for the moment it answers. We store only a daily tally per event, version and system,
 never who. We do not store the internet address or User-Agent with the counts.</p>
@@ -2390,7 +2390,7 @@ an isolated shadow root, so it cannot see or change the rest of the page. If you
 into it, that question is sent to that server so it can be answered; if you never open it,
 nothing is sent. It knows only published facts about Docket, and the price it quotes comes from
 the payment provider rather than from this page, so it cannot quote you a price the checkout
-will not honour.</p>
+will not honor.</p>
 <p>The third is the sale bar across the top of every page except the page shown after a
 purchase, loaded from <code>kerr-lead-agent.kerrco.workers.dev</code>, the same server as the
 assistant. When the page loads it asks that server whether the offer is still open, and the only
@@ -2615,13 +2615,13 @@ def terms() -> Path:
 payment, it does not expire, and this site has no checkout, so no sale has taken place and the
 commercial sections below describe terms that take effect when one can.</p>
 <p>{_R.price_sentence()} Priced in US dollars. Not a subscription: there is no
-renewal date and nothing to cancel, because nothing recurs. One licence covers up to three
+renewal date and nothing to cancel, because nothing recurs. One license covers up to three
 machines.</p>"""
     else:
         price_para = f"""
 <p>{_R.price_sentence()}
 Not a subscription: there is no renewal date and nothing to cancel, because nothing recurs.</p>
-<p><strong>One licence covers {F.licence_covers()}.</strong>
+<p><strong>One license covers {F.licence_covers()}.</strong>
 Activating Docket on a computer uses one of them; deactivate one to move it to another. The
 limit is enforced by the payment provider, so an activation past it is refused.
 If a Mac or PC is lost or dies before you deactivate it, email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>
@@ -2648,12 +2648,12 @@ screen.</p>""" if not PROCESSOR else f"""
 tax or VAT due and shows it at checkout, before you pay.</p>"""
 
     body = f"""
-<p>By downloading or using Docket you agree to these terms. If you buy a licence, the sections
+<p>By downloading or using Docket you agree to these terms. If you buy a license, the sections
 on price, delivery and refunds are part of that agreement.</p>
 
 <h2>Who you are dealing with</h2>
 <p>Docket is published by {seller}, of {seller_address()}, which licenses the software to you.
-The software is written by Matthew Kerr. Licences are sold through {PROCESSOR}, the reseller and
+The software is written by Matthew Kerr. Licenses are sold through {PROCESSOR}, the reseller and
 merchant of record for each sale. Correspondence about the software goes through
 <a href="/contact/">the channels on the contact page</a>.</p>
 
@@ -2670,14 +2670,14 @@ hosted service to people who have not bought it. Reports it produces are yours: 
 rebrand the CSV and JSON exports, bill for them.</p>
 
 <h2>Delivery</h2>
-<p>Delivery is a download. Docket ships as a notarised macOS disk image of {DMG_SIZE} from
+<p>Delivery is a download. Docket ships as a notarized macOS disk image of {DMG_SIZE} from
 <a href="https://github.com/mattkerr09/docket-site/releases">the releases page</a>{(f", a Windows installer of {WIN_SETUP_SIZE}" if WINDOWS else "")}{linux_clause}.
-There is nothing to post. The licence key arrives by email with your receipt,
+There is nothing to post. The license key arrives by email with your receipt,
 which is the one thing worth waiting for. This sentence used to say there was no
 activation email at all, and licensing made that false.</p>
 <p>Two consequences of how this is sold, both stated because a buyer will meet them. The
 download link is public, so payment is not the thing that makes the file reachable. What payment
-buys is the licence key that shows the full report and fix plan. And updates are published to every copy: while Docket
+buys is the license key that shows the full report and fix plan. And updates are published to every copy: while Docket
 is on version 1.x, upgrades cost nothing and install through the app's own updater. Whether a
 future 2.0 is a paid upgrade has not been decided; if it ever is, the copy you paid for keeps
 working.</p>
@@ -2692,14 +2692,14 @@ terms.</p>
 
 <h2>Responsible use</h2>
 <p>Docket crawls websites. You are responsible for the sites you point it at. Its defaults are
-deliberately gentle: requests are rate-limited, it honours <code>robots.txt</code> unless you
+deliberately gentle: requests are rate-limited, it honors <code>robots.txt</code> unless you
 turn that off, and it backs off when a server signals it is being asked for too much. Please do
 not raise those limits on sites you do not own or have permission to crawl.</p>
 
 <h2>No warranty</h2>
 <p>Docket is provided as is. It reports what it can observe in the HTML and HTTP responses a
 site returns. It cannot guarantee rankings, traffic or any commercial outcome, and its findings
-are advice rather than a certification. Search engines change their behaviour without notice.</p>
+are advice rather than a certification. Search engines change their behavior without notice.</p>
 <p>The scope page in every report lists what was and was not measured. Please read it before
 relying on an audit for a decision that matters.</p>
 
@@ -2707,18 +2707,18 @@ relying on an audit for a decision that matters.</p>
 <p>If you are a consumer, nothing in these terms removes or reduces a right you have under the
 law where you live, and the rest of this section applies only as far as that law allows.</p>
 <p>Subject to that, and to the extent the law permits: the total liability of {seller}, as licensor of the software, arising
-out of Docket or these terms is limited to the amount you paid for the licence, and neither
+out of Docket or these terms is limited to the amount you paid for the license, and neither
 lost traffic, lost revenue, lost rankings, lost profits nor loss of data is recoverable.
 Liability for fraud, for fraudulent misrepresentation, and for death or personal injury caused
 by negligence is not excluded, because it cannot be.</p>
 
-<h2>Ending the licence</h2>
-<p>Your licence ends if you take a refund (on the day it is issued) or if you break these
+<h2>Ending the license</h2>
+<p>Your license ends if you take a refund (on the day it is issued) or if you break these
 terms in a way you do not put right after being asked. In either case, delete the application.
-Your licence key stops validating in either case, and the application goes back to the free
+Your license key stops validating in either case, and the application goes back to the free
 version (the score and every problem by name, with only the top problem's fix) within about a day of that: the check is daily, and a revoked key is refused immediately
 rather than being given the offline grace period. Deleting the application is still asked of
-you, but it is no longer the only thing standing between a cancelled licence and continued
+you, but it is no longer the only thing standing between a cancelled license and continued
 use.</p>
 <p>Your audit history in <code>~/.docket/</code> is yours in every case. It was never uploaded,
 so there is nothing on our side to delete or withhold.</p>
@@ -2739,7 +2739,7 @@ appear on this page and apply from the day they appear, not before.</p>
     return render(
         cat="legal", slug="terms",
         title="Terms of use for Docket and docketseo.app",
-        desc=("Licence, price, delivery, refunds, liability and governing law. Plus "
+        desc=("License, price, delivery, refunds, liability and governing law. Plus "
               "responsible crawling and the limits of what an audit can promise."),
         h1="Terms of use",
         crumb='<a href="/">Docket</a> / Terms',
@@ -2771,7 +2771,7 @@ def refunds() -> Path:
       for. A fourteen-day window would expire before the product had shown its
       own headline capability.
     * **It states that the copy keeps working after a refund.** There is no
-      licence server (`home.py`, `pages.py` and `about.py` all promise there is
+      license server (`home.py`, `pages.py` and `about.py` all promise there is
       not), so no revocation is possible. A policy that implied otherwise would
       be describing software that does not exist.
     * **It carries no conditions.** Anonymous app counts identify no copy, so "unused",
@@ -2857,7 +2857,7 @@ weekly, and the thing being sold (what changed on your site since last time) is 
 first run and thin on the second. Thirty days is four of them. A fourteen-day window would end
 before the feature had demonstrated itself, which would make it a policy that quietly excluded
 the reason some people bought.</li>
-<li><strong>It can be honoured by one person.</strong> Issuing a refund is one action in
+<li><strong>It can be honored by one person.</strong> Issuing a refund is one action in
 the dashboard at {processor_ref}. Nothing has to be reclaimed, deactivated, closed or
 chased, so the length of the window costs nothing but the money.</li>
 </ul>
@@ -2871,19 +2871,19 @@ reason you are unhappy, and none of the three belong on a page anyone can read.<
 
 <h2>What happens to your copy</h2>
 
-<p>It goes back to the free version. Taking a refund revokes the licence key that came with your
+<p>It goes back to the free version. Taking a refund revokes the license key that came with your
 purchase, and Docket re-checks that key about once a day, so within roughly a day of the refund
 being issued, the copy on your computer goes back to the free version: the score and every problem by name, with only the top problem's fix. A revoked key is refused immediately and is not
-given the offline grace period that a merely-unreachable licence server would allow.</p>
+given the offline grace period that a merely-unreachable license server would allow.</p>
 
 <p>This changed when Docket became a licensed product in August 2026. Before that it had no
-licence server at all and a
+license server at all and a
 refunded copy kept working indefinitely; that is no longer true, and it would be worse to leave
 the old promise standing than to say so plainly. Your audit history is untouched either way: see
 below.</p>
 
 <p>What is asked is that you delete the application and stop using it. What that rests on is
-that you will. The licence granted by <a href="/legal/terms/">the terms of use</a> ends the day
+that you will. The license granted by <a href="/legal/terms/">the terms of use</a> ends the day
 the refund is issued; the enforcement of it is a sentence rather than a switch, and pretending
 otherwise would describe software that was not built.</p>
 
@@ -2895,7 +2895,7 @@ deleted from our side, because there is no our side. Removing that folder remove
 <h2>Conditions that are deliberately absent</h2>
 
 <p>None of these will be asked, because none of them could be checked. Docket has no account.
-Its anonymous counts identify no copy and contain no audit result. The licence key ties a payment to the Macs it is activated on and to nothing
+Its anonymous counts identify no copy and contain no audit result. The license key ties a payment to the Macs it is activated on and to nothing
 else, so the seller has no way to know:</p>
 
 <ul>
@@ -2910,7 +2910,7 @@ that the absence reads as a decision rather than an oversight.</p>
 
 <p>One correction to make in the same breath, because a page claiming perfect ignorance would
 be exactly the sort of claim this tool exists to check. Docket makes two requests of its own
-accord. It checks the licence key with our payment provider when you activate it and about
+accord. It checks the license key with our payment provider when you activate it and about
 once a day after that, which is how a refund reaches the copy on your computer. And when it opens,
 and every thirty minutes while it stays open, it asks <code>docketseo.app/updater.json</code>
 whether a newer build exists, and stays silent if there is none or there is no network. That
@@ -2951,7 +2951,7 @@ forward, not backwards.</p>
 
 <h2>Who you are paying</h2>
 
-<p>Licences are sold through {processor_ref}, the reseller and merchant of record for the sale.
+<p>Licenses are sold through {processor_ref}, the reseller and merchant of record for the sale.
 {seller}{reg_no}, of {seller_address()}, publishes Docket. To ask for a refund, write to us as described
 above and we issue it through {processor_name}; support at {processor_name} can also help with a payment or
 a receipt. The terms of the sale, including the governing law, are on

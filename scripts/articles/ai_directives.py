@@ -20,7 +20,7 @@ rendering differently.
      deliberately and for good reasons. The page's whole argument is that
      training and search are DIFFERENT DECISIONS, which is destroyed the moment
      it starts arguing for one of them.
-  2. That `noai`, `noimageai` or any TDM meta tag is honoured by these
+  2. That `noai`, `noimageai` or any TDM meta tag is honored by these
      crawlers. No operator in this table documents support for them. The page
      says what robots.txt does and stops.
   3. Anything about traffic, citations gained, or revenue. The dataset measures
@@ -136,7 +136,7 @@ nobody chose on purpose.</p>
 <h2>What robots.txt cannot do</h2>
 
 <p>It is a request, not a control. It is also, with one exception, the only mechanism these operators
-document: Anthropic says that since 30 October 2026 it also honours a machine-readable &ldquo;no AI
+document: Anthropic says that since 30 October 2026 it also honors a machine-readable &ldquo;no AI
 training&rdquo; signal that follows an IETF draft, and that a robots.txt rule naming <code>ClaudeBot</code>
 takes priority over it (<a href="/learn/what-is-claudebot/">what is ClaudeBot</a> has the details). You
 will find advice recommending <code>noai</code> or <code>noimageai</code> meta tags: none of the

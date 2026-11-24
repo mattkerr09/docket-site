@@ -96,7 +96,7 @@ whether the words are there.</p>
 <p>Once a model can read the page, two things decide whether it uses it. First, whether there
 is a passage it can lift: a question-shaped heading followed by a direct answer in the first
 two sentences is quotable, and eight paragraphs of preamble are not. Second, whether it can
-resolve your site to a real organisation, which is what <code>sameAs</code> in your
+resolve your site to a real organization, which is what <code>sameAs</code> in your
 Organization schema does, linking you to the LinkedIn, Wikidata or Google Business Profile the
 model already has an entry for.</p>
 
@@ -288,8 +288,8 @@ Any tool claiming to measure your LCP from a static crawl is estimating.</p>
 business schema sits inside an <code>@graph</code> array, which naive validators miss entirely
 and then report as absent.</p>
 <p>We read the homepage JSON-LD of {F.entity_n()} well-known sites: {F.entity_org()} declare
-an organisation and only {F.entity_same_as()} declare <code>sameAs</code>, the property that
-links that organisation to anything else. {F.entity_org() - F.entity_same_as()} went to the
+an organization and only {F.entity_same_as()} declare <code>sameAs</code>, the property that
+links that organization to anything else. {F.entity_org() - F.entity_same_as()} went to the
 trouble of describing themselves and then connected it to nothing.
 <a href="/learn/sameas-entity-signals/">The dataset is here.</a></p>
 

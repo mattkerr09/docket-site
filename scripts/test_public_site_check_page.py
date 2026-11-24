@@ -59,7 +59,7 @@ def check_content(html: str) -> None:
     for phrase in ("Public Site Check", "$149", "add-on", "desktop app", "Mac", "64-bit Windows",
                    "public body", "WCAG 2.1 Level A and AA", "Title II date", "board report", "PDF"):
         assert phrase in answer, phrase
-    assert f"It works without a {NAME} licence." in text
+    assert f"It works without a {NAME} license." in text
     assert "By Matthew Kerr" in text and "Published" in text
     assert "Checked 8 November 2026." in text
 
@@ -95,7 +95,7 @@ def check_content(html: str) -> None:
                    "posted after your date", "date unknown", "Dates are clues, not proof.",
                    "Which Title II date applies and why", "counts by criterion", "worst pages first, with the fix",
                    "documents table", "limits and the line saying it is not legal advice",
-                   "$149 once per licence", "Unlimited sites on that computer", "Updates included", "30-day refund"):
+                   "$149 once per license", "Unlimited sites on that computer", "Updates included", "30-day refund"):
         assert phrase in text, phrase
     for fact in (title_ii.LARGE, title_ii.SMALL, title_ii.POP):
         assert fact in text, fact

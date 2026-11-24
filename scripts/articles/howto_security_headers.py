@@ -103,7 +103,7 @@ is guessing.</p>
 
 <p>Indirectly it matters more than the ranking question. A page reachable over plain http
 can be modified between the server and the reader, and on this site, one of those pages
-tells people how to verify a signed and notarised binary. Instructions for checking a
+tells people how to verify a signed and notarized binary. Instructions for checking a
 signature are exactly the instructions worth tampering with. That is the argument for the
 redirect, and it has nothing to do with rankings.</p>
 

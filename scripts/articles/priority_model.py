@@ -19,7 +19,7 @@ perfectly, and describes a product that no longer exists.
 ⚠️ WHAT THIS PAGE REFUSES TO SAY.
 
   1. That the weights are calibrated against measured outcomes. They are not.
-     They are an editorial judgement about relative harm, and the page says so.
+     They are an editorial judgment about relative harm, and the page says so.
      No traffic study backs the claim that a critical is worth exactly ten
      notices, and inventing one would be the exact failure this repo exists to
      avoid.
@@ -89,7 +89,7 @@ for a business paying to be found they are not the same job.</p>
 cannot lift one past a more serious problem. A critical issue anywhere still outranks a medium
 one on your pricing page, because this page prints a severity beside every finding and a
 ranking that contradicts that label would make one of the two wrong with no way to tell which.
-It recognises English paths only, and it errs towards leaving a page alone rather than
+It recognizes English paths only, and it errs towards leaving a page alone rather than
 promoting the wrong one.</p>
 
 <p>The inputs are worth taking one at a time.</p>
@@ -115,7 +115,7 @@ where Docket is reporting its own blind spot rather than a fault in your site.</
 <p>Two honest notes about those numbers. They are ratios, not measurements: nothing was timed or
 tested to establish that a critical is worth exactly
 {F.severity_weight("critical") / F.severity_weight("notice"):.0f} notices. They are an editorial
-judgement about relative harm, held steady so that two audits of the same site agree with each
+judgment about relative harm, held steady so that two audits of the same site agree with each
 other. And the gap between Critical and High is the largest in the table on purpose, because the
 distinction it encodes (cannot rank at all, versus ranks worse than it should) is the only one
 that changes what you do today.</p>
@@ -245,7 +245,7 @@ renderers can say what was left out.</p>
 of zero, which everyone assumed protected the score. It did not: impact never enters the score
 calculation at all, which is driven by severity and reach, so a blind-spot notice deducted from
 a area exactly like any other notice. The test that was supposed to guard this asserted that
-impact was zero: the premise, not the behaviour it was named for. The fix was two lines; the
+impact was zero: the premise, not the behavior it was named for. The fix was two lines; the
 lesson was that a test should assert the thing it claims to protect.</p>
 
 <h2>Checking it yourself</h2>
@@ -289,7 +289,7 @@ which.</p>
              "template-generated pages would outrank a critical problem on the homepage, "
              "which is the usual reason large-site audits are unreadable."),
             ("Are Docket's severity weights based on measured ranking data?",
-             "No, and the page says so. They are an editorial judgement about relative harm, "
+             "No, and the page says so. They are an editorial judgment about relative harm, "
              "held consistent so that two audits of the same site agree. No study backs a "
              "claim that any particular issue costs a specific amount of traffic, and Docket "
              "does not make one."),

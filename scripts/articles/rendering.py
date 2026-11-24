@@ -21,7 +21,7 @@ contained <strong>0 characters of text and 0 links</strong>, and the same page r
 browser contained <strong>2,068 characters and 106 links</strong>.</p>
 
 <p>Everything an audit would say about that page from the static fetch is wrong. Thin
-content, no internal links, no structured data. All artefacts of not running the code.</p>
+content, no internal links, no structured data. All artifacts of not running the code.</p>
 
 <h2>Who renders and who does not</h2>
 
@@ -31,7 +31,7 @@ not at all.</p>
 
 <p>Most AI crawlers do not render at any point. To the crawlers behind ChatGPT and Perplexity,
 a client-rendered page is blank. If being cited in AI answers matters to you, server-side
-rendering is not an optimisation, it is the entry fee. We measured
+rendering is not an optimization, it is the entry fee. We measured
 <a href="/index/">who is blocked from where</a> separately.</p>
 
 <h2>How Docket does it</h2>

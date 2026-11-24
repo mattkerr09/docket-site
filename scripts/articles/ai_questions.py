@@ -141,7 +141,7 @@ Claude&rdquo;</td><td>Claude cannot open your page when someone asks it about yo
 <p>Two lines in the robots.txt at the root of your site:</p>
 <pre><code>User-agent: ClaudeBot
 Disallow: /</code></pre>
-<p>Anthropic says its crawlers honour robots.txt, and that they also support
+<p>Anthropic says its crawlers honor robots.txt, and that they also support
 <code>Crawl-delay</code>, the non-standard line that asks a crawler to slow down rather than stay
 away. If the load is the problem rather than the use, a delay is the gentler answer.</p>
 <p>A group that names <code>ClaudeBot</code> replaces your <code>User-agent: *</code> rules for it
@@ -151,7 +151,7 @@ non-breaking hyphen pasted from a document) can address a name no crawler has; t
 <a href="/index/ai-directives/">Docket Index</a> found such rules on real sites.</p>
 
 <h2>The no-AI-training signal, and which rule wins</h2>
-<p>Anthropic&rsquo;s article says that since 2026-10-30 it has begun honouring a machine-readable
+<p>Anthropic&rsquo;s article says that since 2026-10-30 it has begun honoring a machine-readable
 signal that says &ldquo;no AI training&rdquo;, rolling out across its services over time. It
 follows work in the IETF&rsquo;s aipref working group. In that group&rsquo;s current
 <a href="{AIPREF_ATTACH}" rel="nofollow noopener">attachment draft</a> (version
@@ -244,7 +244,7 @@ site that meant to stay open is not. The free checker reads robots.txt. It canno
              "which indexes pages for search, and Claude-User, which fetches a page when someone "
              "asks Claude about it. Block ClaudeBot alone and you stay findable."),
             ("Does ClaudeBot obey robots.txt?",
-             "Anthropic says its crawlers honour robots.txt and also support the non-standard "
+             "Anthropic says its crawlers honor robots.txt and also support the non-standard "
              "Crawl-delay line. robots.txt is still a request: a server or CDN rule is the only "
              "thing that enforces a block."),
             ("How can I tell a real ClaudeBot request from a fake one?",
@@ -627,7 +627,7 @@ in any official source. The W3C's guidance sets no character limit. Neither does
 Central</a>. The only Google page I found that mentions {myth_chars} is a <a href="{sources['google_codelab_125']}" rel="nofollow noopener">design codelab</a> on button labels, and a <a href="{sources['google_style_155']}" rel="nofollow noopener">Google style guide</a> for its
 own developer docs says {google_style_chars}.</p>
 
-<p>So length is a judgement, not a limit. Short is usually kinder, because a listener can't skim. On one of the sites I measured,
+<p>So length is a judgment, not a limit. Short is usually kinder, because a listener can't skim. On one of the sites I measured,
 the median alt was {alt_long_site_median} characters, because each image is a product screenshot that carries a score, a grade
 and a count. That is informative, but the W3C's advice for complex images is better: a short alt, and the detail in a caption
 or the text around it.</p>
@@ -927,7 +927,7 @@ protocol and port. A robots.txt on www.example.com says nothing about shop.examp
 <li><strong>Sitemap:</strong> where your sitemap is. This one can go anywhere in the file.</li>
 </ul>
 
-<p>Google ignores everything else. Crawl-delay is not supported by Google, though Bing honours it. A noindex line in
+<p>Google ignores everything else. Crawl-delay is not supported by Google, though Bing honors it. A noindex line in
 robots.txt has done nothing in Google since {d_noindex_retired}.</p>
 
 <h2>How the rules match</h2>
@@ -954,7 +954,7 @@ Google. If other pages link to a blocked URL, Google may still list it, with no 
 page. To keep a page out, let it be crawled and give it a noindex tag, or put it behind a password. A noindex on a page
 that robots.txt blocks is never seen, so the two together fail.</p>
 
-<p><strong>It can't hide anything.</strong> The RFC that standardised robots.txt says its rules are not a form of access authorisation.
+<p><strong>It can't hide anything.</strong> The RFC that standardized robots.txt says its rules are not a form of access authorisation.
 One of my own sites learned this the obvious way: its robots.txt disallows {own_disallowed} internal files, and on
 {own_read_human} all {own_disallowed} still loaded for anyone who asked for them. Nothing in them was secret, but the
 robots.txt line protected none of it.</p>
@@ -1044,7 +1044,7 @@ you name it, matching them the way the standard describes: longest match, wildca
              "Not strictly. With no robots.txt, crawlers treat every URL as allowed. Many sites have one anyway, "
              "to point to the sitemap and keep crawlers out of cart, search and admin pages."),
             ("Does Google support crawl-delay?",
-             "No. Google ignores it. Bing honours it. To slow Googlebot down, your server can answer with a 503 "
+             "No. Google ignores it. Bing honors it. To slow Googlebot down, your server can answer with a 503 "
              "or 429 status for a while."),
             ("Is robots.txt case-sensitive?",
              "The paths are: /Shop and /shop are different. The field names, such as Disallow, and the crawler "
@@ -1308,7 +1308,7 @@ certain, and stops the 404s for /favicon.ico. One of the sites did exactly that 
 <h2>Does a favicon help SEO?</h2>
 
 <p>Not as a ranking signal. Google's favicon page says nothing about rankings. What it changes is how your result looks: a
-recognisable icon beside your name in the results, and in a crowded list of tabs. Treat it as part of looking finished, not
+recognizable icon beside your name in the results, and in a crowded list of tabs. Treat it as part of looking finished, not
 as a way to move up.</p>
 
 <h2>What Docket checks</h2>
