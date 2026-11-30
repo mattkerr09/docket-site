@@ -16,7 +16,7 @@ asked about the mail domains the site publishes; the audited server is asked wha
 tells AI crawlers; and https://docketseo.app/data/knowledge.json serves a knowledge
 file. Offline mode turns all five off. Checking links to other sites, and rendering a
 few pages as a browser would, also reach the sites and services those pages link to or
-load. The licence key is checked with the payment provider when it is activated and
+load. The license key is checked with the payment provider when it is activated and
 about once a day after that. The app asks https://docketseo.app/updater.json whether
 an update exists. While its activation screen is showing on a copy with no key, it
 asks https://docketseo.app/offer.json whether a sale is open.
@@ -50,7 +50,7 @@ Michigan, United States.
 ## Requirements
 
 - A Mac with Apple silicon or Intel running macOS 12 or later.
-- The Mac app is a 31.5 MB download, signed with a Developer ID and notarised by
+- The Mac app is a 31.5 MB download, signed with a Developer ID and notarized by
   Apple.
 - Or a PC with 64-bit Windows: the installer is an 18.1 MB download, signed by Kerr &
   Company LLC.
@@ -61,7 +61,7 @@ Michigan, United States.
   Claude Desktop and the ChatGPT desktop app can audit a site with it. Setup:
   https://checkengineseo.com/how-to/audit-your-site-from-an-ai-assistant/
 
-## Price and licence
+## Price and license
 
 - Black Friday sale: $19.99 once through December 2. Then $39. Priced in US dollars.
   There is no renewal date and nothing to cancel.
@@ -71,10 +71,10 @@ Michigan, United States.
   it, the markup to paste and the PDF report. The free version needs no key and no
   account, and runs the same full audit; buying opens the audit already run, with no
   second crawl.
-- The licence key arrives by email with the receipt and is pasted into the app once.
-  One licence covers up to 3 computers at a time, Mac or Windows: activating Check Engine on
-  a computer uses one, and deactivating one moves the licence to another.
-- The licence belongs to the person or company that paid. It covers any number of
+- The license key arrives by email with the receipt and is pasted into the app once.
+  One license covers up to 3 computers at a time, Mac or Windows: activating Check Engine on
+  a computer uses one, and deactivating one moves the license to another.
+- The license belongs to the person or company that paid. It covers any number of
   websites, including clients' sites, and the work can be billed to those clients. The
   application itself may not be resold, sublicensed or redistributed.
 
@@ -84,7 +84,7 @@ Michigan, United States.
   full purchase price goes back to the payment method it came from.
 - To ask, write to support@checkengineseo.com or reply to the receipt Dodo Payments
   sends.
-- A refund revokes the licence key, and within about a day the copy goes back to the
+- A refund revokes the license key, and within about a day the copy goes back to the
   free version.
 
 ## What it does not do
@@ -107,16 +107,16 @@ Michigan, United States.
   subscription and nothing to cancel.
 - What if it isn't for me? Ask for a refund within 30 days of buying and you get your
   money back. No conditions and no questions. Write to support@checkengineseo.com, or
-  reply to the receipt the payment processor emails you. The licence key is revoked,
+  reply to the receipt the payment processor emails you. The license key is revoked,
   so the copy goes back to the free version.
-- How many computers does one licence cover? Up to 3 computers at a time, Mac or
-  Windows. Activating Check Engine on a computer uses one; deactivate it to move the licence
+- How many computers does one license cover? Up to 3 computers at a time, Mac or
+  Windows. Activating Check Engine on a computer uses one; deactivate it to move the license
   to another. On a Mac: Apple silicon or Intel, macOS 12 or later.
 - Are updates included? Yes. While Check Engine is on version 1.x, every update is free and
   installs through the app's own updater. Whether a future 2.0 is a paid upgrade has
   not been decided; if it ever is, the copy you paid for keeps working.
 - Can I use it for client work? Yes. Audit any number of sites (yours, a client's, a
-  prospect's or a competitor's) and charge clients for the work. The licence belongs
+  prospect's or a competitor's) and charge clients for the work. The license belongs
   to the person or company that paid; it may not be resold or sublicensed.
 - Does it run on Windows? Yes. Check Engine v1.3.169 has an installer for 64-bit Windows,
   18.1 MB, signed by Kerr & Company LLC. It is on the download page beside the Mac app
@@ -133,7 +133,7 @@ Michigan, United States.
   site's topic words. The knowledge refresh fetches docketseo.app/data/knowledge.json.
   Offline mode turns all five off, and every report names the ones that ran. Checking
   your links to other sites, and rendering a few pages as a browser would, also reach
-  the sites and services those pages link to or load. The licence key is checked with
+  the sites and services those pages link to or load. The license key is checked with
   our payment provider when you activate it and about once a day after that.
 - How is Check Engine different from Screaming Frog? Screaming Frog gives you raw crawl data
   and leaves the interpretation to you. Check Engine ranks every finding by impact against
@@ -167,7 +167,7 @@ Michigan, United States.
 - [Free SEO checkers](https://checkengineseo.com/tools/): every free checker, each answering one question about one page
 - [AI search visibility](https://checkengineseo.com/learn/ai-search-visibility/): whether a model can reach, read and quote a site: crawler access, server-side rendering and entity clarity
 - [About Check Engine](https://checkengineseo.com/about/): who builds it and what it cannot do
-- [Contact](https://checkengineseo.com/contact/): support@checkengineseo.com for a licence or a refund; the GitHub issue tracker for bugs and wrong findings
+- [Contact](https://checkengineseo.com/contact/): support@checkengineseo.com for a license or a refund; the GitHub issue tracker for bugs and wrong findings
 - [The Check Engine crawler](https://checkengineseo.com/bot/): what Check Engine's audit crawler requests and the robots.txt rule that asks it to stay out
 
 ## Made by
@@ -190,7 +190,7 @@ Michigan, United States.
 ## Policies
 
 - [Privacy policy](https://checkengineseo.com/legal/privacy/): every request the app makes and who receives it, and the third-party scripts this website loads
-- [Terms of use](https://checkengineseo.com/legal/terms/): licence, price, delivery, refunds, liability and governing law
+- [Terms of use](https://checkengineseo.com/legal/terms/): license, price, delivery, refunds, liability and governing law
 - [Refund policy](https://checkengineseo.com/legal/refunds/): thirty days, no conditions; how to ask, and what happens to the copy afterwards
 
 ## Optional
