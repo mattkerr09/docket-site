@@ -621,6 +621,8 @@
   "/data/sites.txt",
   "/data/utm-internal-2026-09.json",
   "/data/www-canonical-2026-09.json",
+  "/dl/",
+  "/dl/index.html",
   "/download/",
   "/download/index.html",
   "/faq/",
