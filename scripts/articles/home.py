@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import sys
+from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -34,7 +35,7 @@ from render import (_human_date, SAMPLE_REPORT, speed_words, windows_waitlist, W
                     FOUNDING_WAS, N_AI_CHECKS, N_CHECKS,
                     N_LANES, PRICE_COMPACT,
                     price, price_note_html, render)  # noqa: E402
-from render import (HAS_SAMPLE, PRICE_TODAY, REFUND_DAYS, FOUNDING_LINE, FOUNDING_UNTIL, PLATFORMS,  # noqa: E402
+from render import (HAS_SAMPLE, PRICE_TODAY, REFUND_DAYS, FOUNDING_LINE, FOUNDING_UNTIL, PLATFORMS, MS_STORE,  # noqa: E402
                     checkout_url, price_anchor_html, price_req_html, price_sentence)
 
 #: The instalment note as it appears under a buy button. Empty when BNPL_LIVE is
@@ -121,13 +122,19 @@ def _demo_section() -> str:
         return ""
     import html as _html
     d = {k: (_html.escape(v, quote=True) if isinstance(v, str) else v) for k, v in DEMO.items()}
+    date = _human_date(d['recorded'])
+    duration = speed_words(d['seconds'])
+    intro = f"Docket auditing docketseo.app, recorded {date}: the crawl in\n  {duration},"
+    if DEMO['target'] == HERO['target'] and DEMO['seconds'] != HERO['seconds']:
+        when = "the same day" if DEMO['recorded'] == HERO['recorded'] else f"on {date}"
+        intro = (f"This is a second recording, made {when}. "
+                 f"The crawl took {duration}. The video shows")
     return f"""
 <!-- ================= A REAL RUN ================= -->
 <section class="sec" id="watch"><div class="wrap-wide">
 <div class="sec-head">
   <h2>One real audit.<br><em>Start to finish.</em></h2>
-  <p class="sec-sub" data-brand-history>Docket auditing docketseo.app, recorded {_human_date(d['recorded'])}: the crawl in
-  {speed_words(d['seconds'])}, a score of {d['score']}, then the fix list narrowed to one area and one finding opened with the
+  <p class="sec-sub" data-brand-history>{intro} a score of {d['score']}, then the fix list narrowed to one area and one finding opened with the
   markup to paste. A screen recording of the real app; the crawl is sped up.</p>
 </div>
 <figure class="shot demo-shot">
@@ -352,7 +359,7 @@ def hero_card(src: str, *, try_app: str) -> str:
     buy = (f'<a class="btn{size} buy-btn" href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" '
            f'data-ev-button="{src}">Buy Docket</a>')
     out = ['<div class="buy-block price-card">',
-           "<h2 class=\"price-card-h\">Free to try. Pay once when it's worth it.</h2>",
+           '<h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2>',
            f'<p class="price-line">{price_sentence()}</p>',
            PHONE_DOWNLOAD_BLOCK,
            f'<div class="hero-cta">{buy}{download_buttons(try_app, src + "-win", size=size)}</div>']
@@ -361,8 +368,15 @@ def hero_card(src: str, *, try_app: str) -> str:
                    f'data-ev-button="{src}-mac">Get the Mac version</a>.</p>')
         if SITE_BRAND == "checkengine":
             out.append(f'<p class="hero-note win-installer-note">{WIN_INSTALLER_NOTE}</p>')
-    out.append('<p class="hero-pills"><span class="pill">Notarized by Apple</span> '
-               '<span class="pill">One license, all your sites</span></p>')
+    pills = ['<span class="pill">Notarized by Apple</span>']
+    if WINDOWS:
+        pills.append(f'<span class="pill">Signed by {escape(WIN_PUBLISHER)}</span>')
+        if MS_STORE:
+            store = MS_STORE.split("?")[0]
+            pills.append(f'<a class="pill" href="{store}?cid=docketseo-home-trust" rel="noopener">On the Microsoft Store</a>')
+    pills.extend([f'<a class="pill" href="/legal/refunds/">{REFUND_DAYS}-day refund</a>',
+                  '<span class="pill">One license, all your sites</span>'])
+    out.append('<p class="hero-pills">' + " ".join(pills) + '</p>')
     out.append('</div>')
     return "".join(out)
 
@@ -372,7 +386,7 @@ def hero_facts() -> str:
 
     Kept out of the card so that on a phone Buy, the link and the real result are all inside the first two screens."""
     out = ['<div class="price-facts">',
-           '<p class="hero-free-line"><strong>Free to try, with no account and no key.</strong> You get your score '
+           '<p class="hero-free-line"><strong>Free, with no account, no key and no time limit.</strong> You get your score '
            'and every problem by name, worst first, each with how serious it is and the area it\'s in. The worst one comes in full '
            'with its fix and markup. Buying opens the fix for every other problem, in the order to fix them, with the markup to paste '
            'and the PDF report.</p>',
@@ -402,6 +416,21 @@ def body() -> str:
     return f"""
 {product_hunt_strip()}
 <!-- ================= HERO ================= -->
+<style>
+.hero-pills .pill{{padding-inline:.35rem;white-space:normal}}
+.hero-pills a.pill{{text-decoration:underline;text-underline-offset:.15em}}
+@media(min-width:701px){{
+  .hero-pills{{flex-wrap:nowrap;align-items:center}}
+}}
+@media(max-width:700px){{
+  .hero-sec{{padding-top:1.3rem}}
+  .hero-sec .price-card-h{{font-size:var(--t-md);line-height:1.2}}
+  .hero-pills{{gap:.35rem}}
+}}
+@media(max-width:420px){{
+  .hero-pills .pill:not(:last-child){{max-width:calc((100% - .35rem) / 2)}}
+}}
+</style>
 <section class="hero-sec"><div class="wrap-wide hero-grid">
 <div class="hero-main">
   <span class="eyebrow">{N_CHECKS} checks · paid once · no subscription</span>
