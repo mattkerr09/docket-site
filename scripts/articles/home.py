@@ -145,6 +145,7 @@ def _demo_section() -> str:
     <source src="/assets/demo-run.mp4" type="video/mp4">
   </video>
 </figure>
+{next_step("home-after-recording")}
 </div></section>
 <script>
 /* Plays only while at least a third of it is on screen, and never for someone
@@ -321,6 +322,7 @@ def compare_row() -> str:
 </ul>
 <style>.compare-links{{list-style:none;padding:0;margin:0 auto;max-width:41rem;display:grid;gap:.6rem;
 grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}}.compare-links a{{overflow-wrap:anywhere}}</style>
+{next_step("home-after-compare")}
 </div></section>'''
 
 
@@ -348,6 +350,17 @@ def sample_link(src: str) -> str:
             f'See a full sample report</a>.')
 
 
+def _buy_link(src: str) -> str:
+    return (f'<a rel="nofollow" class="btn btn-lg buy-btn" href="{checkout_url(src)}" '
+            f'data-ev="Buy" data-ev-price="{PRICE_TODAY}" data-ev-button="{src}">Buy Docket</a>')
+
+
+def next_step(src: str, *, download_src: str | None = None) -> str:
+    download_src = download_src or src
+    return (f'<div class="hero-cta next-step">'
+            f'{download_buttons(download_src, download_src + "-win")}{_buy_link(src)}</div>')
+
+
 #: The hero's one price card (RULES 77, Article Studio, 23 Nov 2026: the first screen had three competing buttons and the
 #: price said about five times in separate paragraphs). The sale sentence is the helper's `price_sentence()`, never typed,
 #: so the flip on 3 December changes it here with every other place. Two buttons: Buy, and the free download that follows
@@ -355,14 +368,12 @@ def sample_link(src: str) -> str:
 #: filled button, because a phone cannot open a Mac or Windows installer; Buy stays beside it (CSS `order`, ≤700px).
 #: The free-version sentence below the buttons is the one 1.3.169 replaces, and is unchanged here.
 def hero_card(src: str, *, try_app: str) -> str:
-    size = " btn-lg"
-    buy = (f'<a class="btn{size} buy-btn" href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" '
-           f'data-ev-button="{src}">Buy Docket</a>')
+    downloads = download_buttons(try_app, src + "-win", size=" btn-lg")
     out = ['<div class="buy-block price-card">',
            '<h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2>',
            f'<p class="price-line">{price_sentence()}</p>',
            PHONE_DOWNLOAD_BLOCK,
-           f'<div class="hero-cta">{buy}{download_buttons(try_app, src + "-win", size=size)}</div>']
+           f'<div class="hero-cta">{_buy_link(src)}{downloads}</div>']
     if WINDOWS:
         out.append(f'<p class="mac-alt hero-note">On a Mac? <a href="{download_url(src + "-mac")}" data-ev="Download" '
                    f'data-ev-button="{src}-mac">Get the Mac version</a>.</p>')
@@ -403,6 +414,15 @@ def hero_facts() -> str:
 def body() -> str:
     m = _index()
     chart = _index_chart(m)
+    platforms = ' <span class="hero-platforms">Runs on Mac and Windows.</span>' if WINDOWS else ""
+    # Keep the checker's download sources when using the shared row in its results.
+    check_start = 'id="hero-check-next" hidden>\n'
+    check_more = '  <a id="hero-check-every"'
+    check_intro, check_results = hero_check_block().split(check_start, 1)
+    _, check_tail = check_results.split(check_more, 1)
+    robots_check = (check_intro + check_start
+                    + next_step("home-after-robots", download_src="home-hero-check") + "\n"
+                    + check_more + check_tail)
 
     index_line = ""
     if m:
@@ -419,6 +439,16 @@ def body() -> str:
 <style>
 .hero-pills .pill{{padding-inline:.35rem}}
 .hero-pills a.pill{{text-decoration:underline;text-underline-offset:.15em}}
+.hero-platforms{{white-space:nowrap}}
+.next-step{{margin:1.2rem 0 0}}
+.next-step>a{{min-height:48px;max-width:100%;align-content:center;overflow-wrap:anywhere}}
+.hero-cta.next-step .buy-btn{{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}}
+.hero-cta.next-step .buy-btn:hover{{background:var(--surface-2);color:var(--text)}}
+.hero-check-next .next-step{{margin:0 0 .5rem}}
+.hero-check-next .next-step a{{margin:0}}
+.hero-check-next .next-step a.btn-ghost{{text-decoration:none}}
+.win .hero-check-next .dl-mac{{display:none}}
+#faq{{padding-bottom:0}}
 /* The tilted report image can extend past the viewport as it scrolls in. */
 .sec:has(.shot-stage){{overflow-x:clip}}
 @media(max-width:700px){{
@@ -431,7 +461,7 @@ def body() -> str:
 <div class="hero-main">
   <span class="eyebrow">{N_CHECKS} checks · paid once · no subscription</span>
   <h1 class="hero-h1">Everything wrong with your website, <em>in the order to fix it.</em></h1>
-  <p class="hero-sub">For people who run their own website. One ranked list of fixes, with the markup to paste.</p>
+  <p class="hero-sub">For people who run their own website. One ranked list of fixes, with the markup to paste.{platforms}</p>
   {hero_card("home-hero", try_app="home-try-free")}
 </div>
 <figure class="hero-free">
@@ -516,7 +546,7 @@ def body() -> str:
   <h2>Can ChatGPT, Claude and Perplexity <em>read your site?</em></h2>
   <p>A free check of your robots.txt in the browser, before you download anything.</p>
 </div>
-  {hero_check_block()}
+  {robots_check}
 </div></section>
 {compare_row()}
 {_demo_section()}
@@ -866,10 +896,10 @@ computed from free public data rather than a bought index.</p>
 <p>Download Docket and audit any site, with no key and no account. {FREE_LINE}</p>
 <p>Buy from inside the app and the audit you just ran opens in full, at once: nothing is
 crawled twice.</p>
-<p><a class="btn" href="{download_url('home-free-block')}" data-ev="Download"
-data-ev-button="home-free-block">Download Docket for Mac</a></p>
+<p>{download_buttons("home-free-block", "home-free-block-win")}</p>
 {PHONE_LINK}
-<p class="sub-fine">{MACOS} or later, {MAC_HW}, {DMG_SIZE}, notarized by Apple.</p>
+<p class="sub-fine{' dl-mac' if WINDOWS else ''}">{MACOS} or later, {MAC_HW}, {DMG_SIZE}, notarized by Apple.</p>
+{(f'<p class="sub-fine dl-win">64-bit Windows, {WIN_SETUP_SIZE}, signed by {escape(WIN_PUBLISHER)}.</p>' if WINDOWS else '')}
 </div></section>
 """
 
@@ -994,7 +1024,7 @@ def build() -> Path:
         body=body(),
         schema_type="WebPage",
         faq=FAQ,
-        closer=closer(),
+        closer=f'<div class="wrap">{next_step("home-after-faq")}</div>\n{closer()}',
         landing=True,
         modified="2026-11-24",  # 23 Nov 2026: the first screen and price card (RULES 77) and the hero, demo and sample run re-made on 1.3.169; 1.3.156 before that
     )
