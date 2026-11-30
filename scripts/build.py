@@ -589,7 +589,7 @@ its own pages, and when to pick it instead of Docket:
 
 
 def write_robots() -> None:
-    """Allow everything, and name the AI crawlers explicitly.
+    """Allow everything, and name the search and AI crawlers explicitly.
 
     Naming them costs nothing and makes the file self-documenting for whoever
     edits it next: which, given the Index found three quarters of blocking
@@ -604,13 +604,20 @@ def write_robots() -> None:
         "User-agent: *",
         "Allow: /",
         "",
-        "# AI search crawlers: these decide whether we appear in AI answers.",
     ]
-    for bot in ("OAI-SearchBot", "PerplexityBot", "Claude-SearchBot", ):
-        lines += [f"User-agent: {bot}", "Allow: /", ""]
-    lines.append("# Training crawlers. Allowed here; blocking these is a valid choice for others.")
-    for bot in ("GPTBot", "ClaudeBot", "Applebot-Extended", "CCBot"):
-        lines += [f"User-agent: {bot}", "Allow: /", ""]
+    crawler_groups = (
+        ("# Search engines.", ("Googlebot", "Bingbot", "Applebot")),
+        ("# AI search crawlers: these decide whether we appear in AI answers.",
+         ("OAI-SearchBot", "PerplexityBot", "Claude-SearchBot")),
+        ("# These fetch a page when a person asks the assistant about it.",
+         ("ChatGPT-User", "Claude-User")),
+        ("# Training crawlers. Allowed here; blocking these is a valid choice for others.",
+         ("GPTBot", "ClaudeBot", "Applebot-Extended", "CCBot")),
+    )
+    for comment, bots in crawler_groups:
+        lines.append(comment)
+        for bot in bots:
+            lines += [f"User-agent: {bot}", "Allow: /", ""]
     lines.append(f"Sitemap: {BASE}/sitemap.xml")
     (SITE / "robots.txt").write_text("\n".join(lines) + "\n")
 
