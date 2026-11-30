@@ -1058,19 +1058,34 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </aside>
 <script id="product-hunt-reveal">if((new URLSearchParams(location.search).get('ref')||'').toLowerCase()==='producthunt'){document.getElementById('product-hunt-welcome').hidden=false;}</script>
 <!-- ================= HERO ================= -->
+<style>
+.hero-pills .pill{padding-inline:.35rem;white-space:normal}
+.hero-pills a.pill{text-decoration:underline;text-underline-offset:.15em}
+@media(min-width:701px){
+  .hero-pills{flex-wrap:nowrap;align-items:center}
+}
+@media(max-width:700px){
+  .hero-sec{padding-top:1.3rem}
+  .hero-sec .price-card-h{font-size:var(--t-md);line-height:1.2}
+  .hero-pills{gap:.35rem}
+}
+@media(max-width:420px){
+  .hero-pills .pill:not(:last-child){max-width:calc((100% - .35rem) / 2)}
+}
+</style>
 <section class="hero-sec"><div class="wrap-wide hero-grid">
 <div class="hero-main">
   <span class="eyebrow">99 checks · paid once · no subscription</span>
   <h1 class="hero-h1">Everything wrong with your website, <em>in the order to fix it.</em></h1><p class="hero-note">formerly Docket SEO</p>
   <p class="hero-sub">For people who run their own website. One ranked list of fixes, with the markup to paste.</p>
-  <div class="buy-block price-card"><h2 class="price-card-h">Free to try. Pay once when it's worth it.</h2><p class="price-line">Black Friday sale: $19.99 once through December 2. Then $39.</p><div class="phone-download">
+  <div class="buy-block price-card"><h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2><p class="price-line">Black Friday sale: $19.99 once through December 2. Then $39.</p><div class="phone-download">
 <p>Check Engine runs on a Mac or a Windows PC. Send yourself the link and open it there.</p>
 <div class="hero-cta">
 <a class="btn" href="/download/" data-ev="Send Mac Link" data-ev-button="phone-card" data-phone-send>Send myself the link</a>
 <button class="btn-ghost" type="button" data-phone-copy aria-live="polite">Copy the link</button>
 </div>
 <noscript><p>https://checkengineseo.com/download/</p></noscript>
-</div><div class="hero-cta"><a rel="nofollow" class="btn btn-lg buy-btn" href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=home-hero" data-ev="Buy" data-ev-price="19.99" data-ev-button="home-hero">Buy Check Engine</a><a rel="nofollow" class="btn-ghost btn-lg dl-mac" href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=home-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="home-try-free">Try it free</a><a rel="nofollow" class="btn btn-lg dl-win" href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=home-hero-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="home-hero-win">Try it free for Windows</a></div><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=home-hero-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="home-hero-mac">Get the Mac version</a>.</p><p class="hero-note win-installer-note">The Windows installer is titled Docket, our earlier name.</p><p class="hero-pills"><span class="pill">Notarised by Apple</span> <span class="pill">One licence, all your sites</span></p></div>
+</div><div class="hero-cta"><a rel="nofollow" class="btn btn-lg buy-btn" href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=home-hero" data-ev="Buy" data-ev-price="19.99" data-ev-button="home-hero">Buy Check Engine</a><a rel="nofollow" class="btn-ghost btn-lg dl-mac" href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=home-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="home-try-free">Try it free</a><a rel="nofollow" class="btn btn-lg dl-win" href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=home-hero-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="home-hero-win">Try it free for Windows</a></div><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=home-hero-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="home-hero-mac">Get the Mac version</a>.</p><p class="hero-note win-installer-note">The Windows installer is titled Docket, our earlier name.</p><p class="hero-pills"><span class="pill">Notarized by Apple</span> <span class="pill">Signed by Kerr &amp; Company LLC</span> <a class="pill" href="https://apps.microsoft.com/detail/xpdf21r6w95n99?cid=docketseo-home-trust" rel="noopener">On the Microsoft Store</a> <a class="pill" href="/legal/refunds/">30-day refund</a> <span class="pill">One license, all your sites</span></p></div>
 </div>
 <figure class="hero-free">
   <img src="/assets/free-result.webp" width="1600" height="1305"
@@ -1079,7 +1094,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <figcaption>The free audit of our own company site, in the app. <strong>88/100, 19 problems, every one named, the worst in full.</strong></figcaption>
 </figure>
 <div class="hero-notes">
-  <div class="price-facts"><p class="hero-free-line"><strong>Free to try, with no account and no key.</strong> You get your score and every problem by name, worst first, each with how serious it is and the area it's in. The worst one comes in full with its fix and markup. Buying opens the fix for every other problem, in the order to fix them, with the markup to paste and the PDF report.</p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><p class="hero-note founding-note" data-founding-until="2026-12-03T07:59:59Z">The Buy button applies the sale for you; there is no code to type.</p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p></div>
+  <div class="price-facts"><p class="hero-free-line"><strong>Free, with no account, no key and no time limit.</strong> You get your score and every problem by name, worst first, each with how serious it is and the area it's in. The worst one comes in full with its fix and markup. Buying opens the fix for every other problem, in the order to fix them, with the markup to paste and the PDF report.</p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><p class="hero-note founding-note" data-founding-until="2026-12-03T07:59:59Z">The Buy button applies the sale for you; there is no code to type.</p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p></div>
   <p class="hero-maker">I'm Matthew Kerr, and I build Check Engine in Grand Rapids. Our screen recording shows it auditing this site in 88 seconds.</p>
   
   <!-- The hero's second button became "See a full sample report" (Matthew's
@@ -1365,8 +1380,7 @@ grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}.compare-links a{overfl
 <section class="sec" id="watch"><div class="wrap-wide">
 <div class="sec-head">
   <h2>One real audit.<br><em>Start to finish.</em></h2>
-  <p class="sec-sub" data-brand-history>Check Engine auditing docketseo.app, recorded 23 November 2026: the crawl in
-  86 seconds, a score of 95, then the fix list narrowed to one area and one finding opened with the
+  <p class="sec-sub" data-brand-history>This is a second recording, made the same day. The crawl took 86 seconds. The video shows a score of 95, then the fix list narrowed to one area and one finding opened with the
   markup to paste. A screen recording of the real app; the crawl is sped up.</p>
 </div>
 <figure class="shot demo-shot">
