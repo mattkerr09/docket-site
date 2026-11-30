@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import render as site_render
+from articles.tools_download import download_links
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data' / 'ai-bot-host-2026-11-12'
@@ -106,8 +107,8 @@ def next_step(host: str) -> str:
     return ('<section aria-label="Next step"><h2>Check your site</h2>'
             f'<p>Start with the <a href="/tools/ai-crawler-checker/?src={src}">'
             'free AI crawler checker</a> to read the rules for your address. '
-            f'Then <a href="{escape(site_render.download_url(src), quote=True)}">'
-            'download Check Engine</a> for an audit on your computer.</p></section>')
+            f'Then {download_links(src, "download Check Engine", mac_event_attrs="")}'
+            ' for an audit on your computer.</p></section>')
 
 
 def check_commands() -> str:

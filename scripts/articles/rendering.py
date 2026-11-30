@@ -10,10 +10,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from render import DMG, DMG_SIZE, download_url, render  # noqa: E402
+from articles.tools_download import download_links  # noqa: E402
+from render import DMG_SIZE, render  # noqa: E402
 
 
 def javascript_rendering() -> Path:
+    download = download_links("learn-javascript-rendering", "Download Docket for Mac",
+                              button=True, mac_event_attrs=' data-ev="Download"')
     body = f"""
 <p class="lede">A crawler that does not run JavaScript sees the HTML your server sent, which
 on a modern site is often an empty shell. We fetched a large SaaS homepage twice: the served HTML
@@ -106,7 +109,7 @@ built for exactly this. Docket renders a small sample by default, with more on r
 manager loaded. If the helper is missing it says that too, rather than quietly falling back
 to a static crawl and letting you believe otherwise.</p>
 
-<p><a class="btn" href="{download_url('learn-javascript-rendering')}" data-ev="Download">Download Docket for Mac</a></p>
+<p>{download}</p>
 """
     # Further reading: pages Google had not yet discovered on 2026-09-22 (URL
     # Inspection: "unknown to Google"), linked from this page because Google

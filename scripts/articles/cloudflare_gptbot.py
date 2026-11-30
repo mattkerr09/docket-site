@@ -27,8 +27,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import facts as F  # noqa: E402
+from articles.tools_download import download_links  # noqa: E402
 from guide_render import render_free_guide  # noqa: E402
-from render import download_url, known_issue_edge_cloudflare  # noqa: E402
+from render import known_issue_edge_cloudflare  # noqa: E402
 
 #: When Cloudflare's own pages were read for this article.
 # Re-read 2026-10-19: Cloudflare's 1 July 2026 changelog entry and blog post, its Block AI Bots page, the 1 July 2025 press release and OpenAI's crawler page. Dates and defaults unchanged; ChatGPT-User, the existing-domain sentence and the OpenAI crawler count corrected.
@@ -58,7 +59,7 @@ themselves keep your site out of ChatGPT search.</p>
 <p>Check your domain&rsquo;s settings and test what your server returns for each crawler.
 Your robots.txt can allow a crawler while your server blocks it. An existing domain starts
 from the settings its owner chose.</p>
-<p class="next-step"><a href="{download_url('learn-does-cloudflare-block-gptbot')}">Run a free audit of your site</a>.</p>
+<p class="next-step">{download_links("learn-does-cloudflare-block-gptbot", "Run a free audit of your site", mac_event_attrs="")}.</p>
 {known_issue_edge_cloudflare()}
 
 <h2>Which defaults apply?</h2>

@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import facts as F  # noqa: E402
+from articles.tools_download import download_links  # noqa: E402
 from render import FREE_LINE, INTEL, INTEL_DMG, N_CHECKS, PLATFORMS, download_url, render  # noqa: E402
 
 
@@ -225,10 +226,14 @@ first.</p>
 """
 
 def seo_audit() -> Path:
+    label = "Run a free audit of your site"
     free_sentence = FREE_LINE.partition(". Pro:")[0].replace("Free: ", "The free version shows ", 1) + "."
     free_path = (f'<p class="free-audit-path">{free_sentence} '
-                 f'<a href="{download_url("learn-seo-audit")}" data-ev="Download" '
-                 'data-ev-button="learn-seo-audit">Run a free audit of your site</a>.</p>')
+                 f'{download_links("learn-seo-audit", label)}.</p>')
+    intel_src = SEO_AUDIT_BOX + "-intel"
+    intel = (f'<span class="dl-mac"><a href="{download_url(intel_src, to=INTEL_DMG)}" '
+             f'data-ev="Download" data-ev-button="{intel_src}">Intel Mac download</a>, </span>'
+             if INTEL else "")
     body = f"""
 <div class="callout" id="answer">
 <div class="callout-title">The short answer</div>
@@ -237,10 +242,9 @@ show them. A useful one ends with a short, ordered list of what to change first.
 {free_path}
 <p>The quickest way to see what one finds on your own site is to run one. Docket runs {N_CHECKS} checks
 on your own computer, with no account and no sign-up:</p>
-<p><a class="btn" href="{download_url(SEO_AUDIT_BOX)}" data-ev="Download"
-data-ev-button="{SEO_AUDIT_BOX}">Run a free audit of your site</a></p>
+<p>{download_links(SEO_AUDIT_BOX, label, button=True)}</p>
 <p class="hero-note">{FREE_LINE} For {PLATFORMS}.
-{('<a href="' + download_url(SEO_AUDIT_BOX + "-intel", to=INTEL_DMG) + '" data-ev="Download" data-ev-button="' + SEO_AUDIT_BOX + '-intel">Intel Mac download</a>, ') if INTEL else ''}<a href="/download/">Windows and other downloads</a>.</p>
+{intel}<a href="/download/">Windows and other downloads</a>.</p>
 <p>To check a single page first, with nothing to install, the free <a href="/tools/seo-checker/">SEO checker</a>
 scores one address in your browser and shows what to fix on it.</p>
 </div>

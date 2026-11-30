@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import comparisons  # noqa: E402
 import facts as F  # noqa: E402
+from articles.tools_download import download_links  # noqa: E402
 from brand import SHORT  # noqa: E402
 from render import (CHROME_ADDON, HAS_SAMPLE, INTEL, INTEL_DMG, N_CHECKS, N_LANES, price_sentence, PRICE_TODAY,  # noqa: E402
                     REFUND_DAYS, SAMPLE_REPORT, buy_block, checkout_url, download_url,
@@ -90,7 +91,7 @@ def audit_next(src: str, *, what: str, own: bool = False, summary: str | None = 
     The free download comes first (content standard: one clear next step, Buy
     beside it), counted through the hub with this page's tag."""
     try_src = f"{src}-try-free"
-    intel = (f'<p class="intel-dl">Intel Mac? <a href="{download_url(try_src + "-intel", to=INTEL_DMG)}" '
+    intel = (f'<p class="intel-dl dl-mac">Intel Mac? <a href="{download_url(try_src + "-intel", to=INTEL_DMG)}" '
              f'data-ev="Download" data-ev-button="{try_src}-intel">Get the Intel version</a></p>'
              if INTEL else "")
     sample = (f'<a class="btn-ghost" href="{SAMPLE_REPORT}" data-ev="Sample report" '
@@ -104,7 +105,7 @@ def audit_next(src: str, *, what: str, own: bool = False, summary: str | None = 
   <p><strong>That was {what}.</strong> {summary}</p>
   <div class="buy-block compact">
     <div class="hero-cta">
-      <a class="btn" href="{download_url(try_src)}" data-ev="Download" data-ev-button="{try_src}">Try it free</a>
+      {download_links(try_src, "Try it free", button=True)}
       <a class="btn-ghost" href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}"
          data-ev-button="{src}">Buy Docket</a>
       {sample}
