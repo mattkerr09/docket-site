@@ -68,6 +68,30 @@ class PhoneDownloadTests(unittest.TestCase):
         return render.nofollow_hub_links(raw.replace(OLD_DOWNLOAD, NEW_DOWNLOAD))
 
     @classmethod
+    def with_steady_home(cls, raw):
+        phone_rules = """@media(max-width:700px){
+  .hero-sec{padding-top:1.3rem}
+  .hero-sec .price-card-h{font-size:var(--t-md);line-height:1.2}
+  .hero-pills{gap:.35rem}
+}"""
+        clearance = '  .hero-sec .phone-download,.hero-sec .price-card>.hero-cta{padding-right:4.5rem}\n'
+        raw = raw.replace(phone_rules, phone_rules.replace('  .hero-pills', clearance + '  .hero-pills'), 1)
+        if cls.old_render.FOUNDING_OPEN:
+            sale_style = """<style>
+body > #kc-founding-bar{height:0}
+.home-sale-slot{min-height:calc(1.84rem + 1px)}
+@media(max-width:700px){.home-sale-slot{min-height:calc(1.72rem + 1px)}}
+/* The sale bar can wrap at the worker's narrow breakpoint. */
+@media(max-width:560px){.home-sale-slot{min-height:calc(2.88rem + 1px)}}
+</style>"""
+            phone_style = cls.old_render.PHONE_DOWNLOAD_STYLE
+            raw = raw.replace(phone_style, phone_style + '\n' + sale_style, 1)
+            grid = '<div class="grid-ovl" aria-hidden="true"></div>\n'
+            slot = '<div class="home-sale-slot" aria-hidden="true"></div>\n'
+            raw = raw.replace(grid, grid + slot, 1)
+        return raw
+
+    @classmethod
     def setUpClass(cls):
         cls.old_render = previous("render.py")
         with patch.dict(sys.modules, {"render": cls.old_render}):
@@ -103,6 +127,8 @@ class PhoneDownloadTests(unittest.TestCase):
             # Include installer tracking attributes and the Windows variant.
             links = lambda page: re.findall(r'<a\b[^>]*data-ev="Download"[^>]*>.*?</a>', page, re.S)
             expected = with_system_strip(self.with_download_forwarder(self.before[route]))
+            if route == "home":
+                expected = self.with_steady_home(expected)
             self.assertEqual(links(expected), links(raw))
             self.assertEqual(raw, expected)
         for windows in (False, True):
