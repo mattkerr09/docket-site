@@ -8,9 +8,12 @@ import re
 import unittest
 from urllib.parse import parse_qs, urlsplit
 
-from render import DMG, DMG_SIZE, MAC_HW, MACOS, WINDOWS, WIN_PUBLISHER, WIN_SETUP, WIN_SETUP_SIZE
+from render import (DMG, DMG_SIZE, MAC_HW, MACOS, WINDOWS, WIN_PUBLISHER, WIN_SETUP, WIN_SETUP_SIZE,
+                    checkout_url, download_url)
 
 ROOT = Path(__file__).resolve().parent.parent
+BUY_PATH = urlsplit(checkout_url("home-hero")).path
+DOWNLOAD_PATH = urlsplit(download_url("home-free-block")).path
 ROW = r'<div class="hero-cta next-step">(.*?)</div>'
 PLACEMENTS = {
     "home-after-recording": "watch",
@@ -52,13 +55,18 @@ class Links(HTMLParser):
             self.before = ""
 
 
+def link_parts(href):
+    url = urlsplit(href)
+    return url._replace(query=""), parse_qs(url.query, keep_blank_values=True)
+
+
 def sources(attrs):
-    return parse_qs(urlsplit(attrs.get("href", "")).query).get("src", [])
+    return link_parts(attrs.get("href", ""))[1].get("src", [])
 
 
 def destination(attrs):
     href = attrs.get("href", "")
-    return parse_qs(urlsplit(href).query).get("to", [href])[0]
+    return link_parts(href)[1].get("to", [href])[0]
 
 
 class HomeNextStepsTests(unittest.TestCase):
@@ -81,22 +89,21 @@ class HomeNextStepsTests(unittest.TestCase):
             expected.append((src + "-win", "btn", "dl-win", WIN_SETUP))
         self.assertEqual(len(controls), len(expected), src)
         for attrs, (button, style, platform, installer) in zip(controls, expected):
-            self.assertEqual(sources(attrs), [button], src)
+            self.assertEqual(link_parts(attrs["href"]), link_parts(download_url(button, to=installer)), button)
             self.assertEqual(attrs.get("data-ev"), "Download", button)
             self.assertEqual(attrs.get("data-ev-button"), button)
             self.assertCountEqual(attrs.get("class", "").split(), f"{style} {platform}".split(), button)
-            self.assertEqual(urlsplit(attrs["href"]).path, "/dl/docket", button)
-            self.assertEqual(destination(attrs), installer, button)
 
     def check_next_steps(self, page):
         links = Links(page).links
         # The nav's Get link goes to the download page, even though it tracks a Buy event.
         buys = [(a, label) for a, label in links if a.get("href") != "/download/#buy"
                 and (a.get("data-ev") == "Buy" or label.startswith("Buy ")
-                     or urlsplit(a.get("href", "")).path == "/buy/docket")]
+                     or urlsplit(a.get("href", "")).path == BUY_PATH)]
         hero = [(a, label) for a, label in buys if sources(a) == ["home-hero"]]
         self.assertEqual(len(hero), 1, "Expected one hero Buy link")
         hero_attrs, hero_label = hero[0]
+        self.assertEqual(link_parts(hero_attrs["href"]), link_parts(checkout_url("home-hero")))
         hero_price = hero_attrs.get("data-ev-price")
         self.assertTrue(hero_price, "Hero Buy price is missing")
         for attrs, label in buys:
@@ -107,7 +114,7 @@ class HomeNextStepsTests(unittest.TestCase):
                 self.assertEqual(Decimal(price.replace(",", "")), Decimal(hero_price), label)
 
         downloads = [a for a, _ in links if a.get("data-ev") == "Download"
-                     or urlsplit(a.get("href", "")).path == "/dl/docket"]
+                     or urlsplit(a.get("href", "")).path == DOWNLOAD_PATH]
         for src, section_id in PLACEMENTS.items():
             buy = [(a, label) for a, label in buys if src in sources(a)]
             self.assertEqual(len(buy), 1, f"Expected one Buy link for {src}")
@@ -115,8 +122,7 @@ class HomeNextStepsTests(unittest.TestCase):
             self.assertEqual(label, hero_label, src)
             self.assertEqual(attrs.get("class"), hero_attrs.get("class"), src)
             self.assertEqual(attrs.get("data-ev-button"), src)
-            self.assertEqual(sources(attrs), [src])
-            self.assertEqual(urlsplit(attrs["href"]).path, "/buy/docket", src)
+            self.assertEqual(link_parts(attrs["href"]), link_parts(checkout_url(src)), src)
             self.assertLessEqual(sum(src in sources(a) for a in downloads), 1, src)
 
             section = re.search(rf'<section\b[^>]*\bid="{section_id}">(.*?)</section>', page, re.S)
@@ -145,7 +151,7 @@ class HomeNextStepsTests(unittest.TestCase):
         block = re.search(r'<h2>Not ready to buy\? Try it free\.</h2>.*?</section>', self.page, re.S)
         self.assertIsNotNone(block, "Free-version block is missing")
         downloads = [a for a, _ in Links(block[0]).links if a.get("data-ev") == "Download"
-                     or urlsplit(a.get("href", "")).path == "/dl/docket"]
+                     or urlsplit(a.get("href", "")).path == DOWNLOAD_PATH]
         self.check_download_buttons(downloads, "home-free-block")
         mac_class = "sub-fine dl-mac" if WINDOWS else "sub-fine"
         mac_requirements = re.escape(f'<p class="{mac_class}">{MACOS} or later, {MAC_HW}, {DMG_SIZE}, ')
@@ -176,10 +182,13 @@ class HomeNextStepsTests(unittest.TestCase):
         self.check_no_mac_only_downloads(self.page)
 
     @unittest.skipUnless(WINDOWS, "No Windows build")
-    def test_unpaired_mac_download_fails(self):
-        extra = f'<p><a href="{DMG}" data-ev="Download" data-ev-button="extra-download">Download</a></p>'
-        with self.assertRaisesRegex(AssertionError, "Mac-only download: extra-download"):
-            self.check_no_mac_only_downloads(self.page.replace("</body>", extra + "</body>", 1))
+    def test_missing_windows_download_fails(self):
+        without_windows, removed = re.subn(
+            r'<a\b[^>]*\bdata-ev-button="home-after-recording-win"[^>]*>.*?</a>',
+            "", self.page, flags=re.S)
+        self.assertEqual(removed, 1)
+        with self.assertRaisesRegex(AssertionError, "Mac-only download: home-after-recording"):
+            self.check_no_mac_only_downloads(without_windows)
 
 
 if __name__ == "__main__":
