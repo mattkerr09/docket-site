@@ -31,8 +31,11 @@ def main() -> None:
 
     buy = (SITE / "buy/index.html").read_text(encoding="utf-8")
     assert f'id="buy-go" href="{BUY_ENDPOINT}?src=site-buy"' in buy
-    assert f"var to = {json.dumps(BUY_ENDPOINT)} + '?src=' + encodeURIComponent(src);" in buy
-    assert "location.replace(to);" in buy
+    assert re.search(rf'<noscript>.*<a [^>]*href="{re.escape(BUY_ENDPOINT)}\?src=site-buy"', buy)
+    forwarder = re.search(r'<script id="buy-forward">(.*?)</script>', buy, re.S)
+    assert forwarder, "checkout forwarding script is missing"
+    assert f"var to = {json.dumps(BUY_ENDPOINT)} + '?' + params.toString();" in forwarder[1]
+    assert "location.replace(to);" in forwarder[1]
     offer = json.loads((SITE / "offer.json").read_text(encoding="utf-8"))
     # offer.json is read only by the installed app, and every shipped build (to 1.3.169) accepts a buy_url only when it
     # starts with docketseo.app/buy/ or the hub's /buy/ (docket-app backend/seo_engine/offer.py _BUY_PREFIXES). So it

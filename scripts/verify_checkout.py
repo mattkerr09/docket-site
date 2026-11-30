@@ -29,11 +29,13 @@ from brand import BASE, SHORT
 
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import app_path  # noqa: E402
+from own_hosts import head_no_follow  # noqa: E402
 import render  # noqa: E402
 
 app = app_path.find()
@@ -149,7 +151,20 @@ def main() -> int:
     # is reversible and a resolver nobody can run is a resolver nobody notices
     # is broken.
     if "dodopayments.com" in render.CHECKOUT:
-        return _dodo(render.CHECKOUT)
+        from build import BUY_ENDPOINT
+
+        # /buy/ forwards in the browser. Ask the same hub endpoint with one
+        # untracked HEAD, then apply the price and licence checks at Dodo.
+        status, url = head_no_follow(BUY_ENDPOINT + "?src=site-buy", "verify_checkout")
+        try:
+            target = urlsplit(url)
+        except ValueError:
+            target = None
+        if (status not in (301, 302, 303, 307, 308) or target is None or
+                target.scheme != "https" or target.netloc != urlsplit(render.CHECKOUT).netloc):
+            print(f"CHECKOUT FAIL: the hub did not redirect to Dodo checkout (status {status}).")
+            return 1
+        return _dodo(url)
 
     if render.CHECKOUT != resolver.CHECKOUT:
         print("CHECKOUT FAIL — the site and the app disagree about the link")

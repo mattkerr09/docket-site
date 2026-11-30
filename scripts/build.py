@@ -29,6 +29,7 @@ sys.path.append(str(HERE / "articles"))
 
 import facts as F  # noqa: E402
 from render import BASE, DATA, MAC_HW, MACOS, PRICE, PROCESSOR, SITE, SUPPORT_EMAIL, WINDOWS, render, with_next_step  # noqa: E402
+from render import LANDING_SOURCE_PATTERN  # noqa: E402
 from render import content_date as _content_date  # noqa: E402
 
 import about  # noqa: E402
@@ -1472,22 +1473,44 @@ BUY_ENDPOINT = "https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket"
 
 def buy_redirect() -> Path:
     """/buy/. A stable address on our own domain that forwards to the buy
-    endpoint, keeping `src`.
+    endpoint with the source tag and affiliate credit.
 
     Docket 1.3.95 compiles https://docketseo.app/buy/?src=app-menu into the app.
     A payment link frozen into a binary cannot follow a vendor move, and a
     workers.dev address is less durable than our own domain. This page is ours,
-    so a release never has to change when the checkout does. Noindexed, not in
-    the sitemap, linked from nowhere on the site, like /thank-you/.
+    so a release never has to change when the checkout does. The site's Buy
+    links use this same address. It is noindexed and outside the sitemap.
     """
     body = f"""
 <p class="lede" id="buy-lede">Taking you to the secure checkout&hellip;</p>
 <p>If nothing happens, <a id="buy-go" href="{BUY_ENDPOINT}?src=site-buy">continue to checkout</a>.</p>
-<script>
+<noscript><p>JavaScript is off. <a href="{BUY_ENDPOINT}?src=site-buy">Continue to checkout</a>.</p></noscript>
+<script id="buy-forward">
 (function () {{
-  var raw = new URLSearchParams(location.search).get('src') || 'site-buy';
-  var src = raw.replace(/[^a-zA-Z0-9-]/g, '').slice(0, 40) || 'site-buy';
-  var to = {json.dumps(BUY_ENDPOINT)} + '?src=' + encodeURIComponent(src);
+  var query = new URLSearchParams(location.search);
+  var src = (query.get('src') || '').toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 60);
+  var params = new URLSearchParams();
+  params.set('src', src || 'site-buy');
+  var ct = query.get('ct');
+  if (ct !== null) params.set('ct', ct);
+  try {{
+    var affiliate = JSON.parse(localStorage.getItem('kc_aff'));
+    if (affiliate && affiliate.exp > Date.now() && affiliate.v &&
+        typeof affiliate.v === 'object' && !Array.isArray(affiliate.v)) {{
+      Object.keys(affiliate.v).forEach(function (key) {{
+        if (key && !/[^a-z0-9_]/.test(key)) params.set('metadata_' + key, affiliate.v[key]);
+      }});
+    }}
+  }} catch (e) {{}}
+  try {{
+    if (!params.has('metadata_landing_source')) {{
+      var sources = /{LANDING_SOURCE_PATTERN}/;
+      var landing = query.get('metadata_landing_source');
+      if (!sources.test(landing)) landing = sessionStorage.getItem('dk_ls');
+      if (sources.test(landing)) params.set('metadata_landing_source', landing);
+    }}
+  }} catch (e) {{}}
+  var to = {json.dumps(BUY_ENDPOINT)} + '?' + params.toString();
   var a = document.getElementById('buy-go');
   if (a) a.href = to;
   location.replace(to);
@@ -1503,6 +1526,7 @@ def buy_redirect() -> Path:
         body=body,
         schema_type="",
         noindex=True,
+        browser_only=True,
     )
 
 

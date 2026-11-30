@@ -251,14 +251,14 @@ HUB = "https://kerr-affiliate-hub.kerrco.workers.dev"
 def checkout_url(src: str) -> str:
     """The buy link, tagged with where it was clicked.
 
-    Our buy endpoint, since 2026-09-28. It makes a Dodo checkout with the
-    founding code applied while Dodo honors it, passes affiliate ids through,
+    The site's /buy/ page forwards to our hub. The hub makes a Dodo checkout
+    with the founding code applied while Dodo honors it, passes affiliate ids through,
     records `via_buy=1` and `src` with the payment, and falls back to the plain
     payment link (CHECKOUT) if the code is refused or Dodo is unreachable, so it
     never dead-ends. Before this the button went straight to CHECKOUT with
     `metadata_src`, and a founding buyer had to find and type the code.
     """
-    return f"{HUB}/buy/docket?src={src}"
+    return f"/buy/?src={src}"
 
 
 
@@ -2577,10 +2577,13 @@ PHONE_DOWNLOAD_JS = r'''<script id="phone-download-script">
 #: The list matched the hub's LANDING_OK exactly (kerr-affiliate-hub worker.js) until 2026-11-08, when claude,
 #: claude-directory, claude-connector and chatgpt-directory were added here first; the hub counts them once J4
 #: adds them to LANDING_OK and snippet.js's SOURCES.
-LANDING_SOURCE_JS = (
-    "(function(){var L=/^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|"
+LANDING_SOURCE_PATTERN = (
+    "^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|"
     "github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|"
-    "chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/,"
+    "chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$"
+)
+LANDING_SOURCE_JS = (
+    f"(function(){{var L=/{LANDING_SOURCE_PATTERN}/,"
     "K='dk_ls',H='https://kerr-affiliate-hub.kerrco.workers.dev/',s='';"
     "try{var q=new URLSearchParams(location.search),v=(q.get('ref')||q.get('via')||q.get('utm_source')||'').toLowerCase();"
     "if(v==='chatgpt.com')v='chatgpt';else if(v==='claude.ai')v='claude';"
@@ -2596,6 +2599,31 @@ LANDING_SOURCE_JS = (
     "document.addEventListener('click',function(e){var p=e.composedPath?e.composedPath():[e.target];"
     "for(var i=0;i<p.length;i++){if(p[i]&&p[i].tagName==='A'){t(p[i]);break}}},true)})();"
 )
+
+
+# The hub snippet and landing-source tagger decorate hub links. Put those
+# visit tags on our /buy/ links too, so they also carry into a new tab.
+BUY_ATTRIBUTION_JS = f"""<script id="buy-attribution">
+(function () {{
+  var query = new URLSearchParams(location.search);
+  var params = new URLSearchParams();
+  var ct = query.get('ct');
+  if (ct !== null) params.set('ct', ct);
+  var sources = /{LANDING_SOURCE_PATTERN}/;
+  var landing = (query.get('ref') || query.get('via') || query.get('utm_source') || '').toLowerCase();
+  if (landing === 'chatgpt.com') landing = 'chatgpt';
+  else if (landing === 'claude.ai') landing = 'claude';
+  try {{
+    if (!sources.test(landing)) landing = sessionStorage.getItem('dk_ls');
+  }} catch (e) {{}}
+  if (sources.test(landing)) params.set('metadata_landing_source', landing);
+  var tags = params.toString();
+  if (!tags) return;
+  document.querySelectorAll('a[href^="/buy/?src="]').forEach(function (link) {{
+    link.setAttribute('href', link.getAttribute('href') + '&' + tags);
+  }});
+}})();
+</script>"""
 
 
 # The site-bound Plausible loader, for BOTH brands, now from Kerr & Company's own self-hosted Plausible (Matthew, MATTHEW-SAID
@@ -2825,11 +2853,12 @@ _ARTICLE_CATS = ("learn", "how-to", "vs", "best", "for", "tools")
 #: had it, this site and two others did not, and Docket read Crisp's 493 hub links
 #: as 73% of its outbound links going to one domain.
 _HUB_LINK = re.compile(
-    r'<a\b(?P<attrs>[^>]*\bhref="' + re.escape(HUB) + r'/(?:buy|dl)/[^"]*"[^>]*)>')
+    r'<a\b(?P<attrs>[^>]*\shref="(?:' + re.escape(HUB) + r'/(?:buy|dl)/[^"]*'
+    r'|/buy/(?:\?[^"]*)?)"[^>]*)>')
 
 
 def nofollow_hub_links(html: str) -> str:
-    """Add rel="nofollow" to every static link to the hub's /buy and /dl."""
+    """Add rel="nofollow" to our /buy/ links and to the hub's /buy and /dl links."""
     def fix(m):
         attrs = m.group("attrs")
         rel = re.search(r'\brel="([^"]*)"', attrs)
@@ -2938,7 +2967,7 @@ def render(
             body = body + buy_strip(_src)
         # And the page that still has none stops the build, rather than
         # shipping an article a reader can finish without a way to buy.
-        if cat in _ARTICLE_CATS and slug and f"{HUB}/buy/docket?" not in body:
+        if cat in _ARTICLE_CATS and slug and not re.search(r'<a\b[^>]*\shref="/buy/\?src=[a-z0-9_.-]{1,60}"', body):
             raise SystemExit(f"/{cat}/{slug}/ has no Buy link in its body: give it a "
                              f"buy_block() or let render() append buy_strip()")
     # A PUBLICATION DATE NOBODY SUPPLIED IS A CLAIM NOBODY CHECKED.
@@ -3120,7 +3149,7 @@ def render(
 {closing}
 </main>
 {FOOTER_ARM if (cat, slug) in LINK_ARMS else FOOTER}{chr(10) + PHONE_DOWNLOAD_JS if phone_download else ""}
-{"" if browser_only or (cat, slug) == ("", "thank-you") else FOUNDING_MOUNT}
+{BUY_ATTRIBUTION_JS + chr(10) if 'href="/buy/?src=' in price_copy else ''}{"" if browser_only or (cat, slug) == ("", "thank-you") else FOUNDING_MOUNT}
 <script>
 /* Scroll reveal. Every reference site animates content in; this one shipped no
    behavioral JavaScript at all, which is part of why it read as inert.
