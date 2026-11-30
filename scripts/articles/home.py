@@ -126,9 +126,9 @@ def _demo_section() -> str:
     duration = speed_words(d['seconds'])
     intro = f"Docket auditing docketseo.app, recorded {date}: the crawl in\n  {duration},"
     if DEMO['target'] == HERO['target'] and DEMO['seconds'] != HERO['seconds']:
-        when = "the same day" if DEMO['recorded'] == HERO['recorded'] else f"on {date}"
-        intro = (f"This is a second recording, made {when}. "
-                 f"The crawl took {duration}. The video shows")
+        when = f"the same day, {date}" if DEMO['recorded'] == HERO['recorded'] else f"on {date}"
+        intro = (f"This is a second recording of the same audit of docketseo.app, made {when}. "
+                 f"Its crawl took {duration}. The video shows")
     return f"""
 <!-- ================= A REAL RUN ================= -->
 <section class="sec" id="watch"><div class="wrap-wide">
@@ -417,18 +417,14 @@ def body() -> str:
 {product_hunt_strip()}
 <!-- ================= HERO ================= -->
 <style>
-.hero-pills .pill{{padding-inline:.35rem;white-space:normal}}
+.hero-pills .pill{{padding-inline:.35rem}}
 .hero-pills a.pill{{text-decoration:underline;text-underline-offset:.15em}}
-@media(min-width:701px){{
-  .hero-pills{{flex-wrap:nowrap;align-items:center}}
-}}
+/* The tilted report image can extend past the viewport as it scrolls in. */
+.sec:has(.shot-stage){{overflow-x:clip}}
 @media(max-width:700px){{
   .hero-sec{{padding-top:1.3rem}}
   .hero-sec .price-card-h{{font-size:var(--t-md);line-height:1.2}}
   .hero-pills{{gap:.35rem}}
-}}
-@media(max-width:420px){{
-  .hero-pills .pill:not(:last-child){{max-width:calc((100% - .35rem) / 2)}}
 }}
 </style>
 <section class="hero-sec"><div class="wrap-wide hero-grid">

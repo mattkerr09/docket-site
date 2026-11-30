@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def demo_subtitle(markup: str) -> str:
-    match = re.search(r'<section class="sec" id="watch">.*?<p class="sec-sub"[^>]*>(.*?)</p>',
+    match = re.search(r'<section class="sec" id="watch">.*?<p class="sec-sub" data-brand-history>(.*?)</p>',
                       markup, re.S)
     assert match, "One real audit subtitle is missing"
     return " ".join(unescape(match[1]).split())
@@ -54,6 +54,19 @@ class HomeTrustFreeRecordingsTests(unittest.TestCase):
             ("span", {"class": "pill"}, "One license, all your sites"),
         ])
 
+    def test_built_trust_pills_wrap_as_whole_pills(self):
+        styles = re.findall(r'<style\b[^>]*>(.*?)</style>', self.page, re.S)
+        css = re.sub(r'/\*.*?\*/', '', "\n".join(styles), flags=re.S)
+        rules = re.findall(r'([^{}]+)\{([^{}]+)\}', css)
+        self.assertRegex(css, r'\.hero-pills\s*\{[^}]*\bflex-wrap\s*:\s*wrap\b')
+        self.assertRegex(css, r'\.pill\s*\{[^}]*\bwhite-space\s*:\s*nowrap\b')
+        for selector, declarations in rules:
+            if re.search(r'\.hero-pills\b', selector):
+                self.assertNotRegex(declarations, r'\bflex-wrap\s*:\s*nowrap\b', selector)
+            if re.search(r'\.pill\b', selector):
+                for value in re.findall(r'\bwhite-space\s*:\s*([^;}]+)', declarations):
+                    self.assertEqual(value.strip(), "nowrap", selector)
+
     def test_windows_pills_follow_installer_and_store_availability(self):
         for windows, store, expected in ((False, home.MS_STORE, 3), (True, "", 4)):
             with self.subTest(windows=windows), patch.object(home, "WINDOWS", windows), \
@@ -71,13 +84,14 @@ class HomeTrustFreeRecordingsTests(unittest.TestCase):
         if hero["target"] == demo["target"] and hero["seconds"] != demo["seconds"]:
             sub = demo_subtitle(self.page)
             self.assertIn("second recording", sub)
+            self.assertIn("docketseo.app", sub)
+            self.assertIn(_human_date(demo["recorded"]), sub)
             self.assertIn(speed_words(demo["seconds"]), sub)
             self.assertRegex(self.page, r'<p class="hero-maker">[^<]*'
                              + re.escape(speed_words(hero["seconds"])))
             if hero["recorded"] == demo["recorded"]:
                 self.assertIn("the same day", sub)
             else:
-                self.assertIn(_human_date(demo["recorded"]), sub)
                 self.assertNotIn("the same day", sub)
 
     def test_equal_times_or_different_targets_keep_the_original_sentence(self):
@@ -97,7 +111,8 @@ class HomeTrustFreeRecordingsTests(unittest.TestCase):
         hero = dict(demo, seconds=demo["seconds"] + 1, recorded=earlier.isoformat())
         with patch.object(home, "DEMO", demo), patch.object(home, "HERO", hero):
             sub = demo_subtitle(home._demo_section())
-        self.assertIn(f"second recording, made on {_human_date(demo['recorded'])}", sub)
+        self.assertIn(f"second recording of the same audit of docketseo.app, made on {_human_date(demo['recorded'])}",
+                      sub)
         self.assertNotIn("the same day", sub)
 
 
