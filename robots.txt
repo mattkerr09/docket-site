@@ -6,6 +6,16 @@
 User-agent: *
 Allow: /
 
+# Search engines.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 # AI search crawlers: these decide whether we appear in AI answers.
 User-agent: OAI-SearchBot
 Allow: /
@@ -14,6 +24,13 @@ User-agent: PerplexityBot
 Allow: /
 
 User-agent: Claude-SearchBot
+Allow: /
+
+# These fetch a page when a person asks the assistant about it.
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 # Training crawlers. Allowed here; blocking these is a valid choice for others.
