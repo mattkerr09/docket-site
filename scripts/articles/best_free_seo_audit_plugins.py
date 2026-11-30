@@ -20,7 +20,7 @@ Match the audit allowance and paid features to the pages you need to check befor
 <h2>Plugins and outside checks side by side</h2>
 <p>Choose the job first: editing a post, finding broken pages, or making a site repair list.
 Bing Site Scan and Lighthouse run outside WordPress. They are included for tasks that do not need another plugin.
-Where a page showed a sale price on the day, the year comparison uses the regular figure.</p>
+Where a page showed a reduced price on the day, the year comparison uses the regular figure.</p>
 {table(PLUGINS, 'WordPress plugins and outside audit checks')}
 {sections(PLUGINS)}
 <section data-rival="Ahrefs SEO plugin"><h2>Ahrefs SEO plugin is closed</h2>
