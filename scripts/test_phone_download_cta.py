@@ -37,6 +37,30 @@ def previous(path):
     return module
 
 
+def with_system_strip(raw):
+    old_strip = (r'(<aside class="buy-strip"><p><a rel="nofollow")'
+                 r'(?P<mac> href="/dl/\?src=[^"]+" data-ev="Download" '
+                 r'data-ev-button="(?P<src>[^"]+-try-free)"><strong>Try it free</strong></a>)'
+                 r'(?P<intel> \(<a rel="nofollow" href="/dl/\?src=[^"]+" data-ev="Download" '
+                 r'data-ev-button="(?P=src)-intel">Intel Mac</a>\))?(?=: your score and )')
+
+    def replace_strip(match):
+        mac = match[1] + ' class="dl-mac"' + match["mac"]
+        intel = f'<span class="dl-mac">{match["intel"]}</span>' if match["intel"] else ""
+        win_src = match["src"] + "-win"
+        win = (f'<noscript> &middot; </noscript><a rel="nofollow" class="dl-win" '
+               f'href="/dl/?src={win_src}&to={render.WIN_SETUP}" data-ev="Download" data-ev-button="{win_src}">'
+               '<strong>Try it free<noscript> for Windows</noscript></strong></a>' if render.WINDOWS else "")
+        return mac + intel + win
+
+    raw, strips = re.subn(old_strip, replace_strip, raw)
+    if strips and render.WINDOWS:
+        fallback = '<noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>'
+        raw = raw.replace('</style>\n', f'</style>\n\n{fallback}', 1)
+    return re.sub(r'<p class="intel-dl">(?=Intel Mac\? <a rel="nofollow" href="/dl/\?src=[^"&]+-try-free-intel&)',
+                  '<p class="intel-dl dl-mac">', raw)
+
+
 class PhoneDownloadTests(unittest.TestCase):
     @classmethod
     def with_download_forwarder(cls, raw):
@@ -78,7 +102,7 @@ class PhoneDownloadTests(unittest.TestCase):
         for route, raw in self.after.items():
             # Include installer tracking attributes and the Windows variant.
             links = lambda page: re.findall(r'<a\b[^>]*data-ev="Download"[^>]*>.*?</a>', page, re.S)
-            expected = self.with_download_forwarder(self.before[route])
+            expected = with_system_strip(self.with_download_forwarder(self.before[route]))
             self.assertEqual(links(expected), links(raw))
             self.assertEqual(raw, expected)
         for windows in (False, True):
@@ -117,15 +141,21 @@ class PhoneDownloadTests(unittest.TestCase):
         for route in self.before:
             self.assertEqual(build.page_fingerprint(self.before[route]), build.page_fingerprint(self.after[route]))
 
-    def test_other_page_only_changes_shared_link_tagger(self):
+    def test_other_pages_only_change_link_tagger_and_system_strip(self):
         args = dict(cat="learn", slug="phone-test", title="A title", desc="An answer", h1="A title",
                     crumb="Home", body="<p>A useful answer.</p>", published="2026-11-19")
-        for overrides in ({}, dict(cat="", slug="", filename="404.html", noindex=True)):
+        cases = (
+            ({}, {}),
+            (dict(cat="", slug="", filename="404.html", noindex=True), {}),
+            (dict(cat="learn", slug="", body=render.next_step_block("hub-learn")),
+             dict(body=self.old_render.next_step_block("hub-learn"))),
+        )
+        for overrides, old_overrides in cases:
             with patch.object(render, "SITE", Path(self.temp.name) / "after"):
                 after = render.render(**(args | overrides)).read_bytes()
             with patch.object(self.old_render, "SITE", Path(self.temp.name) / "before"):
-                before = self.old_render.render(**(args | overrides)).read_text()
-            self.assertEqual(self.with_download_forwarder(before).encode(), after)
+                before = self.old_render.render(**(args | overrides | old_overrides)).read_text()
+            self.assertEqual(with_system_strip(self.with_download_forwarder(before)).encode(), after)
 
     def test_email_referrals_and_clipboard_with_fallback(self):
         source = re.search(r'<script[^>]*>(.*?)</script>', render.PHONE_DOWNLOAD_JS, re.S)[1]
