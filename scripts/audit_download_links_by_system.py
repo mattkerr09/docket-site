@@ -19,6 +19,8 @@ PAGE_TYPES = ("guide", "comparison", "tool", "home", "download", "pricing", "oth
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 INACTIVE = {"noscript", "template", "script", "style"}
 DISPLAY_NONE = re.compile(r"(?:^|;)\s*display\s*:\s*none\s*(?:!important\s*)?(?:;|$)", re.I)
+SYSTEM_NAME = re.compile(r"\b(?:mac(?:os)?|intel|windows)\b", re.I)
+ALTERNATE_CLASSES = {"mac-alt", "intel-dl"}
 
 
 def download_target(href: str, page: str) -> str | None:
@@ -50,13 +52,17 @@ class Element:
     tag: str
     attrs: dict[str, str | None]
     parent: Element | None
-    label: list[str] | None = None
+    text: list[tuple[Element, str]] | None = None
+    link_count: int = 0
 
     def lineage(self):
         element = self
         while element is not None:
             yield element
             element = element.parent
+
+    def paragraph(self) -> Element | None:
+        return next((element for element in self.lineage() if element.tag == "p"), None)
 
 
 class Downloads(HTMLParser):
@@ -73,10 +79,15 @@ class Downloads(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         element = Element(tag, dict(attrs), self.current)
-        if tag == "a":
+        if tag == "p":
+            element.text = []
+        elif tag == "a" and "href" in element.attrs:
+            paragraph = element.paragraph()
+            if paragraph is not None:
+                paragraph.link_count += 1
             kind = download_target(element.attrs.get("href") or "", self.page)
             if kind is not None:
-                element.label = []
+                element.text = []
                 self.anchors.append((element, kind))
         if tag not in VOID:
             self.current = element
@@ -108,9 +119,9 @@ class Downloads(HTMLParser):
         for element in self.current.lineage():
             if element.tag in INACTIVE:
                 return
-            if element.tag == "a":
-                if element.label is not None:
-                    element.label.append(data)
+            if element.text is not None:
+                element.text.append((self.current, data))
+            if element.tag == "p":
                 return
 
     def visible(self, anchor: Element, *, windows: bool) -> bool:
@@ -129,16 +140,31 @@ class Downloads(HTMLParser):
                 return False
         return True
 
-    def leaks(self):
+    def visible_text(self, element: Element, *, windows: bool) -> str:
+        return " ".join("".join(
+            data for node, data in element.text if self.visible(node, windows=windows)
+        ).split())
+
+    def cross_system_links(self):
         for anchor, kind in self.anchors:
             if kind not in DIRECTIONS:
                 continue
             # /dl/ rewrites this fallback from the current request before use.
             if self.page == "/dl/" and self.forwarder and anchor.attrs.get("id") == "dl-go":
                 continue
-            if self.visible(anchor, windows=kind == "mac"):
-                label = " ".join("".join(anchor.label).split())
-                yield kind, label or anchor.attrs.get("aria-label") or "No link text"
+            windows = kind == "mac"
+            if not self.visible(anchor, windows=windows):
+                continue
+            label = self.visible_text(anchor, windows=windows)
+            paragraph = anchor.paragraph()
+            labelled = bool(
+                SYSTEM_NAME.search(label)
+                or (paragraph is not None and paragraph.link_count == 1
+                    and SYSTEM_NAME.search(self.visible_text(paragraph, windows=windows)))
+                or any(ALTERNATE_CLASSES.intersection((element.attrs.get("class") or "").split())
+                       for element in anchor.lineage())
+            )
+            yield kind, label or anchor.attrs.get("aria-label") or "No link text", labelled
 
 
 def page_type(path: str) -> str:
@@ -156,31 +182,91 @@ def page_type(path: str) -> str:
     return "pricing" if section == "pricing" else "other"
 
 
+def self_test() -> None:
+    mac = '<a href="/dl/?to=/setup.dmg">{}</a>'
+    windows = '<a href="/dl/?to=/setup.exe">{}</a>'
+    switch = "<script>document.documentElement.classList.add('win')</script>"
+    fixtures = (
+        (mac.format("Try it free"), "mac", "Try it free", False),
+        (windows.format("Get the download"), "windows", "Get the download", False),
+        (mac.format("Try it free for <strong>Mac</strong>"), "mac", "Try it free for Mac", True),
+        (windows.format("Try it free for Windows"), "windows", "Try it free for Windows", True),
+        (f'<p><strong>Intel Mac?</strong> {mac.format("Get it")}</p>', "mac", "Get it", True),
+        (f'<p>On Windows? <span>{windows.format("Get it")}</span></p>', "windows", "Get it", True),
+        (f'<div class="note mac-alt"><span>{mac.format("Get it")}</span></div>', "mac", "Get it", True),
+        (f'<p class="intel-dl">{mac.format("Get it")}</p>', "mac", "Get it", True),
+        (f'<p>On Windows? <a href="/help/">Help</a> {windows.format("Get it")}</p>',
+         "windows", "Get it", False),
+        (f'<p>On Mac?</p><p>{mac.format("Get it")}</p>', "mac", "Get it", False),
+        (mac.format('Download from the machine <span hidden>for Mac</span>'),
+         "mac", "Download from the machine", False),
+    )
+    for markup, kind, label, labelled in fixtures:
+        actual = list(Downloads("/fixture/", switch + markup).cross_system_links())
+        assert actual == [(kind, label, labelled)], (markup, actual)
+
+    hidden = (f'<p class="intel-dl dl-mac">{mac.format("Get the Intel version")}</p>'
+              f'<p class="dl-win">{windows.format("Get it")}</p>')
+    assert not list(Downloads("/fixture/", switch + hidden).cross_system_links())
+    forwarder = ('<a id="dl-go" href="/setup.dmg">Continue</a>'
+                 '<script id="dl-forward">getElementById(\'dl-go\').href = target</script>')
+    assert not list(Downloads("/dl/", forwarder).cross_system_links())
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", action="store_true", help="exit 0 even when links leak")
     args = parser.parse_args()
-    groups = defaultdict(dict)
+    self_test()
+    leaks = defaultdict(dict)
+    alternates = defaultdict(set)
     for file in sorted(SITE.rglob("*.html")):
         path = "/" + file.relative_to(SITE).as_posix()
         if file.name == "index.html":
             path = path.removesuffix("index.html")
-        for kind, label in Downloads(path, file.read_text(encoding="utf-8")).leaks():
-            groups[page_type(path), kind].setdefault(path, label)
+        category = page_type(path)
+        for kind, label, labelled in Downloads(path, file.read_text(encoding="utf-8")).cross_system_links():
+            if labelled:
+                alternates[category, kind].add(path)
+            else:
+                leaks[category, kind].setdefault(path, label)
 
+    print("Leaking pages (unlabelled defaults)\n")
     print("| Page type | Pages | Example | Link text | Direction |")
     print("| --- | ---: | --- | --- | --- |")
-    totals = dict.fromkeys(DIRECTIONS, 0)
+    leak_totals = dict.fromkeys(DIRECTIONS, 0)
     for category in PAGE_TYPES:
         for kind, direction in DIRECTIONS.items():
-            pages = groups.get((category, kind))
+            pages = leaks[category, kind]
             if pages:
                 example, label = next(iter(pages.items()))
-                totals[kind] += len(pages)
+                leak_totals[kind] += len(pages)
                 label = label.replace("|", r"\|")
                 print(f"| {category} | {len(pages)} | {example} | {label} | {direction} |")
-    print(f"Total leaking pages: Windows to Mac {totals['mac']}, Mac to Windows {totals['windows']}")
-    return int(not args.report and any(totals.values()))
+    print(f"\nTotal leaking pages: Windows to Mac {leak_totals['mac']}, Mac to Windows {leak_totals['windows']}")
+
+    print("\nPages with labelled alternates\n")
+    print("| Page type | Pages | Direction |")
+    print("| --- | ---: | --- |")
+    alternate_totals = dict.fromkeys(DIRECTIONS, 0)
+    for category in PAGE_TYPES:
+        for kind, direction in DIRECTIONS.items():
+            count = len(alternates[category, kind])
+            if count:
+                alternate_totals[kind] += count
+                print(f"| {category} | {count} | {direction} |")
+    print(f"\nTotal pages with labelled alternates: Windows to Mac {alternate_totals['mac']}, "
+          f"Mac to Windows {alternate_totals['windows']}")
+
+    if any(leak_totals.values()):
+        print("\nExample paths for leaking pages")
+        for category in PAGE_TYPES:
+            paths = sorted({path for kind in DIRECTIONS for path in leaks[category, kind]})
+            if paths:
+                print(f"\n{category}")
+                for path in paths[:10]:
+                    print(f"- {path}")
+    return int(not args.report and any(leak_totals.values()))
 
 
 if __name__ == "__main__":
