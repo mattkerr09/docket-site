@@ -409,16 +409,20 @@ def buy_strip(src: str) -> str:
     Intel build when there is one, and keeps the price, pay-in-four and the
     refund next to Buy."""
     try_src = f"{src}-try-free"
-    intel = (f' (<a href="{download_url(try_src + "-intel", to=INTEL_DMG)}" data-ev="Download" '
-             f'data-ev-button="{try_src}-intel">Intel Mac</a>)' if INTEL else "")
+    intel = (f'<span class="dl-mac"> (<a href="{download_url(try_src + "-intel", to=INTEL_DMG)}" data-ev="Download" '
+             f'data-ev-button="{try_src}-intel">Intel Mac</a>)</span>' if INTEL else "")
+    win_src = try_src + "-win"
+    win = (f'<noscript> &middot; </noscript><a class="dl-win" href="{download_url(win_src, to=WIN_SETUP)}" '
+           f'data-ev="Download" data-ev-button="{win_src}">'
+           '<strong>Try it free<noscript> for Windows</noscript></strong></a>' if WINDOWS else "")
     sample = (f' &middot; <a href="{SAMPLE_REPORT}" data-ev="Sample report" data-ev-button="{src}">'
               f'See a sample report</a>' if HAS_SAMPLE else "")
     # The founding part carries its own separator, so the page's switch can remove it whole at FOUNDING_ENDS_AT.
     founding = (f'<span{FOUNDING_UNTIL}> &middot; {founding_price_sentence()} '
                 f'{CHECKOUT_HELP}</span>'
                 if FOUNDING_OPEN else "")
-    return (f'<aside class="buy-strip"><p><a href="{download_url(try_src)}" data-ev="Download" '
-            f'data-ev-button="{try_src}"><strong>Try it free</strong></a>{intel}: your score and '
+    return (f'<aside class="buy-strip"><p><a class="dl-mac" href="{download_url(try_src)}" data-ev="Download" '
+            f'data-ev-button="{try_src}"><strong>Try it free</strong></a>{intel}{win}: your score and '
             f'every problem by name, worst first, with the worst one in full &middot; '
             f'<a href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" '
             f'data-ev-button="{src}">Buy Docket</a>, {REFUND_DAYS}-day refund'
@@ -434,7 +438,7 @@ def next_step_block(src: str, *, short: bool = False) -> str:
     block (buy_strip), and the section hubs, which are where a visitor lands to
     choose, ended in nothing. `src` is the page's tag ("hub-vs"); the free
     download is counted as `<src>-try-free`, and `<src>-try-free-intel` for Intel."""
-    intel = (f'<p class="intel-dl">Intel Mac? <a href="{download_url(src + "-try-free-intel", to=INTEL_DMG)}" '
+    intel = (f'<p class="intel-dl dl-mac">Intel Mac? <a href="{download_url(src + "-try-free-intel", to=INTEL_DMG)}" '
              f'data-ev="Download" data-ev-button="{src}-try-free-intel">Get the Intel version</a></p>'
              if INTEL and not short else "")
     # `short` is for the small support pages (/help/, /support/, /faq/): the whole block is most of such a page, and the
@@ -3104,6 +3108,8 @@ def render(
         closing = "</div></article>"
 
     social_title = title if social_title_matches_title else h1
+    strip_no_script = ('\n<noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>'
+                       if WINDOWS and '<aside class="buy-strip">' in body else "")
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3140,7 +3146,7 @@ def render(
 <meta name="twitter:title" content="{esc(social_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{BASE}/og.png?v={OG_VERSION}">
-{STYLE}{chr(10) + PHONE_DOWNLOAD_STYLE if phone_download else ""}
+{STYLE}{strip_no_script}{chr(10) + PHONE_DOWNLOAD_STYLE if phone_download else ""}
 {schema}
 {"" if browser_only else ANALYTICS}
 {"" if browser_only else META_PIXEL}</head>
