@@ -1506,6 +1506,21 @@ def buy_redirect() -> Path:
     )
 
 
+def social_redirects() -> None:
+    """Send each video short link to the home page with its source tag."""
+    for slug, platform in (("yt", "youtube"), ("tt", "tiktok"), ("ig", "instagram")):
+        destination = f"https://checkengineseo.com/?utm_source={platform}&utm_medium=social"
+        render(
+            cat="", slug=slug,
+            title="Check Engine SEO",
+            desc="Go to the Check Engine SEO home page.",
+            h1="Check Engine SEO",
+            crumb="",
+            body=f'<p><a href="{html.escape(destination)}">Go to the home page</a></p>',
+            redirect_to=destination,
+        )
+
+
 def pricing_page() -> Path:
     """/pricing/: the address people and AI assistants guess first.
 
@@ -1965,6 +1980,7 @@ def main() -> int:
     not_found()
     thank_you()
     buy_redirect()
+    social_redirects()
     pricing_page()
     # Redirect stubs are not sitemap entries, just like the retired article addresses.
     legal_redirect_stubs()

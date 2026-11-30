@@ -13,6 +13,7 @@ found months after launch: no reason to repeat that here.
 """
 from __future__ import annotations
 
+from html import escape
 from pathlib import Path
 import math
 import datetime as _dt
@@ -2846,6 +2847,15 @@ def tool_app_callout() -> str:
             '<a href="/download/">Check the whole site in the free Check Engine SEO app</a>.</p>')
 
 
+def _write_page(path_parts: list[str], filename: str, html: str) -> Path:
+    out_dir = SITE.joinpath(*path_parts)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / filename
+    out.write_text(html, encoding="utf-8")
+    _record_source(out)
+    return out
+
+
 def render(
     *,
     cat: str,
@@ -2877,8 +2887,34 @@ def render(
     #: Local generators omit analytics, widgets and remote offer scripts.
     browser_only: bool = False,
     social_title_matches_title: bool = False,
+    redirect_to: str = "",
 ) -> Path:
     """Write one page. `body` is the caller's authored HTML — never generated here."""
+    # A hub page is a cat with no slug. Skip empty parts to avoid paths like /vs//.
+    path_parts = [p for p in (cat, slug) if p]
+    if redirect_to:
+        # Redirects should leave pageview tracking to the destination.
+        canonical = redirect_to.partition("?")[0]
+        html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{BING_SITE_VERIFICATION}
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(desc)}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{escape(canonical)}">
+<script>location.replace("{_json_text(redirect_to)}");</script>
+<noscript><meta http-equiv="refresh" content="0; url={escape(redirect_to)}"></noscript>
+</head>
+<body><main><h1>{escape(h1)}</h1>
+{body}
+</main></body>
+</html>
+"""
+        return _write_page(path_parts, filename, html)
+
     phone_download = filename == "index.html" and (cat, slug) in {("", ""), ("download", "")}
     if (cat, slug) == ("download", ""):
         # Keep the full sale sentence beside Buy, once. The other occurrences
@@ -2905,10 +2941,6 @@ def render(
         if cat in _ARTICLE_CATS and slug and f"{HUB}/buy/docket?" not in body:
             raise SystemExit(f"/{cat}/{slug}/ has no Buy link in its body: give it a "
                              f"buy_block() or let render() append buy_strip()")
-    # A hub page is a cat with no slug. Joining blindly gives "/vs//", which
-    # canonicalises the page to a URL it is not served from — the canonical then
-    # argues against itself. Crisp hit exactly this.
-    path_parts = [p for p in (cat, slug) if p]
     # A PUBLICATION DATE NOBODY SUPPLIED IS A CLAIM NOBODY CHECKED.
     #
     # This parameter defaulted to the literal "2026-08-06", so any article that
@@ -3193,9 +3225,4 @@ def render(
 
     html = nofollow_hub_links(html)
 
-    out_dir = SITE.joinpath(*path_parts) if path_parts else SITE
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / filename
-    out.write_text(html, encoding="utf-8")
-    _record_source(out)
-    return out
+    return _write_page(path_parts, filename, html)
