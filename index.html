@@ -1059,18 +1059,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <script id="product-hunt-reveal">if((new URLSearchParams(location.search).get('ref')||'').toLowerCase()==='producthunt'){document.getElementById('product-hunt-welcome').hidden=false;}</script>
 <!-- ================= HERO ================= -->
 <style>
-.hero-pills .pill{padding-inline:.35rem;white-space:normal}
+.hero-pills .pill{padding-inline:.35rem}
 .hero-pills a.pill{text-decoration:underline;text-underline-offset:.15em}
-@media(min-width:701px){
-  .hero-pills{flex-wrap:nowrap;align-items:center}
-}
+/* The tilted report image can extend past the viewport as it scrolls in. */
+.sec:has(.shot-stage){overflow-x:clip}
 @media(max-width:700px){
   .hero-sec{padding-top:1.3rem}
   .hero-sec .price-card-h{font-size:var(--t-md);line-height:1.2}
   .hero-pills{gap:.35rem}
-}
-@media(max-width:420px){
-  .hero-pills .pill:not(:last-child){max-width:calc((100% - .35rem) / 2)}
 }
 </style>
 <section class="hero-sec"><div class="wrap-wide hero-grid">
@@ -1380,7 +1376,7 @@ grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}.compare-links a{overfl
 <section class="sec" id="watch"><div class="wrap-wide">
 <div class="sec-head">
   <h2>One real audit.<br><em>Start to finish.</em></h2>
-  <p class="sec-sub" data-brand-history>This is a second recording, made the same day. The crawl took 86 seconds. The video shows a score of 95, then the fix list narrowed to one area and one finding opened with the
+  <p class="sec-sub" data-brand-history>This is a second recording of the same audit of docketseo.app, made the same day, 23 November 2026. Its crawl took 86 seconds. The video shows a score of 95, then the fix list narrowed to one area and one finding opened with the
   markup to paste. A screen recording of the real app; the crawl is sped up.</p>
 </div>
 <figure class="shot demo-shot">
