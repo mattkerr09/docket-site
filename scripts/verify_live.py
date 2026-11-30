@@ -38,6 +38,7 @@ import urllib.request
 
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import own_hosts  # noqa: E402
+from verify_download_path import release_links  # noqa: E402
 
 
 
@@ -207,12 +208,6 @@ def _fetch(path: str) -> tuple[int, str]:
         return 0, f"{type(exc).__name__}: {exc}"
 
 
-def _download_links(body: str) -> list:
-    """Every release-asset URL the page offers."""
-    return sorted(set(re.findall(
-        r'href="(https://github\.com/[^"]+/releases/download/[^"]+)"', body)))
-
-
 def _check_downloads(body: str) -> list:
     """Every advertised download must actually be there.
 
@@ -224,7 +219,7 @@ def _check_downloads(body: str) -> list:
     quietly stopped shipping.
     """
     problems = []
-    links = _download_links(body)
+    links = sorted(release_links(body))
     if not links:
         return ["the download page offers no release asset at all"]
 

@@ -50,14 +50,13 @@ SITE = ROOT / "site"
 #: counter it HEADs never tallies this check as a person.
 UA = {"User-Agent": "kerr-ops/1.0 (verify_download_path)"}
 
-#: Where a release asset lives, whoever links it.
-LINK = re.compile(r'href="(https://github\.com/[^"]*/releases/download/[^"]+)"')
-#: A Download button wrapped in our counter (render.download_url): the file is
-#: the `to=` parameter, which is last and unencoded. The counter itself is
-#: checked too (step 2b): a wrapper that forwards somewhere else is a broken
-#: button even when the file it names is fine.
-HUB_LINK = re.compile(r'href="(https://kerr-affiliate-hub\.kerrco\.workers\.dev/dl/[^"]*?[?&]to='
-                      r'(https://github\.com/[^"]*/releases/download/[^"]+))"')
+RELEASE_ASSET = r'https://github\.com/[^"]*/releases/download/[^"]+'
+LINK = re.compile(r'href="(' + RELEASE_ASSET + r')"')
+COUNTER = f"https://{own_hosts.HUB}/dl/"
+# Both the site's /dl/ links and the forwarder's manual hub link name the
+# release in the last, unencoded to= parameter.
+WRAPPED_LINK = re.compile(r'href="((?:/dl/\?src=|' + re.escape(COUNTER)
+                          + r')[^"]*?[?&]to=(' + RELEASE_ASSET + r'))"')
 
 
 def fail(message: str) -> int:
@@ -65,15 +64,19 @@ def fail(message: str) -> int:
     return 1
 
 
+def release_links(markup: str) -> set[str]:
+    """Release URLs offered as links, including those passed through /dl/."""
+    html = markup.replace("&amp;", "&")
+    return set(LINK.findall(html)) | {url for _, url in WRAPPED_LINK.findall(html)}
+
+
 def _links() -> dict:
     """Every release-asset URL on the built site, and the pages linking it.
     A counter-wrapped link counts as the file it names."""
     found: dict = {}
     for page in sorted(SITE.rglob("*.html")):
-        html = page.read_text(encoding="utf-8", errors="ignore").replace("&amp;", "&")
-        for url in LINK.findall(html):
-            found.setdefault(url, []).append(str(page.relative_to(SITE)))
-        for _wrapped, url in HUB_LINK.findall(html):
+        html = page.read_text(encoding="utf-8", errors="ignore")
+        for url in release_links(html):
             found.setdefault(url, []).append(str(page.relative_to(SITE)))
     return found
 
@@ -83,7 +86,11 @@ def _wrapped() -> dict:
     out: dict = {}
     for page in sorted(SITE.rglob("*.html")):
         html = page.read_text(encoding="utf-8", errors="ignore").replace("&amp;", "&")
-        for wrapped, url in HUB_LINK.findall(html):
+        for wrapped, url in WRAPPED_LINK.findall(html):
+            if wrapped.startswith("/dl/"):
+                # The browser forwarder is tested offline. HEAD the same hub
+                # endpoint it uses to check the rest of the path.
+                wrapped = COUNTER + "docket?" + wrapped.partition("?")[2]
             out[wrapped] = url
     return out
 

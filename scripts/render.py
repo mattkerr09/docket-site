@@ -306,16 +306,15 @@ def bundle_link(src: str, button: str, *, lead: str = "All three apps, Docket SE
     return (f'<a href="{b["url"]}?src={src}" rel="nofollow" data-ev="Buy" data-ev-button="{button}">'
             f'{lead} {price}</a>')
 
-def download_url(src: str, to: str = "") -> str:
-    """A Download button's link: our counter, then the release file.
+# Filled by the page builders for the /dl/ forwarder's allow-list.
+DOWNLOAD_TARGETS: set[str] = set()
 
-    GitHub's download counts are mostly our own checks and crawlers (a DMG
-    linked from nowhere showed 285), so nobody knew how many people download.
-    The hub counts the click, stores no IP or user agent, and 302s to `to`. It
-    accepts only this repo's release URLs. `to` is LAST and unencoded, so
-    anything that looks for the release URL in the page still finds it.
-    """
-    return f"{HUB}/dl/docket?src={src}&to={to or DMG}"
+
+def download_url(src: str, to: str = "") -> str:
+    """Link to our download page, which starts the file through the hub."""
+    target = to or DMG
+    DOWNLOAD_TARGETS.add(target)
+    return f"/dl/?src={src}&to={target}"
 
 
 def price_req_html() -> str:
@@ -2588,16 +2587,23 @@ LANDING_SOURCE_JS = (
     "try{var q=new URLSearchParams(location.search),v=(q.get('ref')||q.get('via')||q.get('utm_source')||'').toLowerCase();"
     "if(v==='chatgpt.com')v='chatgpt';else if(v==='claude.ai')v='claude';"
     "if(L.test(v)){s=v;sessionStorage.setItem(K,v)}else{s=sessionStorage.getItem(K)||''}}catch(e){}"
-    "if(!L.test(s))return;"
-    "function t(a){var h=a.getAttribute('href')||'';if(h.indexOf(H)!==0)return;var p=h.slice(H.length);"
+    # Set ct before the hub snippet runs on a trusted click: URLSearchParams.set
+    # in the snippet would otherwise encode the file URL and move ct after to.
+    "function t(a,trusted){var h=a.getAttribute('href')||'';"
+    "if(h.indexOf('/dl/?src=')===0){"
+    "var tags=(L.test(s)&&!/[?&]ls=/.test(h)?'ls='+s+'&':'')"
+    "+(trusted&&!/[?&]ct=/.test(h)?'ct=1&':'');"
+    "if(tags)a.setAttribute('href',h.replace('&to=','&'+tags+'to='));return}"
+    "if(!L.test(s)||h.indexOf(H)!==0)return;var p=h.slice(H.length);"
     "if(p.indexOf('dl/')===0&&!/[?&]ls=/.test(h)){a.setAttribute('href',/[?&]to=/.test(h)?"
     "h.replace(/([?&])to=/,'$1ls='+s+'&to='):h+(h.indexOf('?')<0?'?':'&')+'ls='+s)}"
     "else if(p.indexOf('buy/')===0&&!/[?&]metadata_landing_source=/.test(h)){"
     "a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'metadata_landing_source='+s)}}"
-    "function all(){var a=document.querySelectorAll('a[href^=\"'+H+'\"]');for(var i=0;i<a.length;i++)t(a[i])}"
+    "function all(){var a=document.querySelectorAll('a[href^=\"'+H+'\"],a[href^=\"/dl/?src=\"]');"
+    "for(var i=0;i<a.length;i++)t(a[i],false)}"
     "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();"
     "document.addEventListener('click',function(e){var p=e.composedPath?e.composedPath():[e.target];"
-    "for(var i=0;i<p.length;i++){if(p[i]&&p[i].tagName==='A'){t(p[i]);break}}},true)})();"
+    "for(var i=0;i<p.length;i++){if(p[i]&&p[i].tagName==='A'){t(p[i],e.isTrusted);break}}},true)})();"
 )
 
 
@@ -2854,11 +2860,11 @@ _ARTICLE_CATS = ("learn", "how-to", "vs", "best", "for", "tools")
 #: as 73% of its outbound links going to one domain.
 _HUB_LINK = re.compile(
     r'<a\b(?P<attrs>[^>]*\shref="(?:' + re.escape(HUB) + r'/(?:buy|dl)/[^"]*'
-    r'|/buy/(?:\?[^"]*)?)"[^>]*)>')
+    r'|/(?:buy|dl)/(?:\?[^"]*)?)"[^>]*)>')
 
 
 def nofollow_hub_links(html: str) -> str:
-    """Add rel="nofollow" to our /buy/ links and to the hub's /buy and /dl links."""
+    """Add rel="nofollow" to our and the hub's Buy and Download links."""
     def fix(m):
         attrs = m.group("attrs")
         rel = re.search(r'\brel="([^"]*)"', attrs)

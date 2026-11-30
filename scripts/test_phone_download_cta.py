@@ -23,9 +23,10 @@ import home
 import pages
 from test_sitewide_copy import sale_comparison
 
-BASE = "81a0e2ddb96dde32d4130a689ce49959def705a2"
+BASE = "7119c1591"  # The last build before the download links moved to /dl/.
 SALE = "Black Friday sale: $19.99 once through December 2. Then $39."
-LABEL = "Download the app to run the full audit"
+OLD_DOWNLOAD = f'href="{render.HUB}/dl/docket?src='
+NEW_DOWNLOAD = 'href="/dl/?src='
 
 
 def previous(path):
@@ -38,20 +39,24 @@ def previous(path):
 
 class PhoneDownloadTests(unittest.TestCase):
     @classmethod
+    def with_download_forwarder(cls, raw):
+        raw = raw.replace(cls.old_render.LANDING_SOURCE_JS, render.LANDING_SOURCE_JS)
+        return render.nofollow_hub_links(raw.replace(OLD_DOWNLOAD, NEW_DOWNLOAD))
+
+    @classmethod
     def setUpClass(cls):
         cls.old_render = previous("render.py")
-        cls.old_home = previous("articles/home.py")
-        cls.old_home.hero_check_block = previous("articles/hero_check.py").hero_check_block
+        with patch.dict(sys.modules, {"render": cls.old_render}):
+            old_home = previous("articles/home.py")
+            old_home.hero_check_block = previous("articles/hero_check.py").hero_check_block
+            old_pages = previous("articles/pages.py")
         cls.temp = tempfile.TemporaryDirectory(prefix="test-phone-download-")
         cls.addClassCleanup(cls.temp.cleanup)
         root = Path(cls.temp.name)
         with patch.object(render, "SITE", root / "after"):
             cls.after = {"home": home.build().read_text(), "download": pages.download().read_text()}
-        with patch.object(cls.old_render, "SITE", root / "before"), \
-                patch.object(cls.old_home, "render", cls.old_render.render), \
-                patch.object(pages, "render", cls.old_render.render):
-            cls.before = {"home": cls.old_home.build().read_text().replace('data-ref="$29.50" ', ""),
-                          "download": pages.download().read_text().replace('data-ref="$29.50" ', "")}  # 20 Nov: the mount lost data-ref
+        with patch.object(cls.old_render, "SITE", root / "before"):
+            cls.before = {"home": old_home.build().read_text(), "download": old_pages.download().read_text()}
 
     def test_blocks_and_no_javascript_fallback(self):
         block = brand.html(render.PHONE_DOWNLOAD_BLOCK)
@@ -69,23 +74,19 @@ class PhoneDownloadTests(unittest.TestCase):
         self.assertIn('class="product-hunt-strip" hidden', strip)
         self.assertLess(self.after["download"].index(block), self.after["download"].index('<ol class="steps"'))
 
-    def test_desktop_markup_and_all_existing_links_are_byte_identical(self):
+    def test_desktop_markup_and_existing_links_only_change_download_route(self):
         for route, raw in self.after.items():
             # Include installer tracking attributes and the Windows variant.
             links = lambda page: re.findall(r'<a\b[^>]*data-ev="Download"[^>]*>.*?</a>', page, re.S)
-            self.assertEqual(links(self.before[route]), links(raw))
+            expected = self.with_download_forwarder(self.before[route])
+            self.assertEqual(links(expected), links(raw))
+            self.assertEqual(raw, expected)
         for windows in (False, True):
             for both in (False, True):
                 with patch.object(render, "WINDOWS", windows), patch.object(self.old_render, "WINDOWS", windows):
+                    before = self.old_render.download_buttons("mac", "win", both=both)
                     self.assertEqual(render.download_buttons("mac", "win", both=both),
-                                     self.old_render.download_buttons("mac", "win", both=both))
-        raw = self.after["home"]
-        for added in (render.PHONE_DOWNLOAD_STYLE, render.PHONE_DOWNLOAD_JS):
-            raw = raw.replace("\n" + brand.html(added), "", 1)
-        block = brand.html(render.PHONE_DOWNLOAD_BLOCK)
-        raw = raw.replace("\n  " + block, "", 1).replace("\n" + block, "", 1)
-        raw = raw.replace(LABEL, "Run the full free audit")
-        self.assertEqual(raw, self.before["home"])
+                                     before.replace(OLD_DOWNLOAD, NEW_DOWNLOAD))
 
     def test_phone_css_keeps_wide_and_tablet_widths_unchanged(self):
         css = render.PHONE_DOWNLOAD_STYLE
@@ -93,7 +94,8 @@ class PhoneDownloadTests(unittest.TestCase):
         self.assertIn(".phone-download{display:none}", base)
         self.assertNotIn('data-ev-button', base)
         queries = re.findall(r'@media ([^{]+)\{', css)
-        self.assertEqual(queries, ["(max-width:700px)", "(max-width:700px) and (pointer:coarse)"])
+        self.assertEqual(queries, ["(max-width:700px)", "(max-width:700px) and (pointer:coarse)",
+                                   "(max-width:480px)"])
         # Every media rule is bounded at 700px, including the touch variant,
         # so wider tablets retain the same styles as desktop.
         self.assertIn('.phone-download{display:block;', media)
@@ -105,7 +107,7 @@ class PhoneDownloadTests(unittest.TestCase):
 
     def test_sale_once_beside_buy_and_structured_offers_unchanged(self):
         before, after = self.before["download"], self.after["download"]
-        self.assertEqual(before.count(SALE), 4)
+        self.assertEqual(before.count(SALE), 1)
         self.assertEqual(after.count(SALE), 1)
         self.assertIn('<p class="price-line">' + SALE + '</p>', after)
         schema = lambda raw: re.findall(r'<script type="application/ld\+json">.*?</script>', raw, re.S)
@@ -113,17 +115,17 @@ class PhoneDownloadTests(unittest.TestCase):
         compact = brand.html(render.PRICE_COMPACT)
         self.assertEqual(before.count(compact), after.count(compact))
         for route in self.before:
-            self.assertNotEqual(build.page_fingerprint(self.before[route]), build.page_fingerprint(self.after[route]))
+            self.assertEqual(build.page_fingerprint(self.before[route]), build.page_fingerprint(self.after[route]))
 
-    def test_other_page_is_byte_identical(self):
+    def test_other_page_only_changes_shared_link_tagger(self):
         args = dict(cat="learn", slug="phone-test", title="A title", desc="An answer", h1="A title",
                     crumb="Home", body="<p>A useful answer.</p>", published="2026-11-19")
         for overrides in ({}, dict(cat="", slug="", filename="404.html", noindex=True)):
             with patch.object(render, "SITE", Path(self.temp.name) / "after"):
                 after = render.render(**(args | overrides)).read_bytes()
             with patch.object(self.old_render, "SITE", Path(self.temp.name) / "before"):
-                before = self.old_render.render(**(args | overrides)).read_bytes().replace(b'data-ref="$29.50" ', b"")
-            self.assertEqual(before, after)
+                before = self.old_render.render(**(args | overrides)).read_text()
+            self.assertEqual(self.with_download_forwarder(before).encode(), after)
 
     def test_email_referrals_and_clipboard_with_fallback(self):
         source = re.search(r'<script[^>]*>(.*?)</script>', render.PHONE_DOWNLOAD_JS, re.S)[1]

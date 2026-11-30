@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every static link to the hub's /buy and /dl carries rel="nofollow".
+"""Every static link to the hub's /buy and /dl or our /dl/ carries rel="nofollow".
 
 The hub's Buy and Download links are redirects to our own checkout and to the
 release file. Without nofollow they send link value to a workers.dev host, and on
@@ -18,12 +18,14 @@ import sys
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 HUB = "https://kerr-affiliate-hub.kerrco.workers.dev"
-_TAG = re.compile(r'<a\b[^>]*\bhref="' + re.escape(HUB) + r'/(?:buy|dl)/[^"]*"[^>]*>')
+_TAG = re.compile(r'<a\b[^>]*\shref="(?:' + re.escape(HUB) + r'/(?:buy|dl)/[^"]*'
+                  r'|/dl/(?:\?[^"]*)?)"[^>]*>')
+_REL = re.compile(r'\srel="([^"]*)"')
 
 
 def bare(text: str) -> list[str]:
     return [m.group(0)[:120] for m in _TAG.finditer(text)
-            if not re.search(r'\brel="[^"]*\bnofollow\b', m.group(0))]
+            if not (r := _REL.search(m.group(0))) or "nofollow" not in r[1].split()]
 
 
 def main() -> int:
@@ -33,18 +35,17 @@ def main() -> int:
         print("FAIL  no built site to check")
         return 1
     if "--self-test" in sys.argv:
-        planted = f'<a href="{HUB}/buy/docket?src=x">x</a>'
-        ok = f'<a rel="nofollow" href="{HUB}/dl/docket?src=x">x</a>'
-        if not bare(planted) or bare(ok):
-            print("FAIL  self-test: a bare hub link was not refused, or a nofollow one was")
-            return 1
+        for href in (f"{HUB}/buy/docket?src=x", f"{HUB}/dl/docket?src=x", "/dl/?src=x&to=file.dmg"):
+            if not bare(f'<a href="{href}">x</a>') or bare(f'<a rel="noopener nofollow" href="{href}">x</a>'):
+                print(f"FAIL  self-test: nofollow was not enforced for {href}")
+                return 1
     found = [(rel, tag) for rel, text in sorted(pages.items()) for tag in bare(text)]
     if found:
         print(f"FAIL  {len(found)} hub link(s) without rel=\"nofollow\":")
         for rel, tag in found[:15]:
             print(f"    {rel}: {tag}")
         return 1
-    print(f"  ok: every hub /buy and /dl link carries nofollow across {len(pages)} built pages"
+    print(f"  ok: every hub /buy and /dl link and every site /dl/ link carries nofollow across {len(pages)} built pages"
           + (" (self-test passed)" if "--self-test" in sys.argv else ""))
     return 0
 

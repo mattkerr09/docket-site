@@ -27,7 +27,8 @@ OTHER_BUYS = {
 }
 
 # Sorted src values from direct hub checkout anchors in a full build of the
-# job's base revision, 4c5608d6e. This excludes the /buy/ fallback.
+# original Buy job's base revision, 4c5608d6e, plus the four home next steps
+# already on this job's base. This excludes the /buy/ fallback.
 BEFORE_TAGS = set("""
 about-page ai-assistants ai-crawlers-addsearchbot ai-crawlers-agentdatabot ai-crawlers-ai2bot
 ai-crawlers-ai2bot-deepresearcheval ai-crawlers-ai2bot-dolma ai-crawlers-aihitbot ai-crawlers-aiwebindex
@@ -97,7 +98,8 @@ check-perf-redirect-cost check-perf-render-blocking check-perf-ttfb check-schema
 check-schema-invalid check-schema-mismatch check-schema-missing check-schema-opportunity check-schema-price
 check-security-headers check-security-https check-security-mixed-content check-social-favicon
 check-social-open-graph check-social-twitter checks-index corrections-page download-steps for-agencies
-for-developers for-ecommerce for-local-business for-saas home-closer home-hero
+for-developers for-ecommerce for-local-business for-saas
+home-after-compare home-after-faq home-after-recording home-after-robots home-closer home-hero
 how-to-analytics-findings-name-the-tag how-to-audit-your-site-from-an-ai-assistant how-to-backlink-audit
 how-to-check-a-page-for-noindex how-to-check-mobile-seo-from-a-crawl how-to-content-audit
 how-to-cta-findings-that-miss-the-form how-to-find-broken-links-and-seo-problems

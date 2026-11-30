@@ -29,7 +29,7 @@ sys.path.append(str(HERE / "articles"))
 
 import facts as F  # noqa: E402
 from render import BASE, DATA, MAC_HW, MACOS, PRICE, PROCESSOR, SITE, SUPPORT_EMAIL, WINDOWS, render, with_next_step  # noqa: E402
-from render import LANDING_SOURCE_PATTERN  # noqa: E402
+from render import DOWNLOAD_TARGETS, LANDING_SOURCE_PATTERN  # noqa: E402
 from render import content_date as _content_date  # noqa: E402
 
 import about  # noqa: E402
@@ -1537,6 +1537,102 @@ def buy_redirect() -> Path:
     )
 
 
+def download_redirect() -> Path:
+    """/dl/. Keep the install steps visible while the hub starts the file."""
+    from render import DMG, FREE_LINE, HUB, WIN_PUBLISHER, WIN_SETUP
+
+    targets = sorted(DOWNLOAD_TARGETS | {DMG})
+    endpoint = HUB + "/dl/docket"
+    fallback = html.escape(f"{endpoint}?src=site-dl&to={DMG}")
+    free = FREE_LINE.partition(". Pro:")[0].removeprefix("Free: ")
+    body = f"""
+<p>If it did not start, <a id="dl-go" href="{fallback}">click here to download</a>.</p>
+<noscript><p><a href="{fallback}">Download the Mac file</a></p></noscript>
+<section id="dl-mac">
+<h2>Install on a Mac</h2>
+<ol>
+<li>Open the downloaded file.</li>
+<li>Drag the app to Applications.</li>
+<li>Open the app from Applications.</li>
+</ol>
+</section>
+<section id="dl-windows" hidden>
+<h2>Install on Windows</h2>
+<ol>
+<li>Run the downloaded installer.</li>
+<li>If SmartScreen appears, check that it lists {html.escape(WIN_PUBLISHER)} as the publisher.</li>
+<li>Open the app from the Start menu.</li>
+</ol>
+</section>
+<p>The free version shows {free}.</p>
+<p><a id="dl-back" hidden>Back to the page you came from</a></p>
+<iframe id="dl-file" title="Download" hidden></iframe>
+<script type="application/json" id="dl-targets">{json.dumps(targets)}</script>
+<script id="dl-forward">
+(function () {{
+  var query = new URLSearchParams(location.search);
+  var src = (query.get('src') || '').toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 60);
+  var targets = JSON.parse(document.getElementById('dl-targets').textContent);
+  var to = query.get('to');
+  // Match the final raw value too. Encoded and repeated targets are invalid.
+  var raw = /(?:^\\?|&)to=([^&]*)$/.exec(location.search);
+  var windows = {json.dumps(WIN_SETUP)};
+  if (!raw || raw[1] !== to || query.getAll('to').length !== 1 || location.hash || !targets.includes(to)) {{
+    var uad = navigator.userAgentData, platform = (uad && uad.platform) || navigator.platform || '';
+    var onWindows = /^win/i.test(platform) || /Windows NT/.test(navigator.userAgent || '');
+    to = (onWindows && windows) || {json.dumps(DMG)};
+  }}
+  document.getElementById('dl-mac').hidden = !to.endsWith('.dmg');
+  document.getElementById('dl-windows').hidden = to !== windows;
+
+  var params = new URLSearchParams();
+  params.set('src', src || 'site-dl');
+  if (query.get('ct') === '1') params.set('ct', '1');
+  var sources = /{LANDING_SOURCE_PATTERN}/;
+  function knownSource(value) {{
+    return typeof value === 'string' && (value === 'meta' || sources.test(value));
+  }}
+  var landing = query.get('ls');
+  try {{
+    if (!knownSource(landing)) landing = sessionStorage.getItem('dk_ls');
+  }} catch (e) {{}}
+  try {{
+    // The hub snippet keeps this landing source alongside affiliate IDs.
+    // Only the landing source goes on download requests, just as before.
+    if (!knownSource(landing)) {{
+      var affiliate = JSON.parse(localStorage.getItem('kc_aff'));
+      if (affiliate && affiliate.exp >= Date.now() && affiliate.v) landing = affiliate.v.landing_source;
+    }}
+  }} catch (e) {{}}
+  if (knownSource(landing)) params.set('ls', landing);
+  try {{
+    var referrer = new URL(document.referrer);
+    if (referrer.protocol === 'https:' && referrer.origin === {json.dumps(BASE)}) {{
+      var back = document.getElementById('dl-back');
+      back.href = referrer.href;
+      back.hidden = false;
+    }}
+  }} catch (e) {{}}
+  var url = {json.dumps(endpoint)} + '?' + params.toString() + '&to=' + to;
+  document.getElementById('dl-go').href = url;
+  document.getElementById('dl-file').src = url;
+}})();
+</script>
+"""
+    return render(
+        cat="", slug="dl",
+        title="Your download is starting",
+        desc=f"Download {brand.NAME} and follow the steps to install it.",
+        h1="Your download is starting",
+        crumb="",
+        body=body,
+        published="",
+        schema_type="",
+        noindex=True,
+        browser_only=True,
+    )
+
+
 def social_redirects() -> None:
     """Send each video short link to the home page with its source tag."""
     for slug, platform in (("yt", "youtube"), ("tt", "tiktok"), ("ig", "instagram")):
@@ -1873,6 +1969,7 @@ def link_real_questions(pages: list[Path]) -> None:
 
 
 def main() -> int:
+    DOWNLOAD_TARGETS.clear()
     pages: list[Path] = [home.build(), index_page.build(), checks_page()]
     # 20 November 2026 first screens: register the refreshed Ahrefs page here
     # too, so historical tests replaying comparisons keep this later rewrite.
@@ -2016,6 +2113,7 @@ def main() -> int:
     # Redirect stubs are not sitemap entries, just like the retired article addresses.
     legal_redirect_stubs()
     vs_flat_redirect_stubs(pages)
+    download_redirect()
 
     write_robots()
     write_llms_txt()
