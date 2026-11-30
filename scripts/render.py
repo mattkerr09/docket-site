@@ -2151,6 +2151,16 @@ FOUNDING_MOUNT = ((f'<div data-founding data-was="{LATER_STR}" data-now="{FOUNDI
                    + '<script src="https://kerr-lead-agent.kerrco.workers.dev/founding.js" defer></script>')
                   if FOUNDING_OPEN else "")
 
+# The worker prepends its sticky bar to body. Let it paint over the space
+# reserved before the nav so mounting or removing it cannot move the hero.
+HOME_SALE_STYLE = """<style>
+body > #kc-founding-bar{height:0}
+.home-sale-slot{min-height:calc(1.84rem + 1px)}
+@media(max-width:700px){.home-sale-slot{min-height:calc(1.72rem + 1px)}}
+/* The sale bar can wrap at the worker's narrow breakpoint. */
+@media(max-width:560px){.home-sale-slot{min-height:calc(2.88rem + 1px)}}
+</style>"""
+
 #: The section links, written once: the desktop row and the phone menu both
 #: print them, and two hand-kept lists are how one of them loses a link.
 _NAV_LINKS = """<a href="/index/">The Index</a>
@@ -2955,6 +2965,7 @@ def render(
         return _write_page(path_parts, filename, html)
 
     phone_download = filename == "index.html" and (cat, slug) in {("", ""), ("download", "")}
+    home_sale = FOUNDING_OPEN and not browser_only and (cat, slug, filename) == ("", "", "index.html")
     if (cat, slug) == ("download", ""):
         # Keep the full sale sentence beside Buy, once. The other occurrences
         # precede ordinary prose; the compact prices and offers stay intact.
@@ -3146,7 +3157,7 @@ def render(
 <meta name="twitter:title" content="{esc(social_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{BASE}/og.png?v={OG_VERSION}">
-{STYLE}{strip_no_script}{chr(10) + PHONE_DOWNLOAD_STYLE if phone_download else ""}
+{STYLE}{strip_no_script}{chr(10) + PHONE_DOWNLOAD_STYLE if phone_download else ""}{chr(10) + HOME_SALE_STYLE if home_sale else ""}
 {schema}
 {"" if browser_only else ANALYTICS}
 {"" if browser_only else META_PIXEL}</head>
@@ -3154,7 +3165,7 @@ def render(
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="mesh" aria-hidden="true"><b class="m1"></b><b class="m2"></b><b class="m3"></b></div>
 <div class="grid-ovl" aria-hidden="true"></div>
-{NAV_ARM if (cat, slug) in LINK_ARMS else NAV}
+{'<div class="home-sale-slot" aria-hidden="true"></div>' + chr(10) if home_sale else ''}{NAV_ARM if (cat, slug) in LINK_ARMS else NAV}
 <main id="main">
 {opening}
 {body}{tool_app_callout() if cat == "tools" and slug else ""}{faq_html}{closer}

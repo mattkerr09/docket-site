@@ -454,6 +454,7 @@ def body() -> str:
 @media(max-width:700px){{
   .hero-sec{{padding-top:1.3rem}}
   .hero-sec .price-card-h{{font-size:var(--t-md);line-height:1.2}}
+  .hero-sec .phone-download,.hero-sec .price-card>.hero-cta{{padding-right:4.5rem}}
   .hero-pills{{gap:.35rem}}
 }}
 </style>
