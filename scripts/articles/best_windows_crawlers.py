@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Desktop SEO crawlers and audit apps that run on Windows, from vendor pages read on 22 November 2026.
+"""Desktop SEO crawlers and audit apps that run on Windows, from dated vendor readings.
 
 Written for ChatGPT's E8 question, "best desktop SEO crawler app for Windows" (ops research/ai-visibility, 22 Nov 2026): it named
 Screaming Frog, Sitebulb, Netpeak Spider and SEO PowerSuite WebSite Auditor, and cited roundups, not a page of ours.
 Every figure is data in a single-quoted string (verify_numbers reads triple-quoted prose). Netpeak Spider and WebSite Auditor
-come from the 20 November readings in best_compared_sources and keep that date. Readings: ~/ops/research/docket-competitors.md.
+use the read date from best_compared_sources.READ. The other rows keep the 22 November 2026 read date.
+Readings: ~/ops/research/docket-competitors.md.
 """
 from html import escape
 from pathlib import Path
 
-from best_compared_sources import CRAWLERS
+from best_compared_sources import CRAWLERS, READ
 from comparisons import source_link
 from render import COMPETITORS, N_CHECKS, PRICE_COMPACT, REFUND_DAYS, buy_block, render
 
 READ_NEW = '22 November 2026'
-READ_EARLIER = '20 November 2026'
+READ_EARLIER = READ
 OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe every tool from its own pages, read on '
              + READ_NEW + ' (Netpeak Spider and SEO PowerSuite WebSite Auditor on ' + READ_EARLIER
              + '), and we earn money when you buy Check Engine.')
@@ -126,7 +127,7 @@ The free version shows a score, every problem by name, worst first, and the main
         h1='Best desktop SEO crawler for Windows, compared',
         desc="Eight desktop SEO crawlers and audit apps for Windows compared: where each runs, how it is sold and what its free version does, from vendor pages.",
         crumb='<a href="/best/">SEO tools compared</a> / Desktop SEO crawlers for Windows',
-        body=body, published="2026-11-22", modified="2026-11-24",
+        body=body, published="2026-11-22", modified="2026-11-30",
         faq=[
             ('What is a free desktop SEO crawler for Windows?',
              'Screaming Frog, Netpeak Spider and SEO PowerSuite WebSite Auditor each state a free crawl of up to 500 URLs, and SiteAuditLint states 100 URLs per crawl. Check Engine\'s free audit needs no key and shows the score, every problem by name and the main problem in full with its fix.'),

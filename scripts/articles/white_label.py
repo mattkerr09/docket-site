@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""White-label reporting from the supplied 20 November vendor readings."""
+"""White-label reporting from the vendor readings dated by best_compared_sources.READ."""
 from html import escape
 import json
 from pathlib import Path
 
 import facts as F
-from ahrefs_first_screen import checked
-from best_compared_layout import disclosure, method, sections, table
-from best_compared_sources import WHITE_LABEL
+from best_compared_layout import checked, disclosure, method, sections, table
+from best_compared_sources import READ, WHITE_LABEL
 from comparisons import source_link
 from render import DATA, REFUND_DAYS, buy_block, render, speed_words
 
@@ -17,12 +16,12 @@ _RUN = json.loads((DATA / 'sample-run.json').read_text())
 def white_label_tools() -> Path:
     br = _RUN['branded_image']
     body = f'''
-{disclosure()}
+{disclosure(read=READ)}
 <p id="measured-answer">White-label SEO audit tools differ in what carries your name: a PDF, an online report or a client portal.
 {source_link('SEO PowerSuite Enterprise', 'https://www.link-assistant.com/pricing.html')} lists white-label reports at $599.00 a year for the suite.
 Check which plan includes branding, and the report format you will send, before buying.</p>
 {checked('SEO PowerSuite', ('Enterprise plan', 'https://www.link-assistant.com/pricing.html'))}
-{method('the stated white-label feature and the plan that includes it', 'No ongoing free white-label version was confirmed. Free audit tiers and trials are shown separately from paid branding.')}
+{method('the stated white-label feature and the plan that includes it', 'SEOPress offers white label with code in its free plugin. Free audit tiers and trials are shown separately from paid branding.', read=READ)}
 <h2>Report branding and plan limits</h2>
 <p>The table includes audit crawlers, a WordPress plugin and reporting platforms, with the type labelled.
 The annual comparison is for the stated branding plan. AgencyAnalytics is per client, and Semrush My Reports is per report with any toolkit cost separate.
@@ -56,9 +55,9 @@ For our report setup, see <a href="/for/agencies/">Check Engine for agencies</a>
 '''
     return render(cat='best', slug='white-label-seo-audit-tools',
                   title='White-label SEO audit tools compared', h1='White-label SEO audit tools compared',
-                  desc='Compare white-label report formats, required plans and year costs. Vendor sources read on 20 November 2026, with planned features labelled.',
+                  desc=f'Compare white-label report formats, required plans and year costs. Vendor sources read on {READ}, with planned features labelled.',
                   crumb='<a href="/best/">SEO tools compared</a> / White-label SEO audit tools',
-                  body=body, modified='2026-11-20',
+                  body=body, modified='2026-11-30',
                   faq=[
                       ('What should a white-label report sample show before I pay?',
                        'Ask for a sample from the plan you would buy. Check your logo, the vendor marks, the file format and any client login or report address you need.'),

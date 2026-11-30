@@ -1,19 +1,21 @@
 """HTML for the dated tool facts; page-specific advice stays in each article."""
 from html import escape
 
-from ahrefs_first_screen import checked
 from best_compared_sources import OWNERSHIP, READ, ordered
 from comparisons import source_link
 
+# The hub and free-tools guide still cite their original readings.
+_FREE_GUIDES_READ = '20 November 2026'
 
-def disclosure():
-    return f'<p class="ownership">{OWNERSHIP}</p>'
+
+def disclosure(*, read=_FREE_GUIDES_READ):
+    return f'<p class="ownership">{OWNERSHIP.replace(READ, read)}</p>'
 
 
-def method(feature, extra=''):
+def method(feature, extra='', *, read=_FREE_GUIDES_READ):
     return f'''<h2>How this comparison works</h2>
 <p>We compare price for a year, the free version and its limit, whether the tool is desktop, cloud or a plugin, and {feature}.
-The sources are each vendor's own pages, read on {READ}. This is a comparison of stated facts, not a test score.</p>
+The sources are each vendor's own pages, read on {read}. This is a comparison of stated facts, not a test score.</p>
 <p>The order is free first, then lowest price for a year, with ties alphabetical. Within the free group, we use the entry paid year's price, with tools that state no paid price first.
 Tools with an unknown yearly cost follow the priced tools in their group. Trials are not ongoing free versions.
 We multiply a monthly price by twelve where no annual total is stated and label that calculation. Add-ons and per-client or per-report charges are marked. {extra}</p>'''
@@ -33,6 +35,13 @@ def table(tools, caption):
 <th scope="col">Stated feature</th><th scope="col">Price and year comparison</th><th scope="col">Dated sources</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
 <p class="verified-note">Checked on {escape(', '.join(t.name for t in ordered(tools)))} own pages on {READ}. Each row links the pages used.</p>'''
+
+
+def checked(company, *sources):
+    links = ', '.join(source_link(label, url) for label, url in sources)
+    owner = company + ("'" if company.endswith("s") else "'s")
+    return (f'<p class="verified-note">Checked on {owner} own pages on {READ}. '
+            f'Sources: {links}.</p>')
 
 
 def sections(tools):

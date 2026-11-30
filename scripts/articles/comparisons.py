@@ -793,12 +793,12 @@ _d = _date.fromisoformat(CHECKED_ISO["sf-alternatives"])
 CHECKED_HUMAN["sf-alternatives"] = f"{_d.day} {_d.strftime('%B %Y')}"
 
 
-# 20 November 2026: these list pages now use only the supplied vendor readings.
+# These list pages take their facts and read dates from best_compared_sources.
 # Keep the historical data files unchanged for other pages and replay tests.
 try:  # build.py puts scripts/articles on the path; verify_claim_freshness.py imports it as articles.comparisons
-    from best_compared_sources import CRAWLERS, PLUGINS, WHITE_LABEL, claims as _compared_claims
+    from best_compared_sources import CRAWLERS, PLUGINS, READ, READ_ISO, WHITE_LABEL, claims as _compared_claims
 except ModuleNotFoundError:
-    from articles.best_compared_sources import CRAWLERS, PLUGINS, WHITE_LABEL, claims as _compared_claims
+    from articles.best_compared_sources import CRAWLERS, PLUGINS, READ, READ_ISO, WHITE_LABEL, claims as _compared_claims
 
 for _key, _tools in (("sf-alternatives", CRAWLERS), ("wl-tools", WHITE_LABEL),
                      ("wordpress-compared", PLUGINS)):
@@ -807,8 +807,8 @@ for _key, _tools in (("sf-alternatives", CRAWLERS), ("wl-tools", WHITE_LABEL),
         VERIFIED[_key].append(("Ahrefs SEO plugin closed permanently on 13 February 2026 at the author's request",
                                "https://wordpress.org/plugins/ahrefs-seo/"))
     DATA_CLAIM_SETS.pop(_key, None)
-    CHECKED_ISO[_key] = "2026-11-20"
-    CHECKED_HUMAN[_key] = "20 November 2026"
+    CHECKED_ISO[_key] = READ_ISO
+    CHECKED_HUMAN[_key] = READ
 
 
 #: The closing sentence of a verification note. Written for a competitor with a

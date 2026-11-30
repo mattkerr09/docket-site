@@ -1,4 +1,4 @@
-"""Stated facts from the two supplied FACTS.md readings of 20 November 2026.
+"""Stated facts from each vendor's own pages, re-read on 30 November 2026 (first read 20 November 2026).
 
 No captured page text or old data files are used as evidence for this batch.
 Annual comparison amounts are derived from labelled annual or monthly prices.
@@ -8,9 +8,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-READ = '20 November 2026'
+READ = '30 November 2026'
+READ_ISO = '2026-11-30'
 OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe every tool '
-             'from its own pages, read on 20 November 2026, and we earn money when you buy Check Engine.')
+             f'from its own pages, read on {READ}, and we earn money when you buy Check Engine.')
 
 
 @dataclass(frozen=True)
@@ -50,17 +51,17 @@ PLUGINS = (
          'https://aioseo.com/pricing/',
          'The WordPress listing names a Site Audit Checklist with fixes in priority order. The pricing page includes unlimited audits from Basic onward. Do not treat the free download as proof that every audit feature is included.',
          ('WordPress listing', 'https://wordpress.org/plugins/all-in-one-seo-pack/')),
-    tool('SEOPress', 'WordPress plugin', 'Free plugin; Site audit and white label need PRO.',
+    tool('SEOPress', 'WordPress plugin', 'Free plugin; the listing calls white label a free feature. Site audit needs PRO.',
          'PRO site audit with Search Console-backed recommendations, scan history and CSV export.',
          'PRO $49.00 a year for one site, ex VAT; renews at the same price.', '49', True,
          'https://www.seopress.org/pricing/',
-         'Keep content analysis separate from the paid Site Audit. The WordPress changelog names scan history, live progress and CSV export for the audit. All PRO licenses include white label.',
+         'Keep content analysis separate from the paid Site Audit. The WordPress listing names scan history, live progress and CSV export for the audit. The pricing page lists white label without code among the PRO features.',
          ('WordPress listing', 'https://wordpress.org/plugins/wp-seopress/')),
-    tool('The SEO Framework', 'WordPress plugin', 'The plugin is free; no site audit named on the pages read.',
-         'SEO setup; the Monitor extension page was not read.',
-         'Extension Manager $7.00 a month, paid yearly, for two sites.', '84', True,
+    tool('The SEO Framework', 'WordPress plugin', 'The plugin is free; its SEO Bar checks every page and term against more than 70 issues.',
+         'Per-page checks in the SEO Bar; a Monitor extension is listed under SEO auditing.',
+         'Pro regular $84.00 a year for two sites.', '84', True,
          'https://theseoframework.com/pricing/',
-         'Its FAQ says website analysis needs to happen from outside the site. A Monitor extension is listed, but its own page was not read. Do not assume that extension provides the audit you need.',
+         'The home page says every page and term is checked against more than 70 issues, shown in the SEO Bar. The pricing page lists a Monitor extension with crawling; its own page was not read. Do not assume that extension provides the audit you need.',
          ('Plugin and FAQ', 'https://theseoframework.com/')),
     tool('Squirrly SEO', 'WordPress plugin and cloud tools', 'Free account: one site and one audit suite page a month.',
          'GEO/AEO Audit and cloud Audit Suite.',
@@ -69,10 +70,10 @@ PLUGINS = (
          'The WordPress listing asks you to connect a free Squirrly account for cloud tools. The audit allowance matters: PRO lists 100 audit suite pages a month. Starting inside WordPress does not mean every check runs on your server.',
          ('WordPress listing', 'https://wordpress.org/plugins/squirrly-seo/')),
     tool('Slim SEO', 'WordPress plugin', 'Free plugin; no site audit named on the pages read.',
-         'Automated SEO setup; do not assume it includes an audit.',
-         'Personal $59.00 a year for one site. Black Friday price shown on 20 November 2026.', '59', True,
+         'Automated SEO setup; Pro scans your links for broken, redirected or orphaned ones.',
+         'Personal $59.00 a year for one site; renews at the same price.', '59', True,
          'https://wpslimseo.com/products/slim-seo-pro/',
-         'The pages describe automated SEO setup rather than a site audit. Every Pro plan includes every Pro feature. Choose an audit tool separately if you need a list of issues across the site.',
+         'The pages describe automated SEO setup rather than a site audit. Pro scans every link on your site for broken, redirected or orphaned links, and every Pro plan includes every Pro feature. Choose an audit tool separately if you need a list of issues across the site.',
          ('WordPress listing', 'https://wordpress.org/plugins/slim-seo/')),
     tool('SEOKEY', 'WordPress plugin', 'Free audit score, content and technical analysis, and action priorities.',
          'Audit all content; PRO adds an enhanced audit, bot 404 monitoring and Search Console connection.',
@@ -107,18 +108,18 @@ CRAWLERS = (
          'https://www.screamingfrog.co.uk/seo-spider/',
          'This is the reference tool, included so its limits sit beside the alternatives. A license lasts one year and each user needs a license. A crawl that reaches the free limit has not checked every URL.',
          ('License prices', 'https://www.screamingfrog.co.uk/seo-spider/pricing/')),
-    tool('SEO PowerSuite WebSite Auditor', 'Desktop, Windows, Apple and Linux', 'Free: 500 URLs and one project.',
-         'Website audit report with issues and repair tips.', 'Professional suite $349.00 a year; stand-alone price not read.', 349, True,
+    tool('SEO PowerSuite WebSite Auditor', 'Desktop, Windows, Apple and Linux', 'Free: 500 URLs; the free suite works on one project without saving.',
+         'Website audit report with issues and repair tips.', 'WebSite Auditor Professional $149.00 a year; the Professional suite is $349.00 a year.', 149, True,
          'https://www.link-assistant.com/pricing.html',
-         'WebSite Auditor is part of SEO PowerSuite. Professional lists whole-site crawling. The supplied reading covers the suite price, so do not treat it as a price for the auditor alone.',
+         'WebSite Auditor is sold on its own or inside SEO PowerSuite. The stand-alone Professional license lists unlimited site crawling and auditing. The suite price also covers its other tools, so compare the one you would buy.',
          ('Auditor', 'https://www.link-assistant.com/website-auditor/')),
     tool('SEOmator', 'Cloud', 'Free: one project and first diagnosis; 10 AI prompts and 25 Google keywords a day.',
          'Technical audit followed by content review.', 'Starter $490.00 a year; $49.00 a month on monthly billing.', 490, True,
          'https://seomator.com/pricing',
-         'The pricing text is dated 25 October 2026 and was read on 20 November 2026. Keep the first diagnosis separate from ongoing paid work. White-label reports are marked after launch, so they are not a live feature here.',
+         'The pricing text is dated 25 October 2026 and was read on 30 November 2026. Keep the first diagnosis separate from ongoing paid work. White-label reports are marked after launch, so they are not a live feature here.',
          ('Product', 'https://seomator.com/')),
     tool('Semrush Site Audit', 'Cloud', 'Free account: one demo project and 10 reports a day; no per-audit URL cap stated.',
-         'Technical issues grouped by severity.', 'SEO $117.33 a month billed annually; $139.00 a month on monthly billing.', '1407.96', True,
+         'Technical issues ranked by severity.', 'SEO $117.33 a month billed annually; $139.00 a month on monthly billing.', '1407.96', True,
          'https://www.semrush.com/prices/',
          'The SEO plan includes Site Audit, five websites to monitor and 500 keywords to track daily. The pages read do not state Site Audit page limits by plan. Ask about that limit before moving a large crawl.',
          ('Site Audit', 'https://www.semrush.com/features/site-audit/')),
@@ -150,7 +151,7 @@ CRAWLERS = (
          'Growth lists 500,000 crawled URLs and two million log lines a month. The scraped pricing text shows several price pairs without a clear billing-period match. Ask for a dated quote rather than relying on one of those numbers.',
          ('Product', 'https://jetoctopus.com/')),
     tool('Lumar', 'Cloud', 'No free version found on the pages read.',
-         'Technical SEO, site speed, accessibility and web analytics.', 'Quote required; no published price read.', None, False,
+         'AI visibility, technical SEO, site speed, accessibility and web analytics.', 'Quote required; no published price read.', None, False,
          'https://www.lumar.io/pricing/',
          'The product describes a cloud website intelligence platform. Its pricing page asks for a quote. Include the scope and size of your crawl in that request so the quote answers the same task as the desktop plans.',
          ('Product', 'https://www.lumar.io/')),
@@ -161,8 +162,8 @@ CRAWLERS = (
 )
 
 WHITE_LABEL = (
-    tool('SEOPress PRO', 'WordPress plugin', 'Free plugin; white label needs PRO.',
-         'White label and Site audit included in all PRO licenses.', '$49.00 a year for one site, ex VAT.', 49, False,
+    tool('SEOPress PRO', 'WordPress plugin', 'Free plugin: white label with code. White label without code is listed in PRO.',
+         'White label and Site audit included in all PRO licenses.', '$49.00 a year for one site, ex VAT.', 49, True,
          'https://www.seopress.org/pricing/',
          'This is a WordPress plugin rather than a client reporting portal. Its pricing page includes both white label and Site audit in PRO. Confirm the report layout you need before treating plugin branding as a client handoff.'),
     tool('Netpeak Spider Pro', 'Desktop, Windows and macOS', 'Free crawl: 500 URLs; white-label reports are Pro only.',
@@ -171,7 +172,7 @@ WHITE_LABEL = (
          'The report feature removes Netpeak brand elements and accepts PNG, JPG or SVG logos. Export is PDF. The free plan does not include this report feature.',
          ('Pro price', 'https://netpeaksoftware.com/pricing/spider')),
     tool('AgencyAnalytics', 'Cloud reporting platform', '14-day trial; no ongoing free version stated.',
-         'White-labelled client portal, logo, colors and custom domain; not an audit crawler.', '$20.00 a month per client.', 240, False,
+         'White-labelled client portal, logo, colors and custom domain; not an audit crawler.', '$20.00 a month per client, billed annually.', 240, False,
          'https://agencyanalytics.com/pricing',
          'Automated client reporting and a white-labelled portal are included with every client. Count clients when making a budget. This is a place to report data, so arrange the site audit separately.',
          ('Features', 'https://agencyanalytics.com/features')),
@@ -195,10 +196,10 @@ WHITE_LABEL = (
          '$49.00 a month billed yearly; $69.00 a month on monthly billing.', 588, False,
          'https://seositecheckup.com/pricing',
          'Technical audits are included on all listed plans. White-label reports start at Webmaster, whose individual-page crawl limit is 100 URLs. Report branding and crawl coverage are separate limits.'),
-    tool('SEO PowerSuite Enterprise', 'Desktop suite', 'Free auditor: 500 URLs and one project; white label needs Enterprise.',
+    tool('SEO PowerSuite Enterprise', 'Desktop suite', 'Free suite: 500 URLs and one project without saving; white label needs Enterprise.',
          'White-label reports, custom templates, logo upload and scheduled delivery.', '$599.00 a year for the suite.', 599, False,
          'https://www.link-assistant.com/pricing.html',
-         'Enterprise adds white-label reports to Professional features. The dedicated reporting page describes uploading a logo in project settings. The price here is for the suite on its one-year plan.',
+         'Enterprise adds white-label reports to Professional features. The dedicated reporting page describes uploading a logo in Global Preferences. The price here is for the suite on its one-year plan.',
          ('Reporting', 'https://www.link-assistant.com/white-label-seo-software-reports.html')),
     tool('SE Ranking with Agency Pack', 'Cloud', '14-day trial; no ongoing free version stated.',
          'Platform and report branding with your own domain.',
@@ -215,7 +216,7 @@ WHITE_LABEL = (
     tool('SEOmator Scale', 'Cloud', 'Free first diagnosis; white label not included in Free.',
          'White-label reports marked after launch, not live.', '$2,490.00 a year; $249.00 a month on monthly billing.', 2490, False,
          'https://seomator.com/pricing',
-         'Scale is the only tier marked for white-label reports, and the row says after launch. Treat it as a planned feature. The pricing text is dated 25 October 2026, read on 20 November 2026.'),
+         'Scale is the only tier marked for white-label reports, and the row says after launch. Treat it as a planned feature. The pricing text is dated 25 October 2026, read on 30 November 2026.'),
 )
 
 

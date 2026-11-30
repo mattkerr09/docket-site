@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Crawler comparison from the supplied 20 November 2026 facts."""
+"""Crawler comparison from the vendor readings dated by best_compared_sources.READ."""
 import json
 from pathlib import Path
 
-from ahrefs_first_screen import checked
-from best_compared_layout import disclosure, method, sections, table
-from best_compared_sources import CRAWLERS
+from best_compared_layout import checked, disclosure, method, sections, table
+from best_compared_sources import CRAWLERS, READ
 from comparisons import source_link
 from render import DATA, N_CHECKS, N_LANES, PRICE_COMPACT, REFUND_DAYS, buy_block, render, speed_words
 
@@ -17,12 +16,12 @@ def sf_alternatives() -> Path:
     from pages import free_result_figure
 
     body = f'''
-{disclosure()}
+{disclosure(read=READ)}
 <p id="measured-answer">Screaming Frog alternatives differ in where they run, their crawl limits and the way you pay.
 {source_link('Screaming Frog SEO Spider', 'https://www.screamingfrog.co.uk/seo-spider/')} allows 500 URLs per free crawl.
 Compare that allowance with your URL list, then decide whether a desktop crawl, cloud audit or continuous monitor fits your work.</p>
 {checked('Screaming Frog', ('SEO Spider', 'https://www.screamingfrog.co.uk/seo-spider/'))}
-{method('crawl coverage and the stated audit features', 'The reference crawler stays in the table. A continuous monitor and a one-off crawl answer different questions.')}
+{method('crawl coverage and the stated audit features', 'The reference crawler stays in the table. A continuous monitor and a one-off crawl answer different questions.', read=READ)}
 <h2>Crawlers and monitors side by side</h2>
 <p>The year comparison uses the entry paid plan. Netpeak and SE Ranking use regular prices, so a checkout offer does not decide the order.
 Semrush's year amount is twelve times its annual-billing monthly figure. A missing price is left unknown.</p>
@@ -59,9 +58,9 @@ For audit software sold once instead of monthly, read <a href="/best/seo-audit-s
                   # Mac and Windows (2026)"; the 20 Nov retitle had dropped those words, and E2 (for Mac) cited no page of ours.
                   title='Screaming Frog alternatives for Mac and Windows (2026)',
                   h1='Screaming Frog alternatives for Mac and Windows',
-                  desc='Screaming Frog alternatives for Mac and Windows: prices, one-time or subscription, free limits, desktop or cloud. Vendor pages read 20 November 2026.',
+                  desc=f'Screaming Frog alternatives for Mac and Windows: prices, one-time or subscription, free limits, desktop or cloud. Vendor pages read {READ}.',
                   crumb='<a href="/best/">SEO tools compared</a> / Screaming Frog alternatives',
-                  body=body, modified="2026-11-24",
+                  body=body, modified="2026-11-30",
                   faq=[
                       ('What should I record before trying another crawler?',
                        'Save the start address, settings, pages you expect to reach and any known faults. Use the same small set of pages when checking each result.'),
