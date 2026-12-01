@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "compiled": "2026-11-06",
-  "revision": 9,
+  "compiled": "2026-11-30",
+  "revision": 10,
   "ai_crawlers": {
     "GPTBot": {
       "owner": "OpenAI",
@@ -11,7 +11,7 @@
     "OAI-SearchBot": {
       "owner": "OpenAI",
       "purpose": "search index",
-      "impact": "Blocks your pages from ChatGPT Search results entirely."
+      "impact": "Blocks your pages from ChatGPT search answers. OpenAI says they can still appear as navigational links."
     },
     "ChatGPT-User": {
       "owner": "OpenAI",
@@ -21,7 +21,7 @@
     "ClaudeBot": {
       "owner": "Anthropic",
       "purpose": "training",
-      "impact": "Blocks Anthropic from training on your content."
+      "impact": "Blocks Anthropic from training on your content. Since 30 October 2026 Anthropic also honours the shared 'no AI training' signal (user-agent: __usage_ai-training); a rule that names ClaudeBot takes priority over it."
     },
     "Claude-SearchBot": {
       "owner": "Anthropic",
@@ -45,8 +45,8 @@
     },
     "Google-Extended": {
       "owner": "Google",
-      "purpose": "training / Gemini Apps grounding",
-      "impact": "Blocks Gemini model training and grounding in Gemini Apps and Vertex AI. Does NOT affect AI Overviews, AI Mode or classic Google Search. Those follow your Googlebot rules."
+      "purpose": "training / grounding outside Search",
+      "impact": "Blocks use of your content to train Google's generative AI models and to ground answers in Google's generative AI products other than Search. Does NOT affect classic Google Search, AI Overviews or AI Mode: those follow the Search generative AI control in Search Console."
     },
     "Applebot-Extended": {
       "owner": "Apple",
@@ -220,7 +220,7 @@
     {
       "date": "2026-06-03",
       "title": "Search Console generative-AI control and reports",
-      "detail": "Google began testing a Search Console toggle that decides whether a site appears in and helps ground AI Overviews, AI Mode and AI Overviews in Discover. Opting out forfeits traffic and impressions from those features and is not used as a ranking signal elsewhere. It leaves no external signal, so no third-party tool can detect it. Rolling out first to a subset of site owners in the UK."
+      "detail": "Google began testing a Search Console toggle that decides whether a site appears in and helps ground AI Overviews, AI Mode and AI Overviews in Discover. Opting out forfeits traffic and impressions from those features and is not used as a ranking signal elsewhere. It leaves no external signal, so no third-party tool can detect it. It rolled out first to a subset of site owners in the UK; Google's help page says it reached all websites worldwide on 31 August 2026."
     },
     {
       "date": "2026-06-24",
@@ -240,13 +240,28 @@
     {
       "date": "2026-09-24",
       "title": "September 2026 spam update",
-      "detail": "Started 24 September 2026. Google's ranking-updates page listed no duration when read on 5 October 2026."
+      "detail": "Rolled out over 13 days and 16 hours from 24 September 2026."
+    },
+    {
+      "date": "2026-10-30",
+      "title": "Shared AI-training opt-out announced",
+      "detail": "Google says it intends to support the shared training preference signal (user-agent: __usage_ai-training) in early 2027: a robots.txt opt-out under that token, with Google-Extended not named, will be read as a Google-Extended disallow. Anthropic began honouring the signal the same day."
+    },
+    {
+      "date": "2026-11-10",
+      "title": "November 2026 core update",
+      "detail": "Rolled out over 13 days and 20 hours from 10 November 2026."
+    },
+    {
+      "date": "2026-11-24",
+      "title": "December 2026 core update announced",
+      "detail": "Google preannounced a December 2026 core update on 24 November 2026. It had not started when the dashboard was read on 30 November 2026."
     }
   ],
   "superseded": [
     {
       "advice": "Block Google-Extended to stay out of AI Overviews",
-      "why": "Google-Extended governs Gemini training and Vertex grounding. AI features in Google Search follow the Googlebot directives, so blocking Google-Extended does not remove you from AI Overviews.",
+      "why": "Google-Extended governs training of Google's generative AI models and grounding outside Search. AI Overviews and AI Mode follow the Search generative AI control in Search Console, so blocking Google-Extended does not remove you from AI Overviews.",
       "since": "2026-08-07"
     },
     {
@@ -286,8 +301,8 @@
     }
   ],
   "sources": {
-    "ai_crawlers": "Each operator's published crawler documentation, re-read 2026-10-26 (Anthropic, Google, Meta, OpenAI, Perplexity) and 2026-11-06 (Parallel Web Systems: parallel.ai/parallel-web-systems-bots; Anthropic's subprocessor list at trust.anthropic.com/subprocessors names Parallel for web search), cross-checked against robots.txt directives observed in the Scout Index.",
-    "web_vitals": "Google's published Core Web Vitals thresholds (web.dev).",
-    "algorithm_notes": "Google Search Status Dashboard (developers.google.com/search/updates/ranking) and Search Central / blog.google announcements, each read on the date in the entry. Durations are Google's own. The ranking dashboard was re-read 2026-10-26; its newest entry is the September 2026 spam update."
+    "ai_crawlers": "Each operator's published crawler documentation, re-read 2026-11-30 (Anthropic, Google, OpenAI, Perplexity) and 2026-10-26 (Meta) and 2026-11-06 (Parallel Web Systems: parallel.ai/parallel-web-systems-bots; Anthropic's subprocessor list at trust.anthropic.com/subprocessors names Parallel for web search), cross-checked against robots.txt directives observed in the Scout Index.",
+    "web_vitals": "Google's published Core Web Vitals thresholds (web.dev), re-read 2026-11-30.",
+    "algorithm_notes": "Google Search Status Dashboard (developers.google.com/search/updates/ranking) and Search Central / blog.google announcements, each read on the date in the entry. Durations are Google's own. The ranking dashboard and the Search Central blog were re-read 2026-11-30; the newest dashboard entry is the December 2026 core update, announced and not started."
   }
 }
