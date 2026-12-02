@@ -2151,6 +2151,32 @@ FOUNDING_MOUNT = ((f'<div data-founding data-was="{LATER_STR}" data-now="{FOUNDI
                    + '<script src="https://kerr-lead-agent.kerrco.workers.dev/founding.js" defer></script>')
                   if FOUNDING_OPEN else "")
 
+# The home proof tiles use the site starter's measured proof pattern.
+HOME_PROOF_STYLE = """<style>
+.hero-notes .caps-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;
+  margin:1.2rem 0 .8rem;text-align:center}
+.hero-notes .caps-in>div{padding:.8rem .4rem;border:1px solid var(--border);
+  border-radius:var(--radius-md);background:var(--surface);overflow-wrap:anywhere}
+.hero-notes .cap-n{font-family:var(--display);font-size:clamp(2rem,3.4vw,2.9rem);line-height:1;
+  letter-spacing:-.02em;font-weight:500;color:var(--brand-light);font-variant-numeric:tabular-nums}
+.hero-notes .cap-l{margin:.5rem 0 0;font-size:var(--t-sm);line-height:1.4}
+.hero-notes .cap-src{margin:.35rem 0 0;font-size:var(--t-xs);line-height:1.4}
+.hero-notes .cap-src a{text-decoration:underline}
+#hero-recording{scroll-margin-top:4.5rem}
+@media(max-width:360px){.hero-notes .caps-in{grid-template-columns:minmax(0,1fr)}}
+</style>"""
+
+
+def proof_row(metrics: list[tuple[int | float, str, str, str]]) -> str:
+    """Measured numbers with a source link under each number and label."""
+    tiles = [
+        f'  <div><div class="cap-n">{number}</div><p class="cap-l">{escape(label)}</p>'
+        f'<p class="cap-src"><a href="{escape(href)}">{escape(source)}</a></p></div>'
+        for number, label, source, href in metrics
+    ]
+    return '<div class="caps-in metrics">\n' + "\n".join(tiles) + '\n</div>'
+
+
 # The worker prepends its sticky bar to body. Let it paint over the space
 # reserved before the nav so mounting or removing it cannot move the hero.
 HOME_SALE_STYLE = """<style>
@@ -2965,7 +2991,8 @@ def render(
         return _write_page(path_parts, filename, html)
 
     phone_download = filename == "index.html" and (cat, slug) in {("", ""), ("download", "")}
-    home_sale = FOUNDING_OPEN and not browser_only and (cat, slug, filename) == ("", "", "index.html")
+    home_page = (cat, slug, filename) == ("", "", "index.html")
+    home_sale = FOUNDING_OPEN and not browser_only and home_page
     if (cat, slug) == ("download", ""):
         # Keep the full sale sentence beside Buy, once. The other occurrences
         # precede ordinary prose; the compact prices and offers stay intact.
@@ -3158,7 +3185,7 @@ def render(
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{BASE}/og.png?v={OG_VERSION}">
 {STYLE}{strip_no_script}{chr(10) + PHONE_DOWNLOAD_STYLE if phone_download else ""}{chr(10) + HOME_SALE_STYLE if home_sale else ""}
-{schema}
+{HOME_PROOF_STYLE + chr(10) if home_page else ""}{schema}
 {"" if browser_only else ANALYTICS}
 {"" if browser_only else META_PIXEL}</head>
 <body{body_class}>

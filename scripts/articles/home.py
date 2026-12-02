@@ -28,7 +28,7 @@ from brand import FORMER_ADDRESS_NOTE, WIN_INSTALLER_NOTE  # noqa: E402
 import facts as F  # noqa: E402
 from comparisons import AGENCY_SEO_MONTHLY, HOME_CLAIM_CHECKED_HUMAN, SEO_AUDIT_RANGE, _verified_note, source_link  # noqa: E402
 from hero_check import hero_check_block  # noqa: E402
-from render import SITE_BRAND, TAGLINE, recorded_with
+from render import SITE_BRAND, TAGLINE, proof_row, recorded_with
 from render import (_human_date, SAMPLE_REPORT, speed_words, windows_waitlist, WINDOWS, WIN_SETUP_SIZE, WIN_PUBLISHER, RELEASE, download_url, FREE_LINE, INTEL, INTEL_DMG, MAC_HW, MACS, NO_BUILDS, PHONE_LINK, PHONE_LINK_JS, BNPL_NOTE_HTML, AGENCIES as AG, BETA_NOTE, BNPL_NOTE, CHECKOUT, DMG, DMG_SIZE, MACOS,
                     buy_block, download_buttons, PHONE_DOWNLOAD_BLOCK, founding_price_sentence, SUPPORT_EMAIL, REPO,
                     FOUNDING_NOW, FOUNDING_OPEN, FOUNDING_END_DAY, agency_amount, agency_multiple, agency_note_html,
@@ -433,6 +433,13 @@ def body() -> str:
             f"ChatGPT, Perplexity or Claude, almost certainly without meaning to."
         )
 
+    recording_source = f"Our screen recording, {_human_date(HERO['recorded'])}"
+    proof = proof_row([
+        (HERO["seconds"], "seconds to audit this whole site", recording_source, "#hero-recording"),
+        (HERO["pages"], "pages read in that run", recording_source, "#hero-recording"),
+        (N_CHECKS, "checks in every audit", "The full list", "/checks/"),
+    ])
+
     return f"""
 {product_hunt_strip()}
 <!-- ================= HERO ================= -->
@@ -482,17 +489,16 @@ def body() -> str:
        One quiet line keeps both. The hero is two buttons now (Article Studio's blind score), so the sample
        report is a text link here, not a third button. -->
   <p class="hero-note">The free version is the {DMG_SIZE} Mac download.{(f' Intel Mac? <a href="{download_url("home-try-free-intel", to=INTEL_DMG)}" data-ev="Download" data-ev-button="home-try-free-intel">Get the Intel version</a>.') if INTEL else ''}{sample_link("home-hero")}</p>
-  <p class="hero-note">Point Docket at any site. {N_CHECKS} checks across technical SEO, copy,
-  conversion, brand, AI search visibility and campaign tracking, then one ranked plan with the
-  markup to paste. No page meter, no credit counter, nothing to check before you run an audit.
-  Agencies average {AGENCY_SEO_MONTHLY} a month for SEO ({source_link("Ahrefs", "https://ahrefs.com/blog/seo-pricing/")})
+  {proof}
+  <p class="hero-note">No page meter, no credit counter, nothing to check before you run an audit.</p>
+  <p class="hero-note">Agencies average {AGENCY_SEO_MONTHLY} a month for SEO ({source_link("Ahrefs", "https://ahrefs.com/blog/seo-pricing/")})
   and one audit is quoted at {SEO_AUDIT_RANGE} ({source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")}).</p>
   {_verified_note("audit-agency-prices-home", closing="Prices vary with the work and the site.")}
   {price_anchor_html()}
 </div>
 </div>
 <div class="wrap-wide hero-media-wrap">
-<figure class="hero-media">
+<figure class="hero-media" id="hero-recording">
   <video class="hero-video" loop muted playsinline preload="none"
          poster="/assets/app-demo-poster.jpg" width="1280" height="800"
          data-brand-history aria-label="Docket auditing docketseo.app: a URL is typed, the crawl runs,
