@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from check_merges import check_row, check_section, finding_wording, sentences  # noqa: E402
 from render import render  # noqa: E402
 
 
@@ -85,6 +86,17 @@ where a person can read them, then mark up what is there.</p>
 where the two copies separate), and on anything carrying a rating, where the question is simply
 whether a reader can see any reviews at all.</p>
 """
+    row = check_row("schema.mismatch")
+    hidden = finding_wording(row, "schema.rating_not_visible", "ratings that are not shown on the page")
+    unknown = finding_wording(row, "schema.rating_visibility_unknown", "could not be checked for visible ratings")
+    body += check_section(
+        row, "How Docket checks for visible ratings",
+        row["condition"]["text"],
+        f'The report gives high severity to pages that mark up "{hidden}". '
+        f'It uses a notice when a page "{unknown}".',
+        sentences(row, "pages")[-1].replace("they describe", "the rating and reviews describe")
+        + " " + sentences(row, "fix")[-1],
+    )
     return render(
         cat="how-to", slug="fix-structured-data-that-does-not-match-the-page",
         title="Structured data that says what the page does not",
@@ -93,6 +105,7 @@ whether a reader can see any reviews at all.</p>
         h1="Structured data that says what the page does not",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / schema mismatch',
         body=body,
+        modified="2026-12-03",
         faq=[
             ("Can mismatched structured data get my site penalised?",
              "Google's policy requires markup to represent visible page content, and a breach "

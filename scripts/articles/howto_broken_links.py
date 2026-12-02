@@ -24,13 +24,8 @@ four ids (`links.broken_external`, `links.unverified_external`,
 The page says so, because a reader triaging a report is looking at whichever of
 those fired, not at the registered name.
 
-⚠️ AND THE LINE IS NOT DRAWN WHERE "A REFUSAL IS NOT A DEFECT" SUGGESTS. Only
-an HTTP *status* can be classified, and `CrawlResult.external_status` stores an
-integer per URL and nothing else. A request that never completed is recorded as
-zero and counted as broken, including the host that deliberately closed the
-connection, which `fetcher.is_connection_refusal` exists to recognize and which
-the checks over the site's OWN pages do treat as a refusal. That asymmetry is
-stated on the page rather than smoothed over.
+The December check row describes the pinned engine's classification of
+recorded hangups as unverified.
 
 No typed figures anywhere in the body: every status code is inside <code>, and
 every date, RFC name and section pointer is a constant interpolated through an
@@ -44,8 +39,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from render import SITE_BRAND
-from render import DATA, render  # noqa: E402
+from check_merges import check_row, check_section, finding_wording, sentences  # noqa: E402
+from render import DATA, SITE_BRAND, render  # noqa: E402
 
 _RUN = json.loads((DATA / "free-run.json").read_text())
 
@@ -96,9 +91,8 @@ because they are not the same problem and do not have the same fix:</p>
 
 <div class="wrap-tbl"><table class="cmp"><thead><tr>
 <th>Finding</th><th>Severity</th><th>What it means</th></tr></thead><tbody>
-<tr><td><code>links.broken_external</code></td><td>LOW</td><td>The request finished and the
-answer was a failure that is not a refusal. The only one that accuses somebody else's page of
-being gone.</td></tr>
+<tr><td><code>links.broken_external</code></td><td>LOW</td><td>The crawl recorded a
+failure for an outbound destination after setting refusals aside.</td></tr>
 <tr><td><code>links.unverified_external</code></td><td>NOTICE</td><td>The host declined to
 answer an automated request. Reported as a fact about the crawl.</td></tr>
 <tr><td><code>links.broken_own_subdomain</code></td><td>LOW</td><td>The dead host is one of
@@ -124,8 +118,8 @@ plenty of servers, and most firewalls, answer <code>HEAD</code> with a failure w
 <code>HEAD</code>, <code>200</code> to <code>GET</code>), and articles on this site link to it,
 so every one of those links was once reported to us as dead.</p>
 
-<p>After that confirmation, a link is called broken when its status is <code>400</code> or
-above, or zero, <em>and</em> it is not on the refusal list below. The wording is the source's:
+<p>The broken-link finding gives the number of links checked and the number that failed.
+The wording is the source's:
 <em>"Checked … of the site's outbound links (a sample, not every outbound link on the site)
 and … failed"</em>, with the fix <em>"Update or remove each dead link. If the destination
 moved, link to its new home."</em></p>
@@ -200,11 +194,8 @@ measured, not the case nobody has met yet.</p>
 met first, up to a cap, deduplicated. If your site asks crawlers to go slowly, the sample
 shrinks again to whatever the remaining time budget affords. The finding prints the number it
 checked and calls it a sample, which is the number to read it against.</li>
-<li><strong>Only the status number survives.</strong> A timeout, a DNS failure, a TLS failure
-or a host that closed the connection all arrive at this check as zero, and zero counts as
-broken. The fetcher can tell a deliberately closed connection from a broken network, and the
-checks that read your own pages use that: this one never sees it, because what is stored per
-outbound link is an integer.</li>
+<li><strong>Several failures can share the same status.</strong> A timeout, a DNS failure,
+a TLS failure or a host that closes the connection can all arrive as zero.</li>
 <li><strong>It asks once.</strong> A host having a bad minute is a dead link in your report.</li>
 <li><strong>It reads the HTML it was served.</strong> Links a script writes into the page
 afterwards are not in the sample: the crawler's browser pass exists for finding internal pages
@@ -249,9 +240,24 @@ unhelpful: the ones that say only "click here" or "read more" are at
 
 <p><a class="btn" href="/download/">Download Docket</a></p>
 """
+    row = check_row("links.broken_external")
+    malformed = finding_wording(row, "links.doubled_scheme", "the address written twice")
+    own = finding_wording(row, "links.broken_own_subdomain", "to your own subdomain")
+    unverified = finding_wording(row, "links.unverified_external", "could not be checked")
+    body += check_section(
+        row, "How Docket sorts the sampled links",
+        sentences(row, "condition")[3],
+        sentences(row, "condition")[4],
+        sentences(row, "pages")[1],
+        sentences(row, "condition")[5],
+        f'Look for "{malformed}" when the scheme is doubled and for a broken link '
+        f'"{own}" when the host belongs to you. Both are low severity.',
+        f'The report says an outbound link "{unverified}" when it records a refusal notice.',
+        sentences(row, "fix")[-1],
+    )
     return render(
         cat="how-to", slug="fix-broken-outbound-links",
-        modified="2026-11-24",
+        modified="2026-12-03",
         title="How to fix broken outbound links (and which are not)",
         desc=(
             ("A dead outbound link and a host that refuses a crawler are not the same audit row. "
@@ -289,10 +295,8 @@ unhelpful: the ones that say only "click here" or "read more" are at
              "The visitor is the reason to fix them."),
             ("What does a status code of zero mean in a link check?",
              "It is Docket's own marker for a request that never completed: a timeout, a DNS "
-             "failure, a TLS failure, or a connection the host closed. Those count as broken, "
-             "because a connection that never completes is a statement about reachability. It "
-             "is also the one place where a refusal can land in the broken list, so a row with "
-             "no status is worth opening by hand."),
+             "failure, a TLS failure, or a connection the host closed. Open the destination "
+             "by hand to see whether it loads for a visitor."),
         ],
     )
 

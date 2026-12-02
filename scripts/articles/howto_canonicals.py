@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from check_merges import check_row, check_section, finding_wording, sentences  # noqa: E402
 from render import render  # noqa: E402
 
 
@@ -125,6 +126,16 @@ findings for each test page, with a correct self-referencing canonical as the co
 
 <p><a class="btn" href="/download/">Download Docket</a></p>
 """
+    row = check_row("index.canonical_conflict")
+    wording = finding_wording(row, "index.canonical_conflict", "two different canonical URLs")
+    body += check_section(
+        row, "When the header and HTML disagree",
+        row["condition"]["text"],
+        row["pages"]["text"],
+        f'The finding says the affected pages declare "{wording}". '
+        + row["reports"]["text"],
+        " ".join(sentences(row, "fix")),
+    )
     return render(
         cat="how-to", slug="fix-conflicting-canonicals",
         title="Canonical tag issues: tested conflicts and fixes",
@@ -133,7 +144,7 @@ findings for each test page, with a correct self-referencing canonical as the co
         h1="How to fix conflicting canonical tags",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / conflicting canonicals',
         body=body,
-        modified="2026-11-21",  # Added the local crawl findings and fixes.
+        modified="2026-12-03",
         faq=[
             ("What happens if a page has two canonical tags?",
              "Google's documented behavior is to ignore conflicting canonical tags and "

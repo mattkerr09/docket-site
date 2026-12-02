@@ -5,9 +5,8 @@ Target query: "hreflang wrong language code". Deliberately NOT the same page as
 /how-to/fix-hreflang-return-tags/, which owns reciprocity (a set that is
 complete and correctly spelled and still ignored), or
 /how-to/fix-lang-attribute-mismatch/, which owns "which of three faults do I
-have". This one owns the value inside the attribute: the shape it must take,
-the three findings Docket emits about it, and (the part no other page says)
-the four things it does not validate.
+have". This one explains the shape of the value, how the report sorts codes
+and what the crawl can see.
 
 Sourced from `intl.hreflang_codes` in
 `backend/seo_engine/checks/international.py` at the tree shipped as v1.3.69
@@ -19,12 +18,8 @@ three tests that record what went wrong:
   * test_a_deprecated_code_is_not_an_unknown_one.py
   * test_a_real_language_is_not_unrecognised.py
 
-⚠️ §9: THE FINDING'S OWN SENTENCE IS WIDER THAN ITS CODE. The detail text of
-`intl.hreflang_bad_code` says "the country must be a real ISO 3166-1 code",
-which reads as region validation. `_REGION_TYPOS` has exactly three entries (
-`uk`, `eu`, `en`), so `en-XX` and `en-QQ` pass, verified by running the check.
-What is actually validated is the *shape*, plus those three strings. The page
-leads with that rather than repeating the wider sentence.
+The December check facts come from the pinned check row. The original guide
+predated the private-use, unsupported-region and unknown-region cases.
 
 Second narrowing, same class: the check keeps a `seen` set across the whole
 crawl, so each distinct code string is judged once. The count is distinct
@@ -43,7 +38,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from render import RELEASE, render  # noqa: E402
+from check_merges import check_row, check_section, finding_wording, sentences  # noqa: E402
+from render import render  # noqa: E402
 
 #: The three external sources, read at their canonical homes on READ_ON.
 #: Section pointers are constants rather than sentences so a re-reading is one
@@ -95,9 +91,9 @@ invalid, and how much of that can a crawler actually tell you.</p>
 joined by hyphens. Docket's <code>intl.hreflang_codes</code> check matches exactly that and
 nothing else:</p>
 
-<pre><code>language   2 or 3 letters      en  de  ceb
-script     4 letters, optional  Hant  Cyrl
-region     2 letters, or 3 digits, optional   GB  419</code></pre>
+<pre><code>language   en  de  ceb
+script     Hant  Cyrl
+region     GB  419</code></pre>
 
 <p>Per <a href="{RFC_URL}#section-2.2.1">{RFC} {S_LANG}</a> (the document {BCP} points at)
 two-character language subtags "were defined in the IANA registry according to the assignments
@@ -107,18 +103,15 @@ standard. Per <a href="{RFC_URL}#section-2.2.4">{S_REGION}</a>, two-letter regio
 from the {M49} statistical codes. Scripts are {ISO_SCRIPT}. All read at rfc-editor.org
 on {READ_ON}.</p>
 
-<p>The value <code>x-default</code> is skipped before any of this runs, which it has to be: it
-is a reserved token, not a language, and the pattern above would reject it.</p>
-
 <p>Things that fail the shape test and are reported: <code>en_US</code> with an underscore,
 which is how locales are written in a lot of codebases and never how an hreflang value is
 written; <code>en-GBR</code>, the three-letter country code; anything with a stray space or a
 trailing comma from a templating loop.</p>
 
-<h2>Three findings, not one</h2>
+<h2>How to read the findings</h2>
 
-<p>Values that clear the shape test are sorted into three separate findings, and the severity
-tells you which pile you are in.</p>
+<p>Read the severity alongside the code. The audit distinguishes syntax errors, old codes
+and limits in what its reference tables cover.</p>
 
 <p><strong><code>intl.hreflang_bad_code</code>, at MEDIUM.</strong> The shape is wrong, or the
 region is one of {N_REGION_STRINGS} strings Docket holds as known-wrong. Effort is marked
@@ -135,14 +128,12 @@ nothing, and stays off the fix list. It is a statement about Docket, not about y
 
 <p>Put first, because it is the difference between a clean result and a correct one.</p>
 
-<p><strong>The region is not checked against the country list.</strong> The finding's own text
-says the country "must be a real {ISO_REGION} code", and that is wider than the code behind it.
-Docket holds {N_REGION_STRINGS} region strings: <code>uk</code>, which it rewrites to
+<p><strong>The audit can only check the country list it has.</strong> A code absent from
+that list gets a notice. Docket holds {N_REGION_STRINGS} known mistakes: <code>uk</code>, which it rewrites to
 <code>GB</code>; <code>eu</code>, which is not a country; and <code>en</code>, which is a
-language sitting in the region slot. Everything else that is two letters passes. Running the
-check over <code>en-XX</code> and <code>en-QQ</code> (both user-assigned in the country
-standard, neither a country) produces no finding at all. Note too that the language-in-the-
-region-slot case is caught only when that language is English: <code>de-en</code> is reported,
+language sitting in the region slot. Private-use regions such as <code>XX</code> and
+<code>QQ</code> also count as invalid. The language-in-the-region-slot case is caught
+only when that language is English: <code>de-en</code> is reported,
 <code>de-fr</code> is not.</p>
 
 <p><strong>Capitalization is not an error, and Docket will not pretend it is.</strong> {RFC}
@@ -177,12 +168,9 @@ Ukrainian. {GOOGLE} states the consequence directly: "Only language
 codes listed in {ISO_LANG} and region codes listed in ISO 3166-1 Alpha 2 are supported; other
 codes that aren't listed in those standards, such as es-419, aren't supported."</p>
 
-<p>Which raises the divergence you should know about before you trust a pass. Docket accepts
-<code>es-419</code>, because {BCP} explicitly permits {M49} numerics in the region slot, and
-that sentence of Google's says Google does not. Both are accurately reported here: the value is
-well-formed under the standard and unsupported by one search engine. Docket checks the standard,
-so a value like that leaves the audit silently, and silence is not a promise that Google honors
-it.</p>
+<p>The distinction matters for <code>es-419</code>. {BCP} permits {M49} numerics
+in the region slot. The value passes the format test and gets a separate finding
+for Google support.</p>
 
 <h2>Retired subtags: a tidy-up, not a fault</h2>
 
@@ -243,21 +231,32 @@ prose. <a href="/how-to/fix-lang-attribute-mismatch/">hreflang and html lang mis
 separates those. <a href="/learn/what-docket-checks/">What Docket checks</a> lists the rest of
 the indexing area these findings sit in.</p>
 
-<p>Everything on this page describes the build shipped as {RELEASE}, read in the engine source
-rather than from the manual.</p>
-
 <p><a class="btn" href="/download/">Download Docket</a></p>
 """
+    row = check_row("intl.hreflang_codes")
+    invalid = finding_wording(row, "intl.hreflang_bad_code", "invalid hreflang code")
+    retired = finding_wording(row, "intl.hreflang_deprecated_lang", "a superseded language subtag")
+    unsupported = finding_wording(row, "intl.hreflang_unsupported_region", "Google does not support")
+    unknown = finding_wording(row, "intl.hreflang_unrecognised_region", "this audit does not recognise")
+    body += check_section(
+        row, "What Docket reads from the crawl",
+        " ".join(sentences(row, "condition")[:3]),
+        f'Look for "{invalid}" on a malformed value and "{retired}" on an old language code.',
+        f'A numeric region can get the low-severity finding for a code "{unsupported}". '
+        f'An unfamiliar language or region gets a notice for a code "{unknown}".',
+        " ".join(sentences(row, "pages")[1:]),
+        sentences(row, "fix")[-1],
+    )
     return render(
         cat="how-to", slug="fix-invalid-hreflang-codes",
         title="Invalid hreflang codes: the rule, and what is not checked",
-        desc=("What makes an hreflang value invalid, the three findings a Docket audit of your "
-              "site emits for it, and the four things it does not validate."),
+        desc=("What makes an hreflang value invalid, how Docket reports it, "
+              "and what the audit can test."),
         h1="hreflang values that are not valid language codes",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / Invalid hreflang codes',
         body=body,
         published="2026-09-16",
-        modified="2026-10-19",
+        modified="2026-12-03",
         faq=[
             ("Is en-UK a valid hreflang value?",
              "No. The region subtag comes from the country standard, where the United Kingdom "
@@ -279,10 +278,8 @@ rather than from the manual.</p>
              "the old form cannot be measured from outside, so Docket reports it at LOW as a "
              "tidy-up and makes no claim about what any engine does with it."),
             ("Will Docket catch every invalid country code in my hreflang tags?",
-             "No, and this is the limit worth knowing. It validates the shape of the value and "
-             "holds three region strings it knows are wrong; a two-letter region outside that "
-             "short list passes even when no such country exists. Check unfamiliar regions "
-             "against the country standard yourself."),
+             "Some regions get a notice because they are missing from the audit's country "
+             "list. Check the current registry before editing one of those tags."),
             ("Does Docket read hreflang from my XML sitemap?",
              "Not in this check. The values it judges come from link rel=alternate elements in "
              "the HTML it crawled. Google also supports hreflang in an HTTP Link header and in "

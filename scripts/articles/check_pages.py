@@ -875,7 +875,7 @@ Inspect the page's alternate-language group. Add the current page under its corr
 intl.hreflang_targets
 Do your language links point to usable pages?
 It checks measured hreflang targets for errors, redirects and noindex directives.
-Targets are matched to saved pages using the exact address and trailing-slash alternatives. Unmeasured targets are skipped. Refused responses and zero-status failures are reported as unchecked rather than dead. Other responses with HTTP status 400 or above, addresses known to redirect away and pages carrying noindex can enter the unusable-target finding. The code uses saved redirect history to recognize an alternate address that was not the final page. For example, a measured HTTP status 400 can enter the unusable-target finding after refusal handling.
+Targets are matched to saved pages using the exact address and trailing-slash alternatives. Unmeasured targets are skipped. The check skips refused responses and reports zero-status failures as unchecked. Other responses with HTTP status 400 or above, addresses known to redirect away and pages carrying noindex can enter the unusable-target finding. The code uses saved redirect history to recognize an alternate address that was not the final page. For example, a measured HTTP status 400 can enter the unusable-target finding after refusal handling.
 Successful pages supply the alternate-language links. The wider crawl supplies responses for their destinations. An unmeasured destination stays unknown and needs a separate review.
 Unusable targets are medium severity and unchecked targets notices. The distinction prevents a blocked request or failed fetch from being presented as certain proof that a translation no longer exists.
 A correctly written alternate link can still name an address that does not serve an indexable page. Checking the measured destination adds details beyond code spelling and reciprocal tags.
@@ -1731,7 +1731,7 @@ How serious is a missing hreflang self-reference?|The result receives medium sev
 
 intl.hreflang_targets
 Can an alternate-language target returning an error be unusable?|Yes. After refusals are handled, HTTP status 400 or higher can qualify. Redirects and noindex targets have their own qualifying cases.|condition|HTTP status 400
-Are refused translation requests reported as dead hreflang targets?|No. Refused responses are unchecked. They receive notices because the saved request cannot establish that the translation is gone.|condition|Refused responses
+Are refused translation requests reported as dead hreflang targets?|No. The test skips refused responses. A refusal cannot establish that the translation is gone.|condition|refused responses
 Does the hreflang-target check judge translations it never measured?|No. Unmeasured targets are skipped. Inspect those destinations separately when the crawl did not save a usable result.|condition|Unmeasured targets are skipped
 """)
 
@@ -2002,6 +2002,16 @@ INTENT_POINTERS = {
                      '<a href="/learn/javascript-rendering/">Read how JavaScript rendering works</a>.</p>'),
 }
 
+# Keep the existing reader-facing link label when the destination is retitled.
+GUIDE_LINK_LABELS = {"/how-to/redirect-http-to-https/": "How to redirect http:// to https://"}
+
+# The catalogue title must match the engine registration. Only the site's
+# display label uses US spelling.
+HUB_TITLES = {
+    "Typography and colour consistency": "Typography and color consistency",
+    "Image optimisation": "Image optimization",
+}
+
 
 def body(row: dict) -> str:
     e = escape
@@ -2012,7 +2022,8 @@ def body(row: dict) -> str:
                   'These are area totals. '
                   '<a href="/learn/audit-tool-accuracy/">Read the field-audit method</a>.</p>')
     source = row["source"]
-    related = (f'<p><a href="{e(row["guide"])}">{e(row["guide_title"])}</a></p>'
+    guide_label = GUIDE_LINK_LABELS.get(row["guide"], row["guide_title"])
+    related = (f'<p><a href="{e(row["guide"])}">{e(guide_label)}</a></p>'
                if row["guide"] else "")
     return (f'<p class="lede">{e(row["answer"])}</p>'
             + INTENT_POINTERS.get(row["id"], "") +
@@ -2150,18 +2161,19 @@ def _check_description(answer: str) -> str:
     return answer if len(answer) >= _DESC_FLOOR else answer + _DESC_TAIL
 
 
-def check_page(row: dict) -> Path:
+def check_page(row: dict, *, noindex_only: bool = False) -> Path:
     return render(
         cat="checks", slug=row["slug"], title=row["question"], h1=row["question"],
         desc=_check_description(row["answer"]),
         crumb='<a href="/">Check Engine</a> / <a href="/checks/">Checks</a> / Reference',
         body=body(row), closer=next_step("check-" + row["slug"]),
         faq=faq(row), published="2026-11-11",
-        noindex_only=f'/checks/{row["slug"]}/' in noindex_list.paths(),
+        noindex_only=noindex_only or f'/checks/{row["slug"]}/' in noindex_list.paths(),
     )
 
 
-def index_page(rows: list[dict]) -> Path:
+def index_page(rows: list[dict], redirects: dict[str, str] | None = None) -> Path:
+    redirects = redirects or {}
     grouped = defaultdict(list)
     for row in rows:
         grouped[row["lane_label"]].append(row)
@@ -2169,8 +2181,10 @@ def index_page(rows: list[dict]) -> Path:
     for label, items in grouped.items():
         links = []
         for row in items:
-            href = row["owner"] or f'/checks/{row["slug"]}/'
-            links.append(f'<li><a href="{escape(href)}">{escape(row["title"])}</a>: '
+            path = f'/checks/{row["slug"]}/'
+            href = redirects.get(path, row["owner"] or path)
+            title = HUB_TITLES.get(row["title"], row["title"])
+            links.append(f'<li><a href="{escape(href)}">{escape(title)}</a>: '
                          f'{escape(row["answer"])}</li>')
         sections.append(f'<h2>{escape(label)}</h2><ul>{"".join(links)}</ul>')
     intro = ('<p class="lede">Find what each Check Engine test reads, what it reports '
@@ -2190,9 +2204,16 @@ def index_page(rows: list[dict]) -> Path:
     )
 
 
-def build_all() -> list[Path]:
+def build_all(*, redirects: dict[str, str] | None = None,
+              noindex_paths: frozenset[str] = frozenset()) -> list[Path]:
     rows = F.check_pages()["rows"]
-    return [index_page(rows)] + [check_page(row) for row in rows if row["publish"]]
+    redirects = redirects or {}
+    pages = [index_page(rows, redirects)]
+    for row in rows:
+        path = f'/checks/{row["slug"]}/'
+        if row["publish"] and path not in redirects:
+            pages.append(check_page(row, noindex_only=path in noindex_paths))
+    return pages
 
 
 def report(site: Path | None = None) -> None:

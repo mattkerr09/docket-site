@@ -80,7 +80,7 @@ def numbers_without_units(text: str) -> list[str]:
             r"labels?|images?|resources?|ampersands?|hosts?|units?|share|days?|"
             r"samples?|headings?|times)\b")
     modifiers = (r"(?:indexable|successful|readable|usable|meaningful|shared|target|"
-                 r"distinct|phrase|inward|recognised|profile|HTML|text|half-width|"
+                 r"distinct|phrase|inward|recognized|profile|HTML|text|half-width|"
                  r"character|RGB|distance|opacity|nested|child|top|titled|local|"
                  r"outgoing|incoming|observed|internal|external|total|different|"
                  r"phone|address|counted|empty|remaining|detected|blocking|positive|"
@@ -173,12 +173,12 @@ class CheckPageTests(unittest.TestCase):
                     self.assertIn(question["name"], checks.visible(raw))
                     self.assertIn(question["acceptedAnswer"]["text"], checks.visible(raw))
                     self.assertTrue(question["acceptedAnswer"]["text"].strip())
-                    body = raw.split('<section class="faq">', 1)[0]
+                    body = raw.split('<section class="faq" id="faq">', 1)[0]
                     repeated = six_word_sequences(checks.visible(body)) & six_word_sequences(
                         question["acceptedAnswer"]["text"])
                     self.assertFalse(repeated, (slug, repeated))
                 self.assertEqual(raw.count('id="try"'), 1)
-                self.assertLess(raw.index('<section class="faq">'), raw.index('id="try"'))
+                self.assertLess(raw.index('<section class="faq" id="faq">'), raw.index('id="try"'))
                 self.assertLess(raw.index('<h2>Method note</h2>'), raw.index('id="try"'))
                 self.assertLess(len(re.search(r'<title>(.*?)</title>', raw, re.S)[1]), 60)
                 self.assertLessEqual(len(self.rows[slug]["answer"]), 165)
@@ -291,7 +291,9 @@ class CheckPageTests(unittest.TestCase):
                 link = re.search(r'<a href="' + re.escape(row["guide"]) + r'">(.*?)</a>',
                                  checks.body(row), re.S)
                 self.assertIsNotNone(link)
-                self.assertEqual(checks.visible(link[1]), title)
+                label = ("How to redirect http:// to https://"
+                         if row["guide"] == "/how-to/redirect-http-to-https/" else title)
+                self.assertEqual(checks.visible(link[1]), label)
             else:
                 self.assertEqual(row["guide_title"], "")
                 self.assertNotIn('href=""', checks.body(row))

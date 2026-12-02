@@ -1,0 +1,56 @@
+[
+  {
+    "check_path": "/checks/content-thin/",
+    "guide_path": "/how-to/fix-thin-content-pages/",
+    "outcome": "redirect",
+    "reason": "The thin-content guide explains the word limits and how the audit treats archives, hubs and utility pages."
+  },
+  {
+    "check_path": "/checks/index-canonical-conflict/",
+    "guide_path": "/how-to/fix-conflicting-canonicals/",
+    "outcome": "redirect",
+    "reason": "The canonical guide covers the header and HTML comparison alongside the other canonical problems."
+  },
+  {
+    "check_path": "/checks/index-noindex/",
+    "guide_path": "/how-to/check-a-page-for-noindex/",
+    "outcome": "redirect",
+    "reason": "The noindex guide pairs the crawl findings with instructions for checking the reported pages."
+  },
+  {
+    "check_path": "/checks/intl-hreflang-codes/",
+    "guide_path": "/how-to/fix-invalid-hreflang-codes/",
+    "outcome": "redirect",
+    "reason": "The code guide explains the crawl sample and how to read each code finding."
+  },
+  {
+    "check_path": "/checks/intl-hreflang-return/",
+    "guide_path": "/how-to/fix-hreflang-return-tags/",
+    "outcome": "redirect",
+    "reason": "The return-tag guide covers which pairs the audit can compare and shows the finding in a real crawl."
+  },
+  {
+    "check_path": "/checks/intl-hreflang-targets/",
+    "guide_path": "/how-to/hreflang-targets-that-look-dead/",
+    "outcome": "redirect",
+    "reason": "The target guide covers which responses the crawl checks and what each finding means."
+  },
+  {
+    "check_path": "/checks/links-broken-external/",
+    "guide_path": "/how-to/fix-broken-outbound-links/",
+    "outcome": "redirect",
+    "reason": "The outbound-link guide covers the sample and all four ways the report groups these links."
+  },
+  {
+    "check_path": "/checks/schema-invalid/",
+    "guide_path": "/how-to/fix-structured-data-errors/",
+    "outcome": "redirect",
+    "reason": "The structured-data guide covers the parser, wrapper and template findings together."
+  },
+  {
+    "check_path": "/checks/schema-mismatch/",
+    "guide_path": "/how-to/fix-structured-data-that-does-not-match-the-page/",
+    "outcome": "redirect",
+    "reason": "The mismatch guide explains how the audit checks ratings and when it leaves the result open."
+  }
+]

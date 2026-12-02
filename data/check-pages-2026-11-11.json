@@ -191,7 +191,7 @@
           },
           {
             "name": "_ATTRIBUTABLE",
-            "expression": "re.compile('\\\\b(?:since|established|founded|licen[cs]ed|certified|insured|guarantee|warranty|years of experience|open \\\\d|available 24|we (?:measured|surveyed|tested|analyzed|analyzed|counted|sampled|read)|our (?:research|data|study|survey|testing|analysis|sample|measurement)|according to|n\\\\s*=\\\\s*\\\\d+|sample of \\\\d+|median|average of|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\\\s+\\\\d{4}|v\\\\d+\\\\.\\\\d+|version \\\\d)\\\\b', re.I)",
+            "expression": "re.compile('\\\\b(?:since|established|founded|licen[cs]ed|certified|insured|guarantee|warranty|years of experience|open \\\\d|available 24|we (?:measured|surveyed|tested|analysed|analyzed|counted|sampled|read)|our (?:research|data|study|survey|testing|analysis|sample|measurement)|according to|n\\\\s*=\\\\s*\\\\d+|sample of \\\\d+|median|average of|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\\\s+\\\\d{4}|v\\\\d+\\\\.\\\\d+|version \\\\d)\\\\b', re.I)",
             "value": null,
             "source": {
               "file": "backend/seo_engine/checks/ai_visibility.py",
@@ -213,7 +213,7 @@
             }
           },
           {
-            "expression": "\\b(?:since|established|founded|licen[cs]ed|certified|insured|guarantee|warranty|years of experience|open \\d|available 24|we (?:measured|surveyed|tested|analyzed|analyzed|counted|sampled|read)|our (?:research|data|study|survey|testing|analysis|sample|measurement)|according to|n\\s*=\\s*\\d+|sample of \\d+|median|average of|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{4}|v\\d+\\.\\d+|version \\d)\\b",
+            "expression": "\\b(?:since|established|founded|licen[cs]ed|certified|insured|guarantee|warranty|years of experience|open \\d|available 24|we (?:measured|surveyed|tested|analysed|analyzed|counted|sampled|read)|our (?:research|data|study|survey|testing|analysis|sample|measurement)|according to|n\\s*=\\s*\\d+|sample of \\d+|median|average of|(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{4}|v\\d+\\.\\d+|version \\d)\\b",
             "source": {
               "file": "backend/seo_engine/checks/ai_visibility.py",
               "function": "<module>",
@@ -230,7 +230,7 @@
             "severity": "Severity.MEDIUM",
             "title": "'Content lacks the specifics AI engines quote'",
             "detail": "f'Only {specific} of {len(substantial)} substantial pages contain concrete, verifiable detail (prices, dates, credentials, measurable claims). Answer engines preferentially cite specifics because they are attributable; generic marketing adjectives give them nothing to repeat.'",
-            "fix": "'Replace vague claims with facts: real price ranges, the year you started, license numbers, service-area names, response times, warranty terms.'",
+            "fix": "'Replace vague claims with facts: real price ranges, the year you started, licence numbers, service-area names, response times, warranty terms.'",
             "urls": "ctx.urls_of(vague)",
             "count": "len(vague)",
             "source": {
@@ -249,10 +249,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -782,10 +780,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -1326,10 +1322,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -2174,10 +2168,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -2344,7 +2336,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.0034188,
+      "ownership_jaccard": 0.00340716,
       "publish": true
     },
     {
@@ -2644,8 +2636,8 @@
           {
             "check_id": "'ai.weak_sameas'",
             "severity": "Severity.LOW",
-            "title": "f'Only {len(matched)} recognized profile{plural_s(len(matched))} in sameAs' if matched else 'sameAs names no profile on a site this audit recognizes'",
-            "detail": "f\"More corroborating profiles make the entity easier for a model to resolve confidently. Currently linked: {', '.join(sorted(matched)) or 'none recognized'}.\"",
+            "title": "f'Only {len(matched)} recognised profile{plural_s(len(matched))} in sameAs' if matched else 'sameAs names no profile on a site this audit recognises'",
+            "detail": "f\"More corroborating profiles make the entity easier for a model to resolve confidently. Currently linked: {', '.join(sorted(matched)) or 'none recognised'}.\"",
             "fix": "'Add the remaining official profiles. LinkedIn and Google Business Profile carry the most weight for local businesses.'",
             "urls": "[ctx.homepage.url if ctx.homepage else ctx.site.origin]",
             "source": {
@@ -2664,10 +2656,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -3053,7 +3043,7 @@
             "requires_full_crawl": "True",
             "severity": "Severity.MEDIUM",
             "title": "'Content is not structured as answers to questions'",
-            "detail": "f'Only {question_pages} of {len(substantial)} substantial pages use question-form headings. AI answer engines assemble responses by lifting self-contained passages; a page organized around questions gives them an obvious passage to lift, and a page of undifferentiated prose does not.'",
+            "detail": "f'Only {question_pages} of {len(substantial)} substantial pages use question-form headings. AI answer engines assemble responses by lifting self-contained passages; a page organised around questions gives them an obvious passage to lift, and a page of undifferentiated prose does not.'",
             "fix": "'Add H2s phrased exactly as customers ask them, and answer each in the first two sentences underneath before elaborating. Keep the answer complete on its own. The model will quote the paragraph, not the page.'",
             "urls": "ctx.urls_of(missing)",
             "count": "len(missing)",
@@ -3073,10 +3063,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -3571,10 +3559,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -3696,7 +3682,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.0011396,
+      "ownership_jaccard": 0.00125,
       "publish": true
     },
     {
@@ -3917,10 +3903,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -4239,10 +4223,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -4364,7 +4346,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00179641,
+      "ownership_jaccard": 0.00178359,
       "publish": true
     },
     {
@@ -4472,10 +4454,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -4958,10 +4938,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -7309,7 +7287,7 @@
             "severity": "Severity.MEDIUM",
             "title": "f'Your brand name appears {len(distinct)} different ways'",
             "detail": "\"Software learns your company name from your title tags, your Organization schema, your og:site_name and your logo's alt text. These disagree, so a knowledge panel, a shared link preview and an AI assistant's citation can each show a different name. Found: \" + '; '.join(examples) + '.'",
-            "fix": "'Pick the exact string you want to be known by (including capitalization and whether the legal suffix is part of it) and use it verbatim in the Organization schema `name`, the og:site_name and the suffix of every title tag. The logo link may keep a navigational word: `aria-label=\"Acme home\"` tells a screen-reader user where the link goes, and is not a second brand name.'",
+            "fix": "'Pick the exact string you want to be known by (including capitalisation and whether the legal suffix is part of it) and use it verbatim in the Organization schema `name`, the og:site_name and the suffix of every title tag. The logo link may keep a navigational word: `aria-label=\"Acme home\"` tells a screen-reader user where the link goes, and is not a second brand name.'",
             "evidence": "{'variants': [{'name': n, 'seen': variants[n], 'sources': sources[n][:3]} for n in distinct[:6]]}",
             "count": "len(distinct)",
             "requires_full_crawl": "False",
@@ -7329,10 +7307,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -7854,7 +7830,7 @@
             "check_id": "'brand.positioning'",
             "severity": "Severity.MEDIUM",
             "title": "'No consistent message across your pages'",
-            "detail": "f'Across {len(pages)} pages with meta descriptions, almost no vocabulary is shared: beyond your own name, hardly a word appears on even half of them. That is the signature of pages written one at a time with no agreed answer to what the company does. A visitor landing on any two of them meets two different businesses, and a language model summarizing your site has nothing consistent to say.'",
+            "detail": "f'Across {len(pages)} pages with meta descriptions, almost no vocabulary is shared: beyond your own name, hardly a word appears on even half of them. That is the signature of pages written one at a time with no agreed answer to what the company does. A visitor landing on any two of them meets two different businesses, and a language model summarising your site has nothing consistent to say.'",
             "fix": "'Write one sentence naming what you do and who for, then make sure the words in it appear in the description of every significant page. This is not keyword stuffing. It is having a position.'",
             "evidence": "{'descriptions': [p.meta_description[:110] for p in pages[:4]]}",
             "urls": "ctx.urls_of(pages[:4])",
@@ -7876,10 +7852,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -8362,7 +8336,7 @@
             "check_id": "'brand.social_consistency'",
             "severity": "Severity.LOW if declared_anywhere else Severity.MEDIUM",
             "title": "f'{len(missing)} social profile{plural_s(len(missing))} you link to {is_are(len(missing))} missing from your schema' if declared_anywhere else f'You link to {len(missing)} social profile{plural_s(len(missing))} but declare none in schema'",
-            "detail": "'The `sameAs` property in your Organization schema is how Google and AI assistants confirm that this website and those accounts are the same organization. It is one of the strongest entity signals available and it is free. You are already linking these profiles. They are simply not declared.'",
+            "detail": "'The `sameAs` property in your Organization schema is how Google and AI assistants confirm that this website and those accounts are the same organisation. It is one of the strongest entity signals available and it is free. You are already linking these profiles. They are simply not declared.'",
             "fix": "'Add every official profile URL to the `sameAs` array of your Organization schema on the homepage: \"sameAs\": [' + ', '.join((f'\"{by_platform[p]}\"' for p in missing)) + '].'",
             "evidence": "{'undeclared': [by_platform[p] for p in missing[:6]], 'declared': sorted(declared)[:6], 'declared_by_script': sorted(scripted)[:6]}",
             "count": "len(missing)",
@@ -8399,10 +8373,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -8540,7 +8512,7 @@
       "id": "brand.visual_consistency",
       "lane": "brand",
       "lane_label": "Brand consistency",
-      "title": "Typography and color consistency",
+      "title": "Typography and colour consistency",
       "slug": "brand-visual-consistency",
       "source": {
         "file": "backend/seo_engine/checks/brand.py",
@@ -9742,9 +9714,9 @@
           {
             "check_id": "'brand.colour_drift'",
             "severity": "Severity.LOW",
-            "title": "f'{len(clusters)} group{plural_s(len(clusters))} of near-identical colors in your CSS'",
-            "detail": "'These are colors close enough that no visitor could tell them apart, defined separately. That is what brand drift looks like in a stylesheet: a value gets copied and nudged rather than referenced, and a year later the brand blue has four spellings. Palette size is not the problem. A design system legitimately defines hundreds of values. Two of them being the same color is.'",
-            "fix": "'Check whether each value in a group is doing a different job. If they are steps in an elevation or shade ramp (a surface and the surface above it) or the same color tuned for a different theme, such as dark mode or high contrast, that is deliberate and there is nothing to fix; this audit cannot tell that apart from the same color written twice. If they are two spellings of one color, keep the one already referenced most often and point the others at it, so the next change moves all of them together.'",
+            "title": "f'{len(clusters)} group{plural_s(len(clusters))} of near-identical colours in your CSS'",
+            "detail": "'These are colours close enough that no visitor could tell them apart, defined separately. That is what brand drift looks like in a stylesheet: a value gets copied and nudged rather than referenced, and a year later the brand blue has four spellings. Palette size is not the problem. A design system legitimately defines hundreds of values. Two of them being the same colour is.'",
+            "fix": "'Check whether each value in a group is doing a different job. If they are steps in an elevation or shade ramp (a surface and the surface above it) or the same colour tuned for a different theme, such as dark mode or high contrast, that is deliberate and there is nothing to fix; this audit cannot tell that apart from the same colour written twice. If they are two spellings of one colour, keep the one already referenced most often and point the others at it, so the next change moves all of them together.'",
             "evidence": "{'groups': [{'colours': g} for g in clusters[:12]]}",
             "count": "len(clusters)",
             "requires_full_crawl": "False",
@@ -9758,8 +9730,8 @@
           {
             "check_id": "'brand.visual_unreadable'",
             "severity": "Severity.NOTICE",
-            "title": "'Typeface and color counts were not measured on this site'",
-            "detail": "f'This audit counts typefaces and brand colors from the CSS a page ships, and across all {pages} pages checked it found none it could read. {why} Nothing here is wrong with your site. This says what this audit could not see, so that a silent check is not mistaken for a clean one.'",
+            "title": "'Typeface and colour counts were not measured on this site'",
+            "detail": "f'This audit counts typefaces and brand colours from the CSS a page ships, and across all {pages} pages checked it found none it could read. {why} Nothing here is wrong with your site. This says what this audit could not see, so that a silent check is not mistaken for a clean one.'",
             "fix": "'Nothing to do. If you want the typeface count and your styles live on a separate asset domain, your own design system or browser dev tools will give you a better answer than a crawler would.'",
             "urls": "[]",
             "count": "pages",
@@ -9780,10 +9752,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -10362,10 +10332,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -10788,7 +10756,7 @@
             "severity": "Severity.MEDIUM",
             "title": "f\"{len(hits)} page{plural_s(len(hits))} {verb('read', len(hits))} as generic AI-generated copy\"",
             "detail": "f'''Multiple stock phrases that mark unedited LLM output. Google's helpful-content systems target exactly this, and readers pattern-match it instantly. Example: \"{hits[0][1][0]}\" on {hits[0][0].url}'''",
-            "fix": "\"Rewrite in the business's own voice with specifics only you have: real prices, real timelines, named neighborhoods, actual customer situations.\"",
+            "fix": "\"Rewrite in the business's own voice with specifics only you have: real prices, real timelines, named neighbourhoods, actual customer situations.\"",
             "urls": "[p.url for (p, _) in hits][:25]",
             "count": "len(hits)",
             "source": {
@@ -10807,10 +10775,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -13790,10 +13756,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -14303,10 +14267,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -14428,7 +14390,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00113766,
+      "ownership_jaccard": 0.00124766,
       "publish": true
     },
     {
@@ -14839,10 +14801,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -15163,10 +15123,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -16015,10 +15973,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -16140,7 +16096,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00059773,
+      "ownership_jaccard": 0.0021254,
       "publish": true
     },
     {
@@ -16236,10 +16192,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -16361,7 +16315,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00061538,
+      "ownership_jaccard": 0.00108932,
       "publish": true
     },
     {
@@ -17943,10 +17897,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -18402,10 +18354,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -18527,7 +18477,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00115075,
+      "ownership_jaccard": 0.00126342,
       "publish": true
     },
     {
@@ -19487,10 +19437,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -19639,7 +19587,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00150716,
+      "ownership_jaccard": 0.02918919,
       "publish": true
     },
     {
@@ -19907,10 +19855,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -20041,7 +19987,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.0011422,
+      "ownership_jaccard": 0.00125313,
       "publish": true
     },
     {
@@ -20274,10 +20220,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -20951,10 +20895,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -21085,7 +21027,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.0020562,
+      "ownership_jaccard": 0.00204918,
       "publish": true
     },
     {
@@ -21251,10 +21193,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -21879,10 +21819,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -22228,10 +22166,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -22362,7 +22298,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00203666,
+      "ownership_jaccard": 0.00202977,
       "publish": true
     },
     {
@@ -22495,10 +22431,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -22620,7 +22554,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.0,
+      "ownership_jaccard": 0.00081367,
       "publish": true
     },
     {
@@ -22800,10 +22734,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -23748,10 +23680,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -24182,10 +24112,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -25402,10 +25330,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -25847,10 +25773,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -25981,7 +25905,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.0011554,
+      "ownership_jaccard": 0.00139179,
       "publish": true
     },
     {
@@ -26954,7 +26878,7 @@
             "check_id": "'index.canonical_conflict'",
             "severity": "Severity.HIGH",
             "title": "f\"{len(conflicting)} page{plural_s(len(conflicting))} {verb('declare', len(conflicting))} more than one canonical URL\"",
-            "detail": "'Each of these pages carries two or more rel=canonical tags naming different URLs, so the page contradicts itself about where it really lives. This audit does not guess which one a search engine honors. The point is that the declaration cannot do what either tag intends. The usual cause is a template that adds a self-canonical on top of one a plugin or syndication partner already set.'",
+            "detail": "'Each of these pages carries two or more rel=canonical tags naming different URLs, so the page contradicts itself about where it really lives. This audit does not guess which one a search engine honours. The point is that the declaration cannot do what either tag intends. The usual cause is a template that adds a self-canonical on top of one a plugin or syndication partner already set.'",
             "fix": "\"Leave exactly one rel=canonical per page. If this is syndicated content, note that Google does not recommend the canonical element for avoiding duplication by syndication partners (see the reference), so blocking indexing on the partner's copy is usually the better arrangement.\"",
             "urls": "ctx.urls_of(conflicting)",
             "count": "len(conflicting)",
@@ -27049,10 +26973,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -27228,7 +27150,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00156128,
+      "ownership_jaccard": 0.00135593,
       "publish": true
     },
     {
@@ -27407,10 +27329,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -27532,7 +27452,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00163265,
+      "ownership_jaccard": 0.09309896,
       "publish": true
     },
     {
@@ -27787,10 +27707,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -27939,7 +27857,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00113443,
+      "ownership_jaccard": 0.00136147,
       "publish": true
     },
     {
@@ -28726,10 +28644,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -29077,10 +28993,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -29632,10 +29546,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -29766,7 +29678,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00483871,
+      "ownership_jaccard": 0.13908314,
       "publish": true
     },
     {
@@ -30126,10 +30038,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -30269,7 +30179,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00136129,
+      "ownership_jaccard": 0.00139082,
       "publish": true
     },
     {
@@ -30608,7 +30518,7 @@
             "check_id": "'index.crawl_delay_skipped'",
             "severity": "Severity.NOTICE",
             "title": "'This audit did not wait the Crawl-delay your robots.txt asks for'",
-            "detail": "f'robots.txt asks crawlers that honor it to wait {site.robots_crawl_delay:g} seconds between requests. You chose to skip that wait for your own site, so this audit read it at its normal pace; every Disallow rule was still followed. Google does not read Crawl-delay at all, so this says nothing about how Google crawls the site.'",
+            "detail": "f'robots.txt asks crawlers that honour it to wait {site.robots_crawl_delay:g} seconds between requests. You chose to skip that wait for your own site, so this audit read it at its normal pace; every Disallow rule was still followed. Google does not read Crawl-delay at all, so this says nothing about how Google crawls the site.'",
             "fix": "'Nothing to do. Leave the option off when auditing a site that is not yours.'",
             "urls": "[site.robots_url]",
             "source": {
@@ -30641,10 +30551,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -30802,7 +30710,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00112867,
+      "ownership_jaccard": 0.00135318,
       "publish": true
     },
     {
@@ -31944,10 +31852,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -32150,7 +32056,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00123305,
+      "ownership_jaccard": 0.0013541,
       "publish": true
     },
     {
@@ -32227,10 +32133,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -32352,7 +32256,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00115741,
+      "ownership_jaccard": 0.0013947,
       "publish": true
     },
     {
@@ -32517,10 +32421,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -32642,7 +32544,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00112803,
+      "ownership_jaccard": 0.00135227,
       "publish": true
     },
     {
@@ -33070,10 +32972,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -33308,10 +33208,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -34281,7 +34179,7 @@
             "check_id": "'intl.hreflang_bad_code'",
             "severity": "Severity.MEDIUM",
             "title": "f'{len(bad)} invalid hreflang code{plural_s(len(bad))}'",
-            "detail": "f'''An hreflang value is a language, optionally a script, optionally a country. A value a search engine cannot resolve is silently dropped: the tag is simply ignored, with no error anywhere to tell you. Example: hreflang=\"{code}\": {reason}. The most common instance of this is 'en-uk': the United Kingdom's country code is GB, so 'en-uk' does nothing at all. Capitalization is not one of these problems: 'af-za' and 'af-ZA' are the same tag, and this audit does not report either.'''",
+            "detail": "f'''An hreflang value is a language, optionally a script, optionally a country. A value a search engine cannot resolve is silently dropped: the tag is simply ignored, with no error anywhere to tell you. Example: hreflang=\"{code}\": {reason}. The most common instance of this is 'en-uk': the United Kingdom's country code is GB, so 'en-uk' does nothing at all. Capitalisation is not one of these problems: 'af-za' and 'af-ZA' are the same tag, and this audit does not report either.'''",
             "fix": "'Correct the codes to valid language-country pairs, and use x-default for the fallback version.'",
             "urls": "[u for (u, _, _) in bad][:25]",
             "count": "len(bad)",
@@ -34297,7 +34195,7 @@
             "check_id": "'intl.hreflang_deprecated_lang'",
             "severity": "Severity.LOW",
             "title": "f\"{len(codes)} hreflang code{plural_s(len(codes))} use{('' if len(codes) > 1 else 's')} a superseded language subtag\"",
-            "detail": "\"These are well-formed and name a real language by an old code. IANA's language subtag registry marks them deprecated and gives the value to use instead: \" + '; '.join((f\"'{l}' is the old code for {name}, now '{pref}'\" for (l, pref, name) in pairs[:4])) + f'. Example here: hreflang=\"{first[1]}\". Whether a given search engine still honors the old form is not something this audit can test from outside, so this is a tidy-up rather than a fault, but the registry is unambiguous about which one is current.'",
+            "detail": "\"These are well-formed and name a real language by an old code. IANA's language subtag registry marks them deprecated and gives the value to use instead: \" + '; '.join((f\"'{l}' is the old code for {name}, now '{pref}'\" for (l, pref, name) in pairs[:4])) + f'. Example here: hreflang=\"{first[1]}\". Whether a given search engine still honours the old form is not something this audit can test from outside, so this is a tidy-up rather than a fault, but the registry is unambiguous about which one is current.'",
             "fix": "'Replace the language subtag with the current one, keeping the region and the URL exactly as they are: ' + ', '.join((f'{l}- becomes {pref}-' for (l, pref, _n) in pairs[:4])) + '. Update the return tags on the target pages in the same change, or the pair stops matching.'",
             "urls": "[u for (u, _c, _l, _p, _n) in superseded][:25]",
             "count": "len(codes)",
@@ -34313,7 +34211,7 @@
             "check_id": "'intl.hreflang_unsupported_region'",
             "severity": "Severity.LOW",
             "title": "f'{len(regions)} hreflang region code{plural_s(len(regions))} Google does not support'",
-            "detail": "f\"These tags are correct. BCP 47 allows a UN M.49 numeric area code where a country code would go, so {', '.join(regions[:8])}{('…' if len(regions) > 8 else '')} {('are' if len(regions) > 1 else 'is')} well-formed there, and other consumers may honor {('them' if len(regions) > 1 else 'it')}, as written here, in {examples[0]}{(f' and {len(examples) - 1} other tag' if len(examples) > 1 else '')}{(plural_s(len(examples) - 1) if len(examples) > 2 else '')}. Google is not one of them. Its hreflang documentation says only ISO 639-1 languages and ISO 3166-1 alpha-2 regions are supported, and names es-419 as an example of a code that is not. Google discards the annotation, so the alternate it points at goes unlinked, which is worth knowing, because a numeric area code is something you only write on purpose.\"",
+            "detail": "f\"These tags are correct. BCP 47 allows a UN M.49 numeric area code where a country code would go, so {', '.join(regions[:8])}{('…' if len(regions) > 8 else '')} {('are' if len(regions) > 1 else 'is')} well-formed there, and other consumers may honour {('them' if len(regions) > 1 else 'it')}, as written here, in {examples[0]}{(f' and {len(examples) - 1} other tag' if len(examples) > 1 else '')}{(plural_s(len(examples) - 1) if len(examples) > 2 else '')}. Google is not one of them. Its hreflang documentation says only ISO 639-1 languages and ISO 3166-1 alpha-2 regions are supported, and names es-419 as an example of a code that is not. Google discards the annotation, so the alternate it points at goes unlinked, which is worth knowing, because a numeric area code is something you only write on purpose.\"",
             "fix": "'If the audience really is a multi-country region, there is no single tag for it: name the countries you care about, one hreflang each, all pointing at the same page: es-MX, es-AR, es-CO. Keep x-default for everyone else. If only the language matters, drop the region and use the bare language tag.'",
             "urls": "[u for (u, _c, _r) in unsupported_region][:25]",
             "count": "len(regions)",
@@ -34328,8 +34226,8 @@
           {
             "check_id": "'intl.hreflang_unrecognised_region'",
             "severity": "Severity.NOTICE",
-            "title": "f'{len(regions)} hreflang region code{plural_s(len(regions))} this audit does not recognize'",
-            "detail": "f\"These are well-formed, and the language part is fine. It is the country part this audit cannot place. This audit checks regions against IANA's language subtag registry, which is the ISO 3166-1 country codes plus the UN M.49 numeric areas that BCP 47 allows. Not recognized here: {', '.join(examples[:8])}{('…' if len(examples) > 8 else '')}. A code that is not in the registry is almost always a typo, and a search engine will drop the tag, but this audit's copy of the registry has a date and ISO 3166-1 does occasionally assign a new code, so this is reported as something to look at rather than as a fault, and it does not affect your score.\"",
+            "title": "f'{len(regions)} hreflang region code{plural_s(len(regions))} this audit does not recognise'",
+            "detail": "f\"These are well-formed, and the language part is fine. It is the country part this audit cannot place. This audit checks regions against IANA's language subtag registry, which is the ISO 3166-1 country codes plus the UN M.49 numeric areas that BCP 47 allows. Not recognised here: {', '.join(examples[:8])}{('…' if len(examples) > 8 else '')}. A code that is not in the registry is almost always a typo, and a search engine will drop the tag, but this audit's copy of the registry has a date and ISO 3166-1 does occasionally assign a new code, so this is reported as something to look at rather than as a fault, and it does not affect your score.\"",
             "fix": "\"Check each region against the ISO 3166-1 alpha-2 list. If the code is correct and simply newer than this audit's table, nothing needs changing; if it is a typo, correct it on this page and in the return tag on the page it points at, or the pair stops matching.\"",
             "urls": "[u for (u, _c, _r) in unknown_region][:25]",
             "count": "len(regions)",
@@ -34344,9 +34242,9 @@
           {
             "check_id": "'intl.hreflang_unrecognised_lang'",
             "severity": "Severity.NOTICE",
-            "title": "f'{len(codes)} hreflang language code{plural_s(len(codes))} this audit does not recognize'",
-            "detail": "f\"These are well-formed and may be perfectly valid. This audit's language table covers the common ISO 639-1 codes and does not include every language that BCP 47 allows, including three-letter codes for languages with no two-letter form. Not recognized here: {', '.join(codes[:8])}{('…' if len(codes) > 8 else '')}. This is a limit of the tool, not a fault in your markup, so it does not affect your score.\"",
-            "fix": "'Nothing to do unless one of these is a typo. Check any you do not recognize against the IANA language subtag registry.'",
+            "title": "f'{len(codes)} hreflang language code{plural_s(len(codes))} this audit does not recognise'",
+            "detail": "f\"These are well-formed and may be perfectly valid. This audit's language table covers the common ISO 639-1 codes and does not include every language that BCP 47 allows, including three-letter codes for languages with no two-letter form. Not recognised here: {', '.join(codes[:8])}{('…' if len(codes) > 8 else '')}. This is a limit of the tool, not a fault in your markup, so it does not affect your score.\"",
+            "fix": "'Nothing to do unless one of these is a typo. Check any you do not recognise against the IANA language subtag registry.'",
             "urls": "[u for (u, _) in unknown][:25]",
             "count": "len(codes)",
             "evidence": "{'unrecognised': codes[:20]}",
@@ -34366,10 +34264,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -34527,7 +34423,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00212314,
+      "ownership_jaccard": 0.03285151,
       "publish": true
     },
     {
@@ -34728,10 +34624,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -34853,7 +34747,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00156128,
+      "ownership_jaccard": 0.02692778,
       "publish": true
     },
     {
@@ -34967,10 +34861,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -35092,7 +34984,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00157356,
+      "ownership_jaccard": 0.00240385,
       "publish": true
     },
     {
@@ -35501,10 +35393,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -35519,7 +35409,7 @@
       "why": "A correctly written alternate link can still name an address that does not serve an indexable page. Checking the measured destination adds details beyond code spelling and reciprocal tags.",
       "guide": "/how-to/hreflang-targets-that-look-dead/",
       "condition": {
-        "text": "Targets are matched to saved pages using the exact address and trailing-slash alternatives. Unmeasured targets are skipped. Refused responses and zero-status failures are reported as unchecked rather than dead. Other responses with HTTP status 400 or above, addresses known to redirect away and pages carrying noindex can enter the unusable-target finding. The code uses saved redirect history to recognize an alternate address that was not the final page. For example, a measured HTTP status 400 can enter the unusable-target finding after refusal handling.",
+        "text": "Targets are matched to saved pages using the exact address and trailing-slash alternatives. Unmeasured targets are skipped. The check skips refused responses and reports zero-status failures as unchecked. Other responses with HTTP status 400 or above, addresses known to redirect away and pages carrying noindex can enter the unusable-target finding. The code uses saved redirect history to recognize an alternate address that was not the final page. For example, a measured HTTP status 400 can enter the unusable-target finding after refusal handling.",
         "source": {
           "file": "backend/seo_engine/checks/international.py",
           "function": "hreflang_targets",
@@ -35581,10 +35471,10 @@
         },
         {
           "question": "Are refused translation requests reported as dead hreflang targets?",
-          "answer": "No. Refused responses are unchecked. They receive notices because the saved request cannot establish that the translation is gone.",
+          "answer": "No. The test skips refused responses. A refusal cannot establish that the translation is gone.",
           "fact": {
             "field": "condition",
-            "text": "Refused responses",
+            "text": "refused responses",
             "source": {
               "file": "backend/seo_engine/checks/international.py",
               "function": "hreflang_targets",
@@ -35635,7 +35525,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00259403,
+      "ownership_jaccard": 0.05360562,
       "publish": true
     },
     {
@@ -36549,10 +36439,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -36701,7 +36589,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00124456,
+      "ownership_jaccard": 0.03012967,
       "publish": true
     },
     {
@@ -36806,10 +36694,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -36859,7 +36745,7 @@
           "end_line": 703
         }
       },
-      "guide_title": "How to redirect http:// to https://",
+      "guide_title": "How to change http:// to https://, and redirect it",
       "review": {
         "text": "Compare the written destination with the site's final secure address. A redirect may rescue the old spelling, but the internal source can still be updated. Keep legacy redirect support for visitors arriving through links you do not control. Review the shared navigation and stored content separately, because the same plain-scheme link can be generated by a template or copied into an individual article's body.",
         "source": {
@@ -36931,7 +36817,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00174064,
+      "ownership_jaccard": 0.00175234,
       "publish": true
     },
     {
@@ -37218,10 +37104,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -37480,10 +37364,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -37762,10 +37644,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -38368,10 +38248,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -38511,7 +38389,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00124224,
+      "ownership_jaccard": 0.0017301,
       "publish": true
     },
     {
@@ -38648,10 +38526,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -38773,7 +38649,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00321027,
+      "ownership_jaccard": 0.00254777,
       "publish": true
     },
     {
@@ -40561,10 +40437,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -40704,7 +40578,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00248293,
+      "ownership_jaccard": 0.0025047,
       "publish": true
     },
     {
@@ -42508,7 +42382,7 @@
             "severity": "Severity.LOW",
             "title": "'No map embed on the contact page'",
             "detail": "'An embedded map reinforces the location signal and removes friction for customers trying to find you.'",
-            "fix": "\"Embed a Google Map centered on your Google Business Profile listing (use the profile's own embed code so the two are explicitly linked).\"",
+            "fix": "\"Embed a Google Map centred on your Google Business Profile listing (use the profile's own embed code so the two are explicitly linked).\"",
             "urls": "ctx.urls_of(contact_pages)",
             "source": {
               "file": "backend/seo_engine/checks/local_seo.py",
@@ -42541,10 +42415,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -42684,7 +42556,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00242424,
+      "ownership_jaccard": 0.00244499,
       "publish": true
     },
     {
@@ -45026,10 +44898,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -45160,7 +45030,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00244648,
+      "ownership_jaccard": 0.00246761,
       "publish": true
     },
     {
@@ -48170,7 +48040,7 @@
             "severity": "Severity.MEDIUM",
             "title": "f'No physical address found {ctx.scope(60).where()}'",
             "detail": "'No street address appears in the page text. If you serve customers at a location, this is a major local-ranking gap. If you are a service-area business without a storefront, that is fine, but you should still name the areas you serve in plain text.'",
-            "fix": "'Add the full address to the footer and contact page, formatted exactly as it appears on your Google Business Profile. Service-area businesses should list the towns and neighborhoods served instead.'",
+            "fix": "'Add the full address to the footer and contact page, formatted exactly as it appears on your Google Business Profile. Service-area businesses should list the towns and neighbourhoods served instead.'",
             "urls": "[ctx.homepage.url if ctx.homepage else ctx.site.origin]",
             "source": {
               "file": "backend/seo_engine/checks/local_seo.py",
@@ -48203,10 +48073,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -48355,7 +48223,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00245098,
+      "ownership_jaccard": 0.00247219,
       "publish": true
     },
     {
@@ -50764,10 +50632,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -50898,7 +50764,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00113379,
+      "ownership_jaccard": 0.00112045,
       "publish": true
     },
     {
@@ -53116,7 +52982,7 @@
             "severity": "Severity.HIGH",
             "title": "'No LocalBusiness schema on a local business site' if _kind == 'LocalBusiness' else f'No {_kind} schema on a site with a physical presence'",
             "detail": "('The site reads as a local business but has no LocalBusiness markup. ' if _kind == 'LocalBusiness' else f'The site publishes a physical address but declares no {_kind} markup. ') + 'This is the single highest-leverage fix for local visibility: it tells Google your exact name, address, phone, hours and service area in a form it can trust, ' + ('and it is what connects the website to your Google Business Profile.' if _kind == 'LocalBusiness' else 'and it is what connects the website to the entity Google shows in a knowledge panel.')",
-            "fix": "\"Add LocalBusiness schema to the homepage and contact page. If schema.org has a more specific type under LocalBusiness that genuinely describes this organization, use that instead. A precise type tells Google more than the generic one. Pick it from schema.org's own list rather than from memory; the type is a factual claim about what this organization is.\" if _kind == 'LocalBusiness' else f'Add {_kind} schema to the homepage and contact page. It carries the same name, address, phone and hours as LocalBusiness would, under the type that actually describes this organization.'",
+            "fix": "\"Add LocalBusiness schema to the homepage and contact page. If schema.org has a more specific type under LocalBusiness that genuinely describes this organisation, use that instead. A precise type tells Google more than the generic one. Pick it from schema.org's own list rather than from memory; the type is a factual claim about what this organisation is.\" if _kind == 'LocalBusiness' else f'Add {_kind} schema to the homepage and contact page. It carries the same name, address, phone and hours as LocalBusiness would, under the type that actually describes this organisation.'",
             "urls": "[ctx.homepage.url if ctx.homepage else ctx.site.origin]",
             "source": {
               "file": "backend/seo_engine/checks/local_seo.py",
@@ -53147,7 +53013,7 @@
             "severity": "Severity.HIGH",
             "title": "'Business markup is typed \"Organization\" instead of \"LocalBusiness\"'",
             "detail": "'The site publishes a full address in schema but declares itself a generic Organization. Local pack results, map placement and the open/closed label are driven by LocalBusiness (and its subtypes) specifically: a plain Organization does not qualify for any of them.'",
-            "fix": "'Change \"@type\": \"Organization\" to the most specific type under LocalBusiness that genuinely describes this organization, then add openingHours and geo. Pick the type from schema.org\\'s own list rather than from memory; the type is a factual claim about what this organization is.'",
+            "fix": "'Change \"@type\": \"Organization\" to the most specific type under LocalBusiness that genuinely describes this organisation, then add openingHours and geo. Pick the type from schema.org\\'s own list rather than from memory; the type is a factual claim about what this organisation is.'",
             "urls": "[ctx.homepage.url if ctx.homepage else ctx.site.origin]",
             "source": {
               "file": "backend/seo_engine/checks/local_seo.py",
@@ -53181,10 +53047,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -53598,7 +53462,7 @@
             "check_id": "'mar.pixel_staged'",
             "severity": "Severity.HIGH",
             "title": "f'{names} {is_are(len(staged))} on the page but cannot fire'",
-            "detail": "f'The {names} snippet is in the page source with no account ID reaching its init call. The usual cause is a placeholder behind a guard like `if (PIXEL_ID)` that was never filled in.\\n\\nThis is worse than having no pixel, because it looks installed. Nothing is sent, no error appears, and the platform reports zero conversions while spend continues. If a campaign is running or about to start, it is optimizing against no data and no retargeting audience is building.'",
+            "detail": "f'The {names} snippet is in the page source with no account ID reaching its init call. The usual cause is a placeholder behind a guard like `if (PIXEL_ID)` that was never filled in.\\n\\nThis is worse than having no pixel, because it looks installed. Nothing is sent, no error appears, and the platform reports zero conversions while spend continues. If a campaign is running or about to start, it is optimising against no data and no retargeting audience is building.'",
             "fix": "\"Put the real account ID into the snippet, then confirm it fires: load the page and check a request goes to the vendor, or use the platform's own helper (Meta Pixel Helper, Google Tag Assistant). If the pixel is staged deliberately until launch, that is fine. This finding is here so the state is a decision rather than a surprise.\"",
             "urls": "pages[:25]",
             "count": "len(pages)",
@@ -53614,7 +53478,7 @@
             "requires_full_crawl": "True",
             "severity": "Severity.NOTICE",
             "title": "'No advertising pixels installed'",
-            "detail": "'No Meta Pixel, Google Ads tag, LinkedIn Insight Tag or equivalent was found in the page source, and no tag manager is installed that could be loading one. If you are not running paid campaigns, this is fine and no action is needed. If you are, or plan to, then conversions cannot be attributed, retargeting audiences cannot be built, and the platforms cannot optimize delivery, which typically costs far more than the setup would.'",
+            "detail": "'No Meta Pixel, Google Ads tag, LinkedIn Insight Tag or equivalent was found in the page source, and no tag manager is installed that could be loading one. If you are not running paid campaigns, this is fine and no action is needed. If you are, or plan to, then conversions cannot be attributed, retargeting audiences cannot be built, and the platforms cannot optimise delivery, which typically costs far more than the setup would.'",
             "fix": "'Install the pixel for each platform you advertise on before the campaign starts. Audiences need time to build. Deploy through Google Tag Manager so adding the next platform does not need a code change.'",
             "urls": "[ctx.site.final_origin or ctx.site.origin]",
             "source": {
@@ -53648,10 +53512,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -54427,10 +54289,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -54840,10 +54700,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -55189,10 +55047,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -55314,7 +55170,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.0004771,
+      "ownership_jaccard": 0.00075586,
       "publish": true
     },
     {
@@ -55531,10 +55387,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -55656,7 +55510,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 7.105e-05,
+      "ownership_jaccard": 7.115e-05,
       "publish": true
     },
     {
@@ -55761,10 +55615,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -56182,10 +56034,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -56316,7 +56166,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00251572,
+      "ownership_jaccard": 0.00253807,
       "publish": true
     },
     {
@@ -56636,10 +56486,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -56779,7 +56627,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.000819,
+      "ownership_jaccard": 0.00164204,
       "publish": true
     },
     {
@@ -57111,10 +56959,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -57270,7 +57116,7 @@
       "id": "onpage.images",
       "lane": "onpage",
       "lane_label": "On-page SEO",
-      "title": "Image optimization",
+      "title": "Image optimisation",
       "slug": "onpage-images",
       "source": {
         "file": "backend/seo_engine/checks/onpage.py",
@@ -57541,10 +57387,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -57684,7 +57528,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00245098,
+      "ownership_jaccard": 0.00247219,
       "publish": true
     },
     {
@@ -57795,10 +57639,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -58545,10 +58387,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -59078,10 +58918,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -59203,7 +59041,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00076453,
+      "ownership_jaccard": 0.00162338,
       "publish": true
     },
     {
@@ -59393,10 +59231,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -59691,10 +59527,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -59816,7 +59650,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00229533,
+      "ownership_jaccard": 0.00185989,
       "publish": true
     },
     {
@@ -60029,7 +59863,7 @@
             "severity": "Severity.MEDIUM",
             "title": "f\"{len(heavy)} page{plural_s(len(heavy))} {verb('send', len(heavy))} more than {kb(HTML_VERY_HEAVY)} KB of HTML\"",
             "detail": "f\"Largest: {('at least ' if worst.body_truncated else '')}{kb(worst.html_bytes)} KB on {worst.url}. That is the HTML document alone, before images, CSS or JavaScript. On a phone connection this delays the first paint by seconds.\"",
-            "fix": "'Usually caused by inlined CSS/JS or an entire product catalog rendered into one page. Move inline blocks to cached external files and paginate long listings.'",
+            "fix": "'Usually caused by inlined CSS/JS or an entire product catalogue rendered into one page. Move inline blocks to cached external files and paginate long listings.'",
             "urls": "ctx.urls_of(sorted(heavy, key=lambda p: -p.html_bytes))",
             "count": "len(heavy)",
             "source": {
@@ -60063,10 +59897,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -60197,7 +60029,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00205903,
+      "ownership_jaccard": 0.00205198,
       "publish": true
     },
     {
@@ -60315,10 +60147,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -60440,7 +60270,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00126662,
+      "ownership_jaccard": 0.00127796,
       "publish": true
     },
     {
@@ -60612,10 +60442,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -60737,7 +60565,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00185989,
+      "ownership_jaccard": 0.00187617,
       "publish": true
     },
     {
@@ -61222,7 +61050,7 @@
             "check_id": "'perf.ttfb_site'",
             "severity": "Severity.HIGH",
             "title": "f'Server responses are slow across the site (median {med:.2f}s)'",
-            "detail": "f'Median time to first byte is {med:.2f}s against a {TTFB_GOOD}s target. TTFB is the floor for Largest Contentful Paint: no amount of front-end optimization can produce a fast page on top of a slow server.'",
+            "detail": "f'Median time to first byte is {med:.2f}s against a {TTFB_GOOD}s target. TTFB is the floor for Largest Contentful Paint: no amount of front-end optimisation can produce a fast page on top of a slow server.'",
             "fix": "'In order of typical payoff: enable full-page caching, put a CDN in front of the site, check for slow database queries on the main templates, and move off shared hosting if the host is the bottleneck.'",
             "urls": "ctx.urls_of(sorted(ctx.ok_pages, key=lambda p: -p.ttfb))",
             "count": "len(ctx.ok_pages)",
@@ -61274,10 +61102,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -61426,7 +61252,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00173913,
+      "ownership_jaccard": 0.00175336,
       "publish": true
     },
     {
@@ -62447,10 +62273,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -63333,10 +63157,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -63476,7 +63298,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00234055,
+      "ownership_jaccard": 0.09455371,
       "publish": true
     },
     {
@@ -63718,10 +63540,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -63852,7 +63672,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.0043554,
+      "ownership_jaccard": 0.06204674,
       "publish": true
     },
     {
@@ -64343,10 +64163,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -64504,7 +64322,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00164069,
+      "ownership_jaccard": 0.00278358,
       "publish": true
     },
     {
@@ -64702,10 +64520,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -64827,7 +64643,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00165975,
+      "ownership_jaccard": 0.00281096,
       "publish": true
     },
     {
@@ -65136,10 +64952,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -65270,7 +65084,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.004363,
+      "ownership_jaccard": 0.00611621,
       "publish": true
     },
     {
@@ -65502,7 +65316,7 @@
             "severity": "Severity.NOTICE",
             "title": "f'Missing {len(missing_basics)} baseline security header{plural_s(len(missing_basics))}'",
             "detail": "f\"Not set: {', '.join(missing_basics)}. These are low-risk to add and are checked by most security scorecards.\"",
-            "fix": "'Add them at the web server or CDN. If your host cannot send headers (GitHub Pages cannot), then Referrer-Policy can be set in the page itself with a meta tag, which browsers honor. There is no meta equivalent for X-Content-Type-Options, so on such a host that one cannot be set at all and is not worth chasing.'",
+            "fix": "'Add them at the web server or CDN. If your host cannot send headers (GitHub Pages cannot), then Referrer-Policy can be set in the page itself with a meta tag, which browsers honour. There is no meta equivalent for X-Content-Type-Options, so on such a host that one cannot be set at all and is not worth chasing.'",
             "urls": "[ctx.site.final_origin or ctx.site.origin]",
             "count": "len(missing_basics)",
             "source": {
@@ -65517,7 +65331,7 @@
             "severity": "Severity.LOW",
             "title": "'No HSTS header'",
             "detail": "'Strict-Transport-Security tells browsers to use HTTPS for this site from now on, closing the window where a first visit over http:// could be intercepted.'",
-            "fix": "'Add the header at your web server or CDN: start with a short max-age, confirm nothing breaks, then raise it. If your host cannot send headers (GitHub Pages cannot), HSTS cannot be set at all. Unlike Referrer-Policy there is no meta tag browsers honor for it, so on such a host this one waits until you move somewhere that can send it.'",
+            "fix": "'Add the header at your web server or CDN: start with a short max-age, confirm nothing breaks, then raise it. If your host cannot send headers (GitHub Pages cannot), HSTS cannot be set at all. Unlike Referrer-Policy there is no meta tag browsers honour for it, so on such a host this one waits until you move somewhere that can send it.'",
             "urls": "[ctx.site.final_origin or ctx.site.origin]",
             "source": {
               "file": "backend/seo_engine/checks/security.py",
@@ -65535,10 +65349,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -66330,10 +66142,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -66383,7 +66193,7 @@
           "end_line": 252
         }
       },
-      "guide_title": "How to redirect http:// to https://",
+      "guide_title": "How to change http:// to https://, and redirect it",
       "review": {
         "text": "Compare the starting address, final host and certificate details as separate parts of delivery. A host move can make the final certificate the relevant one even when the original name appears in the audit setup. Keep unknown probes distinct from invalid results. After changing renewal or redirect configuration, test the affected route again without treating a successful final browser view as proof that every intermediate response behaved as intended.",
         "source": {
@@ -66734,10 +66544,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -66787,7 +66595,7 @@
           "end_line": 325
         }
       },
-      "guide_title": "How to redirect http:// to https://",
+      "guide_title": "How to change http:// to https://, and redirect it",
       "review": {
         "text": "Inspect the resource target as well as the page that names it. An HTTPS address needs to serve the file the page actually uses. Prioritise insecure scripts, styles and frames when reviewing the report. Find old addresses in shared templates and stored content. After updating them, test page loading and interactions in a browser.",
         "source": {
@@ -66954,10 +66762,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -67079,7 +66885,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.0041958,
+      "ownership_jaccard": 0.00423729,
       "publish": true
     },
     {
@@ -67621,10 +67427,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
@@ -67920,10 +67724,8 @@
           "19.99",
           "2",
           "2026",
-          "29.50",
           "3",
           "30",
-          "32",
           "39",
           "64"
         ],
