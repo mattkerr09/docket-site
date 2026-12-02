@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import brand
+import noindex_list
 sys.path.append(str(HERE / "articles"))
 
 import facts as F  # noqa: E402
@@ -1021,13 +1022,13 @@ def _last_changed(page: Path, today: str, store: dict) -> str:
     return today
 
 
-def write_sitemap(pages: list[Path]) -> None:
+def write_sitemap(pages: list[Path], *, exclude_paths: frozenset[str] = frozenset()) -> None:
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()   # UTC, like every date the pages print: the local date lags the pages by a day from 00:00Z to 05:00Z
     store = json.loads(LASTMOD.read_text(encoding="utf-8")) if LASTMOD.exists() else {}
     urls = []
     for p in sorted(pages):
         rel = p.parent.relative_to(SITE).as_posix()
-        loc = BASE + "/" + (f"{rel}/" if rel != "." else "")
+        path = f"/{rel}/" if rel != "." else "/"
         # The homepage and the Index are the two pages worth prioritising; the
         # rest are equal. Priority is a weak signal at best, so it stays simple.
         priority = "1.0" if rel == "." else ("0.9" if rel == "index" else "0.7")
@@ -1037,8 +1038,10 @@ def write_sitemap(pages: list[Path]) -> None:
         # Persist this build's evidence for the release gate, even after the
         # release commits its lastmod store. A later build replaces the flag.
         store[key]["changed_in_build"] = store[key]["hash"] != before
-        urls.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod>"
-                    f"<priority>{priority}</priority></url>")
+        # Keep lastmod records for built pages so re-listing keeps their dates.
+        if path not in exclude_paths:
+            urls.append(f"  <url><loc>{BASE}{path}</loc><lastmod>{lastmod}</lastmod>"
+                        f"<priority>{priority}</priority></url>")
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.w3.org/1999/sitemaps/0.9">\n'.replace(
@@ -2148,7 +2151,7 @@ def main() -> int:
     write_robots()
     write_llms_txt()
     write_offer()
-    write_sitemap(pages)
+    write_sitemap(pages, exclude_paths=noindex_list.paths())
     write_static()
     stamp_competitor_claims(pages)
 

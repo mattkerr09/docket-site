@@ -29,6 +29,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import facts as F
+import noindex_list
 from render import render, with_next_step
 
 ENGINE = Path("/Users/matthewkerr/Projects/docket-app")
@@ -2156,6 +2157,7 @@ def check_page(row: dict) -> Path:
         crumb='<a href="/">Check Engine</a> / <a href="/checks/">Checks</a> / Reference',
         body=body(row), closer=next_step("check-" + row["slug"]),
         faq=faq(row), published="2026-11-11",
+        noindex_only=f'/checks/{row["slug"]}/' in noindex_list.paths(),
     )
 
 

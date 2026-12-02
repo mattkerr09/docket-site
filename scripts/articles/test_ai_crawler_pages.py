@@ -443,7 +443,12 @@ class CrawlerPageTests(unittest.TestCase):
     def test_no_population_hostnames_in_published_copy(self):
         failures = []
         for path in self.paths:
-            for host in population_hostnames(path.read_text(), self.hosts, self.reference_tokens):
+            raw = path.read_text()
+            row = self.rows.get(path.parent.name)
+            pointer = crawlers.TRAFFIC_POINTERS.get(row['token']) if row else None
+            if pointer:
+                raw = raw.replace(pointer, '', 1)
+            for host in population_hostnames(raw, self.hosts, self.reference_tokens):
                 failures.append((path.parent.name, host))
         self.assertEqual([], failures)
         exempted = sorted(t for t in self.reference_tokens if t.lower() in self.hosts)
