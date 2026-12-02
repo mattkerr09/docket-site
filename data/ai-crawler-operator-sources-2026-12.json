@@ -1,0 +1,308 @@
+{
+  "read": "2026-12-02",
+  "rule": "A crawler page may say about an operator only what the_page_states records, attributed to the operator's page with its address and the read date. Where status is no_operator_page_found, the page says that we found none, where we looked and when, and names no operator in our own voice.",
+  "tokens": {
+    "AIWebIndex": {
+      "operator_as_named_on_its_page": "Lyrenth Inc.",
+      "page_dated": null,
+      "read": "2026-12-02",
+      "related_names_on_the_page": [
+        {
+          "name": "AIWebIndex-Agent",
+          "says": "The page says on-demand fetches, when a customer asks the index for an exact URL, identify as AIWebIndex-Agent and honor robots.txt the same way."
+        }
+      ],
+      "robots_token": "AIWebIndex",
+      "served_at": "https://www.lyrenth.com/bot",
+      "source_title": "Bot identification (AIWebIndex/2.0) · Lyrenth",
+      "source_url": "https://lyrenth.com/bot",
+      "status": "operator_page",
+      "the_page_states": [
+        {
+          "says": "The page says AIWebIndex is the crawler that builds Lyrenth's index of the public web. It calls the crawler an indexer, not a model trainer, and says Lyrenth does not train foundation models on the content it crawls.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says the crawler implements RFC 9309 and honors Disallow rules, Crawl-delay, backoff on HTTP 429 and 503, and Sitemap directives, and that it fails closed when robots.txt cannot be read.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page gives a rate of at most one page every 2 seconds per site, or the site's Crawl-delay when that is longer, and says a page that needs a browser to show its text is rendered at most once every 10 seconds per site.",
+          "topic": "rate"
+        },
+        {
+          "says": "The page says that if a site answers the crawler with HTTP 418, or with 403 on five pages in a row, Lyrenth pauses the whole site for 30 days.",
+          "topic": "pause"
+        },
+        {
+          "says": "The page gives three checks: the source IP is on the list at https://lyrenth.com/bot/ip-ranges.json, requests carry a Web Bot Auth signature (RFC 9421), and every IP has forward-confirmed reverse DNS under lyrenth.com.",
+          "topic": "verification"
+        }
+      ],
+      "user_agent_strings": [
+        "AIWebIndex/2.0 (+https://lyrenth.com/bot; AI-readable web index)",
+        "AIWebIndex-Agent/2.0 (+https://lyrenth.com/bot; on-demand index fetch)",
+        "AIWebIndex/2.0 verification (+https://lyrenth.com/bot)"
+      ]
+    },
+    "AzureAI-SearchBot": {
+      "read": "2026-12-02",
+      "status": "no_operator_page_found",
+      "the_page_states": [],
+      "user_agent_strings": [],
+      "what_we_saw": "We found no page from any operator that names AzureAI-SearchBot. The Microsoft page we read does not contain the token. Do not name an operator.",
+      "where_we_looked": "A web search on 2 December 2026 for the token with Microsoft's name; Microsoft's Web IQ FAQ at https://learn.microsoft.com/en-us/web-iq/resources/faq."
+    },
+    "Channel3Bot": {
+      "operator_as_named_on_its_page": "Channel3",
+      "page_dated": null,
+      "read": "2026-12-02",
+      "related_names_on_the_page": [],
+      "robots_token": "Channel3Bot",
+      "served_at": "https://channel3.ai/channel3bot",
+      "source_title": "Channel3Bot - Web Crawler Information",
+      "source_url": "https://trychannel3.com/channel3bot",
+      "status": "operator_page",
+      "the_page_states": [
+        {
+          "says": "The page says Channel3Bot crawls product detail pages to index products into Channel3's product catalog so AI agents can find them, and that it collects details such as images, titles, descriptions, prices, availability and variants.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says Channel3Bot respects robots.txt and rate-limits concurrent requests to a site. It says to place robots.txt at the root of the primary domain and that it does not support robots.txt files on subdomains.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says requests can be verified with reverse DNS: the IP address resolves to a hostname ending in bot.trychannel3.com, and a forward lookup of that hostname should return the same IP address. It says not to hard-code IP addresses because they can change without notice.",
+          "topic": "verification"
+        },
+        {
+          "says": "The page says Channel3Bot connects from AWS ECS instances and crawls only with US-based IP addresses.",
+          "topic": "where it connects from"
+        }
+      ],
+      "user_agent_strings": [
+        "Channel3/1.0 (+https://trychannel3.com/channel3bot)",
+        "Mozilla/5.0 (compatible; Channel3Bot/1.0; +https://trychannel3.com/channel3bot)"
+      ]
+    },
+    "ChatGLM-Spider": {
+      "read": "2026-12-02",
+      "status": "no_operator_page_found",
+      "the_page_states": [],
+      "user_agent_strings": [],
+      "what_we_saw": "We found no operator page that names ChatGLM-Spider. The home page we read has no statement about a crawler or robots.txt. Do not name an operator.",
+      "where_we_looked": "A web search on 2 December 2026 for the token; the home page https://www.zhipuai.cn/."
+    },
+    "Echobot Bot": {
+      "read": "2026-12-02",
+      "status": "no_operator_page_found",
+      "the_page_states": [],
+      "user_agent_strings": [],
+      "what_we_saw": "We found no operator page that names Echobot Bot. Directories disagree on who runs it. Do not name an operator in our own voice.",
+      "where_we_looked": "A web search on 2 December 2026 for the token."
+    },
+    "ExaSearchBot": {
+      "operator_as_named_on_its_page": "Exa",
+      "page_dated": null,
+      "read": "2026-12-02",
+      "related_names_on_the_page": [
+        {
+          "name": "ExaUser",
+          "says": "Pages Exa fetches at a user's request, not by crawling, go out as ExaUser."
+        },
+        {
+          "name": "ExaSearchBot-Images",
+          "says": "Exa crawls images as ExaSearchBot-Images."
+        }
+      ],
+      "robots_token": "ExaSearchBot",
+      "served_at": "https://crawler.exa.ai/",
+      "source_title": "Exa Search Crawler",
+      "source_url": "https://crawler.exa.ai/",
+      "status": "operator_page",
+      "the_page_states": [
+        {
+          "says": "Exa calls itself a search engine and says ExaSearchBot discovers and indexes pages on the public web so they can be found, retrieved and cited through Exa. It gives the purpose as search and retrieval.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says ExaSearchBot respects the Robots Exclusion Protocol and checks robots.txt before a fetch. It looks first for a group addressed to ExaSearchBot. With no such group it follows the rules the site set for major search engines, and otherwise the * group.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says every ExaSearchBot request is signed with HTTP Message Signatures (RFC 9421) under the Web Bot Auth scheme and carries Signature, Signature-Input and Signature-Agent headers. The public keys are at https://crawler.exa.ai/.well-known/http-message-signatures-directory. The page says a user-agent string can be spoofed and that the signature holds whatever the request's IP address.",
+          "topic": "verification"
+        },
+        {
+          "says": "The page says robots.txt controls crawling, not indexing. To remove a page already in Exa's index it names a noindex robots meta tag or an X-Robots-Tag: noindex header, and says the page is dropped after the next re-fetch.",
+          "topic": "removal"
+        },
+        {
+          "says": "The page says the crawler is rate-limited per site, does not try to get past logins, paywalls or CAPTCHAs, and submits no forms.",
+          "topic": "behaviour"
+        }
+      ],
+      "user_agent_strings": [
+        "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)"
+      ]
+    },
+    "Kangaroo Bot": {
+      "read": "2026-12-02",
+      "status": "no_operator_page_found",
+      "the_page_states": [],
+      "user_agent_strings": [],
+      "what_we_saw": "On 2 December 2026 that address forwarded to a parked-domain page with no crawler information. We read no operator statement.",
+      "where_we_looked": "The address https://kangaroollm.com.au/kangaroo-bot/, which bot directories give as its documentation."
+    },
+    "KeenableBot": {
+      "operator_as_named_on_its_page": "Keenable.ai, Inc.",
+      "page_dated": "October 2026",
+      "read": "2026-12-02",
+      "related_names_on_the_page": [
+        {
+          "name": "Keenable-User",
+          "says": "Identifies requests made on behalf of a person or an agent acting for one. The page says it does not crawl the web automatically."
+        }
+      ],
+      "robots_token": "KeenableBot",
+      "served_at": "https://app.keenable.ai/bot",
+      "source_title": "Keenable crawlers: KeenableBot and Keenable-User",
+      "source_url": "https://keenable.ai/bot",
+      "status": "operator_page",
+      "the_page_states": [
+        {
+          "says": "The page says KeenableBot collects publicly available pages to build and maintain the Keenable search index, that the index answers queries from AI agents and applications, and that answers cite the source page with a link.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says disallowing KeenableBot stops Keenable from indexing the site, which removes it from those answers.",
+          "topic": "effect of a block"
+        },
+        {
+          "says": "The page says Keenable follows the Robots Exclusion Protocol (RFC 9309), that a group naming one of its tokens takes precedence over a User-agent: * group, and that rules take effect after it next fetches robots.txt.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says Keenable reads noindex, nofollow and none, in a robots meta tag and in the X-Robots-Tag header, and that a directive addressed to keenablebot applies to it specifically.",
+          "topic": "indexing rules"
+        },
+        {
+          "says": "The page says each agent sends requests only from a fixed set of IP addresses, published as JSON at https://app.keenable.ai/bot/keenablebot.json, and that a request naming the token from an address outside the list is not from Keenable. It says signatures under Web Bot Auth are being added and that requests do not carry signatures yet.",
+          "topic": "verification"
+        },
+        {
+          "says": "The page's change list gives September 2026 as first publication and October 2026 for the IP address lists.",
+          "topic": "history"
+        }
+      ],
+      "user_agent_strings": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; KeenableBot/1.0; +https://keenable.ai/bot)"
+      ]
+    },
+    "Shap-User": {
+      "operator_as_named_on_its_page": "Parallel (Parallel Web Systems)",
+      "page_dated": null,
+      "read": "2026-12-02",
+      "related_names_on_the_page": [
+        {
+          "name": "ShapBot",
+          "says": "Parallel's crawler for its search index. The page says ShapBot follows the User-agent: ShapBot group, or the * group if there is none."
+        }
+      ],
+      "robots_token": null,
+      "served_at": "https://parallel.ai/parallel-web-systems-bots.md",
+      "source_title": "Overview of Parallel Web Systems' Bots",
+      "source_url": "https://parallel.ai/parallel-web-systems-bots",
+      "status": "operator_page",
+      "the_page_states": [
+        {
+          "says": "The page says Shap-User identifies itself when accessing content on behalf of users, so content owners can see user-initiated requests, and that it is not used for crawling the web in an automatic fashion.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says Shap-User is intended to provide visibility rather than to be managed through automated controls, and points to ShapBot for managing automated crawling. The page does not say that a robots.txt group for Shap-User is followed.",
+          "topic": "control"
+        },
+        {
+          "says": "The page says Shap-User signs requests with Web Bot Auth (HTTP Message Signatures), with keys at https://shap-user.parallel.ai/.well-known/http-message-signatures-directory.",
+          "topic": "verification"
+        }
+      ],
+      "user_agent_strings": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; Shap-User/0.1.0"
+      ]
+    },
+    "ShapBot": {
+      "operator_as_named_on_its_page": "Parallel (Parallel Web Systems)",
+      "page_dated": null,
+      "read": "2026-12-02",
+      "related_names_on_the_page": [
+        {
+          "name": "Shap-User",
+          "says": "Parallel's bots page says Shap-User identifies requests made on behalf of users and is not used to crawl the web automatically."
+        }
+      ],
+      "robots_token": "ShapBot",
+      "served_at": "https://docs.parallel.ai/resources/crawler.md",
+      "source_title": "Crawler",
+      "source_url": "https://docs.parallel.ai/resources/crawler",
+      "status": "operator_page",
+      "the_page_states": [
+        {
+          "says": "Parallel's pages say ShapBot collects publicly available web content to build and maintain Parallel's search index and helps discover and index websites for Parallel's web APIs.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says ShapBot follows the rules in the User-agent: ShapBot group, or the * group if no ShapBot group exists, and that changes to robots.txt take effect within about a day.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says a Crawl-delay in the ShapBot group slows it without blocking it, that ShapBot pauses when a 429 or 503 response carries a Retry-After header, and that it slows down by itself when a site is rate-limiting it, overloaded or not responding.",
+          "topic": "rate"
+        },
+        {
+          "says": "The page says ShapBot signs requests with Web Bot Auth (HTTP Message Signatures, RFC 9421), with keys at https://shapbot.parallel.ai/.well-known/http-message-signatures-directory, and publishes its IP addresses at https://docs.parallel.ai/resources/shapbot.json.",
+          "topic": "verification"
+        },
+        {
+          "says": "Parallel's bots page says restricting ShapBot prevents its system from indexing the content, which may reduce the site's visibility through Parallel's web APIs and search features.",
+          "topic": "effect of a block"
+        }
+      ],
+      "user_agent_strings": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBot/0.1.0"
+      ]
+    },
+    "YaK": {
+      "read": "2026-12-02",
+      "status": "no_operator_page_found",
+      "the_page_states": [],
+      "user_agent_strings": [],
+      "what_we_saw": "On 2 December 2026 that address forwarded to a Meltwater product page (https://www.meltwater.com/en/use-case/consumer-intelligence) that says nothing about a crawler, a user-agent or robots.txt. We read no operator statement about YaK.",
+      "where_we_looked": "The address http://linkfluence.com/, which bot directories report inside its user-agent string."
+    },
+    "qodercli": {
+      "operator_as_named_on_its_page": "Qoder",
+      "read": "2026-12-02",
+      "robots_token": null,
+      "served_at": "https://docs.qoder.com/cli/overview.md",
+      "source_title": "Overview (Qoder CLI documentation)",
+      "source_url": "https://docs.qoder.com/cli/overview",
+      "status": "operator_page_without_crawler_details",
+      "the_page_does_not_state": "The page read gives no user-agent string, no robots.txt policy and no way to verify a request. Write none.",
+      "the_page_states": [
+        {
+          "says": "Qoder's documentation calls Qoder CLI a command-line AI coding assistant under the Qoder brand that reads files, calls tools and runs commands from the terminal, asking for confirmation before critical operations.",
+          "topic": "what it is"
+        },
+        {
+          "says": "The page lists web search and web scraping among the built-in tools, used to retrieve real-time information.",
+          "topic": "web access"
+        }
+      ],
+      "user_agent_strings": []
+    }
+  },
+  "what_this_is": "What each operator's own page states about its crawler, read by Check Engine on the date given. Statements are our plain-words record of the page, not quotations, except user-agent strings, tokens and addresses, which are exact."
+}
