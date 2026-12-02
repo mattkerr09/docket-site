@@ -987,9 +987,20 @@ nav{background:rgba(7,12,13,.72);
 <main id="main">
 <article><div class="wrap"><div class="crumb"></div><h1>Your download is starting</h1>
 
-<p>If it did not start, <a rel="nofollow" id="dl-go" href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=site-dl&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg">click here to download</a>.</p>
-<noscript><p><a rel="nofollow" href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=site-dl&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg">Download the Mac file</a></p></noscript>
-<section id="dl-mac">
+<p id="dl-retry" hidden>If it did not start, <a rel="nofollow" id="dl-go" href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=site-dl&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg">click here to download</a>.</p>
+<noscript>
+<style>#dl-mac,#dl-windows,#dl-extension{display:block}</style>
+<p>Choose a download for your computer.</p>
+<ul>
+<li><a href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=site-dl&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" rel="nofollow">Download for Mac with Apple silicon</a></li>
+<li><a href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=site-dl&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" rel="nofollow">Download the Windows installer</a></li>
+<li><a href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=site-dl&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x86_64.dmg" rel="nofollow">Download for Intel Mac</a></li>
+<li><a href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=site-dl&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Docket-1.3.169-linux-x86_64.mcpb" rel="nofollow">Download the Claude Desktop extension for Linux</a></li>
+<li><a href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=site-dl&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Docket-1.3.169-macos.mcpb" rel="nofollow">Download the Claude Desktop extension for Mac</a></li>
+<li><a href="https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=site-dl&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Docket-1.3.169-windows-x64.mcpb" rel="nofollow">Download the Claude Desktop extension for Windows</a></li>
+</ul>
+</noscript>
+<section id="dl-mac" hidden>
 <h2>Install on a Mac</h2>
 <ol>
 <li>Open the downloaded file.</li>
@@ -1003,6 +1014,14 @@ nav{background:rgba(7,12,13,.72);
 <li>Run the downloaded installer.</li>
 <li>If SmartScreen appears, check that it lists Kerr &amp; Company LLC as the publisher.</li>
 <li>Open the app from the Start menu.</li>
+</ol>
+</section>
+<section id="dl-extension" hidden>
+<h2>Install the Claude Desktop extension</h2>
+<ol>
+<li>Open Claude Desktop.</li>
+<li>Open Settings and choose Extensions.</li>
+<li>Under Advanced settings, click Install Extension and select the downloaded file.</li>
 </ol>
 </section>
 <p>The free version shows your score, every problem by name, worst first, and the top problem in full with its fix.</p>
@@ -1025,6 +1044,7 @@ nav{background:rgba(7,12,13,.72);
   }
   document.getElementById('dl-mac').hidden = !to.endsWith('.dmg');
   document.getElementById('dl-windows').hidden = to !== windows;
+  document.getElementById('dl-extension').hidden = !to.endsWith('.mcpb');
 
   var params = new URLSearchParams();
   params.set('src', src || 'site-dl');
@@ -1056,6 +1076,7 @@ nav{background:rgba(7,12,13,.72);
   } catch (e) {}
   var url = "https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket" + '?' + params.toString() + '&to=' + to;
   document.getElementById('dl-go').href = url;
+  document.getElementById('dl-retry').hidden = false;
   document.getElementById('dl-file').src = url;
 })();
 </script>

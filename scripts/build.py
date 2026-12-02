@@ -1539,16 +1539,36 @@ def buy_redirect() -> Path:
 
 def download_redirect() -> Path:
     """/dl/. Keep the install steps visible while the hub starts the file."""
-    from render import DMG, FREE_LINE, HUB, WIN_PUBLISHER, WIN_SETUP
+    from render import DMG, FREE_LINE, HUB, INTEL_DMG, WIN_PUBLISHER, WIN_SETUP
 
     targets = sorted(DOWNLOAD_TARGETS | {DMG})
     endpoint = HUB + "/dl/docket"
-    fallback = html.escape(f"{endpoint}?src=site-dl&to={DMG}")
+    fallback_prefix = f"{endpoint}?src=site-dl&to="
+    fallback = html.escape(fallback_prefix + DMG)
+    labels = {
+        DMG: "Download for Mac with Apple silicon",
+        INTEL_DMG: "Download for Intel Mac",
+        WIN_SETUP: "Download the Windows installer",
+        ai_assistants._bundle("macos"): "Download the Claude Desktop extension for Mac",
+        ai_assistants._bundle("windows-x64"): "Download the Claude Desktop extension for Windows",
+        ai_assistants._bundle("linux-x86_64"): "Download the Claude Desktop extension for Linux",
+    }
+    noscript_links = "\n".join(
+        f'<li><a href="{html.escape(fallback_prefix + target)}" rel="nofollow">'
+        f'{html.escape(labels.get(target, target.rsplit("/", 1)[-1]))}</a></li>'
+        for target in sorted(targets, key=lambda target: target.endswith(".mcpb"))
+    )
     free = FREE_LINE.partition(". Pro:")[0].removeprefix("Free: ")
     body = f"""
-<p>If it did not start, <a id="dl-go" href="{fallback}">click here to download</a>.</p>
-<noscript><p><a href="{fallback}">Download the Mac file</a></p></noscript>
-<section id="dl-mac">
+<p id="dl-retry" hidden>If it did not start, <a id="dl-go" href="{fallback}">click here to download</a>.</p>
+<noscript>
+<style>#dl-mac,#dl-windows,#dl-extension{{display:block}}</style>
+<p>Choose a download for your computer.</p>
+<ul>
+{noscript_links}
+</ul>
+</noscript>
+<section id="dl-mac" hidden>
 <h2>Install on a Mac</h2>
 <ol>
 <li>Open the downloaded file.</li>
@@ -1562,6 +1582,14 @@ def download_redirect() -> Path:
 <li>Run the downloaded installer.</li>
 <li>If SmartScreen appears, check that it lists {html.escape(WIN_PUBLISHER)} as the publisher.</li>
 <li>Open the app from the Start menu.</li>
+</ol>
+</section>
+<section id="dl-extension" hidden>
+<h2>Install the Claude Desktop extension</h2>
+<ol>
+<li>Open Claude Desktop.</li>
+<li>Open Settings and choose Extensions.</li>
+<li>Under Advanced settings, click Install Extension and select the downloaded file.</li>
 </ol>
 </section>
 <p>The free version shows {free}.</p>
@@ -1584,6 +1612,7 @@ def download_redirect() -> Path:
   }}
   document.getElementById('dl-mac').hidden = !to.endsWith('.dmg');
   document.getElementById('dl-windows').hidden = to !== windows;
+  document.getElementById('dl-extension').hidden = !to.endsWith('.mcpb');
 
   var params = new URLSearchParams();
   params.set('src', src || 'site-dl');
@@ -1615,6 +1644,7 @@ def download_redirect() -> Path:
   }} catch (e) {{}}
   var url = {json.dumps(endpoint)} + '?' + params.toString() + '&to=' + to;
   document.getElementById('dl-go').href = url;
+  document.getElementById('dl-retry').hidden = false;
   document.getElementById('dl-file').src = url;
 }})();
 </script>

@@ -16,7 +16,8 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 FORWARDER = SITE / "dl/index.html"
 HUB = "https://kerr-affiliate-hub.kerrco.workers.dev"
 ENDPOINT = HUB + "/dl/docket"
-FALLBACK = f"{ENDPOINT}?src=site-dl&to={DMG}"
+FALLBACK_PREFIX = f"{ENDPOINT}?src=site-dl&to="
+FALLBACK = FALLBACK_PREFIX + DMG
 DOWNLOAD_HREF = re.compile(r"/dl/\?src=([a-z0-9_.-]+)&to=([^&?#]+)")
 RELEASE_DIR = f"{REPO}/releases/download/{RELEASE}/"
 BUNDLES = {f"{RELEASE_DIR}Docket-{RELEASE.lstrip('v')}-{arch}.mcpb"
@@ -33,17 +34,18 @@ class DownloadLinks(unittest.TestCase):
         cls.targets = json.loads(cls.targets_json)
         cls.forward = re.search(r'<script id="dl-forward">(.*?)</script>', cls.raw, re.S)[1]
 
-    def check_link(self, page, attrs, noscript=False):
+    def check_link(self, page, attrs):
         href = attrs.get("href", "")
         url = urlsplit(href)
         event = attrs.get("data-ev")
         button = attrs.get("data-ev-button", "")
         if url.hostname == urlsplit(HUB).hostname and url.path.startswith("/dl/"):
             self.assertEqual(page, "dl/index.html", "page links directly to the download hub")
-            self.assertEqual(href, FALLBACK, "wrong fallback URL")
+            self.assertTrue(href.startswith(FALLBACK_PREFIX), "wrong fallback URL")
+            self.assertIn(href.removeprefix(FALLBACK_PREFIX), self.targets, "wrong fallback URL")
             self.assertIsNone(event, "fallback has an extra Download event")
             self.assertIn("nofollow", attrs.get("rel", "").split())
-            return attrs.get("id"), noscript
+            return attrs.get("id"), href
         if event == "Download" and (url.scheme, url.netloc, url.path) == (
                 "https", "apps.microsoft.com", urlsplit(MS_STORE).path):
             self.assertTrue(button.endswith("-msstore"))
@@ -64,19 +66,22 @@ class DownloadLinks(unittest.TestCase):
 
     def test_built_download_links_and_allow_list(self):
         self.assertCountEqual(self.targets, EXPECTED_TARGETS)
-        files, fallbacks = set(), []
+        files, fallbacks, noscript_links = set(), [], []
         count = 0
         for path in sorted(SITE.rglob("*.html")):
             page = path.relative_to(SITE).as_posix()
             for attrs, noscript in Anchors(path.read_text(encoding="utf-8")).anchors:
                 with self.subTest(page=page, href=attrs.get("href")):
-                    result = self.check_link(page, attrs, noscript)
-                    if isinstance(result, tuple):
+                    result = self.check_link(page, attrs)
+                    if page == "dl/index.html" and noscript:
+                        noscript_links.append(result)
+                    elif isinstance(result, tuple):
                         fallbacks.append(result)
                     elif result:
                         files.add(result)
                         count += 1
-        self.assertCountEqual(fallbacks, [("dl-go", False), (None, True)])
+        self.assertEqual(fallbacks, [("dl-go", FALLBACK)])
+        self.assertCountEqual(noscript_links, [(None, FALLBACK_PREFIX + target) for target in self.targets])
         self.assertSetEqual(files | {DMG}, set(self.targets))
         self.assertGreaterEqual(count, 50)
         print(f"Checked {count} release download links and {len(files)} file URLs.")
@@ -99,7 +104,7 @@ class DownloadLinks(unittest.TestCase):
                 self.check_link("index.html", good | change)
         self.assertEqual(self.check_link("index.html", good), DMG)
         with self.assertRaisesRegex(AssertionError, "wrong fallback URL"):
-            self.check_link("dl/index.html", {"href": FALLBACK.replace("site-dl", "other")}, noscript=True)
+            self.check_link("dl/index.html", {"href": FALLBACK.replace("site-dl", "other")})
 
     def test_forwarder_has_chrome_and_is_noindex(self):
         self.assertIn('<meta name="robots" content="noindex">', self.raw)
@@ -110,8 +115,9 @@ class DownloadLinks(unittest.TestCase):
         self.assertNotRegex(self.raw, r"<script\b[^>]*\ssrc=")
         self.assertNotIn("plausible(", self.raw)
         self.assertNotIn('"offers":', self.raw)
-        for platform in ("mac", "windows"):
-            section = re.search(rf'<section id="dl-{platform}"[^>]*>(.*?)</section>', self.raw, re.S)[1]
+        self.assertIn('<p id="dl-retry" hidden>', self.raw)
+        for platform in ("mac", "windows", "extension"):
+            section = re.search(rf'<section id="dl-{platform}" hidden>(.*?)</section>', self.raw, re.S)[1]
             self.assertIn("<ol>", section)
             self.assertEqual(section.count("<li>"), 3)
 
@@ -133,7 +139,8 @@ const href = '/dl/?src=test&to=' + dmg;
 function check(link, expected = {}, options = {}) {
   const {referrer = '', navigator = {}, landing = null, affiliate = null, blocked = false} = options;
   const nodes = {'dl-targets': {textContent: JSON.stringify(targets)}, 'dl-go': {}, 'dl-file': {},
-    'dl-back': {hidden: true}, 'dl-mac': {}, 'dl-windows': {hidden: true}};
+    'dl-back': {hidden: true}, 'dl-mac': {hidden: true}, 'dl-windows': {hidden: true},
+    'dl-extension': {hidden: true}, 'dl-retry': {hidden: true}};
   const started = [];
   Object.defineProperty(nodes['dl-file'], 'src', {set: url => started.push(url)});
   function storage(expected, value) {
@@ -150,8 +157,10 @@ function check(link, expected = {}, options = {}) {
   const want = endpoint + '?src=' + src + tags + '&to=' + to;
   assert.deepEqual(started, [want], link);
   assert.equal(nodes['dl-go'].href, want, link);
+  assert.equal(nodes['dl-retry'].hidden, false, link);
   assert.equal(nodes['dl-mac'].hidden, !to.endsWith('.dmg'), link);
   assert.equal(nodes['dl-windows'].hidden, to !== win, link);
+  assert.equal(nodes['dl-extension'].hidden, !to.endsWith('.mcpb'), link);
   assert.equal(nodes['dl-back'].hidden, !back, referrer);
   assert.equal(nodes['dl-back'].href, back, referrer);
 }
