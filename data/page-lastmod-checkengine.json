@@ -1841,8 +1841,8 @@
  },
  "index.html": {
   "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "9af328865c91e0e7"
+  "date": "2026-12-02",
+  "hash": "b8d0244ef1d4d731"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -1980,9 +1980,9 @@
   "hash": "3d5f3a14aa39dd7c"
  },
  "learn/internal-link-equity/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "3dd76b8e966b4e93"
+  "changed_in_build": true,
+  "date": "2026-12-02",
+  "hash": "6e321cabf129cddd"
  },
  "learn/internal-utm-links/index.html": {
   "changed_in_build": false,
