@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from check_merges import check_row, check_section, finding_wording, sentences  # noqa: E402
 from render import render  # noqa: E402
 
 
@@ -97,6 +98,21 @@ which is why this is a crawl problem rather than a validation problem.</p>
 
 <p><a class="btn" href="/download/">Download Docket</a></p>
 """
+    row = check_row("schema.invalid")
+    condition = sentences(row, "condition")
+    parse = finding_wording(row, "schema.invalid_json", "that fails to parse")
+    wrapper = finding_wording(row, "schema.invalid_json", "JSON-LD in a CDATA comment")
+    template = finding_wording(row, "schema.template_tag", "structured data holding an unfilled template tag")
+    body += check_section(
+        row, "How Docket reads the JSON-LD error list",
+        " ".join(condition[:2]) + f' Look for JSON-LD "{parse}".',
+        " ".join(condition[2:6]) + f' The report calls out pages that wrap '
+        f'"{wrapper}" or have "{template}".',
+        sentences(row, "reports")[0] + " " + sentences(row, "reports")[1],
+        sentences(row, "pages")[1],
+        " ".join(sentences(row, "fix")),
+        related=True,
+    )
     return render(
         cat="how-to", slug="fix-structured-data-errors",
         title="How to fix structured data errors",
@@ -106,6 +122,7 @@ which is why this is a crawl problem rather than a validation problem.</p>
         h1="How to fix structured data errors",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / structured data errors',
         body=body,
+        modified="2026-12-03",
         faq=[
             ("What happens if my JSON-LD has a syntax error?",
              "The whole block is discarded. Invalid JSON is not partially read, so a page "

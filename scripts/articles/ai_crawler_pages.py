@@ -12,6 +12,7 @@ import json
 import re
 import sys
 from collections import defaultdict
+from datetime import date
 from functools import lru_cache
 from html import escape
 from pathlib import Path
@@ -713,6 +714,312 @@ def _faq(row: dict) -> list[tuple[str, str]]:
     return list(zip(questions[variant], answers))
 
 
+# The paragraphs follow the topics in the December source records. The lede,
+# log notes, rule framing and FAQ use those same records and the survey row.
+OPERATOR_COPY = {
+    "ExaSearchBot": {
+        "lede": "Exa's crawler page says ExaSearchBot builds the search engine's index of public pages so Exa can find, retrieve and cite them.",
+        "topics": {
+            "purpose": "Exa's crawler page describes a search engine that discovers public web pages. It says indexing is what lets those pages be found, retrieved and cited through Exa.",
+            "robots": "Exa says it checks robots.txt before a fetch. Its first choice is the ExaSearchBot group. With no group for its own name, it looks for rules written for major search engines and falls back to the * group if those are absent too.",
+            "verification": "Exa says every request is signed under Web Bot Auth. The crawler page says a request can carry the right name even if it comes from someone else. Exa says the signature works as proof regardless of the request's IP address.",
+            "removal": "Exa's page puts two tasks in different places. It says to use robots.txt to control crawling and a noindex robots meta tag or X-Robots-Tag header to remove a page already in search. Exa says it drops the page after it fetches it again.",
+            "behaviour": "The crawler page says Exa limits the rate of requests to each site. It says the crawler leaves logins, paywalls and CAPTCHAs alone and submits no forms.",
+        },
+        "verification": "Exa's page says to check the HTTP Message Signature under RFC 9421 using the keys at https://crawler.exa.ai/.well-known/http-message-signatures-directory. It lists Signature, Signature-Input and Signature-Agent as the headers sent with each request.",
+        "comparison": ("Search and retrieval", "Checks the named group first"),
+        "differences": "The list and Exa's page agree on the operator and search role. The list leaves robots.txt open, while Exa spells out the order in which it checks groups.",
+        "rules": "Exa's page says a group addressed to ExaSearchBot is read ahead of the rules a site wrote for major search engines and ahead of the * group.",
+        "faq": [
+            ("Can Exa see a new noindex tag before it fetches the page again?",
+             "Exa's crawler page says it drops an indexed page after the next fetch. If you prevent that fetch with robots.txt, the crawler has no chance to read the new tag."),
+        ],
+    },
+    "KeenableBot": {
+        "lede": "Keenable.ai, Inc. says on its crawler page that KeenableBot builds a search index for AI agents and apps.",
+        "topics": {
+            "purpose": "Keenable's page says the crawler reads public web pages to keep its search index up to date. The index answers queries from AI agents and apps, and the page says those answers link back to their sources.",
+            "effect of a block": "The crawler page says a site blocked from KeenableBot stays out of the Keenable index. It says that also takes the site out of answers drawn from the index.",
+            "robots": "Keenable says it follows RFC 9309. Its crawler page says a group for one of its names comes ahead of the * group and a change takes effect when it next reads robots.txt.",
+            "indexing rules": "Keenable's page lists noindex, nofollow and none. It says it reads them in a robots meta tag or X-Robots-Tag header and lets a site address them to keenablebot.",
+            "verification": "The page says each agent makes requests from its own fixed set of IP addresses. It says which name a request claims means little if the address is outside that agent's list.",
+            "history": "Keenable's change list marks September 2026 as the first time it published the page. The IP address lists were added in October 2026.",
+        },
+        "verification": "For KeenableBot, Keenable's page says to check the request address against https://app.keenable.ai/bot/keenablebot.json. Keenable says it is adding Web Bot Auth. At the time we read the page, it said the requests carried no signatures.",
+        "comparison": ("Search index for AI agents and apps", "Reads robots.txt and uses named groups first"),
+        "differences": "The list gives the same search purpose and shortens the operator name to Keenable. It leaves robots.txt unclear, while Keenable's page explains which group takes priority and when a rule takes effect.",
+        "rules": "Keenable's page says to wait for its next robots.txt fetch after changing the KeenableBot group. It says disallowing the crawler also keeps the site out of the answers that use the index.",
+        "faq": [
+            ("Can I address a page's indexing rule just to KeenableBot?",
+             "Keenable's crawler page says an instruction addressed to keenablebot applies to that crawler. It says to put the instruction in the robots meta tag or the X-Robots-Tag header."),
+        ],
+    },
+    "ShapBot": {
+        "lede": "Parallel's crawler page says ShapBot reads public web content for the search index that supports Parallel's web APIs.",
+        "topics": {
+            "purpose": "Parallel Web Systems says ShapBot discovers sites and collects publicly available web content. Its crawler page says this keeps the search index for its web APIs up to date.",
+            "robots": "Parallel's crawler page says ShapBot follows the ShapBot group when a site provides one and the * group otherwise. The page puts the wait for a robots.txt change at about a day.",
+            "rate": "The crawler page says a Crawl-delay in the ShapBot group slows the crawl. It also says the bot slows down if a server limits its requests, is overloaded or stops responding.",
+            "verification": "Parallel says it signs ShapBot requests with HTTP Message Signatures under Web Bot Auth, RFC 9421. The crawler page publishes both the signature keys and the list of IP addresses.",
+            "effect of a block": "Parallel's bots page says restricting ShapBot keeps the content out of its index. The page says that can make the content harder to find through its web APIs and search features.",
+        },
+        "verification": "Parallel's crawler page gives the IP address list at https://docs.parallel.ai/resources/shapbot.json. To check the signature, the page points to the keys at https://shapbot.parallel.ai/.well-known/http-message-signatures-directory.",
+        "comparison": ("Search index for web APIs", "Uses the ShapBot group or the * group"),
+        "differences": "Both sources name Parallel and say the crawler follows robots.txt. The list gives it the broader role of supplying AI data, while the crawler page explains how it finds sites for the search index behind the web APIs.",
+        "rules": "Parallel's crawler page says to give robots.txt changes about a day. If you already have a * group, check what you put in the ShapBot group because the page says the crawler uses the named group when it exists.",
+        "faq": [
+            ("Which server responses make ShapBot pause?",
+             "Parallel's crawler page says the crawler pauses if it receives a 429 or 503 response with a Retry-After header. The page also gives Crawl-delay as a way to slow ShapBot without blocking it."),
+        ],
+    },
+    "Shap-User": {
+        "lede": "Parallel's bots page says Shap-User marks requests made on behalf of users so site owners can see when a user asked for content.",
+        "topics": {
+            "purpose": "Parallel Web Systems says Shap-User is the name it uses when it reads content for a user. The bots page says it does not use that name to crawl the web automatically.",
+            "control": "Parallel's page describes this name as a way to see when a user asked for a fetch. It points site owners to ShapBot to manage automated crawling. The bots page leaves open whether a Shap-User group in robots.txt has any effect.",
+            "verification": "The bots page says Parallel signs Shap-User requests with HTTP Message Signatures under Web Bot Auth. It gives Shap-User's own keys for checking that signature.",
+        },
+        "verification": "Parallel's bots page says to verify the Web Bot Auth signature using the public keys at https://shap-user.parallel.ai/.well-known/http-message-signatures-directory.",
+        "comparison": ("Identifies fetches made on behalf of users", "No Shap-User group policy stated"),
+        "differences": "The list leaves the operator unclear, while the bots page names Parallel. The list calls it an AI assistant and the bots page describes a name used to identify fetches made for users. Neither source confirms a robots.txt rule for Shap-User.",
+        "rules": "These examples use the name we counted in the survey. Parallel's bots page gives no promise that either group controls a Shap-User fetch. For automated crawling, it points to ShapBot.",
+        "faq": [
+            ("Did any files name Shap-User without blocking every path?",
+             "One of the 61 readable files that named Shap-User lacked a whole-site block for it. A rule in a site's file records the site's instruction. Parallel's bots page gives no account of how Shap-User handles it."),
+        ],
+    },
+    "Channel3Bot": {
+        "lede": "Channel3's crawler page says Channel3Bot puts products into its catalog so AI agents can find them.",
+        "topics": {
+            "purpose": "Channel3's page says the crawler reads product detail pages for the Channel3 catalog. It collects product images, titles and descriptions, along with stock status and the versions of a product that are available.",
+            "robots": "The crawler page says Channel3Bot respects robots.txt at the root of the primary domain. Channel3 says its bot has a limit on how many requests it makes to a site at the same time.",
+            "verification": "Channel3 says it uses a DNS check in both directions to verify a request. The page advises against keeping a fixed list of its addresses because they can change without notice.",
+            "where it connects from": "The crawler page says requests come from AWS ECS instances. Channel3 says it crawls only from IP addresses based in the US.",
+        },
+        "verification": "Channel3's page says to look up the name for the request's IP address. The name should end in bot.trychannel3.com. Look up that name in turn and check that it gives back the address from the request.",
+        "comparison": ("Product catalog for AI agents", "Reads robots.txt from the primary domain"),
+        "differences": "The community list has a broad search label and leaves the owner and robots.txt behavior unclear. Channel3's page names Channel3, narrows the scope to products and says where it reads the rules.",
+        "rules": "Channel3's page says to put robots.txt at the root of the primary domain. It says its crawler does not support robots.txt files on subdomains, so a rule in a subdomain's file alone will not set this policy.",
+        "faq": [
+            ("Will a search for Channel3Bot find both published log signatures?",
+             "Channel3's crawler page publishes two user-agent strings. Only the longer string contains Channel3Bot. The shorter string begins with Channel3/1.0 and can be searched for using that value."),
+        ],
+    },
+    "AIWebIndex": {
+        "lede": "Lyrenth Inc.'s bot page says AIWebIndex builds its index of the public web.",
+        "topics": {
+            "purpose": "Lyrenth's bot page says AIWebIndex reads public pages for its web index. Lyrenth says it does not train foundation models on the pages it crawls.",
+            "robots": "The bot page says AIWebIndex follows RFC 9309, honors Disallow, Crawl-delay and Sitemap, and backs off on HTTP 429 and 503. Lyrenth says the bot stops when it cannot read robots.txt.",
+            "rate": "Lyrenth gives a limit of one page every 2 seconds per site, with more time between pages if the site's Crawl-delay requires it. The bot page says it renders pages that need a browser at most once every 10 seconds per site.",
+            "pause": "The bot page says that an HTTP 418 response pauses requests to the whole site for 30 days. Lyrenth says five HTTP 403 responses in a row trigger the same pause.",
+            "verification": "Lyrenth's page offers three ways to check a request. It publishes source IP ranges, signs requests with Web Bot Auth and gives a reverse DNS check under lyrenth.com.",
+        },
+        "verification": "Lyrenth's bot page says to compare the source IP address with https://lyrenth.com/bot/ip-ranges.json. It also lists a Web Bot Auth signature under RFC 9421 and a DNS check. The name returned for the IP is under lyrenth.com, and a forward lookup of that name confirms the address.",
+        "comparison": ("Index of the public web", "Follows robots.txt and stops if it cannot read the file"),
+        "differences": "The community list and the bot page agree on Lyrenth, the web index and following robots.txt.",
+        "rules": "Lyrenth's bot page says AIWebIndex follows a site's Crawl-delay if it calls for a longer wait than the crawler's own limit. It says the file must be readable before the crawler proceeds.",
+        "faq": [
+            ("Does Lyrenth give browser renders the same rate as other AIWebIndex requests?",
+             "Lyrenth's bot page gives AIWebIndex a ceiling of one page every 2 seconds per site. A page it has to render in a browser is subject to the slower ceiling of one render every 10 seconds per site."),
+        ],
+    },
+}
+
+LOOKUP_NOTES = {
+    "AzureAI-SearchBot": (
+        "We searched the web for the token with Microsoft's name and read Microsoft's Web IQ FAQ at https://learn.microsoft.com/en-us/web-iq/resources/faq.",
+        "The FAQ does not contain the token, and we found no operator page that names it.",
+    ),
+    "ChatGLM-Spider": (
+        "We searched the web for the token and read the home page at https://www.zhipuai.cn/.",
+        "The home page says nothing about a crawler or robots.txt, and we found no operator page that names the token.",
+    ),
+    "Echobot Bot": (
+        "We searched the web for the token.",
+        "The directories we found disagree on who runs it. We found no operator page that names it.",
+    ),
+    "Kangaroo Bot": (
+        "We checked https://kangaroollm.com.au/kangaroo-bot/, the address that bot directories give for its documentation.",
+        "That address forwarded to a parked domain with no crawler information.",
+    ),
+    "YaK": (
+        "We checked http://linkfluence.com/, an address bot directories report in the user-agent string. It led to a Meltwater product page at https://www.meltwater.com/en/use-case/consumer-intelligence.",
+        "The product page gives no crawler name, user-agent string or rules for robots.txt.",
+    ),
+}
+
+CLI_FAQ = [("Does the CLI overview tie web search or scraping to the qodercli name in robots.txt?",
+            "The overview says the built-in search and scraping tools retrieve current information. "
+            "It gives no robots.txt name for either tool. Our survey counted the name site owners put in their files.")]
+
+METHOD_LINK = '<p>Read the <a href="/learn/ai-crawler-directives/">survey method</a>.</p>'
+REFERENCE_READ = "October 2026"
+LOG_EXAMPLE_PREFIX = '192.0.2.1 - - [02/Dec/2026:00:00:00 +0000] "GET /example HTTP/1.1" 200 - "-" '
+# These five entries lack enough documented details to fill the shorter shape.
+FALLBACK_TOKENS = frozenset(LOOKUP_NOTES)
+
+
+def _paragraph(text: str, css: str = "") -> str:
+    """Escape prose and link any source addresses without changing their text."""
+    parts = re.split(r'(https?://[^\s<>"]+)', text)
+    for i in range(1, len(parts), 2):
+        url = parts[i].rstrip(".,")
+        address = escape(url)
+        parts[i] = f'<a href="{address}">{address}</a>' + parts[i][len(url):]
+    attr = f' class="{css}"' if css else ""
+    return f'<p{attr}>' + "".join(escape(part) if i % 2 == 0 else part
+                                 for i, part in enumerate(parts)) + '</p>'
+
+
+def _source_line(source: dict, read: str) -> str:
+    url = escape(source["source_url"])
+    served = ""
+    if source["served_at"] != source["source_url"]:
+        address = escape(source["served_at"])
+        served = f', served at <a href="{address}">{address}</a>'
+    dated = f', dated {escape(source["page_dated"])}' if source.get("page_dated") else ""
+    return f'<p class="operator-citation">Source <a href="{url}">{url}</a>{served}{dated}, read {read}.</p>'
+
+
+def _operator_section(token: str, source: dict, copy: dict, read: str) -> str:
+    name = escape(token)
+    if source["status"] == "operator_page":
+        operator = escape(source["operator_as_named_on_its_page"].split(" (")[0])
+        paragraphs = "".join(_paragraph(copy["topics"][entry["topic"]], "operator-statement")
+                             for entry in source["the_page_states"])
+        body = f'<h2>What {operator} says about {name}</h2>{paragraphs}{_source_line(source, read)}'
+    elif source["status"] == "operator_page_without_crawler_details":
+        body = (f'<h2>What does the CLI documentation tell us about {name}?</h2>'
+                f'<p class="where-we-looked">On {read} we read the Qoder CLI overview.</p>'
+                '<p class="operator-statement">The documentation describes a command-line AI coding assistant '
+                'that reads files, calls tools and runs commands in a terminal. '
+                'It says the assistant asks for confirmation before critical operations.</p>'
+                '<p class="operator-statement">The overview lists web search and web scraping as built-in tools '
+                'for getting current information.</p>'
+                + _source_line(source, read)
+                + '<p class="operator-statement">The overview gives no user-agent string, '
+                'robots.txt policy or way to verify a request.</p>')
+    else:
+        looked, saw = LOOKUP_NOTES[token]
+        body = (f'<h2>Did we find an operator page for {name}?</h2>'
+                + _paragraph(f'On {read}, {looked[0].lower() + looked[1:]}', "where-we-looked")
+                + _paragraph(saw, "operator-statement"))
+    return f'<section id="operator">{body}</section>'
+
+
+def _server_logs(token: str, source: dict, copy: dict) -> str:
+    agents = source["user_agent_strings"]
+    body = '<h2>What to look for in server logs</h2>'
+    if agents:
+        example = escape(LOG_EXAMPLE_PREFIX + '"' + agents[0] + '"')
+        body += f'<p>Example access-log line using the first user-agent string on the source page.</p><pre class="log-example">{example}</pre>'
+        if agents[1:]:
+            items = "".join(f'<li><code>{escape(agent)}</code></li>' for agent in agents[1:])
+            body += f'<p>Other user-agent strings on the source page</p><ul class="source-user-agents">{items}</ul>'
+    else:
+        body += '<p>We found no operator-published user-agent string.</p>'
+    body += f"<p>Search for the name in your access log.</p><pre class=\"log-search\">grep -Fi -- '{escape(token)}' access.log</pre>"
+    if any(entry["topic"] == "verification" for entry in source["the_page_states"]):
+        body += _paragraph(copy["verification"])
+    return f'<section id="server-logs">{body}</section>'
+
+
+def _operator_reference(row: dict, source: dict, copy: dict) -> str:
+    fields = [("operator", "Operator"), ("function", "Purpose"), ("respect", "Follows robots.txt")]
+    if not copy:
+        fields = fields[:1]
+    rows = []
+    for field, label in fields:
+        words = " / ".join(dict.fromkeys(f'“{escape(entry[field])}”' for entry in row["reference_entries"]))
+        if field == "operator" and not copy:
+            words += " No operator page we found confirms this list entry."
+        rows.append([label, words])
+    note = (f'<p>Wording from the community <a href="{REFERENCE}">ai.robots.txt list</a>, '
+            f'read in {REFERENCE_READ}.</p>')
+    headers = ["Field", "Community list wording"]
+    if copy:
+        headers.append("Operator page")
+        for cells, value in zip(rows, (source["operator_as_named_on_its_page"], *copy["comparison"])):
+            cells.append(escape(value))
+    heading = "How the community list compares" if copy else "What the community list says"
+    comparison = _paragraph(copy["differences"]) if copy else ""
+    return f'<section id="reference"><h2>{heading}</h2>{note}{_table(headers, rows)}{comparison}</section>'
+
+
+def _survey_rank(row: dict) -> str:
+    rank = _ordinal(row["naming_position"])
+    return f'It ranked {rank} for mentions by name among the {_n(row["eligible_count"])} entries in the <a href="/ai-crawlers/">crawler index</a>.'
+
+
+def _outside_naming(overall: dict) -> str:
+    """A block can sit in a file our naming count does not include; say so where it does."""
+    if not overall["blocked_unnamed"]:
+        return ""
+    return (f'Our count of files naming it leaves out {_n(overall["blocked_unnamed"])} '
+            f'of the {_n(overall["blocked"])} files that record a block.\n')
+
+
+def _operator_counts(row: dict) -> str:
+    overall, top, rest = (row[key] for key in ("overall", "top", "rest"))
+    return f'''<section id="survey-counts"><h2>What the October survey found</h2>
+<p>Across {_n(overall["readable"])} readable files, {_n(overall["named"])} named it, or {_p(overall["named_pct"])}, and {_n(overall["blocked"])} recorded a whole-site block, or {_p(overall["blocked_pct"])}.
+Among the {_n(top["readable"])} readable files from Tranco's top {_n(row["method"]["top_limit"])} sites, {_n(top["named"])} named it, or {_p(top["named_pct"])}, and {_n(top["blocked"])} blocked it, or {_p(top["blocked_pct"])}, compared with {_n(rest["named"])} mentions by name and {_n(rest["blocked"])} blocks among {_n(rest["readable"])} readable files below those ranks, shares of {_p(rest["named_pct"])} and {_p(rest["blocked_pct"])}.
+{_outside_naming(overall)}{_survey_rank(row)}</p>{METHOD_LINK}</section>'''
+
+
+def _operator_rules(token: str, source: dict, copy: dict) -> str:
+    robots_token = source.get("robots_token")
+    name = escape(robots_token or token)
+    framing = copy["rules"] if copy else (
+        "These groups show how the survey name can appear in robots.txt. "
+        "We found no source that says how a request using the name handles either rule."
+    )
+    heading = "How to block or allow it" if robots_token else "Example robots.txt groups"
+    block = "Block the whole site" if robots_token else "Example whole-site block"
+    allow = "Allow access" if robots_token else "Example allow rule"
+    return f'''<section id="rules"><h2>{heading}</h2>
+{_paragraph(framing)}
+<h3>{block}</h3><pre><code>User-agent: {name}
+Disallow: /</code></pre>
+<h3>{allow}</h3><pre><code>User-agent: {name}
+Allow: /</code></pre></section>'''
+
+
+def _operator_related(source: dict, rows: list[dict]) -> str:
+    related = source.get("related_names_on_the_page", [])
+    if not related:
+        return ""
+    built = {token_key(row["token"]): row for row in rows if row["publish"] or row["existing_page"]}
+    items = []
+    for item in related:
+        name = escape(item["name"])
+        sibling = built.get(token_key(item["name"]))
+        if sibling:
+            name = f'<a href="{_url(sibling)}">{name}</a>'
+        items.append(f'<li><strong>{name}</strong>. {escape(item["says"])}</li>')
+    return '<section id="related"><h2>Other names on the source page</h2><ul>' + "".join(items) + '</ul></section>'
+
+
+def _operator_body(row: dict, source: dict) -> tuple[str, list[tuple[str, str]]]:
+    token = row["token"]
+    read = date.fromisoformat(source["read"]).strftime("%-d %B %Y")
+    copy = OPERATOR_COPY.get(token, {})
+    overall = row["overall"]
+    by_name = overall["named_blocked"]  # files that both name it and block every path
+    opening = copy["lede"] if copy else f'We found no operator page for {token} on {read}.'
+    lede = (f'{opening} Of the {_n(overall["readable"])} readable robots.txt files in our '
+            f'{row["method"]["month"]} survey, {_n(overall["named"])} named it and {_n(by_name)} blocked it by name.')
+    lead = _paragraph(lede, "lede") + _operator_section(token, source, copy, read)
+    reference = _operator_reference(row, source, copy)
+    rules = _operator_rules(token, source, copy)
+    if token in FALLBACK_TOKENS:
+        body = (lead + reference + _measurement(row) + _change(row) + rules
+                + f'<p>{_survey_rank(row)}</p>' + METHOD_LINK)
+        return body, _faq(row)
+    body = lead + _server_logs(token, source, copy) + reference + _operator_counts(row) + rules
+    return body, copy["faq"] if copy else CLI_FAQ
+
+
 def _next_step(src: str) -> str:
     block = with_next_step("", src)
     block = block.replace("&ndash;", "-").replace("&mdash;", ", ")
@@ -748,16 +1055,23 @@ TRAFFIC_POINTERS = {
 def _page(row: dict, rows: list[dict]) -> Path:
     token, month = escape(row["token"]), row["method"]["month"]
     pointer = TRAFFIC_POINTERS.get(row["token"], "")
-    body = (f'<p class="lede">{_opening(row)}</p>' + pointer + _reference(row) + _measurement(row)
-            + _change(row) + _rules(row) + _context(row, rows))
+    source = F.ai_crawler_operator_sources().get(row["token"])
+    closer = _next_step("ai-crawlers-" + row["slug"])
+    if source:
+        body, faq = _operator_body(row, source)
+        closer = _operator_related(source, rows) + closer
+    else:
+        body = (f'<p class="lede">{_opening(row)}</p>' + pointer + _reference(row) + _measurement(row)
+                + _change(row) + _rules(row) + _context(row, rows))
+        faq = _faq(row)
     return render(cat="ai-crawlers", slug=row["slug"],
                   title=escape(_title(row["token"])),
                   h1=token, desc=f'{row["token"]} in the {month} robots.txt survey. Operator, purpose, named and blocked counts, and rules to allow or block it.',
                   crumb=f'<a href="/ai-crawlers/">AI crawlers</a> / {token}',
-                  body=body, faq=_faq(row),
-                  published="2026-11-11", modified="2026-11-21" if pointer else None,
+                  body=body, faq=faq,
+                  published="2026-11-11", modified="2026-12-03" if source else ("2026-11-21" if pointer else None),
                   noindex_only=f'/ai-crawlers/{row["slug"]}/' in noindex_list.paths(),
-                  closer=_next_step("ai-crawlers-" + row["slug"]))
+                  closer=closer)
 
 
 SORT_SCRIPT = '''<script>

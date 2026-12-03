@@ -8,13 +8,16 @@ carry first-party numbers, and link out to the Index rather than asserting.
 """
 from __future__ import annotations
 
+import json
 import sys
+from collections import Counter
+from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import facts as F  # noqa: E402
 from articles.tools_download import download_links  # noqa: E402
-from render import FREE_LINE, INTEL, INTEL_DMG, N_CHECKS, PLATFORMS, download_url, render  # noqa: E402
+from render import DATA, FREE_LINE, INTEL, INTEL_DMG, N_CHECKS, PLATFORMS, _human_date, download_url, render  # noqa: E402
 
 
 def _index_numbers() -> dict:
@@ -226,6 +229,17 @@ first.</p>
 """
 
 def seo_audit() -> Path:
+    audit_path = DATA / "real-questions-2026-11-11" / "audit.json"
+    audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    findings = {row["check_id"]: row for row in audit["plan"]}
+    report_rows = "".join(
+        f'<tr><th scope="row">{escape(row["title"].replace("recognised", "recognized"))}</th>'
+        f'<td>{escape(row["detail"])}</td><td>{", ".join(escape(url) for url in row["urls"])}</td></tr>'
+        for row in (findings["ai.weak_sameas"], findings["cvr.message_mismatch"]))
+    audit_date = _human_date(audit["started_at"].split("T")[0])
+    counts = Counter(row["lane_label"] for row in F.check_pages()["rows"])
+    area_rows = "".join(f'<tr><th scope="row">{escape(area)}</th><td>{count}</td></tr>'
+                        for area, count in sorted(counts.items()))
     label = "Run a free audit of your site"
     free_sentence = FREE_LINE.partition(". Pro:")[0].replace("Free: ", "The free version shows ", 1) + "."
     free_path = (f'<p class="free-audit-path">{free_sentence} '
@@ -248,6 +262,14 @@ on your own computer, with no account and no sign-up:</p>
 <p>To check a single page first, with nothing to install, the free <a href="/tools/seo-checker/">SEO checker</a>
 scores one address in your browser and shows what to fix on it.</p>
 </div>
+
+<h2>Are an SEO audit, a site audit and a website audit the same?</h2>
+<p>In SEO, people use all three names for the same job. The report ranks the problems and
+names the page or pages where each one shows up. That lets you open the affected page before
+you spend time on a fix.</p>
+<p>Someone who asks for a website audit may also want you to check things like a contact form
+or whether the site works well on a phone. Ask what they want to learn before you start. If the
+problem is that key pages are missing from search, start with crawl access and indexing.</p>
 
 <h2>What does an SEO audit include?</h2>
 <p>Start with whether search engines can reach and index the pages. Then check what those
@@ -313,7 +335,17 @@ crawl, and <a href="/learn/marketing-tag-audit/">whether your tracking is on eve
 which is a different question from whether it is installed.</li>
 </ul>
 
-{free_path}
+<h2>What are the parts of a technical SEO audit?</h2>
+<p>The <a href="/checks/">Check Engine check reference</a> groups its checks by area. The counts
+below tell you how many checks the reference lists, even if your own report has several findings
+from the same check or has none from that area.</p>
+<div class="wrap-tbl"><table class="cmp" id="seo-audit-check-counts">
+<caption>Checks listed in the Check Engine reference by area</caption>
+<thead><tr><th scope="col">Area</th><th scope="col">Checks</th></tr></thead>
+<tbody>{area_rows}</tbody></table></div>
+<p>Start with the area that fits the trouble you see. If a page is missing from search, look at
+crawlability and indexing. If the audit flags a link, the links section of the reference explains
+what the check looks for and where to start on the affected page.</p>
 
 {_field_section()}
 <h2>How can I run a free SEO audit?</h2>
@@ -331,6 +363,14 @@ Ahrefs, its crawler is <a href="/vs/ahrefs-site-audit-alternative/">Ahrefs Site 
 is paid for.</p>
 
 <h2>What a good audit report looks like</h2>
+<p>These rows come from Check Engine's own audit of <a href="{escape(audit['url'], quote=True)}">its site</a>
+on {audit_date}, using version {escape(audit['version'])}. Both point to the home page. One shows which
+profile the page links to in its <code>sameAs</code> markup. The other prints the title and heading so you
+can read them side by side.</p>
+<div class="wrap-tbl"><table class="cmp" id="seo-audit-report-example">
+<caption>Findings from the ranked fix plan</caption>
+<thead><tr><th scope="col">Finding</th><th scope="col">Detail from the report</th><th scope="col">Page</th></tr></thead>
+<tbody>{report_rows}</tbody></table></div>
 <p>Three tests. If a report fails them, it will not get acted on:</p>
 <ol>
 <li><strong>Is there a first task?</strong> Not a category: a specific first thing.</li>
@@ -347,7 +387,7 @@ against effort, and marks areas it could not assess as unknown rather than passi
 """
     return render(
         cat="learn", slug="seo-audit",
-        modified="2026-11-24",
+        modified="2026-12-03",
         title="What is an SEO audit? A checklist | Docket",
         desc=("An SEO audit checks whether search engines can find, understand and choose to "
               "show your site. Use this checklist to find faults and choose what to fix first."),

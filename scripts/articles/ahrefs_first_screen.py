@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Ahrefs facts from the supplied 20 November 2026 reading only."""
+"""Ahrefs facts from the supplied readings and a worked crawl count."""
+import json
+import re
 from pathlib import Path
 
+import facts as F
 from comparisons import CTA_LINK_EXPERIMENT, _measured, source_link
-from render import N_CHECKS, N_LANES, PRICE_COMPACT, founding_price_sentence, render
+from render import DATA, N_CHECKS, N_LANES, PRICE_COMPACT, _human_date, founding_price_sentence, render
 
 READ = "20 November 2026"
 AUDIT = "https://ahrefs.com/site-audit"
@@ -27,6 +30,23 @@ def checked(company: str, *sources: tuple[str, str]) -> str:
 
 
 def build() -> Path:
+    credit_reading = F.ahrefs_credits()
+    rules = credit_reading["credit_rules"]
+    help_article = credit_reading["help_centre"][0]
+    read = _human_date(credit_reading["read"])
+    capture = DATA / "real-questions-2026-11-11"
+    audit = json.loads((capture / "audit.json").read_text(encoding="utf-8"))
+    pages = audit["stats"]["pages_crawled"]
+    free_allowance = rules["free_credits_per_verified_project_per_month"]
+    fit = "fits within" if pages <= free_allowance else "exceeds"
+    audit_date = _human_date(audit["started_at"].split("T")[0])
+    free_items = "".join(f"<li>{item[0].upper() + item[1:]}</li>"
+                         for item in rules["free_to_crawl"])
+    cli_help = (capture / "cli-audit-help.txt").read_text(encoding="utf-8")
+    read_times = json.loads((capture / "read-times.json").read_text(encoding="utf-8"))
+    cli_read = _human_date(read_times["files"]["cli-audit-help.txt"]["read_at"].split("T")[0])
+    formats = re.search(r"--format \{([^}]+)\}", cli_help).group(1).split(",")
+    format_list = ", ".join(f"<code>{name}</code>" for name in formats)
     offer = founding_price_sentence() or f"{PRICE_COMPACT}."
     rows = ''.join(f'<tr><th scope="row">{name}</th><td>${monthly:.2f} a month</td>'
                    f'<td>{credits:,}</td><td>{pages:,}</td></tr>'
@@ -40,15 +60,32 @@ def build() -> Path:
 Ahrefs does not list a separate Content Audit tool on the pages read; its {source_link("content-audit blog", CONTENT)} describes a process.</p>
 {checked("Ahrefs", ("Site Audit", AUDIT), ("Ahrefs Free", FREE), ("pricing", PLANS), ("content audit", CONTENT))}
 
-<h2>Choose between a free crawl and a paid plan</h2>
-<p>Start with the site you need to audit and the size of the crawl. Ahrefs Free provides
-Site Audit for verified websites. Its free allowance is {FREE_CREDITS:,} crawl credits per
-verified project per month. The Webmaster Tools page says those credits are used when you
-crawl an HTML page returning status code 200.</p>
-<p>That is a monthly allowance. Before repeating a crawl after repairs, leave room for the
-pages you will read again. Keep the allowance beside your URL list so a partial result does
-not get mistaken for a complete review.</p>
-{checked("Ahrefs", ("Free allowance and credit rules", FREE))}
+<h2>What spends an Ahrefs Site Audit crawl credit?</h2>
+<p>Ahrefs counts one credit for {rules["spends_a_credit"].replace(" (OK)", " OK")}. These are free to crawl.</p>
+<ul>{free_items}</ul>
+<p>Ahrefs Free gives you {free_allowance:,} credits per verified project each month.</p>
+<p>{'Pay-as-you-go is off by default. ' if rules['pay_as_you_go_off_by_default'] else ''}If you turn it on,
+those extra credits last {rules["pay_as_you_go_credits_last_billing_months"]} billing months.</p>
+<p class="verified-note">{source_link(help_article['title'], help_article['url'])} is dated
+{help_article["dated_by_ahrefs"]} by Ahrefs. We read it and the
+{source_link("Ahrefs pricing page", credit_reading["source"])} on {read}.</p>
+<p><strong>Our arithmetic.</strong> Check Engine crawled {pages:,} pages on our own site on {audit_date}.
+If every one of those pages were an internal HTML page returning 200, the same count would take
+{pages:,} &times; 1 credit, or {pages:,} credits. Count only pages that meet that rule when you do the math
+for your own site.</p>
+<p>That count {fit} the free monthly allowance for a verified project.
+For a larger crawl, see the table under <strong>Read both paid crawl limits</strong> below.
+Compare the monthly credits and the page cap for one project.</p>
+
+<h2>How do I run a first crawl with Ahrefs Site Audit?</h2>
+<ol>
+<li>Verify the site to use the <a href="{FREE}">Ahrefs Free</a> allowance.</li>
+<li>If you use a paid plan, check the page cap per project in the paid plan table below. Use that number for the
+size of one project and the monthly credits for how many pages you can read over the month.</li>
+<li>Count successful internal HTML pages when you budget credits. Redirects, error pages, asset files
+and links to other sites are free to crawl.</li>
+</ol>
+<p class="verified-note">Credit rules and project caps read on Ahrefs' own pages on {read}.</p>
 
 <h2>Read both paid crawl limits</h2>
 <p>Ahrefs' pricing page includes Site Audit and Always-on audit in Lite. Standard includes
@@ -95,6 +132,13 @@ If you need a crawler running while your computer is off, keep that requirement 
 buying brief. {offer}</p>
 {_measured("<p>This is our app checking our own site. Read the findings to judge whether its fix plan fits the work you need to do.</p>", "list")}
 
+<h2>What can Check Engine export?</h2>
+<p>The <code>checkengine audit --help</code> output captured on {cli_read} lists the supported report formats.</p>
+<p>{format_list}. Text is the default. To write a PDF, give <code>-o</code> an output file.</p>
+<p>Pick HTML or PDF if you want a report someone can read. Pick CSV if you want to work through
+findings in a spreadsheet. JUnit XML gives you a test case for each check, using the same failure
+threshold as the command's exit code.</p>
+
 <h2>Compare a result before spending money</h2>
 <p>Pick a part of the site you know well and inspect the affected pages beside the report.
 Check that you can find the reported problem and carry out its repair. After making the
@@ -121,7 +165,7 @@ For Check Engine's license and refund terms, read <a href="/pricing/">our pricin
         desc="A cheaper Ahrefs Site Audit alternative? Its prices and crawl limits, read 20 November 2026, compared with a one-time local fix plan.",
         h1="Ahrefs Site Audit alternative: free limits and paid plans",
         crumb='<a href="/">Check Engine</a> / <a href="/vs/">Compare</a> / Ahrefs',
-        body=body, modified="2026-11-24",
+        body=body, modified="2026-12-03",
         faq=[
             ("How many free Ahrefs crawl credits does a verified project get?",
              f"Ahrefs Free gives {FREE_CREDITS:,} crawl credits per verified project per month. "

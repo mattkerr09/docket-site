@@ -20,6 +20,7 @@ import datetime
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -159,6 +160,7 @@ import learn_crawler_directives  # noqa: E402
 import title_ii  # noqa: E402
 import public_site_check  # noqa: E402
 import help_pages  # noqa: E402
+import check_merges  # noqa: E402
 import check_pages  # noqa: E402
 import learn_seo_audit_report  # noqa: E402
 import best_free_seo_audit_plugins  # noqa: E402
@@ -1831,10 +1833,28 @@ and Semrush Site Audit, each naming what the other does better.</li>
     )
 
 
-def legal_redirect_stubs() -> list[Path]:
-    """Keep guessed legal addresses working, using the existing Moved stub shape."""
+def moved_stub(page: Path, title: str, target: str) -> Path:
     from render import BING_SITE_VERIFICATION
 
+    page.parent.mkdir(parents=True, exist_ok=True)
+    page.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+{BING_SITE_VERIFICATION}
+<title>Moved: {title}</title>
+<link rel="canonical" href="{BASE}{target.split("#", 1)[0]}">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url={target}">
+</head><body>
+<p>This page has moved to <a href="{target}">{target}</a>.</p>
+<footer>
+<p>Made by <a href="https://kerrandcompanyholdings.com/">Kerr &amp; Company</a></p>
+</footer>
+</body></html>
+''', encoding="utf-8")
+    return page
+
+
+def legal_redirect_stubs() -> list[Path]:
+    """Keep guessed legal addresses working, using the existing Moved stub shape."""
     redirects = {
         "privacy": ("Privacy policy", "/legal/privacy/"),
         "terms": ("Terms", "/legal/terms/"),
@@ -1845,28 +1865,12 @@ def legal_redirect_stubs() -> list[Path]:
     pages = []
     for slug, (title, target) in redirects.items():
         page = SITE / slug / "index.html"
-        page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
-{BING_SITE_VERIFICATION}
-<title>Moved: {title}</title>
-<link rel="canonical" href="{BASE}{target}">
-<meta name="robots" content="noindex,follow">
-<meta http-equiv="refresh" content="0; url={target}">
-</head><body>
-<p>This page has moved to <a href="{target}">{target}</a>.</p>
-<footer>
-<p>Made by <a href="https://kerrandcompanyholdings.com/">Kerr &amp; Company</a></p>
-</footer>
-</body></html>
-''', encoding="utf-8")
-        pages.append(page)
+        pages.append(moved_stub(page, title, target))
     return pages
 
 
 def vs_flat_redirect_stubs(pages: list[Path]) -> list[Path]:
     """Keep guessed flat comparison addresses working as new pages are added."""
-    from render import BING_SITE_VERIFICATION
-
     stubs = []
     for target_page in pages:
         relative = target_page.relative_to(SITE)
@@ -1876,22 +1880,32 @@ def vs_flat_redirect_stubs(pages: list[Path]) -> list[Path]:
         title = html.escape(slug.replace("-", " "))
         target = f"/vs/{slug}/"
         page = SITE / f"vs-{slug}" / "index.html"
-        page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
-{BING_SITE_VERIFICATION}
-<title>Moved: {title}</title>
-<link rel="canonical" href="{BASE}{target}">
-<meta name="robots" content="noindex,follow">
-<meta http-equiv="refresh" content="0; url={target}">
-</head><body>
-<p>This page has moved to <a href="{target}">{target}</a>.</p>
-<footer>
-<p>Made by <a href="https://kerrandcompanyholdings.com/">Kerr &amp; Company</a></p>
-</footer>
-</body></html>
-''', encoding="utf-8")
-        stubs.append(page)
+        stubs.append(moved_stub(page, title, target))
     return stubs
+
+
+def repoint_check_links(redirects: dict[str, str]) -> None:
+    """Keep links in assembled pages one click from the moved explanation."""
+    if not redirects:
+        return
+    hosts = {item["HOST"] for item in brand.BRANDS.values()}
+    hrefs = re.compile(r"""(<a\b[^>]*?\s+href\s*=\s*)(["'])(.*?)\2""", re.I | re.S)
+
+    for page in SITE.rglob("*.html"):
+        location = BASE + "/" + page.relative_to(SITE).as_posix().removesuffix("index.html")
+
+        def repoint(match: re.Match) -> str:
+            url = urlsplit(urljoin(location, html.unescape(match[3])))
+            if url.hostname not in hosts:
+                return match[0]
+            path = url.path.removesuffix("/index.html").rstrip("/") + "/"
+            target = redirects.get(path)
+            return f"{match[1]}{match[2]}{target}{match[2]}" if target else match[0]
+
+        raw = page.read_text(encoding="utf-8")
+        updated = hrefs.sub(repoint, raw)
+        if updated != raw:
+            page.write_text(updated, encoding="utf-8")
 
 
 def stamp_build_id() -> str:
@@ -2009,6 +2023,10 @@ def link_real_questions(pages: list[Path]) -> None:
 
 def main() -> int:
     DOWNLOAD_TARGETS.clear()
+    merges = check_merges.load()
+    check_redirects = {row["check_path"]: row["guide_path"] + "#check"
+                       for row in merges if row["outcome"] == "redirect"}
+    check_noindex = frozenset(row["check_path"] for row in merges if row["outcome"] == "noindex")
     pages: list[Path] = [home.build(), index_page.build(), checks_page()]
     # 20 November 2026 first screens: register the refreshed Ahrefs page here
     # too, so historical tests replaying comparisons keep this later rewrite.
@@ -2133,7 +2151,7 @@ def main() -> int:
     pages += title_ii.build_all()
     pages += public_site_check.build_all()
     pages += help_pages.build_all()
-    pages += check_pages.build_all()
+    pages += check_pages.build_all(redirects=check_redirects, noindex_paths=check_noindex)
     pages += learn_seo_audit_report.build_all()
     pages += best_free_seo_audit_plugins.build_all()
     pages += learn_free_seo_audit_api.build_all()
@@ -2152,14 +2170,9 @@ def main() -> int:
     # Redirect stubs are not sitemap entries, just like the retired article addresses.
     legal_redirect_stubs()
     vs_flat_redirect_stubs(pages)
+    for path, target in check_redirects.items():
+        moved_stub(SITE / path.lstrip("/") / "index.html", path, target)
     download_redirect()
-
-    write_robots()
-    write_llms_txt()
-    write_offer()
-    write_sitemap(pages, exclude_paths=noindex_list.paths())
-    write_static()
-    stamp_competitor_claims(pages)
 
     # Redirects predate the assembler. Their source copy lets either brand be
     # rebuilt after the other without carrying words over from the last mode.
@@ -2169,6 +2182,14 @@ def main() -> int:
         if brand.FORMERLY:
             branded = branded.replace("</footer>", brand.formerly_note() + "</footer>", 1)
         (SITE / relative).write_text(branded, encoding="utf-8")
+
+    repoint_check_links(check_redirects)
+    write_robots()
+    write_llms_txt()
+    write_offer()
+    write_sitemap(pages, exclude_paths=noindex_list.paths() | check_noindex)
+    write_static()
+    stamp_competitor_claims(pages)
 
     # This inventory is derived from the tree and excluded from the build-id
     # input so adding it cannot change an otherwise identical default build.

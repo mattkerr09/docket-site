@@ -32,6 +32,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from check_merges import check_row, check_section, finding_wording, sentences  # noqa: E402
 from render import render  # noqa: E402
 
 
@@ -66,10 +67,8 @@ error branch and produced a medium-severity finding saying the reader's hreflang
 
 <p>Worth its own paragraph, because the fix here was to report <em>less</em>.</p>
 
-<p>When a target refuses the crawler, the check could add an "unverified" note of its own. It does
-not, because if the site is refusing the audit at all, the site-level check already says so,
-clearly, once. <strong>Two findings describing one fact are not twice as informative; they are the
-same news twice, and the reader has to work out they are the same thing.</strong></p>
+<p>If the site refuses the whole audit, the site-level check already says so.
+Look there for a refusal that affects the crawl as a whole.</p>
 
 <p>For what a refusal does and does not tell you, see
 <a href="/how-to/pages-an-audit-could-not-reach/">"could not be reached" is not a
@@ -145,6 +144,18 @@ health. Its siblings cover the other halves of the subject:
 <a href="/how-to/fix-hreflang-return-tags/">return tags and the four ways a set breaks &rarr;</a>,
 and <a href="/how-to/fix-invalid-hreflang-codes/">invalid language and region codes &rarr;</a>.</p>
 """
+    row = check_row("intl.hreflang_targets")
+    condition = sentences(row, "condition")
+    unusable = finding_wording(row, "intl.hreflang_bad_target", "at unusable URLs")
+    unchecked = finding_wording(row, "intl.hreflang_target_unchecked", "could not be reached")
+    body += check_section(
+        row, "Which targets get a finding",
+        " ".join(sentences(row, "pages")[:2] + condition[:2]),
+        " ".join(condition[2:4]),
+        f'The medium finding says hreflang tags point "{unusable}". '
+        f'The notice says hreflang targets "{unchecked}".',
+        " ".join(sentences(row, "fix")[1:3]),
+    )
     return render(
         cat="how-to", slug="hreflang-targets-that-look-dead",
         title="Why an hreflang target is reported as dead",
@@ -153,6 +164,7 @@ and <a href="/how-to/fix-invalid-hreflang-codes/">invalid language and region co
         h1="Why an hreflang target is reported as dead",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / hreflang targets',
         body=body,
+        modified="2026-12-03",
         faq=[
             ("My hreflang targets load fine but the audit calls them unreachable. Why?",
              "Because the crawler got no response: a refused connection, a DNS hiccup or a "

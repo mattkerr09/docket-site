@@ -17,6 +17,10 @@ BASE = "https://checkengineseo.com"
 NAME_PAGE = re.compile(r"/(ai-crawlers|checks)/[a-z0-9-]+/")
 PROTECTED = """exasearchbot keenablebot qodercli kangaroo-bot yak azureai-searchbot
 channel3bot chatglm-spider echobot-bot shap-user shapbot aiwebindex""".split()
+SITEMAP_BEFORE_EXCLUSIONS = 462
+
+sys.path.append(str(SITE.parent / "scripts" / "articles"))
+import check_merges
 
 
 class Page(HTMLParser):
@@ -50,20 +54,24 @@ class Page(HTMLParser):
             self.in_head = False
 
 
-def test_built_site(listed):
+def test_built_site(listed, merges):
     assert len(listed) == 140, len(listed)
     digest = hashlib.sha256("\n".join(sorted(listed)).encode("utf-8")).hexdigest()
     assert digest == "630ba91b0f2b1440d0992ab79b8f0aa405503db63cd9c0733fc44890155a3661", digest
     assert all(NAME_PAGE.fullmatch(path) and path != "/ai-crawlers/hosts/" for path in listed)
     assert listed.isdisjoint(f"/ai-crawlers/{slug}/" for slug in PROTECTED)
 
+    redirects = {row["check_path"]: row["guide_path"] + "#check"
+                 for row in merges if row["outcome"] == "redirect"}
+    excluded = listed | {row["check_path"] for row in merges if row["outcome"] != "left"}
+    expected = SITEMAP_BEFORE_EXCLUSIONS - len(excluded)
     sitemap = ElementTree.parse(SITE / "sitemap.xml")
     urls = [entry.findtext("{*}loc") for entry in sitemap.findall("{*}url")]
-    assert len(urls) == len(set(urls)) == 322, len(urls)
-    assert listed.isdisjoint(urlsplit(url).path for url in urls)
+    assert len(urls) == len(set(urls)) == expected, (len(urls), expected)
+    assert excluded.isdisjoint(urlsplit(url).path for url in urls)
     urls = set(urls)
 
-    for path in sorted(listed):
+    for path in sorted(excluded - redirects.keys()):
         raw = (SITE / path.lstrip("/") / "index.html").read_text(encoding="utf-8")
         page = Page(raw)
         assert page.robots == [(True, "noindex")], (path, page.robots)
@@ -81,12 +89,13 @@ def test_built_site(listed):
             if not NAME_PAGE.fullmatch(path) or path == "/ai-crawlers/hosts/":
                 continue
             built.add(path)
-            if path not in listed:
+            if path not in excluded:
                 page = Page(file.read_text(encoding="utf-8"))
                 assert not any(re.search(r"\bnoindex\b", value, re.I) for _, value in page.robots), path
                 assert BASE + path in urls, path
         assert len(built) == count, (group, len(built))
-        assert built <= hub.links, (group, built - hub.links)
+        destinations = {redirects.get(path, path) for path in built}
+        assert destinations <= hub.links, (group, destinations - hub.links)
 
     for line in (SITE / "robots.txt").read_text(encoding="utf-8").splitlines():
         directive, _, value = line.partition("#")[0].partition(":")
@@ -95,11 +104,11 @@ def test_built_site(listed):
             prefix = re.escape(pattern.removesuffix("$")).replace(r"\*", ".*")
             if pattern.endswith("$"):
                 prefix += "$"
-            assert not any(re.match(prefix, path) for path in listed), line
+            assert not any(re.match(prefix, path) for path in excluded), line
+    return expected
 
 
 def test_empty_list(listed):
-    sys.path.insert(0, str(SITE.parent / "scripts" / "articles"))
     import ai_crawler_pages as crawlers
     import check_pages as checks
     import facts as F
@@ -122,6 +131,6 @@ def test_empty_list(listed):
 
 if __name__ == "__main__":
     listed = noindex_list.paths()
-    test_built_site(listed)
+    expected = test_built_site(listed, check_merges.load())
     test_empty_list(listed)
-    print("NOINDEX 2026-12 ok: 140 pages tagged, 322 sitemap URLs, both hubs and rollback verified")
+    print(f"NOINDEX 2026-12 ok: frozen list, {expected} sitemap URLs, both hubs and rollback verified")

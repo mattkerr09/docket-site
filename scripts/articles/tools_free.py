@@ -17,6 +17,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -26,7 +27,7 @@ import facts as F  # noqa: E402
 from articles.tools_download import download_links  # noqa: E402
 from brand import SHORT  # noqa: E402
 from render import (CHROME_ADDON, HAS_SAMPLE, INTEL, INTEL_DMG, N_CHECKS, N_LANES, price_sentence, PRICE_TODAY,  # noqa: E402
-                    REFUND_DAYS, SAMPLE_REPORT, buy_block, checkout_url, download_url,
+                    REFUND_DAYS, SAMPLE_REPORT, _human_date, buy_block, checkout_url, download_url,
                     price_req_html, render)
 
 WORKER = "https://ai-crawler-check.kerrco.workers.dev"
@@ -335,6 +336,90 @@ def robots_case_counts() -> dict:
             "fixed": older - newer}
 
 
+def _robots_example() -> str:
+    matcher = Path(__file__).resolve().parents[2] / "workers/ai-crawler-check/src/robots.js"
+    # The title tests build a partial snapshot that only carries the page checker.
+    if not matcher.is_file():
+        return ""
+    robots = """User-agent: Googlebot
+Disallow: /drafts/
+Allow: /drafts/preview/
+
+User-agent: GPTBot
+Disallow: /drafts/
+Disallow: /notes/"""
+    urls = [f"https://example.com{path}" for path in
+            ("/", "/drafts/story/", "/drafts/preview/story/", "/notes/update/")]
+    agents = ["Googlebot", "GPTBot"]
+    verdict = """
+function exampleVerdict(parsed, agent, address) {
+  const url = new URL(address);
+  const result = evaluate(parsed, agent, url.pathname + url.search);
+  return (result.allowed ? 'Allowed' : 'Blocked') + (result.rule ? ' by ' + result.rule : ', no rule matches');
+}
+"""
+    node = f"""import {{ parseRobots, evaluate }} from {json.dumps(matcher.as_uri())};
+import {{ readFileSync }} from 'node:fs';
+{verdict}
+const [file, urls, agents] = JSON.parse(readFileSync(0, 'utf8'));
+const parsed = parseRobots(file);
+console.log(JSON.stringify(urls.map(url => agents.map(agent => exampleVerdict(parsed, agent, url)))));
+"""
+    result = subprocess.run(["node", "--input-type=module", "-e", node],
+                            input=json.dumps([robots, urls, agents]), text=True,
+                            stdout=subprocess.PIPE, check=True)
+    rows = "".join(
+        f'<tr><th scope="row"><code>{html.escape(url)}</code></th>'
+        + "".join(f"<td>{html.escape(answer)}</td>" for answer in answers) + "</tr>"
+        for url, answers in zip(urls, json.loads(result.stdout)))
+    facts = F.robots_txt_facts()
+    read = _human_date(facts["read"])
+    return f"""
+<h2>How do I test a robots.txt file before it goes live?</h2>
+<p>Try the sample below, or paste your own rules over it. The table checks the example addresses
+using the text in the box. You can change that text without changing a file on your site.
+The check runs in this page with the same matcher as the live URL test above.</p>
+<form id="robots-example" class="serp-form">
+  <label for="robots-example-file">Robots.txt rules</label>
+  <textarea id="robots-example-file" rows="8" spellcheck="false">{html.escape(robots)}</textarea>
+  <button class="btn" type="submit">Test these rules</button>
+  <p id="robots-example-status" role="status" aria-live="polite"></p>
+</form>
+<div class="wrap-tbl"><table class="cmp" id="robots-example-results">
+<caption>What each crawler may read under these rules</caption>
+<thead><tr><th scope="col">URL</th><th scope="col">Googlebot</th><th scope="col">GPTBot</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<p>Look at the preview URL. The longer <code>Allow</code> wins for Googlebot because both paths
+match. GPTBot has its own group and only has a <code>Disallow</code> for that folder. Try adding
+the preview rule to its group, then run the test again and see which verdict changes.</p>
+<p>The notes URL shows how a rule in one group applies to that crawler. The home page shows what
+happens when neither crawler has a matching path. On your own site, start with a page meant for
+search and a page you meant to block so you can spot an overly broad rule.</p>
+<p class="verified-note">Rule sources read {read}.
+{comparisons.source_link("Robots.txt standard", facts["sources"]["rfc9309"])} and
+{comparisons.source_link("Google's robots.txt rules", facts["sources"]["google_spec"])}.</p>
+<script type="module" id="robots-example-matcher">
+{matcher.read_text(encoding="utf-8")}
+{verdict}
+const form = document.getElementById('robots-example');
+const file = document.getElementById('robots-example-file');
+const status = document.getElementById('robots-example-status');
+const rows = document.querySelectorAll('#robots-example-results tbody tr');
+const agents = {json.dumps(agents)};
+form.addEventListener('submit', event => {{
+  event.preventDefault();
+  const parsed = parseRobots(file.value);
+  for (const row of rows) {{
+    agents.forEach((agent, index) => {{
+      row.cells[index + 1].textContent = exampleVerdict(parsed, agent, row.cells[0].textContent);
+    }});
+  }}
+  status.textContent = 'Results updated for the rules in the box.';
+}});
+</script>
+"""
+
+
 def robots_tester() -> Path:
     n = robots_case_counts()
     rows = "".join(
@@ -406,6 +491,8 @@ at a blank line, missed the version on the user-agent line, and treated a refuse
 Python {ROBOTS_PYTHON["newer"]} fixed {_small(n["fixed"])} of those, and the version and the refused file still differ.
 If a script or tool you rely on reads robots.txt, try the files above on it before you trust its verdict.</p>
 
+{_robots_example()}
+
 <h2>Where did Google's robots.txt tester go?</h2>
 <p>Google no longer runs a robots.txt Tester in Search Console. In its place is the robots.txt report. It shows
 which robots.txt files Google found for the top {comparisons._GRR["top_hosts"]} hosts of a property, when each was last crawled, and any warnings or
@@ -413,6 +500,10 @@ errors, and it lets you request a recrawl of a file in an emergency. It is avail
 level, and Google's help page describes no way to type in a page address and see whether that page is blocked.</p>
 <p>This tester does that part. It fetches the file the way a crawler would, for the page you give it, and shows which
 rule decided. Use the report to see what Google last fetched, and this to see what a rule does to a page.</p>
+<p>When you change the file, compare what Google last fetched with the copy your site serves now.
+{comparisons.source_link("Google's guide to updating robots.txt", comparisons._GRR["claims"][1][1])}
+points to the report to copy the file and to request a recrawl. Read
+{comparisons.CHECKED_HUMAN["gsc-robots-report"]}.</p>
 
 <h2>What robots.txt does not do</h2>
 <ul>
@@ -511,7 +602,7 @@ then ranks what to fix with the rest of its {N_CHECKS} checks.</p>
     return render(
         cat="tools", slug="robots-txt-tester",
         social_title_matches_title=True,
-        modified="2026-11-22",
+        modified="2026-12-03",
         title="Robots txt tester: free robots.txt checker for any page",
         desc=("Free robots.txt tester and checker. Enter a page URL to see whether Googlebot, "
               "Bingbot and AI crawlers may crawl it, and the rule that decides."),

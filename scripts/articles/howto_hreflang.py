@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from check_merges import check_row, check_section, sentences  # noqa: E402
 from render import render  # noqa: E402
 
 
@@ -58,8 +59,8 @@ It is the cheapest error to make and fix.</td><td>Add the page's own URL to the 
 <tr><td>One side was updated and the other was not.</td><td>A new language launches and links
 to the old pages, but they do not link back. The new language is invisible.</td><td>Put the
 updated shared block on the old pages as well as the new ones.</td></tr>
-<tr><td>The URLs disagree.</td><td>One side uses <code>https://</code> and a trailing slash,
-the other does not. A crawler sees different URLs and no return link, even if a person misses
+<tr><td>The URLs disagree.</td><td>One side uses <code>https://</code> and the other does
+not. A crawler sees different URLs and no return link, even if a person misses
 the difference.</td><td>Use the exact same URL for each page throughout the block.</td></tr>
 <tr><td>The target is not indexable.</td><td>The return tag points at a page that is
 <code>noindex</code>, canonicalised elsewhere or returning a not-found response. The pair is
@@ -134,6 +135,12 @@ findings together.</p>
 
 <p><a class="btn" href="/download/">Download Docket</a></p>
 """
+    row = check_row("intl.hreflang_return")
+    body += check_section(
+        row, "Which pairs Docket compares",
+        " ".join(sentences(row, "condition")[:3]),
+        sentences(row, "fix")[-1],
+    )
     return render(
         cat="how-to", slug="fix-hreflang-return-tags",
         title="Hreflang return tags: how to fix no return tag errors",
@@ -142,7 +149,7 @@ findings together.</p>
         h1="How to fix hreflang return tags",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / hreflang return tags',
         body=body,
-        modified="2026-11-21",
+        modified="2026-12-03",
         faq=[
             ("What is an hreflang return tag?",
              "If page A lists page B as a language alternate, B must list A in return. That "
@@ -162,8 +169,8 @@ findings together.</p>
              "between two pages, so finding it requires fetching both and comparing them."),
             ("What does 'no return tags' mean?",
              "A page lists an alternate that does not list it back, or lists it back at a "
-             "different URL. That could be a query string, http instead of https, or a "
-             "missing trailing slash. The return must use the exact same URL."),
+             "different URL, such as a variant with a query string or http instead of https. "
+             "Use the same URL on both sides. A missing trailing slash alone won't trigger the finding."),
         ],
     )
 

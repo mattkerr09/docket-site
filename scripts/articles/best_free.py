@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -12,8 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from best_compared_layout import disclosure, method
 from comparisons import source_link
 from real_questions_sources import READINGS
-from ahrefs_first_screen import FREE, FREE_CREDITS, checked  # noqa: E402
-from render import CHROME_ADDON, DATA, FREE_LINE, PRICE_COMPACT, buy_block, render, with_next_step  # noqa: E402
+from ahrefs_first_screen import FREE, FREE_CREDITS, READ, checked  # noqa: E402
+from render import CHROME_ADDON, DATA, FREE_LINE, PRICE_COMPACT, _human_date, buy_block, render, with_next_step  # noqa: E402
 
 _RUN = json.loads((DATA / "free-run.json").read_text())
 _SF_YEAR = re.search(r"\$\d+", READINGS["rq-screaming-frog"][1][0]).group()
@@ -24,7 +25,7 @@ _SF_YEAR = re.search(r"\$\d+", READINGS["rq-screaming-frog"][1][0]).group()
 #: and this page covered only the last three. Every figure is single-quoted data with its own reading date (verify_numbers reads
 #: triple-quoted prose). Readings: ~/ops/research/docket-competitors.md, 22 Nov 2026 entry on the free-tool checks.
 _MORE_FREE = (
-    ('Seobility SEO Checker', 'Analyses any single web page for free, with no account named on the page read.',
+    ('Seobility SEO Checker', 'Analyzes any single web page for free, with no account named on the page read.',
      'A full-site audit is a Premium feature: a free 14-day trial, then $69 a month.',
      (('SEO Checker', 'https://www.seobility.net/en/seocheck/'),), '22 November 2026'),
     ('SEOptimer', 'No ongoing free plan is listed on its pricing page; each plan offers a 7-day free trial.',
@@ -43,8 +44,7 @@ def _more_free_tools() -> str:
         for name, free, beyond, sources, read in _MORE_FREE)
     return (
         '<h2>Three more free checks, and what each leaves out</h2>\n'
-        '<p>Searchers also ask about three tools that are not in the sections above. Two give you a free result for one page; one has no free plan. '
-        'None of them is a free crawl of a whole site, which is what the sections above compare.</p>\n'
+        '<p>Seobility and PageSpeed Insights each check a single page. SEOptimer offers a trial of its plans.</p>\n'
         '<div class="wrap-tbl"><table class="cmp"><caption>Seobility, SEOptimer and PageSpeed Insights: free use and its limit</caption>\n'
         '<thead><tr><th scope="col">Tool</th><th scope="col">Free use</th><th scope="col">Beyond free</th><th scope="col">Dated source</th></tr></thead>\n'
         f'<tbody>{rows}</tbody></table></div>\n'
@@ -61,6 +61,52 @@ CHECKER_POINTER = ('<p>Want to check one page right now? Paste it into the <a hr
                    'a score out of 100 and the first fix, with no sign-up.</p>')
 
 
+def _free_summary() -> str:
+    spider, spider_url = READINGS["rq-screaming-frog"][0]
+    semrush, semrush_url = READINGS["rq-semrush"][1]
+    google, google_url = READINGS["rq-google-live"][0]
+    seobility, seoptimer, pagespeed = _MORE_FREE
+    unstated = "The reading does not say"
+    own = "Our tool. No separate dated reading"
+    free = FREE_LINE.partition(". Pro:")[0].removeprefix("Free: ")
+    tools = (
+        (source_link("Screaming Frog", spider_url), "Desktop crawl",
+         spider.split("allows ")[1].rstrip("."), unstated, READ),
+        (source_link("Ahrefs Free", FREE), "Site Audit",
+         f"{FREE_CREDITS:,} crawl credits per verified project per month", "Verify the site", READ),
+        (source_link("Semrush free account", semrush_url), "Demo project and reports",
+         semrush.split("states ")[1].split(";")[0] + ". No per-audit page limit stated.",
+         "Free account", READ),
+        (source_link("Google URL Inspection live test", google_url),
+         "See whether " + google.split("whether ")[1].split(";")[0].replace("access it", "access the URL"),
+         "One URL per test", unstated, READ),
+        ('<a href="/download/">Check Engine desktop app</a>', "Full site audit",
+         f"{free[:1].upper() + free[1:]}. The full plan needs a license.",
+         "No key or account", f"Our free run on {_human_date(_RUN['date'])}"),
+        ('<a href="/tools/seo-checker/">Check Engine SEO checker</a>', "Page score, problems and the first fix",
+         "One page at a time", "No sign-up or site verification", own),
+        (f'<a href="{CHROME_ADDON}">Docket SEO Chrome add-on</a>', "Checks the page in your tab",
+         "The open page", "No account", own),
+        (source_link(seobility[0], seobility[3][0][1]), "Checks any single web page",
+         "One page. A full site audit is a Premium feature.", "The page read names no account", seobility[4]),
+        (source_link(seoptimer[0], seoptimer[3][0][1]), "Trial of a paid plan",
+         re.search(r"\d+-day free trial", seoptimer[1]).group() + ". The reading lists no ongoing free plan.",
+         unstated, seoptimer[4]),
+        (source_link(pagespeed[0], pagespeed[3][0][1]), "Speed report",
+         "One page at a time", unstated, pagespeed[4]),
+    )
+    rows = "".join(f'<tr><th scope="row">{tool}</th>'
+                   + "".join(f"<td>{escape(cell)}</td>" for cell in cells) + "</tr>"
+                   for tool, *cells in tools)
+    return f"""
+<div class="wrap-tbl"><table class="cmp" id="free-audit-summary">
+<caption>What you can do for free with each tool</caption>
+<thead><tr><th scope="col">Tool</th><th scope="col">What is free</th><th scope="col">Limit</th>
+<th scope="col">Sign-up or proof of ownership</th><th scope="col">Reading date</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+"""
+
+
 def free_seo_audit_tools() -> Path:
     body = f"""
 {disclosure()}
@@ -73,25 +119,24 @@ Check Engine's <a href="/vs/screaming-frog-alternative/">recorded free audit</a>
 
 {method('the check each tool describes', 'For a paid upgrade we use Screaming Frog at $279 a year, then Ahrefs Lite at $1,290 a year, then Semrush SEO at $117.33 a month billed annually. The monthly figure multiplied by twelve gives $1,407.96. Google states no price in the pages read, so it follows the priced entries.')}
 {checked("Screaming Frog, Ahrefs and Semrush", ("SEO Spider", "https://www.screamingfrog.co.uk/seo-spider/"), ("Ahrefs plans", "https://ahrefs.com/pricing"), ("Semrush plans", "https://www.semrush.com/prices/"))}
-<h2>Free audit allowances and a live access check</h2>
-<div class="wrap-tbl"><table class="cmp">
-<caption>Free website audit tools and their limits</caption>
-<thead><tr><th scope="col">Tool</th><th scope="col">Use it for</th><th scope="col">Free limit</th></tr></thead>
-<tbody>
-<tr><th scope="row">Screaming Frog</th><td>A free desktop crawl</td>
-<td>Up to 500 URLs per crawl</td></tr>
-<tr><th scope="row">Ahrefs Free</th><td>Site Audit for verified websites</td>
-<td>{FREE_CREDITS:,} crawl credits per verified project per month</td></tr>
-<tr><th scope="row">Semrush free account</th><td>Try its tools within the stated report allowance</td>
-<td>1 demo project and 10 reports per day; no per-audit page limit stated</td></tr>
-<tr><th scope="row">Google URL Inspection live test</th><td>Check whether Google's inspection fetcher can access a page for indexing</td>
-<td>A live test of the entered URL; no price stated on the page read</td></tr>
-</tbody></table></div>
+<h2>Which free SEO audit tool fits the job?</h2>
+{_free_summary()}
 <p>New to audits? <a href="/learn/seo-audit/">What an SEO audit includes</a> gives you a checklist.
 For a single access question, the <a href="/tools/robots-txt-tester/">robots.txt tester</a> shows
 which rule allows or blocks a page.</p>
 
-{checked("Google, Screaming Frog, Ahrefs and Semrush", ("URL Inspection", "https://support.google.com/webmasters/answer/9012289"), ("SEO Spider", "https://www.screamingfrog.co.uk/seo-spider/"), ("Ahrefs Free", FREE), ("Semrush free account", "https://www.semrush.com/prices/"))}
+<h2>What can a free SEO audit mean?</h2>
+<ul>
+<li><strong>Software you install.</strong> Screaming Frog and Check Engine crawl a site from
+your computer. The Chrome add-on checks the page you have open.</li>
+<li><strong>A web tool.</strong> Start with the Check Engine SEO checker for a page you can
+open in your browser. Use the Google access and speed checks when you have a question about
+one address, or look at the Ahrefs and Semrush rows for what their accounts include.
+The table gives the reading for each tool.</li>
+<li><strong>A service a person performs.</strong> Someone reviews your site and explains what
+they would fix. If you want a person to check the work, bring them the report you got from one
+of the tools above. Ask them to point to the pages they reviewed and walk you through the first fix.</li>
+</ul>
 
 <h2>Google URL Inspection: a live access check</h2>
 <p>Search Console's URL Inspection live test fetches and examines the URL in real time.
@@ -143,9 +188,11 @@ data-ev-button="best-free-addon">Docket SEO add-on</a> checks the page in the ta
 in your browser, with nothing uploaded and no account. It is a page check, not a whole-site crawl.</p>
 
 <h2>What does a free SEO audit report show?</h2>
-<p>The recorded free audit above was run on our own company site on 9 November 2026.</p>
+<p>In the free run on {_human_date(_RUN['date'])}, Check Engine crawled our company site,
+{escape(_RUN['target'])}. The report showed a score of {_RUN['score']}. The first finding was
+&ldquo;{escape(_RUN['shown'])}.&rdquo; That gave us a specific item to check on the site.</p>
 <p>The online checker shows a page score, problems by area and the main problem with its fix.
-It does not audit the whole website. For a site audit, Docket's download runs on your computer.
+For a site audit, the Check Engine download runs on your computer.
 {FREE_LINE} The free result is a starting point, not the full paid report.</p>
 
 <p>Docket's paid version is {PRICE_COMPACT} and adds the full ranked plan.
@@ -172,7 +219,7 @@ sets out what it checks and how a crawl is paid for.</p>
 """
     page = render(
         cat="best", slug="free-seo-audit-tools",
-        modified="2026-11-24",
+        modified="2026-12-03",
         title="Free SEO audit: tools and limits",
         desc=("Run a free SEO audit of a page or small site. Compare website audit tools, "
               "free limits, a Chrome plugin and what the free report shows."),

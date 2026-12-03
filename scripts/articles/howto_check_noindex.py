@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from comparisons import source_link
 from real_questions_comparisons import answer_source, note
+from check_merges import check_row, check_section, finding_wording, sentences
 from render import render
 
 GOOGLE = "https://developers.google.com/search/docs/crawling-indexing/block-indexing"
@@ -72,13 +73,27 @@ page's purpose.</p>
 template as well. A correction on a single document does not prove a shared setting changed.
 For a wider review of the result, see <a href="/learn/seo-audit/">what an SEO audit covers</a>.</p>
 """
+    row = check_row("index.noindex")
+    condition = sentences(row, "condition")
+    homepage = finding_wording(row, "index.noindex_homepage", "The homepage is set to noindex")
+    moved = finding_wording(row, "index.noindex_homepage", "Your address redirects to a page set to noindex")
+    blocked = finding_wording(row, "index.noindex", "blocked from indexing")
+    body += check_section(
+        row, "How Docket sorts noindex findings",
+        " ".join(condition[:2]) + f' Look for "{homepage}" or "{moved}".',
+        " ".join(condition[2:]) + f' Look for pages "{blocked}".',
+        row["pages"]["text"],
+        row["reports"]["text"],
+        " ".join(sentences(row, "fix")[2:]),
+        related=True,
+    )
     return render(
         cat="how-to", slug="check-a-page-for-noindex",
         title="Meta noindex checker: check tags and response headers",
         desc="Check meta robots in the page source and X-Robots-Tag in response headers. Google's robots.txt rule explains why an unread noindex can fail.",
         h1="Meta noindex checker: how to check a page for noindex",
         crumb='<a href="/">Check Engine</a> / <a href="/how-to/">Fix it</a> / Check noindex',
-        body=body, published="2026-11-20", modified="2026-11-22",
+        body=body, published="2026-11-20", modified="2026-12-03",
         faq=[
             ("Can a noindex header exist when View Source has no meta robots tag?", answer_source(
                 "Yes. X-Robots-Tag is an HTTP response header. Inspect the response headers as well as the HTML before drawing a conclusion.", "Header guidance", GOOGLE)),

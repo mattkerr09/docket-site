@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from check_merges import check_row, check_section, finding_wording, sentences  # noqa: E402
 from render import buy_block, render  # noqa: E402
 
 _RUN = json.loads((Path(__file__).resolve().parent.parent.parent / "data" / "thin-content-run.json").read_text())
@@ -36,6 +37,7 @@ def thin_content() -> Path:
     b, a = _RUN["before"], _RUN["after"]
     vt, th, ut = b["content.very_thin"], b["content.thin"], b["content.utility_pages_indexable"]
     bw, aw = b["words"], a["words"]
+    thin_title = esc(th["title"].replace("\u2013", " to "))
 
     def row(label: str, path: str, did: str) -> str:
         after = f"{aw[path]} words" if path in aw else "removed"
@@ -72,15 +74,15 @@ arrives with a question leaves with the answer.</p>
 <h2>What Docket reports</h2>
 
 <ul>
-<li><strong>Almost no content.</strong> Under sixty words of body text, reported as high severity.</li>
-<li><strong>Thin.</strong> From sixty up to a hundred and fifty words, reported as medium.</li>
+<li><strong>Almost no content.</strong> The shorter band gets high severity.</li>
+<li><strong>Thin.</strong> The next band gets medium severity.</li>
 <li><strong>Search and utility pages that are indexable.</strong> Site search, carts, logins and
 confirmation pages are short because that is what they are for. Docket reports them separately, with a
 one-line fix.</li>
 </ul>
 
-<p>It leaves several kinds of page alone. A section index, a page whose job is to list three or more
-pages beneath its own address, is skipped, because a short list is what an index should be. A page whose
+<p>It leaves several kinds of page alone. A section index lists pages beneath its own address
+and can be useful even when the list is short. A page whose
 text arrives by JavaScript is skipped and left to the JavaScript check, because its served HTML says
 little about it. Tag, author and category archives are reported on their own with their own advice.
 The two bands are Docket's triage lines, not Google's.</p>
@@ -122,7 +124,7 @@ own words:</p>
 <pre><code>{esc(vt["title"])}
 {esc(vt["detail"])}
 
-{esc(th["title"])}
+{thin_title}
 {esc(th["detail"])}
 
 {esc(ut["title"])}</code></pre>
@@ -161,6 +163,18 @@ page, ranked with the rest; see how that compares with <a href="/vs/">other audi
 
 {buy_block("howto-thin-content", big=False, try_app="howto-thin-content-try-free")}
 """
+    check = check_row("content.thin")
+    condition = sentences(check, "condition")
+    short_archive = finding_wording(check, "content.empty_archive", "almost nothing")
+    long_archive = finding_wording(check, "content.empty_archive", "little beyond the headlines")
+    body += check_section(
+        check, "How Docket tells an archive from a short page",
+        condition[0],
+        " ".join(condition[2:4]),
+        sentences(check, "pages")[0],
+        f'Sparse archive pages can list "{short_archive}" or carry "{long_archive}". '
+        + sentences(check, "reports")[2],
+    )
     return render(
         cat="how-to", slug="fix-thin-content-pages",
         title="How to fix thin content pages without padding them",
@@ -169,6 +183,7 @@ page, ranked with the rest; see how that compares with <a href="/vs/">other audi
         h1="How to fix thin content pages",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / thin content',
         body=body,
+        modified="2026-12-03",
         faq=[
             ("What is thin content?",
              "A page with too little on it to answer what the reader came for. Docket flags short pages as "
