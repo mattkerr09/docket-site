@@ -151,8 +151,11 @@ echo "==> founding-offer gate"
 # The sale has ended. Check the built site for founding or sale copy, the old
 # code, the sale bar's mount and the founding block in offer.json. Any hit
 # stops the deploy. This check runs offline.
+# The regression test checks that the site and checkout gates reject the old
+# sale and that the sale gates run before publishing.
 "$PY" scripts/verify_founding_offer.py --self-test || exit 1
 "$PY" scripts/verify_founding_offer.py || exit 1
+"$PY" scripts/test_closed_sale_gates_1203.py || exit 1
 echo "==> capability-claims gate"
 "$PY" scripts/verify_capability_claims.py || exit 1
 

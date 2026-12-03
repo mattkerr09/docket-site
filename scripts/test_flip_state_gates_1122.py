@@ -4,8 +4,7 @@ Found by the read-only price-flip review (22 Nov 2026). (1) verify_founding_offe
 "Black Friday price": a rival's own plan (Squirrly PRO "$19.99 a month") and a rival's "Black Friday price shown on 20 November" are
 vendor facts, not our sale, but they would have blocked the deploy before the push. (2) The privacy page said "four third-party
 scripts" after the sale bar's script stopped being built, and verify_privacy_scripts failed AFTER the push. Neither needs a build here:
-the first is the gate's own function on sample text, the second is the page transform on a stand-in paragraph; the frozen-clock build
-in test_black_friday_sale_copy.py checks the real page in both states.
+the first is the gate's own function on sample text, the second is the page transform on a stand-in paragraph.
 """
 import sys
 from pathlib import Path

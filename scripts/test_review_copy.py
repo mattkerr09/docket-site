@@ -54,8 +54,12 @@ class ReviewCopyTests(unittest.TestCase):
     @unittest.skipUnless(brand.SITE_BRAND == "checkengine", "Check Engine copy limits")
     def test_all_indexable_descriptions_and_faq_answers(self):
         checked = 0
-        check_answers = {f"checks/{row['slug']}/index.html": brand.text(row["answer"])
-                         for row in facts.check_pages()["rows"]}
+        check_descriptions = {}
+        for row in facts.check_pages()["rows"]:
+            answer = row["answer"]
+            if len(answer) < 70:
+                answer += " What it measures, when it fails and how to fix it."
+            check_descriptions[f"checks/{row['slug']}/index.html"] = brand.text(answer)
         for page in render.SITE.rglob("*.html"):
             raw = page.read_text()
             if is_verification(page, raw):
@@ -67,9 +71,8 @@ class ReviewCopyTests(unittest.TestCase):
             with self.subTest(page=str(page.relative_to(render.SITE))):
                 desc = meta.get("description", "")
                 relative = page.relative_to(render.SITE).as_posix()
-                if relative in check_answers:
-                    # Check references use their concise, source-backed answer.
-                    self.assertEqual(desc, check_answers[relative])
+                if relative in check_descriptions:
+                    self.assertEqual(desc, check_descriptions[relative])
                     self.assertGreaterEqual(len(desc), 40)
                 else:
                     self.assertGreaterEqual(len(desc), 70)
@@ -239,13 +242,13 @@ class ReviewCopyTests(unittest.TestCase):
         # CEO 2026-11-09 (answers from Matthew): Dodo Payments is the merchant of record for every sale and calculates the tax;
         # Kerr & Company LLC publishes and licenses the software; refunds are asked of us and issued through Dodo.
         terms = self.text("legal/terms")
-        self.assertIn("Licences are sold through Dodo Payments, the reseller and merchant of record for each sale".lower(), terms)
+        self.assertIn("Licenses are sold through Dodo Payments, the reseller and merchant of record for each sale".lower(), terms)
         self.assertIn("Dodo Payments, as merchant of record, calculates any sales tax or VAT due and shows it at checkout".lower(), terms)
         self.assertIn("the total liability of Kerr & Company LLC, as licensor of the software".lower(), terms)
         self.assertNotIn("published and sold by".lower(), terms)
         self.assertNotIn("this paragraph will say which it is".lower(), terms)
         refunds = self.text("legal/refunds")
-        self.assertIn("Licences are sold through Dodo Payments".lower(), refunds)
+        self.assertIn("Licenses are sold through Dodo Payments".lower(), refunds)
         self.assertIn("we issue it through Dodo Payments".lower(), refunds)
         self.assertIn("support at Dodo Payments can also help".lower(), refunds)
         self.assertNotIn("Docket is sold by".lower(), refunds)

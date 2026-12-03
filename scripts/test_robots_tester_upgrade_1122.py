@@ -7,6 +7,7 @@ the Worker's own reader with node, so the table cannot drift from the code.
 """
 from __future__ import annotations
 
+import datetime as dt
 import html
 import json
 import re
@@ -50,7 +51,6 @@ KEPT_FAQ = [
     "Why is a page blocked when my * rules allow it?",
 ]
 NEW_FAQ = "Why do two robots.txt testers give different answers?"
-MODIFIED = "2026-11-22"
 CASE_COUNT = 11
 OLDER_WRONG = 6
 NEWER_WRONG = 2
@@ -126,8 +126,14 @@ def check(raw: str) -> None:
     assert all(q in names for q in KEPT_FAQ), "original FAQ removed"
     assert NEW_FAQ in names and len(names) == len(set(names)), "new FAQ missing or duplicated"
     assert NEW_FAQ in text(raw), "new FAQ not visible"
+    byline = re.search(r'<p class="byline">.*?</p>', main, re.S)
+    assert byline, "missing byline"
+    updated = re.search(r'Updated <time datetime="([^"]+)">(.*?)</time>', byline[0], re.S)
+    assert updated, "missing updated date"
+    shown = dt.datetime.strptime(text(updated[2]), "%d %B %Y").date().isoformat()
+    assert updated[1] == shown, "updated date does not match its datetime"
     dated = [b for b in blocks if b.get("dateModified")]
-    assert dated and all(b["dateModified"] == MODIFIED for b in dated), "dateModified"
+    assert dated and all(b["dateModified"] == shown for b in dated), "dateModified does not match the byline"
 
 
 def main() -> int:

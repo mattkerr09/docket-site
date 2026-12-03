@@ -41,8 +41,8 @@ _BETA_QUALIFIER = re.compile(r"\bfree (?:in|while|during|forever)\b"
 MIN_WORDS = 600
 # The /checks/ reference pages state one check each, from the code, in fixed sections. Twelve of them hold 580 to 599 words
 # once the sale sentence (about 26 words in the buy block) is gone after 3 December, so a 600 floor would have refused the
-# price-flip deploy for pages that are complete and not thin (found by test_black_friday_sale_copy.py on the closed build,
-# 22 Nov 2026). Padding a precise reference page to clear a count makes it worse for the reader, so these are held to 550.
+# price-flip deploy for complete reference pages. The closed-sale build showed this on 22 Nov 2026.
+# Padding a precise reference page to clear a count makes it worse for the reader, so these are held to 550.
 REFERENCE_MIN_WORDS = 550
 SHINGLE_N = 8
 # Google truncates a title around 580px — roughly 60 characters — and a meta
