@@ -137,7 +137,7 @@ echo "==> checkout gate"
 # kerr-and-company-llc while the money goes to docketseo. Polar renders all
 # three facts into the public checkout page, so this needs no token.
 "$PY" scripts/verify_checkout.py || exit 1
-"$PY" scripts/test_verify_checkout_sale_price.py || exit 1
+"$PY" scripts/test_verify_checkout_list_price.py || exit 1
 
 echo "==> price-claim gate"
 # The download page said "v1.1.0 is free … the $79 applies from v1.0" on a live
@@ -148,9 +148,9 @@ echo "==> price-claim gate"
 # stale copy cannot be the counterexample on its own pricing page.
 "$PY" scripts/verify_price_claims.py || exit 1
 echo "==> founding-offer gate"
-# FOUNDINGDOCKET expires at 2026-11-25T01:26:53Z and has 25 seats (Dodo, read 2026-10-21). The site builds its
-# founding lines only while render.founding_open(); this refuses a deploy that would still show the founding price
-# once the code has expired, or once Dodo's times_used has reached the limit.
+# The sale has ended. Check the built site for founding or sale copy, the old
+# code, the sale bar's mount and the founding block in offer.json. Any hit
+# stops the deploy. This check runs offline.
 "$PY" scripts/verify_founding_offer.py --self-test || exit 1
 "$PY" scripts/verify_founding_offer.py || exit 1
 echo "==> capability-claims gate"
