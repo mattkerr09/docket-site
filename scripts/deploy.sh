@@ -155,7 +155,9 @@ echo "==> founding-offer gate"
 # sale and that the sale gates run before publishing.
 "$PY" scripts/verify_founding_offer.py --self-test || exit 1
 "$PY" scripts/verify_founding_offer.py || exit 1
+# Run the closed-sale and launch copy checks on the built site.
 "$PY" scripts/test_closed_sale_gates_1203.py || exit 1
+"$PY" scripts/test_launch_copy_contract.py || exit 1
 echo "==> capability-claims gate"
 "$PY" scripts/verify_capability_claims.py || exit 1
 
