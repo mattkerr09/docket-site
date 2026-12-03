@@ -1711,6 +1711,14 @@ def pricing_page() -> Path:
         if founding else
         f'<a href="{bundle["url"]}?src=docket-pricing" data-ev="Buy" data-ev-button="pricing-bundle">'
         f'All three apps, {apps}, for {usd(bundle["standard_price"])} once.</a>')
+    # 3 December 2026: the sale sentence stayed on /pricing/ after the sale ended (runbook step 10 proof), so it is dated too.
+    price_change = (
+        f"""<p>The sale applies to everything bought through {FOUNDING_END_DAY_US}; the price from {FOUNDING_AFTER_DAY}
+applies to everything bought after it. Either way you pay once. Nothing is taken on the day the price changes, nothing renews,
+and a license bought in the sale is never asked to pay the difference later.</p>"""
+        if founding else
+        """<p>You pay once, at the price shown on the day you buy. Nothing renews, nothing is taken when the price
+changes, and a license bought at an earlier price is never asked to pay a difference later.</p>""")
     body = f"""
 <p class="lede">One price, paid once. No subscription, no page meter, nothing to cancel.</p>
 {buy_block("pricing-page", try_app="pricing-page-try-free", phone=False)}
@@ -1743,9 +1751,7 @@ with no site address or audit result. <a href="/legal/privacy/">What is sent and
 Pay the whole amount at once.</p>
 
 <h2>When the price changes</h2>
-<p>The sale applies to everything bought through {FOUNDING_END_DAY_US}; the price from {FOUNDING_AFTER_DAY}
-applies to everything bought after it. Either way you pay once. Nothing is taken on the day the price changes, nothing renews,
-and a license bought in the sale is never asked to pay the difference later.</p>
+{price_change}
 
 <h2>If Docket turns out not to suit you</h2>
 <p>Within {REFUND_DAYS} days of the receipt date, write to the support address or reply to the
