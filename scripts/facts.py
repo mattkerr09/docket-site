@@ -1717,6 +1717,12 @@ def ai_crawler_pages() -> dict:
     return json.loads((ROOT / "data" / "ai-crawler-pages-2026-10.json").read_text())
 
 
+@lru_cache(maxsize=None)
+def ai_crawler_operator_sources() -> dict:
+    """What the December reading found for each selected crawler name."""
+    return json.loads((ROOT / "data" / "ai-crawler-operator-sources-2026-12.json").read_text())["tokens"]
+
+
 def blk(*path):
     """A value from the derived survey file, by key path."""
     node = blocking()

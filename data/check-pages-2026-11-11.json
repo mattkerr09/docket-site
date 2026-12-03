@@ -21942,7 +21942,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.0010352,
+      "ownership_jaccard": 0.0,
       "publish": true
     },
     {
@@ -37236,7 +37236,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00210084,
+      "ownership_jaccard": 0.001998,
       "publish": true
     },
     {

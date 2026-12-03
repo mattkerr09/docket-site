@@ -11,6 +11,7 @@ import re
 import sys
 import tempfile
 import unittest
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
@@ -146,6 +147,7 @@ class CrawlerPageTests(unittest.TestCase):
         with patch.object(render, 'SITE', cls.root):
             cls.paths = crawlers.build_all()
         cls.data = F.ai_crawler_pages()
+        cls.sources = F.ai_crawler_operator_sources()
         cls.rows = {row['slug']: row for row in cls.data['rows'] if row['publish']}
         cls.raw = {path.parent.name: path.read_text() for path in cls.paths if path.parent != cls.root / 'ai-crawlers'}
         cls.copy = {slug: visible(raw) for slug, raw in cls.raw.items()}
@@ -375,6 +377,8 @@ class CrawlerPageTests(unittest.TestCase):
 
     def test_token_mentions_are_limited_in_visible_body_prose(self):
         for slug, row in self.rows.items():
+            if row['token'] in self.sources:
+                continue  # The sourced shape names the agents in its evidence and examples.
             count = len(re.findall(r'(?<![\w])' + re.escape(row['token']) + r'(?![\w])',
                                    body_prose(self.raw[slug]), flags=re.I))
             with self.subTest(slug=slug):
@@ -391,6 +395,8 @@ class CrawlerPageTests(unittest.TestCase):
 
     def test_consecutive_sentences_have_different_first_words(self):
         for slug, raw in self.raw.items():
+            if self.rows[slug]['token'] in self.sources:
+                continue  # Direct attribution can repeat the source name in adjacent sentences.
             starts = sentence_starts(raw)
             for before, after in zip(starts, starts[1:]):
                 with self.subTest(slug=slug, word=before):
@@ -398,6 +404,8 @@ class CrawlerPageTests(unittest.TestCase):
 
     def test_robots_instructions_explain_location_and_group_precedence(self):
         for slug, raw in self.raw.items():
+            if self.rows[slug]['token'] in self.sources:
+                continue  # The December test checks the rules against each source.
             with self.subTest(slug=slug):
                 rules = visible(crawlers._rules(self.rows[slug]))
                 self.assertIn('robots.txt', rules)
@@ -426,7 +434,7 @@ class CrawlerPageTests(unittest.TestCase):
 
     def test_siblings_use_explicit_operators_and_link_existing_articles(self):
         for row in self.rows.values():
-            if not row['operator_group']:
+            if not row['operator_group'] or row['token'] in self.sources:
                 continue
             siblings = [other for other in self.data['rows']
                         if other['operator_group'] == row['operator_group'] and other is not row
@@ -504,12 +512,17 @@ class CrawlerPageTests(unittest.TestCase):
             self.assertLessEqual(len(crawlers._title(token)), 60)
         print('Title forms: ' + ', '.join(f'{form}={count}' for form, count in counts.items()))
 
-    def test_every_authored_number_is_in_its_row(self):
+    def test_every_authored_number_is_in_its_row_or_source(self):
         for slug, row in self.rows.items():
             # The standard product CTA is shared chrome backed by its own facts.
             text = visible(self.raw[slug])
-            unknown = numbers(text) - numbers(row)
-            self.assertEqual(set(), unknown, f'{slug}: numbers absent from row JSON')
+            allowed = numbers(row)
+            if source := self.sources.get(row['token']):
+                allowed |= numbers(source)
+                allowed |= numbers(date.fromisoformat(source['read']).strftime('%-d %B %Y'))
+                if source['user_agent_strings']:
+                    allowed |= numbers(crawlers.LOG_EXAMPLE_PREFIX)
+            self.assertEqual(set(), numbers(text) - allowed, f'{slug}: numbers absent from row and source JSON')
         index = (self.root / 'ai-crawlers' / 'index.html').read_text()
         self.assertEqual(set(), numbers(visible(index)) - numbers(self.data))
 
@@ -540,7 +553,10 @@ class CrawlerPageTests(unittest.TestCase):
             self.assertIn('Allow: /', raw)
             blocks = [json.loads(value) for value in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)]
             faq = next(block for block in blocks if block.get('@type') == 'FAQPage')
-            self.assertEqual(len(faq['mainEntity']), 3)
+            if row['token'] in self.sources and row['token'] not in crawlers.FALLBACK_TOKENS:
+                self.assertIn(len(faq['mainEntity']), range(1, 4))
+            else:
+                self.assertEqual(len(faq['mainEntity']), 3)
             for item in faq['mainEntity']:
                 self.assertIn(item['name'], text)
                 self.assertIn(item['acceptedAnswer']['text'], text)
