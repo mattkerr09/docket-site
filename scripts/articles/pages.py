@@ -148,16 +148,24 @@ def _email_privacy() -> str:
                if EMAIL_BOX_ENABLED else
                "We will switch the boxes on only when the email service can send a confirmation first. "
                "Until then they collect nothing.")
+    # CEO ruling 2026-12-03T08:21Z (RULES 72): after the sale the legal text keeps only what the box does from
+    # 3 December; the dated reminder half goes, like the sale lines on the price pages.
+    if FOUNDING_OPEN:
+        offers = (f"When enabled, through {FOUNDING_END_DAY_US} the box offers a confirmation email and one reminder the day\n"
+                  f"before the sale ends, on the price-reminder list. From {FOUNDING_AFTER_DAY} it offers news\n"
+                  "about new checks about once a month, on the separate news list. Asking for a reminder\n"
+                  "does not sign you up for news.")
+        removal = (f"The reminder list is deleted on\n{FOUNDING_AFTER_DAY}. To be removed sooner, use the unsubscribe link or "
+                   '<a href="/contact/">ask</a>, and the row\nis deleted.')
+    else:
+        offers = "When enabled, the box offers news about new checks about once a month, on the news list."
+        removal = 'To be removed, use the unsubscribe link or <a href="/contact/">ask</a>, and the row is deleted.'
     return f"""
-<p>{state} When enabled, through {FOUNDING_END_DAY_US} the box offers a confirmation email and one reminder the day
-before the sale ends, on the price-reminder list. From {FOUNDING_AFTER_DAY} it offers news
-about new checks about once a month, on the separate news list. Asking for a reminder
-does not sign you up for news.</p>
+<p>{state} {offers}</p>
 <p>Nothing is sent unless you type an address and press the button. Then the address and the name of the list
 go to <code>kerr-subscribe.kerrco.workers.dev</code>, a server we run. It keeps the address, the list name,
-the site name and the date, and nothing about your device. {sending} The reminder list is deleted on
-{FOUNDING_AFTER_DAY}. To be removed sooner, use the unsubscribe link or <a href="/contact/">ask</a>, and the row
-is deleted. News addresses are kept until you unsubscribe.</p>
+the site name and the date, and nothing about your device. {sending} {removal} News addresses are kept until you
+unsubscribe.</p>
 <p>Until {_EMAIL_CORRECTED.day} {_EMAIL_CORRECTED:%B %Y} this section said the home page had one email field;
 by then no page had one.</p>
 """

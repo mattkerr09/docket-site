@@ -219,7 +219,7 @@ class ReviewCopyTests(unittest.TestCase):
 
     def test_privacy_names_and_superlative(self):
         text = self.text("legal/privacy")
-        self.assertIn("price-reminder list", text)
+        self.assertEqual("price-reminder list" in text, render.FOUNDING_OPEN)
         self.assertIn("news list", text)
         self.assertNotIn("docket-price-reminder", text)
         self.assertNotIn("docket-news", text)
