@@ -839,8 +839,8 @@ SALE_NAME = "Black Friday sale"
 #: that moment. So every founding line this site writes (the note under each Buy button, the guide strips, the FAQ
 #: answers, llms.txt, prices.json and the bar's mount) is built only while FOUNDING_OPEN. A deployed page cannot
 #: rebuild itself, so the note and the strip also carry data-founding-until and remove themselves in the browser at
-#: the moment; the first build after it drops the rest. verify_founding_offer.py fails any deploy that still shows the
-#: founding price after the moment, or once Dodo's times_used reaches the limit: then set FOUNDING_SOLD_OUT = True.
+#: the moment; the first build after it drops the rest. Since 3 Dec 2026 verify_founding_offer.py is an offline
+#: closed-state gate: any deploy whose built pages still show the founding or sale offer fails.
 #: Dodo has a 100000-use cap; no buyer-facing countdown or remaining-use claim.
 FOUNDING_ENDS_AT = "2026-12-03T07:59:59Z"
 FOUNDING_SOLD_OUT = False
@@ -870,7 +870,7 @@ def founding_end_day() -> str:
 
 #: CEO, 2026-11-02, from Matthew's order on turning visitors into sales: the founding line said "first 25 buyers"
 #: and no end date, while FOUNDINGDOCKET ends at FOUNDING_ENDS_AT. A true end date beside the price is honest
-#: urgency. FOUNDING_ENDS_AT is the date verify_founding_offer.py checks against Dodo's expires_at on every deploy.
+#: urgency. FOUNDING_ENDS_AT is the end date printed beside the sale price while FOUNDING_OPEN.
 FOUNDING_END_DAY = founding_end_day()
 FOUNDING_END_DAY_US = (lambda d: f"{d:%B} {d.day}")(
     _dt.datetime.fromisoformat(FOUNDING_ENDS_AT.replace("Z", "+00:00")) - _dt.timedelta(hours=10))
