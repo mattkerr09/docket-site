@@ -2403,7 +2403,8 @@ outside.</p>
             if SITE_BRAND == "checkengine"
             else ("Profound alternative? Docket checks AI access, not mentions")
         ),
-        desc=(f"{price_sentence()} Profound counts mentions. Docket checks AI access."),
+        desc=(f"{price_sentence()} Profound tracks brand mentions in AI answers. "
+              "Docket checks whether AI crawlers can read your site."),
         h1="Docket vs Profound",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / Profound',
         body=body,
@@ -2665,7 +2666,8 @@ for {price('scrutiny')}, and stronger than either of us at link checking.</p>
         cat="vs", slug="crawlraven-alternative",
         modified="2026-11-24",  # Mac and 64-bit Windows, not Mac only (CEO QC),
         title="CrawlRaven vs Docket: price, technical audit, MCP",
-        desc=(f"{price_sentence()} CrawlRaven cloud audits or Docket on Mac and Windows."),
+        desc=(f"{price_sentence()} CrawlRaven pairs a technical audit with Search Console and GA4. "
+              "Docket audits your site on Mac and Windows."),
         h1="Docket vs CrawlRaven",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / CrawlRaven',
         body=body,

@@ -825,7 +825,8 @@ __AGENCY_FORM__
         cat="for", slug="agencies",
         title=f"White-label SEO audit tool for agencies ({year})",
         modified="2026-11-05",  # report branding (1.3.147), and the white-label pass above
-        desc=(f"{_R.price_sentence()} Your name and logo on audit reports. Unlimited sites."),
+        desc=(f"{_R.price_sentence()} White-label SEO audits for agencies. Put your name and logo on PDF and HTML reports. "
+              "Audit as many client sites as you like."),
         h1="A white-label SEO audit tool for agencies",
         crumb='<a href="/">Docket</a> / <a href="/for/">For you</a> / Agencies',
         body=body,

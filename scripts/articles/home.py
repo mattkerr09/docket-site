@@ -1025,7 +1025,7 @@ def build() -> Path:
                   else "Docket SEO: SEO, copy, conversion and brand audits for Mac")
         ),
         desc=(f"{founding_price_sentence() if FOUNDING_OPEN else PRICE_COMPACT} "
-              "SEO audits for Mac and Windows. Try it free."),
+              "· SEO audits for Mac and Windows. Try it free. Pro gives you a list of fixes in order."),
         h1="SEO audits that tell you what to fix, in order",
         crumb="Docket for Mac",
         body=body(),
