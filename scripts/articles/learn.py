@@ -363,7 +363,7 @@ Ahrefs, its crawler is <a href="/vs/ahrefs-site-audit-alternative/">Ahrefs Site 
 is paid for.</p>
 
 <h2>What a good audit report looks like</h2>
-<p>These rows come from Check Engine's own audit of <a href="{escape(audit['url'], quote=True)}">its site</a>
+<p data-source="audit.json" data-run-summary="true">These rows come from Check Engine's own audit of <a href="{escape(audit['url'], quote=True)}">its site</a>
 on {audit_date}, using version {escape(audit['version'])}. Both point to the home page. One shows which
 profile the page links to in its <code>sameAs</code> markup. The other prints the title and heading so you
 can read them side by side.</p>
