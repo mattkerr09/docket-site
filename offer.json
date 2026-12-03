@@ -5,19 +5,9 @@
  "price_cents": 5900,
  "checkout_price_cents": 3900,
  "currency": "USD",
- "after_launch": {
-  "price_cents": 3900,
-  "from": "3 December",
-  "description": "From 3 December: $39."
- },
+ "after_launch": null,
  "instalments": null,
- "founding": {
-  "price_cents": 1999,
-  "instalment_cents": null,
-  "code": "FOUNDINGDOCKET",
-  "label": "Black Friday sale, through December 2",
-  "ends_at": "2026-12-03T07:59:59Z"
- },
+ "founding": null,
  "refund_days": 30,
  "checkout_url": "https://checkout.dodopayments.com/buy/pdt_0Nlgdu6xbdzeG5tDAWx79?redirect_url=https%3A%2F%2Fcheckengineseo.com%2Fthank-you%2F",
  "buy_url": "https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket",
