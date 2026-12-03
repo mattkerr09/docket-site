@@ -78,6 +78,15 @@ def sitemap_urls(site):
     return [loc.text for loc in sitemap.findall("{*}url/{*}loc")]
 
 
+def sourced_since_base(base_site):
+    """Crawler pages given the sourced shape after BASE. test_ai_crawler_operator_pages_2026_12.py compares those."""
+    name = "data/ai-crawler-operator-sources-2026-12.json"
+    now = json.loads((ROOT / name).read_text())["tokens"]
+    then = json.loads((base_site.parent / name).read_text())["tokens"]
+    slugs = {row["token"]: row["slug"] for row in facts.ai_crawler_pages()["rows"]}
+    return {Path("ai-crawlers", slugs[token], "index.html") for token in set(now) - set(then)}
+
+
 def check_unchanged(base_site):
     def files(site, directory):
         return {p.relative_to(site) for p in (site / directory).rglob("*") if p.is_file()}
@@ -87,7 +96,9 @@ def check_unchanged(base_site):
         current = files(SITE, directory)
         assert current == files(base_site, directory), directory
         paths.update(current)
-    for path in sorted(paths):
+    later = sourced_since_base(base_site)
+    assert later <= paths, later - paths
+    for path in sorted(paths - later):
         assert normalized(SITE / path) == normalized(base_site / path), path
     urls, base_urls = sitemap_urls(SITE), sitemap_urls(base_site)
     assert len(urls) == len(set(urls)), "duplicate sitemap URLs"
