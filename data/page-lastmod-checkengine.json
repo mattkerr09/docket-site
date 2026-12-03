@@ -1430,9 +1430,9 @@
   "hash": "8dfefd72bce15541"
  },
  "for/agencies/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-03",
-  "hash": "d482176552ef5457"
+  "hash": "b0e0c8b3eb6fff1a"
  },
  "for/developers/index.html": {
   "changed_in_build": false,
@@ -1795,9 +1795,9 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-03",
-  "hash": "6bb0750abca97632"
+  "hash": "15c28099f9e97b10"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -2185,9 +2185,9 @@
   "hash": "2c5980b05a5c9e73"
  },
  "vs/crawlraven-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-03",
-  "hash": "9990c198592703d5"
+  "hash": "adf7eb846c0d2d2d"
  },
  "vs/google-search-console/index.html": {
   "changed_in_build": false,
@@ -2210,9 +2210,9 @@
   "hash": "cbf9c5840dd062c9"
  },
  "vs/profound-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-03",
-  "hash": "f36709a50a75ab9d"
+  "hash": "379e42262bab8dca"
  },
  "vs/screaming-frog-alternative/index.html": {
   "changed_in_build": false,
