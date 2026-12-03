@@ -16096,7 +16096,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.0021254,
+      "ownership_jaccard": 0.00215401,
       "publish": true
     },
     {
@@ -16315,7 +16315,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00108932,
+      "ownership_jaccard": 0.00110436,
       "publish": true
     },
     {
@@ -19587,7 +19587,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.02918919,
+      "ownership_jaccard": 0.02958904,
       "publish": true
     },
     {
@@ -40578,7 +40578,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.0025047,
+      "ownership_jaccard": 0.00254453,
       "publish": true
     },
     {
@@ -42556,7 +42556,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00244499,
+      "ownership_jaccard": 0.00248293,
       "publish": true
     },
     {
@@ -45030,7 +45030,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00246761,
+      "ownership_jaccard": 0.00250627,
       "publish": true
     },
     {
@@ -48223,7 +48223,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00247219,
+      "ownership_jaccard": 0.00251099,
       "publish": true
     },
     {
@@ -55510,7 +55510,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 7.115e-05,
+      "ownership_jaccard": 7.128e-05,
       "publish": true
     },
     {
@@ -56166,7 +56166,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00253807,
+      "ownership_jaccard": 0.00257898,
       "publish": true
     },
     {
@@ -57528,7 +57528,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00247219,
+      "ownership_jaccard": 0.00251099,
       "publish": true
     },
     {
@@ -59650,7 +59650,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00185989,
+      "ownership_jaccard": 0.00188917,
       "publish": true
     },
     {
@@ -60270,7 +60270,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00127796,
+      "ownership_jaccard": 0.0012987,
       "publish": true
     },
     {
@@ -60565,7 +60565,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00187617,
+      "ownership_jaccard": 0.00190597,
       "publish": true
     },
     {
@@ -61252,7 +61252,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00175336,
+      "ownership_jaccard": 0.00177936,
       "publish": true
     },
     {
@@ -66885,7 +66885,7 @@
         "scope": "area only, not this check"
       },
       "owner": null,
-      "ownership_jaccard": 0.00423729,
+      "ownership_jaccard": 0.00431344,
       "publish": true
     },
     {
