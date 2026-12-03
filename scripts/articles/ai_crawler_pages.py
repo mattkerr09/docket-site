@@ -723,7 +723,7 @@ SEMRUSH_TOPICS = {
     "robots status codes": "Semrush asks for HTTP 200. For SemrushBot, it says a 4xx means no rules, a 5xx stops crawling across the site, and a 3xx is handled.",
     "delay": "Semrush says SemrushBot can take up to one hour or 100 requests to see a robots.txt change.",
     "verification": "Semrush gives no IP list and advises against blocking SemrushBot by IP, because it does not use consecutive IP blocks.",
-    "contact": "For a rule that seems to be ignored, Semrush asks you to send the site address and log entries to bot@semrush.com.",
+    "contact": "If SemrushBot seems not to follow a rule, Semrush asks you to send the site address and log entries to bot@semrush.com.",
 }
 PERPLEXITY_FIREWALLS = ("Perplexity's page gives firewall setup steps for Cloudflare WAF and AWS WAF. It says to match each user agent with its own IP ranges. "
                         "Cloudflare's Bot Fight Mode can still challenge requests from Perplexity's bots, the page says, because custom firewall rules cannot skip it.")
@@ -951,12 +951,12 @@ OPERATOR_COPY = {
         "sibling_note": "The same Semrush page also says where the robots.txt file must sit and how SemrushBot reads the file's status codes. Our SemrushBot-SWA page records those.",
         "limits": "The page gives no full user-agent string for SemrushBot-OCOB and does not use the name ContentShake. " + SEMRUSH_LIMIT,
         "log_note": "Semrush gives SemrushBot-OCOB as a rule name for Content Toolkit without a full string for comparison. Search the same time range as the requests for the report's target pages.",
-        "verification": "When reading requests to a report's target pages, keep the lines that show the path, time and user agent. Semrush's bot page asks for log entries and the site address if a rule seems to be ignored.",
+        "verification": "When reading requests to a report's target pages, keep the lines that show the path, time and user agent. Semrush's bot page asks for log entries and the site address if a rule seems not to be followed.",
         "comparison": ("Crawls for Content Toolkit reports", "Shows a Content Toolkit block group"),
         "differences": "The community list links the name to ContentShake AI. Semrush calls it Content Toolkit on this page. The page leaves the link between those product names open.",
         "rules": "Semrush shows a whole-site block addressed to SemrushBot-OCOB. If you change that group on a host that supplies pages for a report, check the response for that host's robots.txt as well as the rule inside it.",
         "faq": [
-            ("What can I check if my Content Toolkit block looks like it was ignored?",
+            ("What can I check if my Content Toolkit block does not seem to work?",
              "Look for the response to the file itself in your log. Semrush's page describes how SemrushBot treats server responses and how long it can take to see changes. Check the time that the rule went live against the time of the log entries you send to Semrush."),
             ("Does a match in my log tell me which tool used the page?",
              "Semrush names Content Toolkit in its block example and gives examples for other tools on the same page. A search for SemrushBot-OCOB picks out that spelling in your logs. The page supplies no full user-agent string you could compare with a match."),
