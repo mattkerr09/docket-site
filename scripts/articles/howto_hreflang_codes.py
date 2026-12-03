@@ -193,6 +193,8 @@ The recommendation is the registry's: use the current subtag, and change the mat
 the pages at the other end in the same edit, or the pair stops lining up. That pairing rule is
 the subject of <a href="/how-to/fix-hreflang-return-tags/">how to fix hreflang return
 tags</a>, and it is the more expensive failure of the two.</p>
+<p>If the reported problem is with the URL itself, see
+<a href="/how-to/hreflang-targets-that-look-dead/">why an hreflang target is reported as dead</a>.</p>
 
 <h2>When Docket says it does not recognize a language</h2>
 

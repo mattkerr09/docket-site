@@ -57,7 +57,8 @@ a real page to a crawler.</p>
 <h2>Why it survives review</h2>
 
 <p>Because there is nothing to find. Open any of these pages and it looks right, because it is
-right. A content audit that judges pages on their merits passes them. A thin-content report
+right. A content audit that judges pages on their merits passes them. A
+<a href="/how-to/fix-thin-content-pages/">thin-content report</a>
 flags them and gets waved away, correctly, because nobody is going to write five hundred words
 onto a login form.</p>
 
@@ -117,7 +118,7 @@ are telling search engines to list them, and one directive stops it.</p>
 """
     return render(
         cat="how-to", slug="stop-indexing-site-search-and-cart-pages",
-        modified="2026-10-19",
+        modified="2026-12-03",
         title="Site search and cart pages in Google: take them out",
         desc=("Search results, carts and confirmations get indexed because nothing looks "
               "broken. What an audit of your site finds, and why robots.txt cannot fix it."),

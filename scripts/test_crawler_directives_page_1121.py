@@ -14,6 +14,7 @@ from test_thank_you_review_ask import environment, protected_state, run, scratch
 
 PAGE = 'learn/crawler-directives/index.html'
 DATE = '2026-11-21'
+RELATED_CRAWLERS = re.compile(r'<section id="related-crawler-names">.*?</section>', re.S)
 HEADINGS = [
     'The three kinds, side by side',
     'When two directives collide',
@@ -53,7 +54,8 @@ def check_page(raw):
     assert 0 < len(answer.split()) <= 60, 'answer word count'
     assert re.fullmatch(r'\s*<p class="lede">.*?</p>\s*', first, re.S), 'answer placement'
     assert all(word in answer for word in ('robots.txt', 'meta robots', 'X-Robots-Tag', 'never sees')), 'answer facts'
-    tables = re.findall(r'<div class="wrap-tbl"><table\b[^>]*>(.*?)</table></div>', body, re.S)
+    original_topics = RELATED_CRAWLERS.sub('', body)
+    tables = re.findall(r'<div class="wrap-tbl"><table\b[^>]*>(.*?)</table></div>', original_topics, re.S)
     assert len(tables) == 2, 'expected two wrapped tables'
     for table, columns, count in zip(tables, [
         ['Directive', 'Where it lives', 'What it controls', 'What it cannot do'],
@@ -77,13 +79,13 @@ def check_page(raw):
     assert [(Visible(q).text(), Visible(a).text()) for q, a in visible] == expected, 'FAQ schema differs'
     assert [q for q, _ in expected] == QUESTIONS, 'FAQ questions changed'
     article = schemas(raw, 'Article')[0]
-    assert article['datePublished'] == DATE and article['dateModified'] == DATE, 'article dates'
+    assert article['datePublished'] == DATE and article['dateModified'] == '2026-12-03', 'article dates'
     assert len(prose(raw).split()) >= 900, 'visible word count'
     assert not re.search(r'\b(?:Codex|gate|job|Article Studio)\b', prose(raw)), 'internal copy'
-    # The shared CTA is the only authored-body exception to internal links and figures.
+    # The December link test checks the figures in the related crawler table.
     editorial = without_price_helpers(body)
     editorial = re.sub(r'<p class="byline">.*?</p>', '', editorial, flags=re.S)
-    assert not re.search(r'\d', Visible(editorial).text()), 'digit in editorial copy'
+    assert not re.search(r'\d', Visible(RELATED_CRAWLERS.sub('', editorial)).text()), 'digit in editorial copy'
     assert all(h.startswith('/') for h in re.findall(r'href="([^"]*)"', editorial)), 'external editorial link'
     return answer
 

@@ -227,7 +227,7 @@ advice.</li>
 <li><strong>Redirect latency</strong>: <code>perf.redirect_volume</code>, in the performance
 area. It fires on the share of crawled URLs that went through any redirect, one hop included,
 which is a question about cost rather than correctness.</li>
-<li><strong>Canonical conflicts</strong>: the <code>index.canonical</code> check, whose
+<li><strong><a href="/how-to/fix-conflicting-canonicals/">Canonical conflicts</a></strong>: the <code>index.canonical</code> check, whose
 findings include <code>index.canonical_conflict</code>. A redirect and a canonical tag are two
 ways of naming the real URL, and they can contradict each other.</li>
 </ul>
@@ -273,6 +273,7 @@ is the one part of this no crawl report will do for you.</p>
 """
     return render(
         cat="how-to", slug="fix-redirect-problems",
+        modified="2026-12-03",
         title="How to fix redirect problems: loops, chains, links",
         desc=("Redirect loops, chains and internal links pointing at redirects. What Docket's "
               "index.redirects check reports, what it cannot see, and which ones cost you."),

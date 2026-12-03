@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from guide_crawler_links import render_section as crawler_links  # noqa: E402
 from render import known_issue_edge_cloudflare, render  # noqa: E402
 
 
@@ -151,8 +152,10 @@ a site with both problems is invisible twice over. The full list of what Docket 
               "two-request test that proves it, and the trap that makes one request useless."),
         h1="When your CDN blocks AI crawlers your robots.txt allows",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / CDN blocking AI crawlers',
-        body=body,
+        body=body + crawler_links("/how-to/fix-ai-crawlers-blocked-by-your-cdn/",
+                                  "How common are whole-site robots.txt blocks for these names?"),
         published="2026-09-14",
+        modified="2026-12-03",
         faq=[
             ("Why is GPTBot getting a 403 when my robots.txt allows it?",
              "Because robots.txt and your CDN's bot rules are different systems that cannot see "

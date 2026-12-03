@@ -169,9 +169,12 @@ to a business it already knows. For what the property does and which URLs belong
 <a href="/learn/sameas-entity-signals/">sameAs and entity signals &rarr;</a>. For the type
 declaration itself, see <a href="/how-to/schema-type-is-a-claim/">a schema type is a claim about
 what you are &rarr;</a>.</p>
+<p>For errors in the markup itself, see
+<a href="/how-to/fix-structured-data-errors/">how to fix structured data errors</a>.</p>
 """
     return render(
         cat="how-to", slug="when-a-check-cannot-see-your-markup",
+        modified="2026-12-03",
         title="When a check cannot see the markup you wrote",
         desc=("An audit told a consultancy its schema linked to no profiles while seven sat in "
               "the file. The check matched a type name literally and missed the site's "

@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import facts as F  # noqa: E402
 from articles.tools_download import download_links  # noqa: E402
+from guide_crawler_links import render_section as crawler_links  # noqa: E402
 from render import DATA, FREE_LINE, INTEL, INTEL_DMG, N_CHECKS, PLATFORMS, _human_date, download_url, render  # noqa: E402
 
 
@@ -140,14 +141,15 @@ blocking and what it costs you. It runs on your computer, and the crawl and the 
 """
     return render(
         cat="learn", slug="ai-search-visibility",
-        modified="2026-10-19",
+        modified="2026-12-03",
         title="AI search visibility: how to get cited by ChatGPT and Claude",
         desc=("Whether a model can reach, read and quote your site. The three gates ("
               "crawler access, server-side rendering, entity clarity) with measured "
               "data."),
         h1="AI search visibility, explained",
         crumb='<a href="/">Docket</a> / <a href="/learn/">Learn</a> / AI search visibility',
-        body=body,
+        body=body + crawler_links("/learn/ai-search-visibility/",
+                                  "Which names does the list use for AI search and assistants?"),
         faq=[
             ("What is AI search visibility?",
              "Whether an AI assistant can reach your website, read its content, and cite it when "

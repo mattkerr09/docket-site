@@ -31,6 +31,7 @@ PAGES = {
 }
 GUIDES = tuple(slug for slug in PAGES if slug != 'seo-audit')
 NUMBER = re.compile(r'(?<!\w)\d+(?:,\d{3})*(?:\.\d+)*(?!\w)')
+RELATED_CRAWLERS = re.compile(r'<section id="related-crawler-names">.*?</section>', re.S)
 
 
 def build(slug, *, base=False, capture=False):
@@ -152,11 +153,12 @@ class FreePathAndAIGuidesTests(unittest.TestCase):
     def test_visible_guide_numbers_and_dates_match_base_including_repetitions(self):
         for slug in GUIDES:
             with self.subTest(slug=slug):
-                # Include tables, code and the visible FAQ. Exclude the shared offer and dateline.
+                # The December link test checks the added table. Preserve the original numbers here.
                 before = self.before[slug]['body'] + ' '.join(
                     q + ' ' + a for q, a in self.before[slug]['faq'])
                 old = Counter(NUMBER.findall(normal(text(Document(before).root))))
-                new = Counter(NUMBER.findall(normal(text(article(self.docs[slug])))))
+                raw = RELATED_CRAWLERS.sub('', self.raw[slug])
+                new = Counter(NUMBER.findall(normal(text(article(Document(raw))))))
                 self.assertEqual(new, old)
 
     def test_titles_publication_dates_and_faq_are_preserved(self):
@@ -170,10 +172,11 @@ class FreePathAndAIGuidesTests(unittest.TestCase):
 
     def test_updated_datelines_show_the_edit_date(self):
         for slug in PAGES:
-            self.assertEqual(self.after[slug]['modified'], '2026-11-12')
+            expected = '2026-12-03' if slug == 'does-noindex-stop-ai-crawlers' else '2026-11-12'
+            self.assertEqual(self.after[slug]['modified'], expected)
             byline = next(node for node in article(self.docs[slug]).all('p')
                           if node.attrs.get('class') == 'byline')
-            self.assertEqual(list(byline.all('time'))[-1].attrs['datetime'], '2026-11-12')
+            self.assertEqual(list(byline.all('time'))[-1].attrs['datetime'], expected)
 
     def test_sources_stay_exact_and_guide_copy_uses_plain_words(self):
         for slug in GUIDES:
@@ -193,7 +196,7 @@ class FreePathAndAIGuidesTests(unittest.TestCase):
     def test_each_guide_is_shorter_and_report_word_counts(self):
         for slug in GUIDES:
             before = normal(text(Document(self.before[slug]['body']).root))
-            after = normal(text(Document(self.after[slug]['body']).root))
+            after = normal(text(Document(RELATED_CRAWLERS.sub('', self.after[slug]['body'])).root))
             old, new = len(before.split()), len(after.split())
             print(f'{slug}: {old} -> {new} words in article body, excluding shared offers and FAQ')
             self.assertLess(new, old)

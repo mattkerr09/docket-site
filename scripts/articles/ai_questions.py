@@ -30,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import facts as F  # noqa: E402
+from guide_crawler_links import render_section as crawler_links  # noqa: E402
 from guide_render import render_free_guide  # noqa: E402
 from render import buy_block, render  # noqa: E402
 
@@ -508,7 +509,8 @@ it crawled. The findings it can report:</p>
 <li><strong>Image sitemaps</strong> list images Google might not find on its own, up to {images_per_page} per page.</li>
 <li><strong>Video sitemaps</strong> add details about videos hosted on your pages.</li>
 <li><strong>News sitemaps</strong> are for Google News publishers, and list only articles from the last {news_days} days.</li>
-<li><strong>hreflang in a sitemap:</strong> for sites in several languages, each URL lists every language version, itself included.</li>
+<li><strong>hreflang in a sitemap:</strong> for sites in several languages,
+<a href="/how-to/fix-hreflang-return-tags/">each URL lists every language version</a>, itself included.</li>
 <li><strong>An HTML sitemap</strong> is a page of links for people. It is a different thing, and search engines treat it as an ordinary page.</li>
 </ul>
 {buy_block("learn-what-is-a-sitemap", try_app="learn-what-is-a-sitemap-try-free")}
@@ -523,7 +525,7 @@ it crawled. The findings it can report:</p>
 """
     return render(
         cat="learn", slug="what-is-a-sitemap",
-        modified="2026-11-09",
+        modified="2026-12-03",
         title="What is a sitemap? What it does, and what it doesn't",
         desc=("A sitemap lists the URLs you want search engines to find. What goes in one, "
               "what Google and Bing ignore, and what four real sitemaps showed."),
@@ -1028,13 +1030,14 @@ you name it, matching them the way the standard describes: longest match, wildca
 """
     return render(
         cat="learn", slug="what-is-robots-txt",
-        modified="2026-11-09",
+        modified="2026-12-03",
         title="What is robots.txt? What it controls, and what it can't",
         desc=("robots.txt asks crawlers which URLs not to fetch. How rules match, what Google and Bing ignore, "
               "why it can't hide a page from search, and what big sites block."),
         h1="What is robots.txt?",
         crumb='<a href="/">Docket</a> / <a href="/learn/">Learn</a> / What is robots.txt?',
-        body=body,
+        body=body + crawler_links("/learn/what-is-robots-txt/",
+                                  "Which names are listed for training or other uses?"),
         published="2026-11-09",
         faq=[
             ("Does robots.txt stop a page from being indexed?",
@@ -1159,7 +1162,8 @@ thing they most likely wanted.</p>
 
 <p>Docket asks your site for a made-up address on every audit and reports when it answers 200 instead of 404, which is the
 site-wide soft 404 test above. It also reports pages that show an error message but return 200, missing pages that your own
-pages link to, links to your own subdomains that are broken, and outbound links that are broken. A 404 that nothing links to
+pages link to, links to your own subdomains that are broken, and
+<a href="/how-to/fix-broken-outbound-links/">outbound links that are broken</a>. A 404 that nothing links to
 is left alone, because that one is fine.</p>
 
 <h2>Sources</h2>
@@ -1178,7 +1182,7 @@ is left alone, because that one is fine.</p>
 """
     return render(
         cat="learn", slug="what-is-a-404-error",
-        modified="2026-11-09",
+        modified="2026-12-03",
         title="What is a 404 error? What it means, and when it's fine",
         desc=("A 404 means the server found nothing at that address. When it's harmless, when it isn't, "
               "the soft 404 trap, 404 vs 410, and what four real sites returned."),
@@ -1798,7 +1802,8 @@ its policies is itself a violation.</p>
 <h2>What Docket checks</h2>
 
 <p>Docket treats a link to one of your own subdomains as your own link, not an outbound one. When such a link is broken, it says
-so under its own title instead of mixing it into the count of broken links to other sites. It also reads the HSTS preload
+so under its own title instead of mixing it into the count of
+<a href="/how-to/fix-broken-outbound-links/">broken links to other sites</a>. It also reads the HSTS preload
 list, so a domain ending that is preloaded with its subdomains included is not flagged for a missing header. The <a
 href="/learn/what-is-robots-txt/">robots.txt guide</a> covers the per-host rule in more detail.</p>
 
@@ -1818,7 +1823,7 @@ href="/learn/what-is-robots-txt/">robots.txt guide</a> covers the per-host rule 
 """
     return render(
         cat="learn", slug="what-is-a-subdomain",
-        modified="2026-11-10",
+        modified="2026-12-03",
         title="What is a subdomain? How search engines treat one",
         desc=("A subdomain is a name in front of your domain, like shop.example.com. "
               "What it changes for search, robots.txt, favicons and Search Console, measured."),

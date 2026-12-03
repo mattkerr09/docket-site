@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import facts as F  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from corrections_cases import CASES  # noqa: E402
+from guide_crawler_links import render_section as crawler_links  # noqa: E402
 
 #: The optional checks that reach the network, spelled, from the engine's
 #: registry. It was the word "four" here while the registry held five.
@@ -2094,13 +2095,14 @@ first few seconds of any audit.</p>
     return render(
         cat="how-to", slug="fix-ai-crawler-access",
         title="Let ChatGPT and Perplexity read your site (robots.txt, 2026)",
-        modified="2026-11-05",  # Google-Extended: Gemini training and Gemini Apps, not AI Overviews
+        modified="2026-12-03",
         desc=("Search and training crawlers are separate decisions. The robots.txt that allows "
               "citation while opting out of training, and the snippet that gets it "
               "wrong."),
         h1="How to fix AI crawler access",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / AI crawler access',
-        body=body,
+        body=body + crawler_links("/how-to/fix-ai-crawler-access/",
+                                  "Which search and assistant names show up in robots.txt?"),
         faq=[
             ("How do I let ChatGPT read my website?",
              "Allow OAI-SearchBot in robots.txt. That is the crawler that builds ChatGPT "

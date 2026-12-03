@@ -128,7 +128,7 @@ single defects there is, because the page is invisible while looking perfectly h
 visitor. The cases that matter:</p>
 
 <ul>
-<li><strong>Noindex on a product, service or article page</strong>: usually left over from a
+<li><strong><a href="/how-to/check-a-page-for-noindex/">Noindex on a product, service or article page</a></strong>: usually left over from a
 staging environment.</li>
 <li><strong>Noindex on a whole section</strong>, which is a template-level mistake and therefore
 one edit. For why the count in that finding is not the number of fixes, see
@@ -163,6 +163,7 @@ the exception their own advice describes.</p>
 """
     return render(
         cat="how-to", slug="findings-that-flag-correct-pages",
+        modified="2026-12-03",
         title="A caveat is not a gate: findings that flag correct pages",
         desc=("When an audit's own advice says your case is fine, the finding should not have "
               "fired. Two cases where a site was flagged for being right."),

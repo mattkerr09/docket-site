@@ -98,7 +98,8 @@ If you want the concept rather than the fix list,
 not. Translations of a page are not duplicates to consolidate: they are alternates, and the tags
 that describe them are <code>hreflang</code> and <code>html lang</code>, which answer different
 questions and are routinely confused for each other.
-<a href="/how-to/fix-lang-attribute-mismatch/">Which one you have</a>.</p>
+<a href="/how-to/fix-lang-attribute-mismatch/">Which one you have</a>.
+See <a href="/how-to/fix-hreflang-return-tags/">how to fix hreflang return tags</a> when the alternate pages do not link back.</p>
 
 <h2>Why a crawler finds these and a page check does not</h2>
 

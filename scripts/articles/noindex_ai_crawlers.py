@@ -37,6 +37,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import facts as F  # noqa: E402
 from guide_render import render_free_guide  # noqa: E402
+from guide_crawler_links import render_section as crawler_links  # noqa: E402
 
 #: When the survey these figures come from was run. A date in prose is a date
 #: that goes stale in one place and stays current in another, so it is stated
@@ -206,9 +207,10 @@ assistant</a>.</li>
               "What robots.txt and your server control, and which layer is refusing yours."),
         h1="Does noindex stop AI crawlers?",
         crumb='<a href="/">Docket</a> / <a href="/learn/">Learn</a> / noindex and AI crawlers',
-        body=body,
+        body=body + crawler_links("/learn/does-noindex-stop-ai-crawlers/",
+                                  "Which listed crawler names did we count in robots.txt files?"),
         published="2026-09-15",
-        modified="2026-11-12",
+        modified="2026-12-03",
         faq=[
             ("Does noindex stop AI crawlers?",
              "No. A noindex directive is carried inside the response (either as a robots meta "

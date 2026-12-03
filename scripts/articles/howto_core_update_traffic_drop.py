@@ -84,7 +84,7 @@ and <code>ai.edge_access</code>.</li>
 <li><strong>Redirects:</strong> follow the old address to its final page and confirm that is
 where you meant to send readers. Check <code>index.redirects</code>;
 finding <code>index.internal_link_to_redirect</code>.</li>
-<li><strong>Canonicals:</strong> compare the declared preferred address with the page you
+<li><strong>Canonicals:</strong> <a href="/how-to/fix-conflicting-canonicals/">compare the declared preferred address</a> with the page you
 want listed. Checks <code>index.canonical</code> and <code>index.canonical_conflict</code>.</li>
 <li><strong>Duplicate titles:</strong> review the pages together before deciding whether to
 rename or combine them. Check <code>index.duplicate_content</code>;
@@ -166,7 +166,7 @@ to Search Console after the rollout ends.</p>
         desc="Check dates and technical faults before judging a core-update traffic drop. A dated Google source and a real audit show what a checker can and cannot tell you.",
         h1="Traffic dropped after the November 2026 core update: what to check first",
         crumb='<a href="/">Check Engine</a> / <a href="/how-to/">Fix it</a> / Core update traffic drop',
-        body=body, published="2026-11-20", modified="2026-11-20",
+        body=body, published="2026-11-20", modified="2026-12-03",
         faq=[
             ("Has Google posted an end date for the November 2026 core update?", faq_source(
                 "As of 20 November 2026, no end date was posted. The dashboard says the rollout began on 10 November 2026 and may take up to 2 weeks. Rankings can keep moving until Google posts the end.", dashboard=True)),

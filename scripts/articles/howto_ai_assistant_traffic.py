@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from comparisons import source_link
+from guide_crawler_links import render_section as crawler_links
 from render import render
 
 READ = "20 November 2026"
@@ -138,7 +139,8 @@ Return to the source rows to see whether people actually arrived.</p>
         desc="Find the AI Assistant channel, check Perplexity and ChatGPT session sources, and keep crawler requests separate from people clicking assistant links.",
         h1="How to see ChatGPT and Perplexity visitors in Google Analytics",
         crumb='<a href="/">Check Engine</a> / <a href="/how-to/">Fix it</a> / AI assistant traffic',
-        body=body, published=PUBLISHED, modified=PUBLISHED,
+        body=body + crawler_links(f"/how-to/{SLUG}/", "Which assistant names can I look up?"),
+        published=PUBLISHED, modified="2026-12-03",
         faq=[
             ("Does Google Analytics count Google's AI Overviews as AI Assistant traffic?", faq_source(
                 "No. Google's default channel guide excludes AI Overviews and AI Mode from the AI Assistant channel.",

@@ -59,7 +59,7 @@ def check_page(raw):
     assert headings == [
         'Find the AI Assistant channel', 'Check the sources one by one',
         'Crawler visits are not visitors', 'If you see no AI traffic at all',
-        'Choose the next check', 'Common questions',
+        'Choose the next check', 'Which assistant names can I look up?', 'Common questions',
     ], 'section order changed'
     for section in re.split(r'<h2\b[^>]*>.*?</h2>', body, flags=re.S):
         if 'rel="nofollow noopener"' in section and 'faq-item' not in section:

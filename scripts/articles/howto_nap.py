@@ -78,7 +78,7 @@ site has said which numbers are its own.</p>
 exactly as it shows. That is the form to use.</li>
 <li><strong>Print it from one place.</strong> Put the block in the footer template or an include, not typed
 on each page, so a change is made once.</li>
-<li><strong>Match the structured data.</strong> The <code>telephone</code> and address in your LocalBusiness
+<li><strong><a href="/how-to/fix-structured-data-that-does-not-match-the-page/">Match the structured data</a>.</strong> The <code>telephone</code> and address in your LocalBusiness
 markup should be the same as the visible block.</li>
 <li><strong>Retire old and spare numbers.</strong> A previous number, a fax line or a call-tracking number
 should be removed, or kept only on the one page it belongs to, such as a campaign landing page.</li>
@@ -136,6 +136,7 @@ adds is the same check across every page, ranked with the rest; see how that com
 """
     return render(
         cat="how-to", slug="fix-inconsistent-name-address-phone",
+        modified="2026-12-03",
         title="How to fix NAP inconsistencies (name, address, phone)",
         desc=("Choose one exact form of your business name, address and phone, print it from one place, "
               "and match your Google Business Profile. What Docket flags."),

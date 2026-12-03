@@ -48,7 +48,7 @@ declares <code>lang="en-GB"</code> while its own hreflang entry calls it <code>d
 of the two is wrong, and nothing on the page tells you which. You have to read the prose to
 find out, which is why this collapses into fault one once you look.</p>
 
-<p><strong>Three. The hreflang codes are not valid codes.</strong> <code>hreflang="en-UK"</code> is
+<p><strong>Three. <a href="/how-to/fix-invalid-hreflang-codes/">The hreflang codes are not valid codes</a>.</strong> <code>hreflang="en-UK"</code> is
 a common one (the country is <code>GB</code>, not <code>UK</code>) as are region codes in the
 language slot and vice versa. An invalid code is discarded, silently, and the cluster it was
 part of is weakened.</p>
@@ -218,7 +218,7 @@ expected and none you did not.</p>
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / Language mismatch',
         body=body,
         published="2026-09-09",
-        modified="2026-11-21",  # Added local crawl findings and their limits.
+        modified="2026-12-03",
         faq=[
             ("What is an hreflang and html lang mismatch?",
              "Usually one of three things: the lang attribute contradicts the language the page "
