@@ -61,8 +61,9 @@ per template.</p>
 
 <p>The category with real consequences. Ratings in the markup that appear nowhere on the page,
 a price in the markup that differs from the price displayed, availability that says in-stock
-on a sold-out product. Search engines' guidelines require the marked-up content to be visible
-to the visitor, and this is the class most likely to attract a manual penalty rather than
+on a sold-out product. Search engines' guidelines require the
+<a href="/how-to/fix-structured-data-that-does-not-match-the-page/">marked-up content to be visible to the visitor</a>,
+and this is the class most likely to attract a manual penalty rather than
 simply being ignored.</p>
 
 <p>It is usually not deceptive. It is usually a template that emits an aggregate rating from a

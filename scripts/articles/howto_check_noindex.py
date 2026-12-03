@@ -71,7 +71,9 @@ page's purpose.</p>
 </ul>
 <p>After a repair, reload and repeat both checks. Do this on another page using the same
 template as well. A correction on a single document does not prove a shared setting changed.
-For a wider review of the result, see <a href="/learn/seo-audit/">what an SEO audit covers</a>.</p>
+For a wider review of the result, see <a href="/learn/seo-audit/">what an SEO audit covers</a>.
+If this page is an alternate for another language, see
+<a href="/how-to/hreflang-targets-that-look-dead/">how to check hreflang targets</a>.</p>
 """
     row = check_row("index.noindex")
     condition = sentences(row, "condition")

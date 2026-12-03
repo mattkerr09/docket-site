@@ -310,7 +310,9 @@ class CrawlerPageTests(unittest.TestCase):
             self.assertEqual(change['neither'], len(panel - (a | o)))
             self.assertEqual(change['shares']['aug'], len(a))
             self.assertEqual(change['shares']['oct'], len(o))
-            self.assertIn('since August', self.copy[row['slug']])
+            source = self.sources.get(row['token'])
+            if not source or source['status'] != 'operator_page':
+                self.assertIn('since August', self.copy[row['slug']])
         self.assertEqual(len(filled), 26)
         self.assertTrue(self.data['method']['august_changes_verified'])
         print(f'New August comparisons: {len(filled)}')
@@ -450,12 +452,18 @@ class CrawlerPageTests(unittest.TestCase):
 
     def test_no_population_hostnames_in_published_copy(self):
         failures = []
+        address = re.compile(r"""https?://(?:(?!&quot;|&#x27;)[^\s<>"')])+|[\w.+-]+@[\w.-]+\.[a-z]+""", re.I)
         for path in self.paths:
             raw = path.read_text()
             row = self.rows.get(path.parent.name)
             pointer = crawlers.TRAFFIC_POINTERS.get(row['token']) if row else None
             if pointer:
                 raw = raw.replace(pointer, '', 1)
+            if row and (source := self.sources.get(row['token'])):
+                # Published source addresses are evidence, even if a host is in the survey.
+                published = {value.rstrip('.,') for value in address.findall(json.dumps(source))}
+                raw = address.sub(lambda match: '' if html.unescape(match[0].rstrip('.,')) in published
+                                  else match[0], raw)
             for host in population_hostnames(raw, self.hosts, self.reference_tokens):
                 failures.append((path.parent.name, host))
         self.assertEqual([], failures)
@@ -547,13 +555,15 @@ class CrawlerPageTests(unittest.TestCase):
             self.assertIn('href="/ai-crawlers/"', raw)
             self.assertIn('href="/learn/ai-crawler-directives/"', raw)
             self.assertIn('href="' + crawlers.REFERENCE + '"', raw)
-            for spelling in row['spellings']:
+            source = self.sources.get(row['token'])
+            spellings = [source.get('robots_token') or row['token']] if source else row['spellings']
+            for spelling in spellings:
                 self.assertIn('User-agent: ' + html.escape(spelling), raw)
             self.assertIn('Disallow: /', raw)
             self.assertIn('Allow: /', raw)
             blocks = [json.loads(value) for value in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)]
             faq = next(block for block in blocks if block.get('@type') == 'FAQPage')
-            if row['token'] in self.sources and row['token'] not in crawlers.FALLBACK_TOKENS:
+            if source and source['status'] != 'no_operator_page_found':
                 self.assertIn(len(faq['mainEntity']), range(1, 4))
             else:
                 self.assertEqual(len(faq['mainEntity']), 3)

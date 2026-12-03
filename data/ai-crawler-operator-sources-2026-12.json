@@ -2,6 +2,14 @@
   "read": "2026-12-02",
   "rule": "A crawler page may say about an operator only what the_page_states records, attributed to the operator's page with its address and the read date. Where status is no_operator_page_found, the page says that we found none, where we looked and when, and names no operator in our own voice.",
   "tokens": {
+    "AI2Bot-DeepResearchEval": {
+      "read": "2026-12-03",
+      "status": "no_operator_page_found",
+      "the_page_states": [],
+      "user_agent_strings": [],
+      "what_we_saw": "The notice describes one crawler, which it calls AI2 Bot, and prints one user-agent string containing AI2Bot. Its text does not contain the name AI2Bot-DeepResearchEval and does not mention robots.txt. We read no operator statement about this name.",
+      "where_we_looked": "The crawling notice at https://allenai.org/crawler."
+    },
     "AIWebIndex": {
       "operator_as_named_on_its_page": "Lyrenth Inc.",
       "page_dated": null,
@@ -45,6 +53,131 @@
         "AIWebIndex/2.0 verification (+https://lyrenth.com/bot)"
       ]
     },
+    "Ai2Bot-Dolma": {
+      "read": "2026-12-03",
+      "status": "no_operator_page_found",
+      "the_page_states": [],
+      "user_agent_strings": [],
+      "what_we_saw": "The notice describes one crawler, which it calls AI2 Bot, and prints one user-agent string containing AI2Bot. Its text does not contain the name Ai2Bot-Dolma and does not mention robots.txt. We read no operator statement about this name.",
+      "where_we_looked": "The crawling notice at https://allenai.org/crawler, which the community list links for this name."
+    },
+    "Applebot": {
+      "operator_as_named_on_its_page": "Apple",
+      "page_dated": "September 04, 2026",
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "Applebot-Extended",
+          "says": "The page calls it a secondary user agent that lets publishers opt out of their content being used to train Apple's foundation models, and says it does not crawl webpages."
+        },
+        {
+          "name": "iTMS",
+          "says": "The page says this user agent only crawls addresses associated with registered content on Apple Podcasts and does not follow robots.txt, as it is not a general search crawler."
+        }
+      ],
+      "robots_token": "Applebot",
+      "served_at": "https://support.apple.com/en-us/119829",
+      "source_title": "About Applebot - Apple Support",
+      "source_url": "https://support.apple.com/en-us/119829",
+      "status": "operator_page",
+      "the_page_states": [
+        {
+          "says": "The page says data crawled by Applebot powers features such as the search technology in Spotlight, Siri and Safari, and that enabling Applebot in robots.txt allows a site's content to appear in search results for Apple users in those products.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says data crawled by Applebot may also be used to help train Apple foundation models that power generative AI features, and that publishers can opt out of that use by disallowing Applebot-Extended in robots.txt.",
+          "topic": "training"
+        },
+        {
+          "says": "The page says Applebot's crawled data may be used as added context when AI models generate output shown in Apple products, such as answers in Siri and Search that link to sources. It says publishers can opt out of that by applying the nosnippet meta tag to specific content.",
+          "topic": "generated answers"
+        },
+        {
+          "says": "The page says Applebot respects standard robots.txt directives targeted at Applebot in general search crawls. It says that if robots instructions do not mention Applebot but mention Googlebot, Applebot follows the Googlebot instructions, and that Applebot does not follow crawl-delay.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says Applebot's crawl rate adjusts automatically when a site slows down or returns errors, and that Apple caches crawled content to reduce unnecessary crawling.",
+          "topic": "crawl rate"
+        },
+        {
+          "says": "The page says Applebot may render a site's content in a browser, and that blocking JavaScript, CSS and other resources in robots.txt may keep it from rendering the content properly.",
+          "topic": "rendering"
+        },
+        {
+          "says": "The page says Applebot supports robots meta tags, with the directives noindex, nosnippet, nofollow, none and all, and the X-Robots-Tag response header, including a directive addressed to applebot.",
+          "topic": "indexing rules"
+        },
+        {
+          "says": "The page says Applebot supports the schema.org isAccessibleForFree property: pages marked false can appear in search results, but Applebot will not use their content as added context for AI-generated output. It says this signal works at the page level only.",
+          "topic": "paywalled pages"
+        },
+        {
+          "says": "The page says Applebot traffic is generally identified by reverse DNS in the *.applebot.apple.com domain, and that an IP address can also be matched against a published JSON file of Applebot IP CIDR prefixes.",
+          "topic": "verification"
+        },
+        {
+          "says": "The page gives a general format and these two examples, and says Applebot occasionally updates the browser version it advertises while keeping the general format.",
+          "topic": "user agent"
+        },
+        {
+          "says": "The page gives applebot@apple.com for questions.",
+          "topic": "contact"
+        }
+      ],
+      "user_agent_strings": [
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4.1 Mobile/15E148 Safari/604.1 (Applebot/0.1; +http://www.apple.com/go/applebot)"
+      ]
+    },
+    "Applebot-Extended": {
+      "operator_as_named_on_its_page": "Apple",
+      "page_dated": "September 04, 2026",
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "Applebot",
+          "says": "The page says it is Apple's web crawler, whose data powers search features in Spotlight, Siri and Safari and may be used to help train Apple foundation models."
+        }
+      ],
+      "robots_token": "Applebot-Extended",
+      "served_at": "https://support.apple.com/en-us/119829",
+      "source_title": "About Applebot - Apple Support",
+      "source_url": "https://support.apple.com/en-us/119829",
+      "status": "operator_page",
+      "the_page_states": [
+        {
+          "says": "The page calls Applebot-Extended a secondary user agent that gives web publishers additional controls over how their website content can be used by Apple.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says that with Applebot-Extended publishers can opt out of their content being used to train Apple's general purpose foundation models that power generative AI features across Apple products, including Apple Intelligence, Services, and Developer Tools.",
+          "topic": "effect of a block"
+        },
+        {
+          "says": "The page says Applebot-Extended does not crawl webpages. It says the name is only used to determine how to use the data crawled by the Applebot user agent.",
+          "topic": "not a crawler"
+        },
+        {
+          "says": "The page says webpages that disallow Applebot-Extended can still be included in search results, and that site rules for Applebot-Extended are not considered in ranking for Search.",
+          "topic": "search"
+        },
+        {
+          "says": "The page says that even if a site disallows Applebot-Extended and tags content with nosnippet, its instructions may still allow Applebot to crawl its pages, and the content stays discoverable through Spotlight, Siri and Safari.",
+          "topic": "what a block leaves open"
+        },
+        {
+          "says": "The page says the separate way to keep content out of AI-generated answers in Siri and Search is the nosnippet meta tag, which it describes under Applebot.",
+          "topic": "generated answers"
+        },
+        {
+          "says": "The page says allowing Applebot-Extended will help improve the capabilities and quality of Apple's generative AI models over time.",
+          "topic": "apple's stated reason to allow"
+        }
+      ],
+      "user_agent_strings": []
+    },
     "AzureAI-SearchBot": {
       "read": "2026-12-02",
       "status": "no_operator_page_found",
@@ -52,6 +185,43 @@
       "user_agent_strings": [],
       "what_we_saw": "We found no page from any operator that names AzureAI-SearchBot. The Microsoft page we read does not contain the token. Do not name an operator.",
       "where_we_looked": "A web search on 2 December 2026 for the token with Microsoft's name; Microsoft's Web IQ FAQ at https://learn.microsoft.com/en-us/web-iq/resources/faq."
+    },
+    "CCBot": {
+      "operator_as_named_on_its_page": "Common Crawl",
+      "page_dated": null,
+      "read": "2026-12-03",
+      "related_names_on_the_page": [],
+      "robots_token": "CCBot",
+      "served_at": "https://commoncrawl.org/ccbot",
+      "source_title": "Common Crawl - CCBot",
+      "source_url": "https://commoncrawl.org/ccbot",
+      "status": "operator_page",
+      "the_page_does_not_state": "The page does not mention AI training, and it does not say how often CCBot visits a site.",
+      "the_page_states": [
+        {
+          "says": "The page says Common Crawl is a non-profit foundation whose goal is to produce and maintain an open repository of web crawl data that anyone can access and analyze.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says that to prevent Common Crawl from crawling a website, the site includes a robots.txt group for User-agent: CCBot with Disallow: /.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says Common Crawl is aware of crawlers falsely identifying themselves as CCBot, and recommends verifying that a request is authentic.",
+          "topic": "impostors"
+        },
+        {
+          "says": "The page says CCBot now runs on dedicated IP address ranges with reverse DNS, with hostnames under crawl.commoncrawl.org, except over IPv6 where reverse DNS is not yet supported. It says the IPv4 and IPv6 ranges are also published as JSON at https://index.commoncrawl.org/ccbot.json.",
+          "topic": "verification"
+        },
+        {
+          "says": "The page points to a blog post about Common Crawl's Opt-out Registry and to its FAQ for more.",
+          "topic": "opt-out registry"
+        }
+      ],
+      "user_agent_strings": [
+        "CCBot/2.0 (https://commoncrawl.org/faq/)"
+      ]
     },
     "Channel3Bot": {
       "operator_as_named_on_its_page": "Channel3",
@@ -147,6 +317,225 @@
         "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)"
       ]
     },
+    "FacebookBot": {
+      "read": "2026-12-03",
+      "status": "no_operator_page_found",
+      "the_page_states": [],
+      "user_agent_strings": [],
+      "what_we_saw": "The page lists FacebookExternalHit, Meta-WebIndexer, Meta-ExternalAds, Meta-ExternalAgent and Meta-ExternalFetcher. It does not contain the name FacebookBot. We read no operator statement about this name.",
+      "where_we_looked": "Meta's web crawlers page at https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/ (served at https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers), which carries an updated date of May 21, 2026."
+    },
+    "GPTBot": {
+      "operator_as_named_on_its_page": "OpenAI",
+      "page_dated": null,
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "OAI-SearchBot",
+          "says": "The page says it is for search: it is used to surface websites in search results in ChatGPT's search features."
+        },
+        {
+          "name": "ChatGPT-User",
+          "says": "The page says it is used for certain user actions in ChatGPT and Custom GPTs, is not used for crawling the web in an automatic fashion, and that robots.txt rules may not apply because a user starts these actions."
+        },
+        {
+          "name": "OAI-AdsBot",
+          "says": "The page says it is used to validate the safety of web pages submitted as ads on ChatGPT."
+        }
+      ],
+      "robots_token": "GPTBot",
+      "served_at": "https://developers.openai.com/api/docs/bots",
+      "source_title": "Overview of OpenAI Crawlers",
+      "source_url": "https://platform.openai.com/docs/bots",
+      "status": "operator_page",
+      "the_page_states": [
+        {
+          "says": "The page says GPTBot is used to make OpenAI's generative AI foundation models more useful and safe, and that it crawls content that may be used in training those models.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says disallowing GPTBot indicates that a site's content should not be used in training generative AI foundation models.",
+          "topic": "effect of a block"
+        },
+        {
+          "says": "The page says OpenAI uses the OAI-SearchBot and GPTBot robots.txt tags to let webmasters manage how their sites and content work with AI, and that each setting is independent of the others. Its example is a site that allows OAI-SearchBot to appear in search results while disallowing GPTBot.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says that if a site has allowed both bots, OpenAI may use the results from just one crawl for both use cases to avoid duplicative crawling.",
+          "topic": "one crawl for two uses"
+        },
+        {
+          "says": "The page says that when fetching robots.txt files OpenAI may add a robots.txt marker to the user-agent string, to help site owners tell those requests from requests for other resources when logs do not include paths.",
+          "topic": "robots.txt fetches"
+        },
+        {
+          "says": "The page gives the string as an example and says the version number may change.",
+          "topic": "user agent"
+        },
+        {
+          "says": "The page says GPTBot's IP addresses are published at https://openai.com/gptbot.json.",
+          "topic": "verification"
+        }
+      ],
+      "user_agent_strings": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot"
+      ]
+    },
+    "Google-CloudVertexBot": {
+      "operator_as_named_on_its_page": "Google",
+      "page_dated": "2026-11-24",
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "Googlebot",
+          "says": "The page lists it as a second robots.txt token for Google-CloudVertexBot."
+        }
+      ],
+      "robots_token": "Google-CloudVertexBot",
+      "served_at": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "source_title": "Google's common crawlers and user agents",
+      "source_url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "status": "operator_page",
+      "the_page_states": [
+        {
+          "says": "The page says crawling preferences addressed to the Google-CloudVertexBot user agent affect crawls requested by site owners for building Vertex AI Agents.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says the token has no effect on Google Search or other products.",
+          "topic": "search"
+        },
+        {
+          "says": "The page gives Google-CloudVertexBot as the user-agent substring in HTTP requests. It prints no full string for it.",
+          "topic": "user agent"
+        },
+        {
+          "says": "The page lists two robots.txt tokens for this crawler, Google-CloudVertexBot and Googlebot, and says that where a crawler has more than one token, only one needs to match for a rule to apply. It says Google's common crawlers always obey robots.txt rules when crawling automatically.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says the common crawlers generally crawl from the IP ranges published in Google's common-crawlers.json object, and that the reverse DNS mask of their hostname matches crawl-***-***-***-***.googlebot.com or geo-crawl-***-***-***-***.geo.googlebot.com. It cautions that the HTTP user agent string can be spoofed.",
+          "topic": "verification"
+        },
+        {
+          "says": "The page says its list is not exhaustive and covers the requestors more likely to show up in log files.",
+          "topic": "scope of the list"
+        }
+      ],
+      "user_agent_strings": []
+    },
+    "Google-Extended": {
+      "operator_as_named_on_its_page": "Google",
+      "other_sources": [
+        {
+          "page_dated": "2026-11-24",
+          "read": "2026-12-03",
+          "title": "Google's common crawlers and user agents",
+          "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+        }
+      ],
+      "page_dated": "2026-11-24",
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "Googlebot",
+          "says": "The page names it as one of the crawlers that record a page's Google-Extended status."
+        },
+        {
+          "name": "GoogleOther",
+          "says": "The page names it as one of the crawlers that record a page's Google-Extended status."
+        }
+      ],
+      "robots_token": "Google-Extended",
+      "served_at": "https://developers.google.com/crawling/docs/google-extended",
+      "source_title": "How the Google-Extended Product Token Works",
+      "source_url": "https://developers.google.com/crawling/docs/google-extended",
+      "status": "operator_page",
+      "the_page_states": [
+        {
+          "says": "The page calls Google-Extended a standalone product token that lets publishers manage whether content crawled by Google is used for training future generations of the foundation models behind Google's commercially available generative AI products, and for grounding in those products, aside from Search and other Search services.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page describes grounding as providing content from the Google Search index to the model at prompt time to improve factuality and relevancy.",
+          "topic": "grounding"
+        },
+        {
+          "says": "The page says Google-Extended does not apply to models and grounding used to detect and prevent spam, abuse, security threats and fraud; to specialized task-specific models; to accessibility, transcription and translation features; or to products and features already covered by other consents.",
+          "topic": "what it does not cover"
+        },
+        {
+          "says": "The page says Google-Extended does not affect a site's inclusion in Google Search and is not used as a ranking signal in Google Search. For grounding in generative AI features on Google Search, such as AI Overviews and AI Mode, it points to the Search generative AI control in Google Search Console.",
+          "topic": "search"
+        },
+        {
+          "says": "The page says Google does not run a separate Google-Extended crawler. It says that when Googlebot, GoogleOther or other training- and grounding-related crawlers crawl a page they record the page's Google-Extended status, and Google's systems then apply it to restrict downstream training and non-Search grounding.",
+          "topic": "no separate crawler"
+        },
+        {
+          "says": "Google's list of common crawlers says Google-Extended has no separate HTTP request user agent string: crawling is done with existing Google user agent strings, and the robots.txt token is used in a control capacity.",
+          "topic": "user agent"
+        },
+        {
+          "says": "The page says Google-Extended does not prevent the same or similar content on other sites that have not disallowed it from being used, and that models may still output references or links to a domain that has disallowed it.",
+          "topic": "limits"
+        },
+        {
+          "says": "The page says the token lives in the robots.txt file at the root of a site, can apply to the whole site or to specific paths, and that each owner is responsible for the domains where their content is published or syndicated.",
+          "topic": "where the rule lives"
+        },
+        {
+          "says": "The page says Google intends to support the shared machine-readable training preference signal, with user-agent: __usage_ai-training, in early 2027.",
+          "topic": "planned change"
+        }
+      ],
+      "user_agent_strings": []
+    },
+    "Google-NotebookLM": {
+      "operator_as_named_on_its_page": "Google",
+      "page_dated": "2026-11-23",
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "Google-GeminiNotebook",
+          "says": "The page's current name for the fetcher. It prints one mobile and one desktop string for it.",
+          "user_agent_strings": [
+            "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-GeminiNotebook; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-gemininotebook)",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36 (compatible; Google-GeminiNotebook; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-gemininotebook)"
+          ]
+        }
+      ],
+      "robots_token": null,
+      "served_at": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "source_title": "Google User-Triggered Fetchers",
+      "source_url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "status": "operator_page",
+      "the_page_does_not_state": "The page prints no full user-agent string for the former agent Google-NotebookLM, and it does not say what a server sees from it after August 2026.",
+      "the_page_states": [
+        {
+          "says": "The page lists a fetcher called Gemini Notebook. It gives Google-NotebookLM as that fetcher's former agent, supported until August 2026, and prints the current mobile and desktop strings under the name Google-GeminiNotebook.",
+          "topic": "renamed"
+        },
+        {
+          "says": "The page says the Gemini Notebook fetcher requests individual URLs that Gemini Notebook users have provided as sources for their projects.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says user-triggered fetchers are started by users to perform a fetch within a Google product and that, because the fetch was requested by a user, these fetchers generally ignore robots.txt rules.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says the IP ranges of user-triggered fetchers are published in the user-triggered-fetchers.json, user-triggered-fetchers-google.json and user-triggered-agents.json objects, and that their reverse DNS mask matches ***-***-***-***.gae.googleusercontent.com or google-proxy-***-***-***-***.google.com. It cautions that the user agent string can be spoofed.",
+          "topic": "verification"
+        },
+        {
+          "says": "The page says its list is not exhaustive and covers the requestors more likely to show up in log files.",
+          "topic": "scope of the list"
+        }
+      ],
+      "user_agent_strings": []
+    },
     "Kangaroo Bot": {
       "read": "2026-12-02",
       "status": "no_operator_page_found",
@@ -199,6 +588,409 @@
       "user_agent_strings": [
         "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; KeenableBot/1.0; +https://keenable.ai/bot)"
       ]
+    },
+    "Meta-ExternalFetcher": {
+      "operator_as_named_on_its_page": "Meta",
+      "page_dated": "May 21, 2026",
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "Meta-ExternalAgent",
+          "says": "The page says it crawls the web for use cases such as training foundation AI models or improving products by indexing content directly."
+        },
+        {
+          "name": "Meta-WebIndexer",
+          "says": "The page says it navigates the web to improve AI search result quality."
+        },
+        {
+          "name": "Meta-ExternalAds",
+          "says": "The page says it crawls the web for use cases such as improving advertising and other business-related products and services."
+        },
+        {
+          "name": "FacebookExternalHit",
+          "says": "The page says its primary purpose is to crawl the content of an app or website that was shared on one of Meta's apps, and that it might bypass robots.txt when performing security or integrity checks."
+        }
+      ],
+      "robots_token": null,
+      "served_at": "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers",
+      "source_title": "Meta Web Crawlers | Meta for Developers",
+      "source_url": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/",
+      "status": "operator_page",
+      "the_page_does_not_state": "The page publishes no IP addresses for Meta-ExternalFetcher, and its robots.txt examples are written for meta-externalagent and meta-externalads, not for this name.",
+      "the_page_states": [
+        {
+          "says": "The page says the Meta-ExternalFetcher crawler fetches individual links at a user's request and supports product functions such as evaluating and improving agentic AI capabilities, including helping AI navigate websites to complete tasks for users.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says that, accordingly, this crawler may bypass robots.txt rules, because it performs fetches that were requested by the user.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says the string in a log file will be similar to one of two forms: meta-externalfetcher/1.1 on its own, or the same followed by a link to Meta's crawler page in parentheses.",
+          "topic": "user agent"
+        },
+        {
+          "says": "The page says to allow up to 24 hours for robots.txt changes to take effect, because Meta's crawlers may cache the file for up to 24 hours.",
+          "topic": "delay"
+        },
+        {
+          "says": "The page says Meta asks site owners to state their preferences with robots.txt rather than non-standard formats like NoAI tags.",
+          "topic": "meta's stated preference"
+        }
+      ],
+      "user_agent_strings": [
+        "meta-externalfetcher/1.1"
+      ]
+    },
+    "NotebookLM": {
+      "read": "2026-12-03",
+      "status": "no_operator_page_found",
+      "the_page_states": [],
+      "user_agent_strings": [],
+      "what_we_saw": "The page lists a fetcher called Gemini Notebook and gives Google-NotebookLM as its former agent, supported until August 2026. It does not list NotebookLM on its own as a user agent or as a robots.txt token. We read no operator statement about the bare name.",
+      "where_we_looked": "Google's user-triggered fetchers page at https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers, last updated 2026-11-23."
+    },
+    "OAI-AdsBot": {
+      "operator_as_named_on_its_page": "OpenAI",
+      "page_dated": null,
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "GPTBot",
+          "says": "The page says it crawls content that may be used in training OpenAI's generative AI foundation models."
+        },
+        {
+          "name": "OAI-SearchBot",
+          "says": "The page says it is used to surface websites in search results in ChatGPT's search features."
+        },
+        {
+          "name": "ChatGPT-User",
+          "says": "The page says it is used for certain user actions in ChatGPT and Custom GPTs."
+        }
+      ],
+      "robots_token": null,
+      "served_at": "https://developers.openai.com/api/docs/bots",
+      "source_title": "Overview of OpenAI Crawlers",
+      "source_url": "https://platform.openai.com/docs/bots",
+      "status": "operator_page",
+      "the_page_does_not_state": "The page does not say whether OAI-AdsBot follows a robots.txt group. Its sentence about robots.txt tags names OAI-SearchBot and GPTBot only.",
+      "the_page_states": [
+        {
+          "says": "The page says OAI-AdsBot is used to validate the safety of web pages submitted as ads on ChatGPT: when an ad is submitted, OpenAI may visit the landing page to make sure it complies with its policies.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says OpenAI may also use content from the landing page to determine when it is most relevant to show the ad to users.",
+          "topic": "ad relevance"
+        },
+        {
+          "says": "The page says OAI-AdsBot only visits pages submitted as ads, and that the data it collects is not used to train generative AI foundation models.",
+          "topic": "scope"
+        },
+        {
+          "says": "The page gives this as the full user-agent string.",
+          "topic": "user agent"
+        },
+        {
+          "says": "The page says OAI-AdsBot's IP addresses are published at https://openai.com/adsbot.json.",
+          "topic": "verification"
+        }
+      ],
+      "user_agent_strings": [
+        "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot"
+      ]
+    },
+    "Panscient": {
+      "operator_as_named_on_its_page": "Panscient",
+      "page_dated": null,
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "pantest",
+          "says": "The page says a separate testing crawler uses this user-agent, and its block example includes a group for it."
+        }
+      ],
+      "robots_token": "panscient.com",
+      "served_at": "https://panscient.com/faq.htm",
+      "source_title": "Crawler FAQ — Panscient",
+      "source_url": "https://panscient.com/faq.htm",
+      "status": "operator_page",
+      "the_page_does_not_state": "The FAQ does not say what the collected pages are used for, and it publishes no IP addresses.",
+      "the_page_states": [
+        {
+          "says": "The page says the production crawler identifies itself with the user-agent panscient.com, and that a separate testing crawler uses pantest. It prints no longer user-agent string.",
+          "topic": "user agent"
+        },
+        {
+          "says": "The page says the crawler obeys the Robot Exclusion Standard. Its example blocks both names: a group for panscient.com and a group for pantest, each with Disallow: /.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says the crawler makes at most one request per second to any single domain, and typically far fewer. It says the full corpus is refreshed quarterly and that defined datasets can be collected and delivered on schedules as frequent as daily.",
+          "topic": "frequency"
+        },
+        {
+          "says": "The page says the crawler finds sites mainly from the public list of registered .com domains published by Verisign, and by following links between pages on the public web.",
+          "topic": "discovery"
+        },
+        {
+          "says": "The page says the crawler follows links it finds elsewhere on the web, so a link to an address that no longer exists is fetched and the response recorded. It calls this normal.",
+          "topic": "missing pages"
+        },
+        {
+          "says": "The page gives crawler@panscient.com for crawler questions.",
+          "topic": "contact"
+        },
+        {
+          "says": "The same page carries Panscient's California privacy notice, with a last-updated date of June 3, 2025. The notice says the personal information it describes is collected from publicly available web sources.",
+          "topic": "privacy notice"
+        }
+      ],
+      "user_agent_strings": []
+    },
+    "Perplexity-User": {
+      "operator_as_named_on_its_page": "Perplexity",
+      "page_dated": null,
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "PerplexityBot",
+          "says": "The page says it is designed to surface and link websites in search results on Perplexity."
+        }
+      ],
+      "robots_token": null,
+      "served_at": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "source_title": "Perplexity Crawlers",
+      "source_url": "https://docs.perplexity.ai/guides/bots",
+      "status": "operator_page",
+      "the_page_does_not_state": "The page does not say in which cases Perplexity-User follows a robots.txt rule. Its words are that the fetcher generally ignores robots.txt rules.",
+      "the_page_states": [
+        {
+          "says": "The page says Perplexity-User supports user actions within Perplexity: when a user asks Perplexity a question, it might visit a web page to help give an accurate answer and include a link to the page in its response.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says Perplexity-User is not used for web crawling or to collect content for training AI foundation models.",
+          "topic": "not a crawler"
+        },
+        {
+          "says": "The page lists Perplexity-User among its robots.txt tags and says it controls which sites these user requests can access. The same entry says that, since a user requested the fetch, this fetcher generally ignores robots.txt rules.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page gives the string as an example and says the version number may change.",
+          "topic": "user agent"
+        },
+        {
+          "says": "The page says Perplexity-User's IP addresses are published at https://www.perplexity.ai/perplexity-user.json, calls that endpoint the source of truth for firewall rules, and advises combining user-agent matching with IP address verification.",
+          "topic": "verification"
+        },
+        {
+          "says": "The page has setup steps for Cloudflare WAF and for AWS WAF. It says to match each user agent against its own IP ranges, and it warns that Cloudflare's Bot Fight Mode cannot be skipped with WAF custom rules, so it can still challenge Perplexity's bots.",
+          "topic": "firewalls"
+        }
+      ],
+      "user_agent_strings": [
+        "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)"
+      ]
+    },
+    "PerplexityBot": {
+      "operator_as_named_on_its_page": "Perplexity",
+      "page_dated": null,
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "Perplexity-User",
+          "says": "The page says it supports user actions within Perplexity and that, since a user requested the fetch, it generally ignores robots.txt rules."
+        }
+      ],
+      "robots_token": "PerplexityBot",
+      "served_at": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "source_title": "Perplexity Crawlers",
+      "source_url": "https://docs.perplexity.ai/guides/bots",
+      "status": "operator_page",
+      "the_page_states": [
+        {
+          "says": "The page says PerplexityBot is designed to surface and link websites in search results on Perplexity, and that it is not used to crawl content for AI foundation models.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page lists PerplexityBot as a robots.txt tag site owners can use to manage how their content works with Perplexity. It says each setting works independently and that it may take up to 24 hours for Perplexity's systems to reflect a change.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page recommends allowing PerplexityBot in robots.txt and permitting requests from its published IP ranges, so that a site appears in Perplexity's search results.",
+          "topic": "effect of allowing"
+        },
+        {
+          "says": "The page gives the string as an example and says the version number may change.",
+          "topic": "user agent"
+        },
+        {
+          "says": "The page says PerplexityBot's IP addresses are published at https://www.perplexity.ai/perplexitybot.json, calls that endpoint the source of truth for firewall rules, and advises combining user-agent matching with IP address verification.",
+          "topic": "verification"
+        },
+        {
+          "says": "The page has setup steps for Cloudflare WAF and for AWS WAF. It says to match each user agent against its own IP ranges, and it warns that Cloudflare's Bot Fight Mode cannot be skipped with WAF custom rules, so it can still challenge Perplexity's bots.",
+          "topic": "firewalls"
+        }
+      ],
+      "user_agent_strings": [
+        "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"
+      ]
+    },
+    "SemrushBot-OCOB": {
+      "operator_as_named_on_its_page": "Semrush",
+      "page_dated": null,
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "SemrushBot-SWA",
+          "says": "The page's block rule for checking URLs on a site for the SWA tool."
+        },
+        {
+          "name": "SemrushBot",
+          "says": "The page's name for the crawler behind Backlink Analytics. Its Crawl-delay and wildcard statements are made about this one."
+        },
+        {
+          "name": "SiteAuditBot",
+          "says": "The page's block rule for crawling for SEO and technical issues."
+        },
+        {
+          "name": "SemrushBot-BA",
+          "says": "The page's block rule for the Backlink Audit tool."
+        },
+        {
+          "name": "SemrushBot-SI",
+          "says": "The page's block rule for the On Page SEO Checker tool and similar tools."
+        },
+        {
+          "name": "SplitSignalBot",
+          "says": "The page's block rule for the SplitSignal tool."
+        },
+        {
+          "name": "SemrushBot-FT",
+          "says": "The page's block rule for the Plagiarism Checker and similar tools."
+        },
+        {
+          "name": "RyteBot",
+          "says": "The page's block rule for tools provided by Ryte.com."
+        },
+        {
+          "name": "SemrushBot-ESI",
+          "says": "The page's block rule for Semrush Enterprise Site Intelligence."
+        }
+      ],
+      "robots_token": "SemrushBot-OCOB",
+      "served_at": "https://www.semrush.com/bot/",
+      "source_title": "Semrush Bot",
+      "source_url": "https://www.semrush.com/bot/",
+      "status": "operator_page",
+      "the_page_does_not_state": "The page prints no user-agent string for SemrushBot-OCOB. Its statements about Crawl-delay and wildcards are made about SemrushBot for Backlink Analytics, and it does not say whether they apply to SemrushBot-OCOB. The page does not use the name ContentShake.",
+      "the_page_states": [
+        {
+          "says": "The page lists, among the uses of data collected by SemrushBot, the Content Toolkit reports. Its block rule for this name is headed as blocking SemrushBot-OCOB from crawling a site for Content Toolkit.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says the robots.txt file must sit in the top directory of the host it applies to, and that each subdomain needs its own file.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says robots.txt must return HTTP 200. It says a 4xx answer is read as no robots.txt and no crawl restrictions, a 5xx answer stops SemrushBot from crawling the whole site, and a 3xx answer is handled.",
+          "topic": "robots status codes"
+        },
+        {
+          "says": "The page says it may take up to one hour or 100 requests for SemrushBot to discover a change to robots.txt.",
+          "topic": "delay"
+        },
+        {
+          "says": "The page says not to try to block SemrushBot by IP address, because Semrush does not use any consecutive IP blocks. It publishes no IP list.",
+          "topic": "verification"
+        },
+        {
+          "says": "The page gives bot@semrush.com for questions, and asks for the site address and log entries when a rule seems to be ignored.",
+          "topic": "contact"
+        }
+      ],
+      "user_agent_strings": []
+    },
+    "SemrushBot-SWA": {
+      "operator_as_named_on_its_page": "Semrush",
+      "page_dated": null,
+      "read": "2026-12-03",
+      "related_names_on_the_page": [
+        {
+          "name": "SemrushBot-OCOB",
+          "says": "The page's block rule for crawling a site for Content Toolkit."
+        },
+        {
+          "name": "SemrushBot",
+          "says": "The page's name for the crawler behind Backlink Analytics. Its Crawl-delay and wildcard statements are made about this one."
+        },
+        {
+          "name": "SiteAuditBot",
+          "says": "The page's block rule for crawling for SEO and technical issues."
+        },
+        {
+          "name": "SemrushBot-BA",
+          "says": "The page's block rule for the Backlink Audit tool."
+        },
+        {
+          "name": "SemrushBot-SI",
+          "says": "The page's block rule for the On Page SEO Checker tool and similar tools."
+        },
+        {
+          "name": "SplitSignalBot",
+          "says": "The page's block rule for the SplitSignal tool."
+        },
+        {
+          "name": "SemrushBot-FT",
+          "says": "The page's block rule for the Plagiarism Checker and similar tools."
+        },
+        {
+          "name": "RyteBot",
+          "says": "The page's block rule for tools provided by Ryte.com."
+        },
+        {
+          "name": "SemrushBot-ESI",
+          "says": "The page's block rule for Semrush Enterprise Site Intelligence."
+        }
+      ],
+      "robots_token": "SemrushBot-SWA",
+      "served_at": "https://www.semrush.com/bot/",
+      "source_title": "Semrush Bot",
+      "source_url": "https://www.semrush.com/bot/",
+      "status": "operator_page",
+      "the_page_does_not_state": "The page prints no user-agent string for SemrushBot-SWA. Its statements about Crawl-delay and wildcards are made about SemrushBot for Backlink Analytics, and it does not say whether they apply to SemrushBot-SWA.",
+      "the_page_states": [
+        {
+          "says": "The page lists, among the uses of data collected by SemrushBot, the SEO Writing Assistant tool, to check if a URL is accessible. Its block rule for this name is headed as blocking SemrushBot from checking URLs on a site for the SWA tool.",
+          "topic": "purpose"
+        },
+        {
+          "says": "The page says the robots.txt file must sit in the top directory of the host it applies to, and that each subdomain needs its own file.",
+          "topic": "robots"
+        },
+        {
+          "says": "The page says robots.txt must return HTTP 200. It says a 4xx answer is read as no robots.txt and no crawl restrictions, a 5xx answer stops SemrushBot from crawling the whole site, and a 3xx answer is handled.",
+          "topic": "robots status codes"
+        },
+        {
+          "says": "The page says it may take up to one hour or 100 requests for SemrushBot to discover a change to robots.txt.",
+          "topic": "delay"
+        },
+        {
+          "says": "The page says not to try to block SemrushBot by IP address, because Semrush does not use any consecutive IP blocks. It publishes no IP list.",
+          "topic": "verification"
+        },
+        {
+          "says": "The page gives bot@semrush.com for questions, and asks for the site address and log entries when a rule seems to be ignored.",
+          "topic": "contact"
+        }
+      ],
+      "user_agent_strings": []
     },
     "Shap-User": {
       "operator_as_named_on_its_page": "Parallel (Parallel Web Systems)",

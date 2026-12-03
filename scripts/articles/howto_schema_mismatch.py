@@ -85,6 +85,8 @@ where a person can read them, then mark up what is there.</p>
 <p>Then look at the page and compare. Do it on a product whose price changed recently (that is
 where the two copies separate), and on anything carrying a rating, where the question is simply
 whether a reader can see any reviews at all.</p>
+<p>For markup that fails to parse, see
+<a href="/how-to/fix-structured-data-errors/">how to fix structured data errors</a>.</p>
 """
     row = check_row("schema.mismatch")
     hidden = finding_wording(row, "schema.rating_not_visible", "ratings that are not shown on the page")

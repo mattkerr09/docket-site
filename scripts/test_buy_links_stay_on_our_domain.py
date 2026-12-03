@@ -28,7 +28,8 @@ OTHER_BUYS = {
 
 # Sorted src values from direct hub checkout anchors in a full build of the
 # original Buy job's base revision, 4c5608d6e, plus the four home next steps
-# already on this job's base. This excludes the /buy/ fallback.
+# already on this job's base. This excludes the /buy/ fallback. The nine check
+# pages that moved into fix guides in December 2026 are stubs with no Buy link.
 BEFORE_TAGS = set("""
 about-page ai-assistants ai-crawlers-addsearchbot ai-crawlers-agentdatabot ai-crawlers-ai2bot
 ai-crawlers-ai2bot-deepresearcheval ai-crawlers-ai2bot-dolma ai-crawlers-aihitbot ai-crawlers-aiwebindex
@@ -80,14 +81,14 @@ check-ai-unmeasurable-optout check-brand-logo check-brand-name-consistency check
 check-brand-social-consistency check-brand-visual-consistency check-brand-voice-consistency
 check-content-ai-slop check-content-competing-pages check-content-dates check-content-eeat
 check-content-js-rendering check-content-lang-mismatch check-content-language-scope check-content-placeholder
-check-content-readability check-content-thin check-content-topic-gaps check-cvr-dead-contact
+check-content-readability check-content-topic-gaps check-cvr-dead-contact
 check-cvr-form-friction check-cvr-funnel check-cvr-message-match check-cvr-no-cta check-cvr-pricing
 check-cvr-social-proof check-cvr-unusable-phone check-cvr-value-prop check-index-broken check-index-byte-cap
-check-index-canonical check-index-canonical-conflict check-index-depth check-index-duplicate-content
-check-index-meta-refresh check-index-noindex check-index-redirects check-index-robots-blocks-all
+check-index-canonical check-index-depth check-index-duplicate-content
+check-index-meta-refresh check-index-redirects check-index-robots-blocks-all
 check-index-sitemap check-index-soft-404 check-index-soft-404-pages check-index-url-hygiene check-index-www
-check-intl-hreflang-codes check-intl-hreflang-return check-intl-hreflang-self check-intl-hreflang-targets
-check-links-broken-external check-links-http-on-https check-links-internal-volume
+check-intl-hreflang-self
+check-links-http-on-https check-links-internal-volume
 check-links-money-page-weak-inlinks check-links-nav-not-in-html check-links-outbound-quality
 check-links-pagination check-local-applicable check-local-contact-signals check-local-geo-targeting
 check-local-nap check-local-reviews check-local-schema check-mar-ad-pixels check-mar-analytics
@@ -95,7 +96,7 @@ check-mar-consent check-mar-email-capture check-mar-stack check-mar-utm-hygiene 
 check-onpage-description check-onpage-headings check-onpage-images check-onpage-lang check-onpage-title
 check-perf-cls-risk check-perf-compression check-perf-modern-images check-perf-page-weight
 check-perf-redirect-cost check-perf-render-blocking check-perf-ttfb check-schema-incomplete
-check-schema-invalid check-schema-mismatch check-schema-missing check-schema-opportunity check-schema-price
+check-schema-missing check-schema-opportunity check-schema-price
 check-security-headers check-security-https check-security-mixed-content check-social-favicon
 check-social-open-graph check-social-twitter checks-index corrections-page download-steps for-agencies
 for-developers for-ecommerce for-local-business for-saas

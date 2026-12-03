@@ -716,6 +716,18 @@ def _faq(row: dict) -> list[tuple[str, str]]:
 
 # The paragraphs follow the topics in the December source records. The lede,
 # log notes, rule framing and FAQ use those same records and the survey row.
+PERPLEXITY_AGENT = "Perplexity gives an example user-agent string and says the version number may change."
+SEMRUSH_LIMIT = "Its Crawl-delay and wildcard notes cover Backlink Analytics only."
+SEMRUSH_TOPICS = {
+    "robots": "Semrush says to put robots.txt at the root of each host, including each subdomain.",
+    "robots status codes": "Semrush asks for HTTP 200. For SemrushBot, it says a 4xx means no rules, a 5xx stops crawling across the site, and a 3xx is handled.",
+    "delay": "Semrush says SemrushBot can take up to one hour or 100 requests to see a robots.txt change.",
+    "verification": "Semrush gives no IP list and advises against blocking SemrushBot by IP, because it does not use consecutive IP blocks.",
+    "contact": "For a rule that seems to be ignored, Semrush asks you to send the site address and log entries to bot@semrush.com.",
+}
+PERPLEXITY_FIREWALLS = ("Perplexity's page gives firewall setup steps for Cloudflare WAF and AWS WAF. It says to match each user agent with its own IP ranges. "
+                        "Cloudflare's Bot Fight Mode can still challenge requests from Perplexity's bots, the page says, because custom firewall rules cannot skip it.")
+
 OPERATOR_COPY = {
     "ExaSearchBot": {
         "lede": "Exa's crawler page says ExaSearchBot builds the search engine's index of public pages so Exa can find, retrieve and cite them.",
@@ -823,6 +835,296 @@ OPERATOR_COPY = {
              "Lyrenth's bot page gives AIWebIndex a ceiling of one page every 2 seconds per site. A page it has to render in a browser is subject to the slower ceiling of one render every 10 seconds per site."),
         ],
     },
+    "PerplexityBot": {
+        "lede": "Perplexity's crawler page says PerplexityBot finds websites to show and link in its search results.",
+        "topics": {
+            "purpose": "Perplexity says this crawler serves its search results and does not gather content for AI foundation models.",
+            "robots": "Perplexity's page lists the PerplexityBot tag for robots.txt. It says the settings for its names work independently and a change can take up to 24 hours to take effect.",
+            "effect of allowing": "For a site that wants to appear in Perplexity's search results, the page recommends allowing this crawler both in robots.txt and from the IP ranges Perplexity publishes.",
+            "user agent": PERPLEXITY_AGENT,
+            "verification": "Perplexity says to combine a match on the user agent with a check of the request's IP address. It gives the PerplexityBot IP list as the source for firewall rules.",
+            "firewalls": PERPLEXITY_FIREWALLS,
+        },
+        "verification": "Compare the address in the log with https://www.perplexity.ai/perplexitybot.json, the list Perplexity gives for this crawler.",
+        "comparison": ("Finds and links websites for search", "PerplexityBot tag, set independently"),
+        "differences": "The community list and Perplexity's page both tie the name to search results. The page also explains how to allow the published search IP ranges and how long a rule change can take.",
+        "rules": "Perplexity says its tags work independently. To keep a site open for search, the page recommends allowing PerplexityBot in the file and permitting its IP ranges at the firewall.",
+        "faq": [
+            ("Does opening robots.txt alone cover firewall access for PerplexityBot?",
+             "Perplexity's page calls out both places. Check whether a block sits in robots.txt or in front of the site at the firewall. The page gives separate IP lists for its search crawler and its user fetcher."),
+            ("What can I check if a recent rule change has not taken effect?",
+             "Perplexity's crawler page says its systems can take up to 24 hours to reflect a change. Check when you updated the file and when the request was logged. Look for the PerplexityBot name and source address because a change for a different tag works independently."),
+        ],
+    },
+    "Perplexity-User": {
+        "lede": "Perplexity's crawler page says a question from a user can lead Perplexity-User to fetch a web page for an answer.",
+        "topics": {
+            "purpose": "Perplexity says that when someone asks a question, it may visit a page to help answer it. It can include a link to that page in its response.",
+            "not a crawler": "Perplexity's page says this name is used for user actions. It rules out web crawling and collection for training AI foundation models.",
+            "robots": "The page lists Perplexity-User among the tags that control site access. It also says these fetches generally ignore robots.txt because a user asked for them.",
+            "user agent": PERPLEXITY_AGENT,
+            "verification": "Perplexity says to combine a match on the user agent with a check of the request's IP address. It gives the Perplexity-User IP list as the source for firewall rules.",
+        },
+        "on_sibling_page": ("firewalls",),
+        "sibling_note": "The same page gives firewall setup steps for Cloudflare WAF and AWS WAF and a warning about Cloudflare's Bot Fight Mode. Our PerplexityBot page records those.",
+        "limits": "The page leaves open when a Perplexity-User fetch would follow a robots.txt rule.",
+        "verification": "Compare the address in the log with https://www.perplexity.ai/perplexity-user.json, the list Perplexity gives for this fetcher.",
+        "comparison": ("Fetches a page to help answer a user's question", "Generally ignores rules for user fetches"),
+        "differences": "The list gives a flat “No” for robots.txt. Perplexity's page describes what generally happens and leaves open which requests, if any, would use the file.",
+        "rules": "These examples show the name as counted in the survey. Perplexity says user fetches generally ignore robots.txt. Its firewall steps give a separate way to match requests using the IP list at https://www.perplexity.ai/perplexity-user.json.",
+        "faq": [
+            ("Does a Perplexity-User block in the survey show that a fetch was stopped?",
+             "The survey counts rules in files. Perplexity says these fetches generally ignore the file, so a block in the survey records what the site wrote. To see a request and its response, look for the name and check the IP address in the server log."),
+        ],
+    },
+    "GPTBot": {
+        "lede": "OpenAI's crawler overview says GPTBot collects pages that may be used to train generative AI foundation models.",
+        "topics": {
+            "purpose": "OpenAI says it uses GPTBot to help make its generative AI models more useful and safe. The pages it crawls may go into training for those models.",
+            "effect of a block": "OpenAI's overview says disallowing GPTBot indicates that the site's content should stay out of training for generative AI foundation models.",
+            "robots": "OpenAI gives separate robots.txt tags for GPTBot and OAI-SearchBot. Its example keeps the search crawler open for search results while disallowing GPTBot.",
+            "one crawl for two uses": "When both bots have access, OpenAI says it may use what it reads on one crawl for both purposes. The overview says this avoids visiting the same content twice.",
+            "robots.txt fetches": "OpenAI says it may mark a robots.txt fetch in the user agent itself. The marker can help pick out reads of the file in logs that lack request paths.",
+            "user agent": "OpenAI gives an example string and says its version number can change.",
+            "verification": "OpenAI's overview publishes a list of IP addresses for GPTBot.",
+        },
+        "verification": "The GPTBot address list in OpenAI's overview is https://openai.com/gptbot.json. Compare it with the source address on a matching log line.",
+        "comparison": ("Content that may go into training foundation models", "Independent GPTBot and OAI-SearchBot tags"),
+        "differences": "The list describes training OpenAI's products in broad terms. OpenAI's overview specifies foundation model training and explains how to set a policy for it separately from search.",
+        "rules": "OpenAI's example addresses GPTBot and OAI-SearchBot in separate groups. The GPTBot group expresses the training choice. The overview says the search choice is independent.",
+        "faq": [
+            ("Why might logs show only one crawl when both OpenAI bots have access?",
+             "OpenAI says allowing both tags lets it use the results of a single crawl for both purposes. A count of visits in the log therefore does not tell you how many permitted uses the pages have."),
+        ],
+    },
+    "OAI-AdsBot": {
+        "lede": "OpenAI's crawler overview says OAI-AdsBot checks the safety of pages submitted as ads on ChatGPT.",
+        "topics": {
+            "purpose": "OpenAI says it may visit the landing page after someone submits an ad. The overview describes that visit as a check that the page meets its ad policies.",
+            "ad relevance": "The overview says OpenAI may also read the landing page to decide when the ad would be most relevant to show to users.",
+            "scope": "OpenAI limits this crawler to pages submitted as ads. Its overview says the data from these visits stays out of generative AI foundation model training.",
+            "user agent": "OpenAI's overview gives the full user-agent string shown in the log example below.",
+            "verification": "OpenAI publishes a separate address list for this crawler in the overview.",
+        },
+        "limits": "The overview leaves open how OAI-AdsBot handles its own robots.txt group. The sentence that names robots.txt tags covers OAI-SearchBot and GPTBot.",
+        "verification": "Use a name match to find a line, then compare its request address with https://openai.com/adsbot.json, the IP list in OpenAI's overview for the ad crawler.",
+        "comparison": ("Checks submitted ad landing pages", "No policy given for this name"),
+        "differences": "The community list mentions ad checks and targeting. The overview says what the crawler reads for both tasks, the submitted landing page, and leaves the robots.txt question open as the list does.",
+        "rules": "The groups below use the name counted in the survey. OpenAI's overview gives no promise that a group controls a visit. When checking requests at your firewall, the overview gives the ad crawler's own IP list at https://openai.com/adsbot.json.",
+        "faq": [
+            ("Which page should I check in my log after I submit an ad?",
+             "Start with the landing page you submitted. OpenAI's overview limits OAI-AdsBot to pages submitted as ads. If you find the name on a request for that path, the published address list gives you a way to check the source address."),
+            ("Does the ad overview give the same control as it gives for GPTBot?",
+             "The overview names GPTBot in its robots.txt guidance and describes ad checks separately. A rule written for OAI-AdsBot in a file shows a choice made by the site owner. The overview leaves the effect of that rule open."),
+        ],
+    },
+    "SemrushBot-SWA": {
+        "lede": "Semrush's bot page gives a block rule for the crawler that checks URLs for its SEO Writing Assistant.",
+        "topics": {
+            "purpose": "Semrush says its SEO Writing Assistant uses crawler data to check if a URL can be reached. The block group for those checks is named SemrushBot-SWA.",
+            **SEMRUSH_TOPICS,
+        },
+        "on_sibling_page": ("delay", "verification", "contact"),
+        "sibling_note": "The same Semrush page also says how long a robots.txt change takes to be seen, what it advises about blocking by IP address and where to write. Our SemrushBot-OCOB page records those.",
+        "limits": "The page gives no full user-agent string for SemrushBot-SWA. " + SEMRUSH_LIMIT,
+        "log_note": "Semrush's page gives the group name for URL checks and no full user-agent string. Search the log for the host of the URL you asked SEO Writing Assistant to check.",
+        "verification": "A log match gives you a line to include when asking Semrush about a rule. Its bot page asks for both that evidence and the site address.",
+        "comparison": ("Checks whether a URL can be reached for SEO Writing Assistant", "Shows a block group for URL checks"),
+        "differences": "Both sources connect this name with checking URLs for SEO Writing Assistant. The bot page shows the group to use when blocking those checks.",
+        "rules": "Use the SemrushBot-SWA group for the URL checks named in Semrush's block example. The page asks for a robots.txt file on each host, so put the group on the host whose URLs you want to cover.",
+        "faq": [
+            ("Where does the SemrushBot-SWA rule go for a page on a subdomain?",
+             "Semrush's bot page asks for a robots.txt file at the top of each subdomain. Use the host of the URL the SEO Writing Assistant is checking. You can look in that host's log for requests for its file and check what response the server sent."),
+            ("What does a whole-site block tell me about the result of a URL check?",
+             "Our survey tells you how many files gave a whole-site instruction. Semrush describes the address check as testing whether a URL is reachable. To see what happened for a specific URL, compare the rule for its host with the response in the log for that path."),
+            ("Which group should I check when a writer reports that a URL check failed?",
+             "Look for SemrushBot-SWA in the file. Semrush gives the SEO Writing Assistant its own block example and describes Backlink Analytics under SemrushBot. Checking the group by name helps you find the rule that applies to the writer's tool before you change rules for other tools."),
+        ],
+    },
+    "SemrushBot-OCOB": {
+        "lede": "Semrush's bot page gives SemrushBot-OCOB as the name in its block rule for Content Toolkit crawling.",
+        "topics": {
+            "purpose": "Semrush's bot page lists Content Toolkit reports as a use of SemrushBot data. It puts the SemrushBot-OCOB block example under crawling for Content Toolkit.",
+            **SEMRUSH_TOPICS,
+        },
+        "on_sibling_page": ("robots", "robots status codes"),
+        "sibling_note": "The same Semrush page also says where the robots.txt file must sit and how SemrushBot reads the file's status codes. Our SemrushBot-SWA page records those.",
+        "limits": "The page gives no full user-agent string for SemrushBot-OCOB and does not use the name ContentShake. " + SEMRUSH_LIMIT,
+        "log_note": "Semrush gives SemrushBot-OCOB as a rule name for Content Toolkit without a full string for comparison. Search the same time range as the requests for the report's target pages.",
+        "verification": "When reading requests to a report's target pages, keep the lines that show the path, time and user agent. Semrush's bot page asks for log entries and the site address if a rule seems to be ignored.",
+        "comparison": ("Crawls for Content Toolkit reports", "Shows a Content Toolkit block group"),
+        "differences": "The community list links the name to ContentShake AI. Semrush calls it Content Toolkit on this page. The page leaves the link between those product names open.",
+        "rules": "Semrush shows a whole-site block addressed to SemrushBot-OCOB. If you change that group on a host that supplies pages for a report, check the response for that host's robots.txt as well as the rule inside it.",
+        "faq": [
+            ("What can I check if my Content Toolkit block looks like it was ignored?",
+             "Look for the response to the file itself in your log. Semrush's page describes how SemrushBot treats server responses and how long it can take to see changes. Check the time that the rule went live against the time of the log entries you send to Semrush."),
+            ("Does a match in my log tell me which tool used the page?",
+             "Semrush names Content Toolkit in its block example and gives examples for other tools on the same page. A search for SemrushBot-OCOB picks out that spelling in your logs. The page supplies no full user-agent string you could compare with a match."),
+        ],
+    },
+    "Panscient": {
+        "lede": "Panscient's crawler FAQ gives panscient.com as the production crawler's name and pantest as the name for testing.",
+        "topics": {
+            "user agent": "The FAQ gives panscient.com for the production crawler and pantest for the test crawler. It gives no longer user-agent string.",
+            "robots": "Panscient says it obeys the Robot Exclusion Standard. The FAQ shows two groups, one for each name, each with a Disallow: / line.",
+            "frequency": "Panscient says the crawler makes at most one request per second to a domain and usually makes far fewer. Its FAQ says it refreshes the full collection quarterly, while some sets of data can be collected and delivered as often as daily.",
+            "discovery": "The FAQ says the main starting points are Verisign's public list of registered .com domains and links the crawler finds on the public web.",
+            "missing pages": "Panscient says the crawler may fetch an address that no longer exists if it found a link to it elsewhere. The FAQ says this is normal and the crawler records the response.",
+            "contact": "Panscient gives crawler@panscient.com for crawler questions.",
+            "privacy notice": "The same page carries a California privacy notice updated June 3, 2025. The notice says that the personal information it describes comes from publicly available web sources.",
+        },
+        "limits": "The FAQ leaves open how Panscient uses the collected pages. It gives no list of request IP addresses.",
+        "comparison": ("Describes collection from public sites", "Shows a block group for panscient.com"),
+        "differences": "The community list files this crawler under Panscient and also records panscient.com. The FAQ writes its rule for panscient.com. The list describes machine learning and AI analysis, while the FAQ describes how the pages are collected.",
+        "rules": "Panscient's example addresses the production group to panscient.com. The FAQ also shows a separate group with Disallow: / for pantest if you want to block the test crawler.",
+        "faq": [
+            ("Why might a log show a Panscient request for a page I removed?",
+             "The FAQ says the crawler follows links it finds on the public web and records the response from the address. A link on another site may still point to that address after you remove your page."),
+        ],
+    },
+    "Applebot": {
+        "lede": "Apple's support page says Applebot collects data that helps power search in Spotlight, Siri and Safari.",
+        "topics": {
+            "purpose": "Apple says allowing Applebot in robots.txt lets a site's content appear in search results in Spotlight, Siri and Safari.",
+            "training": "Apple says the data may help train its foundation models. It gives publishers a separate training control in robots.txt under Applebot-Extended.",
+            "generated answers": "Apple says it may use crawled data to give AI models more context when they produce answers in Siri and Search. It gives the nosnippet meta tag, applied to specific content, as the way to opt out of those answers.",
+            "robots": "Apple says Applebot reads standard rules for its name during general search crawls. If the file names Googlebot and leaves out Applebot, Apple says Applebot uses the Googlebot rules. Its page says crawl-delay has no effect on Applebot.",
+            "crawl rate": "Apple says the crawl slows down on its own when a site responds slowly or returns errors. It also stores copies of content to avoid fetching it again when it can.",
+            "rendering": "The support page says Applebot may render a page in a browser. If robots.txt blocks JavaScript, CSS or other resources, Apple says the page might render incorrectly.",
+            "indexing rules": "Apple lists noindex, nosnippet, nofollow, none and all for the robots meta tag. It also supports the X-Robots-Tag header, which can carry a rule just for applebot.",
+            "paywalled pages": "Apple says marking a page false with the isAccessibleForFree property keeps its content out of the context used for AI answers. Apple says the page can still show up in search and the setting works per page.",
+            "verification": "Apple's support page gives both a reverse DNS check and a list of IP ranges for Applebot.",
+            "user agent": "Apple gives these examples and says the browser version in the string may change while the format stays the same.",
+            "contact": "Apple gives applebot@apple.com for questions.",
+        },
+        "verification": "Apple says a reverse DNS lookup of an Applebot address generally gives a name under *.applebot.apple.com. The support page also points to a JSON list of Applebot IP ranges you can check against the source address.",
+        "comparison": ("Supplies search and may support training and answers", "Reads Applebot groups for general search crawling"),
+        "differences": "The list calls Applebot a search crawler and leaves the operator unclear. Apple names itself and describes how the crawl data can also be used for model training and generated answers.",
+        "rules": "Apple says the Applebot group sets the rules for general search crawling. In a file with a Googlebot group and no Applebot group, Apple says its crawler uses the Googlebot instructions.",
+        "faq": [
+            ("Will letting Applebot fetch the page also let it load the styles?",
+             "Apple says the crawler may render the page in a browser. Check the rules for its CSS and JavaScript paths as well as the page path. Apple says blocked resources can keep the crawler from rendering the page properly."),
+        ],
+    },
+    "Applebot-Extended": {
+        "lede": "Apple's support page says Applebot-Extended lets publishers opt out of model training on content fetched by Applebot.",
+        "topics": {
+            "purpose": "Apple describes Applebot-Extended as a secondary user agent that gives publishers control over how the company uses their content.",
+            "effect of a block": "Apple says blocking the name opts a site out of training the general purpose foundation models behind generative AI features across Apple products, including Apple Intelligence, Services and Developer Tools.",
+            "not a crawler": "Apple says Applebot-Extended does not crawl webpages. The name controls how Apple uses data from the Applebot crawl.",
+            "search": "Apple says pages can still show up in search results after a site disallows Applebot-Extended. It also says the rule has no role in Search ranking.",
+            "what a block leaves open": "The support page says Applebot can still crawl pages for Spotlight, Siri and Safari if its own rules allow access. This can happen even where the site blocks Applebot-Extended and sets nosnippet.",
+            "generated answers": "Apple's support page gives nosnippet as the separate way to keep content out of AI-generated answers in Siri and Search.",
+            "apple's stated reason to allow": "Apple says allowing the name helps it improve what its generative AI models can do and how well they work.",
+        },
+        "log_note": "Apple gives no log string for Applebot-Extended. Its support page says the name does not make requests for webpages and gives crawl examples for Applebot.",
+        "comparison": ("Controls training use of Applebot data", "Opt out of foundation model training"),
+        "differences": "The community list ties the name broadly to features in Siri, Spotlight, Safari and Apple Intelligence. Apple's page explains which decision the name controls. A block applies to training, and Apple says it has no effect on inclusion or ranking in Search.",
+        "rules": "Apple says to use an Applebot-Extended group for the training choice. A site that wants to stay discoverable can keep its Applebot crawl rules in place while changing this group.",
+        "faq": [
+            ("Should I use this group to keep a page out of a generated Siri answer?",
+             "Apple describes two controls. Its support page gives Applebot-Extended for opting out of foundation model training. To keep a specific page out of generated answers in Siri and Search, it gives the nosnippet meta tag."),
+        ],
+    },
+    "Google-Extended": {
+        "lede": "Google's page for Google-Extended says the token controls some uses of content that other Google crawlers collect.",
+        "topics": {
+            "purpose": "Google calls Google-Extended a standalone token for two choices outside Search. It covers training future foundation models behind Google's commercial generative AI products and providing those products with content when they answer a prompt.",
+            "grounding": "Google calls that use at the time of a prompt grounding. It says the model receives content from the Google Search index so the answer can be more factual and relevant.",
+            "what it does not cover": "Google exempts work to detect spam, abuse, security threats and fraud. The token also leaves out models built for specific tasks, accessibility, transcription, translation and uses already covered by other consents.",
+            "search": "Google says Google-Extended has no effect on whether a site appears in Search or how it ranks there. For AI Overviews and AI Mode in Search, the page points to the Search generative AI control in Google Search Console.",
+            "no separate crawler": "The token page says Googlebot, GoogleOther and other crawlers for training and grounding record the setting for each page. Google says its systems then apply the choice to later training and grounding outside Search.",
+            "user agent": "Google's common crawlers and user agents page says Google-Extended has no separate HTTP user-agent string. It says requests use existing Google user agents and the token is used to set a policy in robots.txt.",
+            "limits": "Google says blocking the token on one site leaves the same or similar content on other sites available for use if they allow it. The page says models may still refer or link to the site that blocked the token.",
+            "where the rule lives": "Google puts the token in robots.txt at the root of the site. The page says a rule can cover the whole site or just some paths and asks owners to think about each domain where their content appears.",
+            "planned change": "Google says it plans to support a shared training preference in early 2027 and gives __usage_ai-training as the user-agent name for that preference.",
+        },
+        "comparison": ("Training and grounding in covered generative AI products outside Search", "Robots.txt product token applied to later use"),
+        "differences": "The list gives model training as the use. Google's token page adds grounding in covered products. It says Google's existing crawlers record the setting when they visit a page.",
+        "rules": "Google says to write the Google-Extended group at the site root. Use a path if you want Google's systems to apply your preference to part of the site. The examples cover the whole site.",
+        "faq": [
+            ("Can a block on my site cover a copy published on another domain?",
+             "Google's token page tells owners to account for the domains that publish or republish their content. It says the same or similar content may remain available for training or grounding if another site still allows it."),
+        ],
+    },
+    "Google-CloudVertexBot": {
+        "lede": "Google's common crawlers page says this token controls crawls that site owners request to build Vertex AI Agents.",
+        "topics": {
+            "purpose": "Google says it uses crawling preferences addressed to Google-CloudVertexBot for crawls site owners request while building Vertex AI Agents.",
+            "search": "Google's page limits the token's effect to crawls for Vertex AI Agents. It says this leaves Google Search and other products outside the scope of the token.",
+            "user agent": "Google's common crawlers page gives Google-CloudVertexBot as the part of the user agent to look for in an HTTP request. It gives no full user-agent string.",
+            "robots": "The page lists Google-CloudVertexBot and Googlebot as robots.txt tokens for this crawler. Google says a rule can apply when either token matches and that its common crawlers obey robots.txt on automatic crawls.",
+            "verification": "Google says a request can falsely claim a user agent. The common crawlers page points to IP ranges and reverse DNS to check where it came from.",
+            "scope of the list": "The page says it covers names that are more likely to appear in server logs. Google makes no claim that it lists every crawler.",
+        },
+        "verification": "Google says common crawlers generally use the ranges in common-crawlers.json. The page gives crawl-***-***-***-***.googlebot.com and geo-crawl-***-***-***-***.geo.googlebot.com as the reverse DNS patterns.",
+        "comparison": ("Site owner requests to crawl for Vertex AI Agents", "Google-CloudVertexBot or Googlebot can match"),
+        "differences": "The list describes building and managing models with Vertex AI. Google's common crawlers page gives a narrower case, when a site owner asks for a crawl to build Vertex AI Agents. The list says the crawler follows robots.txt, and Google names the tokens that can match.",
+        "rules": "Google lists this group for the crawls it describes and also lists Googlebot as a match. When you read your site's policy for a Vertex AI Agents crawl, check whether you have a Googlebot group in the file too.",
+        "faq": [
+            ("Does a rule for Google-CloudVertexBot change Google Search?",
+             "Google says this token affects crawls requested by site owners to build Vertex AI Agents. Its common crawlers page says the token has no effect on Search. If you are checking a specific request, look for the published substring in the user agent and check the source of the request."),
+        ],
+    },
+    "Google-NotebookLM": {
+        "lede": "Google's user-triggered fetchers page lists Google-NotebookLM as a former name for the Gemini Notebook fetcher.",
+        "topics": {
+            "renamed": "Google lists Google-NotebookLM as the former agent and says it was supported until August 2026. The page gives mobile and desktop strings under the newer name Google-GeminiNotebook.",
+            "purpose": "Google says that when a Gemini Notebook user supplies a source URL for a project, the fetcher can request that individual address.",
+            "robots": "Google says a person starts this kind of fetch through a Google product. Its page says those requests generally ignore robots.txt because they come from a user action.",
+            "verification": "The page warns that a request can claim a user agent it does not own. Google publishes address ranges and gives reverse DNS patterns for its user-triggered fetchers.",
+            "scope of the list": "Google's page covers names most likely to turn up in logs and says it does not list every requestor.",
+        },
+        "limits": "Google gives no full user-agent string for the old name. The page leaves open what servers see under that name after August 2026.",
+        "log_note": "Google's fetcher page gives no full user-agent string for Google-NotebookLM. Use the old name to check older logs and the published strings below when looking for the current fetcher.",
+        "verification": "For user-triggered fetchers, Google's page lists user-triggered-fetchers.json, user-triggered-fetchers-google.json and user-triggered-agents.json. It gives the reverse DNS patterns ***-***-***-***.gae.googleusercontent.com and google-proxy-***-***-***-***.google.com.",
+        "comparison": ("Former name of a fetcher for URLs added to a project", "User-triggered fetchers generally ignore robots.txt"),
+        "differences": "The list leaves the operator and robots.txt behavior unclear. Google gives the former name and date in its fetcher list. The page describes the usual behavior of user-triggered fetchers as a group.",
+        "rules": "These examples show the older name counted in the survey. Google says user-triggered fetchers generally ignore robots.txt. It gives address range files for checking where those requests come from.",
+        "faq": [
+            ("Which name should I look up when a new source is added in Gemini Notebook?",
+             "Google's fetcher page gives Google-GeminiNotebook as the current name. Start with that name, then compare the matching line with the mobile and desktop examples and Google's address or DNS information."),
+        ],
+    },
+    "CCBot": {
+        "lede": "Common Crawl's CCBot page says the foundation collects web data for an open repository that anyone can access and study.",
+        "topics": {
+            "purpose": "Common Crawl describes itself as a nonprofit foundation. It says its goal is to build and maintain an open collection of web crawl data for anyone to use and analyze.",
+            "robots": "Common Crawl shows a CCBot group with Disallow: / for a site that wants to prevent crawling.",
+            "impostors": "The CCBot page says other crawlers can claim this name. Common Crawl recommends checking that a request really comes from its crawler.",
+            "verification": "Common Crawl says CCBot runs on dedicated address ranges. It gives reverse DNS names under crawl.commoncrawl.org and says it does not yet support that check over IPv6.",
+            "opt-out registry": "The CCBot page links to a post about the Opt-out Registry and points readers to the Common Crawl FAQ for more information.",
+        },
+        "limits": "Common Crawl's page leaves open how often CCBot visits a site. It does not discuss using the data for AI training.",
+        "verification": "Check the request address against https://index.commoncrawl.org/ccbot.json, which Common Crawl gives for IPv4 and IPv6. It says the reverse DNS check under crawl.commoncrawl.org is available for IPv4.",
+        "comparison": ("Makes an open collection of web crawl data", "Shows a robots.txt block for CCBot"),
+        "differences": "Both sources describe a web crawl dataset that others can use. The community list describes machine learning and AI as examples of reuse. Common Crawl's page describes access to the dataset and leaves individual uses open.",
+        "rules": "The block below follows Common Crawl's example for preventing new crawls of a site. If you are checking requests that still carry the name, the CCBot page asks you to verify where they came from.",
+        "faq": [
+            ("How can I check an IPv6 request that says it is CCBot?",
+             "Common Crawl says its reverse DNS method is unavailable over IPv6. Look up the source address in the published JSON ranges. The page cautions that a match on the crawler name alone can come from another crawler."),
+            ("Can I use the survey to tell how often CCBot visits?",
+             "These counts come from robots.txt files. For a count of visits, use your access log, verify the requests against the published ranges and count their times over the period you want to check."),
+        ],
+    },
+    "Meta-ExternalFetcher": {
+        "lede": "Meta's crawler page says Meta-ExternalFetcher opens individual links when users ask for them.",
+        "topics": {
+            "purpose": "Meta says the fetcher can open an individual link for a user. Its page says this helps evaluate and improve AI features that navigate websites to carry out tasks for people.",
+            "robots": "Meta says this fetcher may bypass robots.txt because the fetch was requested by a user.",
+            "user agent": "Meta's page says a log may show a form like the user-agent string below. It also describes a form that appends a link to the crawler page.",
+            "delay": "Meta says its crawlers may keep a copy of robots.txt for up to 24 hours. It asks site owners to allow that long for a change to take effect.",
+            "meta's stated preference": "Meta asks site owners to put preferences in robots.txt. Its page says to use the file instead of formats such as NoAI tags.",
+        },
+        "limits": "The page lists no IP addresses for Meta-ExternalFetcher. Its robots.txt examples use meta-externalagent and meta-externalads.",
+        "comparison": ("Fetches individual links for a user", "May bypass rules on user requests"),
+        "differences": "The list leaves the operator unclear and puts “No” under following robots.txt. Meta names the fetcher and says it may bypass a rule for a user request. The page does not give an unconditional rule for all fetches.",
+        "rules": "These groups show the name that site owners used in the survey. Meta's examples address other names, and its crawler page says a fetch requested by a user may bypass the file.",
+        "faq": [
+            ("Does Meta's cache window tell me when a block will stop a user fetch?",
+             "Meta gives a cache window of up to 24 hours for its crawlers. For this fetcher, the page separately says user requests may bypass the file. A rule in the survey gives the site's stated choice. A log line shows what response the server sent to a request."),
+        ],
+    },
 }
 
 LOOKUP_NOTES = {
@@ -854,16 +1156,14 @@ CLI_FAQ = [("Does the CLI overview tie web search or scraping to the qodercli na
 
 METHOD_LINK = '<p>Read the <a href="/learn/ai-crawler-directives/">survey method</a>.</p>'
 REFERENCE_READ = "October 2026"
-LOG_EXAMPLE_PREFIX = '192.0.2.1 - - [02/Dec/2026:00:00:00 +0000] "GET /example HTTP/1.1" 200 - "-" '
-# These five entries lack enough documented details to fill the shorter shape.
-FALLBACK_TOKENS = frozenset(LOOKUP_NOTES)
+LOG_EXAMPLE_PREFIX = '192.0.2.1 - - [{day}:00:00:00 +0000] "GET /example HTTP/1.1" 200 - "-" '
 
 
 def _paragraph(text: str, css: str = "") -> str:
     """Escape prose and link any source addresses without changing their text."""
     parts = re.split(r'(https?://[^\s<>"]+)', text)
     for i in range(1, len(parts), 2):
-        url = parts[i].rstrip(".,")
+        url = parts[i].rstrip(".,)")
         address = escape(url)
         parts[i] = f'<a href="{address}">{address}</a>' + parts[i][len(url):]
     attr = f' class="{css}"' if css else ""
@@ -871,23 +1171,44 @@ def _paragraph(text: str, css: str = "") -> str:
                                  for i, part in enumerate(parts)) + '</p>'
 
 
-def _source_line(source: dict, read: str) -> str:
-    url = escape(source["source_url"])
+def _source_line(url: str, read: str, *, served_at: str | None = None,
+                 dated: str | None = None, title: str | None = None) -> str:
+    address = escape(url)
     served = ""
-    if source["served_at"] != source["source_url"]:
-        address = escape(source["served_at"])
-        served = f', served at <a href="{address}">{address}</a>'
-    dated = f', dated {escape(source["page_dated"])}' if source.get("page_dated") else ""
-    return f'<p class="operator-citation">Source <a href="{url}">{url}</a>{served}{dated}, read {read}.</p>'
+    if served_at and served_at != url:
+        target = escape(served_at)
+        served = f', served at <a href="{target}">{target}</a>'
+    label = f'{escape(title)} ' if title else ""
+    page_date = f', dated {escape(dated)}' if dated else ""
+    return f'<p class="operator-citation">Source {label}<a href="{address}">{address}</a>{served}{page_date}, read {read}.</p>'
+
+
+def _read_date(day: str) -> str:
+    return date.fromisoformat(day).strftime("%-d %B %Y")
 
 
 def _operator_section(token: str, source: dict, copy: dict, read: str) -> str:
     name = escape(token)
+    citations = ""
+    if source.get("source_url"):
+        citations = _source_line(source["source_url"], read, served_at=source["served_at"],
+                                 dated=source.get("page_dated"))
+    for other in source.get("other_sources", []):
+        citations += _source_line(other["url"], _read_date(other["read"]),
+                                  dated=other["page_dated"], title=other["title"])
     if source["status"] == "operator_page":
         operator = escape(source["operator_as_named_on_its_page"].split(" (")[0])
-        paragraphs = "".join(_paragraph(copy["topics"][entry["topic"]], "operator-statement")
-                             for entry in source["the_page_states"])
-        body = f'<h2>What {operator} says about {name}</h2>{paragraphs}{_source_line(source, read)}'
+        topics = copy["topics"]
+        # Sibling pages built from one operator page may leave a statement to the other; lint.py rejects near-duplicates.
+        elsewhere = set(copy.get("on_sibling_page", ()))
+        paragraphs = "".join(_paragraph(topics[entry["topic"]], "operator-statement")
+                             for entry in source["the_page_states"] if entry["topic"] not in elsewhere)
+        if copy.get("sibling_note"):
+            paragraphs += _paragraph(copy["sibling_note"], "operator-sibling")
+        if source.get("the_page_does_not_state"):
+            paragraphs += _paragraph(copy["limits"], "operator-limits")
+        subject = "its crawler" if operator == name else name
+        body = f'<h2>What {operator} says about {subject}</h2>{paragraphs}{citations}'
     elif source["status"] == "operator_page_without_crawler_details":
         body = (f'<h2>What does the CLI documentation tell us about {name}?</h2>'
                 f'<p class="where-we-looked">On {read} we read the Qoder CLI overview.</p>'
@@ -896,29 +1217,47 @@ def _operator_section(token: str, source: dict, copy: dict, read: str) -> str:
                 'It says the assistant asks for confirmation before critical operations.</p>'
                 '<p class="operator-statement">The overview lists web search and web scraping as built-in tools '
                 'for getting current information.</p>'
-                + _source_line(source, read)
+                + citations
                 + '<p class="operator-statement">The overview gives no user-agent string, '
                 'robots.txt policy or way to verify a request.</p>')
-    else:
+    elif token in LOOKUP_NOTES:
         looked, saw = LOOKUP_NOTES[token]
         body = (f'<h2>Did we find an operator page for {name}?</h2>'
                 + _paragraph(f'On {read}, {looked[0].lower() + looked[1:]}', "where-we-looked")
                 + _paragraph(saw, "operator-statement"))
+    else:
+        saw = re.sub(r" We read no operator statement about [^.]+\.$", "", source["what_we_saw"])
+        body = (f'<h2>Did we find an operator page for {name}?</h2>'
+                + _paragraph(f'On {read} we read {re.sub("^The ", "the ", source["where_we_looked"])}', "where-we-looked")
+                + _paragraph(saw, "operator-statement"))
     return f'<section id="operator">{body}</section>'
+
+
+def _log_search(name: str) -> str:
+    return f"<pre class=\"log-search\">grep -Fi -- '{escape(name)}' access.log</pre>"
 
 
 def _server_logs(token: str, source: dict, copy: dict) -> str:
     agents = source["user_agent_strings"]
     body = '<h2>What to look for in server logs</h2>'
     if agents:
-        example = escape(LOG_EXAMPLE_PREFIX + '"' + agents[0] + '"')
+        day = date.fromisoformat(source["read"]).strftime("%d/%b/%Y")
+        example = escape(LOG_EXAMPLE_PREFIX.format(day=day) + '"' + agents[0] + '"')
         body += f'<p>Example access-log line using the first user-agent string on the source page.</p><pre class="log-example">{example}</pre>'
         if agents[1:]:
             items = "".join(f'<li><code>{escape(agent)}</code></li>' for agent in agents[1:])
             body += f'<p>Other user-agent strings on the source page</p><ul class="source-user-agents">{items}</ul>'
     else:
-        body += '<p>We found no operator-published user-agent string.</p>'
-    body += f"<p>Search for the name in your access log.</p><pre class=\"log-search\">grep -Fi -- '{escape(token)}' access.log</pre>"
+        note = (copy.get("log_note") or copy.get("topics", {}).get("user agent")
+                or "We found no operator-published user-agent string.")
+        body += _paragraph(note)
+    body += "<p>Search for the name in your access log.</p>" + _log_search(source.get("robots_token") or token)
+    for item in source.get("related_names_on_the_page", []):
+        strings = item.get("user_agent_strings", [])
+        if strings:
+            items = "".join(f'<li><code>{escape(agent)}</code></li>' for agent in strings)
+            body += (_paragraph(f'The page gives these strings for the current fetcher, {item["name"]}.')
+                     + f'<ul class="related-user-agents">{items}</ul>' + _log_search(item["name"]))
     if any(entry["topic"] == "verification" for entry in source["the_page_states"]):
         body += _paragraph(copy["verification"])
     return f'<section id="server-logs">{body}</section>'
@@ -1000,19 +1339,19 @@ def _operator_related(source: dict, rows: list[dict]) -> str:
     return '<section id="related"><h2>Other names on the source page</h2><ul>' + "".join(items) + '</ul></section>'
 
 
-def _operator_body(row: dict, source: dict) -> tuple[str, list[tuple[str, str]]]:
+def _operator_body(row: dict, source: dict, pointer: str = "") -> tuple[str, list[tuple[str, str]]]:
     token = row["token"]
-    read = date.fromisoformat(source["read"]).strftime("%-d %B %Y")
+    read = _read_date(source["read"])
     copy = OPERATOR_COPY.get(token, {})
     overall = row["overall"]
     by_name = overall["named_blocked"]  # files that both name it and block every path
     opening = copy["lede"] if copy else f'We found no operator page for {token} on {read}.'
     lede = (f'{opening} Of the {_n(overall["readable"])} readable robots.txt files in our '
             f'{row["method"]["month"]} survey, {_n(overall["named"])} named it and {_n(by_name)} blocked it by name.')
-    lead = _paragraph(lede, "lede") + _operator_section(token, source, copy, read)
+    lead = _paragraph(lede, "lede") + pointer + _operator_section(token, source, copy, read)
     reference = _operator_reference(row, source, copy)
     rules = _operator_rules(token, source, copy)
-    if token in FALLBACK_TOKENS:
+    if source["status"] == "no_operator_page_found":
         body = (lead + reference + _measurement(row) + _change(row) + rules
                 + f'<p>{_survey_rank(row)}</p>' + METHOD_LINK)
         return body, _faq(row)
@@ -1058,7 +1397,7 @@ def _page(row: dict, rows: list[dict]) -> Path:
     source = F.ai_crawler_operator_sources().get(row["token"])
     closer = _next_step("ai-crawlers-" + row["slug"])
     if source:
-        body, faq = _operator_body(row, source)
+        body, faq = _operator_body(row, source, pointer)
         closer = _operator_related(source, rows) + closer
     else:
         body = (f'<p class="lede">{_opening(row)}</p>' + pointer + _reference(row) + _measurement(row)

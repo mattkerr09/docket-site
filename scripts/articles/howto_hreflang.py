@@ -33,7 +33,7 @@ goes one way is discarded. Not downgraded, not partially honored: <strong>ignore
 and the wrong language version keeps being served to the wrong country.</p>
 
 <p>This is why it is the hardest hreflang error to find by eye. Open the English page: the tag
-block is there, the codes are valid, the URLs resolve. Open the German page: same. The defect
+block is there, <a href="/how-to/fix-invalid-hreflang-codes/">the codes are valid</a>, the URLs resolve. Open the German page: same. The defect
 exists only in the relationship between them, and nothing on either page shows it.</p>
 
 <h2>What a complete set looks like</h2>

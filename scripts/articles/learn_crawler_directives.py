@@ -1,6 +1,7 @@
 """A measured explanation of crawl and indexing directives."""
 from pathlib import Path
 
+from guide_crawler_links import render_section as crawler_links
 from render import buy_block, render
 
 
@@ -30,7 +31,7 @@ def crawler_directives() -> Path:
 
 <p>We saw this in a local test. A page carried noindex and was listed in the sitemap, but robots.txt disallowed it. The audit could not see its noindex because the page was never fetched. Its sitemap listing did not make that hidden instruction visible to the audit. Checking only the tag in the page would miss the problem: the tag was there, but the crawler could not read it.</p>
 
-<p>Work through the path in order. First check whether robots.txt lets the crawler fetch the URL. Then check the fetched page's indexing rule. If your goal is removal from search, a noindex tag needs that fetch. Adding a robots.txt block to the same page cuts off the step that makes noindex readable. Keep the goal separate from the method: stopping a fetch and asking that a fetched page not be indexed are different instructions.</p>
+<p>Work through the path in order. First check whether robots.txt lets the crawler fetch the URL. Then <a href="/how-to/check-a-page-for-noindex/">check the fetched page's indexing rule</a>. If your goal is removal from search, a noindex tag needs that fetch. Adding a robots.txt block to the same page cuts off the step that makes noindex readable. Keep the goal separate from the method: stopping a fetch and asking that a fetched page not be indexed are different instructions.</p>
 
 <h2>What a real crawl caught</h2>
 
@@ -72,8 +73,9 @@ def crawler_directives() -> Path:
               "Compare robots.txt, meta robots and X-Robots-Tag, with a real crawl test."),
         h1="What are crawler directives?",
         crumb='<a href="/">Docket</a> / <a href="/learn/">Learn</a> / Crawler directives',
-        body=body,
-        published="2026-11-21", modified="2026-11-21",
+        body=body + crawler_links("/learn/crawler-directives/",
+                                  "What does the list say about following robots.txt?"),
+        published="2026-11-21", modified="2026-12-03",
         faq=[
             ("If I block a page in robots.txt and add noindex, which wins?",
              "A crawler that obeys robots.txt never fetches the blocked page, so it never sees the page's noindex. "

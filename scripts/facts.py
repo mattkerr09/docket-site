@@ -1718,6 +1718,12 @@ def ai_crawler_pages() -> dict:
 
 
 @lru_cache(maxsize=None)
+def guide_crawler_links() -> dict:
+    """Kept October crawler names assigned to related guides."""
+    return json.loads((ROOT / "data" / "guide-crawler-links-2026-12.json").read_text())
+
+
+@lru_cache(maxsize=None)
 def ai_crawler_operator_sources() -> dict:
     """What the December reading found for each selected crawler name."""
     return json.loads((ROOT / "data" / "ai-crawler-operator-sources-2026-12.json").read_text())["tokens"]

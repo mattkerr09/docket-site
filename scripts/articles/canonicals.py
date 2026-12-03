@@ -223,7 +223,7 @@ the finding, not the tag.</p>
 
 <h2>What a canonical will not fix</h2>
 
-<p><strong>It is not a remedy for thin duplicate pages.</strong> Forty near-identical
+<p><strong>It is not a remedy for <a href="/how-to/fix-thin-content-pages/">thin duplicate pages</a>.</strong> Forty near-identical
 location pages with the town name swapped are forty thin pages whether or not they point
 at each other. A canonical says which one to index; it does not make the indexed one worth
 ranking. If only one of the forty deserves to exist, delete thirty-nine and redirect
@@ -304,7 +304,7 @@ paste.</p>
         crumb='<a href="/">Docket</a> / <a href="/learn/">Learn</a> / Canonical tags',
         body=body,
         published=PUBLISHED,
-        modified="2026-10-19",
+        modified="2026-12-03",
         faq=[
             ("Is a canonical tag a directive that Google has to follow?",
              "No. Google's documentation describes a canonical preference as a hint "
