@@ -24,7 +24,7 @@ def check_constants():
     assert render.founding_price_sentence() == "Black Friday sale: $19.99 once through December 2. Then $39."
     bundle = render._bundle()
     assert bundle["standard_price"] == 79
-    assert bundle["list_prices"] == {"Docket SEO": 39, "Crisp": 29, "Outlier": 39}
+    assert bundle["list_prices"] == {"Docket SEO": 39, "Crisp": 19, "Outlier": 39}
     assert bundle["sale_prices"] == {"Docket SEO": 19.99, "Crisp": 9.99, "Outlier": 16.99}
     assert bundle["founding_price"] == 34.99
     # Future list prices must not affect the sale prices.
@@ -60,7 +60,7 @@ def check_expiry():
                  "PAY4_FOUNDING", "BNPL_NOTE", "BNPL_NOTE_HTML"):
         assert closed[name] == "", name
     with patch("datetime.datetime", DecemberClock):
-        assert closed["app_price"]("Crisp") == "$29 once"
+        assert closed["app_price"]("Crisp") == "$19 once"
         assert closed["app_price"]("Outlier") == "$39 once"
         link = closed["bundle_link"]("test", "test")
         assert "$79 once" in link and "$59" not in link

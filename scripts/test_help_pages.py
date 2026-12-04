@@ -122,7 +122,7 @@ def check_built(root):
     apart = sum(bundle["list_prices"].values())
     assert set(bundle["apps"]) == set(bundle["list_prices"])
     assert bundle["list_prices"]["Docket SEO"] == R.PRICE
-    assert bundle["separate_total"] == apart == 107
+    assert bundle["separate_total"] == apart == 97
     assert set(bundle["apps"]) == set(bundle["sale_prices"])
     if R.FOUNDING_OPEN:
         expected = (f'{R._usd(bundle["founding_price"])} once through {R.FOUNDING_END_DAY_US}. '
