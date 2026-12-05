@@ -397,6 +397,13 @@ def buy_block(src: str, *, sample: bool = True, big: bool = True,
     return "".join(out)
 
 
+def tag(base: str, suffix: str = "") -> str:
+    """A /buy/ or /dl/ tag of at most 60 characters (both pages keep only the first 60). Cuts the page part,
+    never the ending, so a long page's Mac, Intel and Windows tags stay apart. Tags that already fit are
+    unchanged."""
+    return base[:60 - len(suffix)] + suffix
+
+
 def buy_strip(src: str) -> str:
     """The quiet ending for a guide: one line. Matthew's plan, 2026-09-24:
     how-to and learn pages end with Buy and a sample report.
@@ -408,10 +415,11 @@ def buy_strip(src: str) -> str:
     the hub's counted /dl link (src = the page's tag + "-try-free"), names the
     Intel build when there is one, and keeps the price, pay-in-four and the
     refund next to Buy."""
-    try_src = f"{src}-try-free"
-    intel = (f'<span class="dl-mac"> (<a href="{download_url(try_src + "-intel", to=INTEL_DMG)}" data-ev="Download" '
-             f'data-ev-button="{try_src}-intel">Intel Mac</a>)</span>' if INTEL else "")
-    win_src = try_src + "-win"
+    try_src = tag(src, "-try-free")
+    intel_src = tag(src, "-try-free-intel")
+    intel = (f'<span class="dl-mac"> (<a href="{download_url(intel_src, to=INTEL_DMG)}" data-ev="Download" '
+             f'data-ev-button="{intel_src}">Intel Mac</a>)</span>' if INTEL else "")
+    win_src = tag(src, "-try-free-win")
     win = (f'<noscript> &middot; </noscript><a class="dl-win" href="{download_url(win_src, to=WIN_SETUP)}" '
            f'data-ev="Download" data-ev-button="{win_src}">'
            '<strong>Try it free<noscript> for Windows</noscript></strong></a>' if WINDOWS else "")
@@ -427,6 +435,16 @@ def buy_strip(src: str) -> str:
             f'<a href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" '
             f'data-ev-button="{src}">Buy Docket</a>, {REFUND_DAYS}-day refund'
             f'{sample}{founding if FOUNDING_OPEN else " &middot; " + price_sentence()}</p></aside>')
+
+
+def answer_box(src: str) -> str:
+    """The short try and buy box after an article's opening answer."""
+    src = src[:60 - len("-answer-try-free-win")] + "-answer"
+    return (f'<aside class="callout compact answer-box"><div class="hero-cta">'
+            f'{download_buttons(src + "-try-free", src + "-try-free-win")}'
+            f'<a class="btn buy-btn" href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" '
+            f'data-ev-button="{src}">Buy Docket</a></div>'
+            f'<p>{price_sentence()} {REFUND_DAYS}-day refund.</p></aside>')
 
 
 def next_step_block(src: str, *, short: bool = False) -> str:
@@ -2211,6 +2229,10 @@ _CHECKER_NAV = '<a href="/tools/" data-ev="Free check" data-ev-button="nav">Free
 #: here only while it is a registered arm.
 LINK_ARMS: set = set()
 
+# Registered search test in ~/ops/search/ARMS.md, row 76 (docket-site 6e2c97128).
+# Keep the measured body while the test runs. Remove the page when its row is scored.
+ANSWER_BOX_SKIP = {("vs", "screaming-frog-alternative")}
+
 
 def _nav(checker: bool) -> str:
     links = (_CHECKER_NAV if checker else "") + _NAV_LINKS
@@ -3132,6 +3154,14 @@ def render(
     schema = "\n".join(
         f'<script type="application/ld+json">{b}</script>' for b in blocks
     )
+
+    # Keep dates and schema based on the same body they used before the box.
+    if not noindex and not noindex_only and cat in ("learn", "how-to", "vs", "best") and slug:
+        if (cat, slug) not in ANSWER_BOX_SKIP and (cat, slug) not in LINK_ARMS:
+            lead, h2, rest = body.partition("<h2")
+            if h2 and 'class="buy-block' not in lead:
+                body = lead + answer_box(_src) + h2 + rest
+
     wrap_class = "wrap-wide" if wide else "wrap"
 
     # A landing page supplies its own full-bleed sections; an article gets the
