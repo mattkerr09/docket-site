@@ -1935,9 +1935,9 @@
   "hash": "3d5f3a14aa39dd7c"
  },
  "learn/internal-link-equity/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "7ca0b8a2061a4902"
+  "changed_in_build": true,
+  "date": "2026-12-05",
+  "hash": "216c0db18f42caf6"
  },
  "learn/internal-utm-links/index.html": {
   "changed_in_build": false,

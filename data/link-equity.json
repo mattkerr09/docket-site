@@ -1,7 +1,7 @@
 {
   "site": "checkengineseo.com",
   "pages": 457,
-  "edges": 15651,
+  "edges": 15653,
   "average_share_pct": 0.22,
   "below_half": 420,
   "nodes": [
@@ -1723,9 +1723,9 @@
     },
     {
       "path": "/dl/",
-      "inlinks": 445,
-      "share_pct": 2.84,
-      "index": 12.91
+      "inlinks": 447,
+      "share_pct": 2.86,
+      "index": 13.0
     },
     {
       "path": "/download/",
@@ -2748,5 +2748,5 @@
       "index": 0.18
     }
   ],
-  "measured": "2026-12-03"
+  "measured": "2026-12-05"
 }

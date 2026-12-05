@@ -913,6 +913,7 @@ _LASTMOD_SHARED_CLASSES = {
     "byline", "author", "buy-block", "buy-strip", "price-line", "price-big",
     "price-pay4", "price-req", "price-anchor", "founding-note", "founding-end",
     "founder-note", "next-step", "tool-step-up", "related", "related-pages",
+    "answer-box",  # render.answer_box(): the try and buy box after an article's answer (2026-12-05)
 }
 _LASTMOD_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
                  "link", "meta", "param", "source", "track", "wbr"}
