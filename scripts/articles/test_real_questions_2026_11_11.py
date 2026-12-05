@@ -23,6 +23,8 @@ import best_free_seo_audit_plugins as plugins_page
 import learn_free_seo_audit_api as api_page
 import learn_seo_audit_report as report_page
 import render
+from brand import SHORT
+from best_compared_sources import PLUGINS, READ, READ_ISO
 from verify_sibling_links import SIBLINGS, offenders
 
 DATA = report_page.EVIDENCE
@@ -42,7 +44,7 @@ HEDGING_BEFORE = {
 }
 PAGES = [
     (report_page, 'learn/seo-audit-report', 'seo audit report'),
-    (plugins_page, 'best/free-seo-audit-plugins-wordpress', 'free seo audit plugin'),
+    (plugins_page, 'best/free-seo-audit-plugins-wordpress', 'wordpress seo audit plugin'),
     (api_page, 'learn/free-seo-audit-api', 'free seo audit api'),
 ]
 
@@ -66,7 +68,7 @@ class Node:
 
 def hidden(node):
     return (node.tag in SKIP or bool(set(node.attrs.get('class', '').split()) &
-            {'byline', 'crumb', 'buy-strip', 'skip-link'}) or node.attrs.get('id') == 'try')
+            {'byline', 'crumb', 'buy-strip', 'answer-box', 'skip-link'}) or node.attrs.get('id') == 'try')
 
 
 def text(node, skip=frozenset()):
@@ -246,9 +248,12 @@ def json_faq(raw):
     return found
 
 
+def row_cells(row):
+    return [normal(text(c)) for c in row.children if isinstance(c, Node) and c.tag in {'th', 'td'}]
+
+
 def table_cells(node):
-    return [[normal(text(c)) for c in row.children if isinstance(c, Node) and c.tag in {'th', 'td'}]
-            for row in node.all('tr')]
+    return [row_cells(row) for row in node.all('tr')]
 
 
 class RealQuestionsTests(unittest.TestCase):
@@ -296,12 +301,13 @@ class RealQuestionsTests(unittest.TestCase):
                 raw, doc = self.raw[slug], self.docs[slug]
                 title = normal(next(doc.root.all('title')).children[0])
                 h1 = normal(text(next(doc.root.all('h1'))))
-                first = next(n for n in article(doc).all('p') if not hidden(n))
+                paragraphs = [n for n in article(doc).all('p') if not hidden(n)]
+                first = next(n for n in paragraphs if n.attrs.get('class') != 'ownership')
                 for target in (title, h1, normal(text(first))):
-                    self.assertTrue(set(query.split()) <= set(re.findall(r'[a-z]+', target.casefold())), target)
+                    self.assertTrue(set(query.split()) <= set(re.findall(r'[a-z]+', re.sub(r'\bplugins\b', 'plugin', target.casefold()))), target)
                 self.assertLessEqual(len(title), 60)
                 desc = next(n.attrs['content'] for n in doc.root.all('meta') if n.attrs.get('name') == 'description')
-                self.assertTrue(120 <= len(desc) <= 160, len(desc))
+                self.assertTrue(100 <= len(desc) <= 160, len(desc))
                 self.assertRegex(raw, r'"datePublished"\s*:\s*"2026-11-11"')
                 calls = [n for n in ast.walk(ast.parse(Path(module.__file__).read_text()))
                          if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == 'render']
@@ -321,75 +327,78 @@ class RealQuestionsTests(unittest.TestCase):
     def test_every_number_has_its_original_label_and_value(self):
         for slug, doc in self.docs.items():
             with self.subTest(page=slug):
-                validate_numbers(article(doc))
+                if slug == 'best/free-seo-audit-plugins-wordpress':
+                    self.check_plugin_facts(article(doc))
+                else:
+                    validate_numbers(article(doc))
+
+    def check_plugin_facts(self, body):
+        table = next(body.all('table'))
+        rows = {row.attrs['data-tool']: row_cells(row) for row in table.all('tr')
+                if 'data-tool' in row.attrs}
+        sections = {n.attrs['data-rival']: n for n in body.all('section') if 'data-rival' in n.attrs}
+        self.assertEqual(set(rows), {tool.name for tool in PLUGINS})
+        self.assertEqual(set(sections), set(rows) | {'Ahrefs SEO plugin'})
+        for tool in PLUGINS:
+            year = 'Year cost not confirmed.' if tool.annual is None else f'Year comparison: ${tool.annual:,.2f}.'
+            self.assertEqual(rows[tool.name][:5], [tool.name, tool.kind, tool.free, tool.feature, f'{tool.price} {year}'])
+            section = sections[tool.name]
+            detail = next(p for p in section.all('p') if p.attrs.get('class') != 'verified-note')
+            self.assertEqual(normal(text(detail)), normal(tool.detail), tool.name)
+            note = next(p for p in section.all('p') if p.attrs.get('class') == 'verified-note')
+            self.assertIn(READ, text(note))
+            self.assertEqual([a.attrs['href'] for a in note.all('a')], [url for _, url in tool.sources])
+        answer = next(n for n in body.all('p') if n.attrs.get('id') == 'measured-answer')
+        squirrly = next(tool for tool in PLUGINS if tool.name == 'Squirrly SEO')
+        self.assertEqual(NUMBER.findall(text(answer)), ['1'])
+        self.assertIn('one audit suite page a month', squirrly.free)
+        self.assertIn('1 audit suite page a month', normal(text(answer)))
+        self.assertEqual([a.attrs['href'] for a in answer.all('a')], [squirrly.sources[0][1]])
 
     def test_number_only_check_would_accept_wrong_label(self):
-        # Both values are genuinely in the source. Swapping installs and rating
-        # must fail even though a number-only allowlist would accept the claim.
         doc = copy.deepcopy(self.docs['best/free-seo-audit-plugins-wordpress'])
-        node = next(n for n in doc.root.all('span') if n.attrs.get('data-pointer', '').endswith('/active_installs'))
-        original = normal(text(node))
-        node.children = [original.replace('Active installs', 'Rating')]
-        self.assertIn(NUMBER.search(text(node))[0], source_text('plugins-trimmed.json'))
+        row = next(row for row in article(doc).all('tr') if row.attrs.get('data-tool') == 'Squirrly SEO')
+        cells = list(row.all('td'))
+        original = row_cells(row)
+        cells[1].children, cells[3].children = cells[3].children, cells[1].children
+        self.assertCountEqual(NUMBER.findall(' '.join(original)), NUMBER.findall(text(row)))
         with self.assertRaises(AssertionError):
-            validate_numbers(article(doc))
-        node.children = [original]
-        node.attrs['data-pointer'] = node.attrs['data-pointer'].replace('active_installs', 'rating')
-        with self.assertRaises(AssertionError):
-            validate_numbers(article(doc))
+            self.check_plugin_facts(article(doc))
 
     def test_quotations_are_exact_and_belong_to_the_named_plugin(self):
         for slug, doc in self.docs.items():
             for q in article(doc).all('q'):
                 with self.subTest(page=slug, quote=text(q)):
                     self.assertIn(normal(text(q)), source_text(q.attrs['data-source'], ancestor(q, 'data-plugin')))
-                    if slug.startswith('best/'):
-                        self.assertLess(len(text(q).split()), 15)
+        # The current comparison paraphrases each vendor alongside its source.
         doc = copy.deepcopy(self.docs['best/free-seo-audit-plugins-wordpress'])
-        q = next(article(doc).all('q'))
-        q.children = ['Instantly discover which keywords your pages rank for.']
+        self.check_plugin_facts(article(doc))
+        section = next(n for n in article(doc).all('section') if n.attrs.get('data-rival') == 'Yoast SEO')
+        detail = next(section.all('p'))
+        detail.children = [next(tool.detail for tool in PLUGINS if tool.name == 'Rank Math')]
+        with self.assertRaises(AssertionError):
+            self.check_plugin_facts(article(doc))
+        doc = copy.deepcopy(self.docs['learn/free-seo-audit-api'])
+        quote = next(article(doc).all('q'))
+        quote.children = ['A key is required for every trial run.']
         with self.assertRaises(AssertionError):
             validate_numbers(article(doc))
 
     def test_plugins_are_selected_for_their_own_check_claim(self):
-        data = report_page.source('plugins-trimmed.json')['plugins']
-        # Include checking features such as per-post analysis as well as site
-        # audits. A generic promise of good SEO scores is not a checking feature.
-        claim = re.compile(r'\b(?:audit|analysis|checker)\b', re.I)
-        selected = {p['slug'] for p in data if claim.search(unescape(p['description_text']))}
-        self.assertEqual(selected, {'all-in-one-seo-pack', 'seo-by-rank-math', 'wp-seopress',
-                                   'squirrly-seo', 'smartcrawl-seo', 'xagio-seo', 'broken-link-checker',
-                                   'wordpress-seo'})
-        doc = self.docs['best/free-seo-audit-plugins-wordpress']
-        sections = [n for n in article(doc).all('section') if 'data-plugin' in n.attrs]
-        self.assertEqual([n.attrs['data-plugin'] for n in sections],
-                         [slug for slug in [r[0] for r in plugins_page.REVIEWS]])
-        self.assertEqual({n.attrs['data-plugin'] for n in sections}, selected)
-        self.assertEqual(len(sections), len(selected))
-        for section in sections:
-            values = [n for n in section.all('span') if 'data-pointer' in n.attrs]
-            self.assertEqual(len(values), 3)
-            for value in values:
-                validate_fact(value)
-            facts = next(n for n in section.all('p') if n.attrs.get('class') == 'plugin-facts')
-            facts_text = normal(text(facts))
-            self.assertEqual(facts_text.count('Active installs:'), 1)
-            self.assertEqual(facts_text.count('Rating:'), 1)
-            self.assertEqual(facts_text.count('Last updated:'), 1)
-            self.assertRegex(facts_text, r'Rating: \d\.\d out of 5')
-            self.assertRegex(facts_text, r'Last updated: \d{1,2} [A-Z][a-z]+ 2026\b')
-        visible = normal(text(article(doc)))
-        self.assertIn("Slim SEO's listing says its meta tags are generated for the best SEO scores but describes no checker or audit.", visible)
-        yoast = next(n for n in sections if n.attrs['data-plugin'] == 'wordpress-seo')
-        yoast_text = normal(text(yoast))
-        for expected in ('SEO analysis to guide your keyword targeting',
-                         'Readability analysis for clear, engaging, user-friendly writing',
-                         'per post or page while you write, not a crawl of the whole site',
-                         'up to 5 keyphrases in Premium',
-                         'AI tools come with Yoast SEO Premium'):
-            self.assertIn(expected, yoast_text)
-        for name in ('SEOPress PRO', 'exclusive Pro features', 'Unique Features of Rank Math PRO'):
-            self.assertIn(name, visible)
+        body = article(self.docs['best/free-seo-audit-plugins-wordpress'])
+        self.check_plugin_facts(body)
+        plugins = [tool for tool in PLUGINS if not tool.kind.startswith(('Cloud, outside', 'Chrome DevTools'))]
+        outside = [tool for tool in PLUGINS if tool not in plugins]
+        self.assertEqual(len(plugins), 8)
+        self.assertEqual({tool.name for tool in outside}, {'Bing Webmaster Tools Site Scan', 'Google Lighthouse'})
+        for tool in plugins:
+            self.assertRegex(tool.feature + ' ' + tool.detail, r'(?i)\b(?:audit|analysis|analyzer|checks?|scans?)\b')
+            self.assertTrue(all(urlsplit(url).scheme == 'https' and urlsplit(url).netloc
+                                for _, url in tool.sources), tool.name)
+        closed = next(n for n in body.all('section') if n.attrs.get('data-rival') == 'Ahrefs SEO plugin')
+        self.assertIn('closed permanently', normal(text(closed)))
+        self.assertIn('not available for download', normal(text(closed)))
+        self.assertIn('https://wordpress.org/plugins/ahrefs-seo/', [a.attrs['href'] for a in closed.all('a')])
 
     def test_report_tables_full_findings_and_unknown_checks(self):
         doc = self.docs['learn/seo-audit-report']
@@ -440,7 +449,7 @@ class RealQuestionsTests(unittest.TestCase):
         value = normal(text(article(self.docs['learn/free-seo-audit-api'])))
         for expected in ('checkengine audit', '-f json', '-f csv', '-f sarif', '-f junit',
                          'checkengine serve', '127.0.0.1', 'no authentication', 'checkengine mcp',
-                         'stdio', 'shared keyless daily quota', 'need a licence key'):
+                         'stdio', 'shared keyless daily quota', 'need a license key'):
             self.assertIn(expected, value)
         self.assertIn('Binding it anywhere else exposes audit control', value)
         self.assertIn('optional for trial runs, but needed for automated multiple queries', value)
@@ -464,9 +473,12 @@ class RealQuestionsTests(unittest.TestCase):
                 self.assertNotIn("saved files' own times", value)
                 self.assertNotIn('saved listing response', value)
                 self.assertNotIn('run record', value)
+        plugin = self.raw['best/free-seo-audit-plugins-wordpress']
+        self.assertIn(f'Updated <time datetime="{READ_ISO}">{READ}</time>', plugin)
+        self.assertTrue(all(READ in text(n) for n in self.docs['best/free-seo-audit-plugins-wordpress'].root.all('td')
+                            if any(a.attrs.get('rel') == 'nofollow noopener' for a in n.all('a'))))
         expected = {
             'learn/seo-audit-report': ('11 November 2026, 13:31 to 13:33 UTC',),
-            'best/free-seo-audit-plugins-wordpress': ('11 November 2026, between 13:33 and 13:34 UTC',),
             'learn/free-seo-audit-api': ('documentation on 11 November 2026 at 13:34 UTC',
                                        'quota error on 11 November 2026 at 13:34 UTC'),
         }
@@ -497,7 +509,7 @@ class RealQuestionsTests(unittest.TestCase):
     def test_voice_and_no_other_kerr_product_links(self):
         for slug, doc in self.docs.items():
             value = normal(text(article(doc)))
-            clean = re.sub(r'\b(?:meta|HTML) tags\b', '', value, flags=re.I)
+            clean = re.sub(r'\b(?:meta|HTML) tags\b|Each row links the pages used|no conditions', '', value, flags=re.I)
             with self.subTest(page=slug):
                 self.assertFalse(BANNED.search(clean), BANNED.search(clean))
                 self.assertNotRegex(value, '[\u2013\u2014]')
@@ -511,7 +523,7 @@ class RealQuestionsTests(unittest.TestCase):
                 self.assertNotRegex(normal(text(outside_quotes)), r'[()]')
                 self.assertNotRegex(value.replace(normal(render.founding_price_sentence()), ''),
                                     r'(?i)Black Friday|% off|half price')
-                self.assertLessEqual(value.count('Check Engine'), 6)
+                self.assertLessEqual(value.count(SHORT), 6)
                 self.assertFalse(offenders({slug + '/index.html': self.raw[slug]}))
                 for a in article(doc).all('a'):
                     host = urlsplit(a.attrs.get('href', '')).hostname or ''

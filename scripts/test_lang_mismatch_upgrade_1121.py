@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 from test_measured_answers import Visible
-from test_real_questions_1120 import article_html, prose, schemas, shingles, similarity
+from test_real_questions_1120 import check_article_date, article_html, prose, schemas, shingles, similarity
 from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,8 +32,8 @@ KEPT_H2 = [
 CRAWL_H2 = 'What a real crawl caught'
 # Release-independent: the download links carry a version, so they are checked by prefix below.
 KEPT_HREF_PREFIXES = [
-    'https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=how-to-fix-lang-attribute-mismatch-try-free&to=',
-    'https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=how-to-fix-lang-attribute-mismatch-try-free-intel&to=',
+    '/dl/?src=how-to-fix-lang-attribute-mismatch-try-free&to=',
+    '/dl/?src=how-to-fix-lang-attribute-mismatch-try-free-intel&to=',
 ]
 KEPT_HREFS = {
     '/',
@@ -47,7 +47,7 @@ KEPT_HREFS = {
     'https://developers.google.com/search/docs/specialty/international/localized-versions',
     'https://example.com/de-de/schuhe',
     'https://example.com/en-gb/shoes',
-    'https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=how-to-fix-lang-attribute-mismatch',
+    '/buy/?src=how-to-fix-lang-attribute-mismatch',
 }
 KEPT_FAQ = [
     'What is an hreflang and html lang mismatch?',
@@ -87,6 +87,7 @@ def check_page(raw):
         assert any(h.startswith(prefix) for h in hrefs(body)), f'download link removed: {prefix}'
     first = body.split('</h1>', 1)[1].split('<h2>', 1)[0]
     first = re.sub(r'<p class="byline">.*?</p>', '', first, flags=re.S)
+    first = re.sub(r'<aside class="callout compact answer-box">.*?</aside>', '', first, flags=re.S)
     answer = Visible(first).text()
     assert 0 < len(answer.split()) <= 60, 'answer word count'
     for phrase in ('several faults', 'different language from its text', 'Fix that first',
@@ -129,8 +130,7 @@ def check_page(raw):
     for fact in ('ignores the lang attribute', 'reads the text instead', 'hreflang sets',
                  'screen readers', 'Fix it anyway'):
         assert fact in dict(expected)[QUESTION], f'FAQ fact missing: {fact}'
-    assert schemas(raw, 'Article')[0]['dateModified'] == MODIFIED, 'schema modified date'
-    assert f'Updated <time datetime="{MODIFIED}">' in raw, 'visible modified date'
+    check_article_date(raw, MODIFIED)
     assert not re.search(r'\b(?:Codex|gate|job file|Article Studio)\b', prose(raw)), 'internal copy'
     return answer
 

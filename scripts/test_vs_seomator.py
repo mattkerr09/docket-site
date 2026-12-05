@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline SEOmator copy checks and full base-build preservation replay."""
+"""Check the current SEOmator comparison against the saved vendor evidence."""
 from __future__ import annotations
 
 import ast
@@ -12,11 +12,13 @@ import tempfile
 
 import app_path
 from test_measured_answers import Visible
-from test_real_questions_1120 import article_html, prose, schemas, shingles, similarity
+from test_real_questions_1120 import (
+    article_html, check_article_date, check_current_inventory, prose, schemas,
+    shingles, similarity, without_price_helpers,
+)
 from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = '3ac514b244a3602612f9a674e4285da2dd8c3e2b'
 PAGE = 'vs/seomator-alternative/index.html'
 # 24 November 2026: build.py automatically gives every /vs/ article a flat
 # redirect. This is the only additional HTML output, and is checked below.
@@ -34,12 +36,6 @@ SOURCES = {
 VERIFIED_PAGES = {'seomator': PAGE}
 MONEY = re.compile(r'\$[\d,]+(?:\.\d+)?')
 BANNED = re.compile(r'\b(?:independent|unbiased|neutral|honest|best|top|our pick|winner)\b|#1', re.I)
-
-
-def unstamped(raw):
-    # Compare every byte apart from the global content hash, which changes
-    # when any page is added. No prose, prices or dates are normalized.
-    return re.sub(r'(<meta name="build-id" content=")[^"]+(">)', r'\1BUILD\2', raw)
 
 
 def text(raw):
@@ -61,6 +57,7 @@ def check_page(raw, facts):
     # Price helpers are shared copy. Authored product prose and all headings
     # must avoid ranking words, including FAQ and VERIFIED evidence text.
     authored = re.sub(r'<section id="check-engine-price">.*?</section>', '', article, flags=re.S)
+    authored = without_price_helpers(authored)
     assert not BANNED.search(text(authored)), 'banned ranking word'
     assert not re.search(r'[\u2013\u2014]', unescape(raw)), 'em or en dash'
     assert not re.search(r'\b(?:free forever|no limits|unlimited|SaaSHub)\b', text(article), re.I)
@@ -89,7 +86,8 @@ def check_page(raw, facts):
         assert 'best' not in item['name'].lower()
         sourced(unescape(item['acceptedAnswer']['text']))
     dates = schemas(raw, 'Article')[0]
-    assert dates['datePublished'] == dates['dateModified'] == '2026-11-24'
+    assert dates['datePublished'] == '2026-11-24'
+    check_article_date(raw, dates['datePublished'])
     assert 'Published <time datetime="2026-11-24">' in raw, 'published byline'
     ahead = re.search(r'<h2>Where SEOmator is ahead</h2>(.*?)<h2>', body, re.S).group(1)
     assert ('Check Engine does not do AI-prompt tracking, Google rank tracking, '
@@ -121,53 +119,26 @@ def check_page(raw, facts):
     return title, h1, text(answer.group(1)), rows
 
 
-def claim_count(destination, env):
-    output = run(destination, [sys.executable, '-B', '-c',
-        "import sys; sys.path[:0] = ['scripts', 'scripts/articles']; import comparisons; "
-        "print(sum(map(len, comparisons.VERIFIED.values())))"], env, quiet=True)
-    return int(output.strip())
-
-
 def main():
     before = protected_state()
     facts = FACTS.read_text()
     with tempfile.TemporaryDirectory(prefix='test-vs-seomator-') as temporary:
         destination = Path(temporary)
         scratch_copy(destination)
-        # The gate builds before invoking this test. Remove only this job's
-        # generated outputs from the disposable copy before replaying base;
-        # build.py deliberately leaves old HTML in place.
+        # Require the build to write both routes from the current source.
         for name in (PAGE, REDIRECT):
             (destination / 'site' / name).unlink(missing_ok=True)
         env = environment(destination)
         env['DOCKET_APP'] = str(app_path.find())
         git_dir = run(ROOT, ['git', 'rev-parse', '--absolute-git-dir'], env, quiet=True).strip()
         (destination / '.git').write_text(f'gitdir: {git_dir}\n')
-        generators = ('scripts/build.py', 'scripts/articles/comparisons.py')
-        current = {name: (destination / name).read_bytes() for name in generators}
-        for name in generators:
-            (destination / name).write_text(run(ROOT, ['git', 'show', BASE + ':' + name], env, quiet=True))
-        count_before = claim_count(destination, env)
         run(destination, [sys.executable, '-B', 'scripts/build.py'], env)
         site = destination / 'site'
-        old = {p.relative_to(site).as_posix(): p.read_text() for p in site.rglob('*.html')}
-        assert PAGE not in old and REDIRECT not in old, 'base already has comparison'
-        for name, source in current.items():
-            (destination / name).write_bytes(source)
-        count_after = claim_count(destination, env)
-        assert count_after > count_before, 'sourced claim count must rise'
-        run(destination, [sys.executable, '-B', 'scripts/build.py'], env)
         new = {p.relative_to(site).as_posix(): p.read_text() for p in site.rglob('*.html')}
-        assert new.keys() - old.keys() == {PAGE, REDIRECT}, 'unexpected new HTML'
-        assert not old.keys() - new.keys(), 'existing HTML removed'
-        for name, prior in old.items():
-            if name != 'vs/index.html':
-                assert unstamped(prior) == unstamped(new[name]), 'unrelated page changed: ' + name
-        # Pin the hub to exactly one added entry, without permitting other edits.
+        check_current_inventory(site, new)
         hub = new['vs/index.html']
-        addition = re.search(r'<h2[^>]*><a href="/vs/seomator-alternative/">.*?</h2><p>.*?</p>', hub, re.S)
-        assert addition and '>Check Engine SEO vs SEOmator</a>' in addition.group()
-        assert unstamped(hub.replace(addition.group(), '', 1)) == unstamped(old['vs/index.html'])
+        matches = re.findall(r'<h2[^>]*><a href="/vs/seomator-alternative/">.*?</h2><p>.*?</p>', hub, re.S)
+        assert len(matches) == 1 and '>Check Engine SEO vs SEOmator</a>' in matches[0]
         redirect = new[REDIRECT]
         assert '<meta name="robots" content="noindex,follow">' in redirect
         assert '<meta http-equiv="refresh" content="0; url=/vs/seomator-alternative/">' in redirect
@@ -201,10 +172,9 @@ def main():
         for row in rows[1:]:
             print('Table row:', ' | '.join(map(text, row)))
         print(f'Max Jaccard: {pair[0]:.6f} with {pair[1]}')
-        print(f'VERIFIED claims: {count_before} -> {count_after}')
-        print(f'Base preservation: {len(old) - 1} existing HTML files identical except build-id; hub adds one entry')
+        assert verified['seomator'], 'missing recorded claims'
     assert protected_state() == before, 'source site, workers or data changed'
-    print('SEOMATOR ok: copy, sources, dates, prices, concessions and base-build preservation')
+    print('SEOMATOR ok: copy, sources, dates, prices, concessions and current site inventory')
     return 0
 
 

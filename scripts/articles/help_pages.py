@@ -14,7 +14,6 @@ def answer_values() -> dict:
     price_words = R.price_sentence()
     return {
         "PRICE_WORDS": price_words,
-        "PRICE_CLAIM": price_words if R.FOUNDING_OPEN else f"Docket is {R.PRICE_STR}, paid once",
         "STORE_NOTE": brand.STORE_NOTE,
         "PLATFORMS": R.PLATFORMS,
         "MACOS": R.MACOS,

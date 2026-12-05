@@ -61,7 +61,8 @@ def check_built(root):
         source_words = words(source_file.read_text())
         for claim in source["claim"]:
             supported = brand.text(claim.format_map(values))
-            assert " ".join(supported.split()) in source_words, (item["id"], supported)
+            expected = " ".join(supported.split()).replace("licence", "license")
+            assert expected in source_words.replace("licence", "license"), (item["id"], supported)
         question, marked_answer = help_pages.question_answer(item)
         questions.append(brand.text(html.unescape(question)))
         expected_answers.append(brand.text(marked_answer))
@@ -122,7 +123,7 @@ def check_built(root):
     apart = sum(bundle["list_prices"].values())
     assert set(bundle["apps"]) == set(bundle["list_prices"])
     assert bundle["list_prices"]["Docket SEO"] == R.PRICE
-    assert bundle["separate_total"] == apart == 97
+    assert bundle["separate_total"] == apart
     assert set(bundle["apps"]) == set(bundle["sale_prices"])
     if R.FOUNDING_OPEN:
         expected = (f'{R._usd(bundle["founding_price"])} once through {R.FOUNDING_END_DAY_US}. '

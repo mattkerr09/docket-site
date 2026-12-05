@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import re
-import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -20,10 +19,8 @@ import noindex_list
 import render
 from test_check_pages import six_word_sequences
 
-BASE_REVISION = "221d10faca1a2f882aa96dd0403f6a6e99efeed5"
 ROBOTS = '<meta name="robots" content="noindex">\n'
 SECTION = re.compile(r'<section id="check">.*?</section>', re.S)
-STAMP = re.compile(r'(<meta name="build-id" content=")[^"]+(">)')
 
 # The visible wording for thresholds, scope and the report is checked against
 # the whole guide. A guide can already have some of this in a crawl example.
@@ -112,7 +109,7 @@ def location(path):
     return SITE / path.strip("/") / "index.html"
 
 
-def test_guide(path, slug, row, sitemap):
+def check_guide(path, slug, row, sitemap):
     raw = location(path).read_text(encoding="utf-8")
     page = RedirectPage(raw)
     assert page.ids.count("check") == 1, path
@@ -140,17 +137,15 @@ def test_guide(path, slug, row, sitemap):
     assert f'{field["found"]} of {field["sites"]} sites' in section_text, path
 
 
-def test_noindex(path, raw):
-    relative = location(path).relative_to(SITE.parent).as_posix()
-    base = subprocess.check_output(["git", "show", f"{BASE_REVISION}:{relative}"],
-                                   cwd=SITE.parent, text=True)
-    assert Page(raw).robots == [(True, "noindex")], path
-    if path not in noindex_list.paths():
-        raw = raw.replace(ROBOTS, "", 1)
-    assert STAMP.sub(r"\1BUILD\2", raw) == STAMP.sub(r"\1BUILD\2", base), path
+def check_noindex(path, raw):
+    page = Page(raw)
+    assert page.robots == [(True, "noindex")], path
+    assert page.canonicals == [BASE + path], path
+    assert page.json_ld and page.buy_block, path
 
 
-def test_noindex_render(row):
+def test_noindex_render():
+    row = next(row for row in check_pages.F.check_pages()["rows"] if row["slug"] == "index-noindex")
     # Exercise this branch even when every candidate can move into its guide.
     path = f'/checks/{row["slug"]}/'
     assert path not in noindex_list.paths(), path
@@ -163,7 +158,9 @@ def test_noindex_render(row):
     assert raw.replace(ROBOTS, "", 1) == base, path
 
 
-def test_no_stub_links(redirects):
+def test_no_stub_links():
+    redirects = {row["check_path"] for row in check_merges.load() if row["outcome"] == "redirect"}
+    assert redirects
     hosts = {item["HOST"] for item in brand.BRANDS.values()}
     for file in sorted(SITE.rglob("*.html")):
         raw = file.read_text(encoding="utf-8")
@@ -174,7 +171,7 @@ def test_no_stub_links(redirects):
             assert url.hostname not in hosts or path not in redirects, (source, target)
 
 
-def main():
+def test_guide():
     merges = check_merges.load()
     assert check_merges.PATH.read_text() == json.dumps(merges, indent=2, sort_keys=True) + "\n"
     assert [r["check_path"] for r in merges] == [f"/checks/{slug}/" for slug in sorted(FACTS)]
@@ -183,7 +180,6 @@ def main():
     assert len(built) == len(rows) == 99 and built == rows.keys(), built ^ rows.keys()
     sitemap = {entry.findtext("{*}loc") for entry in ElementTree.parse(SITE / "sitemap.xml").findall("{*}url")}
     hub = Page(location("/checks/").read_text(encoding="utf-8"))
-    redirects = set()
     for record in merges:
         check, guide, outcome = (record[key] for key in ("check_path", "guide_path", "outcome"))
         assert outcome in {"redirect", "noindex", "left"}, record
@@ -194,13 +190,12 @@ def main():
         slug = check.strip("/").split("/")[-1]
         raw = location(check).read_text(encoding="utf-8")
         assert BASE + check not in sitemap, check
-        test_guide(guide, slug, rows[slug], sitemap)
+        check_guide(guide, slug, rows[slug], sitemap)
         if outcome == "noindex":
-            test_noindex(check, raw)
+            check_noindex(check, raw)
             assert check in hub.links, check
             assert check in Page(location(guide).read_text(encoding="utf-8")).links, guide
             continue
-        redirects.add(check)
         target = guide + "#check"
         page = RedirectPage(raw)
         assert page.robots == [(True, "noindex,follow")], check
@@ -208,10 +203,22 @@ def main():
         assert page.refresh == [(True, f"0; url={target}")], check
         assert target in page.links and target in check_pages.visible(raw), check
         assert target in hub.links, check
-    test_no_stub_links(redirects)
-    test_noindex_render(rows["index-noindex"])
-    print(f"CHECK MERGES 2026-12 ok: {len(built)} check addresses, {len(redirects)} stubs, "
-          f"{len(sitemap)} sitemap URLs")
+
+
+def test_noindex():
+    for row in check_merges.load():
+        if row["outcome"] == "noindex":
+            path = row["check_path"]
+            check_noindex(path, location(path).read_text(encoding="utf-8"))
+    # The current data can move every candidate. Still check a rendered retained page.
+    test_noindex_render()
+
+
+def main():
+    test_guide()
+    test_noindex()
+    test_no_stub_links()
+    print("CHECK MERGES 2026-12 ok: guide facts, redirects, retained check pages and internal links")
 
 
 if __name__ == "__main__":

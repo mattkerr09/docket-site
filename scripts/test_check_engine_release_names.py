@@ -30,7 +30,7 @@ DRIVER = '''import datetime, json, os, pathlib, runpy, shutil, sys, types
 root = pathlib.Path.cwd()
 sys.path.insert(0, str(root / "scripts"))
 for name, attrs in (("brand", {"BASE": "https://example.invalid"}),
-                    ("render", {"PRICE_STR": "fixture price"}), ("own_hosts", {})):
+                    ("render", {"PRICE_STR": "fixture price"}), ("own_hosts", {"HUB": "example.invalid"})):
     module = types.ModuleType(name)
     module.__dict__.update(attrs)
     sys.modules[name] = module
@@ -57,7 +57,7 @@ class ReleaseNameTests(unittest.TestCase):
         (self.root / "site").mkdir()
         (self.root / "data").mkdir()
         (self.root / "data/checks.csv").write_text("id\nfixture\n")
-        for filename in (*[name + ".py" for name in FILES], "release_names.py", "app_path.py"):
+        for filename in (*[name + ".py" for name in FILES], "release_names.py", "app_path.py", "verify_download_path.py"):
             shutil.copyfile(SCRIPTS / filename, self.root / "scripts" / filename)
         shutil.copyfile(SCRIPTS.parent / "action.yml", self.root / "action.yml")
         self.app = self.base / "app"

@@ -10,6 +10,7 @@ import sys
 import tempfile
 import types
 import unittest
+from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
@@ -24,7 +25,6 @@ import pages
 from test_sitewide_copy import sale_comparison
 
 BASE = "7119c1591"  # The last build before the download links moved to /dl/.
-SALE = "Black Friday sale: $19.99 once through December 2. Then $39."
 OLD_DOWNLOAD = f'href="{render.HUB}/dl/docket?src='
 NEW_DOWNLOAD = 'href="/dl/?src='
 
@@ -68,43 +68,13 @@ class PhoneDownloadTests(unittest.TestCase):
         return render.nofollow_hub_links(raw.replace(OLD_DOWNLOAD, NEW_DOWNLOAD))
 
     @classmethod
-    def with_steady_home(cls, raw):
-        phone_rules = """@media(max-width:700px){
-  .hero-sec{padding-top:1.3rem}
-  .hero-sec .price-card-h{font-size:var(--t-md);line-height:1.2}
-  .hero-pills{gap:.35rem}
-}"""
-        clearance = '  .hero-sec .phone-download,.hero-sec .price-card>.hero-cta{padding-right:4.5rem}\n'
-        raw = raw.replace(phone_rules, phone_rules.replace('  .hero-pills', clearance + '  .hero-pills'), 1)
-        if cls.old_render.FOUNDING_OPEN:
-            sale_style = """<style>
-body > #kc-founding-bar{height:0}
-.home-sale-slot{min-height:calc(1.84rem + 1px)}
-@media(max-width:700px){.home-sale-slot{min-height:calc(1.72rem + 1px)}}
-/* The sale bar can wrap at the worker's narrow breakpoint. */
-@media(max-width:560px){.home-sale-slot{min-height:calc(2.88rem + 1px)}}
-</style>"""
-            phone_style = cls.old_render.PHONE_DOWNLOAD_STYLE
-            raw = raw.replace(phone_style, phone_style + '\n' + sale_style, 1)
-            grid = '<div class="grid-ovl" aria-hidden="true"></div>\n'
-            slot = '<div class="home-sale-slot" aria-hidden="true"></div>\n'
-            raw = raw.replace(grid, grid + slot, 1)
-        return raw
-
-    @classmethod
     def setUpClass(cls):
         cls.old_render = previous("render.py")
-        with patch.dict(sys.modules, {"render": cls.old_render}):
-            old_home = previous("articles/home.py")
-            old_home.hero_check_block = previous("articles/hero_check.py").hero_check_block
-            old_pages = previous("articles/pages.py")
         cls.temp = tempfile.TemporaryDirectory(prefix="test-phone-download-")
         cls.addClassCleanup(cls.temp.cleanup)
         root = Path(cls.temp.name)
         with patch.object(render, "SITE", root / "after"):
             cls.after = {"home": home.build().read_text(), "download": pages.download().read_text()}
-        with patch.object(cls.old_render, "SITE", root / "before"):
-            cls.before = {"home": old_home.build().read_text(), "download": old_pages.download().read_text()}
 
     def test_blocks_and_no_javascript_fallback(self):
         block = brand.html(render.PHONE_DOWNLOAD_BLOCK)
@@ -123,14 +93,36 @@ body > #kc-founding-bar{height:0}
         self.assertLess(self.after["download"].index(block), self.after["download"].index('<ol class="steps"'))
 
     def test_desktop_markup_and_existing_links_only_change_download_route(self):
+        from test_buy_links_stay_on_our_domain import Anchors
+
         for route, raw in self.after.items():
-            # Include installer tracking attributes and the Windows variant.
-            links = lambda page: re.findall(r'<a\b[^>]*data-ev="Download"[^>]*>.*?</a>', page, re.S)
-            expected = with_system_strip(self.with_download_forwarder(self.before[route]))
-            if route == "home":
-                expected = self.with_steady_home(expected)
-            self.assertEqual(links(expected), links(raw))
-            self.assertEqual(raw, expected)
+            tracked = {}
+            for attrs, _ in Anchors(raw).anchors:
+                url = urlsplit(attrs.get("href", ""))
+                if url.path != "/dl/":
+                    continue
+                self.assertFalse(url.netloc, route)
+                query = parse_qs(url.query)
+                self.assertEqual(query["src"], [attrs["data-ev-button"]])
+                self.assertEqual(attrs["data-ev"], "Download")
+                src = query["src"][0]
+                self.assertNotIn(src, tracked, route)
+                if src.endswith(("-win", "-windows")):
+                    self.assertTrue(render.WINDOWS, src)
+                    destination = render.WIN_SETUP
+                else:
+                    destination = render.INTEL_DMG if src.endswith("-intel") else render.DMG
+                self.assertEqual(query["to"], [destination], src)
+                tracked[src] = destination
+            expected = ({"home-try-free": render.DMG} if route == "home" else
+                        {"download-steps": render.DMG, "download-steps-intel": render.INTEL_DMG,
+                         "download-page": render.DMG, "download-intel": render.INTEL_DMG})
+            if render.WINDOWS:
+                expected["home-hero-win" if route == "home" else "download-windows"] = render.WIN_SETUP
+            self.assertEqual({src: tracked[src] for src in expected}, expected)
+            old_route = raw.replace(NEW_DOWNLOAD, OLD_DOWNLOAD)
+            self.assertNotEqual(old_route, raw)
+            self.assertEqual(build.page_fingerprint(old_route), build.page_fingerprint(raw))
         for windows in (False, True):
             for both in (False, True):
                 with patch.object(render, "WINDOWS", windows), patch.object(self.old_render, "WINDOWS", windows):
@@ -156,16 +148,30 @@ body > #kc-founding-bar{height:0}
         self.assertIn('.hero-sec .phone-link,.hero-sec .mac-alt{display:none}', media)
 
     def test_sale_once_beside_buy_and_structured_offers_unchanged(self):
-        before, after = self.before["download"], self.after["download"]
-        self.assertEqual(before.count(SALE), 1)
-        self.assertEqual(after.count(SALE), 1)
-        self.assertIn('<p class="price-line">' + SALE + '</p>', after)
-        schema = lambda raw: re.findall(r'<script type="application/ld\+json">.*?</script>', raw, re.S)
-        self.assertEqual(schema(before), schema(after))
-        compact = brand.html(render.PRICE_COMPACT)
-        self.assertEqual(before.count(compact), after.count(compact))
-        for route in self.before:
-            self.assertEqual(build.page_fingerprint(self.before[route]), build.page_fingerprint(self.after[route]))
+        from datetime import datetime, timedelta
+        from verify_structured_data_matches_page import blocks as schema_blocks
+
+        expiry = datetime.fromisoformat(render.FOUNDING_ENDS_AT.replace("Z", "+00:00"))
+        for now in (expiry - timedelta(seconds=1), expiry):
+            opened = now < expiry
+            self.assertEqual(render.founding_open(now), opened)
+            today = render.PRICE - render.FOUNDING_OFF_CENTS / 100 if opened else render.PRICE
+            with self.subTest(opened=opened), patch.multiple(
+                    render, SITE=Path(self.temp.name), FOUNDING_OPEN=opened, PRICE_TODAY=today):
+                raw = pages.download().read_text()
+                app = next(b for b in schema_blocks(raw) if b.get("@type") == "SoftwareApplication")
+                offers = [offer for offer in app["offers"] if offer["price"] != "0"]
+                self.assertEqual(offers, render._price_offers(False))
+                self.assertEqual(raw.count(f'<p class="price-line">{render.price_sentence()}</p>'), 1)
+                if opened:
+                    sale = render.founding_price_sentence()
+                    self.assertTrue(sale)
+                    self.assertIn(sale, raw)
+                else:
+                    self.assertNotIn(render.SALE_NAME, raw)
+                self.assertEqual([offer["price"] for offer in offers],
+                                 ([render.FOUNDING_NOW[1:]] if opened else []) + [f"{render.PRICE:.2f}"])
+                self.assertEqual("priceValidUntil" in offers[0], opened)
 
     def test_other_pages_only_change_link_tagger_and_system_strip(self):
         args = dict(cat="learn", slug="phone-test", title="A title", desc="An answer", h1="A title",

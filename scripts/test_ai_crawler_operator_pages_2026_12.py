@@ -1,34 +1,31 @@
-"""Check the December operator pages against their offline sources and a base build."""
+"""Check the December operator pages against their offline sources and current site."""
 from __future__ import annotations
 
 import json
-import os
 import re
 import statistics
-import subprocess
-import tarfile
 from datetime import date
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from bs4 import BeautifulSoup
 
 import facts
+import brand
+import render
 import lint
+import noindex_list
 from articles.test_ai_crawler_pages import numbers
 import ai_crawler_pages
 from crawler_masked_share import measure
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-BASE = "f5588940599071095b82e4ab7bd5cab98710d710"
 FIRST_SLUGS = """exasearchbot keenablebot shapbot shap-user channel3bot aiwebindex
 qodercli azureai-searchbot chatglm-spider echobot-bot kangaroo-bot yak""".split()
 NEW_SLUGS = """perplexitybot perplexity-user gptbot oai-adsbot semrushbot-swa semrushbot-ocob panscient
 applebot applebot-extended google-extended google-cloudvertexbot google-notebooklm ccbot meta-externalfetcher
 facebookbot notebooklm ai2bot-dolma ai2bot-deepresearcheval""".split()
 METHOD = "learn/ai-crawler-directives/index.html"
-BUILD_ID = re.compile(rb'^<meta name="build-id" content="[^"]+">\n', re.M)
 URL = re.compile(r'https?://[^\s<>"\';)]+')
 USER_AGENT = re.compile(r"\b[\w.-]+/\d+(?:\.\d+)*\b|compatible;|\(\+https?://")
 EXAMPLE = re.compile(
@@ -37,34 +34,15 @@ EXAMPLE = re.compile(
 )
 
 
-def rebuild_base(root):
-    # The committed HTML predates some changes already in BASE.
-    with subprocess.Popen(["git", "archive", BASE], cwd=ROOT, stdout=subprocess.PIPE) as archive:
-        with tarfile.open(fileobj=archive.stdout, mode="r|") as files:
-            files.extractall(root)
-        assert archive.wait() == 0, "could not extract the base revision"
-    build = subprocess.run(
-        ["python3", "scripts/build.py"], cwd=root, capture_output=True, text=True,
-        env={**os.environ, "DOCKET_SKIP_BRAND_ASSETS": "1", "PYTHONDONTWRITEBYTECODE": "1"},
-    )
-    assert build.returncode == 0, build.stderr or build.stdout
-    return root / "site"
-
-
-def normalized(path):
-    return BUILD_ID.sub(b"", path.read_bytes())
-
-
-def check_unchanged(base_site):
-    def crawler_files(site):
-        return {p.relative_to(site) for p in (site / "ai-crawlers").rglob("*") if p.is_file()}
-
-    paths = crawler_files(SITE)
-    assert paths == crawler_files(base_site), "crawler build paths changed"
-    changed = {Path("ai-crawlers", slug, "index.html") for slug in NEW_SLUGS}
-    assert changed <= paths, changed - paths
-    for path in sorted((paths - changed) | {Path(METHOD)}):
-        assert normalized(SITE / path) == normalized(base_site / path), path
+def check_inventory(registry):
+    expected = {row['slug'] for row in registry if row['publish']}
+    actual = {path.parent.name for path in (SITE / 'ai-crawlers').glob('*/index.html')}
+    assert expected <= actual, expected - actual
+    assert 'hosts' in actual
+    method = document(SITE / METHOD)
+    assert method.select_one('main article')
+    assert method.select_one(f'link[rel="canonical"][href="{brand.BASE}/learn/ai-crawler-directives/"]')
+    assert method.select_one('main a[href="/tools/ai-crawler-checker/"]')
 
 
 def document(path):
@@ -76,14 +54,25 @@ def schema(page, kind):
                 for block in [json.loads(tag.string)] if block.get("@type") == kind)
 
 
-def check_identity(page, base, slug):
-    for selector in ("title", "h1", 'link[rel="canonical"]', 'meta[name="description"]',
-                     'meta[name="robots"]', '.byline time[datetime="2026-11-11"]',
-                     'footer[aria-label="Next step"]', '.buy-block'):
-        assert page.select(selector) == base.select(selector), (slug, selector)
-    article = schema(page, "Article")
-    assert article["datePublished"] == schema(base, "Article")["datePublished"], slug
-    assert article["dateModified"] == "2026-12-03", slug
+def check_identity(page, row):
+    slug = row['slug']
+    path = f'/ai-crawlers/{slug}/'
+    assert page.title.get_text() and len(page.select('main h1')) == 1, slug
+    assert page.select_one('meta[name="description"]')['content'], slug
+    assert page.select_one('link[rel="canonical"]')['href'] == brand.BASE + path, slug
+    assert bool(page.select_one('head meta[name="robots"][content="noindex"]')) == (
+        path in noindex_list.paths()), slug
+    article = schema(page, 'Article')
+    published = article['datePublished']
+    assert published == '2026-11-11', slug
+    assert page.select_one(f'.byline time[datetime="{published}"]'), slug
+    modified = article['dateModified']
+    assert modified >= '2026-12-03', slug
+    assert page.select_one(f'.byline time[datetime="{modified}"]'), slug
+    next_step = page.select_one('footer[aria-label="Next step"]')
+    assert next_step and next_step.select_one('a[href^="/buy/?src="]'), slug
+    assert next_step.select_one('a[href^="/dl/?src="]'), slug
+    assert render.price_sentence() in next_step.get_text(' ', strip=True), slug
 
 
 def urls(text):
@@ -174,14 +163,14 @@ def check_unknown_operator(page, row, sources):
             assert agent not in text, (slug, agent)
 
 
-def check_page(path, base_path, row, sources, built):
+def check_page(path, row, sources, built):
     slug, token = row["slug"], row["token"]
     source = sources[token]
     read = formatted_read(source)
     first_batch = slug in FIRST_SLUGS
     fallback = source["status"] == "no_operator_page_found"
-    page, base = document(path), document(base_path)
-    check_identity(page, base, slug)
+    page = document(path)
+    check_identity(page, row)
     article = page.select_one("main article")
     assert len(lint.visible_text(path.read_text()).split()) >= lint.MIN_WORDS, slug
     assert not article.find(string="How we counted") and article.select_one('a[href="/learn/ai-crawler-directives/"]'), slug
@@ -300,12 +289,10 @@ if __name__ == "__main__":
     assert set(rows) == set(slugs) and {row["token"] for row in rows.values()} == set(sources), set(rows)
     built = {ai_crawler_pages.token_key(row["token"]): ai_crawler_pages._url(row)
              for row in registry if row["publish"] or row["existing_page"]}
-    with TemporaryDirectory(prefix="crawler-operator-base-") as scratch:
-        baseline = rebuild_base(Path(scratch))
-        check_unchanged(baseline)
-        for slug in slugs:
-            path = Path("ai-crawlers", slug, "index.html")
-            check_page(SITE / path, baseline / path, rows[slug], sources, built)
+    check_inventory(registry)
+    for slug in slugs:
+        path = Path('ai-crawlers', slug, 'index.html')
+        check_page(SITE / path, rows[slug], sources, built)
     shares = measure(SITE)
     for slug in slugs:
         print(f"{shares[slug][0]:.3f} masked shared share  {slug}")

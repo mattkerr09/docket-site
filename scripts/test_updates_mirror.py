@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Offline mirror regression tests. All HTTP and git remotes are local."""
+"""Offline mirror regression tests. HTTP runs in memory and git remotes are local."""
 from __future__ import annotations
 
-from contextlib import contextmanager
-import functools
+from contextlib import contextmanager, redirect_stderr, redirect_stdout
 import hashlib
 import io
 import plistlib
 import tarfile
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.client import HTTPResponse
+from http.server import SimpleHTTPRequestHandler
 import json
 import os
 from pathlib import Path
@@ -16,9 +16,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import threading
 import unittest
 import urllib.request
+from urllib.parse import urlsplit
 import urllib.response
 from unittest import mock
 
@@ -66,18 +66,37 @@ class LocalHandler(SimpleHTTPRequestHandler):
 
 @contextmanager
 def local_server(directory: Path, range_mode="unsupported"):
-    handler = type("Handler", (LocalHandler,),
-                   {"range_mode": range_mode, "requests": [], "stale_reads": 0})
-    server = ThreadingHTTPServer(("127.0.0.1", 0),
-                                functools.partial(handler, directory=str(directory)))
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    try:
-        yield f"http://127.0.0.1:{server.server_port}", handler
-    finally:
-        server.shutdown()
-        server.server_close()
-        thread.join()
+    base = "https://mirror.example.invalid"
+
+    class Handler(LocalHandler):
+        requests = []
+        stale_reads = 0
+
+    Handler.range_mode = range_mode
+
+    def respond(request, timeout):
+        url = urlsplit(request.full_url)
+        assert f"{url.scheme}://{url.netloc}" == base, request.full_url
+        assert timeout > 0
+        target = url.path + (f"?{url.query}" if url.query else "")
+        headers = "".join(f"{name}: {value}\r\n" for name, value in request.header_items())
+        incoming = io.BytesIO(f"{request.get_method()} {target} HTTP/1.1\r\n{headers}\r\n".encode())
+        outgoing = io.BytesIO()
+        connection = mock.Mock()
+        connection.makefile.return_value = incoming
+        connection.sendall.side_effect = outgoing.write
+        Handler(connection, ("192.0.2.1", 0), None, directory=str(directory))
+
+        reply = mock.Mock()
+        reply.makefile.return_value = io.BytesIO(outgoing.getvalue())
+        response = HTTPResponse(reply)
+        response.begin()
+        if response.status >= 400:
+            raise urllib.error.HTTPError(request.full_url, response.status, response.reason, response.headers, response)
+        return response
+
+    with mock.patch.object(urllib.request, "urlopen", side_effect=respond):
+        yield base, Handler
 
 
 class MirrorTests(unittest.TestCase):
@@ -102,11 +121,6 @@ class MirrorTests(unittest.TestCase):
         marker.parent.mkdir(parents=True)
         marker.touch()
         self.env["DOCKET_APP"] = str(self.app)
-        self.env["NO_PROXY"] = self.env["no_proxy"] = "127.0.0.1,localhost"
-        opener = mock.patch.object(urllib.request, "_opener",
-                                   urllib.request.build_opener(urllib.request.ProxyHandler({})))
-        opener.start()
-        self.addCleanup(opener.stop)
         (self.root / "scripts").mkdir()
         for name in ("stage_updates_mirror.py", "verify_updates_mirror.py",
                      "collect_updater.py", "app_path.py", "release_names.py"):
@@ -438,8 +452,6 @@ else:
         self.script("verify_updates_mirror", "--offline", ok=False)
 
     def test_live_checks_with_fake_responses(self):
-        # These checks also run in sandboxes that cannot bind loopback ports.
-        # The socket-based http.server tests below remain required by the gate.
         self.add_release("1.3.100")
         manifest = self.manifest()
         replies = []
@@ -503,7 +515,7 @@ else:
                 for entry in live["platforms"].values():
                     entry["url"] = entry["url"].replace("https://docketseo.app", base)
                 (published / "updater.json").write_text(json.dumps(live))
-                # Only replace the host in the parser for this loopback test.
+                # Use the fixture origin for both the manifest and asset requests.
                 with mock.patch.object(mirror, "MIRROR", base + "/updates"):
                     if mode == "broken":
                         with self.assertRaisesRegex(ValueError, "Range request returned 200"):
@@ -536,15 +548,17 @@ else:
             for entry in manifest["platforms"].values():
                 entry["url"] = entry["url"].replace("https://docketseo.app", base)
             (published / "updater.json").write_text(json.dumps(manifest))
-            # The throwaway script uses the loopback host as its mirror origin.
-            path = self.root / "scripts/stage_updates_mirror.py"
-            path.write_text(path.read_text().replace('MIRROR = "https://docketseo.app/updates"',
-                                                    f'MIRROR = "{base}/updates"'))
-            result = self.script("verify_updates_mirror", "--live", "--manifest-url", base + "/updater.json", "--wait", "0")
-            self.assertIn("Range not supported", result.stdout)
-            self.assertEqual(len([value for _, value in handler.requests if value]), 3)
-            (published / f"updates/1.3.100/{self.prefix}.app.tar.gz").unlink()
-            self.script("verify_updates_mirror", "--live", "--manifest-url", base + "/updater.json", "--wait", "0", ok=False)
+            argv = ['verify_updates_mirror.py', '--live', '--manifest-url', base + '/updater.json', '--wait', '0']
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with mock.patch.multiple(mirror, ROOT=self.root, CACHE=self.cache, MIRROR=base + '/updates'), \
+                    mock.patch.object(mirror.publish_plan, '__defaults__', (self.cache,)), \
+                    mock.patch.object(sys, 'argv', argv), redirect_stdout(stdout), redirect_stderr(stderr):
+                self.assertEqual(verify.main(), 0, stderr.getvalue())
+                self.assertIn('Range not supported', stdout.getvalue())
+                self.assertEqual(len([value for _, value in handler.requests if value]), 3)
+                (published / f"updates/1.3.100/{self.prefix}.app.tar.gz").unlink()
+                self.assertEqual(verify.main(), 1)
+                self.assertIn('404', stderr.getvalue())
 
 
 class NewNameMirrorTests(MirrorTests):

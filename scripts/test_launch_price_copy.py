@@ -2,7 +2,7 @@
 """Offline launch-copy gate. Generated files and worker build output stay in scratch."""
 from __future__ import annotations
 
-import html
+from datetime import datetime, timedelta
 import json
 import os
 from pathlib import Path
@@ -16,8 +16,8 @@ from unittest.mock import patch
 import render as R
 from test_measured_answers import Visible
 from build import APP_LIST_PRICE_CENTS
-from test_rename_brand import Page, build, json_values
-from verify_structured_data_matches_page import visible, blocks as schema_blocks
+from test_rename_brand import Page, json_values
+from verify_structured_data_matches_page import blocks as schema_blocks, visible
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "31f4693d7f73a39d7dc155f5d544ef62bb486132"
@@ -58,9 +58,10 @@ def scratch(destination):
     for directory in ("scripts", "data", "site", "docs"):
         shutil.copytree(ROOT / directory, destination / directory,
                         ignore=shutil.ignore_patterns("__pycache__", "*.env"))
-    target = destination / "workers/ai-crawler-check/src"
-    target.mkdir(parents=True)
-    shutil.copy2(ROOT / "workers/ai-crawler-check/src/page.js", target / "page.js")
+    worker = Path("workers/ai-crawler-check")
+    shutil.copytree(ROOT / worker / "src", destination / worker / "src",
+                    ignore=shutil.ignore_patterns(".env*", "*.env"))
+    shutil.copy2(ROOT / worker / "package.json", destination / worker / "package.json")
 
 
 def baseline(path):
@@ -81,101 +82,99 @@ def current_copy(raw, path):
     return " ".join(" ".join(page.words).split()), page.json_ld
 
 
-def check_site(site):
-    launch = R.founding_price_sentence()
+def check_site(site, model, opened):
+    price = model['price_sentence']()
+    bundle = R._bundle()
+    regular_bundle = R._usd(bundle['standard_price'])
+    end = model['FOUNDING_END_DAY_US']
+    bundle_text = (f"{R._usd(bundle['founding_price'])} once through {end}. Then {regular_bundle}."
+                   if opened else f"{regular_bundle} once.")
     for route in ("pricing", "download"):
-        # Read inline links as browser text, with no added space before punctuation.
-        raw = (site / route / "index.html").read_text()
-        text = Visible(raw).text().lower()
-        assert "$34.99 once through december 2. then $79." in text, route
-        assert "bought apart" not in text, route
-        assert "$46.97" not in text and "$107" not in text, route
+        text = Visible((site / route / 'index.html').read_text()).text()
+        assert bundle_text in text, (route, bundle_text)
+        assert "bought apart" not in text and "$107" not in text, route
         assert not stale_list_price(text), route
     thanks = visible((site / "thank-you/index.html").read_text())
-    assert "$9.99 through december 2, then $29" in thanks
-    assert "$16.99 through december 2, then $39" in thanks
-
-    help_line = " ".join(html.unescape(re.sub(r"<[^>]+>", "", R.CHECKOUT_HELP)).split())
-    assert help_line == "The Buy button applies the sale for you; there is no code to type.", help_line
-    assert "$59" not in help_line
+    for app in ('Crisp', 'Outlier'):
+        regular = R._usd(bundle['list_prices'][app])
+        expected = (f"{R._usd(bundle['sale_prices'][app])} through {end}, then {regular}"
+                    if opened else f"{regular} once")
+        assert expected.lower() in thanks, (app, expected)
+    help_line = Visible(model['CHECKOUT_HELP']).text()
+    assert bool(help_line) == opened
+    if opened:
+        assert 'no code to type' in help_line
     price_pages = heroes = fallback_count = 0
-    for path in sorted(site.rglob("*.html")):
+    for path in sorted(site.rglob('*.html')):
         raw = path.read_text()
         text, blocks = current_copy(raw, path)
-        assert not re.search(r"\bMatt\b", raw), path
+        assert not re.search(r'\bMatt\b', raw), path
         if 'class="byline"' in raw:
-            assert "By Matthew Kerr" in text, path
+            assert 'By Matthew Kerr' in text, path
         for block in blocks:
-            if "author" in block:
-                assert block["author"]["name"] == "Matthew Kerr", path
-        for tag, attrs in Page(raw).tags:
-            if "data-founding" in attrs:
-                assert "data-ref" not in attrs, path  # 20 Nov 2026: the bar ignores data-ref; no page carries the old reference price
-                assert attrs["data-was"] == R.LATER_STR, path
-                assert attrs["data-now"] == R.FOUNDING_NOW, path
-                assert "data-pay4" not in attrs, path
-        fallback_count += text.count(help_line)
-        assert not stale_list_price(text), path
-        assert not stale_promo(text), path
-        assert not PAY4.search(text), (path, PAY4.search(text))
-        for block in blocks:
-            for value in json_values(block):
-                assert not stale_list_price(value), (path, value)
-                assert not stale_promo(value), (path, value)
-                assert not PAY4.search(value), (path, value)
-        # The thank-you page sells the sisters, whose exact prices are checked
-        # above. Outlier's later price now matches Check Engine's.
-        price_text = text
-        if path.relative_to(site).as_posix() == "thank-you/index.html":
-            for app in ("Crisp", "Outlier"):
-                price_text = price_text.replace(R.app_price(app), "")
-        if R.FOUNDING_NOW in price_text or R.LATER_STR in price_text:
-            assert launch in text, (path, "price without full launch sentence")
-            app = next((item for item in schema_blocks(raw)
-                        if item.get("@type") == "SoftwareApplication"), None)
-            assert app and app.get("offers"), (path, "price without SoftwareApplication offers")
-            paid = [offer for offer in app["offers"] if offer["price"] != "0"]
-            # The sale Offer, then the list price from the day after the sale (DEC-3 sweep row 53).
-            assert [(offer["price"], offer.get("priceValidUntil"), offer.get("validFrom"))
-                    for offer in paid] == [(R.FOUNDING_NOW.lstrip("$"), "2026-12-02", None),
-                                           (f"{R.PRICE:.2f}", None, "2026-12-03")], (path, paid)
+            if 'author' in block:
+                assert block['author']['name'] == 'Matthew Kerr', path
+        for _, attrs in Page(raw).tags:
+            if 'data-founding' in attrs:
+                assert opened and 'data-ref' not in attrs and 'data-pay4' not in attrs, path
+                assert attrs['data-was'] == R.LATER_STR and attrs['data-now'] == R.FOUNDING_NOW, path
+        if help_line:
+            fallback_count += text.count(help_line)
+        for value in (text, *(value for block in blocks for value in json_values(block))):
+            assert not stale_promo(value.replace(price, '') if opened else value), (path, value)
+            assert not PAY4.search(value), (path, value)
+        app = next((block for block in schema_blocks(raw) if block.get('@type') == 'SoftwareApplication' and 'offers' in block), None)
+        if app:
+            paid = [offer for offer in app['offers'] if offer['price'] != '0']
+            assert paid == model['_price_offers'](False), (path, paid)
             price_pages += 1
         for hero in re.findall(r'<p class="price-line"[^>]*>(.*?)</p>', raw, re.S):
-            assert visible(hero) == launch.lower(), (path, hero)
+            assert visible(hero) == price.lower(), (path, hero)
             heroes += 1
-    assert heroes > 100, heroes
-    assert price_pages > 400, price_pages
-    llms = " ".join(re.sub(r"(?m)^> ?", "", (site / "llms.txt").read_text()).split())
-    assert "written by Matthew Kerr" in llms
-    assert not re.search(r"\bMatt\b", llms)
-    assert launch in llms
-    assert help_line in llms
-    assert not stale_list_price(llms)
-    assert not stale_promo(llms)
+    assert heroes > 100 and price_pages > 400, (heroes, price_pages)
+    llms = ' '.join(re.sub(r'(?m)^> ?', '', (site / 'llms.txt').read_text()).split())
+    assert 'written by Matthew Kerr' in llms and not re.search(r'\bMatt\b', llms)
+    assert price in llms
+    assert not stale_promo(llms.replace(price, '') if opened else llms)
     assert not PAY4.search(llms)
-    fallback_count += llms.count(help_line)
-    offer = json.loads((site / "offer.json").read_text())
-    before = json.loads(baseline("site/offer.json"))
-    expected = dict(before, instalments=None, checkout_price_cents=R.PRICE * 100,
-                    later_from="2026-12-03",
-                    after_launch=dict(before["after_launch"], **{"from": R.FOUNDING_AFTER_DAY,
-                        "description": f"From {R.FOUNDING_AFTER_DAY}: {R.LATER_STR}."}),
-                    founding=dict(before["founding"], price_cents=1999,
-                        label=f"{R.SALE_NAME}, through {R.FOUNDING_END_DAY_US}", ends_at=R.FOUNDING_ENDS_AT))
-    assert offer == expected, offer
-    assert offer["price_cents"] == APP_LIST_PRICE_CENTS == 5900
-    assert offer["checkout_price_cents"] == 3900
-    assert offer["instalments"] is None
-    assert offer["founding"]["price_cents"] == R.PRICE * 100 - R.FOUNDING_OFF_CENTS == 1999
-    assert offer["founding"]["instalment_cents"] is None
-    assert offer["later_price_cents"] == R.LATER_PRICE * 100
-    assert offer["later_from"] == "2026-12-03"
-    for key, value in offer.items():
-        for text in json_values(value):
-            assert not stale_list_price(text), (key, text)
-            assert not stale_promo(text.replace(offer["founding"]["label"], "")), (key, text)
-            assert not PAY4.search(text), (key, text)
+    if opened:
+        assert help_line in llms
+        fallback_count += llms.count(help_line)
+    offer = json.loads((site / 'offer.json').read_text())
+    assert offer == {
+        'schema': 1, 'price_cents': APP_LIST_PRICE_CENTS,
+        'checkout_price_cents': R.PRICE * 100, 'currency': 'USD',
+        'later_price_cents': R.LATER_PRICE * 100, 'later_from': R.FOUNDING_ENDS_AT[:10],
+        'instalments': None, 'refund_days': R.REFUND_DAYS, 'checkout_url': R.CHECKOUT,
+        'buy_url': R.HUB + '/buy/docket',
+        'sample_report_url': R.APP_SAMPLE_REPORT_URL if R.HAS_SAMPLE else None,
+        'founding': {'price_cents': R.PRICE * 100 - R.FOUNDING_OFF_CENTS,
+                     'instalment_cents': None, 'code': R.FOUNDING_CODE,
+                     'label': f'{R.SALE_NAME}, through {end}', 'ends_at': R.FOUNDING_ENDS_AT} if opened else None,
+        'after_launch': {'price_cents': R.LATER_PRICE * 100, 'from': R.FOUNDING_AFTER_DAY,
+                         'description': f'From {R.FOUNDING_AFTER_DAY}: {R.LATER_STR}.'} if opened else None,
+    }, offer
     return price_pages, heroes, fallback_count
+
+
+CLOCK_BUILD = """
+import datetime, runpy, sys
+from unittest.mock import patch
+instant = datetime.datetime.fromisoformat(sys.argv[1])
+class Clock(datetime.datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return instant.astimezone(tz) if tz is not None else instant.replace(tzinfo=None)
+sys.path.insert(0, 'scripts')
+with patch('datetime.datetime', Clock):
+    runpy.run_path('scripts/build.py', run_name='__main__')
+"""
+
+
+def build_at(destination, moment, env):
+    result = subprocess.run([sys.executable, '-c', CLOCK_BUILD, moment.isoformat()],
+                            cwd=destination, env=env, capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
 
 
 def check_comparisons(site):
@@ -210,17 +209,12 @@ def check_comparisons(site):
 
 
 def main():
-    assert R.PRICE == 39
-    assert R.LATER_PRICE == 39
-    assert R.FOUNDING_OFF_CENTS == 1901
-    assert R.FOUNDING_NOW == "$19.99"
-    assert R.FOUNDING_NOW == f"${R.PRICE - R.FOUNDING_OFF_CENTS / 100:.2f}"
-    assert R.PRICE_TODAY == 19.99
+    assert R.LATER_PRICE == R.PRICE
+    assert R.FOUNDING_NOW == f"${(R.PRICE * 100 - R.FOUNDING_OFF_CENTS) / 100:.2f}"
     assert not R.BNPL_FOUNDING_OK
-    for name in ("PAY4", "PAY4_BUY", "PAY4_FOUNDING", "BNPL_NOTE", "BNPL_NOTE_HTML"):
-        assert getattr(R, name) == "", name
-    assert "data-pay4" not in R.FOUNDING_MOUNT
-    assert R.founding_price_sentence() == "Black Friday sale: $19.99 once through December 2. Then $39."
+    for name in ('PAY4', 'PAY4_BUY', 'PAY4_FOUNDING', 'BNPL_NOTE', 'BNPL_NOTE_HTML'):
+        assert getattr(R, name) == '', name
+    assert 'data-pay4' not in R.FOUNDING_MOUNT
     # 20 Nov 2026 (Matthew, 13:04:44Z: no page says "November price"): the history keeps the $29.50 fact as "the earlier $29.50 price".
     expected_history = baseline("data/corrections.json").replace(b"launch-price", b"offer").replace(
         b"launch price", b"November price").replace(b"the $29.50 November price", b"the earlier $29.50 price").replace(
@@ -240,32 +234,33 @@ def main():
         expected_history = expected_history.replace(old, new)
     assert (ROOT / "data/corrections.json").read_bytes() == expected_history
     assert (ROOT / "scripts/articles/corrections.py").read_bytes() == baseline("scripts/articles/corrections.py")
-    with tempfile.TemporaryDirectory(prefix="test-launch-price-") as temporary:
+    expiry = datetime.fromisoformat(R.FOUNDING_ENDS_AT.replace('Z', '+00:00'))
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', SITE_BRAND='checkengine', TZ='UTC',
+               DOCKET_SKIP_BRAND_ASSETS='1')
+    env.pop('DOCKET_DEPLOY', None)
+    with tempfile.TemporaryDirectory(prefix='test-launch-price-') as temporary:
         destination = Path(temporary)
         scratch(destination)
-        build(destination, "checkengine")
-        counts = check_site(destination / "site")
-        check_comparisons(destination / "site")
-        env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", SITE_BRAND="checkengine", TZ="UTC")
+        for opened, moment in ((True, expiry - timedelta(seconds=1)), (False, expiry)):
+            build_at(destination, moment, env)
+            assert R.founding_open(moment) == opened
+            with patch.object(R, 'FOUNDING_OPEN', opened), patch.object(
+                    R, 'PRICE_TODAY', R.PRICE - R.FOUNDING_OFF_CENTS / 100 if opened else R.PRICE):
+                model = dict(vars(R), CHECKOUT_HELP=(
+                    'The Buy button applies the sale for you; there is no code to type.' if opened else ''))
+                counts = check_site(destination / 'site', model, opened)
+            print(f'PASS {counts[0]} priced pages, {counts[1]} price blocks, {counts[2]} checkout help lines, sale open={opened}')
+        check_comparisons(destination / 'site')
         for script, args in (
-            ("verify_price_claims.py", []),
-            ("verify_founding_offer.py", ["--offline"]),
-            ("verify_structured_data_matches_page.py", []),
-            ("verify_numbers.py", []),
-            ("test_sitewide_copy.py", []),
-            ("test_live_site_fixes.py", []),
-            ("lint.py", ["site"]),
+            ('verify_price_claims.py', []), ('verify_founding_offer.py', ['--offline']),
+            ('verify_structured_data_matches_page.py', []), ('verify_numbers.py', []),
+            ('test_sitewide_copy.py', []), ('test_live_site_fixes.py', []), ('lint.py', ['site']),
         ):
-            result = subprocess.run([sys.executable, "scripts/" + script, *args], cwd=destination,
+            result = subprocess.run([sys.executable, 'scripts/' + script, *args], cwd=destination,
                                     env=env, capture_output=True, text=True)
-            assert result.returncode == 0, script + "\n" + result.stdout + result.stderr
-            print(f"PASS python3 scripts/{script}" + (" " + " ".join(args) if args else ""))
-    print(f"PASS {counts[0]} priced pages, {counts[1]} hero price blocks, {counts[2]} checkout-help copies of {R.PRICE_STR}")
-    print("PASS offer.json price_cents=5900, checkout_price_cents=3900, instalments=null; all other fields match the app contract")
-    print("PASS historical facts preserved with November-price wording; current offers have no instalment claims")
-    print("PASS PRICE=39, LATER_PRICE=39, FOUNDING_OFF_CENTS=1901, FOUNDING_NOW=$19.99; comparisons use LATER_PRICE")
-    print("SKIP brand image rendering: DOCKET_SKIP_BRAND_ASSETS=1 TZ=UTC")
-    print("OK")
+            assert result.returncode == 0, script + '\n' + result.stdout + result.stderr
+            print(f'PASS python3 scripts/{script}' + (' ' + ' '.join(args) if args else ''))
+    print('PASS sale cutoff, consistent sale and list prices, app offers and no expired instalment claims')
 
 
 if __name__ == "__main__":

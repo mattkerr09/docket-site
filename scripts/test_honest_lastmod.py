@@ -196,24 +196,24 @@ class WholeSiteTests(unittest.TestCase):
     def test_shared_renderer_changes_leave_all_sitemap_dates_alone(self):
         # Exercise the actual renderer and all pages, including helper text in
         # title/description/FAQ, rather than only synthetic HTML substitutions.
-        from test_launch_price_copy import scratch
+        from test_launch_price_copy import build_at, scratch
+        from render import FOUNDING_ENDS_AT
         with tempfile.TemporaryDirectory(prefix="test-honest-lastmod-") as temporary:
             root = Path(temporary)
             scratch(root)
             env = dict(os.environ, DOCKET_SKIP_BRAND_ASSETS="1", SITE_BRAND="checkengine")
             env.pop("DOCKET_DEPLOY", None)
 
+            expiry = datetime.datetime.fromisoformat(FOUNDING_ENDS_AT.replace('Z', '+00:00'))
             def rebuild():
-                result = subprocess.run([sys.executable, "scripts/build.py"], cwd=root,
-                                        env=env, capture_output=True, text=True)
-                self.assertEqual(result.returncode, 0, result.stderr[-4000:])
-                return json.loads((root / "data/page-lastmod-checkengine.json").read_text())
+                build_at(root, expiry - datetime.timedelta(seconds=1), env)
+                return json.loads((root / 'data/page-lastmod-checkengine.json').read_text())
 
-            seeded = json.loads((root / "data/page-lastmod-checkengine.json").read_text())
             before = rebuild()
-            self.assertEqual({k: (v['hash'], v['date']) for k, v in seeded.items()},
-                             {k: (v['hash'], v['date']) for k, v in before.items()})
-            self.assertFalse(any(v['changed_in_build'] for v in before.values()))
+            repeat = rebuild()
+            self.assertEqual({k: (v['hash'], v['date']) for k, v in before.items()},
+                             {k: (v['hash'], v['date']) for k, v in repeat.items()})
+            self.assertFalse(any(v['changed_in_build'] for v in repeat.values()))
             renderer = root / "scripts/render.py"
             original = renderer.read_text()
             variants = (

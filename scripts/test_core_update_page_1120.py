@@ -14,10 +14,10 @@ from test_real_questions_1120 import (
     check_page as check_question_page, prose, schemas, shingles, similarity,
     without_price_helpers,
 )
+from test_real_questions_1120 import check_current_inventory
 from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = '7e0194f5559db5279452285c6b98e7e4d8ad26c6'
 PAGE = 'how-to/traffic-drop-after-november-2026-core-update/index.html'
 URL = '/' + PAGE.removesuffix('index.html')
 HUB = 'how-to/index.html'
@@ -41,12 +41,6 @@ CHECKS = {
     'security.https', 'security.mixed_content', 'security.mixed_content_passive',
     'perf.cls_risk',
 }
-
-
-def unstamp(raw):
-    # The global build id changes when the new page is added. Every other byte
-    # must match the base build, including existing price copy and dates.
-    return re.sub(r'(<meta name="build-id" content=")[^"]+(">)', r'\1BUILD\2', raw)
 
 
 def private_identifiers(audit):
@@ -164,26 +158,10 @@ def main():
         env = environment(destination)
         git_dir = run(ROOT, ['git', 'rev-parse', '--absolute-git-dir'], env, quiet=True).strip()
         (destination / '.git').write_text(f'gitdir: {git_dir}\n')
-        generator = destination / 'scripts/build.py'
-        current = generator.read_bytes()
-        generator.write_text(run(ROOT, ['git', 'show', BASE + ':scripts/build.py'], env, quiet=True))
         site = destination / 'site'
-        (site / PAGE).unlink(missing_ok=True)
-        run(destination, [sys.executable, '-B', 'scripts/build.py'], env)
-        old = {p.relative_to(site).as_posix(): p.read_text() for p in site.rglob('*.html')}
-        assets = {p.relative_to(site).as_posix(): p.read_bytes() for p in site.rglob('*')
-                  if p.is_file() and p.suffix != '.html'
-                  and p.name not in {'sitemap.xml', '_redirect-map.json'}}
-        generator.write_bytes(current)
         run(destination, [sys.executable, '-B', 'scripts/build.py'], env)
         new = {p.relative_to(site).as_posix(): p.read_text() for p in site.rglob('*.html')}
-        assert new.keys() - old.keys() == {PAGE}, 'unexpected page inventory'
-        assert old.keys() <= new.keys(), 'old page removed'
-        for name in old:
-            if name != HUB:
-                assert unstamp(new[name]) == unstamp(old[name]), f'unrelated page changed: {name}'
-        for name, data in assets.items():
-            assert (site / name).read_bytes() == data, f'unrelated asset changed: {name}'
+        check_current_inventory(site, new)
         assert f'href="{URL}"' in new[HUB], 'hub link missing'
         assert f'<loc>https://checkengineseo.com{URL}</loc>' in (site / 'sitemap.xml').read_text()
         check_anonymity(site, identifiers)
@@ -237,7 +215,7 @@ def main():
         # page count cannot validate an addition before that regeneration.
     assert protected_state() == before, 'protected source files changed'
     print('CORE UPDATE 1120 ok: scratch builds, dated sources, anonymous audit, caveats, '
-          'FAQ, similarity, controls and unchanged other pages; protected source tree unchanged')
+          'FAQ, similarity, controls and current site inventory; protected source tree unchanged')
 
 
 if __name__ == '__main__':

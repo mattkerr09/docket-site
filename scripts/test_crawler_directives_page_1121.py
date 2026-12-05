@@ -50,6 +50,7 @@ def check_page(raw):
     assert headings[:4] == HEADINGS, 'content heading missing or out of order'
     first = body.split('</h1>', 1)[1].split('<h2>', 1)[0]
     first = re.sub(r'<p class="byline">.*?</p>', '', first, flags=re.S)
+    first = re.sub(r'<aside class="callout compact answer-box">.*?</aside>', '', first, flags=re.S)
     answer = Visible(first).text()
     assert 0 < len(answer.split()) <= 60, 'answer word count'
     assert re.fullmatch(r'\s*<p class="lede">.*?</p>\s*', first, re.S), 'answer placement'

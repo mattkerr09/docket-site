@@ -8,15 +8,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import types
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlencode, urlsplit
 
+
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent)]
+sys.path[:0] = [str(HERE.parent), str(HERE)]
+import brand
 import facts as F
 import comparisons
 import hero_check
@@ -25,7 +26,6 @@ import render
 import tool_ai_crawlers as tool
 from crawler_fix import FIX_JS, search_names
 
-BASE = "23cea93a72b107dba1052ade68a3dcd3602e3e0a"
 CAVEAT = ("This reads your robots.txt only. A firewall or CDN can still refuse a crawler that "
           "robots.txt allows, and no robots.txt check can see that.")
 
@@ -124,7 +124,7 @@ class HomeHeroTests(unittest.TestCase):
         self.assertIn("<p>" + privacy + "</p>", self.tool)
         self.assertLess(self.fragment.index("</form>"), self.fragment.index(privacy))
         self.assertNotRegex(self.fragment, r"\$\d")
-        self.assertIn(render.buy_block("home-hero", try_app="home-try-free"), home.body())
+        self.assertIn(home.hero_card("home-hero", try_app="home-try-free"), home.body())
         self.assertIn(normal(render.price_sentence()), normal(self.page))
         self.assertIn(f'{F.index_citation_pct()}% of the {F.index_n()} major sites', normal(self.page))
 
@@ -176,42 +176,44 @@ class HomeHeroTests(unittest.TestCase):
         self.assertEqual(self.fragment.count("Download the app to run the full audit</a>"), 2 if render.WINDOWS else 1)
 
     def test_rest_of_hero_and_page_metadata_match_base(self):
-        # 22 Nov 2026: the first screen was rebuilt (H1, one-buyer line, checker moved below). What must
-        # not move: the free-version sentence (held until the release that shows every problem's title),
-        # the hero buy block, the sourced agency prices and their dated note, and the page metadata.
-        source = subprocess.run(["git", "show", f"{BASE}:scripts/articles/home.py"],
-                                cwd=HERE, capture_output=True, text=True, check=True).stdout
-        old = types.ModuleType("_base_home_hero")
-        old.__file__ = str(HERE / "home.py")
-        exec(compile(source, old.__file__, "exec"), old.__dict__)
-        after = home.body()
-        hero = after.split("</section>", 1)[0]
-        free = re.search(r'<p class="hero-free-line">.*?</p>', old.body(), re.S)[0]
-        self.assertEqual(hero.count(free), 1)
+        hero = home.body().split("</section>", 1)[0]
+        free = re.search(r'<p class="hero-free-line">(.*?)</p>', hero, re.S)
+        self.assertIsNotNone(free)
+        self.assertEqual(hero.count('<p class="hero-free-line">'), 1)
         self.assertEqual(hero.count('<p class="hero-sub">'), 1)
-        self.assertLess(hero.index('<p class="hero-sub">'), hero.index(free))
-        self.assertLess(hero.index(free), hero.index(render.buy_block("home-hero", try_app="home-try-free")))
-        added = ("Agencies average $3,209 a month for SEO "
+        self.assertLess(hero.index('<p class="hero-sub">'), free.start())
+        card = home.hero_card("home-hero", try_app="home-try-free")
+        self.assertLess(hero.index(card), free.start())
+        for wording in ("no account, no key and no time limit", "every problem by name",
+                        "The worst one comes in full", "Buying opens the fix for every other problem"):
+            self.assertIn(wording, normal(free[1]))
+        added = (f"Agencies average {comparisons.AGENCY_SEO_MONTHLY} a month for SEO "
                  f'({comparisons.source_link("Ahrefs", "https://ahrefs.com/blog/seo-pricing/")}) '
-                 "and one audit is quoted at $500 to $5,000 "
-                 f'({comparisons.source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")}). '
-                 f"Check Engine is {render.PRICE_COMPACT}.")
+                 f"and one audit is quoted at {comparisons.SEO_AUDIT_RANGE} "
+                 f'({comparisons.source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")}).')
         self.assertIn(normal(added), normal(hero))
         note = comparisons._verified_note("audit-agency-prices-home", closing="Prices vary with the work and the site.")
         self.assertEqual(hero.count(note), 1)
         self.assertIn('<figure class="hero-free">', hero)
-        self.assertNotIn("hero-check", hero)
-        # The shared buy block's rival range ($129&ndash;$449) is render.py's, not this job's copy.
-        mine = hero.replace(render.buy_block("home-hero", try_app="home-try-free"), "")
-        mine = mine.split('<figure class="hero-free">', 1)[0].split("{product_hunt_strip()}", 1)[-1]
-        self.assertNotRegex(normal(mine.split("<!-- ================= HERO ================= -->", 1)[1]), "[\u2013\u2014]")
-        with patch.object(old, "render", side_effect=lambda **kwargs: kwargs), \
-                patch.object(home, "render", side_effect=lambda **kwargs: kwargs):
-            before_args, after_args = old.build(), home.build()
-        # The closer changed after BASE in reviewed jobs (the full author name); this job leaves it alone.
-        self.assertIn(render.buy_block("home-closer"), after_args["closer"])
-        for key in ("title", "desc", "h1", "faq", "modified"):
-            self.assertEqual(before_args[key], after_args[key])
+        self.assertNotIn('<form class="hero-check"', hero)
+        self.assertNotRegex(normal(hero.split('<figure class="hero-free">', 1)[0].replace(card, '')), "[\u2013\u2014]")
+        tags = Markup(self.page).tags
+        titles = re.findall(r"<title>(.*?)</title>", self.page)
+        self.assertEqual(len(titles), 1)
+        self.assertTrue(0 < len(titles[0]) <= 60)
+        self.assertIn("SEO", titles[0])
+        desc = next(attrs["content"] for tag, attrs in tags if tag == "meta" and attrs.get("name") == "description")
+        self.assertIn(render.PRICE_COMPACT, desc)
+        self.assertIn("SEO audits for Mac and Windows", desc)
+        self.assertIn(("link", {"rel": "canonical", "href": render.BASE + "/"}), tags)
+        from verify_structured_data_matches_page import blocks as schema_blocks
+
+        blocks = list(schema_blocks(self.page))
+        faq = next(block for block in blocks if block.get("@type") == "FAQPage")
+        self.assertEqual([item["name"] for item in faq["mainEntity"]], [brand.text(q) for q, _ in home.FAQ])
+        schema = next(block for block in blocks if block.get("@type") == "WebPage")
+        self.assertGreaterEqual(schema["dateModified"], "2026-11-24")
+        self.assertIn(render.checkout_url("home-closer"), self.page)
 
     @unittest.skipUnless(shutil.which("node"), "node was not found on PATH; skipping browser JavaScript cases")
     def test_browser_states_events_and_retries(self):

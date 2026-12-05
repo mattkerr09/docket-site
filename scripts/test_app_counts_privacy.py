@@ -37,14 +37,14 @@ def check_built(destination):
     raw = (site / "legal/privacy/index.html").read_text()
     section = re.search(r"<h[23]>What the app tells us, anonymously</h[23]>(.*?)(?=<h2>)", raw, re.S)
     assert section, "Privacy page is missing the app counts section"
-    text = words(section[1])
+    text = words(section[1]).replace("licence key", "license key")
     for phrase in (
         "the first time the app is opened", "the first time an audit finishes",
         "the first time the free version reaches its limit", "shows the Buy panel",
         "app version", "Mac, Windows or Linux", "once per copy and per event",
         "DOCKET_NO_COUNTS=1", "empty file named no-counts", ".docket folder in your home folder",
         "source builds", "offline mode", "Keep it private: only contact this site", "before there is a chance to choose", "internet address", "daily tally", "never who",
-        "web address", "results or reports", "licence key", "ID or name", "anything from your files",
+        "web address", "results or reports", "license key", "ID or name", "anything from your files",
         "mcp.docketseo.app/app-event", "no cookie", "no body",
     ):
         assert phrase in text, f"Privacy page is missing: {phrase}"
@@ -80,6 +80,8 @@ def main():
             for directory in ("scripts", "data", "site", "workers/ai-crawler-check/src"):
                 shutil.copytree(ROOT / directory, destination / directory,
                                 ignore=shutil.ignore_patterns("__pycache__", ".env*", "*.env", "node_modules"))
+            worker = Path("workers/ai-crawler-check/package.json")
+            shutil.copy2(ROOT / worker, destination / worker)
             # This helper sets DOCKET_SKIP_BRAND_ASSETS=1 and TZ=UTC and clears DOCKET_DEPLOY.
             build(destination, mode)
             check_built(destination)

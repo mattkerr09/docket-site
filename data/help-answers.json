@@ -17,7 +17,7 @@
     "answer": "{PRICE_WORDS} There is no subscription, no crawl credits and no per-seat pricing.",
     "source": {
       "source_path": "/download/",
-      "claim": ["{PRICE_CLAIM}", "No subscription, no crawl credits, no per-seat pricing."]
+      "claim": ["{PRICE_WORDS}", "No subscription, no crawl credits, no per-seat pricing."]
     }
   },
   {

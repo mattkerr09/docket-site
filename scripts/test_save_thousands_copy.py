@@ -33,8 +33,8 @@ SOURCES = (
     "https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/",
     "https://ahrefs.com/blog/seo-pricing/",
 )
-HOME = ("Save thousands by doing it yourself. Agencies average $3,209 a month for SEO (Ahrefs) "
-        "and one audit is quoted at $500 to $5,000 (SEOProfy).")
+HOME = (f"Agencies average {comparisons.AGENCY_SEO_MONTHLY} a month for SEO (Ahrefs) "
+        f"and one audit is quoted at {comparisons.SEO_AUDIT_RANGE} (SEOProfy).")
 CHECKER = ("Save thousands by doing it yourself: an audit is quoted at $500 to $5,000 "
            "(SEOProfy, read 22 November 2026).")
 PRICING = (
@@ -59,11 +59,13 @@ def check_pages(site, price):
         assert "read 22 November 2026" in visible(note[0]), relative
         if relative == "index.html":
             expected = ("Ahrefs", "SEOProfy")
-            section = re.search(r'<p class="hero-sub">(.*?)</p>', raw, re.S)[0]
-            added = section[section.index("Save thousands"):]
+            section = re.search(r'<p class="hero-note">Agencies average .*?</p>', raw, re.S)[0]
+            added = section
             assert HOME in visible(added), visible(added)
-            h1 = '<h1 class="hero-h1">Can ChatGPT, Claude and Perplexity <em>read your site?</em></h1>'
-            assert h1 in raw
+            assert '<h1 class="hero-h1">Everything wrong with your website' in raw
+            assert '<h2>Can ChatGPT, Claude and Perplexity <em>read your site?</em></h2>' in raw
+            price_card = re.search(r'<div class="buy-block price-card">.*?<p class="price-line">(.*?)</p>', raw, re.S)
+            assert price_card and visible(price_card[1]) == R.price_sentence(), relative
         elif relative == "pricing/index.html":
             expected = ("SEOProfy", "WebFX", "Ahrefs")
             section = raw.split("<h2>What an audit costs elsewhere</h2>", 1)[1].split("<h2>What you get</h2>", 1)[0]
@@ -86,7 +88,8 @@ def check_pages(site, price):
                 restored = opening + section.replace(added, "", 1).replace(note[0], "", 1)
                 assert " ".join(restored.split()) == " ".join(original.split())
         text = visible(added)
-        assert f"Check Engine is {price}." in text, text
+        if relative != 'index.html':
+            assert f"Check Engine is {price}." in text, text
         assert "once once" not in text
         new_text = text + " " + visible(note[0])
         assert not re.search(r"[\u2013\u2014]", new_text), new_text

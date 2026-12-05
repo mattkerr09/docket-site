@@ -54,7 +54,9 @@ class Page(HTMLParser):
             self.in_head = False
 
 
-def test_built_site(listed, merges):
+def test_built_site():
+    listed = noindex_list.paths()
+    merges = check_merges.load()
     assert len(listed) == 140, len(listed)
     digest = hashlib.sha256("\n".join(sorted(listed)).encode("utf-8")).hexdigest()
     assert digest == "630ba91b0f2b1440d0992ab79b8f0aa405503db63cd9c0733fc44890155a3661", digest
@@ -105,15 +107,15 @@ def test_built_site(listed, merges):
             if pattern.endswith("$"):
                 prefix += "$"
             assert not any(re.match(prefix, path) for path in excluded), line
-    return expected
 
 
-def test_empty_list(listed):
+def test_empty_list():
     import ai_crawler_pages as crawlers
     import check_pages as checks
     import facts as F
     import render
 
+    listed = noindex_list.paths()
     crawler_rows = F.ai_crawler_pages()["rows"]
     for group, rows, generator in (
         ("ai-crawlers", crawler_rows, lambda row: crawlers._page(row, crawler_rows)),
@@ -130,7 +132,6 @@ def test_empty_list(listed):
 
 
 if __name__ == "__main__":
-    listed = noindex_list.paths()
-    expected = test_built_site(listed, check_merges.load())
-    test_empty_list(listed)
-    print(f"NOINDEX 2026-12 ok: frozen list, {expected} sitemap URLs, both hubs and rollback verified")
+    test_built_site()
+    test_empty_list()
+    print("NOINDEX 2026-12 ok: exclusion list, sitemap, both hubs and rollback verified")

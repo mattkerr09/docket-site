@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 import re
 import subprocess
 import sys
@@ -13,7 +14,6 @@ import tempfile
 from test_website_checker_page import Page, ROUTE, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = '909dc56cdf5b83c4203b58f75195f42e598bf329'
 ACTIVE = 'DOCKET_COPY_QUICK_CHECK_ACTIVE'
 
 
@@ -351,12 +351,6 @@ def run(destination, command, *, expected=0, payload=None):
 def main():
     if os.environ.get(ACTIVE):
         raise SystemExit('Refusing recursive copy-summary gate invocation')
-    base = subprocess.run(['git', 'show', BASE + ':site/tools/website-checker/index.html'],
-                          cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    old = fixture(base)
-    assert 'website-copy' not in old['ids'], 'base already has the copy button'
-    assert 'Copy this summary' not in base
-    print(f'BASE ok: copy button absent at {BASE}', flush=True)
     anchor = (ROOT / 'data/build-id.txt').read_bytes()
     with tempfile.TemporaryDirectory(prefix='test-copy-quick-check-') as temporary:
         destination = Path(temporary)
@@ -379,15 +373,22 @@ def main():
         assert 'readonly' in ids['website-copy-text']
         assert 'disabled' not in ids['website-copy-text']
         assert '<label for="website-copy-text">Summary to copy</label>' in section
-        # Existing app step, endpoint, fetch policy and analytics stay byte-for-byte intact.
-        next_step = r'<div class="checker-next".*?</div>\s*</div>'
-        assert re.search(next_step, raw, re.S)[0] == re.search(next_step, base, re.S)[0]
-        for pattern in (r"const ENDPOINT = [^;]+;", r"const response = fetch\(.*?\n      \}\);",
-                        r"if \(window.plausible\).*?\n      \}\);"):
-            assert re.search(pattern, current['script'], re.S)[0] == re.search(pattern, old['script'], re.S)[0]
+        next_step = re.search(r'<div class="checker-next".*?</div>\s*</div>', raw, re.S)[0]
+        links = [a for tag, a in Page(next_step).tags if tag == 'a' and 'data-ev-button' in a]
+        assert any(a['data-ev'] == 'Buy' and urlsplit(a['href']).path == '/buy/' for a in links)
+        assert any(a['data-ev'] == 'Download' and urlsplit(a['href']).path == '/dl/' for a in links)
+        for attrs in links:
+            url = urlsplit(attrs['href'])
+            if url.path in {'/buy/', '/dl/'}:
+                assert not url.netloc and parse_qs(url.query)['src'] == [attrs['data-ev-button']]
+            else:
+                assert attrs['data-ev'] == 'Sample report' and url.path.startswith('/assets/'), attrs
+        script = current['script']
+        assert "const ENDPOINT = 'https://site-check.kerrco.workers.dev';" in script
+        assert "credentials: 'omit'" in script
+        assert 'window.plausible(' in script
         page = Page(raw)
-        assert [(t, a) for t, a in page.tags if t == 'script' and 'src' in a] == [
-            (t, a) for t, a in Page(base).tags if t == 'script' and 'src' in a]
+        assert all('copy' not in attrs['src'] for tag, attrs in page.tags if tag == 'script' and 'src' in attrs)
         run(destination, ['node', '-e', NODE_TEST], payload=json.dumps(current))
         # Plant a copy handler that reuses the preceding site's summary.
         mutant = dict(current, staleOnly=True)

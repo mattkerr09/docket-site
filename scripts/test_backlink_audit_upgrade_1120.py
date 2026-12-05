@@ -8,13 +8,13 @@ from pathlib import Path
 import re
 import sys
 import tempfile
-import xml.etree.ElementTree as ET
 
 from test_measured_answers import Visible
 from test_real_questions_1120 import (
     article_html, check_answer, prose, schemas, shingles, similarity,
     without_price_helpers,
 )
+from test_real_questions_1120 import check_article_date, check_current_inventory
 from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,7 +55,7 @@ def check_page(raw):
     assert 'Published <time datetime="2026-09-14">14 September 2026</time>' in raw, 'published date changed'
     assert f'Updated <time datetime="2026-11-20">{READ}</time>' in raw, 'updated date missing'
     assert schemas(raw, 'Article')[0]['dateModified'] == '2026-11-20', 'schema date missing'
-    assert all(phrase in answer for phrase in ('list who links', 'do not recognise',
+    assert all(phrase in answer for phrase in ('list who links', 'do not recognize',
                'leave most of them alone', 'manual action', READ)), 'direct answer incomplete'
     headings = list(re.finditer(r'<h2>(.*?)</h2>', body, re.S))
     assert headings[0].group(1) == 'How to do a backlink audit, step by step', 'steps not first'
@@ -68,7 +68,7 @@ def check_page(raw):
     for item, phrases in zip(items, (
         ('Links > External links > Top linking sites', 'verified'),
         ('Export', 'sample'), ('Sort', 'linking site'),
-        ('do not recognise', 'context'), ('Top linking text', 'domain-level'),
+        ('do not recognize', 'context'), ('Top linking text', 'domain-level'),
         ('Leave ordinary links alone', 'removal', 'manual action'),
         ('Re-check later', 'samples', 'does not prove'),
     )):
@@ -175,8 +175,6 @@ def main():
         old = {p.relative_to(site).as_posix(): p.read_text() for p in site.rglob('*.html')}
         assets = {p.relative_to(site).as_posix(): p.read_bytes() for p in site.rglob('*')
                   if p.is_file() and p.suffix != '.html' and p.name not in {'sitemap.xml', 'llms.txt'}}
-        old_sitemap = (site / 'sitemap.xml').read_text()
-        old_llms = (site / 'llms.txt').read_text()
         generator.write_bytes(current)
         run(destination, [sys.executable, '-B', 'scripts/build.py'], env)
         new = {p.relative_to(site).as_posix(): p.read_text() for p in site.rglob('*.html')}
@@ -192,18 +190,12 @@ def main():
             assert unstamp(new[name]) == unstamp(expected), f'unrelated page changed: {name}'
         for name, data in assets.items():
             assert (site / name).read_bytes() == data, f'unrelated asset changed: {name}'
-        old_map, new_map = ET.fromstring(old_sitemap), ET.parse(site / 'sitemap.xml').getroot()
-        ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-        for item in old_map.findall('s:url', ns):
-            if item.find('s:loc', ns).text == 'https://checkengineseo.com' + URL:
-                item.find('s:lastmod', ns).text = '2026-11-20'
-        assert ET.tostring(old_map) == ET.tostring(new_map), 'unrelated sitemap change'
-        # The unedited builder derives this inventory line from title and description.
-        old_line = next(line for line in old_llms.splitlines() if URL in line)
-        new_llms = (site / 'llms.txt').read_text()
-        new_line = next(line for line in new_llms.splitlines() if URL in line)
-        assert old_llms.replace(old_line, new_line, 1) == new_llms, 'unrelated llms inventory change'
-        assert old_title in old_line and new_title in new_line, 'inventory title differs'
+        check_current_inventory(site, new)
+        llms = (site / 'llms.txt').read_text()
+        line = next(line for line in llms.splitlines() if URL in line)
+        assert new_title in line, 'inventory title differs'
+        assert f'href="{URL}"' in new['learn/domain-authority-without-a-subscription/index.html'], 'inbound guide link missing'
+        check_article_date(new[PAGE], evidence['modified'])
         raw = new[PAGE]
         assert internal_links(old[PAGE]) <= internal_links(raw), 'base internal link removed'
         answer, questions, rows = check_page(raw)

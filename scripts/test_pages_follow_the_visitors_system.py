@@ -25,7 +25,7 @@ def host_page():
 
 
 PAGES = (
-    (learn.seo_audit, ("learn-seo-audit", "learn-seo-audit-box", "learn-seo-audit"),
+    (learn.seo_audit, ("learn-seo-audit", "learn-seo-audit-box"),
      "learn-seo-audit-box-intel"),
     (cloudflare_gptbot.cloudflare_gptbot, ("learn-does-cloudflare-block-gptbot",), None),
     (host_page, ("host-vercel",), None),

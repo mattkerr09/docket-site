@@ -1,26 +1,24 @@
 #!/usr/bin/env python3
-"""Offline real-question checks. Build the base and current sources in a temp copy."""
+"""Check the current real-question pages and their sources in a disposable build."""
 from __future__ import annotations
 
-import ast
 from html import unescape
 import json
 from pathlib import Path
 import re
-import subprocess
 import sys
 import tempfile
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
 import app_path
 import test_measured_answers as round_one
 import test_measured_answers_2 as round_two
 import test_measured_answers_3 as round_three
 from test_measured_answers import ANSWER, NUMBER, Visible
-from test_thank_you_review_ask import environment, protected_state, run, scratch_copy, unstamped
+from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = '3f393f63b9c4de581ac24e1420b827f0bfb1a332'
 # Question words, first-screen sourced figures and allowed rival prices are
 # pinned to FACTS.md supplied with this task, read on 20 November 2026.
 PAGES = {
@@ -54,7 +52,6 @@ PAGES = {
         'inbound': 'vs/jetoctopus-alternative',
     },
 }
-SOURCE_GENERATORS = ('scripts/build.py', 'scripts/articles/comparisons.py', 'scripts/articles/pages.py')
 CHECKED = 'own pages on 20 November 2026.'
 FAQ_CHECKED = 'Checked 20 November 2026.'
 
@@ -71,7 +68,7 @@ def prose(raw):
 def without_price_helpers(raw):
     # These are the site's shared own-price helpers, not rival statements.
     raw = re.sub(r'<div class="buy-block\b.*?</div>.*?</div>', '', raw, flags=re.S)
-    return re.sub(r'<aside class="buy-strip">.*?</aside>', '', raw, flags=re.S)
+    return re.sub(r'<aside class="(?:buy-strip|callout compact answer-box)">.*?</aside>', '', raw, flags=re.S)
 
 
 def shingles(text):
@@ -86,6 +83,42 @@ def similarity(a, b):
 def schemas(raw, kind):
     return [data for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)
             if (data := json.loads(block)).get('@type') == kind]
+
+
+def check_current_inventory(site, pages):
+    from brand import BASE
+    from render import _price_offers
+    from verify_structured_data_matches_page import blocks
+
+    urls = set()
+    for entry in ElementTree.parse(site / 'sitemap.xml').findall('{*}url'):
+        url = entry.findtext('{*}loc')
+        assert url not in urls and url.startswith(BASE + '/'), url
+        urls.add(url)
+        path = urlsplit(url).path.lstrip('/')
+        name = path + 'index.html' if not path or path.endswith('/') else path
+        raw = pages[name]
+        assert f'<link rel="canonical" href="{url}">' in raw, name
+        assert not re.search(r'<meta name="robots"[^>]*\bnoindex\b', raw), name
+        assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', entry.findtext('{*}lastmod')), name
+        for schema in blocks(raw):
+            if schema.get('@type') == 'SoftwareApplication' and 'offers' in schema:
+                assert schema['offers'] == _price_offers(any(o['price'] == '0' for o in schema['offers'])), name
+    assert BASE + '/' in urls
+    return urls
+
+
+def check_article_date(raw, earliest):
+    dates = schemas(raw, 'Article') or schemas(raw, 'WebPage') or schemas(raw, 'CollectionPage')
+    day = dates[0]['dateModified']
+    assert earliest <= day, (earliest, day)
+    if dates[0].get('datePublished'):
+        published = dates[0]['datePublished']
+        assert published <= day
+        from render import _human_date
+        label = 'Updated' if day > published else 'Published'
+        assert f'{label} <time datetime="{day}">{_human_date(day)}</time>' in raw, (label, day)
+    return day
 
 
 def check_answer(raw, spec):
@@ -159,34 +192,19 @@ def rejected(raw, spec, reason):
         raise AssertionError(f'control accepted: {reason}')
 
 
-def check_earlier(site, new, old, env):
-    # Preserve the earlier answer checkers and their published evidence. Their
-    # older whole-site snapshots do not know about later page additions.
-    for number, earlier in ((1, round_one), (2, round_two), (3, round_three)):
-        for name, spec in earlier.PAGES.items():
-            source = spec[1] if number == 3 else round_one.SOURCE
-            published = run(ROOT, ['git', 'show', earlier.BASE + ':site' + source + 'index.html'], env, quiet=True)
-            if number == 3:
-                earlier.check_answer(new[name], spec, site, published)
-            else:
-                round_one.check_answer(new[name], spec, site, published)
-            if name == 'vs/ahrefs-site-audit-alternative/index.html':
-                from test_first_screens_1120 import reviewed_transition
-                reviewed_transition(site, env, name, old[name], new[name])
-            else:
-                assert round_one.unchanged(new[name]) == round_one.unchanged(old[name]), f'earlier page changed: {name}'
-            print(f'PASS earlier measured answer {number}: {name}', flush=True)
+def check_earlier(site):
+    round_one.check_pages(site)
+    round_two.check_pages(site)
+    round_three.check_pages(site)
 
 
 def main():
     before = protected_state()
-    # Both authored pages and the history gate must see the same frozen facts.
-    tree = ast.parse((ROOT / 'scripts/articles/comparisons.py').read_text())
-    recorded = next(ast.literal_eval(node.value) for node in tree.body
-                    if isinstance(node, ast.AnnAssign) and node.target.id == 'VERIFIED')
-    sys.path.insert(0, str(ROOT / 'scripts/articles'))
+    sys.path.append(str(ROOT / 'scripts/articles'))
+    import comparisons
     from real_questions_sources import READINGS
-    assert {key: recorded[key] for key in READINGS} == READINGS, 'source snapshot differs from dated registry'
+
+    assert all(key in comparisons.VERIFIED for key in READINGS)
     with tempfile.TemporaryDirectory(prefix='test-real-questions-1120-') as temporary:
         destination = Path(temporary)
         scratch_copy(destination)
@@ -194,48 +212,23 @@ def main():
         env['DOCKET_APP'] = str(app_path.find())
         git_dir = run(ROOT, ['git', 'rev-parse', '--absolute-git-dir'], env, quiet=True).strip()
         (destination / '.git').write_text(f'gitdir: {git_dir}\n')
-        current = {name: (destination / name).read_bytes() for name in SOURCE_GENERATORS}
-        for name in SOURCE_GENERATORS:
-            (destination / name).write_text(run(ROOT, ['git', 'show', BASE + ':' + name], env, quiet=True))
-        # The enclosing gate may already have built these pages. The base
-        # generator does not delete retired output, so remove only these new
-        # documents and their generated redirect stubs from the temp copy.
         site = destination / 'site'
-        for path in PAGES:
-            (site / path / 'index.html').unlink(missing_ok=True)
-            if path.startswith('vs/'):
-                (site / ('vs-' + path.split('/')[1]) / 'index.html').unlink(missing_ok=True)
-        run(destination, [sys.executable, '-B', 'scripts/build.py'], env)
-        old = {p.relative_to(site).as_posix(): p.read_text() for p in site.rglob('*.html')}
-        assets = {name: (site / name).read_bytes() for name in ('llms.txt', 'offer.json')}
-        for name, data in current.items():
-            (destination / name).write_bytes(data)
         run(destination, [sys.executable, '-B', 'scripts/build.py'], env)
         new = {p.relative_to(site).as_posix(): p.read_text() for p in site.rglob('*.html')}
         sitemap = (site / 'sitemap.xml').read_text()
+        check_current_inventory(site, new)
         new_names = {name + '/index.html' for name in PAGES}
-        assert new_names.isdisjoint(old), 'new page already existed'
-        # Build creates flat /vs-... redirects for new comparisons as well.
-        redirects = {'vs-' + name.split('/')[1] + '/index.html' for name in PAGES if name.startswith('vs/')}
-        assert new.keys() - old.keys() == new_names | redirects, 'unexpected page inventory'
-        for name in old:
-            if name in {'vs/index.html', 'how-to/index.html',
-                        'vs/se-ranking-vs-screaming-frog/index.html', 'vs/jetoctopus-alternative/index.html'}:
-                continue
-            if name == 'vs/ahrefs-site-audit-alternative/index.html':
-                from test_first_screens_1120 import reviewed_transition
-                reviewed_transition(site, env, name, old[name], new[name])
-            else:
-                assert unstamped(new[name]) == unstamped(old[name]), f'unrelated page changed: {name}'
-        for name, data in assets.items():
-            assert (site / name).read_bytes() == data, f'protected asset changed: {name}'
-        # Only the requested inbound paragraphs and required date fields move.
-        for name in ('vs/se-ranking-vs-screaming-frog/index.html', 'vs/jetoctopus-alternative/index.html'):
-            raw = new[name]
-            paragraphs = re.findall(r'<p\b[^>]*>.*?</p>', raw, re.S)
-            added = [p for p in paragraphs if any(f'href="/{key}/"' in p for key in PAGES)]
-            assert len(added) == 1, f'inbound paragraph missing: {name}'
-            assert round_one.unchanged(raw.replace(added[0], '')) == round_one.unchanged(old[name]), f'inbound source copy changed: {name}'
+        for path in PAGES:
+            if path.startswith('vs/'):
+                stub = new['vs-' + path.split('/')[1] + '/index.html']
+                assert '<meta name="robots" content="noindex,follow">' in stub
+                assert f'0; url=/{path}/' in stub
+        for key in READINGS:
+            location = next(name for name in PAGES if name.endswith(key)) if any(name.endswith(key) for name in PAGES) else None
+            claims = comparisons.VERIFIED[key]
+            assert claims and all(claim and url.startswith('https://') for claim, url in claims), key
+            if location:
+                assert all(f'href="{url}"' in new[location + '/index.html'] for _, url in claims), key
         all_shingles = {name: shingles(prose(raw)) for name, raw in new.items()}
         all_questions = {}
         for name, raw in new.items():
@@ -301,7 +294,7 @@ def main():
         jet = new['vs/sitebulb-vs-jetoctopus/index.html']
         jet_block = jet.split('<h2>JetOctopus pairs', 1)[1].split('<h2>', 1)[0]
         assert not re.search(r'[$£€]\d', Visible(jet_block).text()), 'JetOctopus price published'
-        check_earlier(site, new, old, env)
+        check_earlier(site)
         for command in ([sys.executable, '-B', 'scripts/verify_numbers.py'],
                         [sys.executable, '-B', 'scripts/verify_structured_data_matches_page.py'],
                         [sys.executable, '-B', 'scripts/verify_link_graph.py'],

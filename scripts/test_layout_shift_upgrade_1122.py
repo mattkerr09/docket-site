@@ -29,7 +29,7 @@ KEPT_HREFS = {
     "/how-to/",
     "/how-to/fix-render-blocking-resources/",
     "/how-to/serve-images-in-modern-formats/",
-    "https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=how-to-fix-layout-shift",
+    "/buy/?src=how-to-fix-layout-shift",
 }
 KEPT_FAQ = [
     "What causes layout shift?",

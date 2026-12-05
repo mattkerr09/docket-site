@@ -550,12 +550,14 @@ class HostPageTests(unittest.TestCase):
                 section = next(n for n in article(doc).all('section')
                                if n.attrs.get('aria-label') == 'Next step')
                 links = list(section.all('a'))
-                self.assertEqual(len(links), 2)
+                self.assertEqual(len(links), 3 if render.WINDOWS else 2)
                 src = 'host-' + page['host']
                 self.assertEqual(links[0].attrs['href'], '/tools/ai-crawler-checker/?src=' + src)
                 # The explicitly requested tracking helper is the sole allowed Kerr service.
                 self.assertEqual(links[1].attrs['href'], render.download_url(src))
                 self.assertEqual(parse_qs(urlsplit(links[1].attrs['href']).query)['src'], [src])
+                if render.WINDOWS:
+                    self.assertEqual(links[2].attrs['href'], render.download_url(src + '-win', to=render.WIN_SETUP))
                 for link in doc.root.all('a'):
                     href = link.attrs.get('href', '')
                     domain = (urlsplit(href).hostname or '').lower()

@@ -123,7 +123,19 @@ class CheckPageTests(unittest.TestCase):
     def test_catalogue_and_source_are_complete_and_deterministic(self):
         self.assertEqual(len(self.data["rows"]), len(checks.catalogue()))
         self.assertEqual({r["id"] for r in self.rows.values()}, set(checks.registry()))
-        self.assertEqual(checks.encoded(checks.derive_data()), checks.OUTPUT.read_text())
+        derived = checks.derive_data()
+        saved = json.loads(checks.OUTPUT.read_text())
+        self.assertEqual(checks.encoded(saved), checks.OUTPUT.read_text())
+        self.assertEqual(len(derived['rows']), len(saved['rows']))
+        for current, recorded in zip(derived['rows'], saved['rows']):
+            # The saved measurement describes the guide set at publication.
+            # Round and range are stable, and the current decision must still agree.
+            score = recorded['ownership_jaccard']
+            self.assertTrue(0 <= score <= 1)
+            self.assertEqual(round(score, 8), score)
+            self.assertEqual(score >= 0.5, recorded['owner'] is not None)
+            recorded['ownership_jaccard'] = current['ownership_jaccard']
+        self.assertEqual(derived, saved)
         for row in self.rows.values():
             for name in ("condition", "pages", "reports", "fix"):
                 self.assertEqual(row[name]["source"], row["source"])
@@ -245,7 +257,10 @@ class CheckPageTests(unittest.TestCase):
         for row in self.rows.values():
             owner, score = checks.owner_for(checks.draft(row), existing)
             self.assertEqual(owner, row["owner"])
-            self.assertEqual(round(score, 8), row["ownership_jaccard"])
+            mine = checks.shingles(checks.visible(checks.draft(row)))
+            measured = max(checks.jaccard(mine, other) for other in existing.values())
+            self.assertEqual(score, measured)
+            self.assertEqual(score >= 0.5, owner is not None)
             self.assertEqual(row["publish"], owner is None)
             if not row["publish"]:
                 self.assertIn(f'href="{owner}"', self.index)

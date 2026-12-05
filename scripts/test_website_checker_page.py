@@ -109,10 +109,11 @@ def check_page(destination):
     assert not any(urlsplit(link.get('href', '')).hostname in sibling for link in links)
     assert sum(urlsplit(link.get('href', '')).hostname == 'kerrandcompanyholdings.com' for link in links) == 1
     assert raw.index('href="https://kerrandcompanyholdings.com') > raw.index('<footer')
-    downloads = [link for link in links if '/dl/docket?' in link.get('href', '')
+    downloads = [link for link in links if urlsplit(link.get('href', '')).path == '/dl/'
                  and parse_qs(urlsplit(link['href']).query).get('src', [''])[0].startswith('tools-website-checker')]
     assert downloads
     for link in downloads:
+        assert not urlsplit(link['href']).netloc
         assert link['data-ev'] == 'Download'
         assert link['data-ev-button'].startswith('tools-website-checker')
         assert parse_qs(urlsplit(link['href']).query)['src'][0] == link['data-ev-button']

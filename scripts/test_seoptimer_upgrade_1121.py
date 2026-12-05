@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 import brand
 from articles import comparisons as C
 from test_measured_answers import Visible
-from test_real_questions_1120 import article_html, prose, schemas, shingles, similarity
+from test_real_questions_1120 import check_article_date, article_html, prose, schemas, shingles, similarity
 from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,8 +87,7 @@ def check_page(raw):
     for name, monthly, _, _ in C._SEOPT_PLANS:
         assert f'{name} at ${monthly} a month' in cost, 'plan price missing'
     assert C.CHECKED_HUMAN['seoptimer'] in cost, 'FAQ read date missing'
-    assert schemas(raw, 'Article')[0]['dateModified'] == MODIFIED, 'schema modified date'
-    assert f'Updated <time datetime="{MODIFIED}">' in raw, 'visible modified date'
+    check_article_date(raw, MODIFIED)
     assert not re.search(r'\b(?:Codex|gate|job|manifest|Article Studio)\b', prose(raw)), 'internal copy'
     assert not re.search(r'\b\d{4}-\d{2}-\d{2}\b|\b\d{2}:\d{2}|\bUTC\b', prose(raw)), 'machine date or time'
     return lede

@@ -33,14 +33,14 @@ KEPT_HREFS = {
     '/tools/website-checker/', '/how-to/json-ld-parser-errors/',
     '/tools/meta-tag-checker/', '/tools/robots-txt-tester/',
     'https://chromewebstore.google.com/detail/docket-seo-check-for-this/pbmopklklnjhoefinjmjhhemjmefcppm?utm_source=docketseo&utm_medium=tools',
-    'https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=tools-jsonld-checker',
+    '/buy/?src=tools-jsonld-checker',
 }
 # Release-independent: download destinations include the current version.
 KEPT_HREF_PREFIXES = [
-    'https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=tools-jsonld-checker-try-free&to=',
-    'https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=tools-jsonld-checker-try-free-intel&to=',
-    'https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=tools-jsonld-checker-mac&to=',
-    'https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=tools-jsonld-checker-win&to=',
+    '/dl/?src=tools-jsonld-checker-try-free&to=',
+    '/dl/?src=tools-jsonld-checker-try-free-intel&to=',
+    '/dl/?src=tools-jsonld-checker-mac&to=',
+    '/dl/?src=tools-jsonld-checker-win&to=',
 ]
 KEPT_FAQ = [
     'How do I test my structured data?',

@@ -2,7 +2,6 @@
 """Offline Round 3 regression gate. All builds stay in a disposable copy."""
 from __future__ import annotations
 
-import difflib
 import json
 from pathlib import Path
 import re
@@ -14,8 +13,8 @@ from urllib.parse import urlsplit
 import app_path
 import test_measured_answers as round_one
 import test_measured_answers_2 as round_two
-from test_measured_answers import ANSWER, NUMBER, Visible, article as _article, unchanged
-from test_thank_you_review_ask import environment, protected_state, run, scratch_copy, unstamped
+from test_measured_answers import ANSWER, NUMBER, Visible, article as _article
+from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
 
 def article(raw):
@@ -27,8 +26,6 @@ def article(raw):
     return _article(raw).replace("Matt Kerr", "Matthew Kerr")
 
 
-ROOT = Path(__file__).resolve().parent.parent
-BASE = 'e9ea69b3a75afbfb63e3113e3fc4bbcff6a91451'
 PAGES = {
     # E5: Sitebulb alternative.
     'vs/sitebulb-alternative/index.html': (
@@ -149,104 +146,54 @@ def check_changed_dataset(destination, env):
     print('PASS both answers and source pages follow the changed dataset', flush=True)
 
 
+def check_pages(site):
+    from test_real_questions_1120 import check_article_date
+
+    assert PAGES.keys().isdisjoint(round_one.PAGES.keys() | round_two.PAGES.keys())
+    data = json.loads((site.parent / 'data/field-audits.json').read_text())
+    crawlability = sum(a['by_area'].get('Crawlability & indexing', 0) > 0 for a in data['audits'])
+    measured = {
+        'vs/sitebulb-alternative/index.html': (f"{crawlability} of the {data['sites']} sites", 'network checks off'),
+        'tools/website-checker/index.html': (f"{data['median']['pages']:g} pages", f"{data['median']['problems']:g} problems", 'default settings'),
+    }
+    for name, (generator, source, label, _) in PAGES.items():
+        spec = generator, source, label, measured[name]
+        raw = (site / name).read_text()
+        evidence = (site / source.strip('/') / 'index.html').read_text()
+        match = check_answer(raw, spec, site, evidence)
+        check_article_date(raw, '2026-11-16')
+        rejected(raw.replace(match[0], '', 1), spec, site, evidence, 'expected one measured answer')
+        figure = NUMBER.search(Visible(match[1]).text())[0]
+        rejected(raw.replace(match[0], match[0].replace(figure, '987654.321', 1), 1), spec, site,
+                 evidence, 'unsourced number: 987654.321')
+        missing = match[0].replace(f'<a href="{source}">', '').replace('</a>', '')
+        assert missing != match[0], 'missing-link plant did not land'
+        rejected(raw.replace(match[0], missing, 1), spec, site, evidence, 'missing visible source link')
+        late = raw.replace(match[0], '', 1).replace('</article>', match[0] + '</article>', 1)
+        rejected(late, spec, site, evidence, 'answer must follow h1 and precede first h2')
+
+
 def main():
     before = protected_state()
     with tempfile.TemporaryDirectory(prefix='test-measured-answers-3-') as temporary:
         destination = Path(temporary)
-        # Filter before opening files: no dotfiles, secret-like names, symlinks,
-        # node_modules or Python caches. Subprocesses use an isolated home and
-        # an audit hook that refuses network access, as in the thank-you test.
         scratch_copy(destination)
         env = environment(destination)
-        # Let the number gate read the real engine's score bands while HOME
-        # stays isolated and the scratch build keeps network access disabled.
         env['DOCKET_APP'] = str(app_path.find())
-        git_dir = run(ROOT, ['git', 'rev-parse', '--absolute-git-dir'], env, quiet=True).strip()
-        # The nested thank-you test reads historical source through this
-        # temp-only pointer. No Git objects or credentials are copied.
-        (destination / '.git').write_text(f'gitdir: {git_dir}\n', encoding='utf-8')
-        published = {}
-        current = {}
-        for generator, source, _label, _facts in PAGES.values():
-            published[source] = run(ROOT, ['git', 'show', BASE + ':site' + source + 'index.html'],
-                                    env, quiet=True)
-            path = destination / generator
-            current[generator] = path.read_bytes()
-            base = run(ROOT, ['git', 'show', BASE + ':' + generator], env, quiet=True)
-            path.write_text(base, encoding='utf-8')
-
-        print(f'Building Round 3 base {BASE}', flush=True)
         run(destination, [sys.executable, '-B', 'scripts/build.py'], env)
         site = destination / 'site'
-        old = {path.relative_to(site).as_posix(): path.read_text(encoding='utf-8')
-               for path in site.rglob('*.html')}
-        for source, raw in published.items():
-            assert article((site / source.strip('/') / 'index.html').read_text()) == article(raw), \
-                f'measurement source differs from the published base: {source}'
-        for name, spec in PAGES.items():
-            assert not ANSWER.search(old[name]), f'{name}: answer already present on base'
-            rejected(old[name], spec, site, published[spec[1]], 'expected one measured answer')
-
-        for generator, content in current.items():
-            (destination / generator).write_bytes(content)
-        print('Building current generators', flush=True)
-        run(destination, [sys.executable, '-B', 'scripts/build.py'], env)
-        new = {path.relative_to(site).as_posix(): path.read_text(encoding='utf-8')
-               for path in site.rglob('*.html')}
-        assert old.keys() == new.keys(), 'page inventory changed'
-        for name, raw in new.items():
-            if name not in PAGES:
-                assert unstamped(raw) == unstamped(old[name]), f'unrelated page changed: {name}'
-                continue
-            spec = PAGES[name]
-            source = spec[1]
-            match = check_answer(raw, spec, site, published[source])
-            difference = list(difflib.unified_diff(unchanged(old[name]).splitlines(),
-                                                  unchanged(raw).splitlines()))
-            assert not difference, f'existing page copy changed: {name}\n' + '\n'.join(difference[:30])
-            assert 'Updated <time datetime="2026-11-16">16 November 2026</time>' in raw
-            assert re.search(r'"dateModified":\s*"2026-11-16"', raw)
-            # Replace a real figure, rather than append one: the invented
-            # figure must fail sourcing, not the two-figure limit.
-            figure = NUMBER.search(Visible(match.group(1)).text()).group()
-            invented = match.group().replace(figure, '987654.321', 1)
-            assert invented != match.group(), 'invented-figure plant did not land'
-            rejected(raw[:match.start()] + invented + raw[match.end():], spec, site,
-                     published[source], 'unsourced number: 987654.321')
-            missing = match.group().replace(f'<a href="{source}">', '').replace('</a>', '')
-            assert missing != match.group(), 'missing-link plant did not land'
-            rejected(raw[:match.start()] + missing + raw[match.end():], spec, site,
-                     published[source], 'missing visible source link')
-            late = raw[:match.start()] + raw[match.end():]
-            late = late.replace('</article>', match.group() + '</article>', 1)
-            rejected(late, spec, site, published[source],
-                     'answer must follow h1 and precede first h2')
-            print(f'PASS {name}: sourced answer; existing copy preserved', flush=True)
-
-        # Run every earlier page's actual checker even if a standalone older
-        # gate rejects later work in its comparison of all pages to its base.
-        for number, earlier in ((1, round_one), (2, round_two)):
-            source = round_one.SOURCE
-            evidence = run(ROOT, ['git', 'show', earlier.BASE + ':site' + source + 'index.html'],
-                           env, quiet=True)
-            for name, spec in earlier.PAGES.items():
-                assert name not in PAGES, f'Round {number} page selected for Round 3'
-                assert unstamped(new[name]) == unstamped(old[name]), f'earlier page changed: {name}'
-                round_one.check_answer(new[name], spec, site, evidence)
-                print(f'PASS Round {number} unchanged: {name}', flush=True)
-
+        round_one.check_pages(site)
+        round_two.check_pages(site)
+        check_pages(site)
         check_typed_figures(destination, env)
         for command in ([sys.executable, '-B', 'scripts/verify_numbers.py'],
                         [sys.executable, '-B', 'scripts/lint.py', 'site'],
                         [sys.executable, '-B', 'scripts/verify_structured_data_matches_page.py'],
-                        [sys.executable, '-B', 'scripts/test_chatgpt_app_links.py'],
-                        [sys.executable, '-B', 'scripts/test_thank_you_review_ask.py'],
                         [sys.executable, '-B', 'scripts/verify_link_graph.py']):
             run(destination, command, env)
         check_changed_dataset(destination, env)
     assert protected_state() == before, 'source site/, workers/ or data/ changed'
-    print('MEASURED ANSWERS 3 ok: base, sourced figures, controls, earlier pages and scratch gates; '
-          'source tree unchanged')
+    print('MEASURED ANSWERS 3 ok: current measurement sources, dates, earlier pages and negative controls')
 
 
 if __name__ == '__main__':

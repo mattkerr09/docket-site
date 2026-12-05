@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 from test_measured_answers import Visible
-from test_real_questions_1120 import article_html, prose, schemas, shingles, similarity, without_price_helpers
+from test_real_questions_1120 import check_article_date, article_html, prose, schemas, shingles, similarity, without_price_helpers
 from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,8 +30,8 @@ KEPT_H2 = [
 CRAWL_H2 = 'What a real crawl caught'
 # Download links are checked by prefix so releases do not break this test.
 KEPT_HREF_PREFIXES = [
-    'https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=how-to-fix-paginated-pages-that-canonicalise-to-page-1-try-free&to=',
-    'https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=how-to-fix-paginated-pages-that-canonicalise-to-page-1-try-free-intel&to=',
+    '/dl/?src=how-to-fix-paginated-pages-that-canonicalise-to-pag-try-free&to=',
+    '/dl/?src=how-to-fix-paginated-pages-that-canonicalise--try-free-intel&to=',
 ]
 KEPT_HREFS = {
     '/',
@@ -41,7 +41,7 @@ KEPT_HREFS = {
     '/tools/robots-txt-tester/',
     'https://example.com/blog/',
     'https://example.com/blog/page/2/',
-    'https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=how-to-fix-paginated-pages-that-canonicalise-to-page-1',
+    '/buy/?src=how-to-fix-paginated-pages-that-canonicalise-to-page-1',
 }
 KEPT_FAQ = [
     'What is canonical pagination?',
@@ -81,6 +81,7 @@ def check_page(raw):
         assert any(h.startswith(prefix) for h in hrefs(body)), f'download link removed: {prefix}'
     first = body.split('</h1>', 1)[1].split('<h2>', 1)[0]
     first = re.sub(r'<p class="byline">.*?</p>', '', first, flags=re.S)
+    first = re.sub(r'<aside class="callout compact answer-box">.*?</aside>', '', first, flags=re.S)
     answer = Visible(first).text()
     assert 0 < len(answer.split()) <= 60, 'answer word count'
     assert 'canonical at itself' in answer and 'different items' in answer, 'direct answer missing'
@@ -121,8 +122,7 @@ def check_page(raw):
                  'items listed only there lose their indexed page',
                  'Check Engine reports it as noindex, not as a pagination error'):
         assert fact in dict(expected)[QUESTION], f'FAQ fact missing: {fact}'
-    assert schemas(raw, 'Article')[0]['dateModified'] == MODIFIED, 'schema modified date'
-    assert f'Updated <time datetime="{MODIFIED}">' in raw, 'visible modified date'
+    check_article_date(raw, MODIFIED)
     assert not re.search(r'\b(?:Codex|gate|job|Article Studio)\b', prose(raw)), 'internal copy'
     return answer
 

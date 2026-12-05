@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 from test_measured_answers import Visible
-from test_real_questions_1120 import article_html, prose, schemas, shingles, similarity, without_price_helpers
+from test_real_questions_1120 import check_article_date, article_html, prose, schemas, shingles, similarity, without_price_helpers
 from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,8 +31,8 @@ KEPT_H2 = [
 CRAWL_H2 = 'What a real crawl caught'
 # Release-independent: the download links carry a version, so they are checked by prefix below.
 KEPT_HREF_PREFIXES = [
-    'https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=how-to-fix-hreflang-return-tags-try-free&to=',
-    'https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=how-to-fix-hreflang-return-tags-try-free-intel&to=',
+    '/dl/?src=how-to-fix-hreflang-return-tags-try-free&to=',
+    '/dl/?src=how-to-fix-hreflang-return-tags-try-free-intel&to=',
 ]
 KEPT_HREFS = {
     '/',
@@ -42,7 +42,7 @@ KEPT_HREFS = {
     'https://example.com/de-de/schuhe',
     'https://example.com/en-gb/shoes',
     'https://example.com/shoes',
-    'https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=how-to-fix-hreflang-return-tags',
+    '/buy/?src=how-to-fix-hreflang-return-tags',
 }
 KEPT_FAQ = [
     'What is an hreflang return tag?',
@@ -80,6 +80,7 @@ def check_page(raw):
         assert any(h.startswith(prefix) for h in hrefs(body)), f'download link removed: {prefix}'
     first = body.split('</h1>', 1)[1].split('<h2>', 1)[0]
     first = re.sub(r'<p class="byline">.*?</p>', '', first, flags=re.S)
+    first = re.sub(r'<aside class="callout compact answer-box">.*?</aside>', '', first, flags=re.S)
     answer = Visible(first).text()
     assert 0 < len(answer.split()) <= 60, 'answer word count'
     assert 'list' in answer.casefold() and 'back' in answer.casefold(), 'direct answer missing'
@@ -114,8 +115,7 @@ def check_page(raw):
     assert all(question in prose(raw) for question in KEPT_FAQ + [QUESTION]), 'FAQ not visible'
     for example in ('query string', 'http instead of https', 'missing trailing slash'):
         assert example in dict(expected)[QUESTION], 'FAQ URL example missing'
-    assert schemas(raw, 'Article')[0]['dateModified'] == MODIFIED, 'schema modified date'
-    assert f'Updated <time datetime="{MODIFIED}">' in raw, 'visible modified date'
+    check_article_date(raw, MODIFIED)
     assert not re.search(r'\b(?:Codex|gate|job|Article Studio)\b', prose(raw)), 'internal copy'
     return answer
 

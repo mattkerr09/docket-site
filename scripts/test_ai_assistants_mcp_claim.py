@@ -40,14 +40,14 @@ def check_page(site):
     assert not competitive.COMPARATIVE.search(text), text
     note = re.search(r'<p class="verified-note">.*?</p>', section.group(1), re.S)
     assert note, "dated source note missing"
-    assert "Checked 11 November 2026." in words(note.group(0))
+    checked = comparisons.CHECKED_ISO[KEY]
+    assert comparisons.CHECKED_HUMAN[KEY] == R._human_date(checked)
+    assert f"Checked {R._human_date(checked)}." in words(note.group(0))
     assert "Screaming Frog's pricing page" in words(note.group(0))
     assert "Sitebulb's pricing page" in words(note.group(0))
     assert "14 day trial" in words(note.group(0))
     links = [attrs["href"] for tag, attrs in Page(note.group(0)).tags if tag == "a"]
     assert all(source in links for source in SOURCES), links
-    assert comparisons.CHECKED_ISO[KEY] == "2026-11-11"
-    assert comparisons.CHECKED_HUMAN[KEY] == "11 November 2026"
     assert [source for _, source in comparisons.VERIFIED[KEY]] == list(SOURCES)
     # The history gate reads this literal with ast.literal_eval.
     recorded = competitive._verified_at((ROOT / competitive.CLAIMS_SOURCE).read_text())
@@ -72,7 +72,7 @@ def check_competitive_gate(site, raw, note):
         assert competitive.main() == 0, "scratch site failed competitive claims"
         mutations = (
             (raw.replace(note, "", 1), "requires a VERIFIED note dated"),
-            (raw.replace(note, note.replace("11 November 2026", "10 November 2026"), 1),
+            (raw.replace(note, note.replace(comparisons.CHECKED_HUMAN[KEY], "1 January 2000"), 1),
              "requires a VERIFIED note dated"),
         )
         mutations += tuple(

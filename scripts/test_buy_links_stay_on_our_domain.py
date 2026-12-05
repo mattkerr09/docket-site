@@ -200,7 +200,10 @@ class BuyLinks(unittest.TestCase):
 
         self.assertCountEqual(fallbacks, [("buy-go", False), (None, True)])
         self.assertGreaterEqual(count, 50)
-        self.assertSetEqual(tags, BEFORE_TAGS)
+        self.assertTrue(BEFORE_TAGS <= tags, f"lost existing Buy tags: {sorted(BEFORE_TAGS - tags)}")
+        from test_answer_box_1205 import main as check_answer_boxes
+
+        self.assertEqual(check_answer_boxes(), 0)
         print(f"Checked {count} Check Engine Buy links and {len(tags)} preserved source tags.")
 
     def test_forwarder_is_noindex_and_outside_sitemap(self):

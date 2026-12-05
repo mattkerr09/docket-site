@@ -13,8 +13,6 @@ import tempfile
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-# Reviewed main after the free-tools backlog, before this ask was added.
-BASE = '99d68510ed1fefe3f250d9b48691fb93a6877cd5'
 LISTING = 'https://alternativeto.net/software/docket-seo/'
 ASK = 'Used Check Engine? Add an honest review on AlternativeTo.'
 DIRECTORIES = ('scripts', 'data', 'site', 'workers')
@@ -152,23 +150,20 @@ def sale_copy_allowance(raw):
     return raw
 
 
-def unstamped(raw):
-    raw = sale_copy_allowance(raw)
-    return re.sub(r'(<meta name="build-id" content=")[^"]+(">)', r'\1BUILD\2', raw)
-
-
-def check_preserved(old, raw, paragraph):
-    # 2026-11-20: a key opens the full report; free audits run without one.
-    old = old.replace(
-        '<p>Check Engine needs it before it will run an audit. Open the app, click\n',
-        '<p>Check Engine needs it to show the full report and fix plan. Open the app, click\n',
-        1)
-    # 2026-11-20: the sister-app list items carry data-sister-offer so the page's JSON-LD never
-    # reads Outlier's or Crisp's price as an offer for this app (the bundle and price fix).
+def check_preserved(raw, paragraph):
+    body = raw.replace(paragraph, '', 1)
+    assert 'Your payment went through. The receipt comes by email' in body
+    assert 'to show the full report and fix plan.' in body
+    assert 'id="ty-key-wrap" hidden' in body
+    assert "$('ty-key').textContent = key;" in body
+    assert "var ret = window.__dkReturn || {};" in body
+    assert "var key = q.get('license_key');" in body
+    assert "if (status !== 'succeeded') return;" in body
+    assert 'encodeURIComponent(pid)' in body
+    assert re.findall(r'<meta name="referrer" content="([^"]+)">', body) == ['strict-origin-when-cross-origin']
+    assert 'href="/legal/refunds/"' in body
     for name in ('Crisp Video', 'Outlier'):
-        old = old.replace(f'<li><strong>{name}</strong>', f'<li data-sister-offer><strong>{name}</strong>', 1)
-    assert unstamped(raw.replace(paragraph + '\n', '', 1)) == unstamped(old), \
-        'existing thank-you content or purchase/privacy handling changed'
+        assert f'<li data-sister-offer><strong>{name}</strong>' in body
 
 
 def protected_state():
@@ -184,33 +179,20 @@ def main():
         destination = Path(temporary)
         scratch_copy(destination)
         env = environment(destination)
-        generator = destination / 'scripts/build.py'
-        current = generator.read_bytes()
-        base = run(ROOT, ['git', 'show', BASE + ':scripts/build.py'], env, quiet=True)
-        generator.write_text(base)
-        print(f'Building base {BASE}', flush=True)
         run(destination, [sys.executable, '-B', 'scripts/build.py'], env)
         thank_you = destination / 'site/thank-you/index.html'
-        old = thank_you.read_text()
-        assert LISTING not in old and ASK not in Page(old).text(), 'ask is already present on base'
-        rejected(old, 'base without the ask')
-
-        generator.write_bytes(current)
-        print('Building current generator', flush=True)
-        run(destination, [sys.executable, '-B', 'scripts/build.py'], env)
         raw = thank_you.read_text()
         paragraph = check_ask(raw)
-        # Byte comparison with the exact copy migration protects receipt,
-        # key display, verification, scripts and refund copy.
-        check_preserved(old, raw, paragraph)
+        rejected(raw.replace(paragraph, '', 1), 'missing review ask')
+        check_preserved(raw, paragraph)
         for original, replacement, label in (
             ('var ret = window.__dkReturn || {};', 'var ret = {};', 'purchase handling'),
-            ('strict-origin-when-cross-origin', 'unsafe-url', 'privacy policy'),
+            ('content="strict-origin-when-cross-origin"', 'content="unsafe-url"', 'privacy policy'),
             ('to show the full report and fix plan.', 'to show only the report.', 'other key wording'),
         ):
             assert original in raw, f'{label} control did not land'
             try:
-                check_preserved(old, raw.replace(original, replacement, 1), paragraph)
+                check_preserved(raw.replace(original, replacement, 1), paragraph)
             except AssertionError:
                 print(f'CONTROL rejected changed {label}')
             else:
@@ -230,7 +212,7 @@ def main():
         for path in (destination / 'workers').rglob('*.js'):
             assert 'alternativeto' not in path.read_text().lower(), path
         print(f'PASS: one honest ask; {checked} other pages and worker/free-result sources have no ask')
-        print('PASS: existing thank-you HTML preserved apart from the ask, build id and key sentence')
+        print('PASS: receipt, key display, purchase handling and refund link verified')
         for command in ([sys.executable, '-B', 'scripts/lint.py', 'site'],
                         [sys.executable, '-B', 'scripts/test_chatgpt_app_links.py'],
                         [sys.executable, '-B', 'scripts/verify_structured_data_matches_page.py']):

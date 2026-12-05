@@ -36,15 +36,15 @@ HOSTS = [
 ]
 # Release-independent: download URLs are checked by prefix.
 KEPT_HREF_PREFIXES = [
-    'https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=how-to-redirect-http-to-https-try-free&to=',
-    'https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=how-to-redirect-http-to-https-try-free-intel&to=',
+    '/dl/?src=how-to-redirect-http-to-https-try-free&to=',
+    '/dl/?src=how-to-redirect-http-to-https-try-free-intel&to=',
 ]
 KEPT_HREFS = {
     '/',
     '/assets/docket-sample-report.pdf',
     '/how-to/',
     '/how-to/fix-missing-security-headers/',
-    'https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=how-to-redirect-http-to-https',
+    '/buy/?src=how-to-redirect-http-to-https',
 }
 KEPT_FAQ = [
     'Does a missing HTTPS redirect actually affect ranking?',
@@ -82,6 +82,7 @@ def check_page(raw):
         assert any(h.startswith(prefix) for h in hrefs(body)), f'download link removed: {prefix}'
     first = body.split('</h1>', 1)[1].split('<h2>', 1)[0]
     first = re.sub(r'<p class="byline">.*?</p>', '', first, flags=re.S)
+    first = re.sub(r'<aside class="callout compact answer-box">.*?</aside>', '', first, flags=re.S)
     answer = Visible(first).text()
     assert 0 < len(answer.split()) <= 60, 'answer word count'
     assert all(term in answer for term in ('certificate', 'https://', '301', 'http://', 'links', 'images')), 'direct answer missing'
