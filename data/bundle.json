@@ -6,17 +6,17 @@
   ],
   "founding_price": 34.99,
   "standard_price": 79,
-  "separate_total": 97,
+  "separate_total": 107,
   "founding_ends_at": "2026-12-03T07:59:59Z",
   "url": "https://kerr-affiliate-hub.kerrco.workers.dev/buy/bundle",
   "recorded": "2026-11-19",
-  "source": "Matthew's order PRICES-FROM-3-DEC-2026-11-19.md, 2026-11-19T15:44:07Z: sale prices stay Check Engine SEO $19.99, Crisp $9.99, Outlier $16.99 and all three $34.99 through 2 December US Pacific. From 2026-12-03T08:00Z: Check Engine SEO $39, Crisp $29, Outlier $39 and all three $79. The CEO changes Dodo product prices at that time; this site only states the order. From 2026-12-04T19:45:48Z Crisp is $19 once (Matthew's card answer \"$19 now\"; the CEO read $19.00 back on the live Dodo checkout). All three stay $79.",
+  "source": "Matthew's order PRICES-FROM-3-DEC-2026-11-19.md, 2026-11-19T15:44:07Z: sale prices stay Check Engine SEO $19.99, Crisp $9.99, Outlier $16.99 and all three $34.99 through 2 December US Pacific. From 2026-12-03T08:00Z: Check Engine SEO $39, Crisp $29, Outlier $39 and all three $79. The CEO changes Dodo product prices at that time; this site only states the order. From 2026-12-04T19:45:48Z Crisp is $19 once (Matthew's card answer \"$19 now\"; the CEO read $19.00 back on the live Dodo checkout). All three stay $79. From 2026-12-06 Crisp is $29 once again (Matthew Kerr, about 15:52Z: \"Everything should be its original price, and then we just have a half-off deal for the holidays on every product.\"); the HOLIDAY and NEWYEAR codes do the discounting at checkout.",
   "list_prices": {
     "Docket SEO": 39,
-    "Crisp": 19,
+    "Crisp": 29,
     "Outlier": 39
   },
-  "prices_checked": "2026-12-04, Crisp $19.00 read back on the live Dodo checkout by the CEO; the other list prices unchanged since 2026-11-19.",
+  "prices_checked": "2026-12-06, Crisp back to $29 by Matthew Kerr's order; the CEO moves Dodo to $29.00 the same day. The other list prices unchanged since 2026-11-19.",
   "sale_prices": {
     "Docket SEO": 19.99,
     "Crisp": 9.99,
