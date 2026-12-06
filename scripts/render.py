@@ -311,23 +311,21 @@ BUNDLE_SALE_PRICE_SCRIPT = """<script id="bundle-sale-price">
   var sale = sales.find(function (entry) { return now >= entry.starts && now <= entry.ends; });
   if (!sale) return;
 
-  var cents = [1900, 3900, 3900].reduce(function (total, listCents) {
-    return total + (listCents - Math.round(listCents * sale.bp / 10000));
-  }, 0);
+  var percent = Math.round(sale.bp / 100) + '%';
   document.querySelector('[data-bundle-price]').textContent =
-    '$' + (cents / 100).toFixed(2) + ' once with code ' + sale.code +
+    percent + ' off with code ' + sale.code +
     ', applied at checkout until ' + sale.endsText;
 })();
 </script>"""
 
 
-def bundle_link(src: str, button: str, *, lead: str = "All three apps, Docket SEO, Crisp and Outlier, for",
+def bundle_link(src: str, button: str, *, lead: str = "All three apps, Docket SEO, Crisp and Outlier,",
                 sale_price: bool = False) -> str:
     """One line offering the three-app bundle through the hub, with nofollow (a sister product)."""
     b = _bundle()
     opened = founding_open()
-    price = (f"{_usd(b['founding_price'])} once through {FOUNDING_END_DAY_US}. Then {_usd(b['standard_price'])}"
-             if opened else f"{_usd(b['standard_price'])} once")
+    price = (f"for {_usd(b['founding_price'])} once through {FOUNDING_END_DAY_US}. Then {_usd(b['standard_price'])}"
+             if opened else f"for {_usd(b['standard_price'])} once")
     if sale_price and not opened:
         price = f'<span data-bundle-price>{price}</span>'
     return (f'<a href="{b["url"]}?src={src}" rel="nofollow" data-ev="Buy" data-ev-button="{button}">'
@@ -357,24 +355,27 @@ def price_req_html() -> str:
 
 
 def download_buttons(mac_src: str, win_src: str, *, size: str = "",
-                     both: bool = False) -> str:
+                     both: bool = False, plain_labels: bool = False) -> str:
     """Shared free Mac and Windows buttons, with the existing installer routes."""
     # The normal CTA follows the visitor's OS. The welcome strip shows both.
     mac_class = "" if both else (" dl-mac" if WINDOWS else "")
     win_class = "" if both else " dl-win"
+    mac_label = "Try it free for Mac" if both else "Try it free"
+    if plain_labels:
+        mac_label = "Download for Mac"
     out = [f'<a class="btn-ghost{size}{mac_class}" href="{download_url(mac_src)}" '
-           f'data-ev="Download" data-ev-button="{mac_src}">'
-           f'{"Try it free for Mac" if both else "Try it free"}</a>']
+           f'data-ev="Download" data-ev-button="{mac_src}">{mac_label}</a>']
     if WINDOWS:
+        win_label = "Download for Windows" if plain_labels else "Try it free for Windows"
         out.append(f'<a class="btn{size}{win_class}" href="{download_url(win_src, to=WIN_SETUP)}" '
-                   f'data-ev="Download" data-ev-button="{win_src}">Try it free for Windows</a>')
+                   f'data-ev="Download" data-ev-button="{win_src}">{win_label}</a>')
     return "".join(out)
 
 
 def buy_block(src: str, *, sample: bool = True, big: bool = True,
               anchor: bool = True, refund: bool = True, refund_link: bool = True,
               try_free: bool = False, try_app: str = "", phone: bool = True,
-              sale_first: bool = False) -> str:
+              sale_first: bool = False, plain_labels: bool = False) -> str:
     """Buy button, founding offer, what the alternatives cost, the refund.
 
     One definition, because the buy path is now on every kind of page and a
@@ -395,7 +396,7 @@ def buy_block(src: str, *, sample: bool = True, big: bool = True,
         # per-area counts and the top problem in full), so that is the free thing beside Buy now.
         # `try_app` is the download's tag. CEO, 2026-10-01: Monday's visitors
         # should see the free path above the fold.
-        out.append(download_buttons(try_app, src + "-win", size=size))
+        out.append(download_buttons(try_app, src + "-win", size=size, plain_labels=plain_labels))
     elif try_free:
         # The one thing a visitor can try without paying, beside the button
         # that asks them to pay (CEO's revenue pass, 2026-09-29).

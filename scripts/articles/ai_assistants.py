@@ -72,9 +72,8 @@ def ai_assistants() -> Path:
     site_description = ("this site's address until November 2026"
                         if SITE_BRAND == "checkengine" and RUN["site"] == "docketseo.app" else "this site")
     vscode_link, cursor_link = _install_links()
-    purchase = (buy_block("ai-assistants", try_app="ai-assistants-try-free")
-                .replace(' dl-mac', '').replace(' dl-win', '')
-                .replace('>Try it free</a>', '>Try it free for Mac</a>'))
+    purchase = (buy_block("ai-assistants", try_app="ai-assistants-try-free", plain_labels=True)
+                .replace(' dl-mac', '').replace(' dl-win', ''))
     links = " · ".join(
         f'<a href="{download_url("ai-assistants-" + key.split("-")[0], to=_bundle(key))}" data-ev="Download" '
         f'data-ev-button="ai-assistants-{key.split("-")[0]}">{label}</a>'

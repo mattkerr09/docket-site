@@ -19,9 +19,7 @@ BASE = "f6b28f706059f3a1680b18abdcada6dce51669e3"
 MASTER = Path("/Users/matthewkerr/ops/kit/sale-bar/sale-bar.js")
 OFFER_LIST = re.compile(r"<h2>Also from Kerr &amp; Company</h2>\s*<ul\b[^>]*>(.*?)</ul>", re.S)
 OFFER_LINE = re.compile(r"<li data-sister-offer>.*?</li>", re.S)
-PRICE_SPAN = re.compile(
-    r'<span data-sale-price data-app="([^"]+)" data-list-cents="(\d+)">([^<]*)</span>'
-)
+PRICE_SPAN = re.compile(r'<span data-sale-price data-app="([^"]+)">([^<]*)</span>')
 LINK = re.compile(rb"<a\b[^>]*>.*?</a>", re.I | re.S)
 SALES = re.compile(r"\bvar SALES\s*=\s*(\[.*?\])\s*;", re.S)
 BANNED = re.compile(
@@ -29,16 +27,11 @@ BANNED = re.compile(
     r"|\bonly\s+(?:\d[\d,.]*|N)\s+left\b|</?(?:s|del)(?=[\s/>])|line-through|\.\s*\.",
     re.I,
 )
+ALLOWED_DISCOUNT = re.compile(r"(?<![\w.])(?:50% off with code HOLIDAY|33% off with code NEWYEAR)\b")
 
 LIST_PRICES = ("$19 once.", "$39 once.")
-HOLIDAY = tuple(
-    f"Holiday sale: {price} with code HOLIDAY, applied at checkout. Ends December 31 at midnight Eastern."
-    for price in ("$9.50", "$19.50")
-)
-NEW_YEAR = tuple(
-    f"New Year sale: {price} with code NEWYEAR, applied at checkout. Ends January 31 at midnight Eastern."
-    for price in ("$12.73", "$26.13")
-)
+HOLIDAY = ("Holiday sale: 50% off with code HOLIDAY, applied at checkout. Ends December 31 at midnight Eastern.",) * 2
+NEW_YEAR = ("New Year sale: 33% off with code NEWYEAR, applied at checkout. Ends January 31 at midnight Eastern.",) * 2
 CASES = {
     "2026-12-06T08:16:43Z": LIST_PRICES,
     "2026-12-06T08:16:44Z": HOLIDAY,
@@ -63,8 +56,8 @@ assert.deepEqual(readTable(pageSales), readTable(masterSales), 'SALES differs fr
 
 const results = {};
 for (const time of times) {
-  const prices = offers.map(({app, listCents, text}) => ({
-    dataset: {app, listCents},
+  const prices = offers.map(({app, text}) => ({
+    dataset: {app},
     textContent: text,
     set innerHTML(_) { assert.fail('Offer prices must use textContent'); }
   }));
@@ -114,7 +107,7 @@ def main():
     block = OFFER_LIST.search(page)
     base_block = OFFER_LIST.search(base.decode("utf-8"))
     assert block and base_block, "Missing sister offers"
-    assert PRICE_SPAN.sub(r"\3", block[1]) == base_block[1], "The no-JavaScript offers changed"
+    assert PRICE_SPAN.sub(r"\2", block[1]) == base_block[1], "The no-JavaScript offers changed"
     assert not BANNED.search(block[1]), "Banned copy or markup in the static offers"
     assert "sale-bar.js" not in page, "Thank-you pages do not load the sale bar"
     script = re.match(r"\s*<script>(.*?)</script>", page[block.end():], re.S)
@@ -127,8 +120,8 @@ def main():
     for line in lines:
         prices = PRICE_SPAN.findall(line)
         assert len(prices) == 1, f"Expected one price span in {line}"
-        app, list_cents, price = prices[0]
-        offers.append(dict(app=app, listCents=list_cents, text=price))
+        app, price = prices[0]
+        offers.append(dict(app=app, text=price))
 
     fixture = dict(source=script[1], pageSales=sales_table(script[1]),
                    masterSales=sales_table(MASTER.read_text(encoding="utf-8")),
@@ -142,7 +135,11 @@ def main():
         for line, base_line, list_price, price in zip(lines, base_lines, LIST_PRICES, rendered[time]):
             text = visible(PRICE_SPAN.sub(lambda _: escape(price), line))
             assert text == visible(base_line).replace(list_price, price, 1), (time, text)
-            assert not BANNED.search(text), (time, text)
+            assert not BANNED.search(ALLOWED_DISCOUNT.sub("", text)), (time, text)
+
+    for forbidden in ("50% off with code NEWYEAR", "33% off\nwith code NEWYEAR",
+                      "50% off with code HOLIDAY, was $39", "33% off with code NEWYEAR, <del>$39</del>"):
+        assert BANNED.search(ALLOWED_DISCOUNT.sub("", forbidden)), forbidden
 
     print(f"THANK-YOU SALE LINES ok: {len(CASES)} times, master sales and base links")
 

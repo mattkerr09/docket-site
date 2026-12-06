@@ -49,10 +49,19 @@ def published_copy(raw: str) -> str:
 SALE_COMPARISON = re.compile(
     r"%\s*off|\bNovember\s+price\b|\$29\.50(?!\d)|\$107(?![\d.])|"
     r"\bbought apart\b|\bwas\s+\$|<(?:s|del)\b[^>]*>[^<]*\$", re.I)
+LLMS_DISCOUNT = re.compile(
+    r"^(Holiday sale: )50% off (?=Check Engine SEO with code HOLIDAY at checkout\b)"
+    r"|^(New Year sale: )33% off (?=Check Engine SEO with code NEWYEAR at checkout\b)", re.M)
+
+
+def without_llms_discounts(text: str) -> str:
+    return LLMS_DISCOUNT.sub(r"\1\2", text)
 
 
 def sale_comparison(raw: str, name: str):
     """Check every copy surface, with the job's exact hidden-mount exception."""
+    if name == "llms.txt":
+        raw = without_llms_discounts(raw)
     # The CEO owns founding.js. The job requires these attributes to stay
     # until that worker is ready. No other attribute or copy gets this exception.
     raw = raw.replace('<div data-founding data-ref="$29.50" data-was="$39" '
@@ -136,6 +145,18 @@ class SitewideCopyTests(unittest.TestCase):
         self.assertIsNone(sale_comparison(raw, name))
         for forbidden in ("32% off", "November price", "$29.50"):
             self.assertIsNotNone(sale_comparison(raw + f"<p>{forbidden}</p>", name))
+
+    def test_llms_discount_exception_requires_the_right_code_on_the_same_line(self):
+        for lead, percentage, code, wrong_code in (("Holiday", "50%", "HOLIDAY", "NEWYEAR"),
+                                                  ("New Year", "33%", "NEWYEAR", "HOLIDAY")):
+            line = f"{lead} sale: {percentage} off Check Engine SEO with code {code} at checkout"
+            with self.subTest(line=line):
+                self.assertIsNone(sale_comparison(line, "llms.txt"))
+                self.assertIsNotNone(sale_comparison(line, "control.html"))
+                for forbidden in (line.replace(code, wrong_code), line.replace(percentage, "32%"),
+                                  line.replace("with code", "\nwith code"), line + ", was $39",
+                                  line + " <del>$39</del>"):
+                    self.assertIsNotNone(sale_comparison(forbidden, "llms.txt"))
 
     def test_offer_sentence_uses_constants_and_closes_with_the_offer(self):
         with patch.multiple(render, FOUNDING_OPEN=True, SALE_NAME="Black Friday sale",
