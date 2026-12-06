@@ -25,7 +25,7 @@
 <meta name="description" content="Your Check Engine purchase is complete. Where to download the app and how to reach us.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="21c9ee82e4a5">
+<meta name="build-id" content="53c063c39dde">
 <meta name="robots" content="noindex">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1059,7 +1059,7 @@ document.getElementById('ty-found-done').textContent='Thank you.';});})();</scri
 
 <h2>Also from Kerr &amp; Company</h2>
 <ul class="tool-list">
-<li data-sister-offer><strong>Crisp Video</strong>: Restores and upscales old video to 4K on your own Mac or PC. <span data-sale-price data-app="crisp">$19 once.</span> <a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/crisp?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" data-ev-button="ty-docket-xsell-crisp">Buy Crisp</a></li>
+<li data-sister-offer><strong>Crisp Video</strong>: Restores and upscales old video to 4K on your own Mac or PC. <span data-sale-price data-app="crisp">$29 once.</span> <a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/crisp?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" data-ev-button="ty-docket-xsell-crisp">Buy Crisp</a></li>
 <li data-sister-offer><strong>Outlier</strong>: Runs AI models on your Mac with no cloud and no subscription. <span data-sale-price data-app="outlier">$39 once.</span> <a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/outlier?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" data-ev-button="ty-docket-xsell-outlier">Buy Outlier</a></li>
 </ul>
 <script>
@@ -1079,8 +1079,6 @@ document.getElementById('ty-found-done').textContent='Thank you.';});})();</scri
       var percent = Math.round(sale.bp / 100) + '%';
       price.textContent = sale.name + ': ' + percent + ' off with code '
         + sale.code + ', applied at checkout. Ends ' + sale.endsText + '.';
-    } else if (price.dataset.app === 'crisp' && now >= Date.UTC(2027, 1, 1, 8, 0, 0)) {
-      price.textContent = '$29 once.';
     }
   });
 })();
