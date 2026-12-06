@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 
 from render import BASE, DMG, INTEL_DMG, LANDING_SOURCE_JS, LINUX, MS_STORE, RELEASE, REPO, WIN_SETUP
 from test_buy_links_stay_on_our_domain import Anchors
+from test_sale_bar_tag import TAG as SALE_BAR_TAG
 from verify_download_path import release_links
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -112,7 +113,7 @@ class DownloadLinks(unittest.TestCase):
         self.assertIn("<footer>", self.raw)
         for loc in ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc"):
             self.assertNotEqual(urlsplit(loc.text).path.rstrip("/"), "/dl")
-        self.assertNotRegex(self.raw, r"<script\b[^>]*\ssrc=")
+        self.assertNotRegex(self.raw.replace(SALE_BAR_TAG + "\n", "", 1), r"<script\b[^>]*\ssrc=")
         self.assertNotIn("plausible(", self.raw)
         self.assertNotIn('"offers":', self.raw)
         self.assertIn('<p id="dl-retry" hidden>', self.raw)

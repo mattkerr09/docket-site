@@ -22,6 +22,7 @@ import render
 sys.path.insert(1, str(HERE / "articles"))
 import home
 import pages
+from test_sale_bar_tag import TAG as SALE_BAR_TAG
 from test_sitewide_copy import sale_comparison
 
 BASE = "7119c1591"  # The last build before the download links moved to /dl/.
@@ -187,7 +188,10 @@ class PhoneDownloadTests(unittest.TestCase):
                 after = render.render(**(args | overrides)).read_bytes()
             with patch.object(self.old_render, "SITE", Path(self.temp.name) / "before"):
                 before = self.old_render.render(**(args | overrides | old_overrides)).read_text()
-            self.assertEqual(with_system_strip(self.with_download_forwarder(before)).encode(), after)
+            expected = with_system_strip(self.with_download_forwarder(before))
+            if brand.SITE_BRAND == "checkengine" and overrides.get("filename") != "404.html":
+                expected = expected.replace("</head>", f"{SALE_BAR_TAG}\n</head>", 1)
+            self.assertEqual(expected.encode(), after)
 
     def test_email_referrals_and_clipboard_with_fallback(self):
         source = re.search(r'<script[^>]*>(.*?)</script>', render.PHONE_DOWNLOAD_JS, re.S)[1]
