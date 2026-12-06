@@ -25,7 +25,7 @@
 <meta name="description" content="Your Check Engine purchase is complete. Where to download the app and how to reach us.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="db51969711ad">
+<meta name="build-id" content="9f4b7a43db0f">
 <meta name="robots" content="noindex">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1059,33 +1059,9 @@ document.getElementById('ty-found-done').textContent='Thank you.';});})();</scri
 
 <h2>Also from Kerr &amp; Company</h2>
 <ul class="tool-list">
-<li data-sister-offer><strong>Crisp Video</strong>: Restores and upscales old video to 4K on your own Mac or PC. <span data-sale-price data-app="crisp" data-list-cents="1900">$19 once.</span> <a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/crisp?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" data-ev-button="ty-docket-xsell-crisp">Buy Crisp</a></li>
-<li data-sister-offer><strong>Outlier</strong>: Runs AI models on your Mac with no cloud and no subscription. <span data-sale-price data-app="outlier" data-list-cents="3900">$39 once.</span> <a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/outlier?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" data-ev-button="ty-docket-xsell-outlier">Buy Outlier</a></li>
+<li data-sister-offer><strong>Crisp Video</strong>: Restores and upscales old video to 4K on your own Mac or PC. $19 once. <a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/crisp?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" data-ev-button="ty-docket-xsell-crisp">Buy Crisp</a></li>
+<li data-sister-offer><strong>Outlier</strong>: Runs AI models on your Mac with no cloud and no subscription. $39 once. <a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/outlier?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" data-ev-button="ty-docket-xsell-outlier">Buy Outlier</a></li>
 </ul>
-<script>
-(function () {
-  var SALES = [
-    { name: "Holiday sale", code: "HOLIDAY", bp: 5000,
-      starts: Date.UTC(2026, 11, 6, 8, 16, 44), ends: Date.UTC(2027, 0, 1, 4, 59, 59),
-      endsText: "December 31 at midnight Eastern" },
-    { name: "New Year sale", code: "NEWYEAR", bp: 3300,
-      starts: Date.UTC(2027, 0, 1, 5, 0, 0), ends: Date.UTC(2027, 1, 1, 4, 59, 59),
-      endsText: "January 31 at midnight Eastern" }
-  ];
-  var now = Date.now();
-  var sale = SALES.find(function (s) { return now >= s.starts && now <= s.ends; });
-  document.querySelectorAll('[data-sister-offer] [data-sale-price]').forEach(function (price) {
-    if (sale) {
-      var cents = Number(price.dataset.listCents);
-      var total = cents - Math.round(cents * sale.bp / 10000);
-      price.textContent = sale.name + ': $' + (total / 100).toFixed(2) + ' with code '
-        + sale.code + ', applied at checkout. Ends ' + sale.endsText + '.';
-    } else if (price.dataset.app === 'crisp' && now >= Date.UTC(2027, 1, 1, 8, 0, 0)) {
-      price.textContent = '$29 once.';
-    }
-  });
-})();
-</script>
 <p>The three-app bundle is not offered here: it includes Check Engine SEO, which you have just bought.</p>
 
 <script>
