@@ -157,6 +157,8 @@ echo "==> founding-offer gate"
 "$PY" scripts/verify_founding_offer.py || exit 1
 # Run the closed-sale and launch copy checks on the built site.
 "$PY" scripts/test_closed_sale_gates_1203.py || exit 1
+"$PY" scripts/test_thank_you_sale_lines.py || exit 1
+"$PY" scripts/test_bundle_sale_price.py || exit 1
 "$PY" scripts/test_launch_copy_contract.py || exit 1
 echo "==> capability-claims gate"
 "$PY" scripts/verify_capability_claims.py || exit 1

@@ -1235,15 +1235,44 @@ def write_static() -> None:
     (SITE / ".nojekyll").write_text("")
 
 
+THANK_YOU_SALE_PRICE_SCRIPT = """<script>
+(function () {
+  var SALES = [
+    { name: "Holiday sale", code: "HOLIDAY", bp: 5000,
+      starts: Date.UTC(2026, 11, 6, 8, 16, 44), ends: Date.UTC(2027, 0, 1, 4, 59, 59),
+      endsText: "December 31 at midnight Eastern" },
+    { name: "New Year sale", code: "NEWYEAR", bp: 3300,
+      starts: Date.UTC(2027, 0, 1, 5, 0, 0), ends: Date.UTC(2027, 1, 1, 4, 59, 59),
+      endsText: "January 31 at midnight Eastern" }
+  ];
+  var now = Date.now();
+  var sale = SALES.find(function (s) { return now >= s.starts && now <= s.ends; });
+  document.querySelectorAll('[data-sister-offer] [data-sale-price]').forEach(function (price) {
+    if (sale) {
+      var cents = Number(price.dataset.listCents);
+      var total = cents - Math.round(cents * sale.bp / 10000);
+      price.textContent = sale.name + ': $' + (total / 100).toFixed(2) + ' with code '
+        + sale.code + ', applied at checkout. Ends ' + sale.endsText + '.';
+    } else if (price.dataset.app === 'crisp' && now >= Date.UTC(2027, 1, 1, 8, 0, 0)) {
+      price.textContent = '$29 once.';
+    }
+  });
+})();
+</script>"""
+
+
 def _thank_you_xsell() -> str:
     """Matthew, 2026-11-07 ~00:3xZ via the CEO: "our other apps and bundle should be offered at some point in the
     checkout as well." BELOW the key steps and the support line, never above: this page is the handover, and what a
     buyer must do next comes first. Hub buy links only, nofollow, and no link to a sibling domain (verify_sibling_links:
-    only /about/ may). Prices come from data/bundle.json through render.app_price, so the sale wording goes by itself
-    at the first build after founding_ends_at (on the 1 December rebuild list)."""
-    from render import HUB, app_price
+    only /about/ may). Base prices come from data/bundle.json. The inline script applies the current sale at page load."""
+    from render import HUB, _bundle, app_price
+    list_prices = _bundle()["list_prices"]
+
     def item(name: str, key: str, slug: str, blurb: str) -> str:
-        return (f'<li data-sister-offer><strong>{name}</strong>: {blurb} {app_price(key)}. '
+        cents = round(list_prices[key] * 100)
+        return (f'<li data-sister-offer><strong>{name}</strong>: {blurb} '
+                f'<span data-sale-price data-app="{slug}" data-list-cents="{cents}">{app_price(key)}.</span> '
                 f'<a href="{HUB}/buy/{slug}?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" '
                 f'data-ev-button="ty-docket-xsell-{slug}">Buy {name.split()[0]}</a></li>')
     return f"""
@@ -1252,6 +1281,7 @@ def _thank_you_xsell() -> str:
 {item("Crisp Video", "Crisp", "crisp", "Restores and upscales old video to 4K on your own Mac or PC.")}
 {item("Outlier", "Outlier", "outlier", "Runs AI models on your Mac with no cloud and no subscription.")}
 </ul>
+{THANK_YOU_SALE_PRICE_SCRIPT}
 <p>The three-app bundle is not offered here: it includes Docket SEO, which you have just bought.</p>
 """
 
@@ -1719,7 +1749,7 @@ def pricing_page() -> Path:
         f'All three apps, {apps}, for {usd(bundle["founding_price"])} once through {FOUNDING_END_DAY_US}. Then {usd(bundle["standard_price"])}.</a>'
         if founding else
         f'<a href="{bundle["url"]}?src=docket-pricing" data-ev="Buy" data-ev-button="pricing-bundle">'
-        f'All three apps, {apps}, for {usd(bundle["standard_price"])} once.</a>')
+        f'All three apps, {apps}, for <span data-bundle-price>{usd(bundle["standard_price"])} once</span>.</a>')
     # 3 December 2026: the sale sentence stayed on /pricing/ after the sale ended (runbook step 10 proof), so it is dated too.
     price_change = (
         f"""<p>The sale applies to everything bought through {FOUNDING_END_DAY_US}; the price from {FOUNDING_AFTER_DAY}

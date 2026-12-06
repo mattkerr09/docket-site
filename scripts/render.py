@@ -297,12 +297,39 @@ def app_price(app: str) -> str:
     return f"{_usd(lp)} once"
 
 
-def bundle_link(src: str, button: str, *, lead: str = "All three apps, Docket SEO, Crisp and Outlier, for") -> str:
+BUNDLE_SALE_PRICE_SCRIPT = """<script id="bundle-sale-price">
+(function () {
+  var sales = [
+    { code: 'HOLIDAY', bp: 5000,
+      starts: Date.UTC(2026, 11, 6, 8, 16, 44), ends: Date.UTC(2027, 0, 1, 4, 59, 59),
+      endsText: 'December 31 at midnight Eastern' },
+    { code: 'NEWYEAR', bp: 3300,
+      starts: Date.UTC(2027, 0, 1, 5, 0, 0), ends: Date.UTC(2027, 1, 1, 4, 59, 59),
+      endsText: 'January 31 at midnight Eastern' }
+  ];
+  var now = Date.now();
+  var sale = sales.find(function (entry) { return now >= entry.starts && now <= entry.ends; });
+  if (!sale) return;
+
+  var cents = [1900, 3900, 3900].reduce(function (total, listCents) {
+    return total + (listCents - Math.round(listCents * sale.bp / 10000));
+  }, 0);
+  document.querySelector('[data-bundle-price]').textContent =
+    '$' + (cents / 100).toFixed(2) + ' once with code ' + sale.code +
+    ', applied at checkout until ' + sale.endsText;
+})();
+</script>"""
+
+
+def bundle_link(src: str, button: str, *, lead: str = "All three apps, Docket SEO, Crisp and Outlier, for",
+                sale_price: bool = False) -> str:
     """One line offering the three-app bundle through the hub, with nofollow (a sister product)."""
     b = _bundle()
     opened = founding_open()
     price = (f"{_usd(b['founding_price'])} once through {FOUNDING_END_DAY_US}. Then {_usd(b['standard_price'])}"
              if opened else f"{_usd(b['standard_price'])} once")
+    if sale_price and not opened:
+        price = f'<span data-bundle-price>{price}</span>'
     return (f'<a href="{b["url"]}?src={src}" rel="nofollow" data-ev="Buy" data-ev-button="{button}">'
             f'{lead} {price}</a>')
 
@@ -3189,6 +3216,7 @@ def render(
         part.lower() for part in page_parts
     ):
         sale_bar = '<script src="/sale-bar.js" data-app="checkengine" defer></script>\n'
+    bundle_sale_script = BUNDLE_SALE_PRICE_SCRIPT + "\n" if '<span data-bundle-price>' in body else ""
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3240,7 +3268,7 @@ def render(
 {closing}
 </main>
 {FOOTER_ARM if (cat, slug) in LINK_ARMS else FOOTER}{chr(10) + PHONE_DOWNLOAD_JS if phone_download else ""}
-{BUY_ATTRIBUTION_JS + chr(10) if 'href="/buy/?src=' in price_copy else ''}{"" if browser_only or (cat, slug) == ("", "thank-you") else FOUNDING_MOUNT}
+{bundle_sale_script}{BUY_ATTRIBUTION_JS + chr(10) if 'href="/buy/?src=' in price_copy else ''}{"" if browser_only or (cat, slug) == ("", "thank-you") else FOUNDING_MOUNT}
 <script>
 /* Scroll reveal. Every reference site animates content in; this one shipped no
    behavioral JavaScript at all, which is part of why it read as inert.
