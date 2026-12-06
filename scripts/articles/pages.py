@@ -300,7 +300,7 @@ Our <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_FRE
 data-ev-button="download-steps">Docket {RELEASE} for Mac</a>, {DMG_SIZE}.{(f' On an Intel Mac, <a href="{download_url("download-steps-intel", to=INTEL_DMG)}" data-ev="Download" data-ev-button="download-steps-intel">the Intel version</a>.') if INTEL else ''}{(f' On Windows, <a href="{download_url("download-steps-windows", to=WIN_SETUP)}" data-ev="Download" data-ev-button="download-steps-windows">the Windows installer</a>, {WIN_SETUP_SIZE}.') if WINDOWS else ''}</li>
 <li><strong>Buy once</strong> when you are ready. The license key
 arrives with your receipt.{buy_block("download-steps", sample=True, big=True, sale_first=True)}
-<p class="hero-note">{bundle_link("docket-download-bundle", "download-bundle", lead="Or all three of our apps, Docket SEO, Crisp and Outlier, for", sale_price=True)}.</p></li>
+<p class="hero-note">{bundle_link("docket-download-bundle", "download-bundle", lead="Or all three of our apps, Docket SEO, Crisp and Outlier,", sale_price=True)}.</p></li>
 <li>{KEY_REPORT_INSTRUCTION}
 <span class="qual">30-day refund, no conditions.</span></li>
 

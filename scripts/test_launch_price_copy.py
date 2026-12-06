@@ -17,6 +17,7 @@ import render as R
 from test_measured_answers import Visible
 from build import APP_LIST_PRICE_CENTS
 from test_rename_brand import Page, json_values
+from test_sitewide_copy import without_llms_discounts
 from verify_structured_data_matches_page import blocks as schema_blocks, visible
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -132,10 +133,12 @@ def check_site(site, model, opened):
             assert visible(hero) == price.lower(), (path, hero)
             heroes += 1
     assert heroes > 100 and price_pages > 400, (heroes, price_pages)
-    llms = ' '.join(re.sub(r'(?m)^> ?', '', (site / 'llms.txt').read_text()).split())
+    raw_llms = re.sub(r'(?m)^> ?', '', (site / 'llms.txt').read_text())
+    llms = ' '.join(raw_llms.split())
     assert 'written by Matthew Kerr' in llms and not re.search(r'\bMatt\b', llms)
     assert price in llms
-    assert not stale_promo(llms.replace(price, '') if opened else llms)
+    promo_copy = ' '.join(without_llms_discounts(raw_llms).split())
+    assert not stale_promo(promo_copy.replace(price, '') if opened else promo_copy)
     assert not PAY4.search(llms)
     if opened:
         assert help_line in llms

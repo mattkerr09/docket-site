@@ -711,8 +711,8 @@ def write_llms_txt() -> None:
     out += ["", f"Price: {price_sentence()}"]
     if brand.SITE_BRAND == "checkengine":
         out += [
-            "Holiday sale: Check Engine SEO is $19.50 with code HOLIDAY at checkout, through December 31, 2026 at midnight Eastern.",
-            "New Year sale: Check Engine SEO is $26.13 with code NEWYEAR at checkout, January 1 to January 31, 2027 at midnight Eastern.",
+            "Holiday sale: 50% off Check Engine SEO with code HOLIDAY at checkout, so it costs $19.50, through December 31, 2026 at midnight Eastern.",
+            "New Year sale: 33% off Check Engine SEO with code NEWYEAR at checkout, so it costs $26.13, January 1 to January 31, 2027 at midnight Eastern.",
         ]
     out += ["", wrap(
         "The crawl and the report stay on your computer, and there is no account. "
@@ -1249,9 +1249,8 @@ THANK_YOU_SALE_PRICE_SCRIPT = """<script>
   var sale = SALES.find(function (s) { return now >= s.starts && now <= s.ends; });
   document.querySelectorAll('[data-sister-offer] [data-sale-price]').forEach(function (price) {
     if (sale) {
-      var cents = Number(price.dataset.listCents);
-      var total = cents - Math.round(cents * sale.bp / 10000);
-      price.textContent = sale.name + ': $' + (total / 100).toFixed(2) + ' with code '
+      var percent = Math.round(sale.bp / 100) + '%';
+      price.textContent = sale.name + ': ' + percent + ' off with code '
         + sale.code + ', applied at checkout. Ends ' + sale.endsText + '.';
     } else if (price.dataset.app === 'crisp' && now >= Date.UTC(2027, 1, 1, 8, 0, 0)) {
       price.textContent = '$29 once.';
@@ -1266,13 +1265,11 @@ def _thank_you_xsell() -> str:
     checkout as well." BELOW the key steps and the support line, never above: this page is the handover, and what a
     buyer must do next comes first. Hub buy links only, nofollow, and no link to a sibling domain (verify_sibling_links:
     only /about/ may). Base prices come from data/bundle.json. The inline script applies the current sale at page load."""
-    from render import HUB, _bundle, app_price
-    list_prices = _bundle()["list_prices"]
+    from render import HUB, app_price
 
     def item(name: str, key: str, slug: str, blurb: str) -> str:
-        cents = round(list_prices[key] * 100)
         return (f'<li data-sister-offer><strong>{name}</strong>: {blurb} '
-                f'<span data-sale-price data-app="{slug}" data-list-cents="{cents}">{app_price(key)}.</span> '
+                f'<span data-sale-price data-app="{slug}">{app_price(key)}.</span> '
                 f'<a href="{HUB}/buy/{slug}?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" '
                 f'data-ev-button="ty-docket-xsell-{slug}">Buy {name.split()[0]}</a></li>')
     return f"""
@@ -1749,7 +1746,7 @@ def pricing_page() -> Path:
         f'All three apps, {apps}, for {usd(bundle["founding_price"])} once through {FOUNDING_END_DAY_US}. Then {usd(bundle["standard_price"])}.</a>'
         if founding else
         f'<a href="{bundle["url"]}?src=docket-pricing" data-ev="Buy" data-ev-button="pricing-bundle">'
-        f'All three apps, {apps}, for <span data-bundle-price>{usd(bundle["standard_price"])} once</span>.</a>')
+        f'All three apps, {apps}, <span data-bundle-price>for {usd(bundle["standard_price"])} once</span>.</a>')
     # 3 December 2026: the sale sentence stayed on /pricing/ after the sale ended (runbook step 10 proof), so it is dated too.
     price_change = (
         f"""<p>The sale applies to everything bought through {FOUNDING_END_DAY_US}; the price from {FOUNDING_AFTER_DAY}

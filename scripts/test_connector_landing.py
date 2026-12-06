@@ -54,8 +54,8 @@ class ConnectorLandingTests(unittest.TestCase):
         self.assertTrue(any(attrs.get("id") == "licence" for tag, attrs in tags))
         self.assertIn('class="buy-block', body)
         self.assertLess(body.index('class="buy-block'), body.index('<table'))
-        self.assertIn("Try it free for Mac", body)
-        self.assertIn("Try it free for Windows", body)
+        self.assertIn("Download for Mac", body)
+        self.assertIn("Download for Windows", body)
         downloads = [attrs["href"] for tag, attrs in tags if attrs.get("data-ev") == "Download"]
         self.assertGreaterEqual(len(downloads), 5)
         self.assertTrue(all("src=ai-assistants-" in url for url in downloads))

@@ -21,8 +21,8 @@ SALE_SCRIPT = re.compile(rb'<script id="bundle-sale-price">(.*?)</script>', re.S
 LINKS = re.compile(rb'<a(?=\s|>)[^>]*>.*?</a>|<link(?=\s|>)[^>]*>', re.I | re.S)
 JSON_LD = re.compile(rb'<script type="application/ld\+json">.*?</script>', re.S)
 LEADS = {
-    "pricing": "All three apps, Check Engine SEO, Crisp and Outlier, for ",
-    "download": "Or all three of our apps, Check Engine SEO, Crisp and Outlier, for ",
+    "pricing": "All three apps, Check Engine SEO, Crisp and Outlier, ",
+    "download": "Or all three of our apps, Check Engine SEO, Crisp and Outlier, ",
 }
 
 
@@ -64,9 +64,9 @@ const {master, pages} = JSON.parse(fs.readFileSync(0, 'utf8'));
 const sales = require(master).SALES.map(({code, bp, starts, ends, endsText}) =>
   ({code, bp, starts, ends, endsText}));
 
-const standard = '$79 once';
-const holiday = '$48.50 once with code HOLIDAY, applied at checkout until December 31 at midnight Eastern';
-const newYear = '$64.99 once with code NEWYEAR, applied at checkout until January 31 at midnight Eastern';
+const standard = 'for $79 once';
+const holiday = '50% off with code HOLIDAY, applied at checkout until December 31 at midnight Eastern';
+const newYear = '33% off with code NEWYEAR, applied at checkout until January 31 at midnight Eastern';
 const cases = [
   ['2026-12-06T08:16:43Z', standard],
   ['2026-12-06T08:16:44Z', holiday],
@@ -79,6 +79,11 @@ const cases = [
   ['2027-02-01T05:00:00Z', standard],
 ];
 const banned = /%|\.\.|\b(?:percent(?:age)?|save|saving|was|off|half|discount|regular price|normally|only \d+ left|hurry)\b/i;
+const allowedDiscount = /(?<![\w.])(?:50% off with code HOLIDAY|33% off with code NEWYEAR)\b/g;
+for (const text of ['50% off with code NEWYEAR', '33% off\nwith code NEWYEAR',
+                    '50% off with code HOLIDAY, was $79', '33% off with code NEWYEAR, hurry']) {
+  assert.match(text.replace(allowedDiscount, ''), banned, text);
+}
 
 for (const {path, script, lead, before, price, after} of pages) {
   const schedule = script.match(/\bvar sales = (\[[\s\S]*?\]);/);
@@ -88,7 +93,7 @@ for (const {path, script, lead, before, price, after} of pages) {
 
   function check(text, expected, label) {
     assert.equal(text, `${lead}${expected}.`, label);
-    assert.doesNotMatch(text, banned, label);
+    assert.doesNotMatch(text.replace(allowedDiscount, ''), banned, label);
   }
 
   check(before + price + after, standard, `${path} without JavaScript`);
