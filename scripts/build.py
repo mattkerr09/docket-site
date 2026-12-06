@@ -1252,8 +1252,6 @@ THANK_YOU_SALE_PRICE_SCRIPT = """<script>
       var percent = Math.round(sale.bp / 100) + '%';
       price.textContent = sale.name + ': ' + percent + ' off with code '
         + sale.code + ', applied at checkout. Ends ' + sale.endsText + '.';
-    } else if (price.dataset.app === 'crisp' && now >= Date.UTC(2027, 1, 1, 8, 0, 0)) {
-      price.textContent = '$29 once.';
     }
   });
 })();

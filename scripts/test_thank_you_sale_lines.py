@@ -29,7 +29,11 @@ BANNED = re.compile(
 )
 ALLOWED_DISCOUNT = re.compile(r"(?<![\w.])(?:50% off with code HOLIDAY|33% off with code NEWYEAR)\b")
 
-LIST_PRICES = ("$19 once.", "$39 once.")
+# Matthew Kerr, 2026-12-06 about 15:52Z: "Everything should be its original price, and then we just have a half-off deal
+# for the holidays on every product." Crisp is back at $29 once. The base page (f6b28f70) still shows the 4 December $19,
+# so the base comparison swaps that one Crisp price and nothing else.
+LIST_PRICES = ("$29 once.", "$39 once.")
+BASE_CRISP_PRICE = ("4K on your own Mac or PC. $19 once. <a ", "4K on your own Mac or PC. $29 once. <a ")
 HOLIDAY = ("Holiday sale: 50% off with code HOLIDAY, applied at checkout. Ends December 31 at midnight Eastern.",) * 2
 NEW_YEAR = ("New Year sale: 33% off with code NEWYEAR, applied at checkout. Ends January 31 at midnight Eastern.",) * 2
 CASES = {
@@ -43,7 +47,8 @@ CASES = {
     "2027-02-01T04:59:59.001Z": LIST_PRICES,
     "2027-02-01T05:00:00Z": LIST_PRICES,
     "2027-02-01T07:59:59.999Z": LIST_PRICES,
-    "2027-02-01T08:00:00Z": ("$29 once.", "$39 once."),
+    "2027-02-01T08:00:00Z": LIST_PRICES,
+    "2027-06-01T00:00:00Z": LIST_PRICES,
 }
 
 HARNESS = r"""
@@ -105,7 +110,9 @@ def main():
 
     page = raw.decode("utf-8")
     block = OFFER_LIST.search(page)
-    base_block = OFFER_LIST.search(base.decode("utf-8"))
+    base_page = base.decode("utf-8")
+    assert base_page.count(BASE_CRISP_PRICE[0]) == 1, "The base page no longer shows the 4 December Crisp price"
+    base_block = OFFER_LIST.search(base_page.replace(*BASE_CRISP_PRICE))
     assert block and base_block, "Missing sister offers"
     assert PRICE_SPAN.sub(r"\2", block[1]) == base_block[1], "The no-JavaScript offers changed"
     assert not BANNED.search(block[1]), "Banned copy or markup in the static offers"
