@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the bundle prices in the published pricing and download pages."""
+"""Build offline and check the bundle prices on pricing and download."""
 
 from html import unescape
 import json
@@ -7,12 +7,17 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
+import tempfile
+
+from test_thank_you_review_ask import environment, run, scratch_copy
 
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "f6b28f706059f3a1680b18abdcada6dce51669e3"
 MASTER = Path("/Users/matthewkerr/ops/kit/sale-bar/sale-bar.js")
-PRICE_SPAN = re.compile(rb'<span id="bundle-price">([^<]*)</span>')
+PRICE_SPAN = re.compile(rb'<span data-bundle-price>([^<]*)</span>')
+SALE_SCRIPT = re.compile(rb'<script id="bundle-sale-price">(.*?)</script>', re.S)
 LINKS = re.compile(rb'<a(?=\s|>)[^>]*>.*?</a>|<link(?=\s|>)[^>]*>', re.I | re.S)
 JSON_LD = re.compile(rb'<script type="application/ld\+json">.*?</script>', re.S)
 LEADS = {
@@ -25,22 +30,25 @@ def visible(fragment):
     return unescape(re.sub(rb"<[^>]+>", b"", fragment).decode("utf-8"))
 
 
-def fixture(route, lead):
+def fixture(destination, route, lead):
     path = f"site/{route}/index.html"
-    raw = (ROOT / path).read_bytes()
+    raw = (destination / path).read_bytes()
     base = subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=ROOT)
     assert LINKS.findall(PRICE_SPAN.sub(rb"\1", raw)) == LINKS.findall(base), f"{path}: links changed"
     assert JSON_LD.findall(raw) == JSON_LD.findall(base), f"{path}: JSON-LD changed"
 
-    script, = re.findall(rb'<script id="bundle-sale-price">(.*?)</script>', raw, re.S)
+    scripts = list(SALE_SCRIPT.finditer(raw))
+    assert len(scripts) == 1, f"{path}: expected one inline bundle sale script"
+    script = scripts[0]
     paragraph, = (p for p in re.findall(rb'<p\b[^>]*>(.*?)</p>', raw, re.S) if b"/buy/bundle?" in p)
-    span, = PRICE_SPAN.finditer(paragraph)
-    assert raw.count(b'id="bundle-price"') == 1, path
-    assert raw.index(span[0]) < raw.index(script), path
+    spans = list(PRICE_SPAN.finditer(paragraph))
+    assert len(spans) == len(PRICE_SPAN.findall(raw)) == 1, f"{path}: expected one bundle price span"
+    span = spans[0]
+    assert raw.index(span[0]) < script.start(), path
     assert not re.search(rb"</?(?:s|del|strike)\b|line-through", paragraph, re.I), path
     return {
         "path": path,
-        "script": script.decode("utf-8"),
+        "script": script[1].decode("utf-8"),
         "lead": lead,
         "before": visible(paragraph[:span.start()]),
         "price": visible(span[1]),
@@ -64,8 +72,10 @@ const cases = [
   ['2026-12-06T08:16:44Z', holiday],
   ['2026-12-06T09:00:00Z', holiday],
   ['2027-01-01T04:59:59Z', holiday],
+  ['2027-01-01T04:59:59.001Z', standard],
   ['2027-01-01T05:00:00Z', newYear],
   ['2027-02-01T04:59:59Z', newYear],
+  ['2027-02-01T04:59:59.001Z', standard],
   ['2027-02-01T05:00:00Z', standard],
 ];
 const banned = /%|\.\.|\b(?:percent(?:age)?|save|saving|was|off|half|discount|regular price|normally|only \d+ left|hurry)\b/i;
@@ -88,8 +98,8 @@ for (const {path, script, lead, before, price, after} of pages) {
       set innerHTML(value) { throw new Error(`${path}: use textContent for the price`); },
     };
     const document = {
-      getElementById(id) {
-        assert.equal(id, 'bundle-price', path);
+      querySelector(selector) {
+        assert.equal(selector, '[data-bundle-price]', path);
         return span;
       },
     };
@@ -105,7 +115,14 @@ def main():
     node = shutil.which("node")
     if not node:
         raise SystemExit("Node.js is required to test the bundle price scripts.")
-    data = {"master": str(MASTER), "pages": [fixture(route, lead) for route, lead in LEADS.items()]}
+    with tempfile.TemporaryDirectory(prefix="test-bundle-sale-price-") as temporary:
+        destination = Path(temporary)
+        scratch_copy(destination)
+        for route in LEADS:
+            (destination / f"site/{route}/index.html").unlink(missing_ok=True)
+        run(destination, [sys.executable, "-B", "scripts/build.py"], environment(destination), quiet=True)
+        data = {"master": str(MASTER), "pages": [fixture(destination, route, lead) for route, lead in LEADS.items()]}
+
     subprocess.run([node, "-e", NODE_TEST], input=json.dumps(data), text=True, check=True, cwd=ROOT)
     print("Bundle sale prices match the master and both pages pass all price states")
 

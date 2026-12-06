@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the thank-you offers offline against the sale master and base page."""
+"""Build offline and check the thank-you offers against the sale master and base page."""
 
 from html import escape, unescape
 import json
@@ -7,6 +7,10 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
+import tempfile
+
+from test_thank_you_review_ask import environment, run, scratch_copy
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -95,7 +99,14 @@ def main():
     if not node:
         raise SystemExit("Node.js is required to run the thank-you sale script test.")
 
-    raw = (ROOT / PAGE).read_bytes()
+    with tempfile.TemporaryDirectory(prefix="test-thank-you-sale-lines-") as temporary:
+        destination = Path(temporary)
+        scratch_copy(destination)
+        page_path = destination / PAGE
+        page_path.unlink(missing_ok=True)
+        run(destination, [sys.executable, "-B", "scripts/build.py"], environment(destination), quiet=True)
+        raw = page_path.read_bytes()
+
     base = subprocess.check_output(["git", "show", f"{BASE}:{PAGE}"], cwd=ROOT)
     assert LINK.findall(raw) == LINK.findall(base), "A thank-you link changed from the base page"
 
