@@ -1,0 +1,32 @@
+"""Check the sale bar script and its place on the published pages."""
+
+from pathlib import Path
+import re
+
+
+SITE = Path(__file__).resolve().parent.parent / "site"
+TAG = '<script src="/sale-bar.js" data-app="checkengine" defer></script>'
+REDIRECT = re.compile(r'<meta\b[^>]*\bhttp-equiv\s*=\s*["\']?refresh\b', re.I)
+
+
+def test_sale_bar_tag():
+    assert (SITE / "sale-bar.js").is_file(), "site/sale-bar.js is missing"
+
+    for page in sorted(SITE.rglob("*.html")):
+        path = page.relative_to(SITE)
+        raw = page.read_text(encoding="utf-8")
+        parts = {part.lower() for part in path.with_suffix("").parts}
+        if {"thank-you", "thankyou", "thanks", "404"}.intersection(parts):
+            assert "sale-bar.js" not in raw, path
+            continue
+        if "</head>" not in raw.lower() or REDIRECT.search(raw):
+            continue
+        assert raw.count(TAG) == 1, f"{path}: expected one sale bar tag"
+        assert raw.count("sale-bar.js") == 1, f"{path}: extra sale bar reference"
+        head = re.split(r"</head>", raw, maxsplit=1, flags=re.I)[0]
+        assert head.endswith(f"\n{TAG}\n"), f"{path}: expected the tag just before </head>"
+
+
+if __name__ == "__main__":
+    test_sale_bar_tag()
+    print("Sale bar tag check passed")

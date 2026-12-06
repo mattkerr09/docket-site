@@ -10,6 +10,8 @@ import unittest
 from urllib.parse import parse_qsl, urlencode, urlsplit
 from xml.etree import ElementTree
 
+from test_sale_bar_tag import TAG as SALE_BAR_TAG
+
 SITE = Path(__file__).resolve().parent.parent / "site"
 HUB_BUY = "https://kerr-affiliate-hub.kerrco.workers.dev/buy/"
 BUY_ENDPOINT = HUB_BUY + "docket"
@@ -211,7 +213,7 @@ class BuyLinks(unittest.TestCase):
         self.assertIn('<meta name="robots" content="noindex">', raw)
         for loc in ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc"):
             self.assertNotEqual(urlsplit(loc.text).path.rstrip("/"), "/buy")
-        self.assertIsNone(re.search(r'<script\b[^>]*\ssrc=', raw), "forwarder loads an external script")
+        self.assertNotRegex(raw.replace(SALE_BAR_TAG + "\n", "", 1), r'<script\b[^>]*\ssrc=')
         self.assertNotIn("plausible(", raw)
 
     @unittest.skipUnless(NODE, "Node.js is unavailable")

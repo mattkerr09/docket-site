@@ -7,6 +7,8 @@ import subprocess
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
+from test_sale_bar_tag import TAG as SALE_BAR_TAG
+
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 ROUTE = "/tools/llms-txt-generator/"
@@ -50,7 +52,7 @@ class Page(HTMLParser):
 def check_tool():
     path = SITE / ROUTE.strip("/") / "index.html"
     assert path.is_file(), f"missing {ROUTE}index.html"
-    page = Page(path.read_text(encoding="utf-8"))
+    page = Page(path.read_text(encoding="utf-8").replace(SALE_BAR_TAG + "\n", "", 1))
     assert not any(tag == "script" and "src" in attrs for tag, attrs in page.tags), \
         "the generator must run without external scripts"
     assert not any(tag == "form" and ("action" in attrs or "method" in attrs)

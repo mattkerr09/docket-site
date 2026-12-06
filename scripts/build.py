@@ -708,7 +708,13 @@ def write_llms_txt() -> None:
         f"checks across {N_LANES} areas, then one ranked plan of what to fix, in order, "
         f"with the markup to paste and a client-ready PDF report. {price_sentence()} "
         f"There is no subscription.", "> ", "> "))
-    out += ["", f"Price: {price_sentence()}", "", wrap(
+    out += ["", f"Price: {price_sentence()}"]
+    if brand.SITE_BRAND == "checkengine":
+        out += [
+            "Holiday sale: Check Engine SEO is $19.50 with code HOLIDAY at checkout, through December 31, 2026 at midnight Eastern.",
+            "New Year sale: Check Engine SEO is $26.13 with code NEWYEAR at checkout, January 1 to January 31, 2027 at midnight Eastern.",
+        ]
+    out += ["", wrap(
         "The crawl and the report stay on your computer, and there is no account. "
         "The app sends three anonymous counts, with no site address or audit result. "
         f"{F.optional_connectors_word().capitalize()} optional checks are on by "

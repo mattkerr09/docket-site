@@ -3183,6 +3183,12 @@ def render(
     robots = '<meta name="robots" content="noindex">' if noindex or noindex_only else ""
     if noindex_only and not noindex:
         robots += "\n"
+    sale_bar = ""
+    page_parts = Path(*path_parts, filename).with_suffix("").parts
+    if SITE_BRAND == "checkengine" and not {"thank-you", "thankyou", "thanks", "404"}.intersection(
+        part.lower() for part in page_parts
+    ):
+        sale_bar = '<script src="/sale-bar.js" data-app="checkengine" defer></script>\n'
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3222,7 +3228,7 @@ def render(
 {STYLE}{strip_no_script}{chr(10) + PHONE_DOWNLOAD_STYLE if phone_download else ""}{chr(10) + HOME_SALE_STYLE if home_sale else ""}
 {HOME_PROOF_STYLE + chr(10) if home_page else ""}{schema}
 {"" if browser_only else ANALYTICS}
-{"" if browser_only else META_PIXEL}</head>
+{"" if browser_only else META_PIXEL}{sale_bar}</head>
 <body{body_class}>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="mesh" aria-hidden="true"><b class="m1"></b><b class="m2"></b><b class="m3"></b></div>
