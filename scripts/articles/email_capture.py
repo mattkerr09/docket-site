@@ -17,8 +17,7 @@ is `len()` of the same object the page prints.
 **No external source, deliberately.** The obvious thing to reach for here is an
 industry statistic about email: return on spend, list value, signup conversion
 rates. Not one of the figures in circulation traces to a primary document that
-can be linked and dated, so none of them is on the page. The check itself is
-the citation; that is the whole argument of `docs/PAGE_ANATOMY.md`.
+can be linked and dated, so none of them is on the page. The check itself is the source.
 
 WHERE THE BRIEF WAS WRONG: section 9, and this time it caught the brief twice.
 

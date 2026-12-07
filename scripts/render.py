@@ -850,8 +850,7 @@ PLATFORMS = (f"{MACS}, {MACOS} or later, and 64-bit Windows" if WINDOWS
 # PRICE remains the checkout list price while the launch code is active.
 # Displayed launch copy uses FOUNDING_NOW. Comparison arithmetic uses LATER_PRICE.
 PRICE = 39
-#: LATER_PRICE is also the current list price. The launch code expires at
-#: FOUNDING_ENDS_AT. See docs/DECEMBER_PRICE_FLIP.md.
+#: The price after the launch code expires is the current list price.
 LATER_PRICE = 39
 LATER_STR = f"${LATER_PRICE}"
 
