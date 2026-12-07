@@ -102,8 +102,12 @@ CHECKED_HUMAN: dict[str, str] = {
     # Host read the three market-price sources on 2026-11-12 and again on 2026-11-22 (SEOProfy: starts around $500, up to
     # $5,000, page last updated 26 Oct 2026; WebFX: $101 to $750 for 43% of 250 surveyed; Ahrefs: agencies $3,209 a month,
     # page updated 15 August 2024): all three unchanged.
-    "audit-agency-prices-home": "22 November 2026",
-    "audit-agency-prices-pricing": "22 November 2026",
+    # Re-read again 2026-12-07T16:47Z for the home and /pricing/ refresh (ops DUE rows 133 and 142): SEOProfy in Chrome
+    # ("$500 and can go up to $5,000", Last Updated 26 Oct 2026), WebFX ($101-$750 for 43% of 250) and Ahrefs ($3,209 a
+    # month, Updated August 15, 2024) by direct fetch. All three unchanged, so only the home and pricing keys move; the
+    # checker page keeps its 22 November read.
+    "audit-agency-prices-home": "7 December 2026",
+    "audit-agency-prices-pricing": "7 December 2026",
     "audit-agency-prices-checker": "22 November 2026",
     # Host read both pricing pages on 2026-11-11 for the MCP access claim.
     "ai-assistants-mcp": "24 November 2026",
@@ -172,8 +176,8 @@ CHECKED_HUMAN: dict[str, str] = {
 }
 CHECKED_ISO: dict[str, str] = {
     "seomator": "2026-11-24",
-    "audit-agency-prices-home": "2026-11-22",
-    "audit-agency-prices-pricing": "2026-11-22",
+    "audit-agency-prices-home": "2026-12-07",
+    "audit-agency-prices-pricing": "2026-12-07",
     "audit-agency-prices-checker": "2026-11-22",
     "ai-assistants-mcp": "2026-11-24",
     "scrutiny": "2026-11-21",
