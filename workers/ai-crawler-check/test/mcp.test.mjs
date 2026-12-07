@@ -94,6 +94,17 @@ test('every tool meets the directory rules: title, read-only, name of 64 charact
   }
 })
 
+test('the five tool descriptions say when to use them in 500 characters or fewer', async () => {
+  const j = await (await handle(call(rpc('tools/list', {})), fetch, {})).json()
+  assert.equal(j.result.tools.length, 5)
+  for (const { name, description } of j.result.tools) {
+    assert.match(description, /^Use this when /, name)
+    assert.ok(description.length <= 500, name)
+  }
+  const crawler = j.result.tools.find((t) => t.name === 'check_ai_crawlers')
+  assert.match(crawler.description, /cannot see a firewall or CDN rule/)
+})
+
 test('the page check returns a score, problems by area and the top fix, and promotes nothing', async () => {
   const { fetchImpl } = net({
     'https://shop.com/': { status: 200, body: '<html></html>' },

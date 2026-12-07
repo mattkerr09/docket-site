@@ -31,12 +31,13 @@ export function guidePath(finding) {
 
 // The check supplies its first fix and its text line. Never fall through to a less important mapped finding.
 export function addGuide(out, family) {
-  if (!GUIDE_LINKS || family !== 'claude') return false
+  if (!GUIDE_LINKS || (family !== 'claude' && family !== 'chatgpt')) return false
   const { finding, after } = out.guide || {}
   if (!finding || !(finding.level === 'problem' || finding.level === 'warning' || finding.allowed === false)) return false
   const path = guidePath(finding)
   if (!path) return false
-  const url = `${BASE}${path}?utm_source=claude-connector`
+  const source = family === 'claude' ? 'claude-connector' : 'chatgpt-app'
+  const url = `${BASE}${path}?utm_source=${source}`
   const lines = out.text.split('\n')
   lines.splice(after + 1, 0, `How to fix it, step by step: ${url}`)
   out.text = lines.join('\n')
