@@ -9,10 +9,14 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 MARKDOWN_ALLOWED = {
+    # Public documentation for the GitHub Action defined in action.yml.
+    "ACTION.md",
     "README.md",
     "CHANGELOG.md",
     # The audit report page reads this sample to check the score it quotes.
     "data/real-questions-2026-11-11/audit.md",
+    # Public documentation for the AI crawler checker worker.
+    "workers/ai-crawler-check/README.md",
 }
 MARKERS = (
     b"~/ops",

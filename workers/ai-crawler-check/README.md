@@ -13,8 +13,7 @@ GET /health
 ## What it does and does not do
 
 - Reads **robots.txt only**, with the rules in `src/robots.js`: a port of
-  Docket's own parser (docket-app `backend/seo_engine/robots.py`), following
-  RFC 9309.
+  Docket's robots.txt parser, following RFC 9309.
   - Groups are merged.
   - The longest match wins, and Allow wins a tie.
   - A user-agent value is cut at the first invalid character, as Google does.
@@ -67,8 +66,6 @@ It stores daily counts by event, version and system in the same Durable Object
 as the MCP tallies. It logs no requests and forwards no request headers to that
 store. Only the existing limiter binding is used, with no IP cache fallback.
 Read the `app:` keys in `/mcp/stats` with the existing `X-Stats-Key` header.
-See [the server notes](../../docs/APP_COUNTS_SITE.md) for keys, retention and the
-separate app job's responsibilities.
 
 ## Test and deploy
 
