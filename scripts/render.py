@@ -2071,12 +2071,7 @@ nav{z-index:40}
 .faq-item h3{font-size:var(--t-lg);margin:0 0 .4rem}
 .faq-item p{font-size:var(--t-md);margin:0}
 
-/* ---- Futuristic touches (Matthew, 2026-10-09) -------------------------------
-   "make every site just a little bit better": the touches from a sister
-   site's stylesheet that this site lacked, in
-   Docket's own teal (~/ops/launch/FUTURISTIC-TOUCHES.md). It reverses the
-   ":root" note above that "nothing glows" on his word. Colors, copy, prices
-   and links are unchanged; all of it is CSS. */
+/* Teal lighting, a frosted navigation bar, and button highlights. */
 
 /* 1. Light bleeding down from the top behind the hero, with a fainter pool off
    to the right. Over the ruled grid, under the type. */
@@ -3044,6 +3039,13 @@ def render(
 
     phone_download = filename == "index.html" and (cat, slug) in {("", ""), ("download", "")}
     home_page = (cat, slug, filename) == ("", "", "index.html")
+    if home_page:
+        # Replace the internal note from articles/home.py before publishing.
+        body = re.sub(
+            r'<!-- The hero\'s second button became "[^"]+"(?:(?!-->).)*-->',
+            '<!-- The sample report is linked beside the download note. -->',
+            body, count=1, flags=re.S,
+        )
     home_sale = FOUNDING_OPEN and not browser_only and home_page
     if (cat, slug) == ("download", ""):
         # Keep the full sale sentence beside Buy, once. The other occurrences
