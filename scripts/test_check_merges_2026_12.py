@@ -116,7 +116,8 @@ def check_guide(path, slug, row, sitemap):
     assert not any(re.search(r"\bnoindex\b", value, re.I) for _, value in page.robots), path
     assert page.canonicals == [BASE + path], path
     assert BASE + path in sitemap, path
-    assert 'Updated <time datetime="2026-12-03">' in raw, path
+    updated = re.search(r'Updated <time datetime="(\d{4}-\d{2}-\d{2})">', raw)
+    assert updated and updated[1] >= "2026-12-03", path
     section = SECTION.search(raw)
     assert section, path
     prose = check_pages.visible(raw)

@@ -104,6 +104,15 @@ pair that fails (which page points where, and which page does not point back) be
 <p>It reports this at HIGH severity for a reason: a broken set is not a missed optimization.
 It is a feature that is fully implemented, looks correct on inspection, and does nothing.</p>
 
+<h2>Check that each alternate lists itself</h2>
+<p>The <code>intl.hreflang_self</code> check looks at pages that loaded and already had
+hreflang declarations. It compares each page's own URL with its declared targets and
+ignores trailing slashes. A URL with a different path or query still needs review. A
+missing self-reference is a medium finding. A site with no hreflang declarations skips
+this check.</p>
+<p>Add the page's final URL with the right language code. Then check independently that
+the other versions point back and that the targets load.</p>
+
 <h2>What a real crawl caught</h2>
 
 <p>For this update, we built a small local test
@@ -149,7 +158,7 @@ findings together.</p>
         h1="How to fix hreflang return tags",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / hreflang return tags',
         body=body,
-        modified="2026-12-03",
+        modified="2026-12-09",
         faq=[
             ("What is an hreflang return tag?",
              "If page A lists page B as a language alternate, B must list A in return. That "

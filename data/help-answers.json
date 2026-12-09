@@ -178,7 +178,7 @@
     "answer": "Use the public GitHub issue tracker for a crash or bug. For a Mac or Windows report, include your macOS or Windows version and what you were doing.",
     "source": {
       "source_path": "/contact/",
-      "claim": ["Report a crash or a bug", "Open an issue with your macOS version and what you were doing"]
+      "claim": ["Report a crash or a bug", "Open an issue with your app version, your macOS or Windows version, and what you were doing"]
     }
   },
   {

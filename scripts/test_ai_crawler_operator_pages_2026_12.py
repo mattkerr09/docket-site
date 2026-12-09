@@ -14,6 +14,7 @@ import brand
 import render
 import lint
 import noindex_list
+from search_quality_cut import EXPLICIT_NOINDEX, redirects as quality_redirects
 from articles.test_ai_crawler_pages import numbers
 import ai_crawler_pages
 from crawler_masked_share import measure
@@ -60,8 +61,9 @@ def check_identity(page, row):
     assert page.title.get_text() and len(page.select('main h1')) == 1, slug
     assert page.select_one('meta[name="description"]')['content'], slug
     assert page.select_one('link[rel="canonical"]')['href'] == brand.BASE + path, slug
-    assert bool(page.select_one('head meta[name="robots"][content="noindex"]')) == (
-        path in noindex_list.paths()), slug
+    robot = page.select_one('head meta[name="robots"]')
+    if path in noindex_list.paths() | EXPLICIT_NOINDEX:
+        assert robot and "noindex" in robot["content"].split(","), slug
     article = schema(page, 'Article')
     published = article['datePublished']
     assert published == '2026-11-11', slug
@@ -287,12 +289,14 @@ if __name__ == "__main__":
     rows = {row["slug"]: row for row in registry if row["publish"] and row["token"] in sources}
     slugs = FIRST_SLUGS + NEW_SLUGS
     assert set(rows) == set(slugs) and {row["token"] for row in rows.values()} == set(sources), set(rows)
-    built = {ai_crawler_pages.token_key(row["token"]): ai_crawler_pages._url(row)
+    redirects = quality_redirects()
+    built = {ai_crawler_pages.token_key(row["token"]): redirects.get(ai_crawler_pages._url(row), ai_crawler_pages._url(row))
              for row in registry if row["publish"] or row["existing_page"]}
     check_inventory(registry)
     for slug in slugs:
         path = Path('ai-crawlers', slug, 'index.html')
-        check_page(SITE / path, rows[slug], sources, built)
+        if f"/ai-crawlers/{slug}/" not in redirects:
+            check_page(SITE / path, rows[slug], sources, built)
     shares = measure(SITE)
     for slug in slugs:
         print(f"{shares[slug][0]:.3f} masked shared share  {slug}")

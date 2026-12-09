@@ -90,6 +90,14 @@ Plenty of pages have no rich result to earn. What the number is for is noticing 
 templates that <em>should</em> carry it do not: products, articles, FAQs, the pages with an
 eligible type sitting unclaimed.</p>
 
+<h2>When existing answers may need FAQ markup</h2>
+<p>The <code>schema.opportunity</code> check skips pages that already declare
+<code>FAQPage</code>. It looks for at least three headings it reads as questions and checks
+where a linked heading leads. A question that points to a different page can be navigation.</p>
+<p>This is a low-severity finding. Check that the page already answers each question in
+view of the reader. If you add markup, keep it in step with those answers as they change.
+The check gives no guarantee of a rich result.</p>
+
 <h2>Why the validator and the crawler disagree</h2>
 
 <p>Testing tools check one URL you paste in. The failures above are mostly template-level and
@@ -123,7 +131,7 @@ which is why this is a crawl problem rather than a validation problem.</p>
         h1="How to fix structured data errors",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / structured data errors',
         body=body,
-        modified="2026-12-03",
+        modified="2026-12-09",
         faq=[
             ("What happens if my JSON-LD has a syntax error?",
              "The whole block is discarded. Invalid JSON is not partially read, so a page "

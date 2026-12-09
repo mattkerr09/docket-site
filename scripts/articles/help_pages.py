@@ -89,7 +89,7 @@ Start with the task below. Each link goes to the guide that explains it.</p>
 <li><a href="/contact/">Report a crash, bug or finding you think is wrong</a>.</li>
 </ul>
 <p>Before you write to us, have three things ready: the version number at the top right of the app, which operating system you use, and what you were doing when it went wrong. With those we can usually answer the first time.</p>
-<p>Need to contact us? <a href="/support/">Get help with a purchase or prepare a bug report</a>.</p>
+<p>Need to contact us? <a href="/contact/">Get help with a purchase or prepare a bug report</a>.</p>
 <p>Still deciding, or just installed? <a href="/faq/">Read the buyer and setup questions</a>.</p>
 """
     return R.render(
@@ -99,57 +99,6 @@ Start with the task below. Each link goes to the guide that explains it.</p>
         crumb='<a href="/">Docket</a> / Help', body=R.with_next_step(body, "page-help", short=True),
         schema_type="CollectionPage",
         faq=[question_answer(quick[key], brief=True) for key in ("try", "price", "activate")],
-    )
-
-
-def support() -> Path:
-    body = f"""
-<p class="lede">Need help with a license, refund or payment? Email
-<a href="mailto:{R.SUPPORT_EMAIL}">{R.SUPPORT_EMAIL}</a>, or reply to your receipt.
-Keep those details private. <a href="/contact/">More: contact options</a>.</p>
-
-<h2>A finding looks wrong</h2>
-<p>Use the <a href="{R.ISSUES}/new">public issue tracker</a>. Send the details below so
-the same crawl can be run and the finding can be checked.</p>
-<ul>
-<li>The URL you audited.</li>
-<li>The check ID printed beside the finding.</li>
-<li>What you expected instead, and why. Link to the specification or vendor documentation
-if it supports your case.</li>
-</ul>
-<p><a href="/contact/">More: what a good bug report contains</a>.</p>
-
-<h2>The app crashed or has a bug</h2>
-<p><a href="{R.ISSUES}/new">Open an issue</a> and say what you were doing.
-For a Mac or Windows report, include your macOS or Windows version.
-<a href="/contact/">More: reporting a crash or bug</a>.</p>
-
-<h2>A license or payment problem</h2>
-<p>Email <a href="mailto:{R.SUPPORT_EMAIL}">{R.SUPPORT_EMAIL}</a> or reply to your receipt.
-These requests carry a name and order reference, so keep them out of the public tracker.
-<a href="/contact/">More: private contact</a>.</p>
-<ul>
-<li><a href="/legal/terms/">License rules, moving computers and a lost or broken computer</a>.</li>
-<li><a href="/legal/refunds/">Refund rules, how to ask and what happens to your copy</a>.</li>
-</ul>
-
-<h2>A security problem</h2>
-<p>Use the <a href="{R.REPO}/security/advisories/new">private security advisory form</a>.
-<a href="/contact/">More: reporting a security problem</a>.</p>
-
-<h2>What happens next</h2>
-<p>One person reads the inbox and tracker. A report with a URL and check ID gets a specific
-answer. If Docket is wrong, the correction is written down where the mistake was made.
-<a href="/contact/">More: what to expect back</a>.</p>
-<p>For setup or help reading an audit, <a href="/help/">choose a help guide</a>.
-For purchase and setup questions, <a href="/faq/">read the FAQ</a>.</p>
-"""
-    return R.render(
-        cat="support", slug="", title="Docket support: license, billing and bug reports",
-        desc="Get Docket support for a license, payment or site audit finding. Find what to send with a bug report and links to the refund and license rules.",
-        h1="Get help with Docket",
-        crumb='<a href="/">Docket</a> / <a href="/help/">Help</a> / Support',
-        body=R.with_next_step(body, "page-support", short=True), schema_type="ContactPage",
     )
 
 
@@ -163,7 +112,7 @@ The answers below cover the purchase, your first audit and where to get help.</p
 <p>Start with trying the app, its price, your computer and the license. Then read about setup,
 reports and problems after installing. Each answer links to the page with the full details.</p>
 <p>Want a guide for a task? <a href="/help/">Choose a help guide</a>.
-Need to report a problem? <a href="/support/">Contact support</a>.</p>
+Need to report a problem? <a href="/contact/">Contact support</a>.</p>
 """
     return R.render(
         cat="faq", slug="", title="Docket FAQ: buying, setup and your first audit",
@@ -175,4 +124,4 @@ Need to report a problem? <a href="/support/">Contact support</a>.</p>
 
 
 def build_all() -> list[Path]:
-    return [help_index(), support(), faq()]
+    return [help_index(), faq()]

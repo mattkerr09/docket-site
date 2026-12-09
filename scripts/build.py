@@ -20,13 +20,14 @@ import datetime
 import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import brand
 import noindex_list
+import search_quality_cut
 sys.path.append(str(HERE / "articles"))
 
 import facts as F  # noqa: E402
@@ -1916,12 +1917,13 @@ def vs_flat_redirect_stubs(pages: list[Path]) -> list[Path]:
     return stubs
 
 
-def repoint_check_links(redirects: dict[str, str]) -> None:
+def repoint_moved_links(redirects: dict[str, str]) -> None:
     """Keep links in assembled pages one click from the moved explanation."""
     if not redirects:
         return
-    hosts = {item["HOST"] for item in brand.BRANDS.values()}
-    hrefs = re.compile(r"""(<a\b[^>]*?\s+href\s*=\s*)(["'])(.*?)\2""", re.I | re.S)
+    base_hosts = {item["HOST"] for item in brand.BRANDS.values()}
+    hosts = base_hosts | {"www." + host for host in base_hosts}
+    hrefs = re.compile(r"""(<(?:a|area)\b[^>]*?\s+href\s*=\s*)(["'])(.*?)\2""", re.I | re.S)
 
     for page in SITE.rglob("*.html"):
         location = BASE + "/" + page.relative_to(SITE).as_posix().removesuffix("index.html")
@@ -1932,7 +1934,11 @@ def repoint_check_links(redirects: dict[str, str]) -> None:
                 return match[0]
             path = url.path.removesuffix("/index.html").rstrip("/") + "/"
             target = redirects.get(path)
-            return f"{match[1]}{match[2]}{target}{match[2]}" if target else match[0]
+            if target is None:
+                return match[0]
+            dest = urlsplit(target)
+            new_href = urlunsplit(("", "", dest.path, url.query, dest.fragment or url.fragment))
+            return f"{match[1]}{match[2]}{html.escape(new_href, quote=True)}{match[2]}"
 
         raw = page.read_text(encoding="utf-8")
         updated = hrefs.sub(repoint, raw)
@@ -2058,6 +2064,9 @@ def main() -> int:
     merges = check_merges.load()
     check_redirects = {row["check_path"]: row["guide_path"] + "#check"
                        for row in merges if row["outcome"] == "redirect"}
+    quality_redirects = search_quality_cut.redirects()
+    check_redirects.update({path: target for path, target in quality_redirects.items()
+                            if path.startswith("/checks/")})
     check_noindex = frozenset(row["check_path"] for row in merges if row["outcome"] == "noindex")
     pages: list[Path] = [home.build(), index_page.build(), checks_page()]
     # 20 November 2026 first screens: register the refreshed Ahrefs page here
@@ -2146,7 +2155,7 @@ def main() -> int:
     pages += priority_model.build_all()
     pages += ai_directives.build_all()
     pages += ai_crawler_blocking.build_all()
-    pages += ai_crawler_pages.build_all()
+    pages += ai_crawler_pages.build_all(skip_paths=quality_redirects.keys())
     pages += ai_bot_host_pages.build_all()
     pages += llms_adoption.build_all()
     pages += noindex_ai_crawlers.build_all()
@@ -2202,7 +2211,8 @@ def main() -> int:
     # Redirect stubs are not sitemap entries, just like the retired article addresses.
     legal_redirect_stubs()
     vs_flat_redirect_stubs(pages)
-    for path, target in check_redirects.items():
+    moved = check_redirects | quality_redirects
+    for path, target in moved.items():
         moved_stub(SITE / path.lstrip("/") / "index.html", path, target)
     download_redirect()
 
@@ -2215,11 +2225,12 @@ def main() -> int:
             branded = branded.replace("</footer>", brand.formerly_note() + "</footer>", 1)
         (SITE / relative).write_text(branded, encoding="utf-8")
 
-    repoint_check_links(check_redirects)
+    repoint_moved_links(moved)
     write_robots()
     write_llms_txt()
     write_offer()
-    write_sitemap(pages, exclude_paths=noindex_list.paths() | check_noindex)
+    write_sitemap(pages, exclude_paths=noindex_list.paths() | check_noindex
+                  | search_quality_cut.apply(pages, SITE))
     write_static()
     stamp_competitor_claims(pages)
 

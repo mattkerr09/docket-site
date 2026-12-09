@@ -103,6 +103,9 @@ The score describes the pages reached. Finish the crawl before judging the whole
 <p>Ask for ranked fixes because you need a place to start when the list is long. Ask for evidence per finding because someone must be able to find the page, inspect the problem and check the repair. Ask what could not be checked because a blank result can otherwise look like a clean bill of health.</p>
 <p>Save the report before you edit the site. After the repairs, compare the affected pages and the crawl coverage. A changed score is easier to trust when you can trace it to work you did. If you need the meaning of the audit itself, read <a href="/learn/seo-audit/">what an SEO audit is</a>.</p>
 
+<p>If you send audits to clients, see <a href="/for/agencies/">Check Engine's agency report setup</a>
+or <a href="/best/white-label-seo-audit-tools/">compare tools that put your name on reports</a>.</p>
+
 <h2>Source note</h2>
 <p>We read the report and full audit results. Quotes, area scores, the action plan and finding details come from that run.</p>
 """
@@ -113,6 +116,7 @@ The score describes the pages reached. Finish the crawl before judging the whole
         h1="SEO audit report: reading a real result",
         crumb='<a href="/learn/">Learn</a> / SEO audit report',
         body=body, published="2026-11-11",
+        modified="2026-12-09",
         faq=[
             ("Should I send a client only the audit score?",
              "Send the coverage note and the fixes with it. A client needs to know which part of their site the result describes before agreeing to the work."),

@@ -2013,6 +2013,31 @@ HUB_TITLES = {
 }
 
 
+WORKED_EXAMPLES = {
+    "security.mixed_content": """
+<h2>Worked example: an insecure script and photo</h2>
+<p>Suppose the HTTPS home page links to <code>http://static.example/menu.js</code> and
+<code>http://static.example/banner.jpg</code>. A second HTTPS page loads only the banner
+over HTTP. The report puts the home page in the high-severity group once. The second page
+lands in the medium group.</p>
+<p>Open each file over HTTPS and check that it still returns the right content. Update the
+template that loads the script and the stored image address. Reload both pages with the
+browser's Network panel open. Check the script and image requests, then try the menu.</p>
+""",
+    "brand.positioning": """
+<h2>Worked example: a shop that repairs bikes</h2>
+<p>Suppose six indexable service pages have descriptions with no subject word in common.
+The home page says “Ride again”, the tune-up page says “Ready for spring”, and the other
+pages are just as vague. The audit has enough descriptions for the test and may flag a
+missing shared message.</p>
+<p>Say which service each page covers. “Bike repairs for flat tires” and “Bike repairs for
+loose brakes” give two distinct reasons to visit. If both “bike” and “repairs” fit three of
+the six pages, the two words meet the shared-term rule for that sample. Read each
+description aloud to check it still sounds like the service on that page.</p>
+""",
+}
+
+
 def body(row: dict) -> str:
     e = escape
     fields = row["field_audits"]
@@ -2035,7 +2060,7 @@ def body(row: dict) -> str:
             '<h2>Why it matters</h2>'
             f'<p>{e(row["why"])}</p>'
             '<h2>How to fix it</h2>'
-            f'<p>{e(row["fix"]["text"])}</p>' + related +
+            f'<p>{e(row["fix"]["text"])}</p>' + WORKED_EXAMPLES.get(row["id"], "") + related +
             '<h2>What we found in field audits</h2>' + field_note +
             '<h2>Method note</h2>'
             f'<p><code>{e(source["file"])}</code>, '
@@ -2168,6 +2193,7 @@ def check_page(row: dict, *, noindex_only: bool = False) -> Path:
         crumb='<a href="/">Check Engine</a> / <a href="/checks/">Checks</a> / Reference',
         body=body(row), closer=next_step("check-" + row["slug"]),
         faq=faq(row), published="2026-11-11",
+        modified="2026-12-09" if row["id"] in WORKED_EXAMPLES else None,
         noindex_only=noindex_only or f'/checks/{row["slug"]}/' in noindex_list.paths(),
     )
 

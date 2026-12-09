@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 from test_rename_brand import Page, build
 
 ROOT = Path(__file__).resolve().parent.parent
-ROUTES = ("help", "support", "faq")
+ROUTES = ("help", "faq")
 FORBIDDEN = re.compile(r"Black Friday|half price|%\s*off", re.I)
 
 
@@ -92,6 +92,7 @@ def check_built(root):
                 assert target.is_file(), (route, href.path)
         footer = re.search(r"<footer\b.*?</footer>", raw, re.S)[0]
         nav = re.search(r"<nav\b.*?</nav>", raw, re.S)[0]
+        assert '<a href="/contact/">Support</a>' in footer
         for linked in ROUTES:
             assert f'href="/{linked}/"' in footer
             assert f'href="/{linked}/"' not in nav
@@ -116,7 +117,7 @@ def check_built(root):
         assert item["name"] == brand.text(html.unescape(question))
         assert html.unescape(item["acceptedAnswer"]["text"]) == html.unescape(brand.text(answer))
         assert words(brand.text(answer)) in words(help_raw)
-    assert 'href="mailto:support@checkengineseo.com"' in (site / "support/index.html").read_text()
+    assert 'href="mailto:support@checkengineseo.com"' in (site / "contact/index.html").read_text()
 
     bundle = json.loads((root / "data/bundle.json").read_text())
     pricing = (site / "pricing/index.html").read_text()

@@ -150,6 +150,16 @@ network</a>, published {VC['published']}, found none of the major ones did, apar
 assembled in the browser is effectively blank to them even when every rule permits it.
 <a href="/learn/ai-search-visibility/">AI search visibility</a> covers the rest of that.</p>
 
+<h2>What happens when an old crawler name is still in robots.txt?</h2>
+<p>The <code>ai.dead_crawler_directive</code> check reads a nonempty robots.txt file and
+looks for retired crawler names and names no crawler can match. It compares the old
+restrictions with the wildcard group and any live replacement, even if the replacement
+sits in a separate group.</p>
+<p>If an old name leaves an intended restriction uncovered, the audit reports medium
+severity. If the live rules already cover it or the old group contains no restriction,
+the audit reports a notice. Find the live group before you edit. Carry over the rules you
+still need, then check which rule applies before removing the old name.</p>
+
 <p>To see what your own robots.txt says to each crawler in the table, use the free
 <a href="/tools/ai-crawler-checker/">AI crawler checker</a>. For Anthropic&rsquo;s three crawlers in
 detail, see <a href="/learn/what-is-claudebot/">What is ClaudeBot?</a></p>
@@ -158,7 +168,7 @@ detail, see <a href="/learn/what-is-claudebot/">What is ClaudeBot?</a></p>
 """
     return render(
         cat="learn", slug="ai-crawler-directives",
-        modified="2026-11-22",  # "the only mechanism these operators document" became "with one exception" (Anthropic's 30 October signal)
+        modified="2026-12-09",
         title="AI crawler directives: which to block, which to keep",
         desc=(f"Docket checks {F.ai_agents_word()} AI crawlers from "
               f"{F.ai_agent_operators()} companies. Blocking a training bot and blocking a "

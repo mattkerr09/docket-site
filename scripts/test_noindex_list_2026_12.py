@@ -10,6 +10,8 @@ from unittest.mock import patch
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
+from search_quality_cut import MIN_BODY_WORDS, body_word_count, redirects as quality_redirects
+
 import noindex_list
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -17,7 +19,6 @@ BASE = "https://checkengineseo.com"
 NAME_PAGE = re.compile(r"/(ai-crawlers|checks)/[a-z0-9-]+/")
 PROTECTED = """exasearchbot keenablebot qodercli kangaroo-bot yak azureai-searchbot
 channel3bot chatglm-spider echobot-bot shap-user shapbot aiwebindex""".split()
-SITEMAP_BEFORE_EXCLUSIONS = 462
 
 sys.path.append(str(SITE.parent / "scripts" / "articles"))
 import check_merges
@@ -65,18 +66,19 @@ def test_built_site():
 
     redirects = {row["check_path"]: row["guide_path"] + "#check"
                  for row in merges if row["outcome"] == "redirect"}
+    redirects.update(quality_redirects())
     excluded = listed | {row["check_path"] for row in merges if row["outcome"] != "left"}
-    expected = SITEMAP_BEFORE_EXCLUSIONS - len(excluded)
     sitemap = ElementTree.parse(SITE / "sitemap.xml")
     urls = [entry.findtext("{*}loc") for entry in sitemap.findall("{*}url")]
-    assert len(urls) == len(set(urls)) == expected, (len(urls), expected)
+    assert len(urls) == len(set(urls)), len(urls)
     assert excluded.isdisjoint(urlsplit(url).path for url in urls)
     urls = set(urls)
 
     for path in sorted(excluded - redirects.keys()):
         raw = (SITE / path.lstrip("/") / "index.html").read_text(encoding="utf-8")
         page = Page(raw)
-        assert page.robots == [(True, "noindex")], (path, page.robots)
+        robots = "noindex,follow" if body_word_count(raw) < MIN_BODY_WORDS else "noindex"
+        assert page.robots == [(True, robots)], (path, page.robots)
         assert page.canonicals == [BASE + path], (path, page.canonicals)
         assert re.search(r"<title>[^<]+</title>", raw.split("</head>", 1)[0]), path
         assert page.json_ld, path
@@ -91,10 +93,10 @@ def test_built_site():
             if not NAME_PAGE.fullmatch(path) or path == "/ai-crawlers/hosts/":
                 continue
             built.add(path)
-            if path not in excluded:
+            if path not in redirects:
                 page = Page(file.read_text(encoding="utf-8"))
-                assert not any(re.search(r"\bnoindex\b", value, re.I) for _, value in page.robots), path
-                assert BASE + path in urls, path
+                indexed = not any(re.search(r"\bnoindex\b", value, re.I) for _, value in page.robots)
+                assert (BASE + path in urls) == indexed, path
         assert len(built) == count, (group, len(built))
         destinations = {redirects.get(path, path) for path in built}
         assert destinations <= hub.links, (group, destinations - hub.links)

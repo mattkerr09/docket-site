@@ -231,8 +231,8 @@ These carry an order reference and a name, so never a public issue</td></tr>
 <tr><td>Report a wrong or confusing finding</td>
 <td><a href="{ISSUES}/new">Open an issue</a> with the URL you audited and the check ID. It is printed next to every finding, like <code>index.byte_cap</code></td></tr>
 <tr><td>Report a crash or a bug</td>
-<td><a href="{ISSUES}/new">Open an issue</a> with your macOS version and what you were
-doing</td></tr>
+<td><a href="{ISSUES}/new">Open an issue</a> with your app version, your macOS or Windows version, and what you were
+doing just before the problem</td></tr>
 <tr><td>Ask whether Docket does something</td>
 <td>Check <a href="/learn/what-docket-checks/">the full check list</a> first, then
 <a href="{ISSUES}/new">ask</a></td></tr>
@@ -258,6 +258,11 @@ documentation says otherwise, a link to it settles the question immediately. Doc
 cite their sources for the same reason.</li>
 </ul>
 
+<p>For license rules, including moving to another computer, see the
+<a href="/legal/terms/">license terms</a>. The <a href="/legal/refunds/">refund policy</a>
+explains how to ask for a refund and what happens to your copy. The <a href="/help/">help guides</a>
+cover setup and reading an audit. The <a href="/faq/">FAQ</a> covers buying and getting started.</p>
+
 <h2>What to expect back</h2>
 
 <p>One person reads the inbox and the tracker, so there is no response-time promise here. An invented one
@@ -276,6 +281,7 @@ the correction gets written down where the mistake was made.</p>
         crumb='<a href="/">Docket</a> / Contact',
         body=body,
         published="2026-08-07",
+        modified="2026-12-09",
         schema_type="ContactPage",
         faq=[
             ("How do I report a finding I think is wrong?",

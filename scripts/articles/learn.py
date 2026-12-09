@@ -113,6 +113,15 @@ were at {m['ecommerce_pct']}% and local businesses at {m['local_pct']}%.</p>
 not a competitive advantage you can win. It is table stakes you can lose by accident, usually
 via a copied robots.txt block.</p>
 
+<h2>Where to check private AI settings</h2>
+<p>The <code>ai.unmeasurable_optout</code> notice tells you to review the setting inside the
+provider account. Check Engine reads the public crawler access table. When that table is
+nonempty and shows a block for every crawler the audit uses to test citation access, the
+notice is left out. The private setting still needs an account check. The notice carries
+no score.</p>
+<p>Ask the person who manages the account to confirm the setting and record the date.
+Check robots.txt and the server response separately to see what a public crawler can reach.</p>
+
 <h2>What about llms.txt?</h2>
 <p><code>llms.txt</code> is a proposed convention for pointing models at your best content.
 Google&rsquo;s documentation on AI Overviews says you don&rsquo;t need &ldquo;AI text files&rdquo;
@@ -141,7 +150,7 @@ blocking and what it costs you. It runs on your computer, and the crawl and the 
 """
     return render(
         cat="learn", slug="ai-search-visibility",
-        modified="2026-12-03",
+        modified="2026-12-09",
         title="AI search visibility: how to get cited by ChatGPT and Claude",
         desc=("Whether a model can reach, read and quote your site. The three gates ("
               "crawler access, server-side rendering, entity clarity) with measured "

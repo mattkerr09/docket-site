@@ -1391,6 +1391,55 @@ TRAFFIC_POINTERS = {
 }
 
 
+def _exact_name_counts(rows: list[dict], confirmation: dict[str, str]) -> str:
+    """Keep one survey row per token, with operator evidence next to the counts."""
+    cells = []
+    for row in rows:
+        counts = row["overall"]
+        cells.append([f'<code>{escape(row["token"])}</code>', confirmation[row["slug"]],
+                      _n(counts["named"]), _n(counts["named_blocked"]), _n(counts["blocked"])])
+    table = _table(["Name in the survey", "Operator source", "Files naming it",
+                    "Blocks in files naming it", "All recorded blocks"], cells)
+    return (table + f'<p>The October survey could read {_n(rows[0]["overall"]["readable"])} '
+            'robots.txt files. The last column also counts whole-site blocks in files where '
+            'we did not record that exact name. The counts describe the files we read.</p>')
+
+
+def _name_section(row: dict, rows: list[dict]) -> str:
+    if row["slug"] == "google-notebooklm":
+        confirmation = {"google-notebooklm": "Google lists it as a former name",
+                        "notebooklm": "The Google page gives no bare name"}
+        note = ("Google names Google-GeminiNotebook as the current fetcher. The bare NotebookLM "
+                "name turned up in robots.txt. Keep its count separate when reading the survey.")
+    elif row["slug"] == "yandexadditionalbot":
+        confirmation = {"yandexadditionalbot": "No confirmation in our saved sources",
+                        "yandexadditional": "No confirmation in our saved sources"}
+        note = ("The community list ties both names to YandexGPT quick answers. We counted each "
+                "spelling separately. Compare the exact name with your logs before editing a rule.")
+    else:
+        return ""
+    by_slug = {item["slug"]: item for item in rows}
+    return ('<h2>Which exact names appear in robots.txt?</h2>'
+            + _exact_name_counts([by_slug[slug] for slug in confirmation], confirmation)
+            + f'<p>{note}</p>')
+
+
+def _ai2_section(rows: list[dict]) -> str:
+    confirmation = {"ai2bot": "AI2 prints this name in its request string",
+                    "ai2bot-deepresearcheval": "AI2 notice gives no match",
+                    "ai2bot-dolma": "AI2 notice gives no match"}
+    by_slug = {row["slug"]: row for row in rows}
+    source = F.ai_crawler_operator_sources()["Ai2Bot-Dolma"]
+    return ('<section id="ai2"><h2>AI2 crawler names</h2>'
+            '<p>The <a href="https://allenai.org/crawler">AI2 crawling notice</a>, read on '
+            + _read_date(source["read"]) + ', describes one crawler named AI2 Bot and gives '
+            'a request string containing <code>AI2Bot</code>. The other names appear in '
+            'robots.txt and in the community list. The notice gives no matching request '
+            'string or robots.txt policy for those names.</p>'
+            + _exact_name_counts([by_slug[slug] for slug in confirmation], confirmation)
+            + '</section>')
+
+
 def _page(row: dict, rows: list[dict]) -> Path:
     token, month = escape(row["token"]), row["method"]["month"]
     pointer = TRAFFIC_POINTERS.get(row["token"], "")
@@ -1403,12 +1452,14 @@ def _page(row: dict, rows: list[dict]) -> Path:
         body = (f'<p class="lede">{_opening(row)}</p>' + pointer + _reference(row) + _measurement(row)
                 + _change(row) + _rules(row) + _context(row, rows))
         faq = _faq(row)
+    names = _name_section(row, rows)
+    modified = "2026-12-09" if names else ("2026-12-03" if source else ("2026-11-21" if pointer else None))
     return render(cat="ai-crawlers", slug=row["slug"],
                   title=escape(_title(row["token"])),
                   h1=token, desc=f'{row["token"]} in the {month} robots.txt survey. Operator, purpose, named and blocked counts, and rules to allow or block it.',
                   crumb=f'<a href="/ai-crawlers/">AI crawlers</a> / {token}',
-                  body=body, faq=faq,
-                  published="2026-11-11", modified="2026-12-03" if source else ("2026-11-21" if pointer else None),
+                  body=body + names, faq=faq,
+                  published="2026-11-11", modified=modified,
                   noindex_only=f'/ai-crawlers/{row["slug"]}/' in noindex_list.paths(),
                   closer=closer)
 
@@ -1470,17 +1521,18 @@ the saved community <a href="{REFERENCE}">ai.robots.txt reference</a>.</p><div c
 <p>Named by counts files naming the crawler in a User-agent line. Blocked by counts instructions to stay out of the whole site.
 Some totals include rules for every crawler, while others count named rules alone. Each linked page explains which count it uses,
 how many files we could read, and how the leading sites compare.
-<a href="/learn/ai-crawler-directives/">Read the survey method</a>.</p>{SORT_SCRIPT}'''
+<a href="/learn/ai-crawler-directives/">Read the survey method</a>.</p>{_ai2_section(rows)}{SORT_SCRIPT}'''
     return render(cat="ai-crawlers", slug="", title=f'AI crawler index, {method["month"]}',
                   desc='Compare AI crawler operators, purposes and measured robots.txt naming and blocking counts from the October survey.',
                   h1="AI crawler index", crumb="AI crawlers", body=body,
-                  published="2026-11-11", closer=_next_step("ai-crawlers-index"))
+                  published="2026-11-11", modified="2026-12-09", closer=_next_step("ai-crawlers-index"))
 
 
-def build_all() -> list[Path]:
+def build_all(*, skip_paths=()) -> list[Path]:
     write_data()
     data = F.ai_crawler_pages()
-    pages = [_page(row, data["rows"]) for row in data["rows"] if row["publish"]]
+    pages = [_page(row, data["rows"]) for row in data["rows"]
+             if row["publish"] and _url(row) not in skip_paths]
     return [_index(data["rows"], data["method"]), *pages]
 
 

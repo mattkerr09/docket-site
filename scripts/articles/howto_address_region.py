@@ -184,6 +184,14 @@ finding is a statement about what the tool read, and that is worth remembering i
 directions:</strong> when it is wrong about you, and when it is quiet about something it never
 saw.</p>
 
+<h2>How the audit decides if local checks apply</h2>
+<p>The <code>local.applicable</code> check reads business markup, addresses, location or
+contact links, and local wording. Ask whose address the site lists. An online directory
+can show the premises of several shops while the directory itself operates online.</p>
+<p>Both applicable and outside scope are passes. If no pages load, or all the main content
+needs JavaScript, the result can stay open and produce a notice. Check who the markup
+describes and make key business details readable before running the audit again.</p>
+
 <h2>Where this sits in an audit</h2>
 
 <p>The registered checks are <code>local.nap</code>, which compares your name, address and phone
@@ -205,6 +213,7 @@ the map pack &rarr;</a>. And if the address is there but written several ways, t
         h1="Where an audit looks for your address",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / Address findings',
         body=body,
+        modified="2026-12-09",
         faq=[
             ("Why does an audit say my site has no address when it is in the footer?",
              "Because most content checks strip the navigation, header and footer before reading "
