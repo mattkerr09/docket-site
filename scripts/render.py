@@ -3039,13 +3039,6 @@ def render(
 
     phone_download = filename == "index.html" and (cat, slug) in {("", ""), ("download", "")}
     home_page = (cat, slug, filename) == ("", "", "index.html")
-    if home_page:
-        # Replace the internal note from articles/home.py before publishing.
-        body = re.sub(
-            r'<!-- The hero\'s second button became "[^"]+"(?:(?!-->).)*-->',
-            '<!-- The sample report is linked beside the download note. -->',
-            body, count=1, flags=re.S,
-        )
     home_sale = FOUNDING_OPEN and not browser_only and home_page
     if (cat, slug) == ("download", ""):
         # Keep the full sale sentence beside Buy, once. The other occurrences

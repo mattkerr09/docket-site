@@ -482,12 +482,7 @@ def body() -> str:
   {hero_facts()}
   <p class="hero-maker">I'm Matthew Kerr, and I build Check Engine in Grand Rapids. Our screen recording shows it auditing this site in {speed_words(HERO['seconds'])}.</p>
   {BNPL_BLOCK}
-  <!-- The hero's second button became "See a full sample report" (Matthew's
-       plan, 2026-09-24), which left a buyer holding a key with no download on
-       the homepage — and ~/ops's shipped-activation and updater-signature
-       gates, which test the DMG this page links, with nothing to measure.
-       One quiet line keeps both. The hero is two buttons now (Article Studio's blind score), so the sample
-       report is a text link here, not a third button. -->
+  <!-- The sample report is linked beside the download note. -->
   <p class="hero-note">The free version is the {DMG_SIZE} Mac download.{(f' Intel Mac? <a href="{download_url("home-try-free-intel", to=INTEL_DMG)}" data-ev="Download" data-ev-button="home-try-free-intel">Get the Intel version</a>.') if INTEL else ''}{sample_link("home-hero")}</p>
   {proof}
   <p class="hero-note">No page meter, no credit counter, nothing to check before you run an audit.</p>
