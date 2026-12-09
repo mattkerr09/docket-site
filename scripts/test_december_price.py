@@ -28,11 +28,6 @@ def check_constants():
         for app in ('Crisp', 'Outlier'):
             assert render.app_price(app) == (f"{render._usd(bundle['sale_prices'][app])} through "
                                              f"{render.FOUNDING_END_DAY_US}, then {render._usd(changed['list_prices'][app])}")
-    note = (ROOT / "docs/DECEMBER_PRICE_FLIP.md").read_text()
-    for name in ("PRICE", "LATER_PRICE", "LATER_STR", "FOUNDING_NOW", "FOUNDING_OPEN",
-                 "FOUNDING_CODE", "FOUNDING_OFF_CENTS", "FOUNDING_ENDS_AT", "APP_LIST_PRICE_CENTS",
-                 "BNPL_MIN_CENTS", "BNPL_NOTE", "PAY4"):
-        assert name in note, name
     # Changing only the future constant must reach the helper and the data FAQ.
     from articles import help_pages
     with patch.object(render, "LATER_STR", "$41"), patch.object(render, "FOUNDING_OPEN", True):

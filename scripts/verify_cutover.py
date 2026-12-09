@@ -558,6 +558,7 @@ def self_test():
         def log_message(self, *args):
             pass
 
+    # Skip any ports reserved for other local tests.
     ports_file = Path(__file__).resolve().parent.parent / "docs/PORTS.md"
     reserved = set(re.findall(r"\b89[5-9][0-9]\b", ports_file.read_text())) if ports_file.exists() else set()
     server = None
@@ -595,7 +596,7 @@ def self_test():
         total = exercise_fixture(fixture, fetch)
         print(f"PASS offline self-test: {total} checks; loopback port {server.server_port}; no live requests")
         if not ports_file.exists():
-            print("NOTE docs/PORTS.md does not exist; the test selects a spare port in 8950-8999.")
+            print("NOTE The test picks a free port from 8950 to 8999.")
         return 0
     finally:
         server.shutdown()

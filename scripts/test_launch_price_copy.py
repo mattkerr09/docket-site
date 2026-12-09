@@ -57,7 +57,10 @@ def stale_list_price(text):
 
 def scratch(destination):
     for directory in ("scripts", "data", "site", "docs"):
-        shutil.copytree(ROOT / directory, destination / directory,
+        source = ROOT / directory
+        if directory == "docs" and not source.is_dir():
+            continue
+        shutil.copytree(source, destination / directory,
                         ignore=shutil.ignore_patterns("__pycache__", "*.env"))
     worker = Path("workers/ai-crawler-check")
     shutil.copytree(ROOT / worker / "src", destination / worker / "src",
