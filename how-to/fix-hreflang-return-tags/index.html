@@ -16,7 +16,7 @@
 <meta name="description" content="Each alternate must link back to the exact same URL and list itself. Fix hreflang return tags with a shared block, plus see what a real crawl caught.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="ee0f5f34359b">
+<meta name="build-id" content="647c31ffb7ec">
 <link rel="canonical" href="https://checkengineseo.com/how-to/fix-hreflang-return-tags/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -950,7 +950,7 @@ nav{background:rgba(7,12,13,.72);
 <noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine crawls a website, runs 99 checks across SEO, copy, speed, structured data, local visibility, AI search visibility and marketing conversion, and returns a ranked list of what to fix. The crawl and the report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg", "offers": [{"@type": "Offer", "name": "Pro", "price": "39.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "The rest of the problems, the ranked fix plan and the markup to paste."}], "featureList": "99 checks, ranked action plan, PDF report, scheduled monitoring, competitor comparison, AI crawler access audit", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Check Engine", "item": "https://checkengineseo.com/"}, {"@type": "ListItem", "position": 2, "name": "Fix it", "item": "https://checkengineseo.com/how-to/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to fix hreflang return tags", "description": "Each alternate must link back to the exact same URL and list itself. Fix hreflang return tags with a shared block, plus see what a real crawl caught.", "datePublished": "2026-08-10", "dateModified": "2026-12-03", "author": {"@type": "Person", "name": "Matthew Kerr", "description": "Builds Check Engine. Every number on this site comes from running it."}, "publisher": {"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "url": "https://checkengineseo.com/"}, "mainEntityOfPage": "https://checkengineseo.com/how-to/fix-hreflang-return-tags/", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to fix hreflang return tags", "description": "Each alternate must link back to the exact same URL and list itself. Fix hreflang return tags with a shared block, plus see what a real crawl caught.", "datePublished": "2026-08-10", "dateModified": "2026-12-09", "author": {"@type": "Person", "name": "Matthew Kerr", "description": "Builds Check Engine. Every number on this site comes from running it."}, "publisher": {"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "url": "https://checkengineseo.com/"}, "mainEntityOfPage": "https://checkengineseo.com/how-to/fix-hreflang-return-tags/", "inLanguage": "en"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an hreflang return tag?", "acceptedAnswer": {"@type": "Answer", "text": "If page A lists page B as a language alternate, B must list A in return. That reciprocal declaration is the return tag. Without it the declaration is one-way and search engines ignore it."}}, {"@type": "Question", "name": "Does every page need to list itself in hreflang?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each page in the set must include a self-referencing hreflang entry alongside the entries for the other versions. Omitting it is the most common way a set breaks."}}, {"@type": "Question", "name": "Can hreflang and canonical tags conflict?", "acceptedAnswer": {"@type": "Answer", "text": "They can, and it is the conflict that undoes most correct-looking setups. Each language version must canonicalise to itself. A canonical pointing at another language says that page is a duplicate, which removes it from the set."}}, {"@type": "Question", "name": "Why can't I spot this by viewing the page source?", "acceptedAnswer": {"@type": "Answer", "text": "Because nothing is wrong on the page you are looking at. Every tag can be present and valid in isolation; the error exists only in the relationship between two pages, so finding it requires fetching both and comparing them."}}, {"@type": "Question", "name": "What does 'no return tags' mean?", "acceptedAnswer": {"@type": "Answer", "text": "A page lists an alternate that does not list it back, or lists it back at a different URL, such as a variant with a query string or http instead of https. Use the same URL on both sides. A missing trailing slash alone won't trigger the finding."}}]}</script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script src="https://kerr-lead-agent.kerrco.workers.dev/embed.js" defer></script>
@@ -997,7 +997,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <a class="btn" href="/download/#buy" data-ev="Buy" data-ev-button="nav">Get Check Engine</a>
 </div></nav>
 <main id="main">
-<article><div class="wrap"><div class="crumb"><a href="/">Check Engine</a> / <a href="/how-to/">Fix it</a> / hreflang return tags</div><h1>How to fix hreflang return tags</h1><p class="byline">By Matthew Kerr<span class="sep">·</span>Published <time datetime="2026-08-10">10 August 2026</time><span class="sep">·</span>Updated <time datetime="2026-12-03">3 December 2026</time></p>
+<article><div class="wrap"><div class="crumb"><a href="/">Check Engine</a> / <a href="/how-to/">Fix it</a> / hreflang return tags</div><h1>How to fix hreflang return tags</h1><p class="byline">By Matthew Kerr<span class="sep">·</span>Published <time datetime="2026-08-10">10 August 2026</time><span class="sep">·</span>Updated <time datetime="2026-12-09">9 December 2026</time></p>
 
 <p class="lede">If page A lists page B as a language alternate, B must list A back with the
 exact same URL. Every page must list itself too. Fix hreflang return tags by generating one
@@ -1081,6 +1081,15 @@ pair that fails (which page points where, and which page does not point back) be
 <p>It reports this at HIGH severity for a reason: a broken set is not a missed optimization.
 It is a feature that is fully implemented, looks correct on inspection, and does nothing.</p>
 
+<h2>Check that each alternate lists itself</h2>
+<p>The <code>intl.hreflang_self</code> check looks at pages that loaded and already had
+hreflang declarations. It compares each page's own URL with its declared targets and
+ignores trailing slashes. A URL with a different path or query still needs review. A
+missing self-reference is a medium finding. A site with no hreflang declarations skips
+this check.</p>
+<p>Add the page's final URL with the right language code. Then check independently that
+the other versions point back and that the targets load.</p>
+
 <h2>What a real crawl caught</h2>
 
 <p>For this update, we built a small local test
@@ -1141,7 +1150,7 @@ findings together.</p>
 <div><h2 class="foot-h">Contact</h2>
 <a href="/about/">About Check Engine</a>
 <a href="/contact/">Get in touch</a>
-<a href="/help/">Help</a><a href="/support/">Support</a><a href="/faq/">FAQ</a>
+<a href="/help/">Help</a><a href="/contact/">Support</a><a href="/faq/">FAQ</a>
 <a href="/bot/">Our crawler</a>
 <a href="https://github.com/mattkerr09/docket-site/issues">Issue tracker</a>
 <a href="/legal/privacy/">Privacy</a><a href="/legal/terms/">Terms</a>
