@@ -18,9 +18,9 @@
     crisp:          ["Crisp Pro", 2900],
     outlier:        ["Outlier", 3900],
     checkengine:    ["Check Engine SEO", 3900],
-    gridhound:      ["Grid Hound Pro", 1900],
-    stitchograph:   ["Stitchograph Pro", 1900],
-    bedsidereader:  ["Bedside Reader Pro", 1900],
+    gridhound:      ["Grid Hound Pro", 2900],
+    stitchograph:   ["Stitchograph Pro", 2900],
+    bedsidereader:  ["Bedside Reader Pro", 2900],
     cardlifeboat:   ["Card Lifeboat", 2900],
     grammarnest:    ["Grammarnest Pro", 2900],
     mindtheminutes: ["Mind the Minutes", 3900],
@@ -73,7 +73,7 @@
     var doc = win.document;
     var tag = doc.currentScript || doc.querySelector('script[src*="sale-bar"][data-app]');
     var app = tag && tag.getAttribute("data-app");
-    var bar = null, timer = null;
+    var bar = null, timer = null, shownSoon;
 
     function hiddenKey(code) { return "kc-sale-hidden-" + code; }
 
@@ -94,6 +94,7 @@
         padding: "9px 44px 9px 14px", textAlign: "center", position: "relative", zIndex: "50"
       });
       bar.className = "kc-sale";
+      shownSoon = st.soon;
       bar.setAttribute("role", "region");
       bar.setAttribute("aria-label", st.name);
 
@@ -142,7 +143,7 @@
     function tick() {
       var st = state(Date.now(), app);
       var shown = bar && bar.getAttribute("aria-label");
-      if (!st || !bar || shown !== st.name) { render(); return; }
+      if (!st || !bar || shown !== st.name || shownSoon !== st.soon) { render(); return; }
       var left = bar.querySelector(".kc-sale-left");
       if (left) { left.textContent = st.left; }
     }
