@@ -19,6 +19,7 @@ MASTER = Path("/Users/matthewkerr/ops/kit/sale-bar/sale-bar.js")
 PRICE_SPAN = re.compile(rb'<span data-bundle-price>([^<]*)</span>')
 SALE_SCRIPT = re.compile(rb'<script id="bundle-sale-price">(.*?)</script>', re.S)
 LINKS = re.compile(rb'<a(?=\s|>)[^>]*>.*?</a>|<link(?=\s|>)[^>]*>', re.I | re.S)
+OLD_DOWNLOAD_LABEL = re.compile(rb'(<a\b[^>]*data-ev="Download"[^>]*>)Try it free( for Windows)?</a>')
 JSON_LD = re.compile(rb'<script type="application/ld\+json">.*?</script>', re.S)
 LEADS = {
     "pricing": "All three apps, Check Engine SEO, Crisp and Outlier, ",
@@ -34,6 +35,8 @@ def fixture(destination, route, lead):
     path = f"site/{route}/index.html"
     raw = (destination / path).read_bytes()
     base = subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=ROOT)
+    base = OLD_DOWNLOAD_LABEL.sub(
+        lambda match: match[1] + b'Download for ' + (b'Windows' if match[2] else b'Mac') + b'</a>', base)
     assert LINKS.findall(PRICE_SPAN.sub(rb"\1", raw)) == LINKS.findall(base), f"{path}: links changed"
     assert JSON_LD.findall(raw) == JSON_LD.findall(base), f"{path}: JSON-LD changed"
 

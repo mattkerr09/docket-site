@@ -319,7 +319,7 @@ BUNDLE_SALE_PRICE_SCRIPT = """<script id="bundle-sale-price">
 </script>"""
 
 
-def bundle_link(src: str, button: str, *, lead: str = "All three apps, Docket SEO, Crisp and Outlier,",
+def bundle_link(src: str, button: str, *, lead: str = f"All three apps, {NAME}, Crisp and Outlier,",
                 sale_price: bool = False) -> str:
     """One line offering the three-app bundle through the hub, with nofollow (a sister product)."""
     b = _bundle()
@@ -354,28 +354,23 @@ def price_req_html() -> str:
     return f'<p class="price-req">For {PLATFORMS}</p>'
 
 
-def download_buttons(mac_src: str, win_src: str, *, size: str = "",
-                     both: bool = False, plain_labels: bool = False) -> str:
+def download_buttons(mac_src: str, win_src: str, *, size: str = "", both: bool = False) -> str:
     """Shared free Mac and Windows buttons, with the existing installer routes."""
     # The normal CTA follows the visitor's OS. The welcome strip shows both.
     mac_class = "" if both else (" dl-mac" if WINDOWS else "")
     win_class = "" if both else " dl-win"
-    mac_label = "Try it free for Mac" if both else "Try it free"
-    if plain_labels:
-        mac_label = "Download for Mac"
     out = [f'<a class="btn-ghost{size}{mac_class}" href="{download_url(mac_src)}" '
-           f'data-ev="Download" data-ev-button="{mac_src}">{mac_label}</a>']
+           f'data-ev="Download" data-ev-button="{mac_src}">Download for Mac</a>']
     if WINDOWS:
-        win_label = "Download for Windows" if plain_labels else "Try it free for Windows"
         out.append(f'<a class="btn{size}{win_class}" href="{download_url(win_src, to=WIN_SETUP)}" '
-                   f'data-ev="Download" data-ev-button="{win_src}">{win_label}</a>')
+                   f'data-ev="Download" data-ev-button="{win_src}">Download for Windows</a>')
     return "".join(out)
 
 
 def buy_block(src: str, *, sample: bool = True, big: bool = True,
               anchor: bool = True, refund: bool = True, refund_link: bool = True,
               try_free: bool = False, try_app: str = "", phone: bool = True,
-              sale_first: bool = False, plain_labels: bool = False) -> str:
+              sale_first: bool = False) -> str:
     """Buy button, founding offer, what the alternatives cost, the refund.
 
     One definition, because the buy path is now on every kind of page and a
@@ -396,7 +391,7 @@ def buy_block(src: str, *, sample: bool = True, big: bool = True,
         # per-area counts and the top problem in full), so that is the free thing beside Buy now.
         # `try_app` is the download's tag. CEO, 2026-10-01: Monday's visitors
         # should see the free path above the fold.
-        out.append(download_buttons(try_app, src + "-win", size=size, plain_labels=plain_labels))
+        out.append(download_buttons(try_app, src + "-win", size=size))
     elif try_free:
         # The one thing a visitor can try without paying, beside the button
         # that asks them to pay (CEO's revenue pass, 2026-09-29).
@@ -439,7 +434,7 @@ def buy_strip(src: str) -> str:
     CEO, 2026-10-05: the free download comes first. Someone who searched "free
     SEO audit tools" read to the end of that page and found one way to pay and
     no way to try. The content standard says the next step is the free
-    download with Buy beside it, so the strip leads with "Try it free" through
+    download with Buy beside it, so the strip leads with a download through
     the hub's counted /dl link (src = the page's tag + "-try-free"), names the
     Intel build when there is one, and keeps the price, pay-in-four and the
     refund next to Buy."""
@@ -450,7 +445,7 @@ def buy_strip(src: str) -> str:
     win_src = tag(src, "-try-free-win")
     win = (f'<noscript> &middot; </noscript><a class="dl-win" href="{download_url(win_src, to=WIN_SETUP)}" '
            f'data-ev="Download" data-ev-button="{win_src}">'
-           '<strong>Try it free<noscript> for Windows</noscript></strong></a>' if WINDOWS else "")
+           '<strong>Download for Windows</strong></a>' if WINDOWS else "")
     sample = (f' &middot; <a href="{SAMPLE_REPORT}" data-ev="Sample report" data-ev-button="{src}">'
               f'See a sample report</a>' if HAS_SAMPLE else "")
     # The founding part carries its own separator, so the page's switch can remove it whole at FOUNDING_ENDS_AT.
@@ -458,7 +453,7 @@ def buy_strip(src: str) -> str:
                 f'{CHECKOUT_HELP}</span>'
                 if FOUNDING_OPEN else "")
     return (f'<aside class="buy-strip"><p><a class="dl-mac" href="{download_url(try_src)}" data-ev="Download" '
-            f'data-ev-button="{try_src}"><strong>Try it free</strong></a>{intel}{win}: your score and '
+            f'data-ev-button="{try_src}"><strong>Download for Mac</strong></a>{intel}{win}: your score and '
             f'every problem by name, worst first, with the worst one in full &middot; '
             f'<a href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" '
             f'data-ev-button="{src}">Buy Docket</a>, {REFUND_DAYS}-day refund'
@@ -476,7 +471,7 @@ def answer_box(src: str) -> str:
 
 
 def next_step_block(src: str, *, short: bool = False) -> str:
-    """The next step for a page that has none: Try it free, Buy beside it, and the
+    """The next step for a page that has none: Download, Buy beside it, and the
     price, the pay-in-four line, the refund and the Macs it runs on at the button.
 
     CEO, 2026-10-09 (CONTENT-STANDARD rule 2): /vs/, /how-to/, /learn/, /best/

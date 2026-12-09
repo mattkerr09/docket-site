@@ -132,6 +132,10 @@ def check_built(root):
     else:
         expected = f'{R._usd(bundle["standard_price"])} once.'
     assert expected in words(pricing)
+    assert f"All three apps, {brand.NAME}, Crisp and Outlier," in words(pricing)
+    download = (site / "download/index.html").read_text()
+    assert f"Or all three of our apps, {brand.NAME}, Crisp and Outlier," in words(download)
+    assert f"All three apps, {brand.NAME}, Crisp and Outlier," in words(R.bundle_link("test", "test"))
     assert "bought apart" not in pricing and "$107" not in words(pricing)
     assert "bundle-sum" not in pricing
 
@@ -153,7 +157,8 @@ def check_built(root):
     with patch.object(builder.datetime, "datetime", AfterLaunch), patch.object(
             builder, "render", side_effect=lambda **kwargs: kwargs):
         closed_pricing = builder.pricing_page()["body"]
-    assert f'{R._usd(bundle["standard_price"])} once.</a>' in closed_pricing
+    assert f'<span data-bundle-price>for {R._usd(bundle["standard_price"])} once</span>.</a>' in closed_pricing
+    assert "data-founding-until" not in closed_pricing
     assert "bought apart" not in closed_pricing and "$107" not in closed_pricing
     # The Microsoft Store listing keeps the name Docket SEO: wherever the site says the app is in the Store,
     # the Check Engine build must say what the listing is called, and the Docket build must stay as it was.

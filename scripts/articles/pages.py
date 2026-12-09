@@ -21,7 +21,7 @@ from guide_crawler_links import render_section as crawler_links  # noqa: E402
 CONNECTORS_WORD = F.optional_connectors_word()
 CONNECTORS_WORD_CAP = CONNECTORS_WORD.capitalize()
 from render import SITE_BRAND, recorded_with, KEY_REPORT_INSTRUCTION
-from brand import CLI, HOST, LEGACY_HOST, STORE_NOTE, DOWNLOAD_NAME_NOTE
+from brand import CLI, HOST, LEGACY_HOST, NAME, STORE_NOTE, DOWNLOAD_NAME_NOTE
 from render import (MS_STORE, _human_date, bundle_link, windows_waitlist, windows_download, WINDOWS, WIN_SETUP, WIN_SETUP_SIZE, WIN_PUBLISHER, with_next_step, download_url, FREE_LINE, INTEL, INTEL_DMG, INTEL_DMG_SIZE, MAC_HW, MACS, NO_BUILDS, PAY4_FOUNDING,
     FREE_CLAUSE,  # noqa: E402
     BETA_FREE, BILLING_EMAIL, COMPETITORS, DMG, DMG_SIZE, MACOS, GOVERNING_LAW, ISSUES,
@@ -300,7 +300,7 @@ Our <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_FRE
 data-ev-button="download-steps">Docket {RELEASE} for Mac</a>, {DMG_SIZE}.{(f' On an Intel Mac, <a href="{download_url("download-steps-intel", to=INTEL_DMG)}" data-ev="Download" data-ev-button="download-steps-intel">the Intel version</a>.') if INTEL else ''}{(f' On Windows, <a href="{download_url("download-steps-windows", to=WIN_SETUP)}" data-ev="Download" data-ev-button="download-steps-windows">the Windows installer</a>, {WIN_SETUP_SIZE}.') if WINDOWS else ''}</li>
 <li><strong>Buy once</strong> when you are ready. The license key
 arrives with your receipt.{buy_block("download-steps", sample=True, big=True, sale_first=True)}
-<p class="hero-note">{bundle_link("docket-download-bundle", "download-bundle", lead="Or all three of our apps, Docket SEO, Crisp and Outlier,", sale_price=True)}.</p></li>
+<p class="hero-note">{bundle_link("docket-download-bundle", "download-bundle", lead=f"Or all three of our apps, {NAME}, Crisp and Outlier,", sale_price=True)}.</p></li>
 <li>{KEY_REPORT_INSTRUCTION}
 <span class="qual">30-day refund, no conditions.</span></li>
 

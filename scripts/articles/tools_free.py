@@ -106,7 +106,7 @@ def audit_next(src: str, *, what: str, own: bool = False, summary: str | None = 
   <p><strong>That was {what}.</strong> {summary}</p>
   <div class="buy-block compact">
     <div class="hero-cta">
-      {download_links(try_src, "Try it free", button=True)}
+      {download_links(try_src, "Download for Mac", button=True)}
       <a class="btn-ghost" href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}"
          data-ev-button="{src}">Buy Docket</a>
       {sample}

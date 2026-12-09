@@ -84,11 +84,12 @@ class HomeNextStepsTests(unittest.TestCase):
         self.assertIn("Mac and Windows", unescape(re.sub(r"<[^>]+>", "", subtitle[1])))
 
     def check_download_buttons(self, controls, src):
-        expected = [(src, "btn-ghost", "dl-mac" if WINDOWS else "", DMG)]
+        expected = [(src, "btn-ghost", "dl-mac" if WINDOWS else "", DMG, "Download for Mac")]
         if WINDOWS:
-            expected.append((src + "-win", "btn", "dl-win", WIN_SETUP))
+            expected.append((src + "-win", "btn", "dl-win", WIN_SETUP, "Download for Windows"))
         self.assertEqual(len(controls), len(expected), src)
-        for attrs, (button, style, platform, installer) in zip(controls, expected):
+        for (attrs, label), (button, style, platform, installer, expected_label) in zip(controls, expected):
+            self.assertEqual(label, expected_label, button)
             self.assertEqual(link_parts(attrs["href"]), link_parts(download_url(button, to=installer)), button)
             self.assertEqual(attrs.get("data-ev"), "Download", button)
             self.assertEqual(attrs.get("data-ev-button"), button)
@@ -132,9 +133,9 @@ class HomeNextStepsTests(unittest.TestCase):
             else:
                 row = re.search(ROW, section[1], re.S)
             self.assertIsNotNone(row, f"Missing next steps near {section_id}")
-            controls = [a for a, _ in Links(row[1]).links]
+            controls = Links(row[1]).links
             self.assertTrue(controls, f"Empty next step row for {src}")
-            self.assertEqual(controls[-1], attrs, section_id)
+            self.assertEqual(controls[-1][0], attrs, section_id)
             download_src = "home-hero-check" if section_id == "ai-check" else src
             self.check_download_buttons(controls[:-1], download_src)
 
@@ -150,7 +151,7 @@ class HomeNextStepsTests(unittest.TestCase):
     def test_free_version_downloads_and_requirements(self):
         block = re.search(r'<h2>Not ready to buy\? Try it free\.</h2>.*?</section>', self.page, re.S)
         self.assertIsNotNone(block, "Free-version block is missing")
-        downloads = [a for a, _ in Links(block[0]).links if a.get("data-ev") == "Download"
+        downloads = [(a, label) for a, label in Links(block[0]).links if a.get("data-ev") == "Download"
                      or urlsplit(a.get("href", "")).path == DOWNLOAD_PATH]
         self.check_download_buttons(downloads, "home-free-block")
         mac_class = "sub-fine dl-mac" if WINDOWS else "sub-fine"

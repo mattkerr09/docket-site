@@ -46,12 +46,12 @@ def with_system_strip(raw):
                  r'data-ev-button="(?P=src)-intel">Intel Mac</a>\))?(?=: your score and )')
 
     def replace_strip(match):
-        mac = match[1] + ' class="dl-mac"' + match["mac"]
+        mac = match[1] + ' class="dl-mac"' + match["mac"].replace('>Try it free<', '>Download for Mac<')
         intel = f'<span class="dl-mac">{match["intel"]}</span>' if match["intel"] else ""
         win_src = match["src"] + "-win"
         win = (f'<noscript> &middot; </noscript><a rel="nofollow" class="dl-win" '
                f'href="/dl/?src={win_src}&to={render.WIN_SETUP}" data-ev="Download" data-ev-button="{win_src}">'
-               '<strong>Try it free<noscript> for Windows</noscript></strong></a>' if render.WINDOWS else "")
+               '<strong>Download for Windows</strong></a>' if render.WINDOWS else "")
         return mac + intel + win
 
     raw, strips = re.subn(old_strip, replace_strip, raw)
@@ -67,6 +67,12 @@ class PhoneDownloadTests(unittest.TestCase):
     def with_download_forwarder(cls, raw):
         raw = raw.replace(cls.old_render.LANDING_SOURCE_JS, render.LANDING_SOURCE_JS)
         return render.nofollow_hub_links(raw.replace(OLD_DOWNLOAD, NEW_DOWNLOAD))
+
+    @staticmethod
+    def with_download_labels(raw):
+        return (raw.replace('>Try it free for Mac</a>', '>Download for Mac</a>')
+                .replace('>Try it free for Windows</a>', '>Download for Windows</a>')
+                .replace('>Try it free</a>', '>Download for Mac</a>'))
 
     @classmethod
     def setUpClass(cls):
@@ -129,7 +135,7 @@ class PhoneDownloadTests(unittest.TestCase):
                 with patch.object(render, "WINDOWS", windows), patch.object(self.old_render, "WINDOWS", windows):
                     before = self.old_render.download_buttons("mac", "win", both=both)
                     self.assertEqual(render.download_buttons("mac", "win", both=both),
-                                     before.replace(OLD_DOWNLOAD, NEW_DOWNLOAD))
+                                     self.with_download_labels(before.replace(OLD_DOWNLOAD, NEW_DOWNLOAD)))
 
     def test_phone_css_keeps_wide_and_tablet_widths_unchanged(self):
         css = render.PHONE_DOWNLOAD_STYLE
@@ -188,7 +194,10 @@ class PhoneDownloadTests(unittest.TestCase):
                 after = render.render(**(args | overrides)).read_bytes()
             with patch.object(self.old_render, "SITE", Path(self.temp.name) / "before"):
                 before = self.old_render.render(**(args | overrides | old_overrides)).read_text()
-            expected = with_system_strip(self.with_download_forwarder(before))
+            expected = self.with_download_labels(with_system_strip(self.with_download_forwarder(before)))
+            expected = re.sub(r'/\* ---- Futuristic touches \(Matthew, 2026-10-09\).*?\*/',
+                              '/* Teal lighting, a frosted navigation bar, and button highlights. */',
+                              expected, count=1, flags=re.S)
             if brand.SITE_BRAND == "checkengine" and overrides.get("filename") != "404.html":
                 expected = expected.replace("</head>", f"{SALE_BAR_TAG}\n</head>", 1)
             self.assertEqual(expected.encode(), after)

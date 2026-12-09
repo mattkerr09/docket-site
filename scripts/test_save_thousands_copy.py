@@ -24,9 +24,9 @@ import comparisons
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = {
-    "audit-agency-prices-home": "index.html",
-    "audit-agency-prices-pricing": "pricing/index.html",
-    "audit-agency-prices-checker": "tools/ai-crawler-checker/index.html",
+    "audit-agency-prices-home": ("index.html", "2026-12-07", "7 December 2026"),
+    "audit-agency-prices-pricing": ("pricing/index.html", "2026-12-07", "7 December 2026"),
+    "audit-agency-prices-checker": ("tools/ai-crawler-checker/index.html", "2026-11-22", "22 November 2026"),
 }
 SOURCES = (
     "https://seoprofy.com/blog/seo-audit-pricing/",
@@ -38,10 +38,20 @@ HOME = (f"Agencies average {comparisons.AGENCY_SEO_MONTHLY} a month for SEO (Ahr
 CHECKER = ("Save thousands by doing it yourself: an audit is quoted at $500 to $5,000 "
            "(SEOProfy, read 22 November 2026).")
 PRICING = (
-    "SEOProfy quotes an SEO audit at $500 to $5,000, read 22 November 2026.",
-    "WebFX's survey says most businesses, 43%, pay $101 to $750 for an audit, read 22 November 2026.",
-    "Ahrefs says agencies charge $3,209 a month on average for SEO, read 22 November 2026.",
+    "SEOProfy quotes an SEO audit at $500 to $5,000, read 7 December 2026.",
+    "WebFX's survey says most businesses, 43%, pay $101 to $750 for an audit, read 7 December 2026.",
+    "Ahrefs says agencies charge $3,209 a month on average for SEO, read 7 December 2026.",
     "Check Engine finds and ranks what is wrong and shows the fix. It does not do the fixing for you.",
+)
+AUDIT_NOTE = (
+    "SEOProfy quotes an SEO audit at $500 to $5,000 (source); "
+    "WebFX's survey says most businesses, 43%, pay $101 to $750 for an audit (source); "
+    "Ahrefs says agencies charge $3,209 a month on average for SEO (source)."
+)
+PRICING_NOTE = (
+    "SEOProfy's guide puts an SEO audit in the $500 to $5,000 range (source); "
+    "most businesses in WebFX's survey, 43%, pay $101 to $750 for an SEO audit (source); "
+    "the average monthly agency SEO charge is $3,209 in Ahrefs' research (source)."
 )
 
 
@@ -51,12 +61,16 @@ def visible(raw):
 
 def check_pages(site, price):
     notes = {}
-    for key, relative in PAGES.items():
+    for relative, _, checked in PAGES.values():
         raw = (site / relative).read_text()
         note = re.search(r'<p class="verified-note">.*?</p>', raw, re.S)
         assert note, (relative, "dated source note missing")
-        assert "Checked 22 November 2026." in visible(note[0]), relative
-        assert "read 22 November 2026" in visible(note[0]), relative
+        note_text = visible(note[0])
+        assert f"Checked {checked}." in note_text, relative
+        assert f"Sources read {checked}." in note_text, relative
+        expected_note = PRICING_NOTE if relative == "pricing/index.html" else AUDIT_NOTE
+        assert expected_note in note_text, (relative, note_text)
+        assert "Prices vary with the work and the site." in note_text, relative
         if relative == "index.html":
             expected = ("Ahrefs", "SEOProfy")
             section = re.search(r'<p class="hero-note">Agencies average .*?</p>', raw, re.S)[0]
@@ -91,7 +105,7 @@ def check_pages(site, price):
         if relative != 'index.html':
             assert f"Check Engine is {price}." in text, text
         assert "once once" not in text
-        new_text = text + " " + visible(note[0])
+        new_text = text + " " + note_text
         assert not re.search(r"[\u2013\u2014]", new_text), new_text
         assert not re.search(r"\b(?:guarantee|instant|accurate)\b|100%", new_text, re.I), new_text
         assert not competitive.COMPARATIVE.search(new_text), new_text
@@ -111,19 +125,20 @@ def check_pages(site, price):
 
 def check_registration(site, notes):
     recorded = competitive._verified_at((ROOT / competitive.CLAIMS_SOURCE).read_text())
-    for key, relative in PAGES.items():
-        assert comparisons.CHECKED_ISO[key] == "2026-11-22"
-        assert comparisons.CHECKED_HUMAN[key] == "22 November 2026"
+    for key, (relative, checked_iso, checked) in PAGES.items():
+        assert comparisons.CHECKED_ISO[key] == checked_iso
+        assert comparisons.CHECKED_HUMAN[key] == checked
         assert tuple(source for _, source in comparisons.VERIFIED[key]) == SOURCES
         assert recorded[key] == comparisons.VERIFIED[key]
         assert competitive.VERIFIED_PAGES[key] == relative
     # Real git history, scratch HTML, as in the MCP claim test.
     with patch.object(competitive, "SITE", site):
         assert competitive.main() == 0, "scratch site failed competitive claims"
-        for relative, (raw, note) in notes.items():
+        for relative, _, checked in PAGES.values():
+            raw, note = notes[relative]
             mutations = [
                 (raw.replace(note, "", 1), "requires a VERIFIED note dated"),
-                (raw.replace(note, note.replace("22 November 2026", "21 November 2026"), 1),
+                (raw.replace(note, note.replace(checked, "21 November 2026"), 1),
                  "requires a VERIFIED note dated"),
             ]
             mutations.extend((raw.replace(note, note.replace(f'href="{source}"', 'href="/"'), 1),

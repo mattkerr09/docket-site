@@ -336,7 +336,7 @@ def product_hunt_strip() -> str:
 </style>
 <aside id="product-hunt-welcome" class="product-hunt-strip" hidden>
 <p>{PRODUCT_HUNT_WELCOME}</p>
-<div class="hero-cta">{download_buttons("home-producthunt-mac", "home-producthunt-win", both=True, plain_labels=True)}</div>
+<div class="hero-cta">{download_buttons("home-producthunt-mac", "home-producthunt-win", both=True)}</div>
 {PHONE_DOWNLOAD_BLOCK}
 </aside>
 <script id="product-hunt-reveal">{PRODUCT_HUNT_REVEAL}</script>'''
@@ -368,7 +368,7 @@ def next_step(src: str, *, download_src: str | None = None) -> str:
 #: filled button, because a phone cannot open a Mac or Windows installer; Buy stays beside it (CSS `order`, ≤700px).
 #: The free-version sentence below the buttons is the one 1.3.169 replaces, and is unchanged here.
 def hero_card(src: str, *, try_app: str) -> str:
-    downloads = download_buttons(try_app, src + "-win", size=" btn-lg", plain_labels=True)
+    downloads = download_buttons(try_app, src + "-win", size=" btn-lg")
     out = ['<div class="buy-block price-card">',
            '<h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2>',
            f'<p class="price-line">{price_sentence()}</p>',
