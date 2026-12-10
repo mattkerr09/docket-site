@@ -2,7 +2,6 @@
 
 import csv
 import html
-import json
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
@@ -21,7 +20,7 @@ TAG = '<meta name="robots" content="noindex,follow">'
 
 def redirects() -> dict[str, str]:
     # This CSV can be imported as Cloudflare Bulk Redirects for the HTTP 301s.
-    # The same rules also supply the browser fallback for GitHub Pages.
+    # The same rules supply the instant redirects for GitHub Pages.
     with (DATA / "search-quality-redirects-2026-12-09.csv").open(encoding="utf-8", newline="") as stream:
         return {urlsplit(source).path: target.removeprefix("https://checkengineseo.com")
                 for source, target, _ in csv.reader(stream)}
@@ -34,8 +33,7 @@ def body_word_count(raw: str) -> int:
 
 
 def apply(pages: list[Path], site: Path) -> frozenset[str]:
-    cut = json.loads((DATA / "search-quality-cut-2026-12-09.json").read_text(encoding="utf-8"))
-    excluded = set(cut["sitemap_cap_exclusions"]) | EXPLICIT_NOINDEX
+    excluded = set(EXPLICIT_NOINDEX)
     for page in pages:
         path = "/" + page.relative_to(site).as_posix().removesuffix("index.html")
         raw = page.read_text(encoding="utf-8")

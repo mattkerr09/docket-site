@@ -360,7 +360,7 @@
   "hash": "e0cf9c265b807d16"
  },
  "ai-crawlers/google-notebooklm/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "55cced91520d6f4b"
  },
@@ -500,7 +500,7 @@
   "hash": "0740352ace6d4c3a"
  },
  "ai-crawlers/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "91045a785805443c"
  },
@@ -875,7 +875,7 @@
   "hash": "a82dab98ea140c46"
  },
  "ai-crawlers/yandexadditionalbot/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "14105cb0939eb51b"
  },
@@ -990,7 +990,7 @@
   "hash": "1bae1cb0b6cbeb84"
  },
  "checks/brand-positioning/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "e62a5272a35a8887"
  },
@@ -1350,7 +1350,7 @@
   "hash": "bf3e6f6ec62e9dfb"
  },
  "checks/security-mixed-content/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "cdfd9dafae1f5228"
  },
@@ -1370,7 +1370,7 @@
   "hash": "df91859c0c1f6e3a"
  },
  "contact/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "b5cb12f36a428b93"
  },
@@ -1515,7 +1515,7 @@
   "hash": "490eb82b4326275f"
  },
  "how-to/fix-hreflang-return-tags/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "87468a277d990f41"
  },
@@ -1600,7 +1600,7 @@
   "hash": "94b24cc3daf1abbd"
  },
  "how-to/fix-structured-data-errors/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "fb50a311f6cf7da1"
  },
@@ -1735,7 +1735,7 @@
   "hash": "2427b15ffe220c37"
  },
  "how-to/where-an-audit-looks-for-your-address/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "b9f8afb904c3310b"
  },
@@ -1780,7 +1780,7 @@
   "hash": "08b5b26d9b71eb43"
  },
  "learn/ai-crawler-directives/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "a67529b17081fce4"
  },
@@ -1790,7 +1790,7 @@
   "hash": "d7393abd046e2028"
  },
  "learn/ai-search-visibility/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "ee22a3387046184d"
  },
@@ -1890,7 +1890,7 @@
   "hash": "3d5f3a14aa39dd7c"
  },
  "learn/internal-link-equity/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "f61c3a8d54b7babf"
  },
@@ -1930,7 +1930,7 @@
   "hash": "31412a56c738ffcd"
  },
  "learn/seo-audit-report/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-09",
   "hash": "8b1d998353ebb9b2"
  },

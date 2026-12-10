@@ -1,10 +1,14 @@
 """Check the December search cut against the files built for publication."""
 
 import csv
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
+
+import noindex_list
+from search_quality_cut import MIN_BODY_WORDS, SCOPED, body_word_count
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 BASE = "https://checkengineseo.com"
@@ -58,10 +62,9 @@ def page_file(path):
     return path / "index.html" if path.is_dir() else path
 
 
-def test_sitemap_size():
+def test_sitemap_urls_unique():
     urls = sitemap_urls()
-    assert 0 < len(urls) <= 150
-    assert len(urls) == len(set(urls))
+    assert urls and len(urls) == len(set(urls))
 
 
 def test_sitemap_files_exist():
@@ -85,13 +88,15 @@ def test_merged_urls_redirect():
                                    for old, target in MERGES.items())
 
     sitemap = set(sitemap_urls())
-    for old, target in MERGES.items():
+    for source, target, _ in rules:
+        old = urlsplit(source).path
         dest = urlsplit(target)
-        assert BASE + old not in sitemap
+        assert source not in sitemap
         stub = Page(page_file(old))
         assert stub.refresh == {f"0; url={target}"}, old
-        assert stub.canonicals == {BASE + dest.path}, old
-        assert "noindex" in stub.robots, old
+        assert stub.canonicals == {target}, old
+        assert "noindex" not in stub.robots, old
+        assert target in stub.links, old
         assert not Page(page_file(dest.path)).refresh, target
         if dest.fragment:
             assert dest.fragment in Page(page_file(dest.path)).ids, target
@@ -118,8 +123,6 @@ def test_no_links_to_merged_urls():
 
 
 def test_thin_pages_keep_follow_directive():
-    from search_quality_cut import MIN_BODY_WORDS, SCOPED, body_word_count
-
     sitemap = set(sitemap_urls())
     for prefix in SCOPED:
         for file in (SITE / prefix.strip("/")).rglob("index.html"):
@@ -129,3 +132,27 @@ def test_thin_pages_keep_follow_directive():
             path = "/" + file.relative_to(SITE).as_posix().removesuffix("index.html")
             assert page.robots == {"noindex", "follow"}, path
             assert BASE + path not in sitemap, path
+
+
+def test_full_pages_are_indexable():
+    # The older exclusion list and the alternate pricing page have their own rules.
+    excluded = noindex_list.paths() | set(NOINDEX) | MERGES.keys() | {"/pricing/"}
+    blocked = []
+    for file in SITE.rglob("*.html"):
+        path = "/" + file.relative_to(SITE).as_posix().removesuffix("index.html")
+        if path not in excluded and body_word_count(file.read_text(encoding="utf-8")) >= MIN_BODY_WORDS:
+            if "noindex" in Page(file).robots:
+                blocked.append(path)
+    assert not blocked, sorted(blocked)
+
+
+def test_cut_record_matches_built_pages():
+    cuts = {}
+    for prefix in SCOPED:
+        for file in (SITE / prefix.strip("/")).rglob("index.html"):
+            path = "/" + file.relative_to(SITE).as_posix().removesuffix("index.html")
+            words = body_word_count(file.read_text(encoding="utf-8"))
+            if path not in MERGES and not Page(file).refresh and (words < MIN_BODY_WORDS or path in NOINDEX):
+                cuts[path] = words
+    record = SITE.parent / "data" / "search-quality-cut-2026-12-09.json"
+    assert json.loads(record.read_text(encoding="utf-8")) == {"noindex": cuts}

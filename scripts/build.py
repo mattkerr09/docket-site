@@ -1866,18 +1866,20 @@ and Semrush Site Audit, each naming what the other does better.</li>
     )
 
 
-def moved_stub(page: Path, title: str, target: str) -> Path:
+def moved_stub(page: Path, title: str, target: str, *, permanent: bool = False) -> Path:
     from render import BING_SITE_VERIFICATION
 
+    canonical = BASE + (target if permanent else target.split("#", 1)[0])
+    destination = canonical if permanent else target
+    robots = '' if permanent else '<meta name="robots" content="noindex,follow">\n'
     page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {BING_SITE_VERIFICATION}
 <title>Moved: {title}</title>
-<link rel="canonical" href="{BASE}{target.split("#", 1)[0]}">
-<meta name="robots" content="noindex,follow">
-<meta http-equiv="refresh" content="0; url={target}">
+<link rel="canonical" href="{canonical}">
+{robots}<meta http-equiv="refresh" content="0; url={destination}">
 </head><body>
-<p>This page has moved to <a href="{target}">{target}</a>.</p>
+<p>This page has moved to <a href="{destination}">{target}</a>.</p>
 <footer>
 <p>Made by <a href="https://kerrandcompanyholdings.com/">Kerr &amp; Company</a></p>
 </footer>
@@ -2213,7 +2215,8 @@ def main() -> int:
     vs_flat_redirect_stubs(pages)
     moved = check_redirects | quality_redirects
     for path, target in moved.items():
-        moved_stub(SITE / path.lstrip("/") / "index.html", path, target)
+        moved_stub(SITE / path.lstrip("/") / "index.html", path, target,
+                   permanent=path in quality_redirects)
     download_redirect()
 
     # Redirects predate the assembler. Their source copy lets either brand be

@@ -14,7 +14,7 @@ import brand
 import render
 import lint
 import noindex_list
-from search_quality_cut import EXPLICIT_NOINDEX, redirects as quality_redirects
+from search_quality_cut import EXPLICIT_NOINDEX, MIN_BODY_WORDS, body_word_count, redirects as quality_redirects
 from articles.test_ai_crawler_pages import numbers
 import ai_crawler_pages
 from crawler_masked_share import measure
@@ -55,15 +55,17 @@ def schema(page, kind):
                 for block in [json.loads(tag.string)] if block.get("@type") == kind)
 
 
-def check_identity(page, row):
+def check_identity(page, row, word_count):
     slug = row['slug']
     path = f'/ai-crawlers/{slug}/'
     assert page.title.get_text() and len(page.select('main h1')) == 1, slug
     assert page.select_one('meta[name="description"]')['content'], slug
     assert page.select_one('link[rel="canonical"]')['href'] == brand.BASE + path, slug
-    robot = page.select_one('head meta[name="robots"]')
-    if path in noindex_list.paths() | EXPLICIT_NOINDEX:
-        assert robot and "noindex" in robot["content"].split(","), slug
+    robots = {value.strip().lower()
+              for tag in page.select('head meta[name="robots" i], head meta[name="googlebot" i]')
+              for value in tag.get("content", "").split(",")}
+    expected = path in noindex_list.paths() | EXPLICIT_NOINDEX or word_count < MIN_BODY_WORDS
+    assert ("noindex" in robots) == expected, slug
     article = schema(page, 'Article')
     published = article['datePublished']
     assert published == '2026-11-11', slug
@@ -172,9 +174,10 @@ def check_page(path, row, sources, built):
     first_batch = slug in FIRST_SLUGS
     fallback = source["status"] == "no_operator_page_found"
     page = document(path)
-    check_identity(page, row)
+    raw = path.read_text(encoding="utf-8")
+    check_identity(page, row, body_word_count(raw))
     article = page.select_one("main article")
-    assert len(lint.visible_text(path.read_text()).split()) >= lint.MIN_WORDS, slug
+    assert len(lint.visible_text(raw).split()) >= lint.MIN_WORDS, slug
     assert not article.find(string="How we counted") and article.select_one('a[href="/learn/ai-crawler-directives/"]'), slug
     lede = article.select_one("p.lede").get_text()
     overall = row["overall"]
@@ -283,7 +286,7 @@ def check_page(path, row, sources, built):
         check_unknown_operator(page, row, sources)
 
 
-if __name__ == "__main__":
+def test_operator_pages():
     sources = facts.ai_crawler_operator_sources()
     registry = facts.ai_crawler_pages()["rows"]
     rows = {row["slug"]: row for row in registry if row["publish"] and row["token"] in sources}
@@ -307,3 +310,7 @@ if __name__ == "__main__":
         assert median < 0.50, (batch, median)
         print(f"Operator median {median:.3f} over {expected} pages.")
     print("AI CRAWLER OPERATOR PAGES 2026-12 ok.")
+
+
+if __name__ == "__main__":
+    test_operator_pages()
