@@ -29,6 +29,7 @@ import html
 import re
 import sys
 from collections import defaultdict
+from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -52,23 +53,33 @@ SHINGLE_N = 8
 # written by us, all trimmable without losing anything. Gated so it stays fixed.
 MAX_TITLE = 60
 MAX_DESC = 165
+DUP_RATIO = 0.28          # >28% shared shingles between two pages = too close
 
-#: A redirect stub left behind when a URL moves is not content and must not be
-#: judged as content. It is deliberately near-empty, deliberately noindexed,
-#: and it exists so an old URL keeps working instead of 404ing — which is what
-#: this product tells everybody else to do.
-#:
-#: The exemption is narrow on purpose: BOTH a noindex robots meta AND a refresh
-#: to another page. A page that is merely thin, or merely noindexed, still gets
-#: judged. Widening this any further would turn "thin" into a rule anyone can
-#: opt out of, and a gate nobody can fail is not a gate.
-_NOINDEX = re.compile(r'<meta[^>]+name=["\']?robots["\']?[^>]+noindex', re.I)
-_REFRESH = re.compile(r'<meta[^>]+http-equiv=["\']?refresh', re.I)
+
+class _RedirectTags(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.instant_refresh = False
+        self.canonical = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in {"meta", "link"}:
+            return
+        attrs = dict(attrs)
+        if tag == "meta" and (attrs.get("http-equiv") or "").lower() == "refresh":
+            if (attrs.get("content") or "").startswith(("0;", "0 ;")):
+                self.instant_refresh = True
+        if tag == "link" and attrs.get("href"):
+            if "canonical" in (attrs.get("rel") or "").lower().split():
+                self.canonical = True
 
 
 def is_redirect_stub(raw: str) -> bool:
-    return bool(_NOINDEX.search(raw) and _REFRESH.search(raw))
-DUP_RATIO = 0.28          # >28% shared shingles between two pages = too close
+    """A moved page needs both an instant refresh and a canonical link."""
+    tags = _RedirectTags()
+    tags.feed(raw)
+    return tags.instant_refresh and tags.canonical
+
 
 # The tells. Lowercased substring match against visible text.
 BANNED = [
@@ -196,8 +207,7 @@ def main(root: str) -> int:
             continue
 
         if is_redirect_stub(raw):
-            # Not content. See is_redirect_stub for why this exemption is this
-            # narrow and must stay that way.
+            # Redirect stubs are deliberately short.
             continue
 
         # A factual claim about a named competitor must carry a date and a

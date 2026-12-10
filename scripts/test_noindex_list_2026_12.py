@@ -98,7 +98,7 @@ def test_built_site():
                 indexed = not any(re.search(r"\bnoindex\b", value, re.I) for _, value in page.robots)
                 assert (BASE + path in urls) == indexed, path
         assert len(built) == count, (group, len(built))
-        destinations = {redirects.get(path, path) for path in built}
+        destinations = {redirects.get(path, path) for path in built} - {f"/{group}/"}
         assert destinations <= hub.links, (group, destinations - hub.links)
 
     for line in (SITE / "robots.txt").read_text(encoding="utf-8").splitlines():

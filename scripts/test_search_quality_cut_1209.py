@@ -2,11 +2,15 @@
 
 import csv
 import json
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
+import pytest
+
+import lint
 import noindex_list
 from search_quality_cut import MIN_BODY_WORDS, SCOPED, body_word_count
 
@@ -21,8 +25,8 @@ MERGES = {
     "/checks/schema-opportunity/": "/how-to/fix-structured-data-errors/",
     "/ai-crawlers/notebooklm/": "/ai-crawlers/google-notebooklm/",
     "/ai-crawlers/yandexadditional/": "/ai-crawlers/yandexadditionalbot/",
-    "/ai-crawlers/ai2bot-deepresearcheval/": "/ai-crawlers/#ai2",
-    "/ai-crawlers/ai2bot-dolma/": "/ai-crawlers/#ai2",
+    "/ai-crawlers/ai2bot-deepresearcheval/": "/ai-crawlers/",
+    "/ai-crawlers/ai2bot-dolma/": "/ai-crawlers/",
 }
 NOINDEX = ("/ai-crawlers/qodercli/", "/ai-crawlers/azureai-searchbot/")
 
@@ -77,6 +81,33 @@ def test_sitemap_files_exist():
 def test_sitemap_excludes_noindex():
     for url in sitemap_urls():
         assert "noindex" not in Page(page_file(urlsplit(url).path)).robots, url
+
+
+@pytest.mark.parametrize(
+    "delay, canonical, noindex, is_stub",
+    [
+        pytest.param("0", True, False, True, id="instant-with-canonical"),
+        pytest.param("0 ", True, False, True, id="instant-with-space"),
+        pytest.param("0", False, True, False, id="instant-without-canonical"),
+        pytest.param("5", True, True, False, id="delayed-with-canonical"),
+    ],
+)
+def test_lint_redirect_stubs(tmp_path, capsys, delay, canonical, noindex, is_stub):
+    target = BASE + "/contact/"
+    tags = [f'<meta content="{delay}; url={target}" http-equiv="refresh">']
+    if canonical:
+        tags.append(f'<link href="{target}" rel="canonical">')
+    if noindex:
+        tags.append('<meta name="robots" content="noindex,follow">')
+    page = tmp_path / "checks" / "example" / "index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text(f'<head><title>Example</title>{"".join(tags)}</head><body>Example</body>',
+                    encoding="utf-8")
+
+    assert lint.main(str(tmp_path)) == (0 if is_stub else 1)
+    output = capsys.readouterr().out
+    assert (f"DESC   {page}" in output) is (not is_stub)
+    assert (f"THIN   {page}" in output) is (not is_stub)
 
 
 def test_merged_urls_redirect():
@@ -135,8 +166,12 @@ def test_thin_pages_keep_follow_directive():
 
 
 def test_full_pages_are_indexable():
-    # The older exclusion list and the alternate pricing page have their own rules.
-    excluded = noindex_list.paths() | set(NOINDEX) | MERGES.keys() | {"/pricing/"}
+    legacy_exclusions = noindex_list.paths()
+    assert len(legacy_exclusions) == 140
+    digest = sha256("\n".join(sorted(legacy_exclusions)).encode("utf-8")).hexdigest()
+    assert digest == "630ba91b0f2b1440d0992ab79b8f0aa405503db63cd9c0733fc44890155a3661"
+    # /pricing/ already carried noindex in d7367bb's parent (362111c9).
+    excluded = legacy_exclusions | set(NOINDEX) | MERGES.keys() | {"/pricing/"}
     blocked = []
     for file in SITE.rglob("*.html"):
         path = "/" + file.relative_to(SITE).as_posix().removesuffix("index.html")
