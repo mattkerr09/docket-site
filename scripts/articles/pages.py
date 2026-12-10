@@ -149,7 +149,7 @@ def _email_privacy() -> str:
                if EMAIL_BOX_ENABLED else
                "We will switch the boxes on only when the email service can send a confirmation first. "
                "Until then they collect nothing.")
-    # CEO ruling 2026-12-03T08:21Z (RULES 72): after the sale the legal text keeps only what the box does from
+    # After the sale the legal text keeps only what the box does from
     # 3 December; the dated reminder half goes, like the sale lines on the price pages.
     if FOUNDING_OPEN:
         offers = (f"When enabled, through {FOUNDING_END_DAY_US} the box offers a confirmation email and one reminder the day\n"
@@ -638,6 +638,9 @@ ago.</p>
 <p>Unlimited client audits with no per-seat or per-crawl cost, and a client-ready PDF that does
 not need rebuilding in a deck.</p>
 
+<h2><a href="/for/freelancers/">For freelancers</a></h2>
+<p>Run an audit before the first client call. Bring the pages, the findings and a repair you can agree on.</p>
+
 <h2><a href="/for/developers/">For developers</a></h2>
 <p>The CLI as a deploy gate: exit codes, a working GitHub Actions job, and what it costs to
 run on a macOS runner.</p>
@@ -647,7 +650,10 @@ run on a macOS runner.</p>
 pitch: none had broken product markup. What did show up, and where Screaming Frog is the
 better tool for a catalog.</p>
 
-<h2><a href="/for/local-business/">For local businesses</a></h2>
+<h2><a href="/for/local-businesses/">For local businesses</a></h2>
+<p>Audit your business website and work through ten fixes for the pages customers use.</p>
+
+<h2><a href="/for/local-business/">For businesses looking at the Google map pack</a></h2>
 <p>Why you are not in the map pack: LocalBusiness schema, NAP consistency, and the geo
 signals that decide "near me" results.</p>
 
@@ -804,9 +810,25 @@ built, it has no price, and nothing on this page promises it will be. If it woul
 and I will write once if I build it.</p>
 __AGENCY_FORM__
 
-<p><a class="btn" href="/download/">Download Docket</a></p>
+<div class="buy-block compact"><p class="price-line">__AGENCY_PRICE__</p>
+<div class="hero-cta">__AGENCY_DOWNLOADS__
+<a class="btn buy-btn" href="/buy/?src=for-agencies" data-ev="Buy" data-ev-price="__AGENCY_EVENT_PRICE__" data-ev-button="for-agencies">Buy Docket</a>
+</div>__AGENCY_DOWNLOAD_NOTES__</div>
+
+<p>See <a href="/pricing/">pricing and license details</a> or follow the
+<a href="/audit-any-website/">steps to audit a website</a>. You can also
+<a href="/for/local-businesses/">check your own business site</a> or
+<a href="/for/freelancers/">prepare an audit for a first client call</a>.</p>
 """
+    intel = (f'<span class="dl-mac"><a href="{download_url("for-agencies-try-free-intel", to=INTEL_DMG)}" '
+             'data-ev="Download" data-ev-button="for-agencies-try-free-intel">Intel Mac download</a> &middot; </span>'
+             if INTEL else '')
+    sample = (f' &middot; <a href="{_R.SAMPLE_REPORT}" data-ev="Sample report" '
+              'data-ev-button="for-agencies">See a sample report</a>' if _R.HAS_SAMPLE else '')
     for key, value in {
+        "__AGENCY_PRICE__": _R.price_sentence(), "__AGENCY_EVENT_PRICE__": str(_R.PRICE_TODAY),
+        "__AGENCY_DOWNLOADS__": _R.download_buttons("for-agencies-try-free", "for-agencies-try-free-win"),
+        "__AGENCY_DOWNLOAD_NOTES__": f'<p class="hero-note">{intel}{_R.REFUND_DAYS}-day refund{sample}.</p>',
         "__AGENCY_FORM__": _R.interest_form(
             _R.AGENCY_WAIT_SOURCE, "agency",
             "Tell me if an agency batch edition gets built. I will write once, the day it is ready, and nothing else.",
@@ -1274,6 +1296,9 @@ def for_local() -> Path:
 <p class="lede">If you serve customers in a place, the map pack is your organic search. It is
 decided by a small set of signals that are mostly under your control, and the most common
 reason a business is missing from it is a schema mistake nobody has ever looked at.</p>
+
+<p>Want to fix the pages on your own site? Start with the
+<a href="/for/local-businesses/">business website audit guide</a>.</p>
 
 <h2>The four things that decide local visibility</h2>
 

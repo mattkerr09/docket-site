@@ -145,7 +145,7 @@ mac-options-page page-faq page-help page-score-card page-support pricing-page sf
 tools-ai-crawler-checker tools-checker-result tools-http-header-checker tools-hub tools-jsonld-checker
 tools-llms-txt-generator tools-meta-checker tools-redirect-checker tools-robots-tester tools-seo-checker
 tools-serp-preview tools-title-ii-date tools-website-checker vs-ahrefs vs-contentking-seranking vs-page
-vs-screamingfrog-semrush vs-seomator vs-seoptimer-top vs-sitebulb-jetoctopus vs-sr-sf wl-tools-page
+vs-screamingfrog-semrush vs-seomator vs-seoptimer-top vs-sitebulb-jetoctopus vs-sr-sf best-white-label
 wordpress-compared
 """.split())
 

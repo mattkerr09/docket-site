@@ -156,7 +156,10 @@ Michigan, United States.
 - [Learn](https://checkengineseo.com/learn/): plain explanations of what an SEO audit covers, how AI search visibility works, and what Check Engine checks
 - [Fix guides](https://checkengineseo.com/how-to/): the specific problems Check Engine reports, what each one costs you, and the change to make
 - [How Check Engine compares](https://checkengineseo.com/vs/): comparisons with Screaming Frog, Sitebulb, Ahrefs, Semrush and others, each naming at least one thing the other tool does better
-- [Check Engine for your situation](https://checkengineseo.com/for/): SEO agencies, developers, online shops, local businesses and SaaS companies
+- [Check Engine for your situation](https://checkengineseo.com/for/): SEO agencies, freelancers, developers, online shops, local businesses and SaaS companies
+- [How to audit any website yourself](https://checkengineseo.com/audit-any-website/): run a crawl, read the score and findings, work through the fixes and export the report
+- [Audit your own business website](https://checkengineseo.com/for/local-businesses/): ten fixes for the pages customers use to find your services, get directions or call
+- [Audit a client's website before the first call](https://checkengineseo.com/for/freelancers/): choose what to check, show the fixes and put your name and logo on the report
 - [Best tools, by job](https://checkengineseo.com/best/): which SEO tool fits which job, with every claim read from the product's own documentation
 - [Free AI crawler checker](https://checkengineseo.com/tools/ai-crawler-checker/): type an address and see which AI crawlers its robots.txt lets in, and what each block costs
 - [Free robots.txt tester](https://checkengineseo.com/tools/robots-txt-tester/): paste a page address and see whether Googlebot, Bingbot and the AI crawlers may crawl it, and which line decides

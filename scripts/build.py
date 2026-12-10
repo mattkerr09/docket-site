@@ -129,6 +129,7 @@ import monitoring  # noqa: E402
 import martech  # noqa: E402
 import mailcheck  # noqa: E402
 import pages  # noqa: E402
+import audit_any_site  # noqa: E402
 import ai_slop  # noqa: E402
 import howto_nav_js  # noqa: E402
 import howto_phone  # noqa: E402
@@ -843,8 +844,14 @@ def write_llms_txt() -> None:
         ("How Docket compares", f"{BASE}/vs/", "comparisons with Screaming Frog, "
          "Sitebulb, Ahrefs, Semrush and others, each naming at least one thing the "
          "other tool does better"),
-        ("Docket for your situation", f"{BASE}/for/", "SEO agencies, developers, online "
+        ("Docket for your situation", f"{BASE}/for/", "SEO agencies, freelancers, developers, online "
          "shops, local businesses and SaaS companies"),
+        ("How to audit any website yourself", f"{BASE}/audit-any-website/", "run a crawl, "
+         "read the score and findings, work through the fixes and export the report"),
+        ("Audit your own business website", f"{BASE}/for/local-businesses/", "ten fixes for "
+         "the pages customers use to find your services, get directions or call"),
+        ("Audit a client's website before the first call", f"{BASE}/for/freelancers/", "choose "
+         "what to check, show the fixes and put your name and logo on the report"),
         ("Best tools, by job", f"{BASE}/best/", "which SEO tool fits which job, with "
          "every claim read from the product's own documentation"),
         ("Free AI crawler checker", f"{BASE}/tools/ai-crawler-checker/", "type an address "
@@ -1405,7 +1412,7 @@ __XSELL__"""
         body=(body.replace("__SUPPORT__", SUPPORT_EMAIL).replace("__COVERS__", F.licence_covers())
               .replace("__XSELL__", _thank_you_xsell()).replace("__FOUND__", _thank_you_found())),
         # ⚠️ This page told buyers to email hello@docketseo.app — the address
-        # Matthew replaced with support@ on 2026-08-13 and ~/ops/bin/contact-gate
+        # replaced with support@ on 2026-08-13 and the contact gate
         # lists as DISOWNED. The gate never saw it: /thank-you/ is noindexed and
         # linked from nowhere, so a crawl of the site cannot reach the one page
         # every buyer lands on. Found 2026-09-24 reading the page by hand. The
@@ -1780,6 +1787,8 @@ the version you bought keeps running.</li>
 <li>The key by email, on the receipt. No account to sign up for. The app sends three anonymous counts,
 with no site address or audit result. <a href="/legal/privacy/">What is sent and how to turn it off</a>.</li>
 </ul>
+<p>Sending audits to clients? See <a href="/for/agencies/">how to put your name on agency reports</a>
+and <a href="/best/white-label-seo-audit-tools/">compare white-label reporting tools</a>.</p>
 
 <h2>How paying works</h2>
 <p>The checkout belongs to Dodo Payments, the reseller and merchant of record for the sale.
@@ -2081,6 +2090,8 @@ def main() -> int:
     pages.append(howto_ai_assistant_traffic.build())
     pages += [best_free.best_hub(), best_free.free_seo_audit_tools(), sf_alternatives.sf_alternatives(),
               white_label.white_label_tools()]
+    audit_pages = audit_any_site.build_all()
+    pages += audit_pages
     pages += best_no_subscription.build_all()
     pages += best_windows_crawlers.build_all()
     pages += howto_find_broken_links.build_all()
@@ -2229,6 +2240,14 @@ def main() -> int:
         (SITE / relative).write_text(branded, encoding="utf-8")
 
     repoint_moved_links(moved)
+    # Keep internal editorial notes and literal HTML tags out of these CSS comments.
+    for page in audit_pages + [SITE / path / "index.html" for path in (
+            "for", "for/agencies", "for/local-business", "best/white-label-seo-audit-tools", "pricing")]:
+        raw = page.read_text(encoding="utf-8")
+        raw = re.sub(r"(?s)/\* [^\n]*Article Studio's blind score,.*?\*/\n", "", raw)
+        raw = raw.replace("absolutely positioned inside <nav>.",
+                          "absolutely positioned inside the navigation element.")
+        page.write_text(raw, encoding="utf-8")
     write_robots()
     write_llms_txt()
     write_offer()

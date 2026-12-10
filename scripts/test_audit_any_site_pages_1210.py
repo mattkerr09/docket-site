@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Check the built website audit guides, buying paths and inbound links."""
+from html import unescape
+import re
+from urllib.parse import parse_qs, urlsplit
+from xml.etree import ElementTree
+
+from render import BASE, DMG, SITE, WIN_SETUP
+from test_buy_links_stay_on_our_domain import Anchors
+from test_real_questions_1120 import article_html, prose
+from test_sale_bar_tag import TAG as SALE_BAR_TAG
+
+
+PAGES = {
+    '/audit-any-website/': 'audit-any-website',
+    '/for/local-businesses/': 'for-local-businesses',
+    '/for/freelancers/': 'for-freelancers',
+}
+AGENCIES = '/for/agencies/'
+COMPARISON = '/best/white-label-seo-audit-tools/'
+PRICING = '/pricing/'
+MAP_PACK = '/for/local-business/'
+LOCAL_GUIDE = '/for/local-businesses/'
+
+
+def read(route):
+    return (SITE / route.strip('/') / 'index.html').read_text(encoding='utf-8')
+
+
+def anchors(raw):
+    return [attrs for attrs, _ in Anchors(raw).anchors if 'href' in attrs]
+
+
+def check_buy(links, source):
+    buy = [link for link in links if link['href'] == '/buy/?src=' + source]
+    assert len(buy) == 1, (source, buy)
+    assert buy[0]['data-ev'] == 'Buy' and buy[0]['data-ev-button'] == source, buy
+    assert 'btn' in buy[0]['class'].split(), buy
+
+
+def main():
+    urls = [entry.text for entry in ElementTree.parse(SITE / 'sitemap.xml').findall('.//{*}loc')]
+    titles = set()
+    descriptions = set()
+    for route, source in PAGES.items():
+        raw = read(route)
+        body = article_html(raw)
+        copy = prose(raw)
+        links = anchors(body)
+        assert 800 <= len(re.findall(r"[A-Za-z][A-Za-z'-]*", copy)) <= 1400, route
+        assert len(re.findall(r'<h1\b', raw, re.I)) == 1, route
+        title = unescape(re.search(r'<title>([^<]+)</title>', raw)[1])
+        desc = unescape(re.search(r'<meta name="description" content="([^"]+)"', raw)[1])
+        assert 0 < len(title) < 60 and title not in titles, (route, title)
+        assert 0 < len(desc) < 160 and desc not in descriptions, (route, desc)
+        titles.add(title)
+        descriptions.add(desc)
+        assert f'<link rel="canonical" href="{BASE}{route}">' in raw, route
+        assert urls.count(BASE + route) == 1, route
+        assert SALE_BAR_TAG in raw.partition('</head>')[0], route
+        assert not re.search(r'HOLIDAY|NEWYEAR|\d+% off', copy), route
+        check_buy(links, source)
+        assert sum(link['href'].startswith('/buy/?') for link in links) == 1, route
+        downloads = set()
+        for link in links:
+            url = urlsplit(link['href'])
+            if url.path != '/dl/':
+                continue
+            query = parse_qs(url.query)
+            tag, = query['src']
+            target, = query['to']
+            assert link['data-ev'] == 'Download' and link['data-ev-button'] == tag, link
+            downloads.add((tag, target))
+        assert downloads == {(source + '-mac', DMG), (source + '-win', WIN_SETUP)}, route
+        assert '$39 once' in copy and set(re.findall(r'\$\s?\d+(?:[,.]\d+)*', copy)) == {'$39'}, route
+        assert all(char not in title + desc + copy for char in '\u2014\u2013!'), route
+        assert any(all(phrase in paragraph for phrase in (
+            'does not check or edit', 'google business profile', 'citations', 'rank tracking',
+        )) for fragment in re.findall(r'<p\b[^>]*>(.*?)</p>', body, re.S)
+            if (paragraph := prose(fragment).lower())), route
+
+    for route, source, peer in ((AGENCIES, 'for-agencies', COMPARISON),
+                                (COMPARISON, 'best-white-label', AGENCIES)):
+        links = anchors(article_html(read(route)))
+        check_buy(links, source)
+        assert {peer, PRICING, *PAGES} <= {link['href'] for link in links}, route
+        assert '$39 once' in prose(read(route)), route
+
+    for route, destinations in ((PRICING, {AGENCIES, COMPARISON}),
+                                ('/for/', {LOCAL_GUIDE, '/for/freelancers/'}),
+                                (MAP_PACK, {LOCAL_GUIDE}), (LOCAL_GUIDE, {MAP_PACK})):
+        lead = article_html(read(route))
+        if route in (MAP_PACK, LOCAL_GUIDE):
+            lead = lead.partition('<h2')[0]
+        assert destinations <= {link['href'] for link in anchors(lead)}, route
+
+    inbound = {}
+    for route in (COMPARISON, AGENCIES):
+        link = re.compile(r'href="' + re.escape(route) + r'["#?]')
+        inbound[route] = sum(bool(link.search(page.read_text(encoding='utf-8')))
+                             for page in SITE.rglob('index.html'))
+    assert inbound == {COMPARISON: 6, AGENCIES: 6}, inbound
+    print('Website audit pages passed. Inbound links:', inbound)
+
+
+if __name__ == '__main__':
+    main()

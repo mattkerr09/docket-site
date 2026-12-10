@@ -70,7 +70,7 @@ def test_built_site():
     excluded = listed | {row["check_path"] for row in merges if row["outcome"] != "left"}
     sitemap = ElementTree.parse(SITE / "sitemap.xml")
     urls = [entry.findtext("{*}loc") for entry in sitemap.findall("{*}url")]
-    assert len(urls) == len(set(urls)) == 306, len(urls)
+    assert len(urls) == len(set(urls)) == 309, len(urls)
     assert excluded.isdisjoint(urlsplit(url).path for url in urls)
     urls = set(urls)
 

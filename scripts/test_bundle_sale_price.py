@@ -16,12 +16,16 @@ from test_thank_you_review_ask import environment, run, scratch_copy
 ROOT = Path(__file__).resolve().parent.parent
 # The 9 Dec search quality cut changed these links on purpose.
 BASE = "99fdf2ea9bf003ea4ac919382cfed31e9ab7314c"
-MASTER = Path("/Users/matthewkerr/ops/kit/sale-bar/sale-bar.js")
+MASTER = Path.home() / "ops" / "kit" / "sale-bar" / "sale-bar.js"
 PRICE_SPAN = re.compile(rb'<span data-bundle-price>([^<]*)</span>')
 SALE_SCRIPT = re.compile(rb'<script id="bundle-sale-price">(.*?)</script>', re.S)
 LINKS = re.compile(rb'<a(?=\s|>)[^>]*>.*?</a>|<link(?=\s|>)[^>]*>', re.I | re.S)
 OLD_DOWNLOAD_LABEL = re.compile(rb'(<a\b[^>]*data-ev="Download"[^>]*>)Try it free( for Windows)?</a>')
 JSON_LD = re.compile(rb'<script type="application/ld\+json">.*?</script>', re.S)
+PRICING_AUDIT_LINKS = [
+    b'<a href="/for/agencies/">how to put your name on agency reports</a>',
+    b'<a href="/best/white-label-seo-audit-tools/">compare white-label reporting tools</a>',
+]
 LEADS = {
     "pricing": "All three apps, Check Engine SEO, Crisp and Outlier, ",
     "download": "Or all three of our apps, Check Engine SEO, Crisp and Outlier, ",
@@ -39,7 +43,12 @@ def fixture(destination, route, lead):
     base = OLD_DOWNLOAD_LABEL.sub(
         lambda match: match[1] + b'Download for ' + (b'Windows' if match[2] else b'Mac') + b'</a>', base)
     base_links = LINKS.findall(PRICE_SPAN.sub(rb"\1", base))
-    assert LINKS.findall(PRICE_SPAN.sub(rb"\1", raw)) == base_links, f"{path}: links changed"
+    links = LINKS.findall(PRICE_SPAN.sub(rb"\1", raw))
+    if route == "pricing":
+        for link in PRICING_AUDIT_LINKS:
+            assert links.count(link) == 1, (path, link)
+            links.remove(link)
+    assert links == base_links, f"{path}: links changed"
     assert JSON_LD.findall(raw) == JSON_LD.findall(base), f"{path}: JSON-LD changed"
 
     scripts = list(SALE_SCRIPT.finditer(raw))

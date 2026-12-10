@@ -8,13 +8,17 @@ import facts as F
 from best_compared_layout import checked, disclosure, method, sections, table
 from best_compared_sources import READ, WHITE_LABEL
 from comparisons import source_link
-from render import DATA, REFUND_DAYS, buy_block, render, speed_words
+from render import DATA, REFUND_DAYS, buy_block, checkout_url, render, speed_words
 
 _RUN = json.loads((DATA / 'sample-run.json').read_text())
 
 
 def white_label_tools() -> Path:
     br = _RUN['branded_image']
+    # Give checkout its own source tag and keep the existing download tags.
+    offer = buy_block('wl-tools-page', try_app='wl-tools-page-try-free', anchor=False)
+    offer = offer.replace(checkout_url('wl-tools-page'), checkout_url('best-white-label')).replace(
+        'data-ev-button="wl-tools-page">Buy Docket', 'data-ev-button="best-white-label">Buy Docket')
     body = f'''
 {disclosure(read=READ)}
 <p id="measured-answer">White-label SEO audit tools differ in what carries your name: a PDF, an online report or a client portal.
@@ -45,13 +49,17 @@ alt="A real audit report with a placeholder logo and the name {escape(br['name']
 It is our own recorded result, not a test of the other tools. Nothing here measures whose report is more useful.</p>
 <p>Scheduled re-audits run only while the app is open and the computer is awake.
 If clients need a login or an always-available report address, include that requirement in your search.</p>
-{buy_block('wl-tools-page', try_app='wl-tools-page-try-free', anchor=False)}</div>
+{offer}</div>
 <h2>Keep the audit and the handoff together</h2>
 <p>Agree on which pages the audit covers and how a client will receive it.
 After a repair, save the next result with its date so both of you can follow what changed.
 Branding should make the report clear about who prepared it without hiding the scope or the limits of the audit.</p>
 <p>For crawl coverage, compare <a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives</a>.
 For our report setup, see <a href="/for/agencies/">Check Engine for agencies</a>.</p>
+<p>See <a href="/pricing/">Check Engine pricing</a>. For a first run, follow the
+<a href="/audit-any-website/">website audit walkthrough</a>. There are also guides to
+<a href="/for/local-businesses/">auditing your business website</a> and
+<a href="/for/freelancers/">auditing a client's site before a first call</a>.</p>
 '''
     return render(cat='best', slug='white-label-seo-audit-tools',
                   title='White-label SEO audit tools compared', h1='White-label SEO audit tools compared',
