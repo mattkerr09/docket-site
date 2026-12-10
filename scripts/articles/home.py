@@ -19,12 +19,13 @@ homepage that concedes nothing reads as marketing.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from brand import FORMER_ADDRESS_NOTE, WIN_INSTALLER_NOTE  # noqa: E402
+from brand import FORMER_ADDRESS_NOTE, FORMERLY, WIN_INSTALLER_NOTE, formerly_note  # noqa: E402
 import facts as F  # noqa: E402
 from comparisons import AGENCY_SEO_MONTHLY, HOME_CLAIM_CHECKED_HUMAN, SEO_AUDIT_RANGE, _verified_note, source_link  # noqa: E402
 from hero_check import hero_check_block  # noqa: E402
@@ -33,10 +34,10 @@ from render import (_human_date, SAMPLE_REPORT, speed_words, windows_waitlist, W
                     buy_block, download_buttons, PHONE_DOWNLOAD_BLOCK, founding_price_sentence, SUPPORT_EMAIL, REPO,
                     FOUNDING_NOW, FOUNDING_OPEN, FOUNDING_END_DAY, agency_amount, agency_multiple, agency_note_html,
                     FOUNDING_WAS, N_AI_CHECKS, N_CHECKS,
-                    N_LANES, PRICE_COMPACT,
+                    N_LANES, PRICE_COMPACT, PRICE_STR,
                     price, price_note_html, render)  # noqa: E402
 from render import (HAS_SAMPLE, PRICE_TODAY, REFUND_DAYS, FOUNDING_LINE, FOUNDING_UNTIL, PLATFORMS, MS_STORE,  # noqa: E402
-                    checkout_url, price_anchor_html, price_req_html, price_sentence)
+                    checkout_url, price_anchor_html, price_req_html)
 
 #: The instalment note as it appears under a buy button. Empty when BNPL_LIVE is
 #: False, so the markup collapses to nothing — a blank line where a payment
@@ -361,24 +362,17 @@ def next_step(src: str, *, download_src: str | None = None) -> str:
             f'{download_buttons(download_src, download_src + "-win")}{_buy_link(src)}</div>')
 
 
-#: The hero's one price card (RULES 77, Article Studio, 23 Nov 2026: the first screen had three competing buttons and the
-#: price said about five times in separate paragraphs). The sale sentence is the helper's `price_sentence()`, never typed,
-#: so the flip on 3 December changes it here with every other place. Two buttons: Buy, and the free download that follows
-#: the visitor's OS (render.download_buttons). On a phone the page's own "Send myself the link" block comes first and is the
-#: filled button, because a phone cannot open a Mac or Windows installer; Buy stays beside it (CSS `order`, ≤700px).
-#: The free-version sentence below the buttons is the one 1.3.169 replaces, and is unchanged here.
 def hero_card(src: str, *, try_app: str) -> str:
     downloads = download_buttons(try_app, src + "-win", size=" btn-lg")
     out = ['<div class="buy-block price-card">',
            '<h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2>',
-           f'<p class="price-line">{price_sentence()}</p>',
            PHONE_DOWNLOAD_BLOCK,
            f'<div class="hero-cta">{_buy_link(src)}{downloads}</div>']
     if WINDOWS:
         out.append(f'<p class="mac-alt hero-note">On a Mac? <a href="{download_url(src + "-mac")}" data-ev="Download" '
                    f'data-ev-button="{src}-mac">Get the Mac version</a>.</p>')
-        if SITE_BRAND == "checkengine":
-            out.append(f'<p class="hero-note win-installer-note">{WIN_INSTALLER_NOTE}</p>')
+    out.extend([f'<p class="price-line">{PRICE_STR} once.</p>',
+                '<p class="hero-note" data-hero-sale hidden></p>'])
     pills = ['<span class="pill">Notarized by Apple</span>']
     if WINDOWS:
         pills.append(f'<span class="pill">Signed by {escape(WIN_PUBLISHER)}</span>')
@@ -414,7 +408,6 @@ def hero_facts() -> str:
 def body() -> str:
     m = _index()
     chart = _index_chart(m)
-    platforms = ' <span class="hero-platforms">Runs on Mac and Windows.</span>' if WINDOWS else ""
     # Keep the checker's download sources when using the shared row in its results.
     check_start = 'id="hero-check-next" hidden>\n'
     check_more = '  <a id="hero-check-every"'
@@ -446,7 +439,16 @@ def body() -> str:
 <style>
 .hero-pills .pill{{padding-inline:.35rem}}
 .hero-pills a.pill{{text-decoration:underline;text-underline-offset:.15em}}
-.hero-platforms{{white-space:nowrap}}
+.hero-sec [data-hero-sale]{{margin:0 0 .85rem}}
+@media(min-width:701px){{
+  .hero-sec .price-card>.hero-cta{{display:grid;grid-template-columns:repeat(2,max-content);justify-content:start}}
+  .hero-sec .price-card>.hero-cta>a{{padding-inline:1rem}}
+  html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win{{
+    display:block;grid-column:1/-1;justify-self:start;order:1;padding:0;border:0;background:none;
+    box-shadow:none;color:var(--text-dim);font-size:var(--t-base);font-weight:400;text-decoration:underline;
+  }}
+  html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);transform:none}}
+}}
 .next-step{{margin:1.2rem 0 0}}
 .next-step>a{{min-height:48px;max-width:100%;align-content:center;overflow-wrap:anywhere}}
 .hero-cta.next-step .buy-btn{{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}}
@@ -461,6 +463,7 @@ def body() -> str:
 @media(max-width:700px){{
   .hero-sec{{padding-top:1.3rem}}
   .hero-sec .price-card-h{{font-size:var(--t-md);line-height:1.2}}
+  .hero-sec .price-card>.price-line{{order:5}}
   .hero-sec .phone-download,.hero-sec .price-card>.hero-cta{{padding-right:4.5rem}}
   .hero-pills{{gap:.35rem}}
 }}
@@ -468,8 +471,8 @@ def body() -> str:
 <section class="hero-sec"><div class="wrap-wide hero-grid">
 <div class="hero-main">
   <span class="eyebrow">{N_CHECKS} checks · paid once · no subscription</span>
-  <h1 class="hero-h1">Everything wrong with your website, <em>in the order to fix it.</em></h1>
-  <p class="hero-sub">For people who run their own website. One ranked list of fixes, with the markup to paste.{platforms}</p>
+  <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
+  <p class="hero-sub">Check Engine SEO crawls a site on your own Mac or Windows computer, names every problem, and puts the fixes in order. Free to try. {PRICE_STR} once, no subscription, no agency needed.</p>
   {hero_card("home-hero", try_app="home-try-free")}
 </div>
 <figure class="hero-free">
@@ -486,10 +489,6 @@ def body() -> str:
   <p class="hero-note">The free version is the {DMG_SIZE} Mac download.{(f' Intel Mac? <a href="{download_url("home-try-free-intel", to=INTEL_DMG)}" data-ev="Download" data-ev-button="home-try-free-intel">Get the Intel version</a>.') if INTEL else ''}{sample_link("home-hero")}</p>
   {proof}
   <p class="hero-note">No page meter, no credit counter, nothing to check before you run an audit.</p>
-  <p class="hero-note">Agencies average {AGENCY_SEO_MONTHLY} a month for SEO ({source_link("Ahrefs", "https://ahrefs.com/blog/seo-pricing/")})
-  and one audit is quoted at {SEO_AUDIT_RANGE} ({source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")}).</p>
-  {_verified_note("audit-agency-prices-home", closing="Prices vary with the work and the site.")}
-  {price_anchor_html()}
 </div>
 </div>
 <div class="wrap-wide hero-media-wrap">
@@ -506,7 +505,7 @@ def body() -> str:
 </figure>
 </div>
 <script>
-/* The demo starts when it is about to be seen, not at page load (RULES 77, 23 Nov 2026: speed, LCP 3.0 s on a phone).
+/* The demo starts when it is about to be seen, not at page load.
    It sits below the first screen at every width (y 1,500 at 1280, 2,300 at 375), so downloading it at load only competed
    with the fonts and the first image. Until it starts, the poster is the picture, so the slot is never blank, and with no
    JavaScript the poster stays: a still of the real app, not an empty box.
@@ -516,6 +515,18 @@ def body() -> str:
    ~350px needs ~1050 and must never pull the big file. devicePixelRatio is read ONCE, here, because it is not stable
    in headless engines under a heavy page (observed dropping 2 to 1 mid-load while innerWidth held). */
 (function () {{
+  var saleLine = document.querySelector('[data-hero-sale]');
+  function syncSale() {{
+    var parts = document.querySelectorAll('.kc-sale > span:not(.kc-sale-left), .kc-sale > strong');
+    saleLine.textContent = Array.from(parts, function (part) {{ return part.textContent; }}).join('').trim();
+    saleLine.hidden = !saleLine.textContent;
+  }}
+  // The sale bar replaces its top-level element when the offer changes or closes.
+  if ('MutationObserver' in window) {{
+    new MutationObserver(syncSale).observe(document.body, {{ childList: true }});
+  }}
+  syncSale();
+
   try {{
     var v = document.querySelector('video.hero-video');
     if (!v) return;
@@ -825,6 +836,12 @@ def body() -> str:
 <p>That table is the wrong comparison for most people. They are not choosing between two
 crawlers. They are choosing between buying a tool and hiring somebody, and those are
 different orders of magnitude.</p></div>
+<div style="max-width:44rem;margin-inline:auto">
+<p class="hero-note">Agencies average {AGENCY_SEO_MONTHLY} a month for SEO ({source_link("Ahrefs", "https://ahrefs.com/blog/seo-pricing/")})
+and one audit is quoted at {SEO_AUDIT_RANGE} ({source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")}).</p>
+{_verified_note("audit-agency-prices-home", closing="Prices vary with the work and the site.")}
+{price_anchor_html()}
+</div>
 <div class="wrap-tbl"><table class="cmp">
 <thead><tr><th>What you could buy</th><th>Price</th><th>For that you get</th></tr></thead>
 <tbody>
@@ -987,6 +1004,7 @@ def closer() -> str:
     and is deciding at the bottom should not have to scroll back up to find the
     thing that makes the decision reversible.
     """
+    windows = windows_waitlist("home").replace(f'<p class="win-dl-note">{WIN_INSTALLER_NOTE}</p>', "")
     return f"""<section class="cta-band"><div class="wrap">
 <h2>Audit your site in about a minute</h2>
 <p>Download it, type a domain, press Run. There is no onboarding because none is
@@ -1002,17 +1020,17 @@ needed, and the crawl and the report stay on your computer.</p>
 support inbox and the issue tracker myself. <a href="/about/">About me, and what Docket cannot do</a>.</p>
 </div>
 <!-- Windows: the waiting list (first-party, shown only to a visitor on Windows) until the installer ships, then its download line (render.windows_waitlist). -->
-<div class="wrap">{windows_waitlist("home")}</div>
+<div class="wrap">{windows}</div>
 <script>{PHONE_LINK_JS}</script>
 </section>"""
 
 
 def build() -> Path:
-    return render(
+    page = render(
         cat="", slug="",
         # 2026-11-08 (CEO, the Windows relaunch): name Windows, read from the same WINDOWS flag as the share card. "...
         # conversion and brand audits for Mac and Windows" is 70 characters, past the 60 Google shows, so copy and brand
-        # stay in the description. Logged as a dated change in ~/ops/research/docket-search-health-2026-10-30.md.
+        # stay in the description.
         title=(
             (TAGLINE if WINDOWS else "Docket SEO: audits for Mac")
             if SITE_BRAND == "checkengine"
@@ -1030,9 +1048,23 @@ def build() -> Path:
         landing=True,
         modified="2026-12-07",  # 7 Dec 2026: fact check of the home (ops DUE row 142). Agency prices re-read and re-dated; Screaming Frog
         # $279/yr and Ahrefs $129-$449/mo re-read live and unchanged (dated 22 Nov in data/competitors.csv, kept so 224 pages are not
-        # re-dated before the Google re-reads of 8 and 15 Dec); $39 once; the Windows installer line stays until the renamed installer ships.
-        # 23 Nov 2026: the first screen and price card (RULES 77) and the hero, demo and sample run re-made on 1.3.169; 1.3.156 before that
+        # re-dated before the Google re-reads of 8 and 15 Dec); $39 once.
     )
+    html = page.read_text(encoding="utf-8")
+    # Omit internal review comments inherited from the shared styles.
+    html = re.sub(r"(?m)^[ \t]*/\* RULES \d+[^*]*\*/\n", "", html)
+    if FORMERLY:
+        # The shared renderer prints the old name twice. Put the explanation in
+        # the visible FAQ only, so the existing FAQPage data stays the same.
+        question = "Is Check Engine the same product as Docket SEO?"
+        answer = f"Yes. Same product, new name. {WIN_INSTALLER_NOTE}"
+        item = f'<div class="faq-item"><h3>{question}</h3><p>{answer}</p></div>'
+        html = html.replace("</h1>" + formerly_note(), "</h1>", 1)
+        html = html.replace(f'<p>{FORMERLY}</p><div class="foot-bottom">', '<div class="foot-bottom">', 1)
+        heading = '<section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2>'
+        html = html.replace(heading, heading + item, 1)
+    page.write_text(html, encoding="utf-8")
+    return page
 
 
 if __name__ == "__main__":

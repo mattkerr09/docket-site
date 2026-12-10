@@ -11,7 +11,7 @@ import tempfile
 from xml.etree import ElementTree
 
 from articles.comparisons import AGENCY_SEO_MONTHLY, SEO_AUDIT_RANGE, _verified_note, source_link
-from render import FOUNDING_ENDS_AT, N_CHECKS, _human_date
+from render import FOUNDING_ENDS_AT, N_CHECKS, PRICE_STR, _human_date
 from test_launch_price_copy import scratch
 
 
@@ -44,7 +44,9 @@ def check_home(site, opened):
         (str(N_CHECKS), "checks in every audit", "The full list", "/checks/"),
     ]
 
-    assert ('<p class="price-line">Black Friday sale:' in html) == opened
+    hero = re.search(r'<section class="hero-sec">.*?</section>', html, re.S)[0]
+    assert f'<p class="price-line">{PRICE_STR} once.</p>' in hero
+    assert ('<p class="price-line">Black Friday sale:' in html.replace(hero, "", 1)) == opened
     notes = html.split('<div class="hero-notes">', 1)[1].split('<div class="wrap-wide hero-media-wrap">', 1)[0]
     rows = re.findall(r'<div class="caps-in metrics">.*?\n</div>', notes, re.S)
     assert len(rows) == 1, rows
@@ -65,12 +67,11 @@ def check_home(site, opened):
         f'({source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")}).'
     )
     note = _verified_note("audit-agency-prices-home", closing="Prices vary with the work and the site.")
-    expected_tail = (
-        '<p class="hero-note">No page meter, no credit counter, nothing to check before you run an audit.</p> '
-        f'<p class="hero-note">{agency}</p> {note.strip()}'
-    )
-    assert " ".join(notes.split(rows[0], 1)[1].split()).startswith(" ".join(expected_tail.split()))
-    assert notes.count(note.strip()) == 1
+    expected_tail = '<p class="hero-note">No page meter, no credit counter, nothing to check before you run an audit.</p>'
+    assert notes.split(rows[0], 1)[1].strip() == expected_tail + "\n</div>\n</div>"
+    comparison = html.split("<!-- ================= COMPARISON ================= -->", 1)[1].split("</section>", 1)[0]
+    assert " ".join(f'<p class="hero-note">{agency}</p> {note.strip()}'.split()) in " ".join(comparison.split())
+    assert comparison.count(note.strip()) == html.count(note.strip()) == 1
 
 
 def main():

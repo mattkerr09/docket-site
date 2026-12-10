@@ -76,10 +76,12 @@ def check_pages(site, price):
             section = re.search(r'<p class="hero-note">Agencies average .*?</p>', raw, re.S)[0]
             added = section
             assert HOME in visible(added), visible(added)
-            assert '<h1 class="hero-h1">Everything wrong with your website' in raw
+            hero = re.search(r'<section class="hero-sec">.*?</section>', raw, re.S)[0]
+            assert '<h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client\'s.</em></h1>' in hero
+            assert added not in hero and note[0] not in hero
             assert '<h2>Can ChatGPT, Claude and Perplexity <em>read your site?</em></h2>' in raw
-            price_card = re.search(r'<div class="buy-block price-card">.*?<p class="price-line">(.*?)</p>', raw, re.S)
-            assert price_card and visible(price_card[1]) == R.price_sentence(), relative
+            price_card = re.search(r'<div class="buy-block price-card">.*?<p class="price-line">(.*?)</p>', hero, re.S)
+            assert price_card and visible(price_card[1]) == f"{R.PRICE_STR} once.", relative
         elif relative == "pricing/index.html":
             expected = ("SEOProfy", "WebFX", "Ahrefs")
             section = raw.split("<h2>What an audit costs elsewhere</h2>", 1)[1].split("<h2>What you get</h2>", 1)[0]

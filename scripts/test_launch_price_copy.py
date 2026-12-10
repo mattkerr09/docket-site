@@ -109,6 +109,7 @@ def check_site(site, model, opened):
     if opened:
         assert 'no code to type' in help_line
     price_pages = heroes = fallback_count = 0
+    price_line = re.compile(r'<p class="price-line"[^>]*>(.*?)</p>', re.S)
     for path in sorted(site.rglob('*.html')):
         raw = path.read_text()
         text, blocks = current_copy(raw, path)
@@ -132,8 +133,14 @@ def check_site(site, model, opened):
             paid = [offer for offer in app['offers'] if offer['price'] != '0']
             assert paid == model['_price_offers'](False), (path, paid)
             price_pages += 1
-        for hero in re.findall(r'<p class="price-line"[^>]*>(.*?)</p>', raw, re.S):
-            assert visible(hero) == price.lower(), (path, hero)
+        if path == site / 'index.html':
+            hero = re.search(r'<section class="hero-sec">.*?</section>', raw, re.S)
+            assert hero, 'missing home hero'
+            assert [visible(line) for line in price_line.findall(hero[0])] == [f"{model['PRICE_STR']} once."]
+            raw = raw.replace(hero[0], '', 1)
+            heroes += 1
+        for line in price_line.findall(raw):
+            assert visible(line) == price.lower(), (path, line)
             heroes += 1
     assert heroes > 100 and price_pages > 400, (heroes, price_pages)
     raw_llms = re.sub(r'(?m)^> ?', '', (site / 'llms.txt').read_text())

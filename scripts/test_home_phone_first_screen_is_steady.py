@@ -20,6 +20,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const [homePath, buySelector, sendSelector, saleOpen] = process.argv.slice(1);
 const origin = 'https://docket.test';
+const saleBarPath = path.join(path.dirname(homePath), 'sale-bar.js');
 
 async function launch() {
   let playwright;
@@ -83,6 +84,24 @@ async function checkLayout(page, width) {
   }
 }
 
+async function checkSaleLine(page) {
+  const saleBar = require(saleBarPath);
+  const newYear = saleBar.SALES[1].starts;
+  await page.route(origin + '/sale-bar.js', route => route.fulfill({path: saleBarPath}));
+  await page.clock.install({time: newYear - 15000});
+  await page.goto(origin + '/');
+  const line = page.locator('[data-hero-sale]');
+  for (const instant of [newYear - 15000, newYear + 15000]) {
+    const {lead, code, tail} = saleBar.state(instant, 'checkengine');
+    assert.equal(await line.textContent(), `${lead} ${code} ${tail}`);
+    assert.ok(await line.isVisible());
+    if (instant < newYear) await page.clock.fastForward(30000);
+  }
+  await page.getByRole('button', {name: 'Hide the sale bar'}).click();
+  assert.equal(await line.textContent(), '');
+  assert.ok(!await line.isVisible());
+}
+
 (async () => {
   const browser = await launch();
   if (!browser) {
@@ -101,6 +120,7 @@ async function checkLayout(page, width) {
       await page.route(origin + '/fonts/' + font, route => route.fulfill({path: path.join(fonts, font)}));
     }
     for (const width of [375, 1280]) await checkLayout(page, width);
+    await checkSaleLine(page);
     console.log('Browser checks ran at 375px and 1280px');
   } finally {
     await browser.close();
@@ -180,6 +200,8 @@ class HomePhoneTests(unittest.TestCase):
         self.assertSetEqual(expected - events, set())
         buy = next(attrs for attrs in tags if attrs.get("data-ev") == "Buy")
         self.assertTrue(buy.get("data-ev-price"))
+        self.assertEqual(hero[0].count('<p class="hero-note" data-hero-sale hidden></p>'), 1)
+        self.assertNotRegex(hero[0], r'HOLIDAY|NEWYEAR|\d+% off')
 
     def test_in_browser(self):
         result = subprocess.run(["node", "-e", BROWSER_CHECK, str(HOME_PAGE), HERO_BUY, HERO_SEND,

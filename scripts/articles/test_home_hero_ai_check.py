@@ -70,7 +70,7 @@ class HomeHeroTests(unittest.TestCase):
     def test_heading_form_and_no_script_fallback(self):
         # 22 Nov 2026 (growth check, action 3): the app is the H1 again and the checker has its own
         # section below the hero, opened by the question that used to be the H1.
-        h1 = '<h1 class="hero-h1">Everything wrong with your website, <em>in the order to fix it.</em></h1>'
+        h1 = '<h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client\'s.</em></h1>'
         self.assertIn(h1, self.page)
         self.assertEqual(self.page.count('<h1'), 1)
         heading = '<h2>Can ChatGPT, Claude and Perplexity <em>read your site?</em></h2>'
@@ -191,9 +191,12 @@ class HomeHeroTests(unittest.TestCase):
                  f'({comparisons.source_link("Ahrefs", "https://ahrefs.com/blog/seo-pricing/")}) '
                  f"and one audit is quoted at {comparisons.SEO_AUDIT_RANGE} "
                  f'({comparisons.source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")}).')
-        self.assertIn(normal(added), normal(hero))
+        comparison = home.body().split("<!-- ================= COMPARISON ================= -->", 1)[1].split("</section>", 1)[0]
+        self.assertIn(normal(added), normal(comparison))
+        self.assertNotIn(normal(added), normal(hero))
         note = comparisons._verified_note("audit-agency-prices-home", closing="Prices vary with the work and the site.")
-        self.assertEqual(hero.count(note), 1)
+        self.assertEqual(comparison.count(note), 1)
+        self.assertNotIn(note, hero)
         self.assertIn('<figure class="hero-free">', hero)
         self.assertNotIn('<form class="hero-check"', hero)
         self.assertNotRegex(normal(hero.split('<figure class="hero-free">', 1)[0].replace(card, '')), "[\u2013\u2014]")

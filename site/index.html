@@ -16,7 +16,7 @@
 <meta name="description" content="$39 once · SEO audits for Mac and Windows. Try it free. Pro gives you a list of fixes in order.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="239b966bb7dd">
+<meta name="build-id" content="55274f50dc84">
 <link rel="canonical" href="https://checkengineseo.com/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -546,9 +546,6 @@ body.landing article{padding:0}
    below it on a phone, where the one-line version above the buttons does the work. */
 .hero-free-line{font-size:var(--t-md);color:var(--text);line-height:1.55;margin:0 0 1.1rem;max-width:34rem}
 .hero-free-line strong{color:var(--brand-light);font-weight:600}
-/* RULES 77 (Article Studio's blind score, 23 Nov 2026): the real result sat at y=637 beside a 2,000px column at 1280 (the top
-   right empty beside the headline) and at y=2198 on a phone. It starts level with the eyebrow on a wide screen, and sits
-   right under the buttons on a phone: the grid names three areas, the copy and the price card, the result, the notes. */
 .hero-grid{grid-template-areas:"main" "fig" "notes"}
 .hero-main{grid-area:main;min-width:0}
 .hero-notes{grid-area:notes;min-width:0}
@@ -951,9 +948,6 @@ nav{background:rgba(7,12,13,.72);
 .phone-download{display:none}
 @media (max-width:700px){
   .phone-download{display:block;margin:.75rem 0 1rem}
-  /* RULES 68 row 22 (the CEO, 24 Nov 2026): on a phone Buy is the filled button and "Send myself the link" is the outline one
-     under it, both inside the first 812px: heading, sale sentence, Buy, the link block, then the rest. It was the other way
-     round from 23 Nov (RULES 77); the 14 days after the swap measure Buy clicks against Send Mac Link taps (button phone-card). */
   .price-card{display:flex;flex-direction:column}
   .price-card>*{order:5}
   .price-card>.price-card-h{order:1}
@@ -1070,7 +1064,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <style>
 .hero-pills .pill{padding-inline:.35rem}
 .hero-pills a.pill{text-decoration:underline;text-underline-offset:.15em}
-.hero-platforms{white-space:nowrap}
+.hero-sec [data-hero-sale]{margin:0 0 .85rem}
+@media(min-width:701px){
+  .hero-sec .price-card>.hero-cta{display:grid;grid-template-columns:repeat(2,max-content);justify-content:start}
+  .hero-sec .price-card>.hero-cta>a{padding-inline:1rem}
+  html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win{
+    display:block;grid-column:1/-1;justify-self:start;order:1;padding:0;border:0;background:none;
+    box-shadow:none;color:var(--text-dim);font-size:var(--t-base);font-weight:400;text-decoration:underline;
+  }
+  html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{color:var(--text);transform:none}
+}
 .next-step{margin:1.2rem 0 0}
 .next-step>a{min-height:48px;max-width:100%;align-content:center;overflow-wrap:anywhere}
 .hero-cta.next-step .buy-btn{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}
@@ -1085,6 +1088,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 @media(max-width:700px){
   .hero-sec{padding-top:1.3rem}
   .hero-sec .price-card-h{font-size:var(--t-md);line-height:1.2}
+  .hero-sec .price-card>.price-line{order:5}
   .hero-sec .phone-download,.hero-sec .price-card>.hero-cta{padding-right:4.5rem}
   .hero-pills{gap:.35rem}
 }
@@ -1092,16 +1096,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="hero-sec"><div class="wrap-wide hero-grid">
 <div class="hero-main">
   <span class="eyebrow">99 checks · paid once · no subscription</span>
-  <h1 class="hero-h1">Everything wrong with your website, <em>in the order to fix it.</em></h1><p class="hero-note">formerly Docket SEO</p>
-  <p class="hero-sub">For people who run their own website. One ranked list of fixes, with the markup to paste. <span class="hero-platforms">Runs on Mac and Windows.</span></p>
-  <div class="buy-block price-card"><h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2><p class="price-line">$39 once.</p><div class="phone-download">
+  <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
+  <p class="hero-sub">Check Engine SEO crawls a site on your own Mac or Windows computer, names every problem, and puts the fixes in order. Free to try. $39 once, no subscription, no agency needed.</p>
+  <div class="buy-block price-card"><h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2><div class="phone-download">
 <p>Check Engine runs on a Mac or a Windows PC. Send yourself the link and open it there.</p>
 <div class="hero-cta">
 <a class="btn" href="/download/" data-ev="Send Mac Link" data-ev-button="phone-card" data-phone-send>Send myself the link</a>
 <button class="btn-ghost" type="button" data-phone-copy aria-live="polite">Copy the link</button>
 </div>
 <noscript><p>https://checkengineseo.com/download/</p></noscript>
-</div><div class="hero-cta"><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-hero" data-ev="Buy" data-ev-price="39" data-ev-button="home-hero">Buy Check Engine</a><a rel="nofollow" class="btn-ghost btn-lg dl-mac" href="/dl/?src=home-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="home-try-free">Download for Mac</a><a rel="nofollow" class="btn btn-lg dl-win" href="/dl/?src=home-hero-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="home-hero-win">Download for Windows</a></div><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="/dl/?src=home-hero-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="home-hero-mac">Get the Mac version</a>.</p><p class="hero-note win-installer-note">The Windows installer is titled Docket, our earlier name.</p><p class="hero-pills"><span class="pill">Notarized by Apple</span> <span class="pill">Signed by Kerr &amp; Company LLC</span> <a class="pill" href="https://apps.microsoft.com/detail/xpdf21r6w95n99?cid=docketseo-home-trust" rel="noopener">On the Microsoft Store</a> <a class="pill" href="/legal/refunds/">30-day refund</a> <span class="pill">One license, all your sites</span></p></div>
+</div><div class="hero-cta"><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-hero" data-ev="Buy" data-ev-price="39" data-ev-button="home-hero">Buy Check Engine</a><a rel="nofollow" class="btn-ghost btn-lg dl-mac" href="/dl/?src=home-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="home-try-free">Download for Mac</a><a rel="nofollow" class="btn btn-lg dl-win" href="/dl/?src=home-hero-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="home-hero-win">Download for Windows</a></div><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="/dl/?src=home-hero-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="home-hero-mac">Get the Mac version</a>.</p><p class="price-line">$39 once.</p><p class="hero-note" data-hero-sale hidden></p><p class="hero-pills"><span class="pill">Notarized by Apple</span> <span class="pill">Signed by Kerr &amp; Company LLC</span> <a class="pill" href="https://apps.microsoft.com/detail/xpdf21r6w95n99?cid=docketseo-home-trust" rel="noopener">On the Microsoft Store</a> <a class="pill" href="/legal/refunds/">30-day refund</a> <span class="pill">One license, all your sites</span></p></div>
 </div>
 <figure class="hero-free">
   <img src="/assets/free-result.webp" width="1600" height="1305"
@@ -1121,12 +1125,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div><div class="cap-n">99</div><p class="cap-l">checks in every audit</p><p class="cap-src"><a href="/checks/">The full list</a></p></div>
 </div>
   <p class="hero-note">No page meter, no credit counter, nothing to check before you run an audit.</p>
-  <p class="hero-note">Agencies average $3,209 a month for SEO (<a href="https://ahrefs.com/blog/seo-pricing/" rel="nofollow noopener">Ahrefs</a>)
-  and one audit is quoted at $500 to $5,000 (<a href="https://seoprofy.com/blog/seo-audit-pricing/" rel="nofollow noopener">SEOProfy</a>).</p>
-  
-<p class="verified-note"><strong>Checked 7 December 2026.</strong> Sources read 7 December 2026. SEOProfy quotes an SEO audit at $500 to $5,000 (<a href="https://seoprofy.com/blog/seo-audit-pricing/" rel="nofollow noopener">source</a>); WebFX's survey says most businesses, 43%, pay $101 to $750 for an audit (<a href="https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/" rel="nofollow noopener">source</a>); Ahrefs says agencies charge $3,209 a month on average for SEO (<a href="https://ahrefs.com/blog/seo-pricing/" rel="nofollow noopener">source</a>).
-Prices vary with the work and the site.</p>
-  <p class="hero-note price-anchor">$39 once. Screaming Frog is $279 a year. Ahrefs plans with Site Audit run $129&ndash;$449 a month. <span class="qual">Their prices read 22 November 2026.</span></p>
 </div>
 </div>
 <div class="wrap-wide hero-media-wrap">
@@ -1143,7 +1141,7 @@ Prices vary with the work and the site.</p>
 </figure>
 </div>
 <script>
-/* The demo starts when it is about to be seen, not at page load (RULES 77, 23 Nov 2026: speed, LCP 3.0 s on a phone).
+/* The demo starts when it is about to be seen, not at page load.
    It sits below the first screen at every width (y 1,500 at 1280, 2,300 at 375), so downloading it at load only competed
    with the fonts and the first image. Until it starts, the poster is the picture, so the slot is never blank, and with no
    JavaScript the poster stays: a still of the real app, not an empty box.
@@ -1153,6 +1151,18 @@ Prices vary with the work and the site.</p>
    ~350px needs ~1050 and must never pull the big file. devicePixelRatio is read ONCE, here, because it is not stable
    in headless engines under a heavy page (observed dropping 2 to 1 mid-load while innerWidth held). */
 (function () {
+  var saleLine = document.querySelector('[data-hero-sale]');
+  function syncSale() {
+    var parts = document.querySelectorAll('.kc-sale > span:not(.kc-sale-left), .kc-sale > strong');
+    saleLine.textContent = Array.from(parts, function (part) { return part.textContent; }).join('').trim();
+    saleLine.hidden = !saleLine.textContent;
+  }
+  // The sale bar replaces its top-level element when the offer changes or closes.
+  if ('MutationObserver' in window) {
+    new MutationObserver(syncSale).observe(document.body, { childList: true });
+  }
+  syncSale();
+
   try {
     var v = document.querySelector('video.hero-video');
     if (!v) return;
@@ -1719,6 +1729,14 @@ The script and the site list ship with the dataset. Re-run it and check.</p>
 <p>That table is the wrong comparison for most people. They are not choosing between two
 crawlers. They are choosing between buying a tool and hiring somebody, and those are
 different orders of magnitude.</p></div>
+<div style="max-width:44rem;margin-inline:auto">
+<p class="hero-note">Agencies average $3,209 a month for SEO (<a href="https://ahrefs.com/blog/seo-pricing/" rel="nofollow noopener">Ahrefs</a>)
+and one audit is quoted at $500 to $5,000 (<a href="https://seoprofy.com/blog/seo-audit-pricing/" rel="nofollow noopener">SEOProfy</a>).</p>
+
+<p class="verified-note"><strong>Checked 7 December 2026.</strong> Sources read 7 December 2026. SEOProfy quotes an SEO audit at $500 to $5,000 (<a href="https://seoprofy.com/blog/seo-audit-pricing/" rel="nofollow noopener">source</a>); WebFX's survey says most businesses, 43%, pay $101 to $750 for an audit (<a href="https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/" rel="nofollow noopener">source</a>); Ahrefs says agencies charge $3,209 a month on average for SEO (<a href="https://ahrefs.com/blog/seo-pricing/" rel="nofollow noopener">source</a>).
+Prices vary with the work and the site.</p>
+<p class="hero-note price-anchor">$39 once. Screaming Frog is $279 a year. Ahrefs plans with Site Audit run $129&ndash;$449 a month. <span class="qual">Their prices read 22 November 2026.</span></p>
+</div>
 <div class="wrap-tbl"><table class="cmp">
 <thead><tr><th>What you could buy</th><th>Price</th><th>For that you get</th></tr></thead>
 <tbody>
@@ -1797,7 +1815,7 @@ crawled twice.</p>
 <p class="sub-fine dl-mac">macOS 12 or later, Apple silicon or Intel, 31.5 MB, notarized by Apple.</p>
 <p class="sub-fine dl-win">64-bit Windows, 18.1 MB, signed by Kerr &amp; Company LLC.</p>
 </div></section>
-<section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Is Check Engine free?</h3><p>Free: your score, every problem by name, worst first, and the top problem in full with its fix. Pro: the fix for every problem, the ranked plan in the order to fix it, the markup to paste and the PDF report. Pro is $39 once. There is a 30-day refund. There is no subscription and nothing to cancel.</p></div><div class="faq-item"><h3>What if it isn't for me?</h3><p>Ask for a refund within 30 days of buying and you get your money back. No conditions and no questions. Write to support@checkengineseo.com, or reply to the receipt the payment processor emails you. The license key is revoked, so the copy goes back to the free version.</p></div><div class="faq-item"><h3>How many computers does one license cover?</h3><p>Up to 3 computers at a time, Mac or Windows. Activating Check Engine on a computer uses one; deactivate it to move the license to another. On a Mac: Apple silicon or Intel, macOS 12 or later.</p></div><div class="faq-item"><h3>Are updates included?</h3><p>Yes. While Check Engine is on version 1.x, every update is free and installs through the app's own updater. Whether a future 2.0 is a paid upgrade has not been decided; if it ever is, the copy you paid for keeps working.</p></div><div class="faq-item"><h3>Can I use it for client work?</h3><p>Yes. Audit any number of sites (yours, a client's, a prospect's or a competitor's) and charge clients for the work. The license belongs to the person or company that paid; it may not be resold or sublicensed.</p></div><div class="faq-item"><h3>Does it run on Windows?</h3><p>Yes. Check Engine v1.3.169 has an installer for 64-bit Windows, 18.1 MB, signed by Kerr & Company LLC. It is on the download page beside the Mac app and a command-line build for Linux x86_64.</p></div><div class="faq-item"><h3>How do I get help?</h3><p>Email support@checkengineseo.com. Questions whose answers would help the next person can go on the public issue tracker instead.</p></div><div class="faq-item"><h3>Does Check Engine send my site data anywhere?</h3><p>The crawl and the report stay on your computer, and there is no account. The app sends three anonymous counts, with no site address or audit result. Five optional checks, on by default, reach outside it: Core Web Vitals from Google PageSpeed, which is sent the addresses of your homepage and top pages; a deliverability test on the addresses your site publishes, which looks up their mail domains in DNS; what your server tells AI crawlers; a knowledge refresh; and Google's public autocomplete for topic suggestions, which is sent your site's topic words. The knowledge refresh fetches docketseo.app/data/knowledge.json. Offline mode turns all five off, and every report names the ones that ran. Checking your links to other sites, and rendering a few pages as a browser would, also reach the sites and services those pages link to or load. The license key is checked with our payment provider when you activate it and about once a day after that.</p></div><div class="faq-item"><h3>How is Check Engine different from Screaming Frog?</h3><p>Screaming Frog gives you raw crawl data and leaves the interpretation to you. Check Engine ranks every finding by impact against effort and gives you an ordered plan with the exact markup to paste. Screaming Frog supports custom XPath extraction, which Check Engine does not. Both run JavaScript: Check Engine renders a sample of every audit automatically, in the WebKit engine macOS already ships.</p></div><div class="faq-item"><h3>Can Check Engine tell me if ChatGPT can see my website?</h3><p>Yes. Check Engine checks each AI crawler separately (OAI-SearchBot for ChatGPT Search, PerplexityBot and Claude-SearchBot) and distinguishes them from training crawlers like GPTBot, which many sites block deliberately. It also says what Google-Extended does: it governs Gemini training and Gemini Apps, not AI Overviews, which follow Googlebot.</p></div></div></section><div class="wrap"><div class="hero-cta next-step"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=home-after-faq&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="home-after-faq">Download for Mac</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=home-after-faq-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="home-after-faq-win">Download for Windows</a><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-after-faq" data-ev="Buy" data-ev-price="39" data-ev-button="home-after-faq">Buy Check Engine</a></div></div>
+<section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Is Check Engine the same product as Docket SEO?</h3><p>Yes. Same product, new name. The Windows installer is titled Docket, our earlier name.</p></div><div class="faq-item"><h3>Is Check Engine free?</h3><p>Free: your score, every problem by name, worst first, and the top problem in full with its fix. Pro: the fix for every problem, the ranked plan in the order to fix it, the markup to paste and the PDF report. Pro is $39 once. There is a 30-day refund. There is no subscription and nothing to cancel.</p></div><div class="faq-item"><h3>What if it isn't for me?</h3><p>Ask for a refund within 30 days of buying and you get your money back. No conditions and no questions. Write to support@checkengineseo.com, or reply to the receipt the payment processor emails you. The license key is revoked, so the copy goes back to the free version.</p></div><div class="faq-item"><h3>How many computers does one license cover?</h3><p>Up to 3 computers at a time, Mac or Windows. Activating Check Engine on a computer uses one; deactivate it to move the license to another. On a Mac: Apple silicon or Intel, macOS 12 or later.</p></div><div class="faq-item"><h3>Are updates included?</h3><p>Yes. While Check Engine is on version 1.x, every update is free and installs through the app's own updater. Whether a future 2.0 is a paid upgrade has not been decided; if it ever is, the copy you paid for keeps working.</p></div><div class="faq-item"><h3>Can I use it for client work?</h3><p>Yes. Audit any number of sites (yours, a client's, a prospect's or a competitor's) and charge clients for the work. The license belongs to the person or company that paid; it may not be resold or sublicensed.</p></div><div class="faq-item"><h3>Does it run on Windows?</h3><p>Yes. Check Engine v1.3.169 has an installer for 64-bit Windows, 18.1 MB, signed by Kerr & Company LLC. It is on the download page beside the Mac app and a command-line build for Linux x86_64.</p></div><div class="faq-item"><h3>How do I get help?</h3><p>Email support@checkengineseo.com. Questions whose answers would help the next person can go on the public issue tracker instead.</p></div><div class="faq-item"><h3>Does Check Engine send my site data anywhere?</h3><p>The crawl and the report stay on your computer, and there is no account. The app sends three anonymous counts, with no site address or audit result. Five optional checks, on by default, reach outside it: Core Web Vitals from Google PageSpeed, which is sent the addresses of your homepage and top pages; a deliverability test on the addresses your site publishes, which looks up their mail domains in DNS; what your server tells AI crawlers; a knowledge refresh; and Google's public autocomplete for topic suggestions, which is sent your site's topic words. The knowledge refresh fetches docketseo.app/data/knowledge.json. Offline mode turns all five off, and every report names the ones that ran. Checking your links to other sites, and rendering a few pages as a browser would, also reach the sites and services those pages link to or load. The license key is checked with our payment provider when you activate it and about once a day after that.</p></div><div class="faq-item"><h3>How is Check Engine different from Screaming Frog?</h3><p>Screaming Frog gives you raw crawl data and leaves the interpretation to you. Check Engine ranks every finding by impact against effort and gives you an ordered plan with the exact markup to paste. Screaming Frog supports custom XPath extraction, which Check Engine does not. Both run JavaScript: Check Engine renders a sample of every audit automatically, in the WebKit engine macOS already ships.</p></div><div class="faq-item"><h3>Can Check Engine tell me if ChatGPT can see my website?</h3><p>Yes. Check Engine checks each AI crawler separately (OAI-SearchBot for ChatGPT Search, PerplexityBot and Claude-SearchBot) and distinguishes them from training crawlers like GPTBot, which many sites block deliberately. It also says what Google-Extended does: it governs Gemini training and Gemini Apps, not AI Overviews, which follow Googlebot.</p></div></div></section><div class="wrap"><div class="hero-cta next-step"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=home-after-faq&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="home-after-faq">Download for Mac</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=home-after-faq-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="home-after-faq-win">Download for Windows</a><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-after-faq" data-ev="Buy" data-ev-price="39" data-ev-button="home-after-faq">Buy Check Engine</a></div></div>
 <section class="cta-band"><div class="wrap">
 <h2>Audit your site in about a minute</h2>
 <p>Download it, type a domain, press Run. There is no onboarding because none is
@@ -1813,7 +1831,7 @@ needed, and the crawl and the report stay on your computer.</p>
 support inbox and the issue tracker myself. <a href="/about/">About me, and what Check Engine cannot do</a>.</p>
 </div>
 <!-- Windows: the waiting list (first-party, shown only to a visitor on Windows) until the installer ships, then its download line (render.windows_waitlist). -->
-<div class="wrap"><p class="win-dl">On Windows? <a rel="nofollow" href="/dl/?src=home-windows&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="home-windows">Download Check Engine v1.3.169 for Windows</a> (18.1 MB, 64-bit, signed by Kerr & Company LLC). Or <a href="https://apps.microsoft.com/detail/xpdf21r6w95n99?cid=docketseo-home" rel="noopener" data-ev="Download" data-ev-button="home-msstore">get it from Microsoft</a>, the same app through the Microsoft Store.</p><p class="win-dl-note">The Windows installer is titled Docket, our earlier name.</p></div>
+<div class="wrap"><p class="win-dl">On Windows? <a rel="nofollow" href="/dl/?src=home-windows&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="home-windows">Download Check Engine v1.3.169 for Windows</a> (18.1 MB, 64-bit, signed by Kerr & Company LLC). Or <a href="https://apps.microsoft.com/detail/xpdf21r6w95n99?cid=docketseo-home" rel="noopener" data-ev="Download" data-ev-button="home-msstore">get it from Microsoft</a>, the same app through the Microsoft Store.</p></div>
 <script>(function(){function carry(u){var q=[];try{var s=sessionStorage.getItem('dk_ls')||'';if(/^[a-z_]{1,20}$/.test(s))q.push('ref='+encodeURIComponent(s))}catch(e){}try{var a=JSON.parse(localStorage.getItem('kc_aff')||'null');var v=(a&&a.exp>Date.now()&&a.v)||{};if(!q.length&&(v.ref||v.landing_source))q.push('ref='+encodeURIComponent(v.ref||v.landing_source));['via','rekomi_ref','affonso_referral','awc','cjevent','irclickid'].forEach(function(k){if(v[k])q.push(k+'='+encodeURIComponent(v[k]))})}catch(e){}return q.length?u+'&'+q.join('&'):u}function go(){var url=carry('https://checkengineseo.com/?utm_source=phone-share&utm_medium=share');var text='Check Engine SEO for Mac is free to try: your site\'s score and every problem by name, worst first, with the worst one in full. Open this on your Mac to download it.';if(typeof plausible==='function'){try{plausible('Send Mac Link')}catch(e){}}if(navigator.share){navigator.share({title:'Check Engine SEO for Mac',text:text,url:url}).catch(function(){})}else{location.href='mailto:?subject='+encodeURIComponent('Check Engine SEO for Mac: download link')+'&body='+encodeURIComponent(text+'\n\n'+url)}}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-send-mac-link]');if(b){e.preventDefault();go()}})})();</script>
 </section>
 </article>
@@ -1847,7 +1865,7 @@ support inbox and the issue tracker myself. <a href="/about/">About me, and what
 <div class="foot-more">
 <p>Made by <a href="https://kerrandcompanyholdings.com/">Kerr &amp; Company</a></p>
 </div>
-<p>formerly Docket SEO</p><div class="foot-bottom">
+<div class="foot-bottom">
 <span>© 2026 Check Engine SEO · Audits run on your computer, and the reports stay there.</span>
 <span><svg viewBox="0 0 1024 1024" width="15" height="15" aria-hidden="true"><path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 C310 838 158 706 158 522 L158 242 Z" fill="var(--text-dim)"/><g fill="none" stroke="var(--bg)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"><path d="M348 636 L676 396"/><path d="M540 388 L688 388 L688 536"/></g></svg></span>
 </div></div></footer>

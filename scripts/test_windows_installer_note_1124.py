@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""The honest line beside the Windows download buttons (CEO and Quality Desk, 24 Nov 2026): the Windows installer still shows
-"Docket" ("Docket Setup", "Welcome to Docket Setup"), found by the Windows first-use walk. Until the renamed installer ships the
-home page and /download/ say so. Offline: reads the helpers, and the built pages when site/ is newer than the sources.
-TAKE THIS TEST AND THE NOTE OUT TOGETHER when the rename ships."""
+"""Check the Windows installer's old name in the home FAQ and on the download page."""
 from __future__ import annotations
 
 import re
@@ -26,21 +23,19 @@ def main() -> int:
     # shown under the Windows download paragraph (home, /download/, /pricing/), for the Check Engine brand only
     if brand.SITE_BRAND == "checkengine" and R.WINDOWS:
         assert NOTE in R.windows_download("t")
-    # the home hero's price card carries it beside the Windows button
+    # The home FAQ carries the note once. The download page still has it beside the installer.
     src = (ROOT / "scripts" / "articles" / "home.py").read_text(encoding="utf-8")
-    assert "WIN_INSTALLER_NOTE" in src and "win-installer-note" in src
-    newest = max((ROOT / "scripts" / n).stat().st_mtime for n in ("brand.py", "render.py", "articles/home.py"))
-    built = {name: ROOT / "site" / path for name, path in (("home", "index.html"), ("download", "download/index.html"))}
-    if all(p.exists() and p.stat().st_mtime >= newest for p in built.values()):
-        for name, page in built.items():
-            raw = page.read_text(encoding="utf-8")
-            assert raw.count(NOTE) >= 1, f"the {name} page lacks the Windows installer note"
-        learn = ROOT / "site" / "learn" / "index.html"
-        if learn.exists() and learn.stat().st_mtime >= newest:
-            assert NOTE not in learn.read_text(encoding="utf-8"), "the note belongs on the Windows download places only"
-        print("WINDOWS INSTALLER NOTE ok: helper, rename-pass protection, home hero and lower block, /download/")
-    else:
-        print("WINDOWS INSTALLER NOTE ok: helper and rename-pass protection (no fresh build here, built pages not read)")
+    assert 'answer = f"Yes. Same product, new name. {WIN_INSTALLER_NOTE}"' in src
+    raw = (ROOT / "site/index.html").read_text(encoding="utf-8")
+    hero = re.search(r'<section class="hero-sec">.*?</section>', raw, re.S)
+    faq = re.search(r'<section class="faq" id="faq">.*?</section>', raw, re.S)
+    assert faq and faq[0].count(NOTE) == raw.count(NOTE) == 1
+    assert hero and NOTE not in hero[0]
+    download = (ROOT / "site/download/index.html").read_text(encoding="utf-8")
+    assert download.count(NOTE) >= 1, "the download page lacks the Windows installer note"
+    learn = (ROOT / "site/learn/index.html").read_text(encoding="utf-8")
+    assert NOTE not in learn, "the note belongs on the home FAQ and Windows download places only"
+    print("WINDOWS INSTALLER NOTE ok: helper, rename-pass protection, home FAQ, /download/")
     return 0
 
 

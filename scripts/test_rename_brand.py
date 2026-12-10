@@ -214,6 +214,9 @@ def check_kept_slugs(site, name):
             assert re.findall(pattern, raw) == re.findall(pattern, source), relative
 
 
+HOME_RENAME_QUESTION = "Is Check Engine the same product as Docket SEO?"
+
+
 def no_old_product(text, where):
     # Independently listed technical literals. These keep their shipped names.
     text = text.replace("formerly Docket SEO", "")
@@ -225,6 +228,8 @@ def no_old_product(text, where):
     # The Windows installer still shows Docket until the renamed installer ships (brand.WIN_INSTALLER_NOTE, 24 Nov 2026): the home page, /download/
     # and /pricing/ say so on purpose. Remove this allowance with the note.
     text = text.replace(brand.WIN_INSTALLER_NOTE, "")
+    if where == "index.html" and text == HOME_RENAME_QUESTION:
+        return
     text = re.sub(r'(?:/Applications/|/Volumes/|[A-Z]:\\+)[^\n"<>]*', "", text)
     # Since 1.3.167 a copy updated in place keeps its old file name, Docket.app; the AI assistant, MCP and CLI pages say so (a file name).
     text = text.replace("Docket.app", "")
@@ -322,15 +327,20 @@ def check_site(site):
     assert "AI crawler access checked with Check Engine</a>" in checker
     assert "navigator.share({title:'Check Engine SEO for Mac'" in (site / "index.html").read_text()
 
-    for rel, count in (("index.html", 2), ("about/index.html", 2), ("download/index.html", 1)):
+    for rel, count in (("about/index.html", 2), ("download/index.html", 1)):
         assert (site / rel).read_text().count("formerly Docket SEO") == count, rel
+    home = (site / "index.html").read_text()
+    assert home.count(HOME_RENAME_QUESTION) == 1 and "formerly Docket SEO" not in home
+    faq = re.search(r'<section class="faq" id="faq">.*?</section>', home, re.S)
+    assert faq and f'<h3>{HOME_RENAME_QUESTION}</h3><p>Yes. Same product, new name.' in faq[0]
+    hero = re.search(r'<section class="hero-sec">.*?</section>', home, re.S)
+    assert hero and "Docket SEO" not in hero[0]
     for rel in ("download/index.html", "for/developers/index.html"):
         raw = (site / rel).read_text()
         assert "checkengine audit" in raw, rel
         assert not re.search(r"(?<![/\w])docket audit\b", raw), rel
     for machine in MACHINE:
         assert (site / machine.lstrip("/")).exists(), machine
-    home = (site / "index.html").read_text()
     # A link a reader follows goes to this site's host; the user-agent string and app feeds keep the old one.
     assert 'href="/bot/"' in home and f'href="https://{OLD_HOST}/bot/"' not in home
     assert f'href="https://{OLD_HOST}/assets/docket-sample-report.pdf"' not in home
