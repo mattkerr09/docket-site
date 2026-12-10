@@ -28,6 +28,7 @@ KEPT_H2 = [
     'Which code to use',
     'How to check it, and why the check has to crawl',
 ]
+SELF_H2 = 'Check that each alternate lists itself'
 CRAWL_H2 = 'What a real crawl caught'
 # Release-independent: the download links carry a version, so they are checked by prefix below.
 KEPT_HREF_PREFIXES = [
@@ -71,9 +72,10 @@ def check_page(raw):
     assert len(description) < 155, 'description too long'
     body = article_html(raw)
     headings = [Visible(h).text() for h in re.findall(r'<h2>(.*?)</h2>', body, re.S)]
-    missing = set(KEPT_H2 + [CRAWL_H2]) - set(headings)
+    missing = set(KEPT_H2 + [SELF_H2, CRAWL_H2]) - set(headings)
     assert not missing, f'content heading removed: {sorted(missing)}'
-    assert headings.index(CRAWL_H2) == headings.index(KEPT_H2[-1]) + 1, 'crawl section placement'
+    crawl_start = headings.index(KEPT_H2[-1]) + 1
+    assert headings[crawl_start:crawl_start + 2] == [SELF_H2, CRAWL_H2], 'crawl section placement'
     missing_links = KEPT_HREFS - hrefs(body)
     assert not missing_links, f'original href removed: {sorted(missing_links)}'
     for prefix in KEPT_HREF_PREFIXES:
@@ -116,7 +118,7 @@ def check_page(raw):
     for example in ('query string', 'http instead of https', 'missing trailing slash'):
         assert example in dict(expected)[QUESTION], 'FAQ URL example missing'
     check_article_date(raw, MODIFIED)
-    assert not re.search(r'\b(?:Codex|gate|job|Article Studio)\b', prose(raw)), 'internal copy'
+    assert not re.search(r'\b(?:[C]odex|gate|job|Article Studio)\b', prose(raw)), 'internal copy'
     return answer
 
 

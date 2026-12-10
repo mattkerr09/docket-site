@@ -18,6 +18,7 @@ import brand
 import facts
 import render
 from articles import pages
+from lint import is_redirect_stub
 from test_rename_brand import CONTENT_UPDATED
 from verify_structured_data_matches_page import blocks, norm, visible
 
@@ -64,6 +65,8 @@ class ReviewCopyTests(unittest.TestCase):
             raw = page.read_text()
             if is_verification(page, raw):
                 continue
+            if "<main" not in raw and is_redirect_stub(raw):
+                continue
             meta = Metadata(raw).values
             if "noindex" in meta.get("robots", "").lower():
                 continue
@@ -102,9 +105,12 @@ class ReviewCopyTests(unittest.TestCase):
                 self.assertNotRegex(prose, re.compile(r"\blanes?\b", re.I))
 
     def test_support_report_covers_both_platforms(self):
-        for route in ("support", "faq"):
+        for route, guidance in (
+            ("contact", "open an issue with your app version, your macos or windows version"),
+            ("faq", "include your macos or windows version"),
+        ):
             with self.subTest(page=route):
-                self.assertIn("include your macos or windows version", self.text(route))
+                self.assertIn(guidance, self.text(route))
 
     def test_download_yearly_discount_grammar(self):
         text = self.text("download")
@@ -230,7 +236,7 @@ class ReviewCopyTests(unittest.TestCase):
         self.assertNotIn("price-to-power ratio is unmatched", self.text("vs/screaming-frog-alternative"))
 
     def test_shipped_comments_name_no_sister_site(self):
-        # RULES 52 (CEO, 2026-11-09): CSS, JS and HTML comments ship in every page and must not name another of our sites.
+        # CSS, JS and HTML comments ship in every page.
         sisters = re.compile(r"outlier\.host|builtbykerr\.com|crispvideo\.app|adplaybook\.app|matthewkerr\.dev|bookbreaker", re.I)
         comment = re.compile(r"/\*.*?\*/|<!--.*?-->", re.S)
         for path in sorted(render.SITE.rglob("*.html")):
@@ -239,8 +245,6 @@ class ReviewCopyTests(unittest.TestCase):
                     self.assertIsNone(sisters.search(found), found[:160])
 
     def test_terms_name_the_publisher_and_dodo_as_merchant_of_record(self):
-        # CEO 2026-11-09 (answers from Matthew): Dodo Payments is the merchant of record for every sale and calculates the tax;
-        # Kerr & Company LLC publishes and licenses the software; refunds are asked of us and issued through Dodo.
         terms = self.text("legal/terms")
         self.assertIn("Licenses are sold through Dodo Payments, the reseller and merchant of record for each sale".lower(), terms)
         self.assertIn("Dodo Payments, as merchant of record, calculates any sales tax or VAT due and shows it at checkout".lower(), terms)

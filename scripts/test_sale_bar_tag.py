@@ -7,6 +7,7 @@ import re
 SITE = Path(__file__).resolve().parent.parent / "site"
 TAG = '<script src="/sale-bar.js" data-app="checkengine" defer></script>'
 REDIRECT = re.compile(r'<meta\b[^>]*\bhttp-equiv\s*=\s*["\']?refresh\b', re.I)
+TRAILING_ROBOTS = '<meta name="robots" content="noindex,follow">\n'
 
 
 def test_sale_bar_tag():
@@ -24,7 +25,9 @@ def test_sale_bar_tag():
         assert raw.count(TAG) == 1, f"{path}: expected one sale bar tag"
         assert raw.count("sale-bar.js") == 1, f"{path}: extra sale bar reference"
         head = re.split(r"</head>", raw, maxsplit=1, flags=re.I)[0]
-        assert head.endswith(f"\n{TAG}\n"), f"{path}: expected the tag just before </head>"
+        assert head.removesuffix(TRAILING_ROBOTS).endswith(f"\n{TAG}\n"), (
+            f"{path}: expected the tag at the end of <head> with only an optional robots meta after it"
+        )
 
 
 if __name__ == "__main__":

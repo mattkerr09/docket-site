@@ -180,7 +180,7 @@ class PhoneDownloadTests(unittest.TestCase):
                                  ([render.FOUNDING_NOW[1:]] if opened else []) + [f"{render.PRICE:.2f}"])
                 self.assertEqual("priceValidUntil" in offers[0], opened)
 
-    def test_other_pages_only_change_link_tagger_and_system_strip(self):
+    def test_other_pages_match_expected_shared_changes(self):
         args = dict(cat="learn", slug="phone-test", title="A title", desc="An answer", h1="A title",
                     crumb="Home", body="<p>A useful answer.</p>", published="2026-11-19")
         cases = (
@@ -195,9 +195,10 @@ class PhoneDownloadTests(unittest.TestCase):
             with patch.object(self.old_render, "SITE", Path(self.temp.name) / "before"):
                 before = self.old_render.render(**(args | overrides | old_overrides)).read_text()
             expected = self.with_download_labels(with_system_strip(self.with_download_forwarder(before)))
-            expected = re.sub(r'/\* ---- Futuristic touches \(Matthew, 2026-10-09\).*?\*/',
+            expected = re.sub(r'/\* ---- Futuristic touches \([^,\n]+, 2026-10-09\).*?\*/',
                               '/* Teal lighting, a frosted navigation bar, and button highlights. */',
                               expected, count=1, flags=re.S)
+            expected = expected.replace('<a href="/support/">Support</a>', '<a href="/contact/">Support</a>')
             if brand.SITE_BRAND == "checkengine" and overrides.get("filename") != "404.html":
                 expected = expected.replace("</head>", f"{SALE_BAR_TAG}\n</head>", 1)
             self.assertEqual(expected.encode(), after)

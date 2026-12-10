@@ -10,6 +10,7 @@ import unittest
 from urllib.parse import parse_qsl, urlencode, urlsplit
 from xml.etree import ElementTree
 
+from lint import is_redirect_stub
 from test_sale_bar_tag import TAG as SALE_BAR_TAG
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -28,10 +29,8 @@ OTHER_BUYS = {
     (HUB_BUY + "outlier?src=ty-docket-xsell", "ty-docket-xsell-outlier"),
 }
 
-# Sorted src values from direct hub checkout anchors in a full build of the
-# original Buy job's base revision, 4c5608d6e, plus the four home next steps
-# already on this job's base. This excludes the /buy/ fallback. The nine check
-# pages that moved into fix guides in December 2026 are stubs with no Buy link.
+# Source tags from the original checkout anchors and the four home next steps.
+# Keep historical tags in the forwarding tests so old links still work.
 BEFORE_TAGS = set("""
 about-page ai-assistants ai-crawlers-addsearchbot ai-crawlers-agentdatabot ai-crawlers-ai2bot
 ai-crawlers-ai2bot-deepresearcheval ai-crawlers-ai2bot-dolma ai-crawlers-aihitbot ai-crawlers-aiwebindex
@@ -150,6 +149,19 @@ vs-screamingfrog-semrush vs-seomator vs-seoptimer-top vs-sitebulb-jetoctopus vs-
 wordpress-compared
 """.split())
 
+MOVED_BUY_TAGS = {
+    "ai-crawlers/ai2bot-deepresearcheval/index.html": "ai-crawlers-ai2bot-deepresearcheval",
+    "ai-crawlers/ai2bot-dolma/index.html": "ai-crawlers-ai2bot-dolma",
+    "ai-crawlers/notebooklm/index.html": "ai-crawlers-notebooklm",
+    "ai-crawlers/yandexadditional/index.html": "ai-crawlers-yandexadditional",
+    "checks/ai-dead-crawler-directive/index.html": "check-ai-dead-crawler-directive",
+    "checks/ai-unmeasurable-optout/index.html": "check-ai-unmeasurable-optout",
+    "checks/intl-hreflang-self/index.html": "check-intl-hreflang-self",
+    "checks/local-applicable/index.html": "check-local-applicable",
+    "checks/schema-opportunity/index.html": "check-schema-opportunity",
+    "support/index.html": "page-support",
+}
+
 
 class Anchors(HTMLParser):
     def __init__(self, raw):
@@ -172,10 +184,16 @@ class Anchors(HTMLParser):
 class BuyLinks(unittest.TestCase):
     def test_built_buy_links(self):
         tags = set()
+        redirected_tags = set()
         count = 0
         fallbacks = []
         for page in sorted(SITE.rglob("*.html")):
-            for attrs, noscript in Anchors(page.read_text(encoding="utf-8")).anchors:
+            raw = page.read_text(encoding="utf-8")
+            relative = page.relative_to(SITE)
+            moved_tag = MOVED_BUY_TAGS.get(relative.as_posix())
+            if moved_tag and "<main" not in raw and is_redirect_stub(raw):
+                redirected_tags.add(moved_tag)
+            for attrs, noscript in Anchors(raw).anchors:
                 href = attrs.get("href", "")
                 event = attrs.get("data-ev")
                 button = attrs.get("data-ev-button")
@@ -189,7 +207,7 @@ class BuyLinks(unittest.TestCase):
                     continue
                 if (href, button) in OTHER_BUYS or (event != "Buy" and not href.startswith("/buy/")):
                     continue
-                with self.subTest(page=page.relative_to(SITE), href=href):
+                with self.subTest(page=relative, href=href):
                     match = BUY_HREF.fullmatch(href)
                     self.assertIsNotNone(match)
                     self.assertEqual(event, "Buy")
@@ -202,7 +220,8 @@ class BuyLinks(unittest.TestCase):
 
         self.assertCountEqual(fallbacks, [("buy-go", False), (None, True)])
         self.assertGreaterEqual(count, 50)
-        self.assertTrue(BEFORE_TAGS <= tags, f"lost existing Buy tags: {sorted(BEFORE_TAGS - tags)}")
+        missing = BEFORE_TAGS - redirected_tags - tags
+        self.assertFalse(missing, f"lost existing Buy tags: {sorted(missing)}")
         from test_answer_box_1205 import main as check_answer_boxes
 
         self.assertEqual(check_answer_boxes(), 0)
