@@ -15,7 +15,9 @@ from test_thank_you_review_ask import environment, run, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = "site/thank-you/index.html"
-BASE = "f6b28f706059f3a1680b18abdcada6dce51669e3"
+# The 9 Dec search quality cut changed these links on purpose.
+BASE = "99fdf2ea9bf003ea4ac919382cfed31e9ab7314c"
+OFFER_BASE = "f6b28f706059f3a1680b18abdcada6dce51669e3"
 MASTER = Path("/Users/matthewkerr/ops/kit/sale-bar/sale-bar.js")
 OFFER_LIST = re.compile(r"<h2>Also from Kerr &amp; Company</h2>\s*<ul\b[^>]*>(.*?)</ul>", re.S)
 OFFER_LINE = re.compile(r"<li data-sister-offer>.*?</li>", re.S)
@@ -30,8 +32,8 @@ BANNED = re.compile(
 ALLOWED_DISCOUNT = re.compile(r"(?<![\w.])(?:50% off with code HOLIDAY|33% off with code NEWYEAR)\b")
 
 # Matthew Kerr, 2026-12-06 about 15:52Z: "Everything should be its original price, and then we just have a half-off deal
-# for the holidays on every product." Crisp is back at $29 once. The base page (f6b28f70) still shows the 4 December $19,
-# so the base comparison swaps that one Crisp price and nothing else.
+# for the holidays on every product." Crisp is back at $29 once. The offer base still shows the 4 December $19,
+# so the offer comparison swaps that one Crisp price and nothing else.
 LIST_PRICES = ("$29 once.", "$39 once.")
 BASE_CRISP_PRICE = ("4K on your own Mac or PC. $19 once. <a ", "4K on your own Mac or PC. $29 once. <a ")
 HOLIDAY = ("Holiday sale: 50% off with code HOLIDAY, applied at checkout. Ends December 31 at midnight Eastern.",) * 2
@@ -110,7 +112,7 @@ def main():
 
     page = raw.decode("utf-8")
     block = OFFER_LIST.search(page)
-    base_page = base.decode("utf-8")
+    base_page = subprocess.check_output(["git", "show", f"{OFFER_BASE}:{PAGE}"], cwd=ROOT).decode("utf-8")
     assert base_page.count(BASE_CRISP_PRICE[0]) == 1, "The base page no longer shows the 4 December Crisp price"
     base_block = OFFER_LIST.search(base_page.replace(*BASE_CRISP_PRICE))
     assert block and base_block, "Missing sister offers"

@@ -14,7 +14,8 @@ from test_thank_you_review_ask import environment, run, scratch_copy
 
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "f6b28f706059f3a1680b18abdcada6dce51669e3"
+# The 9 Dec search quality cut changed these links on purpose.
+BASE = "99fdf2ea9bf003ea4ac919382cfed31e9ab7314c"
 MASTER = Path("/Users/matthewkerr/ops/kit/sale-bar/sale-bar.js")
 PRICE_SPAN = re.compile(rb'<span data-bundle-price>([^<]*)</span>')
 SALE_SCRIPT = re.compile(rb'<script id="bundle-sale-price">(.*?)</script>', re.S)
@@ -37,7 +38,8 @@ def fixture(destination, route, lead):
     base = subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=ROOT)
     base = OLD_DOWNLOAD_LABEL.sub(
         lambda match: match[1] + b'Download for ' + (b'Windows' if match[2] else b'Mac') + b'</a>', base)
-    assert LINKS.findall(PRICE_SPAN.sub(rb"\1", raw)) == LINKS.findall(base), f"{path}: links changed"
+    base_links = LINKS.findall(PRICE_SPAN.sub(rb"\1", base))
+    assert LINKS.findall(PRICE_SPAN.sub(rb"\1", raw)) == base_links, f"{path}: links changed"
     assert JSON_LD.findall(raw) == JSON_LD.findall(base), f"{path}: JSON-LD changed"
 
     scripts = list(SALE_SCRIPT.finditer(raw))
