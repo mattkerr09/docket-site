@@ -956,7 +956,14 @@ nav{background:rgba(7,12,13,.72);
   .btn,.btn:hover,.btn-ghost:hover,.split-col:hover{transform:none}}
 </style>
 
+<style>
+.checkout-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 .9rem}
+.checkout-price{line-height:1.3}
+.checkout-price small:not([hidden]){display:block;margin-top:.15rem;color:var(--text-mid)}
+.checkout-cta .buy-btn{min-height:44px;align-content:center}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine crawls a website, runs 99 checks across SEO, copy, speed, structured data, local visibility, AI search visibility and marketing conversion, and returns a ranked list of what to fix. The crawl and the report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg", "featureList": "99 checks, ranked action plan, PDF report, scheduled monitoring, competitor comparison, AI crawler access audit", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
+<script src="/sale-bar.js" data-app="checkengine" defer></script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script src="https://kerr-lead-agent.kerrco.workers.dev/embed.js" defer></script>
 <script src="https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js" defer></script>
@@ -1003,10 +1010,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <main id="main">
 <article><div class="wrap"><div class="crumb"><a href="/">Check Engine</a> / Thank you</div><h1>Thank you</h1><p class="byline">By Matthew Kerr<span class="sep">·</span>Published <time datetime="2026-08-19">19 August 2026</time></p>
 
-<p id="ty-lede">Your payment went through. The receipt comes by email from Dodo
-Payments, who handle the checkout. It may land under a different sender name
-than Check Engine.</p>
+<p id="ty-lede">If you paid, Dodo Payments sends your receipt and license key by email.</p>
 
+<section id="ty-activate">
 <!-- The key, straight off the URL Dodo redirects to. Hidden until there is one:
      an empty box under "your payment went through" reads as a failure. Filled
      with textContent, never innerHTML. The value arrives in a query string, so
@@ -1015,12 +1021,18 @@ than Check Engine.</p>
   <code id="ty-key" style="user-select:all"></code>
   <br><small>Also in your email. Paste it into <strong>Enter license key</strong>.</small></p>
 
-<h2 id="ty-key-head">Your license key is in that email</h2>
+<h2 id="ty-key-head">Find your license key</h2>
 <p>Check Engine needs it to show the full report and fix plan. Open the app, click
 <strong>Enter license key</strong> in the title bar, and paste it in. From a
 terminal, <code>docket license --key YOUR-KEY</code> does the same thing.</p>
 <p>One license covers up to 3 computers at a time, Mac or Windows. The key is stored on your own computer.</p>
+</section>
 <p><a class="btn" href="/download/">Download Check Engine</a></p>
+<section id="ty-pro">
+<h2>Using the free version?</h2>
+<p>Free shows your score and names every problem. Pro shows how to fix every problem, gives you code to paste, and lets you export a PDF report.</p>
+<div class="checkout-cta"><div class="checkout-price"><strong data-checkout-price="checkengine">$39 once.</strong><small data-checkout-time hidden></small></div><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=thank-you-pro" data-ev="Buy" data-ev-price="39" data-ev-button="thank-you-pro">Buy Pro</a></div>
+</section>
 
 <h2>If something is wrong</h2>
 <p>Email <a href="mailto:support@checkengineseo.com">support@checkengineseo.com</a> and say what
@@ -1054,31 +1066,9 @@ document.getElementById('ty-found-done').textContent='Thank you.';});})();</scri
 
 <h2>Also from Kerr &amp; Company</h2>
 <ul class="tool-list">
-<li data-sister-offer><strong>Crisp Video</strong>: Restores and upscales old video to 4K on your own Mac or PC. <span data-sale-price data-app="crisp">$29 once.</span> <a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/crisp?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" data-ev-button="ty-docket-xsell-crisp">Buy Crisp</a></li>
-<li data-sister-offer><strong>Outlier</strong>: Runs AI models on your Mac with no cloud and no subscription. <span data-sale-price data-app="outlier">$39 once.</span> <a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/outlier?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" data-ev-button="ty-docket-xsell-outlier">Buy Outlier</a></li>
+<li data-sister-offer><strong>Crisp Video</strong>: Restores and upscales old video to 4K on your own Mac or PC. <span data-checkout-price="crisp">$29 once</span>. <a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/crisp?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" data-ev-button="ty-docket-xsell-crisp">Buy Crisp</a></li>
+<li data-sister-offer><strong>Outlier</strong>: Runs AI models on your Mac with no cloud and no subscription. <span data-checkout-price="outlier">$39 once</span>. <a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/outlier?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" data-ev-button="ty-docket-xsell-outlier">Buy Outlier</a></li>
 </ul>
-<script>
-(function () {
-  var SALES = [
-    { name: "Holiday sale", code: "HOLIDAY", bp: 5000,
-      starts: Date.UTC(2026, 11, 6, 8, 16, 44), ends: Date.UTC(2027, 0, 1, 4, 59, 59),
-      endsText: "December 31 at midnight Eastern", endsShort: "December 31" },
-    { name: "New Year sale", code: "NEWYEAR", bp: 3300,
-      starts: Date.UTC(2027, 0, 1, 5, 0, 0), ends: Date.UTC(2027, 1, 1, 4, 59, 59),
-      endsText: "January 31 at midnight Eastern", endsShort: "January 31" }
-  ];
-  var now = Date.now();
-  var sale = SALES.find(function (s) { return now >= s.starts && now <= s.ends; });
-  document.querySelectorAll('[data-sister-offer] [data-sale-price]').forEach(function (price) {
-    if (sale) {
-      var percent = Math.round(sale.bp / 100) + '%';
-      price.textContent = sale.name + ': ' + percent + ' off with code '
-        + sale.code + ', applied at checkout. Ends ' + sale.endsText + '.';
-    }
-  });
-})();
-</script>
-<p>The three-app bundle is not offered here: it includes Check Engine SEO, which you have just bought.</p>
 
 <script>
 (function () {
@@ -1095,10 +1085,17 @@ document.getElementById('ty-found-done').textContent='Thank you.';});})();</scri
     var h1 = document.querySelector('h1');
     if (h1) h1.textContent = 'That payment did not go through';
     if ($('ty-lede')) $('ty-lede').textContent =
-      'Your card was not charged. You can try again from the pricing section, or '
-      + 'email support@checkengineseo.com and we will sort it out.';
-    if ($('ty-key-head')) $('ty-key-head').hidden = true;
+      'You can try Buy Pro below, or email support@checkengineseo.com for help.';
+    if ($('ty-activate')) $('ty-activate').hidden = true;
     return;
+  }
+
+  if (status === 'succeeded' || key) {
+    if ($('ty-pro')) $('ty-pro').hidden = true;
+  }
+  if (status === 'succeeded') {
+    if ($('ty-lede')) $('ty-lede').textContent =
+      'Your payment went through. The receipt comes by email from Dodo Payments.';
   }
 
   if (key && $('ty-key') && $('ty-key-wrap')) {
@@ -1185,6 +1182,27 @@ document.getElementById('ty-found-done').textContent='Thank you.';});})();</scri
 <span>© 2026 Check Engine SEO · Audits run on your computer, and the reports stay there.</span>
 <span><svg viewBox="0 0 1024 1024" width="15" height="15" aria-hidden="true"><path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 C310 838 158 706 158 522 L158 242 Z" fill="var(--text-dim)"/><g fill="none" stroke="var(--bg)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"><path d="M348 636 L676 396"/><path d="M540 388 L688 388 L688 536"/></g></svg></span>
 </div></div></footer>
+<script id="buy-attribution">
+(function () {
+  var query = new URLSearchParams(location.search);
+  var params = new URLSearchParams();
+  var ct = query.get('ct');
+  if (ct !== null) params.set('ct', ct);
+  var sources = /^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/;
+  var landing = (query.get('ref') || query.get('via') || query.get('utm_source') || '').toLowerCase();
+  if (landing === 'chatgpt.com') landing = 'chatgpt';
+  else if (landing === 'claude.ai') landing = 'claude';
+  try {
+    if (!sources.test(landing)) landing = sessionStorage.getItem('dk_ls');
+  } catch (e) {}
+  if (sources.test(landing)) params.set('metadata_landing_source', landing);
+  var tags = params.toString();
+  if (!tags) return;
+  document.querySelectorAll('a[href^="/buy/?src="]').forEach(function (link) {
+    link.setAttribute('href', link.getAttribute('href') + '&' + tags);
+  });
+})();
+</script>
 
 <script>
 /* Scroll reveal. Every reference site animates content in; this one shipped no
