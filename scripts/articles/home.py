@@ -37,7 +37,7 @@ from render import (_human_date, SAMPLE_REPORT, speed_words, windows_waitlist, W
                     N_LANES, PRICE_COMPACT, PRICE_STR,
                     price, price_note_html, render)  # noqa: E402
 from render import (HAS_SAMPLE, PRICE_TODAY, REFUND_DAYS, FOUNDING_LINE, FOUNDING_UNTIL, PLATFORMS, MS_STORE,  # noqa: E402
-                    checkout_url, price_anchor_html, price_req_html)
+                    checkout_cta, checkout_url, price_anchor_html, price_req_html)
 
 #: The instalment note as it appears under a buy button. Empty when BNPL_LIVE is
 #: False, so the markup collapses to nothing — a blank line where a payment
@@ -366,13 +366,12 @@ def hero_card(src: str, *, try_app: str) -> str:
     downloads = download_buttons(try_app, src + "-win", size=" btn-lg")
     out = ['<div class="buy-block price-card">',
            '<h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2>',
+           checkout_cta(src),
            PHONE_DOWNLOAD_BLOCK,
-           f'<div class="hero-cta">{_buy_link(src)}{downloads}</div>']
+           f'<div class="hero-cta">{downloads}</div>']
     if WINDOWS:
         out.append(f'<p class="mac-alt hero-note">On a Mac? <a href="{download_url(src + "-mac")}" data-ev="Download" '
                    f'data-ev-button="{src}-mac">Get the Mac version</a>.</p>')
-    out.extend([f'<p class="price-line">{PRICE_STR} once.</p>',
-                '<p class="hero-note" data-hero-sale hidden></p>'])
     pills = ['<span class="pill">Notarized by Apple</span>']
     if WINDOWS:
         pills.append(f'<span class="pill">Signed by {escape(WIN_PUBLISHER)}</span>')
@@ -439,7 +438,6 @@ def body() -> str:
 <style>
 .hero-pills .pill{{padding-inline:.35rem}}
 .hero-pills a.pill{{text-decoration:underline;text-underline-offset:.15em}}
-.hero-sec [data-hero-sale]{{margin:0 0 .85rem}}
 @media(min-width:701px){{
   .hero-sec .price-card>.hero-cta{{display:grid;grid-template-columns:repeat(2,max-content);justify-content:start}}
   .hero-sec .price-card>.hero-cta>a{{padding-inline:1rem}}
@@ -463,8 +461,9 @@ def body() -> str:
 @media(max-width:700px){{
   .hero-sec{{padding-top:1.3rem}}
   .hero-sec .price-card-h{{font-size:var(--t-md);line-height:1.2}}
-  .hero-sec .price-card>.price-line{{order:5}}
-  .hero-sec .phone-download,.hero-sec .price-card>.hero-cta{{padding-right:4.5rem}}
+  .hero-sec .price-card>.checkout-cta{{order:2}}
+  .hero-sec .price-card>.hero-cta{{display:none}}
+  .hero-sec .phone-download{{padding-right:4.5rem}}
   .hero-pills{{gap:.35rem}}
 }}
 </style>
@@ -472,7 +471,7 @@ def body() -> str:
 <div class="hero-main">
   <span class="eyebrow">{N_CHECKS} checks · paid once · no subscription</span>
   <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
-  <p class="hero-sub">Check Engine SEO crawls a site on your own Mac or Windows computer, names every problem, and puts the fixes in order. Free to try. {PRICE_STR} once, no subscription, no agency needed.</p>
+  <p class="hero-sub">Check Engine SEO names every problem and puts the fixes in order. Runs on Mac and Windows. Free to try.</p>
   {hero_card("home-hero", try_app="home-try-free")}
 </div>
 <figure class="hero-free">
@@ -515,18 +514,6 @@ def body() -> str:
    ~350px needs ~1050 and must never pull the big file. devicePixelRatio is read ONCE, here, because it is not stable
    in headless engines under a heavy page (observed dropping 2 to 1 mid-load while innerWidth held). */
 (function () {{
-  var saleLine = document.querySelector('[data-hero-sale]');
-  function syncSale() {{
-    var parts = document.querySelectorAll('.kc-sale > span:not(.kc-sale-left), .kc-sale > strong');
-    saleLine.textContent = Array.from(parts, function (part) {{ return part.textContent; }}).join('').trim();
-    saleLine.hidden = !saleLine.textContent;
-  }}
-  // The sale bar replaces its top-level element when the offer changes or closes.
-  if ('MutationObserver' in window) {{
-    new MutationObserver(syncSale).observe(document.body, {{ childList: true }});
-  }}
-  syncSale();
-
   try {{
     var v = document.querySelector('video.hero-video');
     if (!v) return;

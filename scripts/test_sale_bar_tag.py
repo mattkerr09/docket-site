@@ -17,7 +17,7 @@ def test_sale_bar_tag():
         path = page.relative_to(SITE)
         raw = page.read_text(encoding="utf-8")
         parts = {part.lower() for part in path.with_suffix("").parts}
-        if {"thank-you", "thankyou", "thanks", "404"}.intersection(parts):
+        if {"thankyou", "thanks", "404"}.intersection(parts):
             assert "sale-bar.js" not in raw, path
             continue
         if "</head>" not in raw.lower() or REDIRECT.search(raw):
@@ -25,9 +25,11 @@ def test_sale_bar_tag():
         assert raw.count(TAG) == 1, f"{path}: expected one sale bar tag"
         assert raw.count("sale-bar.js") == 1, f"{path}: extra sale bar reference"
         head = re.split(r"</head>", raw, maxsplit=1, flags=re.I)[0]
-        assert head.removesuffix(TRAILING_ROBOTS).endswith(f"\n{TAG}\n"), (
-            f"{path}: expected the tag at the end of <head> with only an optional robots meta after it"
-        )
+        if 'class="checkout-cta"' in raw:
+            hub_tag = '<script src="https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js" defer></script>'
+            assert head.index(TAG) < head.index(hub_tag), f"{path}: load the offer before the hub script"
+        else:
+            assert head.removesuffix(TRAILING_ROBOTS).endswith(f"\n{TAG}\n"), path
 
 
 if __name__ == "__main__":

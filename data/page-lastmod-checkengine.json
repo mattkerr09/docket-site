@@ -900,7 +900,7 @@
   "hash": "6184ddd4979480b4"
  },
  "audit-any-website/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-10",
   "hash": "675c0732227fb012"
  },
@@ -935,7 +935,7 @@
   "hash": "f4d6ce11f1143877"
  },
  "best/white-label-seo-audit-tools/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-10",
   "hash": "7017b38c511a9a47"
  },
@@ -1380,9 +1380,9 @@
   "hash": "b5cb12f36a428b93"
  },
  "download/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "993af6b1c82afe53"
+  "changed_in_build": true,
+  "date": "2026-12-11",
+  "hash": "4fe3c600fc310662"
  },
  "faq/index.html": {
   "changed_in_build": false,
@@ -1390,7 +1390,7 @@
   "hash": "8dfefd72bce15541"
  },
  "for/agencies/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-10",
   "hash": "ed64a23bbcc91054"
  },
@@ -1405,22 +1405,22 @@
   "hash": "f58ad621ec03e8d8"
  },
  "for/freelancers/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-10",
   "hash": "15d819a7979f1aa3"
  },
  "for/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-10",
   "hash": "52a6743c6bb12818"
  },
  "for/local-business/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-10",
   "hash": "15e89be599b4692b"
  },
  "for/local-businesses/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-10",
   "hash": "4d7273c8ac910d65"
  },
@@ -1766,8 +1766,8 @@
  },
  "index.html": {
   "changed_in_build": true,
-  "date": "2026-12-10",
-  "hash": "8daf06b5cdf42826"
+  "date": "2026-12-11",
+  "hash": "ba1a95e40ea97ed9"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -1905,7 +1905,7 @@
   "hash": "3d5f3a14aa39dd7c"
  },
  "learn/internal-link-equity/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-10",
   "hash": "291f8904f4c1d2c8"
  },

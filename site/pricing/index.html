@@ -944,7 +944,14 @@ nav{background:rgba(7,12,13,.72);
   .btn,.btn:hover,.btn-ghost:hover,.split-col:hover{transform:none}}
 </style>
 
+<style>
+.checkout-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 .9rem}
+.checkout-price{line-height:1.3}
+.checkout-price small:not([hidden]){display:block;margin-top:.15rem;color:var(--text-mid)}
+.checkout-cta .buy-btn{min-height:44px;align-content:center}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine crawls a website, runs 99 checks across SEO, copy, speed, structured data, local visibility, AI search visibility and marketing conversion, and returns a ranked list of what to fix. The crawl and the report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "Your site's score and every problem by name, worst first, with the worst one in full and its fix.", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Pro", "price": "39.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "The rest of the problems, the ranked fix plan and the markup to paste."}], "featureList": "99 checks, ranked action plan, PDF report, scheduled monitoring, competitor comparison, AI crawler access audit", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
+<script src="/sale-bar.js" data-app="checkengine" defer></script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script src="https://kerr-lead-agent.kerrco.workers.dev/embed.js" defer></script>
 <script src="https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js" defer></script>
@@ -958,7 +965,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 (function(){var L=/^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/,K='dk_ls',H='https://kerr-affiliate-hub.kerrco.workers.dev/',s='';try{var q=new URLSearchParams(location.search),v=(q.get('ref')||q.get('via')||q.get('utm_source')||'').toLowerCase();if(v==='chatgpt.com')v='chatgpt';else if(v==='claude.ai')v='claude';if(L.test(v)){s=v;sessionStorage.setItem(K,v)}else{s=sessionStorage.getItem(K)||''}}catch(e){}function t(a,trusted){var h=a.getAttribute('href')||'';if(h.indexOf('/dl/?src=')===0){var tags=(L.test(s)&&!/[?&]ls=/.test(h)?'ls='+s+'&':'')+(trusted&&!/[?&]ct=/.test(h)?'ct=1&':'');if(tags)a.setAttribute('href',h.replace('&to=','&'+tags+'to='));return}if(!L.test(s)||h.indexOf(H)!==0)return;var p=h.slice(H.length);if(p.indexOf('dl/')===0&&!/[?&]ls=/.test(h)){a.setAttribute('href',/[?&]to=/.test(h)?h.replace(/([?&])to=/,'$1ls='+s+'&to='):h+(h.indexOf('?')<0?'?':'&')+'ls='+s)}else if(p.indexOf('buy/')===0&&!/[?&]metadata_landing_source=/.test(h)){a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'metadata_landing_source='+s)}}function all(){var a=document.querySelectorAll('a[href^="'+H+'"],a[href^="/dl/?src="]');for(var i=0;i<a.length;i++)t(a[i],false)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();document.addEventListener('click',function(e){var p=e.composedPath?e.composedPath():[e.target];for(var i=0;i<p.length;i++){if(p[i]&&p[i].tagName==='A'){t(p[i],e.isTrusted);break}}},true)})();
 </script>
 
-<script src="/sale-bar.js" data-app="checkengine" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -992,9 +998,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <main id="main">
 <article><div class="wrap"><div class="crumb"><a href="/">Check Engine</a> / Pricing</div><h1>Check Engine pricing</h1><p class="byline">By Matthew Kerr<span class="sep">·</span>Published <time datetime="2026-09-30">30 September 2026</time><span class="sep">·</span>Updated <time datetime="2026-12-07">7 December 2026</time></p>
 
-<p class="lede">One price, paid once. No subscription, no page meter, nothing to cancel.</p>
-<div class="buy-block"><p class="price-line">$39 once.</p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><div class="hero-cta"><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=pricing-page" data-ev="Buy" data-ev-price="39" data-ev-button="pricing-page">Buy Check Engine</a><a rel="nofollow" class="btn-ghost btn-lg dl-mac" href="/dl/?src=pricing-page-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="pricing-page-try-free">Download for Mac</a><a rel="nofollow" class="btn btn-lg dl-win" href="/dl/?src=pricing-page-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="pricing-page-win">Download for Windows</a><a class="btn-ghost btn-lg" href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="pricing-page">See a full sample report</a></div><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="/dl/?src=pricing-page-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="pricing-page-mac">Get the Mac version</a>.</p><p class="hero-note price-anchor">$39 once. Screaming Frog is $279 a year. Ahrefs plans with Site Audit run $129&ndash;$449 a month. <span class="qual">Their prices read 22 November 2026.</span></p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p></div>
-<p class="hero-note"><a rel="nofollow" href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/bundle?src=docket-pricing" data-ev="Buy" data-ev-button="pricing-bundle">All three apps, Check Engine SEO, Crisp and Outlier, <span data-bundle-price>for $79 once</span>.</a></p>
+<p class="lede">Pay once for the full fix plan and PDF report. No subscription.</p>
+<div class="buy-block"><div class="checkout-cta"><div class="checkout-price"><strong data-checkout-price="checkengine">$39 once.</strong><small data-checkout-time hidden></small></div><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=pricing-page" data-ev="Buy" data-ev-price="39" data-ev-button="pricing-page">Buy Check Engine</a></div><div class="hero-cta"><a rel="nofollow" class="btn-ghost btn-lg dl-mac" href="/dl/?src=pricing-page-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="pricing-page-try-free">Download for Mac</a><a rel="nofollow" class="btn btn-lg dl-win" href="/dl/?src=pricing-page-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="pricing-page-win">Download for Windows</a><a class="btn-ghost btn-lg" href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="pricing-page">See a full sample report</a></div><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="/dl/?src=pricing-page-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="pricing-page-mac">Get the Mac version</a>.</p><p class="hero-note price-anchor">$39 once. Screaming Frog is $279 a year. Ahrefs plans with Site Audit run $129&ndash;$449 a month. <span class="qual">Their prices read 22 November 2026.</span></p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p></div>
+<p class="hero-note"><a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/bundle?src=docket-pricing" rel="nofollow" data-ev="Buy" data-ev-button="pricing-bundle">All three apps, Check Engine SEO, Crisp and Outlier, <span data-checkout-price="bundle" data-list-cents="7900">for $79 once</span></a>.</p>
 <p class="hero-note">Bought it already? <a rel="nofollow" href="/dl/?src=pricing-page&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download"
 data-ev-button="pricing-page">Get the 31.5 MB Mac download</a> or <a rel="nofollow" href="/dl/?src=pricing-page-windows&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="pricing-page-windows">the 18.1 MB Windows installer</a> and paste the key from your receipt.</p>
 
@@ -1086,26 +1092,6 @@ of the Kerr &amp; Company site (kerrandcompanyholdings.com/affiliates), linked f
 <span>© 2026 Check Engine SEO · Audits run on your computer, and the reports stay there.</span>
 <span><svg viewBox="0 0 1024 1024" width="15" height="15" aria-hidden="true"><path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 C310 838 158 706 158 522 L158 242 Z" fill="var(--text-dim)"/><g fill="none" stroke="var(--bg)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"><path d="M348 636 L676 396"/><path d="M540 388 L688 388 L688 536"/></g></svg></span>
 </div></div></footer>
-<script id="bundle-sale-price">
-(function () {
-  var sales = [
-    { code: 'HOLIDAY', bp: 5000,
-      starts: Date.UTC(2026, 11, 6, 8, 16, 44), ends: Date.UTC(2027, 0, 1, 4, 59, 59),
-      endsText: 'December 31 at midnight Eastern' },
-    { code: 'NEWYEAR', bp: 3300,
-      starts: Date.UTC(2027, 0, 1, 5, 0, 0), ends: Date.UTC(2027, 1, 1, 4, 59, 59),
-      endsText: 'January 31 at midnight Eastern' }
-  ];
-  var now = Date.now();
-  var sale = sales.find(function (entry) { return now >= entry.starts && now <= entry.ends; });
-  if (!sale) return;
-
-  var percent = Math.round(sale.bp / 100) + '%';
-  document.querySelector('[data-bundle-price]').textContent =
-    percent + ' off with code ' + sale.code +
-    ', applied at checkout until ' + sale.endsText;
-})();
-</script>
 <script id="buy-attribution">
 (function () {
   var query = new URLSearchParams(location.search);

@@ -82,8 +82,8 @@ class HomeNextStepsTests(unittest.TestCase):
         subtitle = re.search(r'<p class="hero-sub">(.*?)</p>', hero[1], re.S)
         self.assertIsNotNone(subtitle, "Hero subtitle is missing")
         self.assertEqual(unescape(subtitle[1]),
-                         "Check Engine SEO crawls a site on your own Mac or Windows computer, names every problem, "
-                         "and puts the fixes in order. Free to try. $39 once, no subscription, no agency needed.")
+                         "Check Engine SEO names every problem and puts the fixes in order. "
+                         "Runs on Mac and Windows. Free to try.")
 
     def check_download_buttons(self, controls, src):
         expected = [(src, "btn-ghost", "dl-mac" if WINDOWS else "", DMG, "Download for Mac")]
