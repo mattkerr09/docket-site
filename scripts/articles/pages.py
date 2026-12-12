@@ -282,24 +282,22 @@ def _payment_note() -> str:
 
 
 def download() -> Path:
-    # Matthew's plan, 2026-09-24 put Buying first: GitHub counted about 3,107 Mac and 950 Linux downloads
-    # from 08-07 against no sales, and the key wall right after the download was where people left, because
-    # the app would not audit anything until a key was pasted. That premise ended with the free version (1.3.96:
-    # the full audit, with the score, the per-area counts and the top problem in full, and no key). CEO QC,
-    # 2026-11-09: the title promises "free to try", but at 375px the first thing under the H1 was a $59 Buy, so
-    # Download is step 1 and Buy is step 2, "when you are ready".
+    # Show Pro and its offer early. Keep the install steps in order for free users.
     body = f"""
+<div id="buy">
+<p>{_R.PRO_VALUE}</p>
+{buy_block("download-steps", sample=True, big=True, sale_first=True)}
+</div>
 <p id="measured-answer">For SEO audit software without a monthly subscription, Check Engine is a desktop app you pay for once.
 The free version runs the whole audit on your own site, with no account and no key.
 Our <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_FREE_RUN["pages"]} pages in {_FREE_RUN["seconds"]} seconds.</p>
 
 <p>{DOWNLOAD_NAME_NOTE}</p>
 
-<ol class="steps" id="buy">
+<ol class="steps">
 <li><strong>Download</strong> the app, free to try: <a href="{download_url('download-steps')}" data-ev="Download"
 data-ev-button="download-steps">Docket {RELEASE} for Mac</a>, {DMG_SIZE}.{(f' On an Intel Mac, <a href="{download_url("download-steps-intel", to=INTEL_DMG)}" data-ev="Download" data-ev-button="download-steps-intel">the Intel version</a>.') if INTEL else ''}{(f' On Windows, <a href="{download_url("download-steps-windows", to=WIN_SETUP)}" data-ev="Download" data-ev-button="download-steps-windows">the Windows installer</a>, {WIN_SETUP_SIZE}.') if WINDOWS else ''}</li>
-<li><strong>Buy once</strong> when you are ready. The license key
-arrives with your receipt.{buy_block("download-steps", sample=True, big=True, sale_first=True)}
+<li><strong>Buy once</strong> when you are ready. The license key arrives with your receipt.
 <p class="hero-note">{bundle_link("docket-download-bundle", "download-bundle", lead=f"Or all three of our apps, {NAME}, Crisp and Outlier,", sale_price=True)}.</p></li>
 <li>{KEY_REPORT_INSTRUCTION}
 <span class="qual">30-day refund, no conditions.</span></li>

@@ -713,8 +713,8 @@ def write_llms_txt() -> None:
     out += ["", f"Price: {price_sentence()}"]
     if brand.SITE_BRAND == "checkengine":
         out += [
-            "Holiday sale: 50% off Check Engine SEO with code HOLIDAY at checkout, so it costs $19.50, through December 31, 2026 at midnight Eastern.",
-            "New Year sale: 33% off Check Engine SEO with code NEWYEAR at checkout, so it costs $26.13, January 1 to January 31, 2027 at midnight Eastern.",
+            "Holiday sale: 50% off, $19.50 until December 31. Buy applies HOLIDAY for you. The sale ends at midnight Eastern.",
+            "New Year sale: 33% off, $26.13 until January 31. Buy applies NEWYEAR for you from January 1.",
         ]
     out += ["", wrap(
         "The crawl and the report stay on your computer, and there is no account. "
@@ -1243,39 +1243,16 @@ def write_static() -> None:
     (SITE / ".nojekyll").write_text("")
 
 
-THANK_YOU_SALE_PRICE_SCRIPT = """<script>
-(function () {
-  var SALES = [
-    { name: "Holiday sale", code: "HOLIDAY", bp: 5000,
-      starts: Date.UTC(2026, 11, 6, 8, 16, 44), ends: Date.UTC(2027, 0, 1, 4, 59, 59),
-      endsText: "December 31 at midnight Eastern", endsShort: "December 31" },
-    { name: "New Year sale", code: "NEWYEAR", bp: 3300,
-      starts: Date.UTC(2027, 0, 1, 5, 0, 0), ends: Date.UTC(2027, 1, 1, 4, 59, 59),
-      endsText: "January 31 at midnight Eastern", endsShort: "January 31" }
-  ];
-  var now = Date.now();
-  var sale = SALES.find(function (s) { return now >= s.starts && now <= s.ends; });
-  document.querySelectorAll('[data-sister-offer] [data-sale-price]').forEach(function (price) {
-    if (sale) {
-      var percent = Math.round(sale.bp / 100) + '%';
-      price.textContent = sale.name + ': ' + percent + ' off with code '
-        + sale.code + ', applied at checkout. Ends ' + sale.endsText + '.';
-    }
-  });
-})();
-</script>"""
-
-
 def _thank_you_xsell() -> str:
     """Matthew, 2026-11-07 ~00:3xZ via the CEO: "our other apps and bundle should be offered at some point in the
     checkout as well." BELOW the key steps and the support line, never above: this page is the handover, and what a
     buyer must do next comes first. Hub buy links only, nofollow, and no link to a sibling domain (verify_sibling_links:
-    only /about/ may). Base prices come from data/bundle.json. The inline script applies the current sale at page load."""
+    only /about/ may). Base prices come from data/bundle.json."""
     from render import HUB, app_price
 
     def item(name: str, key: str, slug: str, blurb: str) -> str:
         return (f'<li data-sister-offer><strong>{name}</strong>: {blurb} '
-                f'<span data-sale-price data-app="{slug}">{app_price(key)}.</span> '
+                f'<span data-checkout-price="{slug}">{app_price(key)}</span>. '
                 f'<a href="{HUB}/buy/{slug}?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" '
                 f'data-ev-button="ty-docket-xsell-{slug}">Buy {name.split()[0]}</a></li>')
     return f"""
@@ -1284,8 +1261,6 @@ def _thank_you_xsell() -> str:
 {item("Crisp Video", "Crisp", "crisp", "Restores and upscales old video to 4K on your own Mac or PC.")}
 {item("Outlier", "Outlier", "outlier", "Runs AI models on your Mac with no cloud and no subscription.")}
 </ul>
-{THANK_YOU_SALE_PRICE_SCRIPT}
-<p>The three-app bundle is not offered here: it includes Docket SEO, which you have just bought.</p>
 """
 
 
@@ -1376,11 +1351,12 @@ def thank_you() -> Path:
     The checkout's success_url is a Dodo dashboard setting and Matthew's to
     change. The page exists first so the redirect has somewhere to point.
     """
-    body = """
-<p id="ty-lede">Your payment went through. The receipt comes by email from Dodo
-Payments, who handle the checkout. It may land under a different sender name
-than Docket.</p>
+    from render import PRO_VALUE, checkout_cta
 
+    body = """
+<p id="ty-lede">If you paid, Dodo Payments sends your receipt and license key by email.</p>
+
+<section id="ty-activate">
 <!-- The key, straight off the URL Dodo redirects to. Hidden until there is one:
      an empty box under "your payment went through" reads as a failure. Filled
      with textContent, never innerHTML. The value arrives in a query string, so
@@ -1389,12 +1365,18 @@ than Docket.</p>
   <code id="ty-key" style="user-select:all"></code>
   <br><small>Also in your email. Paste it into <strong>Enter license key</strong>.</small></p>
 
-<h2 id="ty-key-head">Your license key is in that email</h2>
+<h2 id="ty-key-head">Find your license key</h2>
 <p>Docket needs it to show the full report and fix plan. Open the app, click
 <strong>Enter license key</strong> in the title bar, and paste it in. From a
 terminal, <code>docket license --key YOUR-KEY</code> does the same thing.</p>
 <p>One license covers __COVERS__. The key is stored on your own computer.</p>
+</section>
 <p><a class="btn" href="/download/">Download Docket</a></p>
+<section id="ty-pro">
+<h2>Using the free version?</h2>
+<p>Free shows your score and names every problem. __PRO_VALUE__</p>
+__PRO_BUY__
+</section>
 
 <h2>If something is wrong</h2>
 <p>Email <a href="mailto:__SUPPORT__">__SUPPORT__</a> and say what
@@ -1410,7 +1392,8 @@ __XSELL__"""
         h1="Thank you",
         crumb='<a href="/">Docket</a> / Thank you',
         body=(body.replace("__SUPPORT__", SUPPORT_EMAIL).replace("__COVERS__", F.licence_covers())
-              .replace("__XSELL__", _thank_you_xsell()).replace("__FOUND__", _thank_you_found())),
+              .replace("__XSELL__", _thank_you_xsell()).replace("__FOUND__", _thank_you_found())
+              .replace("__PRO_VALUE__", PRO_VALUE).replace("__PRO_BUY__", checkout_cta("thank-you-pro", label="Buy Pro"))),
         # ⚠️ This page told buyers to email hello@docketseo.app — the address
         # replaced with support@ on 2026-08-13 and the contact gate
         # lists as DISOWNED. The gate never saw it: /thank-you/ is noindexed and
@@ -1454,10 +1437,17 @@ _THANK_YOU_JS = """
     var h1 = document.querySelector('h1');
     if (h1) h1.textContent = 'That payment did not go through';
     if ($('ty-lede')) $('ty-lede').textContent =
-      'Your card was not charged. You can try again from the pricing section, or '
-      + 'email __SUPPORT__ and we will sort it out.';
-    if ($('ty-key-head')) $('ty-key-head').hidden = true;
+      'You can try Buy Pro below, or email __SUPPORT__ for help.';
+    if ($('ty-activate')) $('ty-activate').hidden = true;
     return;
+  }
+
+  if (status === 'succeeded' || key) {
+    if ($('ty-pro')) $('ty-pro').hidden = true;
+  }
+  if (status === 'succeeded') {
+    if ($('ty-lede')) $('ty-lede').textContent =
+      'Your payment went through. The receipt comes by email from Dodo Payments.';
   }
 
   if (key && $('ty-key') && $('ty-key-wrap')) {
@@ -1584,7 +1574,7 @@ def buy_redirect() -> Path:
 
 def download_redirect() -> Path:
     """/dl/. Keep the install steps visible while the hub starts the file."""
-    from render import DMG, FREE_LINE, HUB, INTEL_DMG, WIN_PUBLISHER, WIN_SETUP
+    from render import DMG, FREE_LINE, HUB, INTEL_DMG, PRO_VALUE, WIN_PUBLISHER, WIN_SETUP, checkout_cta
 
     targets = sorted(DOWNLOAD_TARGETS | {DMG})
     endpoint = HUB + "/dl/docket"
@@ -1638,6 +1628,8 @@ def download_redirect() -> Path:
 </ol>
 </section>
 <p>The free version shows {free}.</p>
+<p>{PRO_VALUE}</p>
+{checkout_cta('dl-pro', label='Buy Pro')}
 <p><a id="dl-back" hidden>Back to the page you came from</a></p>
 <iframe id="dl-file" title="Download" hidden></iframe>
 <script type="application/json" id="dl-targets">{json.dumps(targets)}</script>
@@ -1734,7 +1726,7 @@ def pricing_page() -> Path:
     """
     from render import (_bundle, DMG_SIZE, FOUNDING_AFTER_DAY, FREE_LINE, MAC_HW, MACOS, MACS, NO_BUILDS, price_sentence, REFUND_DAYS,
                         FOUNDING_END_DAY, FOUNDING_END_DAY_US, PRICE_COMPACT, SALE_NAME, WINDOWS, WIN_SETUP, WIN_SETUP_SIZE,
-                        buy_block, download_url, windows_waitlist)
+                        bundle_link, buy_block, download_url, windows_waitlist)
     # The prose below is this page's own. The quality gate's duplicate check
     # judged the first version (the buy block alone) a copy of 18 pages,
     # rightly: a page that is only the shared block says nothing of its own.
@@ -1744,15 +1736,7 @@ def pricing_page() -> Path:
     founding = (datetime.datetime.now(datetime.timezone.utc)
                 < datetime.datetime.fromisoformat(bundle["founding_ends_at"].replace("Z", "+00:00")))
     apps = ", ".join(bundle["apps"][:-1]) + " and " + bundle["apps"][-1]
-    # $49.50 since 2026-11-02: a whole-dollar format printed "$49.5".
-    def usd(x):
-        return f"${x:,.2f}" if x != int(x) else f"${int(x):,}"
-    bundle_line = (
-        f'<a href="{bundle["url"]}?src=docket-pricing" data-ev="Buy" data-ev-button="pricing-bundle">'
-        f'All three apps, {apps}, for {usd(bundle["founding_price"])} once through {FOUNDING_END_DAY_US}. Then {usd(bundle["standard_price"])}.</a>'
-        if founding else
-        f'<a href="{bundle["url"]}?src=docket-pricing" data-ev="Buy" data-ev-button="pricing-bundle">'
-        f'All three apps, {apps}, <span data-bundle-price>for {usd(bundle["standard_price"])} once</span>.</a>')
+    bundle_line = bundle_link("docket-pricing", "pricing-bundle", lead=f"All three apps, {apps},", sale_price=True)
     # 3 December 2026: the sale sentence stayed on /pricing/ after the sale ended (runbook step 10 proof), so it is dated too.
     price_change = (
         f"""<p>The sale applies to everything bought through {FOUNDING_END_DAY_US}; the price from {FOUNDING_AFTER_DAY}
@@ -1762,9 +1746,9 @@ and a license bought in the sale is never asked to pay the difference later.</p>
         """<p>You pay once, at the price shown on the day you buy. Nothing renews, nothing is taken when the price
 changes, and a license bought at an earlier price is never asked to pay a difference later.</p>""")
     body = f"""
-<p class="lede">One price, paid once. No subscription, no page meter, nothing to cancel.</p>
-{buy_block("pricing-page", try_app="pricing-page-try-free", phone=False)}
-<p class="hero-note"{' data-founding-until="' + bundle["founding_ends_at"] + '"' if founding else ""}>{bundle_line}</p>
+<p class="lede">Pay once for the full fix plan and PDF report. No subscription.</p>
+{buy_block("pricing-page", try_app="pricing-page-try-free", phone=False, sale_first=True)}
+<p class="hero-note"{' data-founding-until="' + bundle["founding_ends_at"] + '"' if founding else ""}>{bundle_line}.</p>
 <p class="hero-note">Bought it already? <a href="{download_url('pricing-page')}" data-ev="Download"
 data-ev-button="pricing-page">Get the {DMG_SIZE} Mac download</a>{(f' or <a href="{download_url("pricing-page-windows", to=WIN_SETUP)}" data-ev="Download" data-ev-button="pricing-page-windows">the {WIN_SETUP_SIZE} Windows installer</a>') if WINDOWS else ''} and paste the key from your receipt.</p>
 

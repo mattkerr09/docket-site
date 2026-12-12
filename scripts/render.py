@@ -297,28 +297,6 @@ def app_price(app: str) -> str:
     return f"{_usd(lp)} once"
 
 
-BUNDLE_SALE_PRICE_SCRIPT = """<script id="bundle-sale-price">
-(function () {
-  var sales = [
-    { code: 'HOLIDAY', bp: 5000,
-      starts: Date.UTC(2026, 11, 6, 8, 16, 44), ends: Date.UTC(2027, 0, 1, 4, 59, 59),
-      endsText: 'December 31 at midnight Eastern' },
-    { code: 'NEWYEAR', bp: 3300,
-      starts: Date.UTC(2027, 0, 1, 5, 0, 0), ends: Date.UTC(2027, 1, 1, 4, 59, 59),
-      endsText: 'January 31 at midnight Eastern' }
-  ];
-  var now = Date.now();
-  var sale = sales.find(function (entry) { return now >= entry.starts && now <= entry.ends; });
-  if (!sale) return;
-
-  var percent = Math.round(sale.bp / 100) + '%';
-  document.querySelector('[data-bundle-price]').textContent =
-    percent + ' off with code ' + sale.code +
-    ', applied at checkout until ' + sale.endsText;
-})();
-</script>"""
-
-
 def bundle_link(src: str, button: str, *, lead: str = f"All three apps, {NAME}, Crisp and Outlier,",
                 sale_price: bool = False) -> str:
     """One line offering the three-app bundle through the hub, with nofollow (a sister product)."""
@@ -327,7 +305,8 @@ def bundle_link(src: str, button: str, *, lead: str = f"All three apps, {NAME}, 
     price = (f"for {_usd(b['founding_price'])} once through {FOUNDING_END_DAY_US}. Then {_usd(b['standard_price'])}"
              if opened else f"for {_usd(b['standard_price'])} once")
     if sale_price and not opened:
-        price = f'<span data-bundle-price>{price}</span>'
+        price = (f'<span data-checkout-price="bundle" '
+                 f'data-list-cents="{round(b["standard_price"] * 100)}">{price}</span>')
     return (f'<a href="{b["url"]}?src={src}" rel="nofollow" data-ev="Buy" data-ev-button="{button}">'
             f'{lead} {price}</a>')
 
@@ -367,6 +346,24 @@ def download_buttons(mac_src: str, win_src: str, *, size: str = "", both: bool =
     return "".join(out)
 
 
+PRO_VALUE = "Pro shows how to fix every problem, gives you code to paste, and lets you export a PDF report."
+
+CHECKOUT_CTA_STYLE = """<style>
+.checkout-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 .9rem}
+.checkout-price{line-height:1.3}
+.checkout-price small:not([hidden]){display:block;margin-top:.15rem;color:var(--text-mid)}
+.checkout-cta .buy-btn{min-height:44px;align-content:center}
+</style>"""
+
+def checkout_cta(src: str, *, label: str = "Buy Docket", big: bool = True, details: bool = True) -> str:
+    size = " btn-lg" if big else ""
+    time = '<small data-checkout-time hidden></small>' if details else ""
+    return (f'<div class="checkout-cta"><div class="checkout-price">'
+            f'<strong data-checkout-price="checkengine">{price_sentence()}</strong>{time}</div>'
+            f'<a rel="nofollow" class="btn{size} buy-btn" href="{checkout_url(src)}" data-ev="Buy" '
+            f'data-ev-price="{PRICE_TODAY}" data-ev-button="{src}">{label}</a></div>')
+
+
 def buy_block(src: str, *, sample: bool = True, big: bool = True,
               anchor: bool = True, refund: bool = True, refund_link: bool = True,
               try_free: bool = False, try_app: str = "", phone: bool = True,
@@ -379,28 +376,35 @@ def buy_block(src: str, *, sample: bool = True, big: bool = True,
     and the analytics event.
     """
     size = " btn-lg" if big else ""
-    out = [f'<div class="buy-block{"" if big else " compact"}">'
-           f'<p class="price-line">{price_sentence()}</p>{price_req_html()}'
-           # CEO, 2026-11-07 (sales audit): most November buyers paid in another currency, some with VAT added.
-           f'<p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p>'
-           f'<div class="hero-cta">'
-           f'<a class="btn{size} buy-btn" href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" '
-           f'data-ev-button="{src}">Buy Docket</a>']
+    requirements = (price_req_html() +
+                    '<p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p>')
+    out = [f'<div class="buy-block{"" if big else " compact"}">']
+    if sale_first:
+        out.append(checkout_cta(src, big=big))
+    else:
+        out.append(f'<p class="price-line">{price_sentence()}</p>{requirements}')
+    actions = []
+    if not sale_first:
+        actions.append(f'<a class="btn{size} buy-btn" href="{checkout_url(src)}" data-ev="Buy" '
+                       f'data-ev-price="{PRICE_TODAY}" data-ev-button="{src}">Buy Docket</a>')
     if try_app:
         # Since 1.3.96 the app itself is free to try (from 1.3.102: the score, the
         # per-area counts and the top problem in full), so that is the free thing beside Buy now.
         # `try_app` is the download's tag. CEO, 2026-10-01: Monday's visitors
         # should see the free path above the fold.
-        out.append(download_buttons(try_app, src + "-win", size=size))
+        actions.append(download_buttons(try_app, src + "-win", size=size))
     elif try_free:
         # The one thing a visitor can try without paying, beside the button
         # that asks them to pay (CEO's revenue pass, 2026-09-29).
-        out.append(f'<a class="btn-ghost{size}" href="/tools/ai-crawler-checker/" data-ev="Free check" '
+        actions.append(f'<a class="btn-ghost{size}" href="/tools/ai-crawler-checker/" data-ev="Free check" '
                    f'data-ev-button="{src}">Free: can ChatGPT read your site?</a>')
     if sample and HAS_SAMPLE:
-        out.append(f'<a class="btn-ghost{size}" href="{SAMPLE_REPORT}" data-ev="Sample report" '
+        actions.append(f'<a class="btn-ghost{size}" href="{SAMPLE_REPORT}" data-ev="Sample report" '
                    f'data-ev-button="{src}">See a full sample report</a>')
-    out.append('</div>')
+    if actions:
+        out.append('<div class="hero-cta">' + ''.join(actions) + '</div>')
+    if sale_first:
+        out.append(requirements)
     if try_app and WINDOWS:
         out.append(f'<p class="mac-alt hero-note">On a Mac? <a href="{download_url(src + "-mac")}" data-ev="Download" '
                    f'data-ev-button="{src}-mac">Get the Mac version</a>.</p>')
@@ -3039,8 +3043,7 @@ def render(
         # precede ordinary prose; the compact prices and offers stay intact.
         if FOUNDING_OPEN:
             body = body.replace(founding_price_sentence() + " ", "")
-        body = body.replace('<ol class="steps" id="buy">',
-                            PHONE_DOWNLOAD_BLOCK + '\n<ol class="steps" id="buy">', 1)
+        body = body.replace('<ol class="steps">', PHONE_DOWNLOAD_BLOCK + '\n<ol class="steps">', 1)
     # THE END OF A PAGE IS A BUY PATH, NOT A DOWNLOAD. Fifty-seven generators
     # closed with the same button, "Download Docket", pointing at an app that
     # will not audit anything until a key is pasted — GitHub counts about 3,107
@@ -3092,7 +3095,8 @@ def render(
     price_copy = body + closer + " ".join(answer for _, answer in (faq or []))
     # A sister app can have the same price. Its offer is not an offer for this app.
     price_copy = re.sub(r"<li data-sister-offer>.*?</li>", "", price_copy, flags=re.S)
-    shows_price = price_sentence() in re.sub(r"<[^>]+>", "", price_copy)
+    shows_price = ((cat, slug) not in {("", "dl"), ("", "thank-you")}
+                   and price_sentence() in re.sub(r"<[^>]+>", "", price_copy))
     # The same rule for the free version: the Free offer rides along only where
     # the page states what free is.
     blocks = [_entity_schema(with_offer=shows_price, with_free=FREE_LINE in body)]
@@ -3202,11 +3206,14 @@ def render(
         robots += "\n"
     sale_bar = ""
     page_parts = Path(*path_parts, filename).with_suffix("").parts
-    if SITE_BRAND == "checkengine" and not {"thank-you", "thankyou", "thanks", "404"}.intersection(
+    if SITE_BRAND == "checkengine" and not {"thankyou", "thanks", "404"}.intersection(
         part.lower() for part in page_parts
     ):
         sale_bar = '<script src="/sale-bar.js" data-app="checkengine" defer></script>\n'
-    bundle_sale_script = BUNDLE_SALE_PRICE_SCRIPT + "\n" if '<span data-bundle-price>' in body else ""
+    checkout_style = CHECKOUT_CTA_STYLE + "\n" if 'class="checkout-cta"' in body + closer else ""
+    analytics = ANALYTICS if not browser_only else ""
+    if browser_only and ((cat, slug) == ("", "dl") or cat == "tools" and slug):
+        analytics = f'<script src="{HUB}/snippet.js" defer></script>\n'
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3244,9 +3251,9 @@ def render(
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{BASE}/og.png?v={OG_VERSION}">
 {STYLE}{strip_no_script}{chr(10) + PHONE_DOWNLOAD_STYLE if phone_download else ""}{chr(10) + HOME_SALE_STYLE if home_sale else ""}
-{HOME_PROOF_STYLE + chr(10) if home_page else ""}{schema}
-{"" if browser_only else ANALYTICS}
-{"" if browser_only else META_PIXEL}{sale_bar}</head>
+{HOME_PROOF_STYLE + chr(10) if home_page else ""}{checkout_style}{schema}
+{sale_bar if checkout_style else ''}{analytics}
+{"" if browser_only else META_PIXEL}{'' if checkout_style else sale_bar}</head>
 <body{body_class}>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="mesh" aria-hidden="true"><b class="m1"></b><b class="m2"></b><b class="m3"></b></div>
@@ -3258,7 +3265,7 @@ def render(
 {closing}
 </main>
 {FOOTER_ARM if (cat, slug) in LINK_ARMS else FOOTER}{chr(10) + PHONE_DOWNLOAD_JS if phone_download else ""}
-{bundle_sale_script}{BUY_ATTRIBUTION_JS + chr(10) if 'href="/buy/?src=' in price_copy else ''}{"" if browser_only or (cat, slug) == ("", "thank-you") else FOUNDING_MOUNT}
+{BUY_ATTRIBUTION_JS + chr(10) if 'href="/buy/?src=' in price_copy else ''}{"" if browser_only or (cat, slug) == ("", "thank-you") else FOUNDING_MOUNT}
 <script>
 /* Scroll reveal. Every reference site animates content in; this one shipped no
    behavioral JavaScript at all, which is part of why it read as inert.

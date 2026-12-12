@@ -113,7 +113,10 @@ class DownloadLinks(unittest.TestCase):
         self.assertIn("<footer>", self.raw)
         for loc in ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc"):
             self.assertNotEqual(urlsplit(loc.text).path.rstrip("/"), "/dl")
-        self.assertNotRegex(self.raw.replace(SALE_BAR_TAG + "\n", "", 1), r"<script\b[^>]*\ssrc=")
+        hub_tag = f'<script src="{HUB}/snippet.js" defer></script>\n'
+        self.assertEqual(self.raw.count(hub_tag), 1)
+        external = self.raw.replace(SALE_BAR_TAG + "\n", "", 1).replace(hub_tag, "", 1)
+        self.assertNotRegex(external, r"<script\b[^>]*\ssrc=")
         self.assertNotIn("plausible(", self.raw)
         self.assertNotIn('"offers":', self.raw)
         self.assertIn('<p id="dl-retry" hidden>', self.raw)

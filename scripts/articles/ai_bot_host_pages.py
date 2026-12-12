@@ -108,7 +108,8 @@ def next_step(host: str) -> str:
             f'<p>Start with the <a href="/tools/ai-crawler-checker/?src={src}">'
             'free AI crawler checker</a> to read the rules for your address. '
             f'Then {download_links(src, "download Check Engine", mac_event_attrs="")}'
-            ' for an audit on your computer.</p></section>')
+            ' for an audit on your computer.</p>'
+            f'{site_render.checkout_cta(src, big=False, details=False)}</section>')
 
 
 def check_commands() -> str:

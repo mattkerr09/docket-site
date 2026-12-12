@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the built home page's sale space and phone button clearance."""
+"""Check the built offer placement, countdown, and phone button clearance."""
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -11,14 +11,14 @@ from render import HAS_SAMPLE, INTEL, WINDOWS
 HOME_PAGE = Path(__file__).resolve().parent.parent / "site/index.html"
 HERO_BUY = '.hero-sec [data-ev="Buy"][data-ev-button="home-hero"]'
 HERO_SEND = ".hero-sec .phone-download [data-phone-send]"
-SALE_END = "2026-12-03T07:59:59Z"
+OFFER = '[data-checkout-price="checkengine"]'
 
 # Node also runs the existing phone download test. Playwright is optional.
 BROWSER_CHECK = r"""
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const [homePath, buySelector, sendSelector, saleOpen] = process.argv.slice(1);
+const [homePath, buySelector, sendSelector, offerSelector] = process.argv.slice(1);
 const origin = 'https://docket.test';
 const saleBarPath = path.join(path.dirname(homePath), 'sale-bar.js');
 
@@ -32,7 +32,7 @@ async function launch() {
   }
   const {chromium, webkit} = playwright;
   const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-  const args = ['--mute-audio'];
+  const args = ['--mute-audio', '--disable-background-networking'];
   // Headless Chromium can run inside the macOS job sandbox in one process.
   if (process.platform === 'darwin') args.push('--single-process', '--disable-gpu');
   try {
@@ -46,85 +46,121 @@ async function launch() {
   if (fs.existsSync(chrome)) return chromium.launch({executablePath: chrome, args});
 }
 
-async function checkLayout(page, width) {
-  await page.setViewportSize({width, height: 812});
-  await page.goto(origin + '/');
+const site = path.dirname(homePath);
+const offer = '50% off, $19.50 until December 31';
+const hub = 'https://kerr-affiliate-hub.kerrco.workers.dev';
+const routes = { '/': 'home-hero', '/pricing/': 'pricing-page', '/download/': 'download-steps' };
+
+async function localPage(browser, viewport) {
+  const isMobile = viewport.width === 375;
+  const page = await browser.newPage({viewport, isMobile, hasTouch: isMobile,
+    reducedMotion: 'reduce', serviceWorkers: 'block', offline: true});
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    const fromSite = url.origin === origin &&
+      (url.pathname.endsWith('/') || url.pathname === '/sale-bar.js' || /^\/fonts\/[^/]+\.woff2$/.test(url.pathname));
+    if (!fromSite) return route.abort();
+    const file = path.join(site, url.pathname, url.pathname.endsWith('/') ? 'index.html' : '');
+    return fs.existsSync(file) ? route.fulfill({path: file}) : route.abort();
+  });
+  return page;
+}
+
+async function checkFirstScreen(page, route, src, viewport) {
+  await page.goto(origin + route);
   await page.evaluate(() => document.fonts.ready);
-
-  if (saleOpen === '1') {
-    const buy = page.locator(buySelector);
-    const before = await buy.boundingBox();
-    assert.ok(before, 'Buy is missing or hidden');
-    await page.evaluate(() => {
-      const bar = document.createElement('div');
-      bar.id = 'kc-founding-bar';
-      bar.style.cssText = 'position:sticky;top:0';
-      const line = bar.appendChild(document.createElement('div'));
-      line.textContent = 'Sale ends in 2 days';
-      line.style.padding = '.4rem';
-      document.body.prepend(bar);
-    });
-    assert.deepEqual(await buy.boundingBox(), before, 'Buy moved when the sale bar appeared');
-    await page.locator('#kc-founding-bar').evaluate(bar => bar.remove());
-    assert.deepEqual(await buy.boundingBox(), before, 'Buy moved when the sale bar went away');
+  const row = page.locator('.checkout-cta').first();
+  const price = row.locator(offerSelector);
+  const buy = row.locator('a');
+  const countdown = row.locator('[data-checkout-time]');
+  const where = `${route} at ${viewport.width}x${viewport.height}`;
+  assert.equal(await price.textContent(), offer, where);
+  assert.equal(await buy.getAttribute('href'), `/buy/?src=${src}`, where);
+  assert.equal(await countdown.textContent(), '20 days left. Ends at midnight Eastern.', where);
+  assert.equal(await page.locator(`script[src="${hub}/snippet.js"]`).count(), 1, where);
+  for (const el of [price, buy, countdown]) {
+    const box = await el.boundingBox();
+    assert.ok(box && box.x >= 0 && box.y >= 0 && box.x + box.width <= viewport.width
+      && box.y + box.height <= viewport.height, `${where}: ${JSON.stringify(box)}`);
   }
-  if (width === 375) {
-    const launcher = await page.evaluate(() => {
-      const square = document.body.appendChild(document.createElement('div'));
-      square.style.cssText = 'position:fixed;bottom:20px;right:20px;width:56px;height:56px';
-      return square.getBoundingClientRect().toJSON();
-    });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), where);
+  if (route === '/pricing/' || route === '/download/') {
+    assert.equal(await page.locator('[data-checkout-price="bundle"]').textContent(),
+      '50% off, $53.50 until December 31');
+  }
+  if (route === '/' && viewport.width === 375) {
     const send = await page.locator(sendSelector).boundingBox();
-    assert.ok(send, 'Phone send button is missing or hidden');
-    const right = send.x + send.width;
-    const overlap = send.x < launcher.right && right > launcher.left
-      && send.y < launcher.bottom && send.y + send.height > launcher.top;
-    assert.ok(!overlap, 'The phone send button overlaps the launcher');
-    assert.ok(right <= width - 72, 'The phone send button reaches into the right-hand clearance');
+    const primary = await page.locator(buySelector).boundingBox();
+    assert.ok(send && send.y >= primary.y + primary.height && send.x + send.width <= viewport.width - 72,
+      `Phone send must sit below Buy and clear the launcher: ${JSON.stringify(send)}`);
   }
 }
 
-async function checkSaleLine(page) {
-  const saleBar = require(saleBarPath);
-  const newYear = saleBar.SALES[1].starts;
-  await page.route(origin + '/sale-bar.js', route => route.fulfill({path: saleBarPath}));
-  await page.clock.install({time: newYear - 15000});
+async function checkOtherPages(page) {
+  for (const [route, src] of [['/dl/', 'dl-pro'], ['/thank-you/', 'thank-you-pro'],
+                              ['/ai-crawlers/hosts/webflow/', 'host-webflow']]) {
+    await page.goto(origin + route);
+    const buy = page.locator(`main a[href="/buy/?src=${src}"]`);
+    assert.ok(await buy.isVisible(), route);
+    assert.equal(await buy.locator('..').locator(offerSelector).textContent(), offer, route);
+    assert.equal(await page.locator(`script[src="${hub}/snippet.js"]`).count(), 1, route);
+  }
+  await page.goto(origin + '/thank-you/?status=failed');
+  assert.ok(await page.locator('#ty-pro').isVisible());
+  assert.ok(!await page.locator('#ty-activate').isVisible());
+  await page.goto(origin + '/thank-you/?status=succeeded');
+  assert.ok(!await page.locator('#ty-pro').isVisible());
+  assert.ok(await page.locator('#ty-activate').isVisible());
+  assert.equal(await page.locator('[data-checkout-price="crisp"]').textContent(), '50% off, $14.50 until December 31');
+  assert.equal(await page.locator('[data-checkout-price="outlier"]').textContent(), offer);
+  await page.goto(origin + '/learn/seo-audit/');
+  const inlineOffer = page.locator('main a[href^="/buy/?src="] ' + offerSelector).first();
+  assert.equal(await inlineOffer.textContent(), offer);
+}
+
+async function checkDateChange(page) {
+  await page.clock.install({time: new Date('2027-01-01T04:58:00Z')});
+  await page.clock.pauseAt(new Date('2027-01-01T04:59:58Z'));
   await page.goto(origin + '/');
-  const line = page.locator('[data-hero-sale]');
-  for (const instant of [newYear - 15000, newYear + 15000]) {
-    const {lead, code, tail} = saleBar.state(instant, 'checkengine');
-    assert.equal(await line.textContent(), `${lead} ${code} ${tail}`);
-    assert.ok(await line.isVisible());
-    if (instant < newYear) await page.clock.fastForward(30000);
-  }
-  await page.getByRole('button', {name: 'Hide the sale bar'}).click();
-  assert.equal(await line.textContent(), '');
-  assert.ok(!await line.isVisible());
+  const row = page.locator('.checkout-cta').first();
+  const price = row.locator(offerSelector);
+  assert.equal(await price.textContent(), offer);
+  assert.equal(await row.locator('[data-checkout-time]').textContent(),
+    'Less than 1 minute left. Ends at midnight Eastern.');
+  await page.clock.runFor(2500);
+  assert.equal(await price.textContent(), '33% off, $26.13 until January 31');
+  await page.clock.setFixedTime(new Date('2027-02-02T00:00:00Z'));
+  await page.reload();
+  assert.equal(await price.textContent(), '$39 once.');
+  assert.ok(!await row.locator('[data-checkout-time]').isVisible());
 }
 
-(async () => {
+async function withBrowser(check) {
   const browser = await launch();
   if (!browser) {
     console.log('NOT RUN: no browser');
-    return;
+    return false;
   }
   try {
-    const page = await browser.newPage({
-      isMobile: true, hasTouch: true, reducedMotion: 'reduce', serviceWorkers: 'block', offline: true
-    });
-    // Serve the built HTML and local fonts. Block all other requests.
-    await page.route('**/*', route => route.abort());
-    await page.route(origin + '/', route => route.fulfill({path: homePath}));
-    const fonts = path.join(path.dirname(homePath), 'fonts');
-    for (const font of fs.readdirSync(fonts).filter(file => file.endsWith('.woff2'))) {
-      await page.route(origin + '/fonts/' + font, route => route.fulfill({path: path.join(fonts, font)}));
-    }
-    for (const width of [375, 1280]) await checkLayout(page, width);
-    await checkSaleLine(page);
-    console.log('Browser checks ran at 375px and 1280px');
+    await check(browser);
+    return true;
   } finally {
     await browser.close();
   }
+}
+
+(async () => {
+  for (const viewport of [{width: 375, height: 667}, {width: 1280, height: 720}]) {
+    const checked = await withBrowser(async browser => {
+      const page = await localPage(browser, viewport);
+      await page.clock.setFixedTime(new Date('2026-12-11T23:42:00Z'));
+      for (const [route, src] of Object.entries(routes)) await checkFirstScreen(page, route, src, viewport);
+      await checkOtherPages(page);
+    });
+    if (!checked) return;
+  }
+  await withBrowser(async browser => checkDateChange(await localPage(browser, {width: 375, height: 667})));
+  console.log('Browser checks passed at 375x667 and 1280x720');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
@@ -147,32 +183,30 @@ class HomePhoneTests(unittest.TestCase):
     def setUpClass(cls):
         cls.html = HOME_PAGE.read_text(encoding="utf-8")
         cls.tags = StartTags(cls.html).attrs
-        cls.sale_open = '<p class="price-line">Black Friday sale:' in cls.html
-        cls.css = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", cls.html, re.S))
-        cls.css = re.sub(r"/\*.*?\*/", "", cls.css, flags=re.S)
 
-    def test_sale_bar_has_space_in_the_first_html(self):
-        slot = '<div class="home-sale-slot" aria-hidden="true"></div>'
-        self.assertEqual(any("data-founding" in attrs for attrs in self.tags), self.sale_open)
-        if not self.sale_open:
-            self.assertNotIn(slot, self.html)
-            return
-        self.assertIn(slot, self.html)
-        self.assertLess(self.html.index(slot), self.html.index("<nav", self.html.index("<body")))
-        self.assertRegex(self.css, r"\.home-sale-slot\s*\{\s*min-height\s*:\s*[^}]+")
-        self.assertRegex(self.css, r"#kc-founding-bar\s*\{\s*height\s*:\s*0\s*[;}]")
-        self.assertIn(SALE_END, {attrs.get("data-founding-until") for attrs in self.tags})
+    def test_offer_is_in_the_buy_button_row(self):
+        for path, button in ((HOME_PAGE, "home-hero"),
+                             (HOME_PAGE.parent / "pricing/index.html", "pricing-page"),
+                             (HOME_PAGE.parent / "download/index.html", "download-steps")):
+            with self.subTest(path=path):
+                html = path.read_text(encoding="utf-8")
+                row = re.search(r'<div class="checkout-cta">.*?</a></div>', html, re.S)
+                self.assertIsNotNone(row)
+                self.assertIn(OFFER[1:-1], row[0])
+                self.assertIn(f'href="/buy/?src={button}"', row[0])
 
-    def test_phone_clearance_is_inside_the_narrow_media_rule(self):
-        narrow = re.findall(r"@media\s*\(max-width:\s*700px\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}", self.css)
-        clearance = set()
-        for block in narrow:
-            for selectors, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}", block):
-                inset = re.search(r"(?:^|;)\s*(?:padding|margin)-right\s*:\s*([\d.]+)rem\b", declarations)
-                if inset and float(inset[1]) >= 4.5:
-                    clearance.update(re.sub(r"\s*>\s*", ">", selector.strip()) for selector in selectors.split(","))
-        self.assertIn(".hero-sec .phone-download", clearance)
-        self.assertIn(".hero-sec .price-card>.hero-cta", clearance)
+    def test_download_pages_have_a_tagged_buy_and_hub_snippet(self):
+        hub_script = "https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js"
+        for path in sorted(HOME_PAGE.parent.rglob("*.html")):
+            tags = StartTags(path.read_text(encoding="utf-8")).attrs
+            has_download = any(attrs.get("data-ev") == "Download"
+                               or attrs.get("href", "").startswith("/dl/?") for attrs in tags)
+            if has_download or path.parent.name in {"dl", "thank-you"}:
+                with self.subTest(path=path):
+                    self.assertTrue(any(re.fullmatch(r"/buy/\?src=[a-z0-9_.-]{1,60}", attrs.get("href", ""))
+                                        for attrs in tags))
+                    self.assertEqual(sum(attrs.get("src") == hub_script for attrs in tags), 1)
+                    self.assertEqual(sum(attrs.get("src") == "/sale-bar.js" for attrs in tags), 1)
 
     def test_hero_ids_and_events_are_kept(self):
         ids = {
@@ -200,12 +234,10 @@ class HomePhoneTests(unittest.TestCase):
         self.assertSetEqual(expected - events, set())
         buy = next(attrs for attrs in tags if attrs.get("data-ev") == "Buy")
         self.assertTrue(buy.get("data-ev-price"))
-        self.assertEqual(hero[0].count('<p class="hero-note" data-hero-sale hidden></p>'), 1)
-        self.assertNotRegex(hero[0], r'HOLIDAY|NEWYEAR|\d+% off')
 
     def test_in_browser(self):
         result = subprocess.run(["node", "-e", BROWSER_CHECK, str(HOME_PAGE), HERO_BUY, HERO_SEND,
-                                 str(int(self.sale_open))], capture_output=True, text=True, timeout=60)
+                                 OFFER], capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         print(result.stdout.strip())
 
