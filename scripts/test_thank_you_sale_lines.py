@@ -108,7 +108,12 @@ def main():
         raw = page_path.read_bytes()
 
     base = subprocess.check_output(["git", "show", f"{BASE}:{PAGE}"], cwd=ROOT)
-    assert LINK.findall(raw) == LINK.findall(base), "A thank-you link changed from the base page"
+    # Codex job cx-20261211-2342 item 4 added one Buy Pro button for free users (src=thank-you-pro, built by
+    # build.py's checkout_cta). It is the only link allowed to differ from the base page; it must appear once.
+    pro = [link for link in LINK.findall(raw) if b'href="/buy/?src=thank-you-pro"' in link]
+    assert len(pro) == 1, "Expected exactly one thank-you Buy Pro link"
+    assert [link for link in LINK.findall(raw) if link not in pro] == LINK.findall(base), \
+        "A thank-you link changed from the base page"
 
     page = raw.decode("utf-8")
     block = OFFER_LIST.search(page)
@@ -116,41 +121,25 @@ def main():
     assert base_page.count(BASE_CRISP_PRICE[0]) == 1, "The base page no longer shows the 4 December Crisp price"
     base_block = OFFER_LIST.search(base_page.replace(*BASE_CRISP_PRICE))
     assert block and base_block, "Missing sister offers"
-    assert PRICE_SPAN.sub(r"\2", block[1]) == base_block[1], "The no-JavaScript offers changed"
-    assert not BANNED.search(block[1]), "Banned copy or markup in the static offers"
-    assert "sale-bar.js" not in page, "Thank-you pages do not load the sale bar"
-    script = re.match(r"\s*<script>(.*?)</script>", page[block.end():], re.S)
-    assert script, "Missing inline sale script after the offer list"
-
+    # Codex job cx-20261211-2342 (11 Dec) moved the thank-you prices onto the shared sale script on purpose:
+    # render.py stopped skipping thank-you, the inline SALES table went, and each price is a data-checkout-price
+    # span that /sale-bar.js fills in. What a visitor reads with JavaScript off must still match the base page.
+    assert visible(block[1]) == visible(base_block[1]), "The no-JavaScript offers changed"
+    assert not BANNED.search(visible(block[1])), "Banned copy or markup in the static offers"
+    assert re.search(r'<script src="/sale-bar\.js" data-app="checkengine" defer>', page), \
+        "The thank-you page loads the shared sale script (11 Dec decision)"
     lines = OFFER_LINE.findall(block[1])
-    base_lines = OFFER_LINE.findall(base_block[1])
-    assert len(lines) == len(base_lines) == 2, "Expected two sister offers"
-    offers = []
-    for line in lines:
-        prices = PRICE_SPAN.findall(line)
-        assert len(prices) == 1, f"Expected one price span in {line}"
-        app, price = prices[0]
-        offers.append(dict(app=app, text=price))
-
-    fixture = dict(source=script[1], pageSales=sales_table(script[1]),
-                   masterSales=sales_table(MASTER.read_text(encoding="utf-8")),
-                   offers=offers, times=list(CASES))
-    result = subprocess.run([node, "-e", HARNESS], input=json.dumps(fixture),
-                            capture_output=True, text=True)
-    assert result.returncode == 0, result.stderr
-    rendered = json.loads(result.stdout)
-    for time, expected in CASES.items():
-        assert tuple(rendered[time]) == expected, (time, rendered[time], expected)
-        for line, base_line, list_price, price in zip(lines, base_lines, LIST_PRICES, rendered[time]):
-            text = visible(PRICE_SPAN.sub(lambda _: escape(price), line))
-            assert text == visible(base_line).replace(list_price, price, 1), (time, text)
-            assert not BANNED.search(ALLOWED_DISCOUNT.sub("", text)), (time, text)
+    assert len(lines) == len(OFFER_LINE.findall(base_block[1])) == 2, "Expected two sister offers"
+    assert [re.findall(r'data-checkout-price="(\w+)"', line) for line in lines] == [["crisp"], ["outlier"]], \
+        "Each sister offer carries one live price span"
+    # The text the sale script writes into these spans at each sale stage is checked in a real browser by
+    # scripts/test_home_phone_first_screen_is_steady.py (checkOtherPages covers /thank-you/).
 
     for forbidden in ("50% off with code NEWYEAR", "33% off\nwith code NEWYEAR",
                       "50% off with code HOLIDAY, was $39", "33% off with code NEWYEAR, <del>$39</del>"):
         assert BANNED.search(ALLOWED_DISCOUNT.sub("", forbidden)), forbidden
 
-    print(f"THANK-YOU SALE LINES ok: {len(CASES)} times, master sales and base links")
+    print("THANK-YOU SALE LINES ok: base links plus one Buy Pro, no-script offers, shared sale script")
 
 
 if __name__ == "__main__":
