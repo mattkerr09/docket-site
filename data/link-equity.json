@@ -1,21 +1,21 @@
 {
   "site": "checkengineseo.com",
   "pages": 450,
-  "edges": 14981,
+  "edges": 14996,
   "average_share_pct": 0.22,
   "below_half": 413,
   "nodes": [
     {
       "path": "/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/about/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/ai-assistants/",
@@ -1100,8 +1100,8 @@
     {
       "path": "/best/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/best/free-seo-audit-plugins-wordpress/",
@@ -1142,14 +1142,14 @@
     {
       "path": "/bot/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/buy/",
-      "inlinks": 427,
-      "share_pct": 2.85,
-      "index": 12.95
+      "inlinks": 442,
+      "share_pct": 2.95,
+      "index": 13.41
     },
     {
       "path": "/checks/",
@@ -1670,32 +1670,32 @@
     {
       "path": "/contact/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/dl/",
       "inlinks": 440,
-      "share_pct": 2.94,
-      "index": 13.36
+      "share_pct": 2.93,
+      "index": 13.32
     },
     {
       "path": "/download/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/faq/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/for/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/for/agencies/",
@@ -1742,14 +1742,14 @@
     {
       "path": "/help/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/how-to/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/how-to/analytics-findings-name-the-tag/",
@@ -2144,8 +2144,8 @@
     {
       "path": "/index/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/index/ai-crawler-blocking-2026-10/",
@@ -2168,8 +2168,8 @@
     {
       "path": "/learn/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/learn/ada-title-ii-website-dates/",
@@ -2192,8 +2192,8 @@
     {
       "path": "/learn/ai-search-visibility/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/learn/ai-sounding-copy/",
@@ -2360,8 +2360,8 @@
     {
       "path": "/learn/seo-audit/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/learn/site-monitoring/",
@@ -2384,8 +2384,8 @@
     {
       "path": "/learn/what-docket-checks/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/learn/what-docket-got-wrong/",
@@ -2480,26 +2480,26 @@
     {
       "path": "/legal/privacy/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/legal/refunds/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/legal/terms/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/mac-seo-audit-tool/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/pricing/",
@@ -2522,14 +2522,14 @@
     {
       "path": "/tools/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/tools/ai-crawler-checker/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/tools/http-header-checker/",
@@ -2594,14 +2594,14 @@
     {
       "path": "/vs/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/vs/ahrefs-site-audit-alternative/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/vs/contentking-vs-se-ranking/",
@@ -2648,8 +2648,8 @@
     {
       "path": "/vs/screaming-frog-alternative/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/vs/screaming-frog-vs-semrush/",
@@ -2666,14 +2666,14 @@
     {
       "path": "/vs/se-ranking-vs-screaming-frog/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/vs/semrush-site-audit-alternative/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/vs/seomator-alternative/",
@@ -2690,8 +2690,8 @@
     {
       "path": "/vs/sitebulb-alternative/",
       "inlinks": 449,
-      "share_pct": 3.0,
-      "index": 13.64
+      "share_pct": 2.99,
+      "index": 13.59
     },
     {
       "path": "/vs/sitebulb-vs-jetoctopus/",
@@ -2706,5 +2706,5 @@
       "index": 0.18
     }
   ],
-  "measured": "2026-12-10"
+  "measured": "2026-12-14"
 }

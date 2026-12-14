@@ -75,13 +75,17 @@ class LaunchCopyContract(unittest.TestCase):
     def test_installer_note(self):
         note = brand.DOWNLOAD_NAME_NOTE
         marker = 'data-ev-button="download-steps"'
+        steps = '<ol class="steps"'
         self.assertTrue((self.site / "download/index.html").is_file(), "download/index.html")
         for name, raw in self.html_pages():
             download = name == "download/index.html"
             self.assertEqual(raw.count(note), 1 if download else 0, name)
             if download:
+                # Since cx-20261211-2342 the Buy block (data-ev-button="download-steps") sits on the
+                # first screen, above the note; the note must still come before the install steps.
                 self.assertIn(marker, raw, name)
-                self.assertLess(raw.index(note), raw.index(marker), name)
+                self.assertIn(steps, raw, name)
+                self.assertLess(raw.index(note), raw.index(steps), name)
             for block in Page(raw).json_ld:
                 self.assertNotIn(note, json.dumps(block, ensure_ascii=False), name)
 
