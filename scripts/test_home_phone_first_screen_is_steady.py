@@ -86,7 +86,7 @@ async function checkFirstScreen(page, route, src, viewport) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), where);
   if (route === '/pricing/' || route === '/download/') {
     assert.equal(await page.locator('[data-checkout-price="bundle"]').textContent(),
-      '50% off, $53.50 until December 31');
+      'for $53.50 once until December 31');
   }
   if (route === '/' && viewport.width === 375) {
     const send = await page.locator(sendSelector).boundingBox();
@@ -118,20 +118,24 @@ async function checkOtherPages(page) {
   assert.equal(await inlineOffer.textContent(), offer);
 }
 
-async function checkDateChange(page) {
+async function checkDateChange(page, route) {
   await page.clock.install({time: new Date('2027-01-01T04:58:00Z')});
   await page.clock.pauseAt(new Date('2027-01-01T04:59:58Z'));
-  await page.goto(origin + '/');
+  await page.goto(origin + route);
+  const bundle = page.locator('[data-checkout-price="bundle"]');
   const row = page.locator('.checkout-cta').first();
   const price = row.locator(offerSelector);
   assert.equal(await price.textContent(), offer);
   assert.equal(await row.locator('[data-checkout-time]').textContent(),
     'Less than 1 minute left. Ends at midnight Eastern.');
+  if (route !== '/') assert.equal(await bundle.textContent(), 'for $53.50 once until December 31');
   await page.clock.runFor(2500);
+  if (route !== '/') assert.equal(await bundle.textContent(), 'for $71.69 once until January 31');
   assert.equal(await price.textContent(), '33% off, $26.13 until January 31');
   await page.clock.setFixedTime(new Date('2027-02-02T00:00:00Z'));
   await page.reload();
   assert.equal(await price.textContent(), '$39 once.');
+  if (route !== '/') assert.equal(await bundle.textContent(), 'for $79 once');
   assert.ok(!await row.locator('[data-checkout-time]').isVisible());
 }
 
@@ -159,7 +163,9 @@ async function withBrowser(check) {
     });
     if (!checked) return;
   }
-  await withBrowser(async browser => checkDateChange(await localPage(browser, {width: 375, height: 667})));
+  for (const route of Object.keys(routes)) {
+    await withBrowser(async browser => checkDateChange(await localPage(browser, {width: 375, height: 667}), route));
+  }
   console.log('Browser checks passed at 375x667 and 1280x720');
 })().catch(error => {
   console.error(error);
