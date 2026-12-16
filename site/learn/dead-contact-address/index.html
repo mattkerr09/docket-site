@@ -16,7 +16,7 @@
 <meta name="description" content="An address on a domain with no MX record bounces silently. Two surveys: 6.5% of the Tranco top publish one, 20.9% of UK shops do, and 7 of those are dead.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="65d40309711d">
+<meta name="build-id" content="ab75d5d7e588">
 <link rel="canonical" href="https://checkengineseo.com/learn/dead-contact-address/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1319,6 +1319,11 @@ but a working mail server on its address record is legal and fine.</p>
   window.addEventListener(pointer ? "pointerup" : "touchend", move, true);
   window.addEventListener("pointercancel", cancel, true);
   window.addEventListener("touchcancel", cancel, true);
+  window.addEventListener("keydown", function (event) {
+    if (!cancelled || (event.key !== "Enter" && event.key !== " ")) { return; }
+    var link = action(event.target);
+    if (link && !download(link)) { cancelled = false; }
+  }, true);
   function activate(event) {
     var link = action(event.target);
     var buy = link && !download(link);

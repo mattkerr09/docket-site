@@ -16,7 +16,7 @@
 <meta name="description" content="The 6 tracking checks in Check Engine's audit cover analytics, ad pixels, consent timing and UTM hygiene. The common failure you can check in four minutes.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="65d40309711d">
+<meta name="build-id" content="ab75d5d7e588">
 <link rel="canonical" href="https://checkengineseo.com/learn/marketing-tag-audit/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1204,6 +1204,11 @@ guess at the rest.</p>
   window.addEventListener(pointer ? "pointerup" : "touchend", move, true);
   window.addEventListener("pointercancel", cancel, true);
   window.addEventListener("touchcancel", cancel, true);
+  window.addEventListener("keydown", function (event) {
+    if (!cancelled || (event.key !== "Enter" && event.key !== " ")) { return; }
+    var link = action(event.target);
+    if (link && !download(link)) { cancelled = false; }
+  }, true);
   function activate(event) {
     var link = action(event.target);
     var buy = link && !download(link);

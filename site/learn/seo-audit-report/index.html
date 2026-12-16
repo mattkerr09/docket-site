@@ -16,7 +16,7 @@
 <meta name="description" content="Read a real SEO audit report from our own site. See the score, area results, ranked fixes and the checks a capped crawl could not finish.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="65d40309711d">
+<meta name="build-id" content="ab75d5d7e588">
 <link rel="canonical" href="https://checkengineseo.com/learn/seo-audit-report/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1146,6 +1146,11 @@ or <a href="/best/white-label-seo-audit-tools/">compare tools that put your name
   window.addEventListener(pointer ? "pointerup" : "touchend", move, true);
   window.addEventListener("pointercancel", cancel, true);
   window.addEventListener("touchcancel", cancel, true);
+  window.addEventListener("keydown", function (event) {
+    if (!cancelled || (event.key !== "Enter" && event.key !== " ")) { return; }
+    var link = action(event.target);
+    if (link && !download(link)) { cancelled = false; }
+  }, true);
   function activate(event) {
     var link = action(event.target);
     var buy = link && !download(link);

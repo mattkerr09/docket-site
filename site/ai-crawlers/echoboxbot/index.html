@@ -16,7 +16,7 @@
 <meta name="description" content="EchoboxBot in the October 2026 robots.txt survey. Operator, purpose, named and blocked counts, and rules to allow or block it.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="65d40309711d">
+<meta name="build-id" content="ab75d5d7e588">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://checkengineseo.com/ai-crawlers/echoboxbot/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -1119,6 +1119,11 @@ Allow: /</code></pre><p>It's the 79th most-named crawler of the 171 we counted i
   window.addEventListener(pointer ? "pointerup" : "touchend", move, true);
   window.addEventListener("pointercancel", cancel, true);
   window.addEventListener("touchcancel", cancel, true);
+  window.addEventListener("keydown", function (event) {
+    if (!cancelled || (event.key !== "Enter" && event.key !== " ")) { return; }
+    var link = action(event.target);
+    if (link && !download(link)) { cancelled = false; }
+  }, true);
   function activate(event) {
     var link = action(event.target);
     var buy = link && !download(link);
