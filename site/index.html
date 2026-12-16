@@ -16,7 +16,7 @@
 <meta name="description" content="50% off, $19.50 until December 31 · SEO audits for Mac and Windows. Try it free. Pro gives you a list of fixes in order.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="8c824927712e">
+<meta name="build-id" content="e59cf8e327a9">
 <link rel="canonical" href="https://checkengineseo.com/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -971,7 +971,6 @@ nav{background:rgba(7,12,13,.72);
   .price-card .phone-download p{margin:0 0 .6rem;font-size:var(--t-base)}
   .price-card .phone-download [data-phone-copy]{display:none}
   .price-card .phone-download .btn{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}
-  #product-hunt-welcome>.hero-cta [data-ev="Download"],
   .hero-sec [data-ev-button="home-try-free"],
   .hero-sec [data-ev-button="home-hero-win"],
   .hero-sec .phone-link,.hero-sec .mac-alt{display:none}
@@ -1054,22 +1053,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <a class="nav-brand" href="/" aria-label="Check Engine SEO"><svg viewBox="0 0 1024 1024" width="23" height="23" aria-hidden="true"><path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 C310 838 158 706 158 522 L158 242 Z" fill="var(--brand)"/><g fill="none" stroke="var(--bg)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"><path d="M348 636 L676 396"/><path d="M540 388 L688 388 L688 536"/></g></svg><span>Check Engine<i>SEO</i></span></a>
 <div class="nav-links">
 <a href="/tools/" data-ev="Free check" data-ev-button="nav">Free tools</a>
-<a href="/index/">The Index</a>
 <a href="/learn/">Learn</a>
 <a href="/vs/">Compare</a>
-<a href="/best/">Best</a>
-<a href="/how-to/">Fix it</a>
 <a href="/for/">For you</a>
 <a href="/about/">About</a>
 </div>
 <details class="nav-more"><summary aria-label="Menu"><span aria-hidden="true">&#9776;</span></summary>
 <div class="nav-more-links">
 <a href="/tools/" data-ev="Free check" data-ev-button="nav">Free tools</a>
-<a href="/index/">The Index</a>
 <a href="/learn/">Learn</a>
 <a href="/vs/">Compare</a>
-<a href="/best/">Best</a>
-<a href="/how-to/">Fix it</a>
 <a href="/for/">For you</a>
 <a href="/about/">About</a>
 </div></details>
@@ -1078,26 +1071,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <main id="main">
 <article>
 
-<style>
-.product-hunt-strip[hidden]{display:none}
-.product-hunt-strip{background:var(--surface);color:var(--text);padding:1rem;max-width:100%;box-sizing:border-box}
-.product-hunt-strip p{margin:0 0 .5rem;white-space:normal;overflow-wrap:anywhere}
-.product-hunt-strip .hero-cta{display:flex;flex-wrap:wrap;max-width:100%;gap:.5rem}
-.product-hunt-strip a{max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
-</style>
-<aside id="product-hunt-welcome" class="product-hunt-strip" hidden>
-<p>Hello, Product Hunt: the 202-check audit, ranked into a fix plan, is free to download for Mac and Windows.</p>
-<div class="hero-cta"><a rel="nofollow" class="btn-ghost" href="/dl/?src=home-producthunt-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.170/Check-Engine-SEO-1.3.170-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-producthunt-mac">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn" href="/dl/?src=home-producthunt-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.170/Check-Engine-SEO-1.3.170-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-producthunt-win">Download for Windows</a></div>
-<div class="phone-download">
-<p>Check Engine runs on a Mac or a Windows PC. Send yourself the link and open it there.</p>
-<div class="hero-cta">
-<a class="btn" href="/download/" data-ev="Send Mac Link" data-ev-button="phone-card" data-phone-send>Send myself the link</a>
-<button class="btn-ghost" type="button" data-phone-copy aria-live="polite">Copy the link</button>
-</div>
-<noscript><p>https://checkengineseo.com/download/</p></noscript>
-</div>
-</aside>
-<script id="product-hunt-reveal">if((new URLSearchParams(location.search).get('ref')||'').toLowerCase()==='producthunt'){document.getElementById('product-hunt-welcome').hidden=false;}</script>
 <!-- ================= HERO ================= -->
 <style>
 .hero-pills .pill{padding-inline:.35rem}
@@ -1111,6 +1084,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   }
   html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{color:var(--text);transform:none}
 }
+/* The first sentence is longer than the old label, so on a phone it wraps instead of running off the screen. */
+@media(max-width:480px){.hero-main .eyebrow{display:flex;white-space:normal;line-height:1.4;font-size:.68rem}}
+.hero-jobs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.hero-jobs a{padding:.45rem .9rem}
+.buy-after{margin:.5rem 0 0;font-size:var(--t-base);color:var(--text-mid)}
+@media(max-width:700px){.hero-sec .price-card>.buy-after{order:2}}
 .next-step{margin:1.2rem 0 0}
 .next-step>a{min-height:48px;max-width:100%;align-content:center;overflow-wrap:anywhere}
 .hero-cta.next-step .buy-btn{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}
@@ -1133,10 +1112,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </style>
 <section class="hero-sec"><div class="wrap-wide hero-grid">
 <div class="hero-main">
-  <span class="eyebrow">202 checks · paid once · no subscription</span>
+  <span class="eyebrow">SEO audit app for Mac and Windows: 202 checks, free to try, pay once</span>
   <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
-  <p class="hero-sub">Check Engine SEO names every problem and puts the fixes in order. Runs on Mac and Windows. Free to try.</p>
-  <div class="buy-block price-card"><h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2><div class="checkout-cta"><div class="checkout-price"><strong data-checkout-price="checkengine">50% off, $19.50 until December 31</strong><small data-checkout-time>Ends at midnight Eastern.</small></div><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-hero" data-ev="Buy" data-ev-price="19.5" data-ev-button="home-hero">Buy Check Engine<span data-confirm></span></a></div><div class="phone-download">
+  <p class="hero-sub">Check Engine SEO names every problem and puts the fixes in order.</p>
+  <p class="hero-jobs" aria-label="What are you auditing?"><a class="btn-ghost" href="#ai-check" data-ev="Job" data-ev-button="hero-own-site">My own site</a><a class="btn-ghost" href="#client-reports" data-ev="Job" data-ev-button="hero-client-site">A client's site</a></p>
+  <div class="buy-block price-card"><h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2><div class="checkout-cta"><div class="checkout-price"><strong data-checkout-price="checkengine">50% off, $19.50 until December 31</strong><small data-checkout-time>Ends at midnight Eastern.</small></div><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-hero" data-ev="Buy" data-ev-price="19.5" data-ev-button="home-hero">Buy Check Engine<span data-confirm></span></a></div><p class="buy-after">After you pay, your key arrives by email in about a minute. <strong>30 days, no conditions, no questions asked</strong>: <a href="/legal/refunds/">refund policy</a>.</p><div class="phone-download">
 <p>Check Engine runs on a Mac or a Windows PC. Send yourself the link and open it there.</p>
 <div class="hero-cta">
 <a class="btn" href="/download/" data-ev="Send Mac Link" data-ev-button="phone-card" data-phone-send>Send myself the link</a>
@@ -1152,7 +1132,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <figcaption>The free audit of our own company site, in the app. <strong>88/100, 19 problems, every one named, the worst in full.</strong></figcaption>
 </figure>
 <div class="hero-notes">
-  <div class="price-facts"><p class="hero-free-line"><strong>Free, with no account, no key and no time limit.</strong> You get your score and every problem by name, worst first, each with how serious it is and the area it's in. The worst one comes in full with its fix and markup. Buying opens the fix for every other problem, in the order to fix them, with the markup to paste and the PDF report.</p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p></div>
+  <div class="price-facts"><p class="hero-free-line"><strong>Free, with no account, no key and no time limit.</strong> You get your score and every problem by name, worst first, each with how serious it is and the area it's in. The worst one comes in full with its fix and markup. Buying opens the fix for every other problem, in the order to fix them, with the markup to paste and the PDF report.</p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p><p class="hero-note owner-note">Already own one of our apps? 25% off your second: its thank-you page shows your code, good for 60 days. During a sale you pay whichever price is lower.</p></div>
   <p class="hero-maker">I'm Matthew Kerr, and I build Check Engine in Grand Rapids. Our screen recording shows it auditing this site in 210 seconds.</p>
   
   <!-- The sample report is linked beside the download note. -->
@@ -1683,7 +1663,7 @@ The script and the site list ship with the dataset. Re-run it and check.</p>
 </div></section>
 
 <!-- ================= FEATURES ================= -->
-<section class="sec"><div class="wrap-wide">
+<section class="sec" id="client-reports"><div class="wrap-wide">
 <div class="sec-head"><h2>What you actually get.</h2></div>
 <div class="grid-3">
   <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13M3 12h9M3 18h5"/><path d="M17 14l3 3 4-5"/></svg></div>
@@ -1878,7 +1858,9 @@ support inbox and the issue tracker myself. <a href="/about/">About me, and what
 <div><h2 class="foot-h">Learn</h2>
 <a href="/learn/ai-search-visibility/">AI search visibility</a>
 <a href="/learn/seo-audit/">What an SEO audit is</a>
-<a href="/learn/">All guides</a></div>
+<a href="/learn/">All guides</a>
+<a href="/best/">Best-of lists</a>
+<a href="/how-to/">How-to fixes</a></div>
 <div><h2 class="foot-h">Contact</h2>
 <a href="/about/">About Check Engine</a>
 <a href="/contact/">Get in touch</a>
