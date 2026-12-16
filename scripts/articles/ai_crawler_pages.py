@@ -1316,12 +1316,17 @@ def _operator_rules(token: str, source: dict, copy: dict) -> str:
     heading = "How to block or allow it" if robots_token else "Example robots.txt groups"
     block = "Block the whole site" if robots_token else "Example whole-site block"
     allow = "Allow access" if robots_token else "Example allow rule"
+    choice = blocked = allowed = ""
+    if token == "KeenableBot":
+        choice = _keenable_choice(_read_date(source["read"]))
+        blocked = "<p>Keenable says this stops it indexing your site and removes the site from answers based on that index.</p>"
+        allowed = "<p>This lets KeenableBot crawl any path. Permission alone does not guarantee a page will appear in an answer.</p>"
     return f'''<section id="rules"><h2>{heading}</h2>
-{_paragraph(framing)}
+{_paragraph(framing)}{choice}
 <h3>{block}</h3><pre><code>User-agent: {name}
-Disallow: /</code></pre>
+Disallow: /</code></pre>{blocked}
 <h3>{allow}</h3><pre><code>User-agent: {name}
-Allow: /</code></pre></section>'''
+Allow: /</code></pre>{allowed}</section>'''
 
 
 def _operator_related(source: dict, rows: list[dict]) -> str:
@@ -1337,6 +1342,35 @@ def _operator_related(source: dict, rows: list[dict]) -> str:
             name = f'<a href="{_url(sibling)}">{name}</a>'
         items.append(f'<li><strong>{name}</strong>. {escape(item["says"])}</li>')
     return '<section id="related"><h2>Other names on the source page</h2><ul>' + "".join(items) + '</ul></section>'
+
+
+def _exa_example(read: str) -> str:
+    return f'''<section>
+<h2>How to tell a real ExaSearchBot request from a copy of the name</h2>
+<p>Exa's crawler page, read on {read}, says every request carries three signature headers.
+These log lines show only which fields were recorded.</p>
+<p><strong>Made-up example input with signature headers</strong></p>
+<pre><code>GET /guide/ | User-Agent: ExaSearchBot | Headers present: Signature, Signature-Input, Signature-Agent</code></pre>
+<p>This line tells you the headers were present. To confirm the sender, verify the original
+request's HTTP Message Signature with a public key from
+<a href="https://crawler.exa.ai/.well-known/http-message-signatures-directory">Exa's key directory</a>.
+A valid signature confirms that Exa signed the request. The header names alone cannot do that.</p>
+<p><strong>Made-up example input with the name alone</strong></p>
+<pre><code>GET /guide/ | User-Agent: ExaSearchBot</code></pre>
+<p>Anyone can copy the name. If your log omits request headers, even a signed request could look
+like this. Leave the sender unverified until you can check the original request.</p>
+<p>To see which crawlers your own robots.txt allows, use the
+<a href="/tools/ai-crawler-checker/">AI crawler checker</a>.</p>
+</section>'''
+
+
+def _keenable_choice(read: str) -> str:
+    return f'''<h3>Which robots.txt group should I use?</h3>
+<p>Choose one of the two groups below. Keenable's crawler page, read on {read},
+says the change takes effect when it next fetches robots.txt.</p>
+<p>KeenableBot collects public pages for the search index. Keenable-User identifies requests
+made on behalf of a person or an agent acting for one. Keenable says Keenable-User does not crawl the web
+automatically. The page we read on {read} does not state how Keenable-User treats robots.txt.</p>'''
 
 
 def _operator_body(row: dict, source: dict, pointer: str = "") -> tuple[str, list[tuple[str, str]]]:
@@ -1355,7 +1389,10 @@ def _operator_body(row: dict, source: dict, pointer: str = "") -> tuple[str, lis
         body = (lead + reference + _measurement(row) + _change(row) + rules
                 + f'<p>{_survey_rank(row)}</p>' + METHOD_LINK)
         return body, _faq(row)
-    body = lead + _server_logs(token, source, copy) + reference + _operator_counts(row) + rules
+    logs = _server_logs(token, source, copy)
+    if token == "ExaSearchBot":
+        logs += _exa_example(read)
+    body = lead + logs + reference + _operator_counts(row) + rules
     return body, copy["faq"] if copy else CLI_FAQ
 
 
@@ -1454,6 +1491,8 @@ def _page(row: dict, rows: list[dict]) -> Path:
         faq = _faq(row)
     names = _name_section(row, rows)
     modified = "2026-12-09" if names else ("2026-12-03" if source else ("2026-11-21" if pointer else None))
+    if token in {"ExaSearchBot", "KeenableBot"}:
+        modified = "2026-12-16"
     return render(cat="ai-crawlers", slug=row["slug"],
                   title=escape(_title(row["token"])),
                   h1=token, desc=f'{row["token"]} in the {month} robots.txt survey. Operator, purpose, named and blocked counts, and rules to allow or block it.',

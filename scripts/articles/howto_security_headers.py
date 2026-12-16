@@ -79,6 +79,7 @@ payments the calculation would be different and we would be on something else.</
 
 <p>The http redirect is a separate matter and it is a hosting setting rather than a header,
 so it is fixable. It is on the list.</p>
+<p>Before you enable HSTS, <a href="/how-to/redirect-http-to-https/">check that an HTTP request keeps its path on HTTPS</a>.</p>
 
 <h2>Where to actually set them</h2>
 

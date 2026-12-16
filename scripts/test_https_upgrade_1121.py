@@ -19,7 +19,7 @@ from test_thank_you_review_ask import environment, protected_state, run, scratch
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = 'how-to/redirect-http-to-https/index.html'
 QUESTION = "Do I lose rankings when I change to HTTPS?"
-MODIFIED = '2026-11-21'
+MODIFIED = '2026-12-16'
 KEPT_H2 = [
     'First, confirm it rather than assume it',
     'The fix, by where the site is hosted',
@@ -44,6 +44,7 @@ KEPT_HREFS = {
     '/assets/docket-sample-report.pdf',
     '/how-to/',
     '/how-to/fix-missing-security-headers/',
+    '/tools/redirect-checker/',
     '/buy/?src=how-to-redirect-http-to-https',
 }
 KEPT_FAQ = [
@@ -133,7 +134,7 @@ def check_page(raw):
     assert article['datePublished'] == '2026-08-10', 'published date changed'
     assert article['dateModified'] == MODIFIED, 'schema modified date'
     assert f'Updated <time datetime="{MODIFIED}">' in raw, 'visible modified date'
-    assert not re.search(r'\b(?:Codex|gate|job|Article Studio)\b', prose(raw)), 'internal copy'
+    assert not re.search(r'\b(?:(?i:codex)|gate|job|Article Studio)\b', prose(raw)), 'internal copy'
     return answer
 
 

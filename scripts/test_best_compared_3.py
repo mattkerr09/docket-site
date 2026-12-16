@@ -63,7 +63,7 @@ def check_page(name, raw):
                              .replace('the top problem in full', 'the first problem in full')), 'ranking word in article'
     assert not BANNED.search(actual), 'ranking word in title'
     assert not re.search(r'[\u2013\u2014]', Visible(without_price_helpers(body)).text()), 'plain punctuation required'
-    assert not re.search(r'\b\d{4}-\d{2}-\d{2}\b|\b(?:Codex|manifest|Article Studio)\b|\b\S+\.(?:json|py)\b', text), 'internal copy'
+    assert not re.search(r'\b\d{4}-\d{2}-\d{2}\b|\b(?:(?i:codex)|manifest|Article Studio)\b|\b\S+\.(?:json|py)\b', text), 'internal copy'
     answers = list(ANSWER.finditer(raw))
     assert len(answers) == 1, 'expected one answer'
     answer = answers[0]
@@ -124,7 +124,13 @@ def check_page(name, raw):
         assert '9 November 2026' in text and f"{FREE_RUN['pages']} pages" in text and f"{FREE_RUN['problems']} problems" in text
         assert not MONEY.search(sections['JetOctopus'])
     if 'white-label' in name:
-        assert '11 November 2026' in text and f"{SAMPLE_RUN['pages']} pages" in text and f"{SAMPLE_RUN['issues']} issues" in text
+        from render import _human_date
+        assert not lead.find('p'), 'answer must be the first paragraph after the byline'
+        assert first.startswith('We found no ongoing free plan') and 'branded audit report' in first
+        assert f'href="{SAMPLE_RUN["branded_image"]["src"]}"' in body
+        assert f'This report is dated {_human_date(SAMPLE_RUN["report_date"])}.' in text
+        assert f'It was recorded on {_human_date(SAMPLE_RUN["recorded"])}.' in text
+        assert f"{SAMPLE_RUN['pages']} pages" in text and f"{SAMPLE_RUN['issues']} issues" in text
         assert 'after launch' in text and 'planned feature' in text
         assert 'logo upload not confirmed' in text
     faq = schemas(raw, 'FAQPage')

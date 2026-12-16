@@ -24,7 +24,7 @@ PAGE = 'how-to/backlink-audit/index.html'
 URL = '/how-to/backlink-audit/'
 READ = '20 November 2026'
 OLDER_READ = '19 October 2026'
-FACTS = Path('/Users/matthewkerr/ops/research/articles/data-2026-11-20/backlink-audit-upgrade/FACTS.md')
+FACTS = Path.home() / 'ops/research/articles/data-2026-11-20/backlink-audit-upgrade/FACTS.md'
 LINKS = 'https://support.google.com/webmasters/answer/9049606?hl=en'
 DISAVOW = 'https://support.google.com/webmasters/answer/2648487?hl=en'
 SPAM = 'https://developers.google.com/search/docs/essentials/spam-policies'
@@ -53,8 +53,8 @@ def check_page(raw):
     assert f'<link rel="canonical" href="https://checkengineseo.com{URL}">' in raw, 'URL changed'
     assert 'By Matthew Kerr' in text, 'byline changed'
     assert 'Published <time datetime="2026-09-14">14 September 2026</time>' in raw, 'published date changed'
-    assert f'Updated <time datetime="2026-11-20">{READ}</time>' in raw, 'updated date missing'
-    assert schemas(raw, 'Article')[0]['dateModified'] == '2026-11-20', 'schema date missing'
+    assert 'Updated <time datetime="2026-12-16">16 December 2026</time>' in raw, 'updated date missing'
+    assert schemas(raw, 'Article')[0]['dateModified'] == '2026-12-16', 'schema date missing'
     assert all(phrase in answer for phrase in ('list who links', 'do not recognize',
                'leave most of them alone', 'manual action', READ)), 'direct answer incomplete'
     headings = list(re.finditer(r'<h2>(.*?)</h2>', body, re.S))
@@ -74,6 +74,12 @@ def check_page(raw):
     )):
         assert all(phrase in Visible(item).text() for phrase in phrases), 'step instruction missing'
     assert f'href="{DISAVOW}"' in items[5], 'decision source missing'
+    worksheet = section(raw, 'Backlink review worksheet')
+    fields = 'Source URL,Source domain,Anchor text,Link type,Relevance,Decision,Reason,Follow-up date'
+    assert re.findall(r'<th scope="col">(.*?)</th>', worksheet) == fields.split(',')
+    assert f'<pre><code>{fields}</code></pre>' in worksheet
+    assert re.findall(r'<td>(.*?)</td>', worksheet) == [''] * 8
+    assert 'first five rows' in worksheet and 'Empty template' in worksheet
     table = section(raw, 'Where to get the list of links')
     assert '<table>' in table and table.count('<tr>') >= 4, 'source table missing'
     for heading in ('What it shows', 'Page-level or domain-level', 'Cost basis as stated', 'Limit'):
@@ -120,7 +126,7 @@ def check_page(raw):
     editorial = Visible(without_price_helpers(body)).text()
     assert not re.search(r'Black Friday|November price|\d+% off|[$£€]\d', editorial, re.I), 'sale copy outside helpers'
     assert not re.search(r'[\u2013\u2014]|\([^)]*\)', editorial), 'dash or parenthesis in copy'
-    assert not re.search(r'\b(?:Codex|gate|job|manifest|Article Studio)\b', editorial), 'internal copy'
+    assert not re.search(r'\b(?:(?i:codex)|gate|job|manifest|Article Studio)\b', editorial), 'internal copy'
     assert not re.search(r'\b\d{4}-\d{2}-\d{2}\b|\b\d{2}:\d{2}|\bUTC\b', text), 'machine date or time'
     assert not re.search(r'Check Engine(?: SEO)?\s+\d', editorial), 'product number typed'
     faqs = schemas(raw, 'FAQPage')
@@ -151,7 +157,7 @@ def main():
     tree = ast.parse((ROOT / GENERATOR).read_text())
     evidence = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
                     and any(isinstance(t, ast.Name) and t.id == 'EVIDENCE' for t in n.targets))
-    assert evidence == {'read': READ, 'modified': '2026-11-20', 'published': '2026-09-14',
+    assert evidence == {'read': READ, 'modified': '2026-12-16', 'published': '2026-09-14',
                         'ahrefs_read': OLDER_READ, 'table_rows': 1000, 'own_sites': 'four', 'own_found': 'None'}
     body = next(n.value for n in ast.walk(tree) if isinstance(n, ast.Assign)
                 and any(isinstance(t, ast.Name) and t.id == 'body' for t in n.targets))

@@ -53,7 +53,20 @@ class AhrefsComparisonTests(unittest.TestCase):
     def test_one_decision_table_and_free_version_proof(self):
         page = self.page()
         body = page['body']
-        self.assertEqual(body.count('<table'), 1)
+        self.assertEqual(body.count('<table'), 2)
+        self.assertEqual(body.count('<caption>Ahrefs monthly prices and Site Audit limits</caption>'), 1)
+        sheet = body.split('<h2>Repeat-crawl worksheet</h2>')[1].split('<h2>')[0]
+        self.assertIn(A.READ, sheet)
+        self.assertIn(render._human_date(C._AH['read']), sheet)
+        rows = re.findall(r'<tr><th scope="row">.*?</th>(.*?)</tr>', sheet)
+        self.assertEqual(len(rows), 4)
+        totals = []
+        for row in rows:
+            pages, sites, runs, total = [int(n.replace(',', '')) for n in re.findall(r'<td>([\d,]+)</td>', row)]
+            self.assertEqual(pages * sites * runs, total)
+            totals.append(total)
+        self.assertEqual(totals[2], A.PLANS_READ[0][2])
+        self.assertGreater(totals[3], A.PLANS_READ[0][2])
         self.assertLess(body.index('What spends an Ahrefs Site Audit crawl credit?'), body.index('Read both paid crawl limits</h2>'))
         allowance = C._AH['credit_rules']['free_credits_per_verified_project_per_month']
         self.assertIn(f'{allowance:,} crawl credits per verified project per month', page['faq'][0][1])

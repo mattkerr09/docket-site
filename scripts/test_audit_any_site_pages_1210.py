@@ -99,7 +99,26 @@ def main():
         link = re.compile(r'href="' + re.escape(route) + r'["#?]')
         inbound[route] = sum(bool(link.search(page.read_text(encoding='utf-8')))
                              for page in SITE.rglob('index.html'))
-    assert inbound == {COMPARISON: 6, AGENCIES: 6}, inbound
+    assert inbound == {COMPARISON: 8, AGENCIES: 6}, inbound
+
+    # Count links in article paragraphs separately from shared footer links.
+    ahrefs = '/vs/ahrefs-site-audit-alternative/'
+    seoptimer = '/vs/seoptimer-alternative/'
+    crawler_guides = ('/learn/ai-crawlers-and-sitemaps/', '/tools/ai-crawler-checker/')
+    referrals = {
+        COMPARISON: (ahrefs, seoptimer),
+        ahrefs: ('/best/screaming-frog-alternatives/', seoptimer),
+        '/how-to/backlink-audit/': (ahrefs, '/learn/internal-link-equity/'),
+        '/how-to/redirect-http-to-https/': ('/how-to/fix-meta-refresh-redirects/', '/how-to/fix-missing-security-headers/'),
+        '/ai-crawlers/exasearchbot/': crawler_guides,
+        '/ai-crawlers/keenablebot/': crawler_guides,
+    }
+    for target, sources in referrals.items():
+        assert len(set(sources)) == 2
+        for source in sources:
+            body = article_html(read(source)).partition('<footer')[0]
+            paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', body, re.S)
+            assert any(link['href'] == target for p in paragraphs for link in anchors(p)), (source, target)
     print('Website audit pages passed. Inbound links:', inbound)
 
 

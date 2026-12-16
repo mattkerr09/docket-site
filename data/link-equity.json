@@ -1,7 +1,7 @@
 {
   "site": "checkengineseo.com",
   "pages": 450,
-  "edges": 14996,
+  "edges": 15007,
   "average_share_pct": 0.22,
   "below_half": 413,
   "nodes": [
@@ -379,9 +379,9 @@
     },
     {
       "path": "/ai-crawlers/exasearchbot/",
-      "inlinks": 3,
-      "share_pct": 0.02,
-      "index": 0.09
+      "inlinks": 5,
+      "share_pct": 0.03,
+      "index": 0.14
     },
     {
       "path": "/ai-crawlers/facebookbot/",
@@ -637,9 +637,9 @@
     },
     {
       "path": "/ai-crawlers/keenablebot/",
-      "inlinks": 3,
-      "share_pct": 0.02,
-      "index": 0.09
+      "inlinks": 5,
+      "share_pct": 0.03,
+      "index": 0.14
     },
     {
       "path": "/ai-crawlers/kimi-agent/",
@@ -1135,9 +1135,9 @@
     },
     {
       "path": "/best/white-label-seo-audit-tools/",
-      "inlinks": 6,
-      "share_pct": 0.04,
-      "index": 0.18
+      "inlinks": 8,
+      "share_pct": 0.05,
+      "index": 0.23
     },
     {
       "path": "/bot/",
@@ -1765,9 +1765,9 @@
     },
     {
       "path": "/how-to/backlink-audit/",
-      "inlinks": 1,
-      "share_pct": 0.01,
-      "index": 0.05
+      "inlinks": 3,
+      "share_pct": 0.02,
+      "index": 0.09
     },
     {
       "path": "/how-to/check-a-page-for-noindex/",
@@ -2047,9 +2047,9 @@
     },
     {
       "path": "/how-to/redirect-http-to-https/",
-      "inlinks": 10,
-      "share_pct": 0.07,
-      "index": 0.32
+      "inlinks": 12,
+      "share_pct": 0.08,
+      "index": 0.36
     },
     {
       "path": "/how-to/reduce-server-response-time/",
@@ -2557,9 +2557,9 @@
     },
     {
       "path": "/tools/redirect-checker/",
-      "inlinks": 2,
-      "share_pct": 0.01,
-      "index": 0.05
+      "inlinks": 3,
+      "share_pct": 0.02,
+      "index": 0.09
     },
     {
       "path": "/tools/robots-txt-tester/",
@@ -2706,5 +2706,5 @@
       "index": 0.18
     }
   ],
-  "measured": "2026-12-14"
+  "measured": "2026-12-16"
 }

@@ -108,6 +108,7 @@ def sitemaps_ai_crawlers() -> Path:
 to imply that we did.</strong> Our survey read robots.txt files. It can tell you what those files
 <em>express</em>. It cannot tell you what GPTBot or ClaudeBot requested next, because answering that
 needs your server logs, not somebody else's robots.txt.</p>
+<p>If a sitemap request names ExaSearchBot, <a href="/ai-crawlers/exasearchbot/">check the signature behind the name</a>.</p>
 <p><strong>What the standard does settle is the part most people get wrong.</strong> A
 <code>Sitemap:</code> line is a non-group record. It sits outside the <code>User-agent</code>
 grouping altogether, so there is no per-crawler sitemap and no way to offer one to a search engine
@@ -205,6 +206,7 @@ distinguish a compliant crawler from an absent one.</p>
 <p>The decision worth making is whether a given crawler may fetch your pages. That decision lives
 entirely in the <code>User-agent</code> and <code>Disallow</code> lines, and it is the only part of
 the file that is per-crawler. The sitemap travels with the file, not with the group.</p>
+<p>For a concrete example, <a href="/ai-crawlers/keenablebot/">compare the allow and block groups for KeenableBot</a>.</p>
 
 <ul>
 <li><strong>If you want a crawler out, the <code>Disallow</code> does the work.</strong> Write the

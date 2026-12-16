@@ -5,10 +5,10 @@ import json
 from pathlib import Path
 
 import facts as F
-from best_compared_layout import checked, disclosure, method, sections, table
-from best_compared_sources import READ, WHITE_LABEL
+from best_compared_layout import checked, method, sections, table
+from best_compared_sources import OWNERSHIP, READ, WHITE_LABEL
 from comparisons import source_link
-from render import DATA, REFUND_DAYS, buy_block, checkout_url, render, speed_words
+from render import DATA, REFUND_DAYS, _human_date, buy_block, checkout_url, render, speed_words
 
 _RUN = json.loads((DATA / 'sample-run.json').read_text())
 
@@ -20,10 +20,14 @@ def white_label_tools() -> Path:
     offer = offer.replace(checkout_url('wl-tools-page'), checkout_url('best-white-label')).replace(
         'data-ev-button="wl-tools-page">Buy Docket', 'data-ev-button="best-white-label">Buy Docket')
     body = f'''
-{disclosure(read=READ)}
-<p id="measured-answer">White-label SEO audit tools differ in what carries your name: a PDF, an online report or a client portal.
+<aside class="ownership">{OWNERSHIP}</aside>
+<p id="measured-answer">We found no ongoing free plan among these tools that includes a branded audit report you can send to clients.
+White-label SEO audit tools differ in what carries your name: a PDF, an online report or a client portal.
 {source_link('SEO PowerSuite Enterprise', 'https://www.link-assistant.com/pricing.html')} lists white-label reports at $599.00 a year for the suite.
 Check which plan includes branding, and the report format you will send, before buying.</p>
+<p>In the plans we read on {READ}, SEOPress lets you change the free plugin's branding with code,
+while Netpeak's free crawl covers 500 URLs and its branded PDF requires Pro.</p>
+<p>Open the <a href="{br['src']}">branded Check Engine sample report cover</a> to see where your agency name and logo appear above the audit results.</p>
 {checked('SEO PowerSuite', ('Enterprise plan', 'https://www.link-assistant.com/pricing.html'))}
 {method('the stated white-label feature and the plan that includes it', 'SEOPress offers white label with code in its free plugin. Free audit tiers and trials are shown separately from paid branding.', read=READ)}
 <h2>Report branding and plan limits</h2>
@@ -45,7 +49,8 @@ It has no client portal, custom report domain, editable report templates or rank
 <figure class="shot"><img src="{br['src']}" width="{br['width']}" height="{br['height']}" loading="lazy" decoding="async"
 alt="A real audit report with a placeholder logo and the name {escape(br['name'])}.">
 <figcaption>A real Check Engine report on our own site, with Report branding set to a placeholder.</figcaption></figure>
-<p>This report was recorded on 11 November 2026. It covers {_RUN['pages']} pages, took {speed_words(_RUN['seconds'])} and lists {_RUN['issues']} issues.
+<p>This report is dated {_human_date(_RUN["report_date"])}. It was recorded on {_human_date(_RUN["recorded"])}.
+It covers {_RUN['pages']} pages, took {speed_words(_RUN['seconds'])} and lists {_RUN['issues']} issues.
 It is our own recorded result, not a test of the other tools. Nothing here measures whose report is more useful.</p>
 <p>Scheduled re-audits run only while the app is open and the computer is awake.
 If clients need a login or an always-available report address, include that requirement in your search.</p>
@@ -65,7 +70,7 @@ For our report setup, see <a href="/for/agencies/">Check Engine for agencies</a>
                   title='White-label SEO audit tools compared', h1='White-label SEO audit tools compared',
                   desc=f'Compare white-label report formats, required plans and year costs. Vendor sources read on {READ}, with planned features labelled.',
                   crumb='<a href="/best/">SEO tools compared</a> / White-label SEO audit tools',
-                  body=body, modified='2026-11-30',
+                  body=body, modified='2026-12-16',
                   faq=[
                       ('What should a white-label report sample show before I pay?',
                        'Ask for a sample from the plan you would buy. Check your logo, the vendor marks, the file format and any client login or report address you need.'),

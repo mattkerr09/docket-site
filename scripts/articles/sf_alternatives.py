@@ -48,6 +48,7 @@ Scheduled re-audits run only while the app is open and the computer is awake.</p
 <p>Crawl the same known pages with the same start address. Keep settings with each result.
 Check whether the report explains a real fault you can reproduce, then repeat the crawl after fixing it.
 This page compares stated facts, so it does not award points for speed, accuracy or the number of findings.</p>
+<p>For repeat audits across several sites, <a href="/vs/ahrefs-site-audit-alternative/">estimate monthly credits with the Ahrefs crawl worksheet</a>.</p>
 <p>For a smaller task, see <a href="/best/free-seo-audit-tools/">free audit tools and limits</a>.
 For report branding, read <a href="/best/white-label-seo-audit-tools/">white-label tools compared</a>.
 For crawlers that run on Windows, read <a href="/best/seo-crawler-for-windows/">best desktop SEO crawler for Windows, compared</a>.

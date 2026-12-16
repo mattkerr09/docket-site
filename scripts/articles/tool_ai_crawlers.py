@@ -181,6 +181,7 @@ enforcement.</li>
 </ul>
 <p>It checks the path you type, or your homepage if you type none. Rules for other sections of your
 site can differ.</p>
+<p>To identify a visitor in your logs, see <a href="/ai-crawlers/exasearchbot/">what an ExaSearchBot header can prove</a>.</p>
 
 <h2>How it reads the file</h2>
 <p>The rules follow RFC 9309, the robots.txt standard, and match the parser inside Docket, so the
@@ -188,6 +189,7 @@ two give the same answer for the same file. A crawler obeys every group that nam
 does, it obeys the <code>*</code> groups. The longest matching rule wins, and <code>Allow</code>
 wins a tie. If your server answers robots.txt with a server error, crawlers stay out entirely; if
 it answers "not found", they may crawl everything.</p>
+<p>Before writing a named group, <a href="/ai-crawlers/keenablebot/">check the difference between KeenableBot and Keenable-User</a>.</p>
 <p>The checker fetches only your robots.txt, names itself in the request, keeps a copy for a few
 minutes so repeated checks do not hit your server, and stores nothing about you or your site.</p>
 

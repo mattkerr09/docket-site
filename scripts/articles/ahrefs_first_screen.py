@@ -52,6 +52,18 @@ def build() -> Path:
                    f'<td>{credits:,}</td><td>{pages:,}</td></tr>'
                    for name, monthly, credits, pages in PLANS_READ)
     lite_price, lite_credits, lite_pages = PLANS_READ[0][1:]
+    small_site_runs = 4
+    scenarios = (
+        ("One small site", pages, 1, small_site_runs),
+        ("Two small sites", pages, 2, small_site_runs),
+        ("Two sites at the Lite page cap", lite_pages, 2, 2),
+        ("One extra crawl per site", lite_pages, 2, 3),
+    )
+    worksheet = "".join(
+        f'<tr><th scope="row">{label}</th><td>{size:,}</td><td>{sites}</td>'
+        f'<td>{crawls}</td><td>{size * sites * crawls:,}</td></tr>'
+        for label, size, sites, crawls in scenarios
+    )
     (lite_seats, lite_seat_price), (standard_seats, standard_seat_price), (advanced_seats, advanced_seat_price) = EXTRA_SEATS
     body = f"""
 <p id="measured-answer">Ahrefs Site Audit is the crawler: its {source_link("Site Audit page", AUDIT)} lists {ISSUES}+ SEO and AEO issues.
@@ -76,6 +88,21 @@ for your own site.</p>
 <p>That count {fit} the free monthly allowance for a verified project.
 For a larger crawl, see the table under <strong>Read both paid crawl limits</strong> below.
 Compare the monthly credits and the page cap for one project.</p>
+
+<h2>Repeat-crawl worksheet</h2>
+<p>Multiply pages per site by sites by crawls per site per month. Assume one project per site
+and the same pages on every run. Count only internal HTML pages returning 200, at one credit each
+under the Ahrefs rules we read on {read}. These are planning examples. Only the first two rows
+use the page count from our {audit_date} crawl.</p>
+<div class="wrap-tbl"><table class="cmp">
+<caption>Monthly crawl credits using the Ahrefs limits read on {READ}</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">Pages per site</th><th scope="col">Sites</th>
+<th scope="col">Crawls per site per month</th><th scope="col">Credits used per month</th></tr></thead>
+<tbody>{worksheet}</tbody></table></div>
+<p>In the second row, compare each site's {pages * small_site_runs:,} credits separately with the {FREE_CREDITS:,}
+free credits per verified project. The third row uses all {lite_credits:,} monthly Lite credits.
+One more run on each site takes the total over that allowance even though each project still
+fits the {lite_pages:,}-page cap. We read both plans on {READ}.</p>
 
 <h2>How do I run a first crawl with Ahrefs Site Audit?</h2>
 <ol>
@@ -127,6 +154,7 @@ and the top problem in full with its fix. The full plan and report exports need 
 paid Ahrefs plan when its listed limits and included tools fit your work. Try Check Engine
 when you want a local fix plan for a public site. It has no backlink or keyword index, no
 rank tracking and no shared team workspace.</p>
+<p>To review links from other sites, use the <a href="/how-to/backlink-audit/">backlink audit worksheet</a> to record each source and your decision.</p>
 <p>Check Engine's scheduled re-audits run only while the app is open and the computer is awake.
 If you need a crawler running while your computer is off, keep that requirement in your
 buying brief. {offer}</p>
@@ -138,6 +166,7 @@ buying brief. {offer}</p>
 <p>Pick HTML or PDF if you want a report someone can read. Pick CSV if you want to work through
 findings in a spreadsheet. JUnit XML gives you a test case for each check, using the same failure
 threshold as the command's exit code.</p>
+<p>Before sending a client a PDF, <a href="/best/white-label-seo-audit-tools/">check which plans let you put your own branding on the report</a>.</p>
 
 <h2>Compare a result before spending money</h2>
 <p>Pick a part of the site you know well and inspect the affected pages beside the report.
@@ -165,7 +194,7 @@ For Check Engine's license and refund terms, read <a href="/pricing/">our pricin
         desc="A cheaper Ahrefs Site Audit alternative? Its prices and crawl limits, read 20 November 2026, compared with a one-time local fix plan.",
         h1="Ahrefs Site Audit alternative: free limits and paid plans",
         crumb='<a href="/">Check Engine</a> / <a href="/vs/">Compare</a> / Ahrefs',
-        body=body, modified="2026-12-03",
+        body=body, modified="2026-12-16",
         faq=[
             ("How many free Ahrefs crawl credits does a verified project get?",
              f"Ahrefs Free gives {FREE_CREDITS:,} crawl credits per verified project per month. "

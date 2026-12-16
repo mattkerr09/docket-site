@@ -16,7 +16,7 @@ from render import render  # noqa: E402
 # Dated evidence, not a new reading of the older rival or graph claims.
 EVIDENCE = {
     "read": "20 November 2026",
-    "modified": "2026-11-20",
+    "modified": "2026-12-16",
     "published": "2026-09-14",
     "ahrefs_read": "19 October 2026",
     "table_rows": 1000,
@@ -37,6 +37,9 @@ def google_source(label: str = "Google Links report", url: str = LINKS) -> str:
 
 
 def backlink_audit() -> Path:
+    columns = ("Source URL", "Source domain", "Anchor text", "Link type",
+               "Relevance", "Decision", "Reason", "Follow-up date")
+    headings = "".join(f'<th scope="col">{column}</th>' for column in columns)
     body = f"""
 <p id="measured-answer">To do a backlink audit, list who links to your site, check the links
 you do not recognize, and leave most of them alone.
@@ -71,6 +74,20 @@ requests. Our method is to export the report again later and compare the samples
 row does not prove a link was removed because this is not a complete list.
 {google_source()}</li>
 </ol>
+
+<h2>Backlink review worksheet</h2>
+<div class="wrap-tbl"><table class="cmp">
+<caption>Empty template for one backlink per row</caption>
+<thead><tr>{headings}</tr></thead>
+<tbody><tr>{"<td></td>" * len(columns)}</tr></tbody>
+</table></div>
+<p>Copy this CSV header into a new file and open it in a spreadsheet.</p>
+<pre><code>{",".join(columns)}</code></pre>
+<p>For the first five rows, sort your dated export by linking site and pick five links from
+unfamiliar domains. Open each source page. Record its URL and domain, copy the anchor text
+and note whether the link is text or an image. If you only have a domain, leave the missing
+details blank and mark it for another look. Explain how each link fits the surrounding page,
+record your decision and reason, then set a date to check again against a fresh export.</p>
 
 <h2>Where to get the list of links</h2>
 <div class="wrap-tbl"><table>

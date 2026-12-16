@@ -23,7 +23,7 @@ OLD_DAY = date.fromisoformat(READ_ISO) - timedelta(days=10)
 OLD_READ = f'{OLD_DAY.day} {OLD_DAY:%B %Y}'
 OLD_ISO = OLD_DAY.isoformat()
 READ_DATE = re.compile(r'\b(?:own pages on |read (?:on )?)(\d{1,2} [a-z]+ \d{4})\b', re.I)
-OWNERSHIP_BLOCK = re.compile(r'<p class="ownership">(.*?)</p>', re.S)
+OWNERSHIP_BLOCK = re.compile(r'<(p|aside) class="ownership">(.*?)</\1>', re.S)
 
 
 def read_page(module, build):
@@ -51,9 +51,13 @@ def check_dates(raw, stale, tag, attr, dates):
         check_control(has_expected_date, raw, stale, f'{name}: {tag} read date')
 
 
-def check_modified(raw, stale, label):
-    byline = f'Updated <time datetime="{READ_ISO}">{READ}</time>'
-    schema = re.compile(rf'"dateModified":\s*"{READ_ISO}"')
+def check_modified(raw, label):
+    # A new worksheet or answer changes the article date, not the vendor reading.
+    modified = '2026-12-16' if label == 'wl-tools' else READ_ISO
+    day = date.fromisoformat(modified)
+    byline = f'Updated <time datetime="{modified}">{day.day} {day:%B %Y}</time>'
+    schema = re.compile(rf'"dateModified":\s*"{modified}"')
+    stale = raw.replace(modified, OLD_ISO)
     check_control(lambda page: byline in page, raw, stale, f'{label}: updated byline')
     check_control(schema.search, raw, stale, f'{label}: dateModified')
 
@@ -73,9 +77,10 @@ def main():
         dates = dict.fromkeys((tool.name for tool in tools), READ)
         check_dates(raw, stale, 'section', 'data-rival', dates)
         check_dates(raw, stale, 'tr', 'data-tool', dates)
-        check_control(lambda page: OWNERSHIP_BLOCK.findall(unescape(page)) == [OWNERSHIP],
+        tag = 'aside' if key == 'wl-tools' else 'p'
+        check_control(lambda page: OWNERSHIP_BLOCK.findall(unescape(page)) == [(tag, OWNERSHIP)],
                       raw, stale, f'{key}: ownership sentence')
-        check_modified(raw, stale, key)
+        check_modified(raw, key)
 
         for registry, expected, previous in ((comparisons.CHECKED_ISO, READ_ISO, OLD_ISO),
                                              (comparisons.CHECKED_HUMAN, READ, OLD_READ)):
@@ -89,7 +94,7 @@ def main():
     dates = dict.fromkeys(('Netpeak Spider', 'SEO PowerSuite WebSite Auditor'), READ)
     check_dates(raw, stale, 'section', 'data-rival', dates)
     check_dates(raw, stale, 'tr', 'data-tool', dates)
-    check_modified(raw, stale, 'Windows crawlers')
+    check_modified(raw, 'Windows crawlers')
     print('BEST COMPARED DATES ok: four pages, vendor dates, ownership, registry dates, prices and negative controls')
 
 

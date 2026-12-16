@@ -16,7 +16,7 @@
 <meta name="description" content="Free check of your robots.txt against 24 crawlers: which let ChatGPT, Claude, Perplexity, AI Overviews and Copilot read and cite you, and which only train.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="1e937b266097">
+<meta name="build-id" content="65d40309711d">
 <link rel="canonical" href="https://checkengineseo.com/tools/ai-crawler-checker/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1110,6 +1110,7 @@ enforcement.</li>
 </ul>
 <p>It checks the path you type, or your homepage if you type none. Rules for other sections of your
 site can differ.</p>
+<p>To identify a visitor in your logs, see <a href="/ai-crawlers/exasearchbot/">what an ExaSearchBot header can prove</a>.</p>
 
 <h2>How it reads the file</h2>
 <p>The rules follow RFC 9309, the robots.txt standard, and match the parser inside Check Engine, so the
@@ -1117,6 +1118,7 @@ two give the same answer for the same file. A crawler obeys every group that nam
 does, it obeys the <code>*</code> groups. The longest matching rule wins, and <code>Allow</code>
 wins a tie. If your server answers robots.txt with a server error, crawlers stay out entirely; if
 it answers "not found", they may crawl everything.</p>
+<p>Before writing a named group, <a href="/ai-crawlers/keenablebot/">check the difference between KeenableBot and Keenable-User</a>.</p>
 <p>The checker fetches only your robots.txt, names itself in the request, keeps a copy for a few
 minutes so repeated checks do not hit your server, and stores nothing about you or your site.</p>
 

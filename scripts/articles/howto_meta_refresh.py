@@ -93,6 +93,7 @@ how the old one will be audited a year later.</p>
 
 <p>If you can replace them with real redirects,
 <a href="/how-to/fix-redirect-problems/">the redirect rules are worth getting right too</a>.</p>
+<p>For a move to HTTPS, <a href="/how-to/redirect-http-to-https/">check the server's status and Location header on an old HTTP link</a>.</p>
 """
     return render(
         cat="how-to", slug="fix-meta-refresh-redirects",

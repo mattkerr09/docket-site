@@ -136,6 +136,7 @@ the footer.</li>
 <p>The same graph answers two other questions: how many clicks from the homepage a page sits, and
 whether anything links to it at all. <a href="/learn/click-depth-and-orphan-pages/">Click depth and
 orphan pages</a> explains how Docket measures both, and when it refuses to call a page an orphan.</p>
+<p>For links to those pages from other sites, <a href="/how-to/backlink-audit/">review the source and anchor text in a backlink audit</a>.</p>
 
 <p>You can do this by hand on a small site in about twenty minutes. Docket does it across
 every page, ranks the results, and shows you the map. The figures on this page come from

@@ -38,7 +38,17 @@ and images still loading over HTTP.</p>
 browser upgraded it for you. That tells you nothing about what your server does. Ask the server
 directly:</p>
 
-<pre><code>curl -sI http://yourdomain.com/ | head -1</code></pre>
+<pre><code>curl -sI http://yourdomain.com/some/deep/page | grep -Ei '^(HTTP/|location:)'</code></pre>
+
+<p>Use your own domain and a page several levels down. For the example above, look for these two lines:</p>
+
+<pre><code>HTTP/1.1 301 Moved Permanently
+Location: https://yourdomain.com/some/deep/page</code></pre>
+
+<p>The path after the domain must be the same in <code>Location:</code> as in the request.
+If <code>/some/deep/page</code> becomes <code>/</code>, visitors following that link land on the
+homepage. You can also paste the full HTTP address into the <a href="/tools/redirect-checker/">redirect checker</a>
+to follow each hop.</p>
 
 <p>You want a <code>301</code> and a <code>Location:</code> header pointing at the
 <code>https://</code> version of the same path. If you get <code>200 OK</code>, your server is
@@ -165,7 +175,7 @@ your own work rather than reading about one.</p>
         desc=("Install a certificate, switch the site address to HTTPS and add permanent 301 "
               "redirects. Find the setting by host and check what your server returns."),
         h1="How to change http:// to https://, and redirect it",
-        modified="2026-11-21",  # Add the host table and our own redirect checks.
+        modified="2026-12-16",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / http to https',
         body=body,
         faq=[

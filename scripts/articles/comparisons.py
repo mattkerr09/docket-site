@@ -2046,6 +2046,7 @@ with Everything, its depth limit of {F.crawl_depth()} by default, or when it run
 Re-running after every fix costs you nothing but
 the time, which matters more than it sounds: the natural way to use an audit is to fix
 something and immediately check whether you fixed it.</p>
+<p>To budget for another run after each repair, <a href="/vs/ahrefs-site-audit-alternative/">work out monthly crawl credits for Ahrefs Site Audit</a>.</p>
 
 <p>The pricing follows from that. SEOptimer bills monthly and keeps billing.
 Docket is {PRICE_COMPACT}. A year on SEOptimer's entry plan costs
@@ -2080,6 +2081,7 @@ Docket, for {PRICE_COMPACT}.</li>
 the other is an instrument you point at a site. If the metering is what puts you off,
 <a href="/vs/crawler-sh-alternative/">crawler.sh</a> is worth a look for the same reason and
 against the same limit: it caps pages per session rather than crawls per month.</p>
+<p>If clients need your logo on the PDF, <a href="/best/white-label-seo-audit-tools/">compare report branding by plan</a>.</p>
 
 <h2>Other SEOptimer alternatives, by what you need</h2>
 <div class="wrap-tbl"><table class="cmp">
