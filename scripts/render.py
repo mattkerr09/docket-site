@@ -2258,11 +2258,12 @@ body > #kc-founding-bar{height:0}
 
 #: The section links, written once: the desktop row and the phone menu both
 #: print them, and two hand-kept lists are how one of them loses a link.
-_NAV_LINKS = """<a href="/index/">The Index</a>
-<a href="/learn/">Learn</a>
+#:
+#: 2026-12-16 (CEO, lever L13): the menu is five links and one button, down from eight links and one button. The three
+#: that left (The Index, Best, Fix it) are linked from the footer on every page instead, so no page lost an internal
+#: link to them; /index/ was already in the footer's first column.
+_NAV_LINKS = """<a href="/learn/">Learn</a>
 <a href="/vs/">Compare</a>
-<a href="/best/">Best</a>
-<a href="/how-to/">Fix it</a>
 <a href="/for/">For you</a>
 <a href="/about/">About</a>"""
 
@@ -2337,7 +2338,9 @@ FOOTER = f"""<footer><div class="wrap-wide">
 <div><h2 class="foot-h">Learn</h2>
 <a href="/learn/ai-search-visibility/">AI search visibility</a>
 <a href="/learn/seo-audit/">What an SEO audit is</a>
-<a href="/learn/">All guides</a></div>
+<a href="/learn/">All guides</a>
+<a href="/best/">Best-of lists</a>
+<a href="/how-to/">How-to fixes</a></div>
 <div><h2 class="foot-h">Contact</h2>
 <a href="/about/">About Docket</a>
 <a href="/contact/">Get in touch</a>
@@ -2629,7 +2632,6 @@ PHONE_DOWNLOAD_STYLE = '''<style id="phone-download-style">
   .price-card .phone-download p{margin:0 0 .6rem;font-size:var(--t-base)}
   .price-card .phone-download [data-phone-copy]{display:none}
   .price-card .phone-download .btn{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}
-  #product-hunt-welcome>.hero-cta [data-ev="Download"],
   .hero-sec [data-ev-button="home-try-free"],
   .hero-sec [data-ev-button="home-hero-win"],
   .hero-sec .phone-link,.hero-sec .mac-alt{display:none}

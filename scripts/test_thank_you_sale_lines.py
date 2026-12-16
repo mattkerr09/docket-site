@@ -116,7 +116,12 @@ def main():
     # build.py's checkout_cta). It is the only link allowed to differ from the base page; it must appear once.
     pro = [link for link in LINK.findall(raw) if b'href="/buy/?src=thank-you-pro"' in link]
     assert len(pro) == 1, "Expected exactly one thank-you Buy Pro link"
-    assert [link for link in LINK.findall(raw) if link not in pro] == LINK.findall(base), \
+    # 2026-12-16 (CEO, lever L13): The Index, Best and Fix it left the menu (two copies each) and the footer gained Best and
+    # Fix it under other words. Those are the only link changes besides Buy Pro.
+    menu_removed = (b'<a href="/index/">The Index</a>', b'<a href="/best/">Best</a>', b'<a href="/how-to/">Fix it</a>')
+    footer_added = (b'<a href="/best/">Best-of lists</a>', b'<a href="/how-to/">How-to fixes</a>')
+    assert [link for link in LINK.findall(raw) if link not in pro and link not in footer_added] == \
+        [link for link in LINK.findall(base) if link not in menu_removed], \
         "A thank-you link changed from the base page"
 
     page = raw.decode("utf-8")

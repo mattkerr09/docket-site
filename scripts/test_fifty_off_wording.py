@@ -21,8 +21,6 @@ COPY_FILES = {".html", ".js", ".json", ".mjs", ".py", ".txt", ".xml"}
 HOME_BUTTONS = {
     "home-try-free": "Download for Mac (Apple silicon)",
     "home-hero-win": "Download for Windows",
-    "home-producthunt-mac": "Download for Mac (Apple silicon)",
-    "home-producthunt-win": "Download for Windows",
 }
 
 
@@ -54,12 +52,11 @@ class FiftyOffWordingTests(unittest.TestCase):
 
     def test_home_hero_download_labels(self):
         raw = (SITE / "index.html").read_text(encoding="utf-8")
-        strip = re.search(r'<aside id="product-hunt-welcome"[^>]*>.*?</aside>', raw, re.S)
+        self.assertNotIn("product-hunt-welcome", raw)  # the greeting was removed on 2026-12-16 (CEO)
         hero = re.search(r'<section class="hero-sec">.*?</section>', raw, re.S)
-        self.assertIsNotNone(strip)
         self.assertIsNotNone(hero)
         labels = {attrs.get("data-ev-button"): label
-                  for attrs, label in Links(strip[0] + hero[0]).links if attrs.get("data-ev") == "Download"}
+                  for attrs, label in Links(hero[0]).links if attrs.get("data-ev") == "Download"}
         for button, label in HOME_BUTTONS.items():
             self.assertEqual(labels.get(button), label, button)
 

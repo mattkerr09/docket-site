@@ -290,15 +290,6 @@ The script and the site list ship with the dataset. Re-run it and check.</p>
 # 2026-11-22: the growth check (ops research/growth/check-engine-10x-2026-11-22.md, action 3) put the
 # app back in the H1, with one buyer, and moved the AI crawler check to its own section below the hero.
 
-PRODUCT_HUNT_WELCOME = (
-    f"Hello, Product Hunt: the {N_CHECKS}-check audit, ranked into a fix plan, "
-    "is free to download for Mac and Windows."
-    + (" " + founding_price_sentence() if FOUNDING_OPEN else ""))
-PRODUCT_HUNT_REVEAL = (
-    "if((new URLSearchParams(location.search).get('ref')||'').toLowerCase()==='producthunt'){"
-    "document.getElementById('product-hunt-welcome').hidden=false;}")
-
-
 # Brave (Claude's index) finds pages only by following links, and on 22 Nov 2026 it held 2 pages of the
 # site and not the home. Check Engine asked for one plain row of the answer pages, each anchor in the
 # buyer's own question. The same set is one paragraph on /vs/ahrefs-site-audit-alternative/.
@@ -327,22 +318,6 @@ grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}}.compare-links a{{over
 </div></section>'''
 
 
-def product_hunt_strip() -> str:
-    return f'''<style>
-.product-hunt-strip[hidden]{{display:none}}
-.product-hunt-strip{{background:var(--surface);color:var(--text);padding:1rem;max-width:100%;box-sizing:border-box}}
-.product-hunt-strip p{{margin:0 0 .5rem;white-space:normal;overflow-wrap:anywhere}}
-.product-hunt-strip .hero-cta{{display:flex;flex-wrap:wrap;max-width:100%;gap:.5rem}}
-.product-hunt-strip a{{max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}}
-</style>
-<aside id="product-hunt-welcome" class="product-hunt-strip" hidden>
-<p>{PRODUCT_HUNT_WELCOME}</p>
-<div class="hero-cta">{download_buttons("home-producthunt-mac", "home-producthunt-win", both=True)}</div>
-{PHONE_DOWNLOAD_BLOCK}
-</aside>
-<script id="product-hunt-reveal">{PRODUCT_HUNT_REVEAL}</script>'''
-
-
 def sample_link(src: str) -> str:
     """The sample report as a text link inside a sentence. It was the hero's third button."""
     if not HAS_SAMPLE:
@@ -362,11 +337,34 @@ def next_step(src: str, *, download_src: str | None = None) -> str:
             f'{download_buttons(download_src, download_src + "-win")}{_buy_link(src)}</div>')
 
 
+#: L14 (CEO, 16 Dec 2026): the owner line, worded as the live owner code works. The hub mints a single-use 25% code for
+#: the other apps on an app's thank-you page and it lasts 60 days (OWNER_DISCOUNT_BP 2500, OWNER_TTL_DAYS 60 in the hub
+#: worker); while a public sale gives owners the same or a lower price, the sale price applies instead. No price is
+#: printed, so nothing here can be crossed out or go stale at the sale boundary.
+OWNER_LINE = ("Already own one of our apps? 25% off your second: its thank-you page shows your code, good for 60 days. "
+              "During a sale you pay whichever price is lower.")
+
+
+def buy_after() -> str:
+    """L11: what happens after Buy, in the buyer's words, right under the button."""
+    return (f'<p class="buy-after">After you pay, your key arrives by email in about a minute. '
+            f'<strong>{REFUND_DAYS} days, no conditions, no questions asked</strong>: '
+            f'<a href="/legal/refunds/">refund policy</a>.</p>')
+
+
+def hero_jobs() -> str:
+    """L16: one tap to the part of the page for the visitor's job. Both anchors are sections on this page."""
+    return ('<p class="hero-jobs" aria-label="What are you auditing?">'
+            '<a class="btn-ghost" href="#ai-check" data-ev="Job" data-ev-button="hero-own-site">My own site</a>'
+            '<a class="btn-ghost" href="#client-reports" data-ev="Job" data-ev-button="hero-client-site">A client\'s site</a></p>')
+
+
 def hero_card(src: str, *, try_app: str) -> str:
     downloads = download_buttons(try_app, src + "-win", size=" btn-lg")
     out = ['<div class="buy-block price-card">',
            '<h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2>',
            checkout_cta(src),
+           buy_after(),
            PHONE_DOWNLOAD_BLOCK,
            f'<div class="hero-cta">{downloads}</div>']
     if WINDOWS:
@@ -399,6 +397,7 @@ def hero_facts() -> str:
         out.append(f'<p class="hero-note founding-note"{FOUNDING_UNTIL}>{FOUNDING_LINE}</p>')
     out.append(f'<p class="hero-note"><strong>{REFUND_DAYS} days, no conditions, no questions asked</strong>. '
                '<a href="/legal/refunds/">Refund policy</a></p>')
+    out.append(f'<p class="hero-note owner-note">{OWNER_LINE}</p>')
     out.append('</div>')
     return "".join(out)
 
@@ -432,7 +431,6 @@ def body() -> str:
     ])
 
     return f"""
-{product_hunt_strip()}
 <!-- ================= HERO ================= -->
 <style>
 .hero-pills .pill{{padding-inline:.35rem}}
@@ -446,6 +444,12 @@ def body() -> str:
   }}
   html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);transform:none}}
 }}
+/* The first sentence is longer than the old label, so on a phone it wraps instead of running off the screen. */
+@media(max-width:480px){{.hero-main .eyebrow{{display:flex;white-space:normal;line-height:1.4;font-size:.68rem}}}}
+.hero-jobs{{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}}
+.hero-jobs a{{padding:.45rem .9rem}}
+.buy-after{{margin:.5rem 0 0;font-size:var(--t-base);color:var(--text-mid)}}
+@media(max-width:700px){{.hero-sec .price-card>.buy-after{{order:2}}}}
 .next-step{{margin:1.2rem 0 0}}
 .next-step>a{{min-height:48px;max-width:100%;align-content:center;overflow-wrap:anywhere}}
 .hero-cta.next-step .buy-btn{{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}}
@@ -468,9 +472,10 @@ def body() -> str:
 </style>
 <section class="hero-sec"><div class="wrap-wide hero-grid">
 <div class="hero-main">
-  <span class="eyebrow">{N_CHECKS} checks · paid once · no subscription</span>
+  <span class="eyebrow">SEO audit app for Mac and Windows: {N_CHECKS} checks, free to try, pay once</span>
   <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
-  <p class="hero-sub">Check Engine SEO names every problem and puts the fixes in order. Runs on Mac and Windows. Free to try.</p>
+  <p class="hero-sub">Check Engine SEO names every problem and puts the fixes in order.</p>
+  {hero_jobs()}
   {hero_card("home-hero", try_app="home-try-free")}
 </div>
 <figure class="hero-free">
@@ -750,7 +755,7 @@ def body() -> str:
 </div></section>
 
 <!-- ================= FEATURES ================= -->
-<section class="sec"><div class="wrap-wide">
+<section class="sec" id="client-reports"><div class="wrap-wide">
 <div class="sec-head"><h2>What you actually get.</h2></div>
 <div class="grid-3">
   <div class="card"><div class="card-ico">{ICONS['order']}</div>

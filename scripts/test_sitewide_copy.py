@@ -49,6 +49,10 @@ def published_copy(raw: str) -> str:
 SALE_COMPARISON = re.compile(
     r"%\s*off|\bNovember\s+price\b|\$29\.50(?!\d)|\$107(?![\d.])|"
     r"\bbought apart\b|\bwas\s+\$|<(?:s|del)\b[^>]*>[^<]*\$", re.I)
+# The owner line on the home page (CEO, 2026-12-16, lever L14) is the one sentence with "% off" that is not the live
+# offer label: the hub's single-use 25% code for a second app. It is exempt as this exact sentence and nothing around it.
+OWNER_LINE = ("Already own one of our apps? 25% off your second: its thank-you page shows your code, good for 60 days. "
+              "During a sale you pay whichever price is lower.")
 LLMS_DISCOUNT = re.compile(
     r"^(Holiday sale: )50% off (?=Check Engine SEO with code HOLIDAY at checkout\b)"
     r"|^(New Year sale: )33% off (?=Check Engine SEO with code NEWYEAR at checkout\b)", re.M)
@@ -76,6 +80,7 @@ def sale_comparison(raw: str, name: str):
             section = brand.html(corrections._entry(entry))
             assert section in raw, (name, entry["release"])
             raw = raw.replace(section, "", 1)
+    raw = raw.replace(OWNER_LINE, "")
     for key in ("checkengine", "crisp", "outlier"):
         label = render.OFFER["labels"][key]
         if name == "llms.txt":

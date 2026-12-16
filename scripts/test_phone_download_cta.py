@@ -101,13 +101,11 @@ class PhoneDownloadTests(unittest.TestCase):
         self.assertIn('data-phone-copy aria-live="polite">Copy the link</button>', block)
         self.assertIn('<noscript><p>https://checkengineseo.com/download/</p></noscript>', block)
         for route, raw in self.after.items():
-            self.assertEqual(raw.count(block), 2 if route == "home" else 1)
+            self.assertEqual(raw.count(block), 1)
             self.assertEqual(raw.count('id="phone-download-script"'), 1)
             self.assertEqual(raw.count('id="phone-download-style"'), 1)
             self.assertIsNone(sale_comparison(raw, route))
-        strip = re.search(r'<aside id="product-hunt-welcome".*?</aside>', self.after["home"], re.S)[0]
-        self.assertIn(block, strip)
-        self.assertIn('class="product-hunt-strip" hidden', strip)
+        self.assertNotIn("product-hunt-welcome", self.after["home"])
         self.assertLess(self.after["download"].index(block), self.after["download"].index('<ol class="steps"'))
 
     def test_desktop_markup_and_existing_links_only_change_download_route(self):
@@ -159,8 +157,7 @@ class PhoneDownloadTests(unittest.TestCase):
         # Every media rule is bounded at 700px, including the touch variant,
         # so wider tablets retain the same styles as desktop.
         self.assertIn('.phone-download{display:block;', media)
-        for selector in ('#product-hunt-welcome>.hero-cta [data-ev="Download"]',
-                         '.hero-sec [data-ev-button="home-try-free"]',
+        for selector in ('.hero-sec [data-ev-button="home-try-free"]',
                          '.hero-sec [data-ev-button="home-hero-win"]'):
             self.assertIn(selector, media)
         self.assertIn('.hero-sec .phone-link,.hero-sec .mac-alt{display:none}', media)
@@ -234,6 +231,11 @@ class PhoneDownloadTests(unittest.TestCase):
                               '/* Teal lighting, a frosted navigation bar, and button highlights. */',
                               expected, count=1, flags=re.S)
             expected = expected.replace('<a href="/support/">Support</a>', '<a href="/contact/">Support</a>')
+            # 2026-12-16 (CEO, lever L13): the menu is five links, and the three that left are in the footer.
+            expected = expected.replace(self.old_render._NAV_LINKS, render._NAV_LINKS)
+            expected = expected.replace('<a href="/learn/">All guides</a></div>',
+                                        '<a href="/learn/">All guides</a>\n<a href="/best/">Best-of lists</a>\n'
+                                        '<a href="/how-to/">How-to fixes</a></div>')
             if brand.SITE_BRAND == "checkengine" and overrides.get("filename") != "404.html":
                 expected = expected.replace("</head>", f"{SALE_BAR_TAG}\n</head>", 1)
             expected = re.sub(r"RULES (\d+)", r"rule \1", expected)

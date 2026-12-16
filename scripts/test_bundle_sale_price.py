@@ -57,6 +57,10 @@ def check_page(destination, route, src, lead, base_count):
     base = subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=ROOT, text=True)
     links = destinations(raw)
     expected = destinations(base)
+    # 2026-12-16 (CEO, lever L13): The Index, Best and Fix it left the menu (two copies each: the desktop row and the
+    # phone menu), and the footer gained Best and Fix it. /index/ was already in the footer.
+    expected.subtract({"/index/": 2, "/best/": 1, "/how-to/": 1})
+    expected = +expected
     if route == "pricing":
         expected.update(PRICING_AUDIT_LINKS)
     assert links == expected, (path, links - expected, expected - links)

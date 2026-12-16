@@ -254,7 +254,7 @@ class HomePhoneTests(unittest.TestCase):
     def test_hero_ids_and_events_are_kept(self):
         ids = {
             "main", "phone-download-style", "phone-download-script",
-            "product-hunt-welcome", "product-hunt-reveal", "ai-check",
+            "ai-check",
             "hero-check-address", "hero-check-result", "hero-check-status", "hero-check-answer",
             "hero-check-verdict-0", "hero-check-verdict-1", "hero-check-verdict-2",
             "hero-check-summary", "hero-check-fix", "hero-check-fix-google",

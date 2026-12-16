@@ -42,35 +42,13 @@ class LaunchCopyContract(unittest.TestCase):
         for path in sorted(self.site.rglob("*.html")):
             yield path.relative_to(self.site).as_posix(), path.read_text(encoding="utf-8")
 
-    def test_product_hunt_welcome(self):
-        welcome_id = "product-hunt-welcome"
-        reveal_id = "product-hunt-reveal"
+    def test_product_hunt_greeting_is_gone(self):
+        # Removed on 2026-12-16 on the CEO's order: the first screen is the same for every visitor.
         for name, raw in self.html_pages():
-            tags = Page(raw).tags
-            welcome = [(tag, attrs) for tag, attrs in tags if attrs.get("id") == welcome_id]
-            if name != "index.html":
-                self.assertFalse(welcome, name)
-                continue
-            self.assertEqual([tag for tag, _ in welcome], ["aside"], name)
-            self.assertIn("hidden", welcome[0][1], name)
-            self.assertEqual([tag for tag, attrs in tags if attrs.get("id") == reveal_id], ["script"], name)
-
-        raw = (self.site / "index.html").read_text(encoding="utf-8")
-        strip = element_body(raw, "aside", welcome_id)
-        self.assertIsNotNone(strip, welcome_id)
-        paragraph = re.search(r"<p\b[^>]*>(.*?)</p\s*>", strip, re.S | re.I)
-        self.assertIsNotNone(paragraph, welcome_id)
-        self.assertNotRegex(words(paragraph[1]), re.compile(r"\$19\.99|Black Friday|founding", re.I))
-        buttons = [attrs.get("href") for tag, attrs in Page(strip).tags
-                   if tag == "a" and attrs.get("data-ev") == "Download"]
-        self.assertEqual(buttons, [render.download_url("home-producthunt-mac"),
-                                   render.download_url("home-producthunt-win", to=render.WIN_SETUP)])
-
-        script = element_body(raw, "script", reveal_id)
-        self.assertEqual(script, home.PRODUCT_HUNT_REVEAL)
-        self.assertIn("new URLSearchParams(location.search).get('ref')", script)
-        self.assertEqual(re.findall(r"\.get\s*\((.*?)\)", script, re.S), ["'ref'"])
-        self.assertNotRegex(script, re.compile(r"fetch|XMLHttpRequest|storage|cookie|sendBeacon|https?://", re.I))
+            self.assertNotIn("product-hunt-welcome", raw, name)
+            self.assertNotIn("product-hunt-reveal", raw, name)
+            self.assertNotIn("Hello, Product Hunt", raw, name)
+        self.assertFalse(hasattr(home, "PRODUCT_HUNT_WELCOME"))
 
     def test_installer_note(self):
         note = brand.DOWNLOAD_NAME_NOTE
