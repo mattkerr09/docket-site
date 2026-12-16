@@ -16,7 +16,7 @@
 <meta name="description" content="Check Engine is an SEO audit app for Mac and Windows with 99 checks, built by one person in Grand Rapids, Michigan. Its limits, and how to check the download.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="85a839940cb0">
+<meta name="build-id" content="b907f341611e">
 <link rel="canonical" href="https://checkengineseo.com/about/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -546,7 +546,7 @@ body.landing article{padding:0}
    below it on a phone, where the one-line version above the buttons does the work. */
 .hero-free-line{font-size:var(--t-md);color:var(--text);line-height:1.55;margin:0 0 1.1rem;max-width:34rem}
 .hero-free-line strong{color:var(--brand-light);font-weight:600}
-/* RULES 77 (Article Studio's blind score, 23 Nov 2026): the real result sat at y=637 beside a 2,000px column at 1280 (the top
+/* rule 77 (Article Studio's blind score, 23 Nov 2026): the real result sat at y=637 beside a 2,000px column at 1280 (the top
    right empty beside the headline) and at y=2198 on a phone. It starts level with the eyebrow on a wide screen, and sits
    right under the buttons on a phone: the grid names three areas, the copy and the price card, the result, the notes. */
 .hero-grid{grid-template-areas:"main" "fig" "notes"}
@@ -948,7 +948,21 @@ nav{background:rgba(7,12,13,.72);
 </style>
 
 <noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine crawls a website, runs 99 checks across SEO, copy, speed, structured data, local visibility, AI search visibility and marketing conversion, and returns a ranked list of what to fix. The crawl and the report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg", "offers": [{"@type": "Offer", "name": "Pro", "price": "39.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "The rest of the problems, the ranked fix plan and the markup to paste."}], "featureList": "99 checks, ranked action plan, PDF report, scheduled monitoring, competitor comparison, AI crawler access audit", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
+<style>
+html{scroll-padding-top:5rem}
+body>nav{position:sticky;top:0;z-index:20}
+.offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
+.offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
+.offer-slot::before{content:"                                 ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.bundle-slot::before{content:"                                 "}
+td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
+a>.offer-slot{margin-inline-start:.35em}
+.btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
+.btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
+#offer-change:not(:empty){position:fixed;bottom:1rem;left:1rem;right:1rem;max-width:36rem;
+  padding:.7rem;background:var(--surface);color:var(--text);z-index:40;pointer-events:none}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine crawls a website, runs 99 checks across SEO, copy, speed, structured data, local visibility, AI search visibility and marketing conversion, and returns a ranked list of what to fix. The crawl and the report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg", "offers": [{"@type": "Offer", "name": "Pro", "price": "19.50", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "The rest of the problems, the ranked fix plan and the markup to paste.", "priceValidUntil": "2026-12-31"}], "featureList": "99 checks, ranked action plan, PDF report, scheduled monitoring, competitor comparison, AI crawler access audit", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "headline": "About Check Engine", "description": "Check Engine is an SEO audit app for Mac and Windows with 99 checks, built by one person in Grand Rapids, Michigan. Its limits, and how to check the download.", "datePublished": "2026-08-07", "dateModified": "2026-11-22", "author": {"@type": "Person", "name": "Matthew Kerr", "description": "Builds Check Engine. Every number on this site comes from running it."}, "publisher": {"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "url": "https://checkengineseo.com/"}, "mainEntityOfPage": "https://checkengineseo.com/about/", "inLanguage": "en"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who makes Check Engine?", "acceptedAnswer": {"@type": "Answer", "text": "Matthew Kerr, one person, in Grand Rapids, Michigan; the publisher is his company, Kerr & Company LLC. There is no team. The macOS download is signed with an Apple Developer ID and notarized, so the legal name on the certificate can be checked with codesign before you install anything."}}, {"@type": "Question", "name": "Does Check Engine send my site data anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "The audit and its results stay on your computer, in ~/.docket/ as plain JSON. Five optional checks, on by default, do reach out: Check Engine asks your own server what it tells AI crawlers, refreshes its crawler knowledge file from docketseo.app/data/knowledge.json (which learns nothing about what you audit), checks whether the email addresses your site publishes can receive mail, sends Google PageSpeed Insights the address you are measuring (no API key needed), and asks Google's public autocomplete for topic suggestions. --offline, or &quot;Keep it private&quot; in the app, turns all of them off and the audit still completes."}}, {"@type": "Question", "name": "What can Check Engine not do?", "acceptedAnswer": {"@type": "Answer", "text": "It runs on Macs (Apple silicon or Intel) and 64-bit Windows, with no web version; it does not track keyword rankings or backlinks, and it is not built for crawling hundreds of thousands of URLs. The application source is not public, though the website's datasets are."}}]}</script>
 <!-- Privacy-friendly analytics by Plausible -->
@@ -959,9 +973,6 @@ nav{background:rgba(7,12,13,.72);
 window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
 plausible.init()
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
-</script>
-<script>
-(function(){var L=/^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/,K='dk_ls',H='https://kerr-affiliate-hub.kerrco.workers.dev/',s='';try{var q=new URLSearchParams(location.search),v=(q.get('ref')||q.get('via')||q.get('utm_source')||'').toLowerCase();if(v==='chatgpt.com')v='chatgpt';else if(v==='claude.ai')v='claude';if(L.test(v)){s=v;sessionStorage.setItem(K,v)}else{s=sessionStorage.getItem(K)||''}}catch(e){}function t(a,trusted){var h=a.getAttribute('href')||'';if(h.indexOf('/dl/?src=')===0){var tags=(L.test(s)&&!/[?&]ls=/.test(h)?'ls='+s+'&':'')+(trusted&&!/[?&]ct=/.test(h)?'ct=1&':'');if(tags)a.setAttribute('href',h.replace('&to=','&'+tags+'to='));return}if(!L.test(s)||h.indexOf(H)!==0)return;var p=h.slice(H.length);if(p.indexOf('dl/')===0&&!/[?&]ls=/.test(h)){a.setAttribute('href',/[?&]to=/.test(h)?h.replace(/([?&])to=/,'$1ls='+s+'&to='):h+(h.indexOf('?')<0?'?':'&')+'ls='+s)}else if(p.indexOf('buy/')===0&&!/[?&]metadata_landing_source=/.test(h)){a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'metadata_landing_source='+s)}}function all(){var a=document.querySelectorAll('a[href^="'+H+'"],a[href^="/dl/?src="]');for(var i=0;i<a.length;i++)t(a[i],false)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();document.addEventListener('click',function(e){var p=e.composedPath?e.composedPath():[e.target];for(var i=0;i<p.length;i++){if(p[i]&&p[i].tagName==='A'){t(p[i],e.isTrusted);break}}},true)})();
 </script>
 
 <script src="/sale-bar.js" data-app="checkengine" defer></script>
@@ -1001,7 +1012,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p class="lede">Check Engine is built by Matthew Kerr, one person, in Grand Rapids, Michigan, and published by his
 company, Kerr & Company LLC. It is an app for Mac and 64-bit Windows that
 audits a site's SEO, copy and branding against 99 checks across 13 areas,
-runs the crawl on your own machine, and costs $39 once, and activation is a license key you paste in once.</p>
+runs the crawl on your own machine, and costs <span class="offer-slot"><span data-offer-copy="compact">50% off, $19.50 until December 31</span></span>, and activation is a license key you paste in once.</p>
 
 <p>There is no team page because there is no team, and no support desk because there is
 one person reading <a href="mailto:support@checkengineseo.com">support@checkengineseo.com</a> and
@@ -1096,7 +1107,7 @@ commission on each sale, using a personal code the buyer enters at checkout inst
 link. The rates, the payout terms and the disclosure you owe your readers are on
 <a href="https://kerrandcompanyholdings.com/affiliates/">the affiliates page</a>.</p>
 
-<aside class="buy-strip"><p><a rel="nofollow" class="dl-mac" href="/dl/?src=about-page-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="about-page-try-free"><strong>Download for Mac</strong></a><span class="dl-mac"> (<a rel="nofollow" href="/dl/?src=about-page-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x86_64.dmg" data-ev="Download" data-ev-button="about-page-try-free-intel">Intel Mac</a>)</span><noscript> &middot; </noscript><a rel="nofollow" class="dl-win" href="/dl/?src=about-page-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="about-page-try-free-win"><strong>Download for Windows</strong></a>: your score and every problem by name, worst first, with the worst one in full &middot; <a rel="nofollow" href="/buy/?src=about-page" data-ev="Buy" data-ev-price="39" data-ev-button="about-page">Buy Check Engine</a>, 30-day refund &middot; <a href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="about-page">See a sample report</a> &middot; $39 once.</p></aside>
+<aside class="buy-strip"><p><a rel="nofollow" class="dl-mac" href="/dl/?src=about-page-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="about-page-try-free"><strong>Download for Mac</strong></a><span class="dl-mac"> (<a rel="nofollow" href="/dl/?src=about-page-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x86_64.dmg" data-ev="Download" data-ev-button="about-page-try-free-intel">Intel Mac</a>)</span><noscript> &middot; </noscript><a rel="nofollow" class="dl-win" href="/dl/?src=about-page-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="about-page-try-free-win"><strong>Download for Windows</strong></a>: your score and every problem by name, worst first, with the worst one in full &middot; <a rel="nofollow" href="/buy/?src=about-page" data-ev="Buy" data-ev-price="19.5" data-ev-button="about-page">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 31</span></span></a>, 30-day refund &middot; <a href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="about-page">See a sample report</a> &middot; <span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span></p></aside>
 
 <p><a class="btn" href="/contact/">How to get in touch</a></p>
 <section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Who makes Check Engine?</h3><p>Matthew Kerr, one person, in Grand Rapids, Michigan; the publisher is his company, Kerr & Company LLC. There is no team. The macOS download is signed with an Apple Developer ID and notarized, so the legal name on the certificate can be checked with codesign before you install anything.</p></div><div class="faq-item"><h3>Does Check Engine send my site data anywhere?</h3><p>The audit and its results stay on your computer, in ~/.docket/ as plain JSON. Five optional checks, on by default, do reach out: Check Engine asks your own server what it tells AI crawlers, refreshes its crawler knowledge file from docketseo.app/data/knowledge.json (which learns nothing about what you audit), checks whether the email addresses your site publishes can receive mail, sends Google PageSpeed Insights the address you are measuring (no API key needed), and asks Google's public autocomplete for topic suggestions. --offline, or "Keep it private" in the app, turns all of them off and the audit still completes.</p></div><div class="faq-item"><h3>What can Check Engine not do?</h3><p>It runs on Macs (Apple silicon or Intel) and 64-bit Windows, with no web version; it does not track keyword rankings or backlinks, and it is not built for crawling hundreds of thousands of URLs. The application source is not public, though the website's datasets are.</p></div></div></section>
@@ -1135,6 +1146,101 @@ link. The rates, the payout terms and the disclosure you owe your readers are on
 <span>© 2026 Check Engine SEO · Audits run on your computer, and the reports stay there.</span>
 <span><svg viewBox="0 0 1024 1024" width="15" height="15" aria-hidden="true"><path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 C310 838 158 706 158 522 L158 242 Z" fill="var(--text-dim)"/><g fill="none" stroke="var(--bg)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"><path d="M348 636 L676 396"/><path d="M540 388 L688 388 L688 536"/></g></svg></span>
 </div></div></footer>
+<script>
+(function(){var L=/^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/,K='dk_ls',H='https://kerr-affiliate-hub.kerrco.workers.dev/',s='';try{var q=new URLSearchParams(location.search),v=(q.get('ref')||q.get('via')||q.get('utm_source')||'').toLowerCase();if(v==='chatgpt.com')v='chatgpt';else if(v==='claude.ai')v='claude';if(L.test(v)){s=v;sessionStorage.setItem(K,v)}else{s=sessionStorage.getItem(K)||''}}catch(e){}function t(a,trusted){var h=a.getAttribute('href')||'';if(h.indexOf('/dl/?src=')===0){var tags=(L.test(s)&&!/[?&]ls=/.test(h)?'ls='+s+'&':'')+(trusted&&!/[?&]ct=/.test(h)?'ct=1&':'');if(tags)a.setAttribute('href',h.replace('&to=','&'+tags+'to='));return}if(!L.test(s)||h.indexOf(H)!==0)return;var p=h.slice(H.length);if(p.indexOf('dl/')===0&&!/[?&]ls=/.test(h)){a.setAttribute('href',/[?&]to=/.test(h)?h.replace(/([?&])to=/,'$1ls='+s+'&to='):h+(h.indexOf('?')<0?'?':'&')+'ls='+s)}else if(p.indexOf('buy/')===0&&!/[?&]metadata_landing_source=/.test(h)){a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'metadata_landing_source='+s)}}function all(){var a=document.querySelectorAll('a[href^="'+H+'"],a[href^="/dl/?src="]');for(var i=0;i<a.length;i++)t(a[i],false)}all();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);document.addEventListener('click',function(e){var p=e.composedPath?e.composedPath():[e.target];for(var i=0;i<p.length;i++){if(p[i]&&p[i].tagName==='A'){t(p[i],e.isTrusted);break}}},true)})();
+</script><div id="offer-change" role="status" aria-live="polite"></div>
+<script>
+// Install before deferred scripts, including analytics and checkout decoration.
+(function () {
+  var pressed, cancelled, watch;
+  function action(target) {
+    return target.closest('a[data-ev="Buy"], a[data-ev="Download"], a[href^="/buy/"], a[href^="/dl/"]');
+  }
+  function label(link) {
+    var row = link.closest(".checkout-cta, [data-sister-offer]") || link;
+    return row.querySelector("[data-checkout-price]") ||
+      document.querySelector('[data-checkout-price="checkengine"], [data-offer-copy]');
+  }
+  function download(link) {
+    return link.dataset.ev === "Download" || link.pathname === "/dl/";
+  }
+  function cancel() {
+    if (watch) { watch.disconnect(); watch = null; }
+    cancelled = !!pressed || cancelled;
+    pressed = null;
+  }
+  function start(event) {
+    cancel();
+    cancelled = false;
+    var link = action(event.target);
+    if (!link) { return; }
+    var price = download(link) ? null : label(link);
+    pressed = {link: link, text: price && price.textContent};
+    if (!price && link.pathname === "/dl/") {
+      var href = link.getAttribute("href");
+      watch = new MutationObserver(function () {
+        if (link.getAttribute("href") !== href) { link.setAttribute("href", href); }
+      });
+      watch.observe(link, {attributes: true, attributeFilter: ["href"]});
+    }
+  }
+  function move(event) {
+    if (!pressed) { return; }
+    var point = event.changedTouches ? event.changedTouches[0] : event;
+    if (!pressed.link.contains(document.elementFromPoint(point.clientX, point.clientY))) { cancel(); }
+  }
+  var pointer = !!window.PointerEvent;
+  window.addEventListener(pointer ? "pointerdown" : "touchstart", start, true);
+  window.addEventListener(pointer ? "pointermove" : "touchmove", move, true);
+  window.addEventListener(pointer ? "pointerup" : "touchend", move, true);
+  window.addEventListener("pointercancel", cancel, true);
+  window.addEventListener("touchcancel", cancel, true);
+  window.addEventListener("click", function (event) {
+    var link = action(event.target);
+    var press = pressed;
+    var stopped = cancelled || (press && press.link !== link);
+    cancel();
+    cancelled = false;
+    if (!link) { return; }
+    if (event.detail && stopped) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+    if (download(link)) { return; }
+    var price = label(link);
+    if (!price) { return; }
+    var before = event.detail && press ? press.text : price.textContent;
+    if (window.refreshCheckout) { window.refreshCheckout(); }
+    var note = document.getElementById("offer-change");
+    var confirmation = link.querySelector("[data-confirm]");
+    if (before === price.textContent) {
+      if (confirmation) { confirmation.textContent = ""; }
+      note.textContent = "";
+      return;
+    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (confirmation) { confirmation.textContent = "Buy: " + price.textContent; }
+    note.textContent =
+      "The price changed. " + price.textContent + " Tap Buy again to confirm.";
+  }, true);
+
+  function measureStack() {
+    document.documentElement.style.scrollPaddingTop = (nav.offsetHeight + 8) + "px";
+  }
+  var nav = document.querySelector("body > nav");
+  if (!nav) { return; }
+  measureStack();
+  if (window.ResizeObserver) { new ResizeObserver(measureStack).observe(nav); }
+  else { window.addEventListener("resize", measureStack); }
+  document.addEventListener("focusin", function (event) {
+    if (!action(event.target)) { return; }
+    var menu = nav.querySelector("details[open]");
+    if (menu) { menu.open = false; }
+  });
+})();
+</script>
 <script id="buy-attribution">
 (function () {
   var query = new URLSearchParams(location.search);

@@ -74,69 +74,112 @@
 
   function css(el, styles) { for (var k in styles) { el.style[k] = styles[k]; } return el; }
 
+  // The static renderer and each browser tick use exactly the same values.
+  function checkout(now, key, list) {
+    var sale = current(now);
+    if (key === "bundle") {
+      // The hub tries the code on each cart line before the flat bundle code.
+      var total = sale && ["crisp", "checkengine", "outlier"].reduce(function (sum, app) {
+        return sum + priceWith(APPS[app][1], sale.bp);
+      }, 0);
+      return sale && total < list ? "for " + money(total) + " once until " + sale.endsShort
+        : "for " + money(list).replace(/\.00$/, "") + " once";
+    }
+    return offer(now, key) || money(APPS[key][1]).replace(/\.00$/, "") + " once.";
+  }
+
+  function deadline(st) {
+    return st ? "Ends " + st.endsText.slice(st.endsShort.length + 1) + "." : "";
+  }
+
+  function countdown(now) {
+    var sale = current(now);
+    if (!sale) { return ""; }
+    var remaining = sale.ends + 1000 - now;
+    var days = Math.floor(remaining / 86400000);
+    var left = days ? plural(days, "day") + " left" : leftText(remaining);
+    return (remaining >= 60000 ? left : "Less than 1 minute left") + ". " + deadline(sale);
+  }
+
+  function details(now) {
+    var st = state(now, "checkengine");
+    var list = APPS.checkengine[1], sale = current(now);
+    var price = st ? st.price : money(list).replace(/\.00$/, "");
+    return {
+      text: checkout(now, "checkengine"), price: price, sale: st, deadline: deadline(st),
+      cents: st ? priceWith(list, sale.bp) : list,
+      valid: st && new Date(st.ends).toLocaleDateString("sv-SE", {timeZone: "America/New_York"})
+    };
+  }
+
   function mountCheckoutOffers(win) {
     var doc = win.document;
-    doc.querySelectorAll('main a[href^="/buy/?src="]').forEach(function (buy) {
-      if (buy.closest(".checkout-cta")) { return; }
-      var price = doc.createElement("span");
-      price.setAttribute("data-checkout-price", "checkengine");
-      if (buy.classList.contains("btn")) {
-        price.style.whiteSpace = "normal";
-        price.style.fontSize = ".875em";
-      }
-      price.style.marginInlineStart = ".35em";
-      buy.appendChild(price);
-    });
+    var nodes = doc.querySelectorAll("[data-checkout-price], [data-offer-copy]");
+    var clocks = doc.querySelectorAll("[data-checkout-time]");
+    var previous = doc.querySelector("[data-offer-copy], [data-checkout-price='checkengine']");
+    var compact = previous && previous.textContent.replace(/\.$/, "");
+    var timer;
 
-    var prices = Array.from(doc.querySelectorAll("[data-checkout-price]"), function (el) {
-      var key = el.getAttribute("data-checkout-price");
-      var cents = key === "bundle" ? Number(el.getAttribute("data-list-cents")) : APPS[key][1];
-      return { el: el, key: key, cents: cents, fallback: el.textContent };
-    });
-    if (!prices.length) { return; }
-
-    var clock = doc.querySelector("[data-checkout-time]");
-    function update(now) {
-      var sale = current(now);
-      prices.forEach(function (entry) {
-        var cents = sale && priceWith(entry.cents, sale.bp);
-        if (sale && entry.key === "bundle") {
-          // The hub tries the sale on the three cart lines before its flat bundle code.
-          cents = ["crisp", "checkengine", "outlier"].reduce(function (sum, app) {
-            return sum + priceWith(APPS[app][1], sale.bp);
-          }, 0);
+    function write(el, text) {
+      if (el.textContent !== text) { el.textContent = text; }
+    }
+    function refresh(now) {
+      var info = details(now);
+      var next = info.text.replace(/\.$/, "");
+      nodes.forEach(function (el) {
+        var key = el.getAttribute("data-checkout-price");
+        if (key) {
+          var text = checkout(now, key, Number(el.getAttribute("data-list-cents")));
+          write(el, el.closest("[data-sister-offer]") ? text.replace(/\.$/, "") : text);
+        } else {
+          write(el, next + (el.dataset.offerCopy === "sentence" ? "." : ""));
         }
-        var text = entry.fallback;
-        if (sale && cents < entry.cents) {
-          // The percentage applies to individual apps, not the bundle price.
-          text = entry.key === "bundle"
-            ? "for " + money(cents) + " once until " + sale.endsShort
-            : offerText({
-              pct: Math.round(sale.bp / 100) + "%",
-              price: money(cents),
-              endsShort: sale.endsShort
-            });
-        }
-        if (entry.el.textContent !== text) { entry.el.textContent = text; }
-        entry.el.hidden = !text;
       });
-      if (clock) {
-        clock.hidden = !sale;
-        if (sale) {
-          var remaining = sale.ends + 1000 - now;
-          var days = Math.floor(remaining / 86400000);
-          var left = days ? plural(days, "day") + " left" : leftText(remaining);
-          clock.textContent = (remaining >= 60000 ? left : "Less than 1 minute left") + ". Ends at midnight Eastern.";
-        }
-      }
-      // Wake up at the sale boundary even if it falls between countdown updates.
+      doc.querySelectorAll("[data-offer-once]").forEach(function (el) {
+        if (el.hidden !== !info.sale) { el.hidden = !info.sale; }
+      });
+      clocks.forEach(function (clock) {
+        write(clock, countdown(now));
+        if (clock.hidden !== !info.sale) { clock.hidden = !info.sale; }
+      });
+      if (!compact || compact === next) { return; }
+
+      doc.querySelectorAll("[data-confirm], #offer-change").forEach(function (el) { write(el, ""); });
+      // Cached pages need the same change in the FAQ, social cards and paid Offer.
+      function replace(text) { return text.split(compact).join(next); }
+      doc.querySelectorAll("title, meta[content]").forEach(function (el) {
+        if (el.tagName === "TITLE") { write(el, replace(el.textContent)); }
+        else if (el.content.includes(compact)) { el.content = replace(el.content); }
+      });
+      doc.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
+        var data = replace(el.textContent);
+        var parsed = JSON.parse(data, function (key, value) {
+          if (value && value["@type"] === "Offer" && value.name === "Pro") {
+            value.price = (info.cents / 100).toFixed(2);
+            if (info.valid) { value.priceValidUntil = info.valid; }
+            else { delete value.priceValidUntil; }
+          }
+          return value;
+        });
+        write(el, JSON.stringify(parsed).replace(/<\//g, "<\\/"));
+      });
+      doc.querySelectorAll('a[data-ev-price]').forEach(function (link) {
+        link.dataset.evPrice = String(info.cents / 100);
+      });
+      compact = next;
+    }
+
+    function tick() {
+      var now = Date.now(), sale = current(now);
+      refresh(now);
       var next = SALES.find(function (s) { return s.starts > now; });
       var boundary = sale ? sale.ends + 1 : next && next.starts;
-      if (boundary) {
-        win.setTimeout(tick, Math.min(30000, boundary - now));
-      }
+      win.clearTimeout(timer);
+      if (boundary) { timer = win.setTimeout(tick, Math.min(30000, boundary - now)); }
     }
-    function tick() { update(Date.now()); }
+    win.addEventListener("pageshow", tick);
+    doc.addEventListener("visibilitychange", tick);
+    win.refreshCheckout = tick;
     tick();
   }
 
@@ -241,5 +284,5 @@
   }
 
   return { SALES: SALES, APPS: APPS, OPENS: OPENS, NOT_ON_SALE: NOT_ON_SALE, state: state, leftText: leftText, priceWith: priceWith, money: money, mount: mount,
-    offer: offer };
+    offer: offer, offerText: offerText, checkout: checkout, details: details, countdown: countdown };
 });
