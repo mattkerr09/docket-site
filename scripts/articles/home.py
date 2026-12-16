@@ -484,7 +484,7 @@ def body() -> str:
   <p class="hero-maker">I'm Matthew Kerr, and I build Check Engine in Grand Rapids. Our screen recording shows it auditing this site in {speed_words(HERO['seconds'])}.</p>
   {BNPL_BLOCK}
   <!-- The sample report is linked beside the download note. -->
-  <p class="hero-note">The free version is the {DMG_SIZE} Mac download.{(f' Intel Mac? {installer_link("home-try-free-intel", "Get", to=INTEL_DMG)}.') if INTEL else ''}{sample_link("home-hero")}</p>
+  <p class="hero-note">The free version is the {DMG_SIZE} Mac download.{(f' Intel Mac? {installer_link("home-try-free-intel", "Get the app", to=INTEL_DMG)}.') if INTEL else ''}{sample_link("home-hero")}</p>
   {proof}
   <p class="hero-note">No page meter, no credit counter, nothing to check before you run an audit.</p>
 </div>

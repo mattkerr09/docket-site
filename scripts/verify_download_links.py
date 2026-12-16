@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 
@@ -19,6 +20,10 @@ EXTENSIONS = {
     "ai-assistants-" + platform.split("-")[0]: (RELEASE + "Docket-1.3.169-" + platform + ".mcpb", label)
     for platform, label in (("macos", "Mac"), ("windows-x64", "Windows"), ("linux-x86_64", "Linux"))
 }
+HUB = "https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=site-dl&to="
+HUB_LABELS = {target: f"Download for {system}" for target, system in SYSTEM.items()}
+HUB_LABELS.update({target: f"Download the Claude Desktop extension for {system}"
+                   for target, system in EXTENSIONS.values()})
 ROUTE = re.compile(r"/dl/\?src=([a-z0-9_.-]{1,60})&to=([^&?#]+)")
 OTHER = re.compile(r"\b(mac|macos|apple silicon|intel|windows|linux|arm64|x86_64|x64)\b", re.I)
 
@@ -30,18 +35,54 @@ class Downloads(HTMLParser):
         self.errors = []
         self.links = Counter()
         self.anchor = None
+        self.choice_depth = 0
+        self.choices = Counter()
+        self.retries = []
+        self.in_forwarder = False
+        self.forwarder = []
         self.feed(body)
         self.close()
         if self.anchor is not None:
             self.errors.append("unclosed download anchor")
+        if page == "/dl/":
+            if self.choices != Counter(HUB_LABELS.keys()):
+                self.errors.append("dl-choices must offer each release file once")
+            if self.retries != [ARM]:
+                self.errors.append("expected one dl-go link to the Apple silicon installer")
+            self.check_retry("".join(self.forwarder))
+
+    def check_retry(self, script):
+        maps = re.findall(r"\bvar\s+labels\s*=\s*(\{.*?\})\s*;", script, re.S)
+        if len(maps) != 1:
+            self.errors.append("expected one labels map in dl-forward")
+            return
+        try:
+            pairs = json.loads(maps[0], object_pairs_hook=list)
+        except ValueError:
+            self.errors.append("invalid labels map in dl-forward")
+            return
+        labels = dict(pairs)
+        if len(labels) != len(pairs):
+            self.errors.append("duplicate target in dl-forward labels")
+        for target in labels.keys() | HUB_LABELS.keys():
+            if target not in HUB_LABELS or labels.get(target) != HUB_LABELS[target]:
+                self.errors.append(f"wrong Retry label for {target}: {labels.get(target)!r}")
+
+    def is_hub_link(self, attrs):
+        return self.page == "/dl/" and (self.choice_depth > 0 or attrs.get("id") == "dl-go")
 
     def handle_starttag(self, tag, attrs):
+        if self.page == "/dl/":
+            if tag == "div" and (self.choice_depth or dict(attrs).get("id") == "dl-choices"):
+                self.choice_depth += 1
+            if tag == "script":
+                self.in_forwarder = dict(attrs).get("id") == "dl-forward"
         if tag != "a" and self.anchor is None:
             return
         fields = dict(attrs)
         if tag == "a":
             href = fields.get("href") or ""
-            if not href.startswith("/dl/"):
+            if not href.startswith("/dl/") and not self.is_hub_link(fields):
                 if href.startswith("/dl?") or href == "/dl" or (
                         fields.get("data-ev") == "Download" and not href.startswith("https://apps.microsoft.com/")):
                     self.errors.append("invalid download route " + href)
@@ -57,10 +98,16 @@ class Downloads(HTMLParser):
                 self.hidden.append(tag)
 
     def handle_data(self, data):
+        if self.in_forwarder:
+            self.forwarder.append(data)
         if self.anchor is not None and not self.hidden:
             self.words.append(data)
 
     def handle_endtag(self, tag):
+        if tag == "div" and self.choice_depth:
+            self.choice_depth -= 1
+        if tag == "script":
+            self.in_forwarder = False
         if self.anchor is None:
             return
         if tag == "a":
@@ -70,8 +117,21 @@ class Downloads(HTMLParser):
             self.hidden.pop()
 
     def check(self, attrs, label):
-        href = attrs["href"]
+        href = attrs.get("href") or ""
         self.links[href] += 1
+        if self.is_hub_link(attrs):
+            target = href.removeprefix(HUB)
+            if not href.startswith(HUB) or target not in HUB_LABELS:
+                self.errors.append("invalid hub download " + href)
+                return
+            if self.choice_depth:
+                self.choices[target] += 1
+            else:
+                self.retries.append(target)
+            for field, value in (("text", label), ("aria-label", attrs.get("aria-label"))):
+                if value != HUB_LABELS[target]:
+                    self.errors.append(f"{target} {field} expected {HUB_LABELS[target]!r}, found {value!r}")
+            return
         # HTMLParser decodes entities. The forwarder requires a final, raw
         # target, so do not normalize percent escapes or discard duplicates.
         match = ROUTE.fullmatch(href)
@@ -147,7 +207,36 @@ def self_test():
             raise SystemExit(f"extension placement gate failed for {src}")
         if not Downloads(link.replace(target, ARM), "/ai-assistants/").errors:
             raise SystemExit(f"accepted an installer on {src}")
-    print(f"Accepted three installers and rejected {len(controls)} bad links")
+
+    def choice_page(choices, retry, labels):
+        return (f'<div id="dl-choices">{choices}</div>{retry}'
+                f'<script id="dl-forward">var labels = {json.dumps(labels)};</script>')
+
+    def choice_links(labels):
+        return "".join(f'<a href="{HUB}{target}" aria-label="{label}">{label}</a>'
+                       for target, label in labels.items())
+
+    choices = choice_links(HUB_LABELS)
+    retry = f'<a id="dl-go" href="{HUB}{ARM}" aria-label="{HUB_LABELS[ARM]}">{HUB_LABELS[ARM]}</a>'
+    swapped = {**HUB_LABELS, ARM: HUB_LABELS[INTEL], INTEL: HUB_LABELS[ARM]}
+    failures = {
+        "swapped /dl/ choices": choice_page(choice_links(swapped), retry, HUB_LABELS),
+        "wrong choice aria-label": choice_page(choices.replace("Apple silicon", "Intel", 1), retry, HUB_LABELS),
+        "wrong choice text": choice_page(choices.replace("silicon)</a>", "silicon) Intel</a>"), retry, HUB_LABELS),
+        "wrong static Retry": choice_page(choices, retry.replace("Apple silicon", "Intel"), HUB_LABELS),
+        "wrong runtime Retry": choice_page(choices, retry, swapped),
+        "missing choices": choice_page("", retry, HUB_LABELS),
+        "missing Retry": choice_page(choices, "", HUB_LABELS),
+        "empty labels": choice_page(choices, retry, {}),
+    }
+    for name, markup in failures.items():
+        if not Downloads(markup, "/dl/").errors:
+            raise SystemExit(f"accepted {name}")
+    forwarder = Downloads(choice_page(choices, retry, HUB_LABELS), "/dl/")
+    if forwarder.errors or sum(forwarder.links.values()) != 7:
+        raise SystemExit(f"valid /dl/ controls failed {forwarder.errors}")
+    print(f"Accepted three installers and seven hub links, rejected {len(controls)} bad links "
+          f"and {len(failures)} bad /dl/ pages including swapped choices")
 
 
 def main():
@@ -158,6 +247,9 @@ def main():
         return 0
     pages = sorted(SITE.rglob("*.html"))
     count = failed = 0
+    if SITE / "dl/index.html" not in pages:
+        print("missing /dl/ page")
+        failed += 1
     for file in pages:
         path = "/" + file.relative_to(SITE).as_posix().removesuffix("index.html")
         scan = Downloads(file.read_text(encoding="utf-8"), path)

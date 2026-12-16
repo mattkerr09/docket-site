@@ -468,7 +468,8 @@ def buy_strip(src: str) -> str:
     intel = (f'<span class="dl-mac"> &middot; {installer_link(intel_src, to=INTEL_DMG)}</span>'
              if INTEL else "")
     win_src = tag(src, "-try-free-win")
-    win = ('<noscript> &middot; </noscript>' + installer_link(win_src, to=WIN_SETUP, css="dl-win", strong=True)
+    win = ('<span class="dl-win"><span class="dl-mac"> &middot; </span>'
+           f'{installer_link(win_src, to=WIN_SETUP, css="dl-win", strong=True)}</span>'
            if WINDOWS else "")
     sample = (f' &middot; <a href="{SAMPLE_REPORT}" data-ev="Sample report" data-ev-button="{src}">'
               f'See a sample report</a>' if HAS_SAMPLE else "")
@@ -1830,7 +1831,7 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
 /* Offer both installers when the system is unknown, including without script. */
 .dl-win,.mac-alt{display:none}
 html:not(.mac):not(.win) a.dl-win{display:inline-block}
-html:not(.mac):not(.win) .buy-strip a.dl-win,
+html:not(.mac):not(.win) .buy-strip span.dl-win{display:inline}
 html:not(.mac):not(.win) a.article-download:not(.btn){margin-left:.4em}
 .win .dl-win{display:inline-block;order:-1}
 .win .dl-mac{display:none}
@@ -1940,6 +1941,8 @@ html:not(.mac):not(.win) a.article-download:not(.btn){margin-left:.4em}
 @media(max-width:480px){
   a:is(.btn,.btn-ghost)[href^="/dl/"]{max-width:100%;padding-inline:.35rem;letter-spacing:-.02em}
   a.btn[href^="/dl/"][data-ev-button^="learn-"]{font-size:clamp(.8125rem,4vw,.9375rem);letter-spacing:-.04em;min-height:44px;align-content:center}
+  .callout a.btn-ghost.btn-lg[href^="/dl/"]{font-size:.9375rem}
+  a.btn[href^="/dl/"][data-ev-button="learn-seo-audit-box"]{margin-inline:-1rem;max-width:calc(100% + 2rem);padding-inline:.2rem;font-size:clamp(.75rem,3.7vw,.9375rem)}
 }
 #buy{scroll-margin-top:4.5rem}.buy-block .hero-cta{margin-bottom:.7rem}
 .founding-note{margin:.2rem 0 .5rem}.founding-note code{font-size:.92em}

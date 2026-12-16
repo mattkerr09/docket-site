@@ -51,6 +51,8 @@ class GuideStripTests(unittest.TestCase):
                     intel = re.search(r'<span class="dl-mac">(.*?)</span>', strips[0], re.S)
                     self.assertIsNotNone(intel)
                     self.assert_intel_link(intel[1], src + "-intel")
+                    self.assertIn('<span class="dl-win"><span class="dl-mac"> &middot; </span>'
+                                  '<a rel="nofollow" class="dl-win"', strips[0])
                     self.assertIn(render.WIN_HEAD_JS, page)
                     head = page.split("</head>", 1)[0]
                     self.assertIn('<noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>', head)

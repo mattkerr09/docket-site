@@ -251,7 +251,7 @@ def seo_audit() -> Path:
     counts = Counter(row["lane_label"] for row in F.check_pages()["rows"])
     area_rows = "".join(f'<tr><th scope="row">{escape(area)}</th><td>{count}</td></tr>'
                         for area, count in sorted(counts.items()))
-    label = "Run a free audit"
+    label = "Run a free audit of your site"
     free_sentence = FREE_LINE.partition(". Pro:")[0].replace("Free: ", "The free version shows ", 1) + "."
     free_path = (f'<p class="free-audit-path">{free_sentence} '
                  f'{download_links("learn-seo-audit", label)}.</p>')

@@ -102,6 +102,8 @@ async function checkFirstScreen(page, route, src, viewport) {
 
 async function checkDownloads(page) {
   for (const route of ['/', '/download/', '/pricing/', '/learn/seo-audit/', '/learn/javascript-rendering/',
+                       '/best/screaming-frog-alternatives/', '/best/seo-audit-software-no-subscription/',
+                       '/best/seo-crawler-for-windows/', '/best/white-label-seo-audit-tools/',
                        '/vs/ahrefs-site-audit-alternative/', '/ai-assistants/']) {
     await page.goto(origin + route);
     await page.evaluate(() => document.fonts.ready);
@@ -190,9 +192,10 @@ async function withBrowser(check) {
       for (const [route, src] of Object.entries(routes)) await checkFirstScreen(page, route, src, viewport);
       await checkOtherPages(page);
       if (viewport.width === 375) {
-        await checkDownloads(page);
-        await page.setViewportSize({width: 320, height: 568});
-        await checkDownloads(page);
+        for (const width of [375, 320, 390, 430]) {
+          await page.setViewportSize({width, height: width === 320 ? 568 : 667});
+          await checkDownloads(page);
+        }
       }
     });
     if (!checked) return;
@@ -268,6 +271,8 @@ class HomePhoneTests(unittest.TestCase):
             expected.update({("Download", "home-hero-win"), ("Download", "home-hero-mac")})
         if INTEL:
             expected.add(("Download", "home-try-free-intel"))
+            self.assertRegex(hero[0], r'Intel Mac\? <a [^>]*aria-label="Get the app for Mac \(Intel\)" '
+                             r'[^>]*data-ev-button="home-try-free-intel">Get the app for Mac \(Intel\)</a>')
         if HAS_SAMPLE:
             expected.add(("Sample report", "home-hero"))
         events = {(attrs.get("data-ev"), attrs.get("data-ev-button")) for attrs in tags}

@@ -49,9 +49,9 @@ def with_system_strip(raw):
         mac = match[1] + ' class="dl-mac"' + match["mac"].replace('>Try it free<', '>Download for Mac<')
         intel = f'<span class="dl-mac"> &middot; {match["intel"][2:-1]}</span>' if match["intel"] else ""
         win_src = match["src"] + "-win"
-        win = (f'<noscript> &middot; </noscript><a rel="nofollow" class="dl-win" '
+        win = (f'<span class="dl-win"><span class="dl-mac"> &middot; </span><a rel="nofollow" class="dl-win" '
                f'href="/dl/?src={win_src}&to={render.WIN_SETUP}" data-ev="Download" data-ev-button="{win_src}">'
-               '<strong>Download for Windows</strong></a>' if render.WINDOWS else "")
+               '<strong>Download for Windows</strong></a></span>' if render.WINDOWS else "")
         return mac + intel + win
 
     raw, strips = re.subn(old_strip, replace_strip, raw)

@@ -35,8 +35,8 @@ PAGES = (
 
 
 ACTIONS = {
-    "learn-seo-audit": "Run a free audit",
-    "learn-seo-audit-box": "Run a free audit",
+    "learn-seo-audit": "Run a free audit of your site",
+    "learn-seo-audit-box": "Run a free audit of your site",
     "learn-does-cloudflare-block-gptbot": "Run a free audit of your site",
     "host-vercel": "download Check Engine",
     "learn-javascript-rendering": "Download Check Engine",
