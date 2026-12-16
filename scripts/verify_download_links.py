@@ -7,9 +7,17 @@ import json
 from pathlib import Path
 import re
 
-SITE = Path(__file__).resolve().parents[1] / "site"
-RELEASE = "https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/"
-APP = RELEASE + "Check-Engine-SEO-1.3.169-"
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+try:
+    VERSION = json.loads((ROOT / "data" / "download.json").read_text(encoding="utf-8"))["version"]
+except (OSError, ValueError, KeyError, TypeError) as exc:
+    raise SystemExit(f"Cannot read version from data/download.json: {exc}") from exc
+if not isinstance(VERSION, str) or not re.fullmatch(r"1\.3\.[0-9]+", VERSION):
+    raise SystemExit("data/download.json version must match 1.3.<digits>")
+
+RELEASE = f"https://github.com/mattkerr09/docket-site/releases/download/v{VERSION}/"
+APP = RELEASE + f"Check-Engine-SEO-{VERSION}-"
 ARM = APP + "arm64.dmg"
 INTEL = APP + "x86_64.dmg"
 WIN = APP + "x64-setup.exe"
@@ -17,7 +25,7 @@ SYSTEM = {ARM: "Mac (Apple silicon)", INTEL: "Mac (Intel)", WIN: "Windows"}
 # The extension is a different product format on the same forwarding route.
 # Pin each placement and file. A bundle is never valid on an installer button.
 EXTENSIONS = {
-    "ai-assistants-" + platform.split("-")[0]: (RELEASE + "Docket-1.3.169-" + platform + ".mcpb", label)
+    "ai-assistants-" + platform.split("-")[0]: (RELEASE + f"Docket-{VERSION}-{platform}.mcpb", label)
     for platform, label in (("macos", "Mac"), ("windows-x64", "Windows"), ("linux-x86_64", "Linux"))
 }
 HUB = "https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=site-dl&to="
@@ -170,6 +178,11 @@ def live_errors(path, body):
 
 
 def self_test():
+    if (not RELEASE.endswith(f"/v{VERSION}/") or not APP.endswith(f"Check-Engine-SEO-{VERSION}-")
+            or any(not url.startswith(RELEASE + f"Docket-{VERSION}-") for url, _ in EXTENSIONS.values())):
+        raise SystemExit(f"download URLs must use version {VERSION} from data/download.json")
+    patch = int(VERSION.rsplit(".", 1)[1])
+    wrong_version = f"1.3.{patch - 1 if patch else 1}"
     good = (f'<a href="/dl/?src=vs-page-mac&amp;to={ARM}" data-ev="Download" '
             'data-ev-button="vs-page-mac" aria-label="Download for Mac (Apple silicon)">'
             '<strong>Download for Mac (Apple silicon)</strong></a>')
@@ -179,7 +192,7 @@ def self_test():
         "swapped Mac": good.replace(ARM, INTEL),
         "swapped Intel": intel.replace(INTEL, ARM),
         "wrong Windows": win.replace(WIN, ARM),
-        "wrong version": good.replace("1.3.169", "1.3.168"),
+        "wrong version": good.replace(VERSION, wrong_version),
         "duplicate to": good.replace(ARM, ARM + "&to=" + ARM),
         "duplicate src": good.replace("&amp;", "&src=other&amp;"),
         "missing target": good.replace("&amp;to=" + ARM, ""),
