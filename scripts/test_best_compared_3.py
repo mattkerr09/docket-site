@@ -18,7 +18,7 @@ from test_thank_you_review_ask import environment, protected_state, run, scratch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(ROOT / 'scripts/articles'))
-from best_compared_sources import CRAWLERS, PLUGINS, WHITE_LABEL, READ as CURRENT_READ, READ_ISO
+from best_compared_sources import CRAWLERS, PLUGINS, WHITE_LABEL, READ as CURRENT_READ, READ_ISO, READ_WL, READ_WL_ISO
 
 READ = '20 November 2026'
 FREE_RUN = json.loads((ROOT / 'data/free-run.json').read_text())
@@ -48,6 +48,8 @@ MONEY = re.compile(r'[$£€]\d[\d,]*(?:\.\d+)?')
 
 
 def source_read(name):
+    if name == 'best/white-label-seo-audit-tools/index.html':
+        return READ_WL
     return CURRENT_READ if name in LISTS else READ
 
 
@@ -89,7 +91,7 @@ def check_page(name, raw):
                     'vendor\'s own pages', read, 'free first', 'lowest price for a year',
                     'ties alphabetical', 'comparison of stated facts, not a test score'):
         assert wording in Visible(method[1]).text(), 'method criterion missing: ' + wording
-    check_article_date(raw, READ_ISO if name in LISTS else '2026-11-20')
+    check_article_date(raw, READ_WL_ISO if name == 'best/white-label-seo-audit-tools/index.html' else READ_ISO if name in LISTS else '2026-11-20')
     editorial = Visible(without_price_helpers(body)).text()
     assert not re.search(r'percent off|November price', editorial, re.I), 'sale comparison wording'
     from test_first_screens_1120 import check_monthly_cents
@@ -213,7 +215,7 @@ def main():
         for key, name in {'sf-alternatives': 'best/screaming-frog-alternatives/index.html',
                           'wl-tools': 'best/white-label-seo-audit-tools/index.html',
                           'wordpress-compared': 'best/free-seo-audit-plugins-wordpress/index.html'}.items():
-            assert comparisons.CHECKED_ISO[key] == READ_ISO
+            assert comparisons.CHECKED_ISO[key] == (READ_WL_ISO if key == 'wl-tools' else READ_ISO)
             claims = comparisons.VERIFIED[key]
             for claim, source in claims:
                 assert claim and f'href="{source}"' in new[name], 'registry source missing'

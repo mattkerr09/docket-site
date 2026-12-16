@@ -588,7 +588,7 @@ def body() -> str:
        to fix first", and Semrush promises "prioritized recommendations for what to
        fix first". The difference is real but smaller than the sentence claimed:
        severity buckets against a ranked order with a time on each item. -->
-  <p>Semrush publishes 140+ checkpoints and Ahrefs lists 170+, and both sort what they find
+  <p>Semrush publishes 140+ checkpoints and Ahrefs lists 180+, and both sort what they find
   by severity: Ahrefs into errors, warnings and notices, Semrush into priorities
   &ldquo;based on severity&rdquo;. Docket ranks every finding by impact against the effort of
   fixing it and says how long each fix takes, so the plan answers <em>what first</em> and
@@ -811,7 +811,7 @@ def body() -> str:
 <thead><tr><th>Tool</th><th>Price</th><th>Runs</th><th>Output</th></tr></thead>
 <tbody>
 <tr><td>Docket</td><td class="yes">{PRICE_COMPACT}</td><td class="yes">Your Mac or PC</td><td>Ranked fix plan</td></tr>
-<tr><td>Ahrefs Site Audit</td><td>{price("ahrefs-site-audit")}</td><td>Cloud, metered</td><td>170+ issues</td></tr>
+<tr><td>Ahrefs Site Audit</td><td>{price("ahrefs-site-audit")}</td><td>Cloud, metered</td><td>180+ issues</td></tr>
 <tr><td>Semrush Site Audit</td><td>{price("semrush-site-audit")}</td><td>Cloud, metered</td><td>140+ checkpoints</td></tr>
 <tr><td>Sitebulb</td><td>{price("sitebulb")}</td><td>Local + cloud</td><td>Visual issue report</td></tr>
 <tr><td>Screaming Frog</td><td>{price("screaming-frog")}</td><td>Your machine</td><td>Raw crawl data</td></tr>

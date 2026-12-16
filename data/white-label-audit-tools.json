@@ -1,6 +1,6 @@
 {
-  "read": "2026-11-05",
-  "note": "Every row was read from the vendor's own pages on this date, except SEOptimer, whose site answers automated requests with a refusal: that row is the one read on 2026-10-08 and the page says so. Prices are US dollar list prices for one person. A thing the page did not state is recorded as not stated, never guessed. Nothing here was measured by running the rival's software.",
+  "read": "2026-12-16",
+  "note": "Every row was read from the vendor's own pages on this date. SEOptimer's site answers automated requests with a refusal, so that row was read in an ordinary desktop browser once its automatic security check had cleared. Prices are US dollar list prices for one person. A thing the page did not state is recorded as not stated, never guessed. Nothing here was measured by running the rival's software.",
   "tools": [
     {
       "slug": "seo-powersuite",
@@ -53,8 +53,8 @@
       "slug": "sitechecker",
       "name": "Sitechecker",
       "kind": "a cloud platform",
-      "white_label": "it has a page titled White Label SEO Tool for Audits and Reports, and the pages read do not say which plan unlocks white label",
-      "sold": "plans run from $99 a month to $449 a month, with a 14 day free trial and no card needed",
+      "white_label": "it has a page titled White Label SEO Tool for Audits and Reports, and its plans page lists Full white label under the Standard plan",
+      "sold": "Basic is $99 a month and Standard is $149 a month, or $83 and $125 a month billed annually, with a Custom plan sold through sales; its white label page offers a 14 day free trial and no card needed",
       "monthly_low": 99,
       "source": "https://sitechecker.pro/account/plans/"
     },
@@ -62,10 +62,10 @@
       "slug": "seoptimer",
       "name": "SEOptimer",
       "kind": "a cloud tool",
-      "white_label": "Pro and Max name white label PDF reporting, and its feature breakdown lists a white label custom domain and report templates",
-      "sold": "Pro is $39 a month and Max is $59 a month (read 8 October 2026, because its site refuses automated requests)",
+      "white_label": "Pro and Max list white label PDF reporting; its $29 Starter plan does not",
+      "sold": "Pro is $39 a month and Max is $59 a month, with a 7 day free trial (its site refuses automated requests, so this was read in an ordinary desktop browser)",
       "monthly": 39,
-      "read": "2026-10-08",
+      "read": "2026-12-16",
       "source": "https://www.seoptimer.com/pricing"
     }
   ],

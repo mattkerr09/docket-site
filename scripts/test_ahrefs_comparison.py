@@ -30,7 +30,10 @@ class AhrefsComparisonTests(unittest.TestCase):
         self.assertEqual(A.PLANS_READ[0][0], tier)
         self.assertEqual(int(C._AH_LO), C._AH_PRICE[tier])
         self.assertEqual(int(rival['annual_low']), 12 * C._AH_PRICE[tier])
-        self.assertGreaterEqual(rival['price_checked'], C._AH['read'])
+        # The printed price date is held at 22 November on purpose (the note in the csv row says why); the row's note
+        # must still record the re-read of the data file's own day.
+        self.assertGreaterEqual(rival['price_checked'], '2026-11-22')
+        self.assertIn(f"Re-read {C._AH['read']} in a real browser", rival['annual_basis'])
         self.assertTrue(rival['price_source'].startswith('https://ahrefs.com/'))
         self.assertEqual(C.CHECKED_HUMAN['ahrefs'], C._human_date(C.CHECKED_ISO['ahrefs']))
         self.assertIn(f"own pages on {A.READ}.", body)

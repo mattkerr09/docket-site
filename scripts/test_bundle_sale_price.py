@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "99fdf2ea9bf003ea4ac919382cfed31e9ab7314c"
 BUNDLE = 'https://kerr-affiliate-hub.kerrco.workers.dev/buy/bundle?src='
 JSON_LD = re.compile(r'<script type="application/ld\+json">.*?</script>', re.S)
+DATE_MODIFIED = re.compile(r'"dateModified": "[0-9-]+"')
 PRICING_AUDIT_LINKS = ["/for/agencies/", "/best/white-label-seo-audit-tools/"]
 ROUTES = {
     "pricing": ("docket-pricing", "All three apps, Check Engine SEO, Crisp and Outlier,"),
@@ -74,7 +75,9 @@ def check_page(destination, route, src, lead, base_count):
         update_check_count(block, base_count, render.N_CHECKS)
         for block in JSON_LD.findall(expected_ld)
     ]
-    assert JSON_LD.findall(raw) == expected_blocks, f"{path}: JSON-LD changed"
+    # A vendor price re-read moves dateModified (the date is the page's, not this test's subject); everything else must match.
+    assert [DATE_MODIFIED.sub('"dateModified": "-"', block) for block in JSON_LD.findall(raw)] == [
+        DATE_MODIFIED.sub('"dateModified": "-"', block) for block in expected_blocks], f"{path}: JSON-LD changed"
 
     assert raw.count(f'href="{BUNDLE}{src}"') == 1, path
     cents = round(render._bundle()["standard_price"] * 100)

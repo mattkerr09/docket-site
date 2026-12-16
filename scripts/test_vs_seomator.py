@@ -25,9 +25,9 @@ PAGE = 'vs/seomator-alternative/index.html'
 # redirect. This is the only additional HTML output, and is checked below.
 REDIRECT = 'vs-seomator-alternative/index.html'
 FACTS = Path('/Users/matthewkerr/ops/research/articles/data-2026-11-24/seomator-read/FACTS.md')
-READ = 'read 24 November 2026'
+READ = 'read 16 December 2026'
 OWNERSHIP = ('We make Check Engine, one of the tools described here. We describe SEOmator from its own '
-             'pages, read on 24 November 2026, and we earn money when you buy Check Engine.')
+             'pages, read on 16 December 2026, and we earn money when you buy Check Engine.')
 SOURCES = {
     'https://seomator.com/', 'https://seomator.com/pricing',
     'https://seomator.com/free-seo-audit-tool',
@@ -89,7 +89,7 @@ def check_page(raw, facts):
     dates = schemas(raw, 'Article')[0]
     assert dates['datePublished'] == '2026-11-24'
     check_article_date(raw, dates['datePublished'])
-    assert 'Published <time datetime="2026-11-24">' in raw, 'published byline'
+    assert 'Updated <time datetime="2026-12-16">' in raw, 'updated byline'
     ahead = re.search(r'<h2>Where SEOmator is ahead</h2>(.*?)<h2>', body, re.S).group(1)
     assert ('Check Engine does not do AI-prompt tracking, Google rank tracking, '
             'Search Console data or CMS publishing.') in text(ahead)
@@ -162,7 +162,7 @@ def main():
                         if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name)
                         and node.target.id == 'VERIFIED')
         note = re.search(r'<p class="verified-note">.*?</p>', raw, re.S).group()
-        assert 'Checked 24 November 2026.' in text(note)
+        assert 'Checked 16 December 2026.' in text(note)
         for _, url in verified['seomator']:
             assert f'href="{url}"' in note, 'VERIFIED source missing'
         assert VERIFIED_PAGES['seomator'] == PAGE

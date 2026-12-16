@@ -97,7 +97,7 @@ CHECKED_ON_HUMAN = "10 August 2026"
 #:
 #: Found by fetching the deployed page and reading it, not from the source.
 CHECKED_HUMAN: dict[str, str] = {
-    "seomator": "24 November 2026",
+    "seomator": "16 December 2026",
     # Host read the three market-price sources on 2026-11-12 and again on 2026-11-22 (SEOProfy: starts around $500, up to
     # $5,000, page last updated 26 Oct 2026; WebFX: $101 to $750 for 43% of 250 surveyed; Ahrefs: agencies $3,209 a month,
     # page updated 15 August 2024): all three unchanged.
@@ -127,7 +127,7 @@ CHECKED_HUMAN: dict[str, str] = {
     # crawl-page total per plan, which the page had said Sitechecker does not publish; that is now stated and sourced.
     # Re-read in full 2026-11-20 (browser, monthly and annual views): the middle plan is now Standard at 149 a month
     # (125 annual), not 249 (208); the plan cards list 3 AI models, not five. Claims 1 and 3 below were rewritten.
-    "sitechecker": "20 November 2026",
+    "sitechecker": "16 December 2026",
     # Re-read 2026-10-19, both the brands and the agencies views: the free Trial is now 50 prompts a day for 7 days
     # across three engines (it was 10 prompts run once on ChatGPT), and the agencies view prints add-on prices
     # (the brands view still prints none). Both are corrected below.
@@ -174,7 +174,7 @@ CHECKED_HUMAN: dict[str, str] = {
     "rq-noindex": "20 November 2026",
 }
 CHECKED_ISO: dict[str, str] = {
-    "seomator": "2026-11-24",
+    "seomator": "2026-12-16",
     "audit-agency-prices-home": "2026-12-07",
     "audit-agency-prices-pricing": "2026-12-07",
     "audit-agency-prices-checker": "2026-11-22",
@@ -183,7 +183,7 @@ CHECKED_ISO: dict[str, str] = {
     "se-ranking-vs-screaming-frog": "2026-11-24",
     "ahrefs": "2026-11-20",
     "seoptimer": "2026-11-24",
-    "sitechecker": "2026-11-20",
+    "sitechecker": "2026-12-16",
     "profound": "2026-11-20",
     "jetoctopus": "2026-11-21",
     "crawlraven": "2026-11-21",
@@ -246,12 +246,12 @@ VERIFIED: dict[str, list[tuple[str, str]]] = {
          "https://seomator.com/free-seo-audit-tool"),
         ("A free account adds full-site crawls with all 251 checks, history, scheduled re-runs and Search Console integration",
          "https://seomator.com/free-seo-audit-tool"),
-        ("The MIT-licensed open-source engine runs locally for free; release 8.0.1 lists 398 rules while the repository short description says 332",
+        ("The MIT-licensed open-source engine runs locally for free; its README lists 398 rules for the current release, 8.1.0, while the repository short description says 332",
          "https://github.com/seo-skills/seo-audit-skill"),
         ("The open-source CLI reads 10 pages by default and up to 1,000 per command-line run; Search Console data is not part of its audit",
          "https://github.com/seo-skills/seo-audit-skill"),
-        ("The engine needs Node 20.18.1 or newer and npm; the desktop app is built from source",
-         "https://seomator.com/blog/seomator-open-source-seo-audit-skill-cli"),
+        ("The engine needs Node 20.18.1 or newer and npm; its README offers a signed Mac disk image, and the Windows and Linux desktop apps are built from source",
+         "https://github.com/seo-skills/seo-audit-skill"),
         ("The engine offers CI exit codes, score gates, an MCP server and a Claude Code skill; Core Web Vitals need Chrome, Chromium or Edge",
          "https://github.com/seo-skills/seo-audit-skill"),
         ("The CLI lists JSON, HTML, Markdown and LLM output formats, without PDF; the dashboard and desktop app rank fixes by returned score points and keep local SQLite history",
@@ -391,9 +391,9 @@ VERIFIED: dict[str, list[tuple[str, str]]] = {
          "https://www.tryprofound.com/pricing"),
     ],
     "sitechecker": [
-        ("its plans are priced 99, 149 and 449 US dollars a month, discounted to "
-         "83, 125 and 375 a month when paid annually, with Enterprise at custom "
-         "pricing",
+        ("its plans are priced 99 and 149 US dollars a month, discounted to "
+         "83 and 125 a month when paid annually, with a Custom plan sold through "
+         "sales",
          "https://sitechecker.pro/account/plans/"),
         ("every plan is listed as including unlimited users, unlimited recrawls, "
          "AI search visibility tracking, GSC and GA4 insights, and a rank tracker "
@@ -403,11 +403,11 @@ VERIFIED: dict[str, list[tuple[str, str]]] = {
          "for brand visibility, and daily tracking of brand mentions and "
          "citations in ChatGPT and Gemini",
          "https://sitechecker.pro/account/plans/"),
-        ("its core tools are listed as website crawler, website monitoring, rank "
-         "tracker, GSC dashboard, SEO dashboard and AI visibility tracker",
+        ("its core tools are listed as AI visibility tracker, website crawler, "
+         "website monitoring, rank tracker and SEO dashboard",
          "https://sitechecker.pro/account/plans/"),
         ("its plan table lists the total pages crawled across an account: 10,000 on "
-         "Basic, 50,000 on Standard, 200,000 on Premium and unlimited on Enterprise, "
+         "Basic, 50,000 on Standard and unlimited on Custom, "
          "beside unlimited site recrawls on every plan; the other published limits "
          "are on websites, tracked keywords and AI prompts",
          "https://sitechecker.pro/account/plans/"),
@@ -799,9 +799,9 @@ CHECKED_HUMAN["sf-alternatives"] = f"{_d.day} {_d.strftime('%B %Y')}"
 # These list pages take their facts and read dates from best_compared_sources.
 # Keep the historical data files unchanged for other pages and replay tests.
 try:  # build.py puts scripts/articles on the path; verify_claim_freshness.py imports it as articles.comparisons
-    from best_compared_sources import CRAWLERS, PLUGINS, READ, READ_ISO, WHITE_LABEL, claims as _compared_claims
+    from best_compared_sources import CRAWLERS, PLUGINS, READ, READ_ISO, READ_WL, READ_WL_ISO, WHITE_LABEL, claims as _compared_claims
 except ModuleNotFoundError:
-    from articles.best_compared_sources import CRAWLERS, PLUGINS, READ, READ_ISO, WHITE_LABEL, claims as _compared_claims
+    from articles.best_compared_sources import CRAWLERS, PLUGINS, READ, READ_ISO, READ_WL, READ_WL_ISO, WHITE_LABEL, claims as _compared_claims
 
 for _key, _tools in (("sf-alternatives", CRAWLERS), ("wl-tools", WHITE_LABEL),
                      ("wordpress-compared", PLUGINS)):
@@ -810,8 +810,8 @@ for _key, _tools in (("sf-alternatives", CRAWLERS), ("wl-tools", WHITE_LABEL),
         VERIFIED[_key].append(("Ahrefs SEO plugin closed permanently on 13 February 2026 at the author's request",
                                "https://wordpress.org/plugins/ahrefs-seo/"))
     DATA_CLAIM_SETS.pop(_key, None)
-    CHECKED_ISO[_key] = READ_ISO
-    CHECKED_HUMAN[_key] = READ
+    CHECKED_ISO[_key] = READ_WL_ISO if _key == "wl-tools" else READ_ISO
+    CHECKED_HUMAN[_key] = READ_WL if _key == "wl-tools" else READ
 
 
 #: The closing sentence of a verification note. Written for a competitor with a
@@ -2254,7 +2254,7 @@ order, including conversion and brand, without an account or a recurring bill.</
 
 <p>One contrast worth carrying away: Sitechecker does not count how often you crawl, and much of this
 market does. Its plans advertise unlimited recrawls, and cap the pages tracked across an account at
-10,000, 50,000 and 200,000 on the first three plans. <a href="/vs/seoptimer-alternative/">SEOptimer</a>
+10,000 on Basic and 50,000 on Standard, with no cap listed on its Custom plan. <a href="/vs/seoptimer-alternative/">SEOptimer</a>
 sells four, ten or fifty crawls a month depending on the tier, which changes how you work far more than
 any feature list does.
 Nothing here compares the quality of the two crawlers' output, because that has not been
@@ -2297,8 +2297,8 @@ measured. Both vendors' published feature lists are what this page is built from
             ("Does Sitechecker limit how much you can crawl?",
              "Not how often. Its plans advertise unlimited recrawls, unlike SEOptimer, which "
              "sells four, ten or fifty crawls a month. They do cap the total pages crawled "
-             "across an account: 10,000 on Basic, 50,000 on Standard and 200,000 on Premium, "
-             "unlimited on Enterprise. The other limits it publishes are on websites, tracked "
+             "across an account: 10,000 on Basic and 50,000 on Standard, unlimited on "
+             "its Custom plan. The other limits it publishes are on websites, tracked "
              "keywords and AI prompts. Docket has no limits of any of those kinds, because "
              "there is no account."),
         ],
@@ -3001,10 +3001,10 @@ def seomator() -> Path:
 
     def note(*sources: tuple[str, str]) -> str:
         links = "; ".join(source_link(label, url) for label, url in sources)
-        return f'<p class="table-note">SEOmator sources read 24 November 2026: {links}.</p>'
+        return f'<p class="table-note">SEOmator sources read 16 December 2026: {links}.</p>'
 
     body = f"""
-<p class="ownership">We make Check Engine, one of the tools described here. We describe SEOmator from its own pages, read on 24 November 2026, and we earn money when you buy Check Engine.</p>
+<p class="ownership">We make Check Engine, one of the tools described here. We describe SEOmator from its own pages, read on {CHECKED_HUMAN["seomator"]}, and we earn money when you buy Check Engine.</p>
 <p id="measured-answer">SEOmator is two things under one name: a monthly cloud platform for tracking AI answers and Google rankings, from $49.00 a month (it also has a free plan), and a free, open-source audit engine you run yourself.
 Check Engine is one paid app for one job: auditing a site on your own computer, with one payment instead of a subscription.
 The free engine also runs on your computer, so paying for Check Engine is a choice about the app and its report.</p>
@@ -3026,7 +3026,7 @@ Scale's reports with your own brand are marked for after launch, rather than ava
 It runs on SEOmator's infrastructure. Creating a free account adds full-site crawls described as
 251 checks, saved audits, scheduled re-runs and Search Console integration.</p>
 <p><strong>The open-source engine</strong> is free, MIT-licensed software that runs on your computer.
-The README and blog list 398 rules in release 8.0.1. The repository's short description still says 332.
+The README and blog list 398 rules, and the current release is 8.1.0. The repository's short description still says 332.
 SEOmator's own pages give different counts in different places: 172 for the web audit, 251 for the
 account dashboard, 398 in the current release description and 332 in the repository summary.
 Those are different published counts, not interchangeable measures of audit quality.</p>
@@ -3051,7 +3051,7 @@ tracked prompts, keywords and project diagnoses rather than a crawl page count.<
 
 <h2>Where Check Engine is the better fit</h2>
 <p>Pick Check Engine when you want a finished, signed installer for Mac or Windows, with no Node,
-npm or build step. SEOmator's engine needs Node and npm; its README builds the desktop app from source.
+npm or build step. SEOmator's engine needs Node and npm. Its README now offers a signed Mac disk image, but builds the Windows and Linux desktop apps from source.
 Both audit engines run locally. The SEOmator engine is free, so Check Engine's price buys its packaging and output.</p>
 <p>Against the paid platform, Check Engine offers a different purchase: one payment for a local site audit,
 with a {REFUND_DAYS}-day refund and one licence for {F.licence_covers()}. It suits someone who does not need
@@ -3091,7 +3091,7 @@ SEOmator adds score gates and a Claude Code skill.</p>
 {note(("developer tools", repo), ("platform audience", home), ("tracking plans", pricing))}
 
 <h2>Sources and read date</h2>
-{_verified_note("seomator", closing="SEOmator sources read 24 November 2026. If a detail changes, <a href='/about/'>tell us</a>.")}
+{_verified_note("seomator", closing="SEOmator sources read 16 December 2026. If a detail changes, <a href='/about/'>tell us</a>.")}
 <section id="check-engine-price">
 <h2>Check Engine's current price</h2>
 {buy_block("vs-seomator", anchor=False, try_app="vs-seomator-try-free")}
@@ -3099,7 +3099,7 @@ SEOmator adds score gates and a Claude Code skill.</p>
 """
     return render(
         cat="vs", slug="seomator-alternative",
-        published="2026-11-24", modified="2026-11-24",
+        published="2026-11-24", modified="2026-12-16",
         title="Check Engine SEO vs SEOmator: price, limits, uses",
         h1="Check Engine SEO vs SEOmator: price, limits, uses",
         desc=("SEOmator's paid tracking platform and free local audit engine compared with "
@@ -3111,18 +3111,18 @@ SEOmator adds score gates and a Claude Code skill.</p>
              "Its web audit lists 172 checks, and its free account advertises 251. The repository summary "
              "says 332 while the README and release post list 398 rules. These are the counts SEOmator "
              "publishes in those places, not a single count we can apply to every product. SEOmator sources "
-             "read 24 November 2026: " + source_link("web audit", web) + "; "
+             "read 16 December 2026: " + source_link("web audit", web) + "; "
              + source_link("repository", repo) + "; " + source_link("release post", blog) + "."),
             ("Does SEOmator's free engine need its paid tracking plan?",
              "No. The MIT-licensed engine runs on your computer for free, without an account. Its CLI "
              "starts with 10 pages and allows up to 1,000 in a run. The monthly platform is a separate "
-             "choice for tracking and an agent. SEOmator sources read 24 November 2026: "
+             "choice for tracking and an agent. SEOmator sources read 16 December 2026: "
              + source_link("local engine", repo) + "; " + source_link("platform", home) + "."),
             ("Which SEOmator audit can export a PDF for a client?",
              "The free web audit lists PDF export for its one-page result. The engine README lists JSON, "
              "HTML, Markdown and LLM output, without PDF. Check Engine's paid app exports a PDF with "
              "your logo through " + '<a href="/for/agencies/">Report branding</a>' + ". SEOmator sources "
-             "read 24 November 2026: " + source_link("web PDF", web) + "; "
+             "read 16 December 2026: " + source_link("web PDF", web) + "; "
              + source_link("CLI formats", repo) + "."),
         ],
     )

@@ -1,5 +1,5 @@
 {
-  "read": "2026-11-05",
+  "read": "2026-12-16",
   "note": "Rows without their own read date were read from the vendor's own pages on this date, in a desktop browser for the pages that fill in their prices with JavaScript. Prices are US dollar list prices for one person. A thing the page did not state is recorded as not stated, never guessed. Nothing here was measured by running the rival's software: Docket's own runs are on the page and are marked as ours.",
   "tools": [
     {
@@ -74,17 +74,17 @@
       "runs_on": "any computer that can run Docker or Python, as a web app you open in your browser",
       "sold": "free and open source under the MIT licence",
       "once": 0,
-      "free": "free, no tiers",
-      "urls": "not stated on the page read",
+      "free": "free, with no paid tier; where a self-hosted copy has accounts switched on, guest users are limited to 3 crawls per 24 hours",
+      "urls": "no cap is stated; its README settings list names a crawl-depth setting of up to 5M URLs",
       "source": "https://github.com/PhialsBasement/LibreCrawl",
       "wins": "costing nothing, and being software you can read and change",
       "features": "JavaScript rendering through Playwright, PageSpeed Insights integration, issue detection and CSV, XLSX, JSON or XML export",
-      "note": "GitHub lists no published release, so it is started from the source"
+      "note": "GitHub lists 8 published releases, the latest v2.72 on 5 December 2026, with no downloadable files; each release is a pre-built Docker image and start scripts run it"
     },
     {
       "slug": "crawly",
       "name": "Crawly",
-      "read": "2026-11-09",
+      "read": "2026-12-16",
       "runs_on": "macOS (Apple silicon and Intel), as a native Mac app; its page lists Windows and Linux as coming soon",
       "sold": "free: the page says no licence, no page cap and no Java",
       "annual": 0,
@@ -97,9 +97,9 @@
     {
       "slug": "houtini-seo-audit-console",
       "name": "Houtini SEO Audit Console",
-      "read": "2026-11-09",
+      "read": "2026-12-16",
       "runs_on": "Claude Desktop and Claude Code, as an MCP server installed with npm; it keeps its data in a SQLite database on your own PC",
-      "sold": "free and open source (Apache-2.0, per its page)",
+      "sold": "free and open source; its page names the licence only as SEE LICENSE IN LICENSE",
       "annual": 0,
       "free": "free",
       "urls": "not stated",
@@ -118,7 +118,7 @@
       "https://sitebulb.com/pricing/"
     ],
     [
-      "SEO PowerSuite platforms and the WebSite Auditor price",
+      "SEO PowerSuite platforms",
       "https://www.link-assistant.com/website-auditor/"
     ],
     [
@@ -130,11 +130,11 @@
       "https://netpeaksoftware.com/pricing"
     ],
     [
-      "LibreCrawl README: JavaScript rendering, export formats and how it is started",
+      "LibreCrawl README: JavaScript rendering, export formats, and how it is started with start scripts, Docker Compose or a pre-built Docker image for each release",
       "https://github.com/PhialsBasement/LibreCrawl#readme"
     ],
     [
-      "LibreCrawl licence and published releases, read through GitHub's API",
+      "LibreCrawl licence and published releases, read through GitHub's API: MIT licence, and 8 published releases with the latest v2.72 on 5 December 2026",
       "https://api.github.com/repos/PhialsBasement/LibreCrawl"
     ]
   ]

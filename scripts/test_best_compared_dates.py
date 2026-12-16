@@ -15,7 +15,7 @@ import best_windows_crawlers
 import comparisons
 import sf_alternatives
 import white_label
-from best_compared_sources import CRAWLERS, OWNERSHIP, PLUGINS, READ, READ_ISO, WHITE_LABEL
+from best_compared_sources import CRAWLERS, OWNERSHIP, PLUGINS, READ, READ_ISO, READ_WL, READ_WL_ISO, WHITE_LABEL
 from render import SITE
 
 # Roll back to the first reading, ten days before the reread.
@@ -73,17 +73,21 @@ def main():
     )
     for key, module, build, tools, price in pages:
         raw = read_page(module, build)
-        stale = raw.replace(READ, OLD_READ).replace(READ_ISO, OLD_ISO)
-        dates = dict.fromkeys((tool.name for tool in tools), READ)
+        # The white-label rows were read again on 16 December; the other two lists keep the 30 November reading.
+        read, read_iso = (READ_WL, READ_WL_ISO) if key == 'wl-tools' else (READ, READ_ISO)
+        old_day = date.fromisoformat(read_iso) - timedelta(days=10)
+        old_read, old_iso = f'{old_day.day} {old_day:%B %Y}', old_day.isoformat()
+        stale = raw.replace(read, old_read).replace(read_iso, old_iso)
+        dates = dict.fromkeys((tool.name for tool in tools), read)
         check_dates(raw, stale, 'section', 'data-rival', dates)
         check_dates(raw, stale, 'tr', 'data-tool', dates)
         tag = 'aside' if key == 'wl-tools' else 'p'
-        check_control(lambda page: OWNERSHIP_BLOCK.findall(unescape(page)) == [(tag, OWNERSHIP)],
+        check_control(lambda page: OWNERSHIP_BLOCK.findall(unescape(page)) == [(tag, OWNERSHIP.replace(READ, read))],
                       raw, stale, f'{key}: ownership sentence')
         check_modified(raw, key)
 
-        for registry, expected, previous in ((comparisons.CHECKED_ISO, READ_ISO, OLD_ISO),
-                                             (comparisons.CHECKED_HUMAN, READ, OLD_READ)):
+        for registry, expected, previous in ((comparisons.CHECKED_ISO, read_iso, old_iso),
+                                             (comparisons.CHECKED_HUMAN, read, old_read)):
             check_control(lambda value: value == expected, registry[key], previous, f'{key}: registry date')
         check_control(lambda page: price in page, raw, raw.replace(price, ''), f'{key}: price missing')
         for outdated in ('$7.00 a month', 'Black Friday price shown'):

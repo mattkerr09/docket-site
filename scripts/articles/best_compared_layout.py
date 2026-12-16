@@ -21,7 +21,7 @@ Tools with an unknown yearly cost follow the priced tools in their group. Trials
 We multiply a monthly price by twelve where no annual total is stated and label that calculation. Add-ons and per-client or per-report charges are marked. {extra}</p>'''
 
 
-def table(tools, caption):
+def table(tools, caption, read=READ):
     rows = []
     for t in ordered(tools):
         annual = ('Year cost not confirmed.' if t.annual is None else
@@ -29,22 +29,22 @@ def table(tools, caption):
         links = ', '.join(source_link(label, url) for label, url in t.sources)
         rows.append(f'''<tr data-tool="{escape(t.name)}"><th scope="row">{escape(t.name)}</th>
 <td>{escape(t.kind)}</td><td>{escape(t.free)}</td><td>{escape(t.feature)}</td>
-<td>{escape(t.price)} {annual}</td><td>{links}. Read {READ}.</td></tr>''')
+<td>{escape(t.price)} {annual}</td><td>{links}. Read {read}.</td></tr>''')
     return f'''<div class="wrap-tbl"><table class="cmp"><caption>{caption}</caption>
 <thead><tr><th scope="col">Tool</th><th scope="col">Where it runs</th><th scope="col">Free version and limit</th>
 <th scope="col">Stated feature</th><th scope="col">Price and year comparison</th><th scope="col">Dated sources</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
-<p class="verified-note">Checked on {escape(', '.join(t.name for t in ordered(tools)))} own pages on {READ}. Each row links the pages used.</p>'''
+<p class="verified-note">Checked on {escape(', '.join(t.name for t in ordered(tools)))} own pages on {read}. Each row links the pages used.</p>'''
 
 
-def checked(company, *sources):
+def checked(company, *sources, read=READ):
     links = ', '.join(source_link(label, url) for label, url in sources)
     owner = company + ("'" if company.endswith("s") else "'s")
-    return (f'<p class="verified-note">Checked on {owner} own pages on {READ}. '
+    return (f'<p class="verified-note">Checked on {owner} own pages on {read}. '
             f'Sources: {links}.</p>')
 
 
-def sections(tools):
+def sections(tools, read=READ):
     return '\n'.join(f'''<section data-rival="{escape(t.name)}"><h2>{escape(t.name)}</h2>
 <p>{escape(t.detail)}</p>
-{checked(t.name, *t.sources)}</section>''' for t in ordered(tools))
+{checked(t.name, *t.sources, read=read)}</section>''' for t in ordered(tools))

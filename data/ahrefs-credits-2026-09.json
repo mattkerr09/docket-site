@@ -1,7 +1,7 @@
 {
- "read": "2026-11-09",
+ "read": "2026-12-16",
  "source": "https://ahrefs.com/pricing",
- "method": "Ahrefs' rendered pricing and Site Audit pages were read in a real browser on 9 November 2026. Monthly billing is the default and an annual toggle exists. Site Audit has columns for Lite, Standard, Advanced and Enterprise only. Help-centre and FAQ facts were re-read on the same date. These are supplied verified readings, with no network access in this job.",
+ "method": "Ahrefs' rendered pricing and Site Audit pages were read in a real browser on 16 December 2026. Monthly billing is the default and an annual toggle exists. Site Audit has columns for Lite, Standard, Advanced and Enterprise only. Help-centre and FAQ facts were re-read on the same date.",
  "site_audit_crawl_credits_per_month": {
   "Lite": "100,000",
   "Standard": "500,000",
@@ -25,7 +25,7 @@
   {
    "url": "https://help.ahrefs.com/en/articles/6061657-ahrefs-usage-based-pricing-for-credit-based-plans",
    "title": "Ahrefs' usage-based pricing for credit-based plans",
-   "dated_by_ahrefs": "not stated in the supplied 9 November 2026 reading"
+   "dated_by_ahrefs": "16 October 2026"
   }
  ],
  "credit_rules": {
@@ -70,7 +70,7 @@
  },
  "site_audit": {
   "source": "https://ahrefs.com/site-audit",
-  "issues": "170+",
+  "issues": "180+",
   "urls_per_minute_claim": "170k",
   "bulk_export_formats": [
    "ZIP",

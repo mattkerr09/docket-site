@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""White-label reporting from the vendor readings dated by best_compared_sources.READ."""
+"""White-label reporting from the vendor readings dated by best_compared_sources.READ_WL."""
 from html import escape
 import json
 from pathlib import Path
 
 import facts as F
 from best_compared_layout import checked, method, sections, table
-from best_compared_sources import OWNERSHIP, READ, WHITE_LABEL
+from best_compared_sources import OWNERSHIP, READ, READ_WL, WHITE_LABEL
 from comparisons import source_link
 from render import DATA, REFUND_DAYS, _human_date, buy_block, checkout_url, render, speed_words
 
@@ -20,18 +20,18 @@ def white_label_tools() -> Path:
     offer = offer.replace(checkout_url('wl-tools-page'), checkout_url('best-white-label')).replace(
         'data-ev-button="wl-tools-page">Buy Docket', 'data-ev-button="best-white-label">Buy Docket')
     body = f'''
-<aside class="ownership">{OWNERSHIP}</aside>
+<aside class="ownership">{OWNERSHIP.replace(READ, READ_WL)}</aside>
 <p id="measured-answer">We found no ongoing free plan among these tools that includes a branded audit report you can send to clients.
 White-label SEO audit tools differ in what carries your name: a PDF, an online report or a client portal.
 {source_link('SEO PowerSuite Enterprise', 'https://www.link-assistant.com/pricing.html')} lists white-label reports at $599.00 a year for the suite.
 Check which plan includes branding, and the report format you will send, before buying.</p>
-<p>In the plans we read on {READ}, SEOPress lets you change the free plugin's branding with code,
+<p>In the plans we read on {READ_WL}, SEOPress lets you change the free plugin's branding with code,
 while Netpeak's free crawl covers 500 URLs and its branded PDF requires Pro.</p>
 <p>Open the <a href="{br['src']}">branded Check Engine sample report cover</a> to see where your agency name and logo appear above the audit results.</p>
-{checked('SEO PowerSuite', ('Enterprise plan', 'https://www.link-assistant.com/pricing.html'))}
-{method('the stated white-label feature and the plan that includes it', 'SEOPress offers white label with code in its free plugin. Free audit tiers and trials are shown separately from paid branding.', read=READ)}
+{checked('SEO PowerSuite', ('Enterprise plan', 'https://www.link-assistant.com/pricing.html'), read=READ_WL)}
+{method('the stated white-label feature and the plan that includes it', 'SEOPress offers white label with code in its free plugin. Free audit tiers and trials are shown separately from paid branding.', read=READ_WL)}
 <h2>Which tool fits the way you deliver reports?</h2>
-<p>Start with the thing the client will open. Use the plan details we read on {READ}
+<p>Start with the thing the client will open. Use the plan details we read on {READ_WL}
 to narrow the list, then ask for that exact output before comparing annual costs.</p>
 <ul>
 <li><strong>A PDF with your logo.</strong> Netpeak Spider Pro specifies a technical
@@ -54,8 +54,8 @@ per-client cost of a portal, especially when a client gets several reports.</li>
 The annual comparison is for the stated branding plan. AgencyAnalytics is per client, and Semrush My Reports is per report with any toolkit cost separate.
 For Sitechecker, the amount is twelve monthly payments rather than a quoted annual plan. SE Ranking includes Core plus the Agency Pack.
 Netpeak uses its regular price. SEOmator is listed as a planned feature, not an available white-label report.</p>
-{table(WHITE_LABEL, 'White-label tools, formats and yearly cost basis')}
-{sections(WHITE_LABEL)}
+{table(WHITE_LABEL, 'White-label tools, formats and yearly cost basis', read=READ_WL)}
+{sections(WHITE_LABEL, read=READ_WL)}
 <h2>Ask for the report you will actually send</h2>
 <p>Send the maker a short brief with your logo, the file format you need and whether clients must log in.
 Ask for a sample from the same plan you would buy. A PDF without a vendor's name does not by itself promise a custom web address or a client portal.</p>
@@ -87,7 +87,7 @@ For our report setup, see <a href="/for/agencies/">Check Engine for agencies</a>
 '''
     return render(cat='best', slug='white-label-seo-audit-tools',
                   title='White-label SEO audit tools compared', h1='White-label SEO audit tools compared',
-                  desc=f'Compare white-label report formats, required plans and year costs. Vendor sources read on {READ}, with planned features labelled.',
+                  desc=f'Compare white-label report formats, required plans and year costs. Vendor sources read on {READ_WL}, with planned features labelled.',
                   crumb='<a href="/best/">SEO tools compared</a> / White-label SEO audit tools',
                   body=body, modified='2026-12-16',
                   faq=[

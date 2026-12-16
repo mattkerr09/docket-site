@@ -10,6 +10,9 @@ from decimal import Decimal
 
 READ = '30 November 2026'
 READ_ISO = '2026-11-30'
+# The white-label rows were read again from each vendor's own pages on 16 December 2026; the other lists keep READ.
+READ_WL = '16 December 2026'
+READ_WL_ISO = '2026-12-16'
 OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe every tool '
              f'from its own pages, read on {READ}, and we earn money when you buy Check Engine.')
 
@@ -207,16 +210,16 @@ WHITE_LABEL = (
          'https://seranking.com/white-label.html',
          'The Agency Pack is an add-on to a plan. Its price does not buy the base SEO subscription. The annual comparison adds Core and the pack so the starting budget includes both.',
          ('Plans and add-on', 'https://seranking.com/subscription.html')),
-    tool('Sitechecker Premium', 'Cloud', '14-day trial; no ongoing free tier stated.',
-         'Premium lists custom domain, app interface and email branding; PDF logos described on the feature page.',
-         '$449.00 a month on monthly billing; annual plan mapping unclear.', 5388, False,
+    tool('Sitechecker Standard', 'Cloud', '14-day trial; no ongoing free tier stated.',
+         'Standard lists full white label; the feature page names custom domain, app interface and email branding, and PDF logos.',
+         '$149.00 a month on monthly billing; $125.00 a month billed annually.', 1788, False,
          'https://sitechecker.pro/white-label/',
-         'Premium names custom domain and app and email branding. The white-label feature page describes PDF logos. Whether Basic or Standard includes PDF logos was not stated, so this comparison does not promise that.',
-         ('Premium plan', 'https://sitechecker.pro/account/plans/')),
+         'Standard lists full white label, and the white-label feature page names custom domain, app and email branding and PDF logos. The pages do not say which of those Basic includes, so this comparison does not promise that.',
+         ('Standard plan', 'https://sitechecker.pro/account/plans/')),
     tool('SEOmator Scale', 'Cloud', 'Free first diagnosis; white label not included in Free.',
          'White-label reports marked after launch, not live.', '$2,490.00 a year; $249.00 a month on monthly billing.', 2490, False,
          'https://seomator.com/pricing',
-         'Scale is the only tier marked for white-label reports, and the row says after launch. Treat it as a planned feature. The pricing text is dated 25 October 2026, read on 30 November 2026.'),
+         'Scale is the only tier marked for white-label reports, and the row says after launch. Treat it as a planned feature. The pricing text is dated 25 October 2026, read on 16 December 2026.'),
 )
 
 
