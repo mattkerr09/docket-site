@@ -698,14 +698,32 @@ def for_agencies() -> Path:
 and HTML reports carry your agency's name and logo in place of Docket's and say &ldquo;Prepared
 by&rdquo; you, and you can audit as many client sites as you like for __PRICE__, on __COVERS__.
 The report below is a real one, of our own site: __PAGES__ pages audited in __SECONDS__ seconds,
-__ISSUES__ issues found, shown here with a placeholder in place of your name and logo.</p>
+__ISSUES__ findings including notices, shown here with a placeholder in place of your name and logo.</p>
 
 <figure class="shot">
-  <img src="__BR_SRC__" width="__BR_W__" height="__BR_H__" loading="lazy" decoding="async"
-       alt="Page one of a Docket audit report with Report branding set: a placeholder logo reading YOUR LOGO and the name __BR_NAME__ where Docket's mark and name would be.">
-  <figcaption>Page one of the PDF, with Report branding set to a placeholder. Without branding
-  the same page carries Docket's shield and name.</figcaption>
+  <a href="/assets/agency-sample-2026-12-16.pdf">
+    <img src="__BR_SRC__" width="__BR_W__" height="__BR_H__" decoding="async"
+         alt="Open the full branded audit PDF. The cover shows YOUR LOGO and __BR_NAME__ above the results.">
+  </a>
+  <figcaption><a href="/assets/agency-sample-2026-12-16.pdf">Open the full branded sample (18-page PDF)</a>
+  or <a href="#report-branding">set up your own name and logo</a>.</figcaption>
 </figure>
+
+<h2>What would you send the client?</h2>
+<p>Start with the cover. We took the public audit of Kerr &amp; Company dated __BR_DATE__
+and applied the sample logo and “Prepared by” credit to that copy. The name
+below the logo is the business being audited. Look at the foot of the page to see
+who prepared it. The public copy omits the addresses of links to other sites.</p>
+<p>Now follow one item from the cover to the action plan. The cover says four pages
+are blocked from indexing. On page four, under “Affected”, you can see three example
+pages and a legal disclaimer. All four returned a successful response and carried
+<code>noindex</code>. Ask the client which of those pages should appear in search.
+Give the developer only the addresses the client wants indexed. Keep the others
+with a note explaining why the instruction should stay.</p>
+<p>End with the method on page eighteen. It explains what the audit sampled. For
+instance, the scorecard says PageSpeed Insights did not run, so this score cannot
+answer a question about real visitors’ Core Web Vitals. Before promising a follow-up
+report, agree on the pages to recheck and any separate measurements the client needs.</p>
 
 <h2>What it costs against a white-label subscription</h2>
 <div class="wrap-tbl"><table class="cmp">
@@ -774,7 +792,7 @@ already in the right fields will paste it in the same afternoon.</p>
 <p>That is why every finding carries the change rather than the category, and why the CSV
 export exists: it drops straight into a Jira or Linear import without anyone retyping it.</p>
 
-<h2>Reports under your own name</h2>
+<h2 id="report-branding">Reports under your own name</h2>
 <p>In the paid version, open Reports and then Report branding, and add your agency's name and logo.
 From then on the PDF and HTML reports carry your logo and name in place of Docket's, say
 &ldquo;Prepared by&rdquo; you, and refer to &ldquo;this audit&rdquo; rather than to Docket. The CSV
@@ -832,7 +850,7 @@ __AGENCY_FORM__
             "Done. I will write once, the day it is ready, and send nothing else."),
         "__PRICE__": PRICE_COMPACT, "__COVERS__": F.licence_covers(), "__PAGES__": str(run["pages"]),
         "__SECONDS__": str(run["seconds"]), "__ISSUES__": str(run["issues"]), "__BR_SRC__": br["src"],
-        "__BR_W__": str(br["width"]), "__BR_H__": str(br["height"]), "__BR_NAME__": _html.escape(br["name"]),
+        "__BR_DATE__": _human_date("2026-12-16"), "__BR_W__": str(br["width"]), "__BR_H__": str(br["height"]), "__BR_NAME__": _html.escape(br["name"]),
         "__SO_PRO__": str(so_plans["Pro"]), "__SO_MAX__": str(so_plans["Max"]),
         "__SO_PRO_YEAR__": f"{so_plans['Pro'] * 12:,}", "__SO_MAX_YEAR__": f"{so_plans['Max'] * 12:,}",
         "__SO_READ__": _human_date(so["price_checked"]),

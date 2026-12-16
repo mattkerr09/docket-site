@@ -15,13 +15,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from check_merges import check_row, check_section, sentences  # noqa: E402
+from check_merges import check_reference, check_row, check_section, sentences  # noqa: E402
 from render import render  # noqa: E402
 
 
 def hreflang_return_tags() -> Path:
     # 21 November 2026: answer first, repair table and measured local crawl findings.
-    body = """
+    body = f"""
 <p class="lede">If page A lists page B as a language alternate, B must list A back with the
 exact same URL. Every page must list itself too. Fix hreflang return tags by generating one
 identical block for the whole set and putting it on every language version.</p>
@@ -112,6 +112,23 @@ missing self-reference is a medium finding. A site with no hreflang declarations
 this check.</p>
 <p>Add the page's final URL with the right language code. Then check independently that
 the other versions point back and that the targets load.</p>
+
+<h3>Does each language page include itself?</h3>
+<p>Read the alternate links from the page you are checking. In the shoe example
+above, open the German version and look down the list of destinations for
+<code>https://example.com/de-de/schuhe</code>. That line identifies the page itself.
+The line pointing to the English shoes supplies the other version. Copying the English link again
+cannot supply the missing German address.</p>
+<p>Look for <code>intl.hreflang_no_self</code> in the report. To reproduce the
+comparison, put the final page address beside each target and remove any trailing
+slashes from both. Keep the host, path and query intact. A redirect from an alias
+may take a visitor to the right place while leaving the declared address different.</p>
+<p>Read the Dutch and Spanish results below together. Dutch returned the English
+link, so fixing that pair would miss the actual fault. Spanish had no alternate
+list to check against itself. Start there by adding the group. Then open each
+version and verify the return links in both directions. Check the language labels
+by hand as well. A match on the address cannot establish which language the page uses.</p>
+{check_reference("intl.hreflang_self")}
 
 <h2>What a real crawl caught</h2>
 

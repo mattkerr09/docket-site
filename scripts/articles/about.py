@@ -27,7 +27,7 @@ from brand import FORMER_ADDRESS_NOTE  # noqa: E402
 import facts as F  # noqa: E402
 from render import (
     FREE_CLAUSE,  # noqa: E402
-    DMG_NAME, DMG_SIZE, MAC_HW, MACOS, ISSUES, N_CHECKS, N_LANES, PRICE_COMPACT, RELEASE, REPO,
+    DMG_NAME, DMG_SIZE, MAC_HW, MACOS, ISSUES, N_CHECKS, N_LANES, PRICE_COMPACT, REFUND_DAYS, RELEASE, REPO,
     VOLUME, render, SELLER, SELLER_CITY, SUPPORT_EMAIL, buy_strip,
     WINDOWS, WIN_PUBLISHER,
 )
@@ -194,6 +194,30 @@ def contact() -> Path:
 bug or a feature, use the public issue tracker,
 <a href="{ISSUES}">github.com/mattkerr09/docket-site/issues</a>: it is read by the person who
 writes the code, and the answer helps whoever asks next.</p>
+
+<h2>Get help with Check Engine</h2>
+<p><strong>Moving to a new computer?</strong> If you still have the old Mac or PC,
+deactivate it before activating the new one. If the old computer is lost or broken,
+email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a> and ask us to release
+that seat. Replying to your receipt keeps the order reference with the request.
+The <a href="/legal/terms/">license terms</a> explain how activations work.</p>
+<p><strong>Need a refund?</strong> Reply to your receipt and say you want a refund.
+Use the purchase date on that receipt to check the
+<a href="/legal/refunds/">{REFUND_DAYS}-day refund window</a>. The policy also explains
+when the app goes back to the free version. Keep your key and receipt private.</p>
+<p><strong>Stuck on an audit?</strong> Start with the <a href="/help/">setup and audit guides</a>.
+If a result still looks wrong, copy these lines into a
+<a href="{ISSUES}/new">public issue</a> and fill in what you can share.</p>
+<ul>
+<li>Public URL where I started the audit and page named in the result</li>
+<li>Check ID and exact wording of the finding</li>
+<li>What I expected and the source that supports it</li>
+<li>Steps that produce the result again</li>
+</ul>
+<p>For a crash, replace the finding details with your app version, macOS or Windows
+version and last action before the crash. Remove private addresses and account details
+from screenshots. If the problem could expose private data, use the
+<a href="{REPO}/security/advisories/new">private security advisory form</a> instead.</p>
 
 <p>This page used to say there was no support email, and why is worth keeping: the address the
 site first advertised could not receive mail.</p>

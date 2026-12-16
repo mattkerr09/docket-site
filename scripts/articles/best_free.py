@@ -23,7 +23,7 @@ _SF_YEAR = re.search(r"\$\d+", READINGS["rq-screaming-frog"][1][0]).group()
 #: 22 Nov 2026 (AI visibility, CEO go, fix 3): ChatGPT's E6 and E10 ("free website SEO audit tool", "how to check my website for
 #: technical SEO issues for free") named Seobility, SEOptimer and PageSpeed Insights beside Screaming Frog, Ahrefs and Search Console,
 #: and this page covered only the last three. Every figure is single-quoted data with its own reading date (verify_numbers reads
-#: triple-quoted prose). Readings: ~/ops/research/docket-competitors.md, 22 Nov 2026 entry on the free-tool checks.
+#: triple-quoted prose). Readings: docket-competitors.md, 22 Nov 2026 entry on the free-tool checks.
 _MORE_FREE = (
     ('Seobility SEO Checker', 'Analyzes any single web page for free, with no account named on the page read.',
      'A full-site audit is a Premium feature: a free 14-day trial, then $69 a month.',
@@ -203,6 +203,8 @@ different ways their audits are paid for.</p>
 {buy_block('best-free-compared', anchor=False)}
 </div>
 <h2>When does a free limit leave work undone?</h2>
+<p>If you need to send the results under your name, <a href="/best/white-label-seo-audit-tools/">check which plans include branded reports</a>
+and <a href="/for/agencies/">see what a client receives in the agency PDF</a>.</p>
 
 <p>When the free version you use has stopped answering your question:</p>
 

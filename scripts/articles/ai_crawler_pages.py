@@ -441,6 +441,8 @@ def _measurement(row: dict) -> str:
         overlap = (f'Of {_n(all_["blocked"])} blocks, {_n(all_["blocked_unnamed"])} '
                    f'{agreement} not also appear in our count of files naming it.' if all_["blocked_unnamed"] else '')
     source = sources[(row["naming_position"] + all_["named_blocked"]) % len(sources)]
+    if token == "YandexAdditionalBot":
+        source = "The survey matched shorter names too. A rule for every crawler on its own did not qualify."
     details = [
         (f'The split among files that name it is {_n(all_["named_blocked"])} with a whole-site block '
          f'and {_n(all_["named_unblocked"])} without one. Its name is absent from {_n(all_["unnamed"])} readable files. '
@@ -616,6 +618,8 @@ def _context(row: dict, rows: list[dict]) -> str:
                 and (r["publish"] or r["existing_page"])] if row["operator_group"] else []
     links = "".join(f'<li><a href="{_url(r)}">{escape(r["token"])}</a></li>' for r in siblings)
     related = f'<h2>Which other crawlers does this operator run?</h2><ul>{links}</ul>' if siblings else ''
+    if row["token"] == "YandexAdditionalBot":
+        related = f'<h2>Which other spelling appears in the survey?</h2><ul>{links}</ul>'
     collections = [
         f'We surveyed Tranco’s top {_n(method["population"])} sites on {method["collected_day"]}.',
         f'On {method["collected_day"]}, we requested robots.txt from Tranco’s top {_n(method["population"])} sites.',
@@ -1438,27 +1442,85 @@ def _exact_name_counts(rows: list[dict], confirmation: dict[str, str]) -> str:
     table = _table(["Name in the survey", "Operator source", "Files naming it",
                     "Blocks in files naming it", "All recorded blocks"], cells)
     return (table + f'<p>The October survey could read {_n(rows[0]["overall"]["readable"])} '
-            'robots.txt files. The last column also counts whole-site blocks in files where '
-            'we did not record that exact name. The counts describe the files we read.</p>')
+            'robots.txt files. In the last column we count blocks whether or not the file named '
+            'the crawler exactly. This total includes the blocks in the preceding column.</p>')
+
+
+def _rank_split(rows: list[dict]) -> str:
+    """Keep the smaller rank samples available alongside the overall counts."""
+    method = rows[0]["method"]
+    groups = [("overall", "All ranks"), ("top", f'Top {_n(method["top_limit"])}'),
+              ("rest", "Remaining ranks")]
+    cells = []
+    for row in rows:
+        for key, label in groups:
+            counts = row[key]
+            cells.append([escape(row["token"]), label, _n(counts["readable"]),
+                          f'{_n(counts["named"])} ({_p(counts["named_pct"])})',
+                          f'{_n(counts["blocked"])} ({_p(counts["blocked_pct"])})'])
+    return ('<h3>How do the counts change by site rank?</h3>'
+            '<p>Compare percentages within each Tranco group. Each percentage uses the '
+            'readable files in that row. Blocks use the broader total explained above.</p>'
+            + _table(["Name", "Ranks", "Readable files", "Named", "All blocks"], cells))
 
 
 def _name_section(row: dict, rows: list[dict]) -> str:
+    if row["slug"] not in {"google-notebooklm", "yandexadditionalbot"}:
+        return ""
+    by_slug = {item["slug"]: item for item in rows}
+    main = row["overall"]
     if row["slug"] == "google-notebooklm":
         confirmation = {"google-notebooklm": "Google lists it as a former name",
                         "notebooklm": "The Google page gives no bare name"}
-        note = ("Google names Google-GeminiNotebook as the current fetcher. The bare NotebookLM "
-                "name turned up in robots.txt. Keep its count separate when reading the survey.")
-    elif row["slug"] == "yandexadditionalbot":
+        bare = by_slug["notebooklm"]["overall"]
+        note = f"""
+<h3>Does a rule for NotebookLM cover the current fetcher?</h3>
+<p>Google names <code>Google-GeminiNotebook</code> as the current fetcher.
+Its page gives no bare <code>NotebookLM</code> token for robots.txt.
+To check an old rule, copy the entire value after <code>User-agent:</code>.
+A search for the letters “NotebookLM” will also find <code>Google-NotebookLM</code>.
+That can make a search through your file look like evidence for both spellings.</p>
+<p>In October, {bare["named"]} files named NotebookLM on its own.
+Of those, {bare["named_blocked"]} blocked it by name and {bare["named_unblocked"]}
+had no whole-site block. This count required a matching named group.
+A rule for all crawlers alone could not put a file in that row.</p>
+<p>For Google-NotebookLM we also tested access to the root against the general
+rule when no specific name matched. That broader test recorded {main["blocked"]}
+blocks, including {main["blocked_unnamed"]} in files without the exact name.
+Use {main["named_blocked"]} when you want the overlap between naming and blocking.</p>
+<p>Keep the date of a request with its full user agent. Compare it with the
+mobile and desktop strings above. A rule you find in October cannot show that
+Google was still sending the former name after August, or that a person trying
+to add a source would have been refused.</p>"""
+    else:
         confirmation = {"yandexadditionalbot": "No confirmation in our saved sources",
                         "yandexadditional": "No confirmation in our saved sources"}
-        note = ("The community list ties both names to YandexGPT quick answers. We counted each "
-                "spelling separately. Compare the exact name with your logs before editing a rule.")
-    else:
-        return ""
-    by_slug = {item["slug"]: item for item in rows}
-    return ('<h2>Which exact names appear in robots.txt?</h2>'
-            + _exact_name_counts([by_slug[slug] for slug in confirmation], confirmation)
-            + f'<p>{note}</p>')
+        short = by_slug["yandexadditional"]["overall"]
+        note = f"""
+<h3>Why are there more blocks than mentions?</h3>
+<p>For <code>YandexAdditional</code>, {short["named"]} files named the crawler.
+Of those, {short["named_blocked"]} blocked access to the root and
+{short["named_unblocked"]} did not. The other {short["blocked_unnamed"]} blocks
+came from files that named <code>Yandex</code> without listing
+<code>YandexAdditional</code>. That brings the total to {short["blocked"]},
+or {_p(short["blocked_pct"])} of the readable files.</p>
+<p>The October parser looked for the longest group name contained in the
+crawler name, ignoring case. For instance, <code>Yandex</code> occurs
+in both spellings. The survey required a matching name for these rows,
+so a <code>User-agent: *</code> rule alone could not add a block.
+A file can count in both rows. Adding the totals would count some sites twice.</p>
+<p>To check a rule on your site, look at the whole token in the request log,
+including the final “Bot” if present. Search the robots file for that exact
+spelling first, then inspect any shorter groups that could explain the survey
+result. Compare the restrictions on the particular path the visitor requested
+with the restriction on the root.</p>
+<p>The community reference attributes both entries to Yandex. We have no operator
+confirmation for either spelling. Keep the observed request, the list entry
+and the parser result separate when deciding whether to change a rule.</p>"""
+    compared = [by_slug[slug] for slug in confirmation]
+    return ('<h2 id="names">Which exact names appear in robots.txt?</h2>'
+            + _exact_name_counts(compared, confirmation)
+            + note + _rank_split(compared[1:]))
 
 
 def _ai2_section(rows: list[dict]) -> str:
@@ -1466,15 +1528,41 @@ def _ai2_section(rows: list[dict]) -> str:
                     "ai2bot-deepresearcheval": "AI2 notice gives no match",
                     "ai2bot-dolma": "AI2 notice gives no match"}
     by_slug = {row["slug"]: row for row in rows}
+    compared = [by_slug[slug] for slug in confirmation]
     source = F.ai_crawler_operator_sources()["Ai2Bot-Dolma"]
+    dolma = by_slug["ai2bot-dolma"]["overall"]
+    deep = by_slug["ai2bot-deepresearcheval"]["overall"]
     return ('<section id="ai2"><h2>AI2 crawler names</h2>'
             '<p>The <a href="https://allenai.org/crawler">AI2 crawling notice</a>, read on '
             + _read_date(source["read"]) + ', describes one crawler named AI2 Bot and gives '
             'a request string containing <code>AI2Bot</code>. The other names appear in '
             'robots.txt and in the community list. The notice gives no matching request '
             'string or robots.txt policy for those names.</p>'
-            + _exact_name_counts([by_slug[slug] for slug in confirmation], confirmation)
-            + '</section>')
+            + _exact_name_counts(compared, confirmation)
+            + f"""
+<h3>Why does Ai2Bot-Dolma have two block counts?</h3>
+<p>Use <strong>{dolma["named_blocked"]} blocks by name</strong> to answer how many
+files both named Ai2Bot-Dolma and blocked it. Of the {dolma["named"]} files that
+named it, {dolma["named_unblocked"]} had no whole-site ban. Use
+<strong>{dolma["blocked"]} total blocks</strong> to include another
+{dolma["blocked_unnamed"]} files where the survey recorded a block without
+the exact spelling.</p>
+<p>Here is how a shorter rule enters the count. The October parser looked
+for the longest group name contained in the crawler name. A group for
+<code>AI2Bot</code> could therefore match <code>Ai2Bot-Dolma</code> too.
+The survey required a matching named group for all three AI2 entries.
+Although the index includes rules for all crawlers in some other totals,
+a blanket <code>User-agent: *</code> rule on its own could not explain
+the difference here.</p>
+<p>For AI2Bot-DeepResearchEval, {deep["named_blocked"]} of the {deep["named"]}
+files naming it recorded a block. Another {deep["blocked_unnamed"]} files
+blocked it without that exact name, bringing the total to {deep["blocked"]}.
+Compare rows separately. A file can contribute to more than one row.</p>
+<p>When reading a server log, save the complete request string. Finding
+AI2Bot inside a longer name explains a possible rule match. It gives you
+no confirmation that AI2 sent that request or that the longer name belongs
+to a separate crawler.</p>"""
+            + _rank_split(compared) + '</section>')
 
 
 def _page(row: dict, rows: list[dict]) -> Path:

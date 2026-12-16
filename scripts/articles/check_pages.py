@@ -28,11 +28,11 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+import app_path
 import facts as F
 import noindex_list
 from render import render, with_next_step
 
-ENGINE = Path("/Users/matthewkerr/Projects/docket-app")
 REVISION = "0bb8e8d38a7c204064544e0ee7409fba4c25b85a"
 OUTPUT = ROOT / "data/check-pages-2026-11-11.json"
 CHECKS = "backend/seo_engine/checks/"
@@ -94,7 +94,7 @@ def jaccard(a: set[str], b: set[str]) -> float:
 
 @lru_cache(maxsize=None)
 def source_file(path: str) -> str:
-    return subprocess.run(["git", "-C", str(ENGINE), "show", f"{REVISION}:{path}"],
+    return subprocess.run(["git", "-C", str(app_path.find()), "show", f"{REVISION}:{path}"],
                           check=True, capture_output=True, text=True).stdout
 
 
@@ -1965,7 +1965,7 @@ def catalogue() -> list[dict]:
 
 
 def registry() -> dict:
-    paths = subprocess.run(["git", "-C", str(ENGINE), "ls-tree", "-r", "--name-only",
+    paths = subprocess.run(["git", "-C", str(app_path.find()), "ls-tree", "-r", "--name-only",
                             REVISION, CHECKS], check=True, capture_output=True, text=True).stdout
     found = {}
     for path in paths.splitlines():
@@ -2015,25 +2015,69 @@ HUB_TITLES = {
 
 WORKED_EXAMPLES = {
     "security.mixed_content": """
-<h2>Worked example: an insecure script and photo</h2>
-<p>Suppose the HTTPS home page links to <code>http://static.example/menu.js</code> and
-<code>http://static.example/banner.jpg</code>. A second HTTPS page loads only the banner
-over HTTP. The report puts the home page in the high-severity group once. The second page
-lands in the medium group.</p>
-<p>Open each file over HTTPS and check that it still returns the right content. Update the
-template that loads the script and the stored image address. Reload both pages with the
-browser's Network panel open. Check the script and image requests, then try the menu.</p>
+<h2>Why did the image count go up after a fix?</h2>
+<p>We ran the catalogue check “Mixed content” on a local test site. Our three
+HTML pages went into the engine as successful HTTPS responses. The home page used
+<code>http://static.test/menu.js</code> and <code>http://static.test/banner.jpg</code>.
+In the gallery we used the same image without the script. The contact page used the HTTPS
+version of the image from the start.</p>
+<div class="wrap-tbl"><table class="cmp">
+<caption>Pages listed in each finding after each edit</caption>
+<thead><tr><th scope="col">Edit</th><th scope="col">High severity</th>
+<th scope="col">Medium severity</th></tr></thead>
+<tbody>
+<tr><th scope="row">Original HTML</th><td>Home</td><td>Gallery</td></tr>
+<tr><th scope="row">Change only the script to HTTPS</th><td>None</td><td>Home and gallery</td></tr>
+<tr><th scope="row">Change the image to HTTPS on both pages</th><td>None</td><td>None</td></tr>
+</tbody></table></div>
+<p>After the first edit the home page moved into the image group. Its banner address
+had stayed exactly the same. The image count rose because the script had kept that
+page out of the image-only list. Neither list ever included the contact page.</p>
+<p>To check a repair, keep the original list of page addresses. Look for each one in
+both groups on the next run. If a page changes groups, inspect its remaining HTTP
+addresses before undoing the edit. When the same banner appears in several places,
+check whether a shared template supplies its address or an editor inserted it into
+each page separately.</p>
+<p>Our test checked markup offline. We did not load the files. On your site, confirm
+the HTTPS address returns the intended file, then reload with the Network panel open.
+Try the menu and check the photo on each page. A clean list alone cannot tell you
+whether either file still works.</p>
 """,
     "brand.positioning": """
-<h2>Worked example: a shop that repairs bikes</h2>
-<p>Suppose six indexable service pages have descriptions with no subject word in common.
-The home page says “Ride again”, the tune-up page says “Ready for spring”, and the other
-pages are just as vague. The audit has enough descriptions for the test and may flag a
-missing shared message.</p>
-<p>Say which service each page covers. “Bike repairs for flat tires” and “Bike repairs for
-loose brakes” give two distinct reasons to visit. If both “bike” and “repairs” fit three of
-the six pages, the two words meet the shared-term rule for that sample. Read each
-description aloud to check it still sounds like the service on that page.</p>
+<h2>How much wording has to overlap?</h2>
+<p>We ran “Consistent positioning statement”, the catalogue check for page descriptions,
+on a local test site. All eight pages were indexable and written in English. We gave
+each a different description and changed only the opening words between runs.</p>
+<p>Here is the complete starting set. The short sentences made it easy to isolate
+the words the check counted.</p>
+<ul>
+<li>Mend a flat tire.</li>
+<li>Adjust loose brakes.</li>
+<li>Replace a worn chain.</li>
+<li>Straighten a bent wheel.</li>
+<li>Fit a new saddle.</li>
+<li>Align the gears.</li>
+<li>Tighten a rattling rack.</li>
+<li>Check the lights.</li>
+</ul>
+<p>On the first run we got “No consistent message across your pages” at medium severity.
+We added “Bike repairs.” to the first two descriptions and ran the check again. The
+finding stayed. Adding the same phrase to the third description cleared it. Each
+word now appeared on three pages, enough for the two shared terms rule even though
+most pages still lacked both words.</p>
+<p>We reset the text and tried just “Bike.” on the first three pages. The warning
+came back. Putting that word on the fourth page cleared it again. This time a
+single term reached half the sample.</p>
+<p>To repeat the comparison on your site, put each page in its own row and
+give each subject word a column. Mark a cell once if the word appears anywhere
+in that description. Seeing the same word twice on one page still gives you
+only one mark in its column. Count down the columns before editing any copy.</p>
+<p>That last result is a reason to read the descriptions side by side. “Bike.”
+tells a reader very little about the work on offer. Cover the business name and
+ask someone to tell you which pages offer related services and which one would
+help with a loose brake. If they can answer both questions, preserve those
+distinctions. Repeating a label can silence the warning without making the
+choice any easier.</p>
 """,
 }
 

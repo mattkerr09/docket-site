@@ -4,7 +4,7 @@
 Written for ChatGPT's E9 question, "SEO audit software without a monthly subscription" (ops research/ai-visibility,
 22 Nov 2026): it named four small one-time tools from vendor pages and no page of ours. Every figure below is data in a
 single-quoted string, dated by READ_ONE_TIME, so verify_numbers (which reads triple-quoted prose) sees only derived holes.
-Readings are in ~/ops/research/docket-competitors.md (22 Nov 2026 entry on the five one-time tools).
+Readings are in docket-competitors.md (22 Nov 2026 entry on the five one-time tools).
 """
 from html import escape
 from pathlib import Path
@@ -109,6 +109,8 @@ Ask each vendor before you buy, and keep the answer with your receipt. Check the
 where it does not, the table says so.</p>
 <p>Where a tool runs also changes what you pay. A Windows-only app is no use on a Mac. A web service usually crawls from its own servers rather than from your computer,
 which matters if the site is behind a login or on a private network.</p>
+<p>Does the license cover the report you promised? See <a href="/for/agencies/">how agency branding works in Check Engine</a>
+and <a href="/best/white-label-seo-audit-tools/">compare plans that put your logo on a client report</a>.</p>
 <h2>What the subscription tools cost, for contrast</h2>
 <p>Screaming Frog's paid license is ${sf['annual_low']} a year, read {sf_day}. Ahrefs plans that include Site Audit run ${lo} to ${hi} a month, read {ah_day}.
 The entry price of each tool in the table above is below one year of Screaming Frog's license, but they are not the same products: Screaming Frog is a crawler with a free tier

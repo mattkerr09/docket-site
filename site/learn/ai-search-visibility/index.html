@@ -16,7 +16,7 @@
 <meta name="description" content="Whether a model can reach, read and quote your site. The three gates (crawler access, server-side rendering, entity clarity) with measured data.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="7b812a57a036">
+<meta name="build-id" content="2b8e0402dbb0">
 <link rel="canonical" href="https://checkengineseo.com/learn/ai-search-visibility/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1090,6 +1090,26 @@ no score.</p>
 <p>Ask the person who manages the account to confirm the setting and record the date.
 Check robots.txt and the server response separately to see what a public crawler can reach.</p>
 
+<h3>Can an audit see every AI visibility control?</h3>
+<p>No. In our <a href="/assets/agency-sample-2026-12-16.pdf#page=16">sample report on page sixteen</a>,
+the notice reads “One AI visibility control cannot be checked from outside, including
+by this audit”. It concerns a choice in Google Search Console. Reading more pages
+or making an article longer cannot reveal that choice.</p>
+<p>Keep separate entries in your audit notes for these questions.</p>
+<ul>
+<li><strong>What did the site publish?</strong> Save the rule for the crawler you
+care about and the address of the page you want it to reach.</li>
+<li><strong>What did the server return?</strong> Record the response for that page.
+If you have only read robots.txt, leave the response unknown.</li>
+<li><strong>What did the site owner choose?</strong> Ask someone with access to
+the correct property to read the control in the account. If the option is missing
+or nobody can check, record that limitation alongside the date.</li>
+</ul>
+<p>When the notice disappears, check the saved access table first. An empty table
+cannot establish that every citation-critical crawler was blocked. Even a complete
+set of blocks tells you nothing about the private choice.</p>
+<p><strong>The AI control nothing can detect</strong> (<code>unmeasurable_optout</code>, revision <code>0bb8e8d3</code>). Our <a href="/learn/audit-tool-accuracy/">field audits</a> found issues across the AI search visibility area on 14 of the 14 sites. That figure cannot tell you how often this particular check came up.</p>
+
 <h2>What about llms.txt?</h2>
 <p><code>llms.txt</code> is a proposed convention for pointing models at your best content.
 Google&rsquo;s documentation on AI Overviews says you don&rsquo;t need &ldquo;AI text files&rdquo;
@@ -1147,7 +1167,7 @@ The counts come from 6,171 readable robots.txt files read in October 2026.</p>
 <tr><td><a href="/ai-crawlers/doubaobot/">DoubaoBot</a></td><td>“AI crawler for ByteDance&#x27;s Doubao AI assistant.”</td><td>15</td><td>15</td></tr>
 <tr><td><a href="/ai-crawlers/google-notebooklm/">Google-NotebookLM</a></td><td>“AI Assistants”</td><td>79</td><td>59</td></tr>
 <tr><td><a href="/ai-crawlers/linerbot/">LinerBot</a></td><td>“AI Assistants”</td><td>83</td><td>76</td></tr>
-<tr><td><a href="/ai-crawlers/google-notebooklm/">NotebookLM</a></td><td>“AI Assistants”</td><td>11</td><td>8</td></tr>
+<tr><td><a href="/ai-crawlers/google-notebooklm/#names">NotebookLM</a></td><td>“AI Assistants”</td><td>11</td><td>8</td></tr>
 <tr><td><a href="/ai-crawlers/semrushbot-swa/">SemrushBot-SWA</a></td><td>“Checks URLs on your site for SEO Writing Assistant.”</td><td>145</td><td>138</td></tr>
 <tr><td><a href="/ai-crawlers/tongyibot/">TongyiBot</a></td><td>“AI Assistants”</td><td>24</td><td>22</td></tr>
 </tbody>

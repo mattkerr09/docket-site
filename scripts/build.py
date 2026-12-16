@@ -1945,7 +1945,7 @@ def repoint_moved_links(redirects: dict[str, str]) -> None:
             page.write_text(updated, encoding="utf-8")
 
 
-def stamp_build_id() -> str:
+def stamp_build_id(excluded_copies: dict[Path, bytes] | None = None) -> str:
     """One id over the whole tree, so a stale deploy is detectable from outside.
 
     The failure this exists for, 2026-08-17: two commits were merged and green,
@@ -1972,6 +1972,14 @@ def stamp_build_id() -> str:
     for page in SITE.rglob("*.html"):
         raw = page.read_text(encoding="utf-8")
         if "__BUILD_ID__" in raw:
+            # Hash the same placeholder on every build, even for an unchanged
+            # excluded page retaining the stamp of its last publication.
+            if excluded_copies and page in excluded_copies:
+                previous = excluded_copies[page]
+                stamp = re.search(rb'<meta name="build-id" content="([0-9a-f]{12})">', previous)
+                if stamp and raw.encode().replace(b"__BUILD_ID__", stamp[1]) == previous:
+                    page.write_bytes(previous)
+                    continue
             page.write_text(raw.replace("__BUILD_ID__", build_id), encoding="utf-8")
     # ⚠️ THE ANCHOR FILE IS WRITTEN ONLY BY A DEPLOY, AND HERE IS WHY.
     #
@@ -2064,6 +2072,15 @@ def main() -> int:
     check_redirects = {row["check_path"]: row["guide_path"] + "#check"
                        for row in merges if row["outcome"] == "redirect"}
     quality_redirects = search_quality_cut.redirects()
+    # Preserve the two explicitly excluded articles byte for byte on local
+    # rebuilds when nothing on them changed except the site-wide stamp.
+    # A changed article or a deployment always gets a fresh stamp.
+    excluded_copies = {}
+    if os.environ.get("DOCKET_DEPLOY") != "1":
+        for route in search_quality_cut.EXPLICIT_NOINDEX:
+            page = SITE / route.lstrip("/") / "index.html"
+            if page.exists():
+                excluded_copies[page] = page.read_bytes()
     check_redirects.update({path: target for path, target in quality_redirects.items()
                             if path.startswith("/checks/")})
     check_noindex = frozenset(row["check_path"] for row in merges if row["outcome"] == "noindex")
@@ -2227,7 +2244,14 @@ def main() -> int:
             branded = branded.replace("</footer>", brand.formerly_note() + "</footer>", 1)
         (SITE / relative).write_text(branded, encoding="utf-8")
 
-    repoint_moved_links(moved)
+    # Jump to the comparison for each merged name without changing redirects.
+    comparisons_by_name = {
+        old: target + ("#ai2" if target == "/ai-crawlers/" else "#names")
+        for old, target in quality_redirects.items()
+        if target in {"/ai-crawlers/", "/ai-crawlers/yandexadditionalbot/",
+                      "/ai-crawlers/google-notebooklm/"}
+    }
+    repoint_moved_links(moved | comparisons_by_name)
     # Keep internal editorial notes and literal HTML tags out of these CSS comments.
     for page in audit_pages + [SITE / path / "index.html" for path in (
             "for", "for/agencies", "for/local-business", "best/white-label-seo-audit-tools", "pricing")]:
@@ -2256,7 +2280,7 @@ def main() -> int:
     paths.add("/_redirect-map.json")
     (SITE / "_redirect-map.json").write_text(json.dumps(sorted(paths), indent=2) + "\n")
 
-    build_id = stamp_build_id()
+    build_id = stamp_build_id(excluded_copies)
     print(f"build id {build_id}. Stamped into every page and data/build-id.txt")
 
     print(f"built {len(pages)} pages")

@@ -30,6 +30,25 @@ while Netpeak's free crawl covers 500 URLs and its branded PDF requires Pro.</p>
 <p>Open the <a href="{br['src']}">branded Check Engine sample report cover</a> to see where your agency name and logo appear above the audit results.</p>
 {checked('SEO PowerSuite', ('Enterprise plan', 'https://www.link-assistant.com/pricing.html'))}
 {method('the stated white-label feature and the plan that includes it', 'SEOPress offers white label with code in its free plugin. Free audit tiers and trials are shown separately from paid branding.', read=READ)}
+<h2>Which tool fits the way you deliver reports?</h2>
+<p>Start with the thing the client will open. Use the plan details we read on {READ}
+to narrow the list, then ask for that exact output before comparing annual costs.</p>
+<ul>
+<li><strong>A PDF with your logo.</strong> Netpeak Spider Pro specifies a technical
+audit PDF and accepts PNG, JPG or SVG logos. Sitebulb Pro describes a PDF without
+its own name. We could not confirm logo upload there. If a clean PDF is enough,
+keep both on the list. If your logo is required, ask to see it on a Sitebulb export.</li>
+<li><strong>A report you can redesign and schedule.</strong> Start with SEO PowerSuite
+Enterprise. Its reporting details cover custom templates, a logo and scheduled
+delivery. Ask for a second sample using your preferred section order to see how
+much of the layout you can change.</li>
+<li><strong>A login on your domain.</strong> AgencyAnalytics lists a branded client
+portal. Budget separately for the crawl. If you also need to put your name on
+the SEO platform, compare SE Ranking with the Agency Pack and include the underlying plan.</li>
+<li><strong>Reports from an existing Semrush account.</strong> Count the reports that
+need branding. My Reports Pro charges per report. Compare that total with the
+per-client cost of a portal, especially when a client gets several reports.</li>
+</ul>
 <h2>Report branding and plan limits</h2>
 <p>The table includes audit crawlers, a WordPress plugin and reporting platforms, with the type labelled.
 The annual comparison is for the stated branding plan. AgencyAnalytics is per client, and Semrush My Reports is per report with any toolkit cost separate.

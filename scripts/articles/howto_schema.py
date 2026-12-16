@@ -17,12 +17,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from check_merges import check_row, check_section, finding_wording, sentences  # noqa: E402
+from check_merges import check_reference, check_row, check_section, finding_wording, sentences  # noqa: E402
 from render import render  # noqa: E402
 
 
 def structured_data_errors() -> Path:
-    body = """
+    body = f"""
 <p class="lede">Structured data is the one part of a page written entirely for machines, which
 means nothing about the page tells you when it is broken. It renders identically whether the
 markup is perfect, malformed, or contradicting what a visitor can see.</p>
@@ -97,6 +97,27 @@ where a linked heading leads. A question that points to a different page can be 
 <p>This is a low-severity finding. Check that the page already answers each question in
 view of the reader. If you add markup, keep it in step with those answers as they change.
 The check gives no guarantee of a rich result.</p>
+
+<h3>Do your real answers have FAQ markup?</h3>
+<p>Look for <code>schema.faq_opportunity</code> in the report. The minimum is
+3 qualifying question headings on a page without a <code>FAQPage</code>
+declaration. A list of questions alone gives you too little information to
+decide whether to add anything.</p>
+<ol>
+<li>Copy each heading into a review sheet. Beside it, put the answer a reader
+can find on that same page. Leave the space blank if you have to follow a
+link to another article to get the answer.</li>
+<li>Check the destination of any link in the heading. A jump to an answer
+further down the page is different from a link to a separate guide. Keep
+useful navigation even if it leaves you with too few questions to qualify.</li>
+<li>Read the answers for accuracy. If you add markup, compare each question
+and answer with the visible text, including any qualifications. Repeat that
+comparison whenever you edit an answer.</li>
+</ol>
+<p>A page can leave this list simply by declaring the type. Run the separate
+syntax check and read the marked-up answers again before treating the work as
+complete. There is no reason to invent another question to reach the threshold.</p>
+{check_reference("schema.opportunity")}
 
 <h2>Why the validator and the crawler disagree</h2>
 

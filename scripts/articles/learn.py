@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import facts as F  # noqa: E402
 from articles.tools_download import download_links  # noqa: E402
 from guide_crawler_links import render_section as crawler_links  # noqa: E402
+from check_merges import check_reference  # noqa: E402
 from render import DATA, FREE_LINE, INTEL, INTEL_DMG, N_CHECKS, PLATFORMS, _human_date, installer_link, render  # noqa: E402
 
 
@@ -121,6 +122,26 @@ notice is left out. The private setting still needs an account check. The notice
 no score.</p>
 <p>Ask the person who manages the account to confirm the setting and record the date.
 Check robots.txt and the server response separately to see what a public crawler can reach.</p>
+
+<h3>Can an audit see every AI visibility control?</h3>
+<p>No. In our <a href="/assets/agency-sample-2026-12-16.pdf#page=16">sample report on page sixteen</a>,
+the notice reads “One AI visibility control cannot be checked from outside, including
+by this audit”. It concerns a choice in Google Search Console. Reading more pages
+or making an article longer cannot reveal that choice.</p>
+<p>Keep separate entries in your audit notes for these questions.</p>
+<ul>
+<li><strong>What did the site publish?</strong> Save the rule for the crawler you
+care about and the address of the page you want it to reach.</li>
+<li><strong>What did the server return?</strong> Record the response for that page.
+If you have only read robots.txt, leave the response unknown.</li>
+<li><strong>What did the site owner choose?</strong> Ask someone with access to
+the correct property to read the control in the account. If the option is missing
+or nobody can check, record that limitation alongside the date.</li>
+</ul>
+<p>When the notice disappears, check the saved access table first. An empty table
+cannot establish that every citation-critical crawler was blocked. Even a complete
+set of blocks tells you nothing about the private choice.</p>
+{check_reference("ai.unmeasurable_optout")}
 
 <h2>What about llms.txt?</h2>
 <p><code>llms.txt</code> is a proposed convention for pointing models at your best content.

@@ -5,7 +5,7 @@ Written for ChatGPT's E8 question, "best desktop SEO crawler app for Windows" (o
 Screaming Frog, Sitebulb, Netpeak Spider and SEO PowerSuite WebSite Auditor, and cited roundups, not a page of ours.
 Every figure is data in a single-quoted string (verify_numbers reads triple-quoted prose). Netpeak Spider and WebSite Auditor
 use the read date from best_compared_sources.READ. The other rows keep the 22 November 2026 read date.
-Readings: ~/ops/research/docket-competitors.md.
+Readings: docket-competitors.md.
 """
 from html import escape
 from pathlib import Path
@@ -110,6 +110,8 @@ These are stated facts from those pages; we ran none of the other seven apps, so
 <p>SiteAuditLint, SEO Site Auditor and BumbleCrawl are paid once rather than yearly. Their terms, refunds and what each page says about updates are set out on
 <a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a>.</p>
 <h2>Choosing for a Windows machine</h2>
+<p>For client work, <a href="/best/white-label-seo-audit-tools/">compare the PDF options in desktop and cloud tools</a>.
+If you plan to deliver a file, <a href="/for/agencies/">review the agency sample from cover to action plan</a>.</p>
 <p>Start with what the free version lets you finish. A crawl cap that stops before the end of your site leaves pages unchecked, so write down the size of the site first.
 Then check how the app is sold: a yearly license or a monthly plan renews, while a one-time price does not, but says nothing about how long updates last.</p>
 <p>If the same team also uses a Mac, look at the Where it runs column: several of these apps run on both. Sitebulb publishes a memory minimum and a recommendation in its system requirements;

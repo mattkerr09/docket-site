@@ -70,6 +70,8 @@ starting point, and the ranked fixes give the person who edits the site a list t
 Keep the first report with its date so you can compare it with the next run. If you need a list
 for a spreadsheet or task tracker, the paid app also exports CSV.</p>
 {sample}
+<p>Sending the PDF to a client? <a href="/for/agencies/">Open a full audit with agency branding</a>.
+For a client login or a custom domain, <a href="/best/white-label-seo-audit-tools/">compare reporting tools by delivery format</a>.</p>
 
 <h2>What the audit covers</h2>
 <p>Docket audits the website. It does not check or edit a Google Business Profile, build

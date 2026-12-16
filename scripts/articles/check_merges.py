@@ -37,6 +37,21 @@ def finding_wording(row: dict, check_id: str, pattern: str) -> str:
     raise ValueError(f"Missing report wording in {check_id}: {pattern}")
 
 
+def check_reference(check_id: str) -> str:
+    """Retain the old card's catalogue label, source and area denominator."""
+    row = check_row(check_id)
+    audits = row["field_audits"]
+    return (
+        f'<p><strong>{escape(row["title"])}</strong> '
+        f'(<code>{escape(row["source"]["function"])}</code>, revision '
+        f'<code>{_data()["source_revision"][:8]}</code>). '
+        f'Our <a href="/learn/audit-tool-accuracy/">field audits</a> found issues '
+        f'across the {escape(row["lane_label"])} area on '
+        f'{audits["found"]} of the {audits["sites"]} sites. '
+        'That figure cannot tell you how often this particular check came up.</p>'
+    )
+
+
 def check_section(row: dict, heading: str, *paragraphs: str, related: bool = False) -> str:
     copy = "".join(f"<p>{escape(paragraph)}</p>\n" for paragraph in paragraphs)
     audits = row["field_audits"]

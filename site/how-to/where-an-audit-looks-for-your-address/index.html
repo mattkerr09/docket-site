@@ -16,7 +16,7 @@
 <meta name="description" content="An audit that strips page furniture cannot see the footer your address sits in, and one that reads everything called a site's single address many variations.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="7b812a57a036">
+<meta name="build-id" content="2b8e0402dbb0">
 <link rel="canonical" href="https://checkengineseo.com/how-to/where-an-audit-looks-for-your-address/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1163,6 +1163,26 @@ can show the premises of several shops while the directory itself operates onlin
 <p>Both applicable and outside scope are passes. If no pages load, or all the main content
 needs JavaScript, the result can stay open and produce a notice. Check who the markup
 describes and make key business details readable before running the audit again.</p>
+
+<h3>Should local business checks run on your site?</h3>
+<p>Read the line immediately after the check name before changing a footer.
+A pass can mean the audit ran the local checks or decided to skip them. Look
+for the following results in your report.</p>
+<ul>
+<li><strong><code>local.applies</code></strong> means the audit found a reason
+to run the checks. On a directory, pick a listing and follow its contact link.
+Compare the business named there with the name in the structured data. A shop
+can have a real address without that address belonging to the directory publisher.</li>
+<li><strong><code>local.not_applicable</code></strong> means the audit skipped
+those checks. On a software site, decide whether customers can actually visit
+the premises. Adding a map just to trigger the checks can send people to the wrong place.</li>
+<li><strong><code>local.undetermined</code></strong> means the audit could not
+decide. Check which pages loaded successfully. Open the source of the contact
+page and look for the words you can see after the scripts run. If the address
+only appears later, record that difference and repeat the check once the text
+is available in the original response.</li>
+</ul>
+<p><strong>Local business detection</strong> (<code>local_gate</code>, revision <code>0bb8e8d3</code>). Our <a href="/learn/audit-tool-accuracy/">field audits</a> found issues across the Local business SEO area on 12 of the 14 sites. That figure cannot tell you how often this particular check came up.</p>
 
 <h2>Where this sits in an audit</h2>
 

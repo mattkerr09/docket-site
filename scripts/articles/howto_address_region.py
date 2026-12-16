@@ -39,11 +39,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from check_merges import check_reference  # noqa: E402
 from render import render  # noqa: E402
 
 
 def address_region() -> Path:
-    body = """
+    body = f"""
 <p class="lede">Two of the strangest findings a local business gets are opposites of each other:
 <em>no physical address found anywhere on the site</em>, on a site whose address is at the bottom
 of every page, and <em>dozens of address variations found</em>, on a site that publishes one
@@ -191,6 +192,26 @@ can show the premises of several shops while the directory itself operates onlin
 <p>Both applicable and outside scope are passes. If no pages load, or all the main content
 needs JavaScript, the result can stay open and produce a notice. Check who the markup
 describes and make key business details readable before running the audit again.</p>
+
+<h3>Should local business checks run on your site?</h3>
+<p>Read the line immediately after the check name before changing a footer.
+A pass can mean the audit ran the local checks or decided to skip them. Look
+for the following results in your report.</p>
+<ul>
+<li><strong><code>local.applies</code></strong> means the audit found a reason
+to run the checks. On a directory, pick a listing and follow its contact link.
+Compare the business named there with the name in the structured data. A shop
+can have a real address without that address belonging to the directory publisher.</li>
+<li><strong><code>local.not_applicable</code></strong> means the audit skipped
+those checks. On a software site, decide whether customers can actually visit
+the premises. Adding a map just to trigger the checks can send people to the wrong place.</li>
+<li><strong><code>local.undetermined</code></strong> means the audit could not
+decide. Check which pages loaded successfully. Open the source of the contact
+page and look for the words you can see after the scripts run. If the address
+only appears later, record that difference and repeat the check once the text
+is available in the original response.</li>
+</ul>
+{check_reference("local.applicable")}
 
 <h2>Where this sits in an audit</h2>
 

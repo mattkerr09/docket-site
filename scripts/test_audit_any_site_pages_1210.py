@@ -99,7 +99,7 @@ def main():
         link = re.compile(r'href="' + re.escape(route) + r'["#?]')
         inbound[route] = sum(bool(link.search(page.read_text(encoding='utf-8')))
                              for page in SITE.rglob('index.html'))
-    assert inbound == {COMPARISON: 8, AGENCIES: 6}, inbound
+    assert inbound == {COMPARISON: 12, AGENCIES: 10}, inbound
 
     # Count links in article paragraphs separately from shared footer links.
     ahrefs = '/vs/ahrefs-site-audit-alternative/'

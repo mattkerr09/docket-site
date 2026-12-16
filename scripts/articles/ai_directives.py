@@ -35,6 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import facts as F  # noqa: E402
+from check_merges import check_reference  # noqa: E402
 from render import render  # noqa: E402
 
 
@@ -159,6 +160,26 @@ sits in a separate group.</p>
 severity. If the live rules already cover it or the old group contains no restriction,
 the audit reports a notice. Find the live group before you edit. Carry over the rules you
 still need, then check which rule applies before removing the old name.</p>
+
+<h3>Do your AI crawler rules still name a real crawler?</h3>
+<p>Start with the name printed in the finding. For instance, the retired name
+<code>Claude-Web</code> points to <code>ClaudeBot</code> in the audit's list of
+replacements. A search for “Claude” in the file can also turn up rules for
+search or for a user request. Keep those decisions separate.</p>
+<ol>
+<li>Copy the old group's <code>Allow</code> and <code>Disallow</code> lines into
+your notes. Mark the paths you meant to protect and any paths you meant to leave open.</li>
+<li>Find the replacement name everywhere in the file, including among the names
+above the old rules. Check what the <code>User-agent: *</code> group would do
+if no specific group applied.</li>
+<li>Compare each intended restriction with the effective rule for the replacement.
+An equal or stricter restriction explains why a retired spelling can earn only
+a notice. A stricter rule may still cover something you meant to leave open.</li>
+<li>After editing, check an address on each side of the boundary. Keep the old
+file for comparison. If the audit had no robots.txt to read, a quiet report
+cannot tell you whether the replacement was right.</li>
+</ol>
+{check_reference("ai.dead_crawler_directive")}
 
 <p>To see what your own robots.txt says to each crawler in the table, use the free
 <a href="/tools/ai-crawler-checker/">AI crawler checker</a>. For Anthropic&rsquo;s three crawlers in
