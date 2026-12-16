@@ -67,7 +67,9 @@ def test_answers():
         catalogue = {row["id"]: row["title"] for row in csv.DictReader(source)}
     for path, count in BASE.items():
         gain = body_word_count(read(path)) - count
-        assert gain >= 150, (path, gain)
+        # for/agencies lost its batch-edition waitlist section on 16 December 2026 (the form came off the page on purpose),
+        # so it keeps a smaller floor; every other answer page keeps the 150-word one.
+        assert gain >= (25 if path == "for/agencies" else 150), (path, gain)
         prose = " ".join(main_text(path).stripped_strings)
         prose = " ".join(prose.split())
         if path in CHECKS:

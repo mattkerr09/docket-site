@@ -836,18 +836,10 @@ aside, so a very large single-page application still wants a dedicated rendering
 <p>Being straight about the boundary is also, in practice, a good sales posture. A tool that
 claims everything invites the client to test the claim.</p>
 
-<h2>What exists today, and what does not yet</h2>
-<p>Today Docket audits one site at a time: you type or paste an address and run it. In the paid version your
-name and logo go on the client PDF, under Reports and then Report branding. That is everything it does for an
-agency right now.</p>
+<h2>What it does for an agency today</h2>
+<p>Docket audits one site at a time: you type or paste an address and run it. In the paid version your
+name and logo go on the client PDF, under Reports and then Report branding.</p>
 
-<h2>Agency batch edition: tell me when it&rsquo;s ready</h2>
-<p>I am thinking about an edition for agencies that would read a spreadsheet of prospect sites, audit each one on your
-own computer, make a one-page findings sheet per business with their logo and the top three fixes in plain words,
-and draft a short note about each that you edit and send yourself. Docket would never send email for you. It is not
-built, it has no price, and nothing on this page promises it will be. If it would help your agency, leave your address
-and I will write once if I build it.</p>
-__AGENCY_FORM__
 
 <div class="buy-block compact"><p class="price-line">__AGENCY_PRICE__</p>
 <div class="hero-cta">__AGENCY_DOWNLOADS__
@@ -867,11 +859,6 @@ __AGENCY_FORM__
         "__AGENCY_PRICE__": _R.price_sentence(), "__AGENCY_EVENT_PRICE__": str(_R.PRICE_TODAY),
         "__AGENCY_DOWNLOADS__": _R.download_buttons("for-agencies-try-free", "for-agencies-try-free-win"),
         "__AGENCY_DOWNLOAD_NOTES__": f'<p class="hero-note">{intel}{_R.REFUND_DAYS}-day refund{sample}.</p>',
-        "__AGENCY_FORM__": _R.interest_form(
-            _R.AGENCY_WAIT_SOURCE, "agency",
-            "Tell me if an agency batch edition gets built. I will write once, the day it is ready, and nothing else.",
-            "Tell me when it&rsquo;s ready",
-            "Done. I will write once, the day it is ready, and send nothing else."),
         "__PRICE__": PRICE_COMPACT, "__COVERS__": F.licence_covers(), "__PAGES__": str(run["pages"]),
         "__SECONDS__": str(run["seconds"]), "__ISSUES__": str(run["issues"]), "__BR_SRC__": br["src"],
         "__BR_PDF__": pdf["src"], "__BR_PAGES__": str(pdf["pages"]),
@@ -885,7 +872,7 @@ __AGENCY_FORM__
     return render(
         cat="for", slug="agencies",
         title=f"White-label SEO audit tool for agencies ({year})",
-        modified="2026-11-05",  # report branding (1.3.147), and the white-label pass above
+        modified="2026-12-16",  # the batch-edition form came off on 16 Dec 2026 (it had collected no addresses); before that, report branding (1.3.147)
         desc=(f"{_R.price_sentence()} White-label SEO audits for agencies. Put your name and logo on PDF and HTML reports. "
               "Audit as many client sites as you like."),
         h1="A white-label SEO audit tool for agencies",
@@ -2208,16 +2195,6 @@ def _pixel_history() -> str:
             "cookie until it expires; nothing on this site sets or reads it now.</p>")
 
 
-def _agency_form_privacy() -> str:
-    """The agency batch-edition interest form on /for/agencies/ (a page test, 24 Nov 2026)."""
-    return ("<p>The agencies page has a one-field form, written into the page itself, for agencies who would like to "
-            "hear if a batch edition is ever built. It makes no request unless you type an address and press the "
-            "button; then it sends that address, and the name of that list, to "
-            "<code>kerr-subscribe.kerrco.workers.dev</code>, a server we run. It stores nothing in your browser. "
-            "We use the address once, to write to you the day the edition is ready, and for nothing else. If it is "
-            "never built, we write nothing and delete the list. To be removed sooner, <a href=\"/contact/\">ask</a>.</p>")
-
-
 def _windows_form_privacy() -> str:
     """The Windows waiting-list form, while there is one; afterwards what became of the addresses."""
     if WINDOWS:
@@ -2576,7 +2553,7 @@ it; we hold nothing separately.</p>
     if not _R.FOUNDING_OPEN:
         body = _privacy_after_the_sale(body)
     body = (body.replace("<!-- pixel-history -->", _pixel_history())
-            .replace("<!-- windows-form-privacy -->", _windows_form_privacy() + _agency_form_privacy())
+            .replace("<!-- windows-form-privacy -->", _windows_form_privacy())
                 .replace("<!-- email-privacy -->", _email_privacy())
                 .replace("<!-- windows-same-app -->\n", _windows_same_app())
                 .replace("<!-- edge-probes -->", F.probe_names_html())
@@ -2597,7 +2574,7 @@ it; we hold nothing separately.</p>
         body=body,
         # From git: 884a2caee, 2026-11-04 (the crawler names the edge-access check sends). Before this the page showed
         # only "Published 6 August 2026" over changes dated 2 November (Matthew's full audit, 2026-11-04, row 19).
-        modified="2026-11-10",  # the dated "No advertising pixel" paragraph (Quality Desk; the CEO's 7 Nov item); was 2026-11-08
+        modified="2026-12-16",  # the agency-list paragraph came off with the agencies form; was 2026-11-10 (the dated "No advertising pixel" paragraph)
         schema_type="WebPage",
     )
 
