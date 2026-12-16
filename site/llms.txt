@@ -1,7 +1,7 @@
 # Check Engine SEO
 
-> Check Engine SEO is a Mac and Windows app that audits any website on your own computer: 99
-> checks across 13 areas, then one ranked plan of what to fix, in order, with the
+> Check Engine SEO is a Mac and Windows app that audits any website on your own computer:
+> 202 checks across 13 areas, then one ranked plan of what to fix, in order, with the
 > markup to paste and a client-ready PDF report. 50% off, $19.50 until December 31.
 > There is no subscription.
 
@@ -27,9 +27,9 @@ Michigan, United States.
 
 ## What it checks
 
-- 99 checks across 13 areas: AI search visibility, Brand consistency, Content quality,
-  Conversion & landing pages, Crawlability & indexing, Links, Local business SEO,
-  Tracking & campaign readiness, On-page SEO, Speed & Core Web Vitals, Structured
+- 202 checks across 13 areas: AI search visibility, Brand consistency, Content
+  quality, Conversion & landing pages, Crawlability & indexing, Links, Local business
+  SEO, Tracking & campaign readiness, On-page SEO, Speed & Core Web Vitals, Structured
   data, Security & trust and Social & sharing.
 - Every finding is ranked by impact against the effort of fixing it, and carries its
   evidence: the page it is on, the exact value found there, and the fix.
@@ -41,7 +41,7 @@ Michigan, United States.
   plus Googlebot to find server refusals the file cannot show.
 - A command-line interface ships inside the app. `checkengine audit` exits non-zero on a
   critical issue, so CI can fail a build before it ships.
-- [All 99 checks, by area](https://checkengineseo.com/learn/what-docket-checks/): the complete list, generated from the shipped build so it cannot drift from the product
+- [All 202 checks, by area](https://checkengineseo.com/learn/what-docket-checks/): the complete list, generated from the shipped build so it cannot drift from the product
 - [How Check Engine decides what to fix first](https://checkengineseo.com/learn/priority-model/): severity, impact, reach and effort, and the formula that combines them
 
 ## Sample report
@@ -51,9 +51,9 @@ Michigan, United States.
 ## Requirements
 
 - A Mac with Apple silicon or Intel running macOS 12 or later.
-- The Mac app is a 31.5 MB download, signed with a Developer ID and notarized by
+- The Mac app is a 31.9 MB download, signed with a Developer ID and notarized by
   Apple.
-- Or a PC with 64-bit Windows: the installer is an 18.1 MB download, signed by Kerr &
+- Or a PC with 64-bit Windows: the installer is a 17.8 MB download, signed by Kerr &
   Company LLC.
 - A command-line build for Linux x86_64 is on the download page.
 - AI assistants can run it: Check Engine speaks MCP over stdio, so Claude Code (claude mcp
@@ -118,8 +118,8 @@ Michigan, United States.
 - Can I use it for client work? Yes. Audit any number of sites (yours, a client's, a
   prospect's or a competitor's) and charge clients for the work. The license belongs
   to the person or company that paid; it may not be resold or sublicensed.
-- Does it run on Windows? Yes. Check Engine v1.3.169 has an installer for 64-bit Windows,
-  18.1 MB, signed by Kerr & Company LLC. It is on the download page beside the Mac app
+- Does it run on Windows? Yes. Check Engine v1.3.170 has an installer for 64-bit Windows,
+  17.8 MB, signed by Kerr & Company LLC. It is on the download page beside the Mac app
   and a command-line build for Linux x86_64.
 - How do I get help? Email support@checkengineseo.com. Questions whose answers would
   help the next person can go on the public issue tracker instead.
