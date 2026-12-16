@@ -22,7 +22,7 @@ import facts as F  # noqa: E402
 from render import SITE_BRAND, recorded_with
 from render import (_human_date, speed_words, BETA_NOTE, FREE_CLAUSE, FOUNDING_OPEN, MAC_HW, MACOS, N_CHECKS, LATER_PRICE, PRICE_COMPACT, PRICE_TODAY, RELEASE,  # noqa: E402
                     price, price_note_html, render, buy_block, rival_monthly_range, COMPETITORS,
-                    INTEL, INTEL_DMG, download_url, DATA, REFUND_DAYS, WINDOWS, N_LANES, founding_price_sentence, price_sentence)
+                    INTEL, INTEL_DMG, installer_link, DATA, REFUND_DAYS, WINDOWS, N_LANES, founding_price_sentence, price_sentence)
 
 _DOCKET_LATER = f"Docket's price of {PRICE_COMPACT}"
 
@@ -53,7 +53,7 @@ CTA = f"""
 on your machine. {CONNECTORS_WORD_CAP} optional checks fetch data it cannot produce alone; <code>--offline</code>
 turns all {CONNECTORS_WORD} off.</p>
 {buy_block("vs-page", big=False, try_app="vs-page-try-free")}
-{('<p class="intel-dl">Intel Mac? <a href="' + download_url("vs-page-try-free-intel", to=INTEL_DMG) + '" data-ev="Download" data-ev-button="vs-page-try-free-intel">Get the Intel version</a></p>') if INTEL else ''}
+{(f'<p class="intel-dl">Intel Mac? {installer_link("vs-page-try-free-intel", "Get the app", to=INTEL_DMG)}</p>') if INTEL else ''}
 </div>"""
 
 #: The same callout for the Ahrefs page, which was inside a registered link
@@ -69,7 +69,7 @@ CTA_LINK_EXPERIMENT = f"""
 on your machine. {CONNECTORS_WORD_CAP} optional checks fetch data it cannot produce alone. <code>--offline</code>
 turns all {CONNECTORS_WORD} off. <a href="/download/">Download Docket →</a></p>
 {buy_block("vs-ahrefs", big=False, try_app="vs-ahrefs-try-free", anchor=False)}
-{('<p class="intel-dl">Intel Mac? <a href="' + download_url("vs-ahrefs-try-free-intel", to=INTEL_DMG) + '" data-ev="Download" data-ev-button="vs-ahrefs-try-free-intel">Get the Intel version</a></p>') if INTEL else ''}
+{(f'<p class="intel-dl">Intel Mac? {installer_link("vs-ahrefs-try-free-intel", "Get the app", to=INTEL_DMG)}</p>') if INTEL else ''}
 </div>"""
 
 #: When the factual claims about competitors on these pages were last checked
@@ -843,8 +843,7 @@ def _top_cta(src: str, *, anchor: bool = True) -> str:
     """The next step, in the first screen: Try it free, Buy beside it, and the
     price, the refund and the Macs it runs on at the button (the content
     standard, rules 2 and 3). The ending of the page has the longer version."""
-    intel = (f'<p class="intel-dl">Intel Mac? <a href="{download_url(src + "-try-free-intel", to=INTEL_DMG)}" '
-             f'data-ev="Download" data-ev-button="{src}-try-free-intel">Get the Intel version</a></p>'
+    intel = (f'<p class="intel-dl">Intel Mac? {installer_link(src + "-try-free-intel", "Get the app", to=INTEL_DMG)}</p>'
              if INTEL else "")
     return f"""
 <div class="callout compact" id="try">

@@ -47,7 +47,7 @@ def with_system_strip(raw):
 
     def replace_strip(match):
         mac = match[1] + ' class="dl-mac"' + match["mac"].replace('>Try it free<', '>Download for Mac<')
-        intel = f'<span class="dl-mac">{match["intel"]}</span>' if match["intel"] else ""
+        intel = f'<span class="dl-mac"> &middot; {match["intel"][2:-1]}</span>' if match["intel"] else ""
         win_src = match["src"] + "-win"
         win = (f'<noscript> &middot; </noscript><a rel="nofollow" class="dl-win" '
                f'href="/dl/?src={win_src}&to={render.WIN_SETUP}" data-ev="Download" data-ev-button="{win_src}">'
@@ -70,9 +70,20 @@ class PhoneDownloadTests(unittest.TestCase):
 
     @staticmethod
     def with_download_labels(raw):
-        return (raw.replace('>Try it free for Mac</a>', '>Download for Mac</a>')
+        raw = (raw.replace('>Try it free for Mac</a>', '>Download for Mac</a>')
                 .replace('>Try it free for Windows</a>', '>Download for Windows</a>')
                 .replace('>Try it free</a>', '>Download for Mac</a>'))
+
+        def relabel(match):
+            attrs, strong, old = match.groups()
+            label = {"Download for Mac": "Download for Mac (Apple silicon)",
+                     "Intel Mac": "Download for Mac (Intel)",
+                     "Download for Windows": "Download for Windows",
+                     "Get the Mac version": "Get the app for Mac (Apple silicon)",
+                     "Get the Intel version": "Get the app for Mac (Intel)"}[old]
+            return attrs.replace(' data-ev=', f' aria-label="{label}" data-ev=') + (f"<strong>{label}</strong>" if strong else label) + "</a>"
+
+        return re.sub(r'(<a [^>]*href="/dl/\?src=[^>]+>)(<strong>)?([^<]+)(?:</strong>)?</a>', relabel, raw)
 
     @classmethod
     def setUpClass(cls):
@@ -196,6 +207,19 @@ class PhoneDownloadTests(unittest.TestCase):
             with patch.object(self.old_render, "SITE", Path(self.temp.name) / "before"):
                 before = self.old_render.render(**(args | overrides | old_overrides)).read_text()
             expected = self.with_download_labels(with_system_strip(self.with_download_forwarder(before)))
+            expected = expected.replace(self.old_render.WIN_HEAD_JS, render.WIN_HEAD_JS)
+            for start, end in (("/* Offer both installers", ".win .dl-win{"),
+                               ("@media(max-width:480px){\n  a:is(.btn,.btn-ghost)", "#buy{scroll-margin")):
+                css = render.STYLE[render.STYLE.index(start):render.STYLE.index(end)]
+                if start.startswith("/*"):
+                    old = self.old_render.STYLE
+                    expected = expected.replace(old[old.index("/* THE WINDOWS DOWNLOAD"):old.index(end)], css)
+                else:
+                    expected = expected.replace(end, css + end)
+            expected = expected.replace(self.old_render.BUY_ATTRIBUTION_JS, render.BUY_ATTRIBUTION_JS)
+            expected = expected.replace("var p={};if(a.getAttribute('data-ev-button'))",
+                                        "if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;"
+                                        "var p={};if(a.getAttribute('data-ev-button'))")
             expected = re.sub(r'/\* ---- Futuristic touches \([^,\n]+, 2026-10-09\).*?\*/',
                               '/* Teal lighting, a frosted navigation bar, and button highlights. */',
                               expected, count=1, flags=re.S)

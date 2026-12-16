@@ -67,22 +67,25 @@ class DownloadLinks(unittest.TestCase):
 
     def test_built_download_links_and_allow_list(self):
         self.assertCountEqual(self.targets, EXPECTED_TARGETS)
-        files, fallbacks, noscript_links = set(), [], []
+        files, fallbacks, choice_links = set(), [], []
         count = 0
         for path in sorted(SITE.rglob("*.html")):
             page = path.relative_to(SITE).as_posix()
             for attrs, noscript in Anchors(path.read_text(encoding="utf-8")).anchors:
                 with self.subTest(page=page, href=attrs.get("href")):
                     result = self.check_link(page, attrs)
-                    if page == "dl/index.html" and noscript:
-                        noscript_links.append(result)
+                    if page == "dl/index.html" and isinstance(result, tuple) and not result[0]:
+                        self.assertFalse(noscript)
+                        self.assertIn('id="dl-choices"', self.raw)
+                        self.assertTrue(attrs.get("aria-label"))
+                        choice_links.append(result)
                     elif isinstance(result, tuple):
                         fallbacks.append(result)
                     elif result:
                         files.add(result)
                         count += 1
         self.assertEqual(fallbacks, [("dl-go", FALLBACK)])
-        self.assertCountEqual(noscript_links, [(None, FALLBACK_PREFIX + target) for target in self.targets])
+        self.assertCountEqual(choice_links, [(None, FALLBACK_PREFIX + target) for target in self.targets])
         self.assertSetEqual(files | {DMG}, set(self.targets))
         self.assertGreaterEqual(count, 50)
         print(f"Checked {count} release download links and {len(files)} file URLs.")
@@ -142,7 +145,7 @@ const saved = JSON.stringify({exp: 2000, v: {landing_source: 'meta', ref: 'affil
 const href = '/dl/?src=test&to=' + dmg;
 function check(link, expected = {}, options = {}) {
   const {referrer = '', navigator = {}, landing = null, affiliate = null, blocked = false} = options;
-  const nodes = {'dl-targets': {textContent: JSON.stringify(targets)}, 'dl-go': {}, 'dl-file': {},
+  const nodes = {'dl-choices': {hidden: false}, 'dl-targets': {textContent: JSON.stringify(targets)}, 'dl-go': {}, 'dl-file': {},
     'dl-back': {hidden: true}, 'dl-mac': {hidden: true}, 'dl-windows': {hidden: true},
     'dl-extension': {hidden: true}, 'dl-retry': {hidden: true}};
   const started = [];
@@ -158,6 +161,16 @@ function check(link, expected = {}, options = {}) {
     Date: {now: () => 1000}, document: {referrer, getElementById: id => nodes[id]},
     sessionStorage: storage('dk_ls', landing), localStorage: storage('kc_aff', affiliate)});
   const {src = 'site-dl', to = dmg, tags = '', back} = expected;
+  if (to === null) {
+    assert.deepEqual(started, []);
+    assert.equal(nodes['dl-choices'].hidden, false);
+    assert.equal(nodes['dl-retry'].hidden, true);
+    return;
+  }
+  assert.equal(nodes['dl-choices'].hidden, true);
+  assert.equal(nodes['dl-go'].ariaLabel, nodes['dl-go'].textContent);
+  if (to.endsWith('.dmg')) assert.ok(nodes['dl-go'].textContent.includes(to === dmg ? 'Mac (Apple silicon)' : 'Mac (Intel)'));
+  if (to === win) assert.equal(nodes['dl-go'].textContent, 'Download for Windows');
   const want = endpoint + '?src=' + src + tags + '&to=' + to;
   assert.deepEqual(started, [want], link);
   assert.equal(nodes['dl-go'].href, want, link);
@@ -171,9 +184,11 @@ function check(link, expected = {}, options = {}) {
 for (const to of targets) {
   check('/dl/?src=Blog_Post.1-%26%3C%3E&to=' + to, {src: 'blog_post.1-', to});
 }
-check('/dl/?src=' + 'x'.repeat(100), {src: 'x'.repeat(60)});
-check('/dl/?src=%3C%3E');
-check('/dl/');
+check('/dl/?src=' + 'x'.repeat(100) + '&to=' + dmg, {src: 'x'.repeat(60)});
+check('/dl/?src=%3C%3E&to=' + dmg);
+check('/dl/?src=%3C%3E', {to: null});
+check('/dl/', {to: null});
+check('/dl/', {to: null}, {navigator: {platform: 'MacIntel'}});
 if (win) {
   const windows = {navigator: {userAgentData: {platform: 'Windows'}}};
   check('/dl/', {to: win}, windows);
@@ -191,7 +206,7 @@ if (win) {
     check('/dl/?src=test&to=' + to, {src: 'test', to: win}, windows);
   }
 }
-check('/dl/?src=test&to=https://evil.example', {src: 'test'});
+check('/dl/?src=test&to=https://evil.example', {src: 'test', to: null});
 check('/dl/?src=test&ct=0&ls=unknown&metadata_ref=forged&to=' + dmg, {src: 'test'});
 check(href, {src: 'test', tags: '&ls=meta'}, {affiliate: saved});
 check(href, {src: 'test', tags: '&ls=reddit'}, {landing: 'reddit', affiliate: saved});

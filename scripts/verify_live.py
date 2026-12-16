@@ -263,6 +263,7 @@ def _check_downloads(body: str) -> list:
 
 
 def main() -> None:
+    from verify_download_links import live_errors
     from verify_offer_matches_clock import problems, snapshot
     expected = snapshot()
     renderer = _renderer()
@@ -274,6 +275,7 @@ def main() -> None:
             failures.append(f"{path} returned {status or body[:60]}")
             continue
         failures.extend(f"{path}: {error}" for error in problems(body, expected))
+        failures.extend(live_errors(path, body))
         for bad in MUST_NOT_SAY:
             if bad in QUOTED_TO_CORRECT_IT.get(path, ()):
                 continue
@@ -360,6 +362,8 @@ def main() -> None:
         if status == 200:
             if path == "/llms.txt":
                 body = re.sub(r"(?m)^> ?", "", body)
+            else:
+                failures.extend(live_errors(path, body))
             failures.extend(f"{path}: {error}" for error in problems(body, expected))
         else:
             why = "404 — missing" if status == 404 else f"{status or body[:40]} after 3 tries"

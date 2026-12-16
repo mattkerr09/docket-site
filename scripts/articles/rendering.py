@@ -15,8 +15,7 @@ from render import DMG_SIZE, render  # noqa: E402
 
 
 def javascript_rendering() -> Path:
-    download = download_links("learn-javascript-rendering", "Download Docket for Mac",
-                              button=True, mac_event_attrs=' data-ev="Download"')
+    download = download_links("learn-javascript-rendering", "Download Docket", button=True)
     body = f"""
 <p class="lede">A crawler that does not run JavaScript sees the HTML your server sent, which
 on a modern site is often an empty shell. We fetched a large SaaS homepage twice: the served HTML

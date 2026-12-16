@@ -19,9 +19,9 @@ OLD_WORDING = re.compile(
 )
 COPY_FILES = {".html", ".js", ".json", ".mjs", ".py", ".txt", ".xml"}
 HOME_BUTTONS = {
-    "home-try-free": "Download for Mac",
+    "home-try-free": "Download for Mac (Apple silicon)",
     "home-hero-win": "Download for Windows",
-    "home-producthunt-mac": "Download for Mac",
+    "home-producthunt-mac": "Download for Mac (Apple silicon)",
     "home-producthunt-win": "Download for Windows",
 }
 

@@ -1582,28 +1582,28 @@ def download_redirect() -> Path:
     fallback_prefix = f"{endpoint}?src=site-dl&to="
     fallback = html.escape(fallback_prefix + DMG)
     labels = {
-        DMG: "Download for Mac with Apple silicon",
-        INTEL_DMG: "Download for Intel Mac",
-        WIN_SETUP: "Download the Windows installer",
+        DMG: "Download for Mac (Apple silicon)",
+        INTEL_DMG: "Download for Mac (Intel)",
+        WIN_SETUP: "Download for Windows",
         ai_assistants._bundle("macos"): "Download the Claude Desktop extension for Mac",
         ai_assistants._bundle("windows-x64"): "Download the Claude Desktop extension for Windows",
         ai_assistants._bundle("linux-x86_64"): "Download the Claude Desktop extension for Linux",
     }
-    noscript_links = "\n".join(
-        f'<li><a href="{html.escape(fallback_prefix + target)}" rel="nofollow">'
-        f'{html.escape(labels.get(target, target.rsplit("/", 1)[-1]))}</a></li>'
-        for target in sorted(targets, key=lambda target: target.endswith(".mcpb"))
+    choices = "\n".join(
+        f'<li><a href="{html.escape(fallback_prefix + target)}" rel="nofollow"'
+        f' aria-label="{html.escape(labels[target])}">{html.escape(labels[target])}</a></li>'
+        for target in labels if target in targets
     )
     free = FREE_LINE.partition(". Pro:")[0].removeprefix("Free: ")
     body = f"""
-<p id="dl-retry" hidden>If it did not start, <a id="dl-go" href="{fallback}">click here to download</a>.</p>
-<noscript>
-<style>#dl-mac,#dl-windows,#dl-extension{{display:block}}</style>
+<p id="dl-retry" hidden>If it did not start, try again. <a id="dl-go" href="{fallback}" aria-label="{labels[DMG]}">{labels[DMG]}</a>.</p>
+<noscript><style>#dl-mac,#dl-windows,#dl-extension{{display:block}}</style></noscript>
+<div id="dl-choices">
 <p>Choose a download for your computer.</p>
 <ul>
-{noscript_links}
+{choices}
 </ul>
-</noscript>
+</div>
 <section id="dl-mac" hidden>
 <h2>Install on a Mac</h2>
 <ol>
@@ -1646,8 +1646,10 @@ def download_redirect() -> Path:
   if (!raw || raw[1] !== to || query.getAll('to').length !== 1 || location.hash || !targets.includes(to)) {{
     var uad = navigator.userAgentData, platform = (uad && uad.platform) || navigator.platform || '';
     var onWindows = /^win/i.test(platform) || /Windows NT/.test(navigator.userAgent || '');
-    to = (onWindows && windows) || {json.dumps(DMG)};
+    if (!onWindows || !windows) return;
+    to = windows;
   }}
+  document.getElementById('dl-choices').hidden = true;
   document.getElementById('dl-mac').hidden = !to.endsWith('.dmg');
   document.getElementById('dl-windows').hidden = to !== windows;
   document.getElementById('dl-extension').hidden = !to.endsWith('.mcpb');
@@ -1681,7 +1683,10 @@ def download_redirect() -> Path:
     }}
   }} catch (e) {{}}
   var url = {json.dumps(endpoint)} + '?' + params.toString() + '&to=' + to;
-  document.getElementById('dl-go').href = url;
+  var labels = {json.dumps(labels)};
+  var retry = document.getElementById('dl-go');
+  retry.href = url;
+  retry.textContent = retry.ariaLabel = labels[to];
   document.getElementById('dl-retry').hidden = false;
   document.getElementById('dl-file').src = url;
 }})();
@@ -1727,7 +1732,7 @@ def pricing_page() -> Path:
     """
     from render import (_bundle, DMG_SIZE, FOUNDING_AFTER_DAY, FREE_LINE, MAC_HW, MACOS, MACS, NO_BUILDS, price_sentence, REFUND_DAYS,
                         FOUNDING_END_DAY, FOUNDING_END_DAY_US, PRICE_COMPACT, SALE_NAME, WINDOWS, WIN_SETUP, WIN_SETUP_SIZE,
-                        bundle_link, buy_block, download_url, windows_waitlist)
+                        bundle_link, buy_block, installer_link, windows_waitlist)
     # The prose below is this page's own. The quality gate's duplicate check
     # judged the first version (the buy block alone) a copy of 18 pages,
     # rightly: a page that is only the shared block says nothing of its own.
@@ -1750,8 +1755,7 @@ changes, and a license bought at an earlier price is never asked to pay a differ
 <p class="lede">Pay once for the full fix plan and PDF report. No subscription.</p>
 {buy_block("pricing-page", try_app="pricing-page-try-free", phone=False, sale_first=True)}
 <p class="hero-note"{' data-founding-until="' + bundle["founding_ends_at"] + '"' if founding else ""}>{bundle_line}.</p>
-<p class="hero-note">Bought it already? <a href="{download_url('pricing-page')}" data-ev="Download"
-data-ev-button="pricing-page">Get the {DMG_SIZE} Mac download</a>{(f' or <a href="{download_url("pricing-page-windows", to=WIN_SETUP)}" data-ev="Download" data-ev-button="pricing-page-windows">the {WIN_SETUP_SIZE} Windows installer</a>') if WINDOWS else ''} and paste the key from your receipt.</p>
+<p class="hero-note">Bought it already? {installer_link("pricing-page", f"Get the {DMG_SIZE} download")}{(f' or {installer_link("pricing-page-windows", "the " + WIN_SETUP_SIZE + " {system} installer", to=WIN_SETUP)}') if WINDOWS else ''} and paste the key from your receipt.</p>
 
 <h2>What an audit costs elsewhere</h2>
 <p>{comparisons.source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")} quotes an SEO audit at {comparisons.SEO_AUDIT_RANGE}, read {comparisons.CHECKED_HUMAN['audit-agency-prices-pricing']}.

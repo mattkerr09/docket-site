@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>(function(n){var u=n.userAgent||'';if(/iPhone|iPad|iPod|Android|Mobi/i.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;if(/Windows NT/.test(u))document.documentElement.classList.add('win')})(navigator)</script>
+<script>(function(n){var u=n.userAgent||'';if(/iPhone|iPad|iPod|Android|Mobi/i.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;if(/Windows NT/.test(u))document.documentElement.classList.add('win');else if(/Macintosh/.test(u))document.documentElement.classList.add('mac')})(navigator)</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="msvalidate.01" content="34D102FD9C044A2BDA597B176842725B" />
@@ -16,7 +16,7 @@
 <meta name="description" content="GitHub’s Pages setup guide gives no AI bot default or toggle. Check your publishing output, root robots.txt, and responses from the published hostname.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="84b823c85df1">
+<meta name="build-id" content="8bc742050ce5">
 <link rel="canonical" href="https://checkengineseo.com/ai-crawlers/hosts/github-pages/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -631,9 +631,11 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
   -webkit-text-fill-color:currentColor}
 .hero-sub{font-size:var(--t-xl);color:var(--text-mid);max-width:33rem;margin-bottom:1.9rem;line-height:1.6}
 .hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
-/* THE WINDOWS DOWNLOAD FIRST ON A WINDOWS DESKTOP (CEO, 2026-11-06). The head script marks the page `win` for a Windows desktop and
-   never for a phone or tablet; with no script, or on anything else, the Mac button leads as before and these stay hidden. */
+/* Offer both installers when the system is unknown, including without script. */
 .dl-win,.mac-alt{display:none}
+html:not(.mac):not(.win) a.dl-win{display:inline-block}
+html:not(.mac):not(.win) .buy-strip a.dl-win,
+html:not(.mac):not(.win) a.article-download:not(.btn){margin-left:.4em}
 .win .dl-win{display:inline-block;order:-1}
 .win .dl-mac{display:none}
 .win .mac-alt{display:block}
@@ -739,6 +741,10 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
 .buy-block.compact .price-big{font-size:2rem}.buy-block.compact .price-pay4{font-size:.8rem}
 .cta-band .price-line{justify-content:center}
 @media(max-width:480px){.price-pay4{flex-basis:100%}}
+@media(max-width:480px){
+  a:is(.btn,.btn-ghost)[href^="/dl/"]{max-width:100%;padding-inline:.35rem;letter-spacing:-.02em}
+  a.btn[href^="/dl/"][data-ev-button^="learn-"]{font-size:clamp(.8125rem,4vw,.9375rem);letter-spacing:-.04em;min-height:44px;align-content:center}
+}
 #buy{scroll-margin-top:4.5rem}.buy-block .hero-cta{margin-bottom:.7rem}
 .founding-note{margin:.2rem 0 .5rem}.founding-note code{font-size:.92em}
 .price-anchor{margin:.2rem 0 .5rem}
@@ -988,7 +994,7 @@ a>.offer-slot{margin-inline-start:.35em}
 <script>
 window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
 plausible.init()
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
 </head>
@@ -1030,7 +1036,7 @@ curl -sS -L -D - -o /dev/null -A &#x27;ClaudeBot&#x27; https://example.com/
 curl -sS -L -D - -o /dev/null -A &#x27;PerplexityBot&#x27; https://example.com/
 curl -sS -L -D - -o /dev/null -A &#x27;Google-Extended&#x27; https://example.com/
 curl -sS -L -D - -o /dev/null -A &#x27;Applebot-Extended&#x27; https://example.com/
-curl -sS -L -D - -o /dev/null -A &#x27;CCBot&#x27; https://example.com/</code></pre><h2>Keep the file check tied to the hostname</h2><p>Replace example.com below with your published hostname when fetching robots.txt. For the page requests, include the full project path if your site uses one. Compare the browser header with each named header on that same URL. If you use a custom domain, check that domain too. Save the final URL after redirects so a test on another hostname is not mistaken for a test of the intended site.</p><section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Does a private repository keep a Pages site private?</h3><p>The setup guide warns that Pages sites are publicly available even when the repository is private, where that setup is allowed. Read the published site and its visibility controls directly.</p></div><div class="faq-item"><h3>Where can I find the published GitHub Pages address?</h3><p>In the repository settings, open Pages and choose Visit site. Use that address for your checks, including the project path if the site is below one.</p></div><div class="faq-item"><h3>Can I run a Python request filter on GitHub Pages?</h3><p>The setup guide says Pages does not support server-side Python, PHP or Ruby. It describes static file publishing and does not give an AI bot request filter to configure.</p></div><div class="faq-item"><h3>Does the setup guide list GPTBot or ClaudeBot policies?</h3><p>It gives no named-bot access policy for those crawlers or the other four names on this page. A check of your own published file and response is needed to describe your site.</p></div></div></section><section aria-label="Next step"><h2>Check your site</h2><p>Start with the <a href="/tools/ai-crawler-checker/?src=host-github-pages">free AI crawler checker</a> to read the rules for your address. Then <a rel="nofollow" class="dl-mac" href="/dl/?src=host-github-pages&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg">download Check Engine</a><noscript><style>.dl-win.article-download{display:inline-block}</style> &middot; </noscript><a rel="nofollow" class="dl-win article-download" href="/dl/?src=host-github-pages-win&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="host-github-pages-win">download Check Engine<noscript> for Windows</noscript></a> for an audit on your computer.</p><div class="checkout-cta"><div class="checkout-price"><strong data-checkout-price="checkengine">50% off, $19.50 until December 31</strong></div><a rel="nofollow" class="btn buy-btn" href="/buy/?src=host-github-pages" data-ev="Buy" data-ev-price="19.5" data-ev-button="host-github-pages">Buy Check Engine<span data-confirm></span></a></div></section><section aria-label="Sources"><h2>Sources</h2><ul><li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" data-source="githubpages--docs_github_com_en_pages_getting_started_with_github_pages_creating_a_github_pag.html" data-read-at="2026-11-12T01:45:55Z">GitHub Pages setup guide</a>, read 12 November 2026 at 01:45 UTC</li></ul></section>
+curl -sS -L -D - -o /dev/null -A &#x27;CCBot&#x27; https://example.com/</code></pre><h2>Keep the file check tied to the hostname</h2><p>Replace example.com below with your published hostname when fetching robots.txt. For the page requests, include the full project path if your site uses one. Compare the browser header with each named header on that same URL. If you use a custom domain, check that domain too. Save the final URL after redirects so a test on another hostname is not mistaken for a test of the intended site.</p><section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Does a private repository keep a Pages site private?</h3><p>The setup guide warns that Pages sites are publicly available even when the repository is private, where that setup is allowed. Read the published site and its visibility controls directly.</p></div><div class="faq-item"><h3>Where can I find the published GitHub Pages address?</h3><p>In the repository settings, open Pages and choose Visit site. Use that address for your checks, including the project path if the site is below one.</p></div><div class="faq-item"><h3>Can I run a Python request filter on GitHub Pages?</h3><p>The setup guide says Pages does not support server-side Python, PHP or Ruby. It describes static file publishing and does not give an AI bot request filter to configure.</p></div><div class="faq-item"><h3>Does the setup guide list GPTBot or ClaudeBot policies?</h3><p>It gives no named-bot access policy for those crawlers or the other four names on this page. A check of your own published file and response is needed to describe your site.</p></div></div></section><section aria-label="Next step"><h2>Check your site</h2><p>Start with the <a href="/tools/ai-crawler-checker/?src=host-github-pages">free AI crawler checker</a> to read the rules for your address. Then <a rel="nofollow" class="dl-mac" href="/dl/?src=host-github-pages&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" aria-label="download Check Engine for Mac (Apple silicon)" data-ev="Download" data-ev-button="host-github-pages">download Check Engine for Mac (Apple silicon)</a><noscript><style>.dl-win.article-download{display:inline-block}</style> &middot; </noscript><a rel="nofollow" class="dl-win article-download" href="/dl/?src=host-github-pages-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" aria-label="download Check Engine for Windows" data-ev="Download" data-ev-button="host-github-pages-win">download Check Engine for Windows</a> for an audit on your computer.</p><div class="checkout-cta"><div class="checkout-price"><strong data-checkout-price="checkengine">50% off, $19.50 until December 31</strong></div><a rel="nofollow" class="btn buy-btn" href="/buy/?src=host-github-pages" data-ev="Buy" data-ev-price="19.5" data-ev-button="host-github-pages">Buy Check Engine<span data-confirm></span></a></div></section><section aria-label="Sources"><h2>Sources</h2><ul><li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" data-source="githubpages--docs_github_com_en_pages_getting_started_with_github_pages_creating_a_github_pag.html" data-read-at="2026-11-12T01:45:55Z">GitHub Pages setup guide</a>, read 12 November 2026 at 01:45 UTC</li></ul></section>
 </div></article>
 </main>
 <footer><div class="wrap-wide">
@@ -1165,8 +1171,15 @@ curl -sS -L -D - -o /dev/null -A &#x27;CCBot&#x27; https://example.com/</code></
 (function () {
   var query = new URLSearchParams(location.search);
   var params = new URLSearchParams();
-  var ct = query.get('ct');
-  if (ct !== null) params.set('ct', ct);
+  // An entry marker describes the previous hop. Confirm only this press.
+  document.addEventListener('click', function (event) {
+    if (!event.isTrusted || event.defaultPrevented) return;
+    var link = event.target.closest && event.target.closest('a[href^="/buy/?src="]');
+    if (!link) return;
+    var press = new URLSearchParams(link.search);
+    press.set('ct', '1');
+    link.setAttribute('href', '/buy/?' + press.toString());
+  }, true);
   var sources = /^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/;
   var landing = (query.get('ref') || query.get('via') || query.get('utm_source') || '').toLowerCase();
   if (landing === 'chatgpt.com') landing = 'chatgpt';

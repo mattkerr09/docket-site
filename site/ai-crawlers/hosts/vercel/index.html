@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>(function(n){var u=n.userAgent||'';if(/iPhone|iPad|iPod|Android|Mobi/i.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;if(/Windows NT/.test(u))document.documentElement.classList.add('win')})(navigator)</script>
+<script>(function(n){var u=n.userAgent||'';if(/iPhone|iPad|iPod|Android|Mobi/i.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;if(/Windows NT/.test(u))document.documentElement.classList.add('win');else if(/Macintosh/.test(u))document.documentElement.classList.add('mac')})(navigator)</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="msvalidate.01" content="34D102FD9C044A2BDA597B176842725B" />
@@ -16,7 +16,7 @@
 <meta name="description" content="Vercel starts its AI Bots Managed Ruleset at Allow. Find the two category controls, review custom rules, and compare curl requests with robots.txt.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="84b823c85df1">
+<meta name="build-id" content="8bc742050ce5">
 <link rel="canonical" href="https://checkengineseo.com/ai-crawlers/hosts/vercel/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -631,9 +631,11 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
   -webkit-text-fill-color:currentColor}
 .hero-sub{font-size:var(--t-xl);color:var(--text-mid);max-width:33rem;margin-bottom:1.9rem;line-height:1.6}
 .hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
-/* THE WINDOWS DOWNLOAD FIRST ON A WINDOWS DESKTOP (CEO, 2026-11-06). The head script marks the page `win` for a Windows desktop and
-   never for a phone or tablet; with no script, or on anything else, the Mac button leads as before and these stay hidden. */
+/* Offer both installers when the system is unknown, including without script. */
 .dl-win,.mac-alt{display:none}
+html:not(.mac):not(.win) a.dl-win{display:inline-block}
+html:not(.mac):not(.win) .buy-strip a.dl-win,
+html:not(.mac):not(.win) a.article-download:not(.btn){margin-left:.4em}
 .win .dl-win{display:inline-block;order:-1}
 .win .dl-mac{display:none}
 .win .mac-alt{display:block}
@@ -739,6 +741,10 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
 .buy-block.compact .price-big{font-size:2rem}.buy-block.compact .price-pay4{font-size:.8rem}
 .cta-band .price-line{justify-content:center}
 @media(max-width:480px){.price-pay4{flex-basis:100%}}
+@media(max-width:480px){
+  a:is(.btn,.btn-ghost)[href^="/dl/"]{max-width:100%;padding-inline:.35rem;letter-spacing:-.02em}
+  a.btn[href^="/dl/"][data-ev-button^="learn-"]{font-size:clamp(.8125rem,4vw,.9375rem);letter-spacing:-.04em;min-height:44px;align-content:center}
+}
 #buy{scroll-margin-top:4.5rem}.buy-block .hero-cta{margin-bottom:.7rem}
 .founding-note{margin:.2rem 0 .5rem}.founding-note code{font-size:.92em}
 .price-anchor{margin:.2rem 0 .5rem}
@@ -988,7 +994,7 @@ a>.offer-slot{margin-inline-start:.35em}
 <script>
 window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
 plausible.init()
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
 </head>
@@ -1030,7 +1036,7 @@ curl -sS -L -D - -o /dev/null -A &#x27;ClaudeBot&#x27; https://example.com/
 curl -sS -L -D - -o /dev/null -A &#x27;PerplexityBot&#x27; https://example.com/
 curl -sS -L -D - -o /dev/null -A &#x27;Google-Extended&#x27; https://example.com/
 curl -sS -L -D - -o /dev/null -A &#x27;Applebot-Extended&#x27; https://example.com/
-curl -sS -L -D - -o /dev/null -A &#x27;CCBot&#x27; https://example.com/</code></pre><h2>More help for this host</h2><ul><li><a href="/ai-crawlers/hosts/vercel/gptbot/">GPTBot on Vercel</a></li></ul><section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Why does Vercel show both Off and Allow?</h3><p>The saved docs use Off for inactive Bot Protection and Allow for the inactive AI Bots Managed Ruleset. These are two controls. Check which ruleset you are reading in Bot Management.</p></div><div class="faq-item"><h3>Can I watch AI traffic before blocking it?</h3><p>Yes. Choose Log for the AI category you want to inspect. Vercel says this records the traffic without blocking it. Publish the change and review your project traffic.</p></div><div class="faq-item"><h3>Who can apply a Vercel firewall change?</h3><p>The ruleset guide lists Project administrator, Team member or Security access for configuring, saving and applying rules. It lists separate viewing roles. Check your role if the settings are visible but cannot be saved.</p></div><div class="faq-item"><h3>Where is the bot-specific GPTBot fix?</h3><p>The guide linked below walks through the GPTBot user-agent rule, the three available actions and how to compare it with the broader AI category. Use it when your request is caught by an explicit GPTBot rule.</p></div></div></section><section aria-label="Next step"><h2>Check your site</h2><p>Start with the <a href="/tools/ai-crawler-checker/?src=host-vercel">free AI crawler checker</a> to read the rules for your address. Then <a rel="nofollow" class="dl-mac" href="/dl/?src=host-vercel&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg">download Check Engine</a><noscript><style>.dl-win.article-download{display:inline-block}</style> &middot; </noscript><a rel="nofollow" class="dl-win article-download" href="/dl/?src=host-vercel-win&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="host-vercel-win">download Check Engine<noscript> for Windows</noscript></a> for an audit on your computer.</p><div class="checkout-cta"><div class="checkout-price"><strong data-checkout-price="checkengine">50% off, $19.50 until December 31</strong></div><a rel="nofollow" class="btn buy-btn" href="/buy/?src=host-vercel" data-ev="Buy" data-ev-price="19.5" data-ev-button="host-vercel">Buy Check Engine<span data-confirm></span></a></div></section><section aria-label="Sources"><h2>Sources</h2><ul><li><a href="https://vercel.com/docs/vercel-firewall/vercel-waf/managed-rulesets" data-source="vercel--vercel_com_docs_vercel_firewall_vercel_waf_managed_rulesets.html" data-read-at="2026-11-12T01:45:35Z">Vercel managed rules</a>, read 12 November 2026 at 01:45 UTC</li><li><a href="https://vercel.com/kb/guide/how-to-block-bots-openai-gptbot" data-source="vercel--vercel_com_kb_guide_how_to_block_bots_openai_gptbot.html" data-read-at="2026-11-12T01:45:36Z">Vercel GPTBot guide</a>, read 12 November 2026 at 01:45 UTC</li></ul></section>
+curl -sS -L -D - -o /dev/null -A &#x27;CCBot&#x27; https://example.com/</code></pre><h2>More help for this host</h2><ul><li><a href="/ai-crawlers/hosts/vercel/gptbot/">GPTBot on Vercel</a></li></ul><section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Why does Vercel show both Off and Allow?</h3><p>The saved docs use Off for inactive Bot Protection and Allow for the inactive AI Bots Managed Ruleset. These are two controls. Check which ruleset you are reading in Bot Management.</p></div><div class="faq-item"><h3>Can I watch AI traffic before blocking it?</h3><p>Yes. Choose Log for the AI category you want to inspect. Vercel says this records the traffic without blocking it. Publish the change and review your project traffic.</p></div><div class="faq-item"><h3>Who can apply a Vercel firewall change?</h3><p>The ruleset guide lists Project administrator, Team member or Security access for configuring, saving and applying rules. It lists separate viewing roles. Check your role if the settings are visible but cannot be saved.</p></div><div class="faq-item"><h3>Where is the bot-specific GPTBot fix?</h3><p>The guide linked below walks through the GPTBot user-agent rule, the three available actions and how to compare it with the broader AI category. Use it when your request is caught by an explicit GPTBot rule.</p></div></div></section><section aria-label="Next step"><h2>Check your site</h2><p>Start with the <a href="/tools/ai-crawler-checker/?src=host-vercel">free AI crawler checker</a> to read the rules for your address. Then <a rel="nofollow" class="dl-mac" href="/dl/?src=host-vercel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" aria-label="download Check Engine for Mac (Apple silicon)" data-ev="Download" data-ev-button="host-vercel">download Check Engine for Mac (Apple silicon)</a><noscript><style>.dl-win.article-download{display:inline-block}</style> &middot; </noscript><a rel="nofollow" class="dl-win article-download" href="/dl/?src=host-vercel-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" aria-label="download Check Engine for Windows" data-ev="Download" data-ev-button="host-vercel-win">download Check Engine for Windows</a> for an audit on your computer.</p><div class="checkout-cta"><div class="checkout-price"><strong data-checkout-price="checkengine">50% off, $19.50 until December 31</strong></div><a rel="nofollow" class="btn buy-btn" href="/buy/?src=host-vercel" data-ev="Buy" data-ev-price="19.5" data-ev-button="host-vercel">Buy Check Engine<span data-confirm></span></a></div></section><section aria-label="Sources"><h2>Sources</h2><ul><li><a href="https://vercel.com/docs/vercel-firewall/vercel-waf/managed-rulesets" data-source="vercel--vercel_com_docs_vercel_firewall_vercel_waf_managed_rulesets.html" data-read-at="2026-11-12T01:45:35Z">Vercel managed rules</a>, read 12 November 2026 at 01:45 UTC</li><li><a href="https://vercel.com/kb/guide/how-to-block-bots-openai-gptbot" data-source="vercel--vercel_com_kb_guide_how_to_block_bots_openai_gptbot.html" data-read-at="2026-11-12T01:45:36Z">Vercel GPTBot guide</a>, read 12 November 2026 at 01:45 UTC</li></ul></section>
 </div></article>
 </main>
 <footer><div class="wrap-wide">
@@ -1165,8 +1171,15 @@ curl -sS -L -D - -o /dev/null -A &#x27;CCBot&#x27; https://example.com/</code></
 (function () {
   var query = new URLSearchParams(location.search);
   var params = new URLSearchParams();
-  var ct = query.get('ct');
-  if (ct !== null) params.set('ct', ct);
+  // An entry marker describes the previous hop. Confirm only this press.
+  document.addEventListener('click', function (event) {
+    if (!event.isTrusted || event.defaultPrevented) return;
+    var link = event.target.closest && event.target.closest('a[href^="/buy/?src="]');
+    if (!link) return;
+    var press = new URLSearchParams(link.search);
+    press.set('ct', '1');
+    link.setAttribute('href', '/buy/?' + press.toString());
+  }, true);
   var sources = /^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/;
   var landing = (query.get('ref') || query.get('via') || query.get('utm_source') || '').toLowerCase();
   if (landing === 'chatgpt.com') landing = 'chatgpt';

@@ -339,12 +339,21 @@ def download_buttons(mac_src: str, win_src: str, *, size: str = "", both: bool =
     # The normal CTA follows the visitor's OS. The welcome strip shows both.
     mac_class = "" if both else (" dl-mac" if WINDOWS else "")
     win_class = "" if both else " dl-win"
-    out = [f'<a class="btn-ghost{size}{mac_class}" href="{download_url(mac_src)}" '
-           f'data-ev="Download" data-ev-button="{mac_src}">Download for Mac</a>']
-    if WINDOWS:
-        out.append(f'<a class="btn{size}{win_class}" href="{download_url(win_src, to=WIN_SETUP)}" '
-                   f'data-ev="Download" data-ev-button="{win_src}">Download for Windows</a>')
-    return "".join(out)
+    mac = installer_link(mac_src, css=f"btn-ghost{size}{mac_class}")
+    win = installer_link(win_src, to=WIN_SETUP, css=f"btn{size}{win_class}") if WINDOWS else ""
+    return mac + win
+
+
+def installer_link(src: str, action: str = "Download", *, to: str = "", css: str = "",
+                   strong: bool = False) -> str:
+    """Keep the visible and accessible system labels tied to the installer."""
+    target = to or DMG
+    system = {DMG: "Mac (Apple silicon)", INTEL_DMG: "Mac (Intel)", WIN_SETUP: "Windows"}[target]
+    label = escape(action.replace("{system}", system) if "{system}" in action else f"{action} for {system}")
+    classes = f' class="{css}"' if css else ""
+    text = f"<strong>{label}</strong>" if strong else label
+    return (f'<a{classes} href="{download_url(src, to=target)}" aria-label="{label}" '
+            f'data-ev="Download" data-ev-button="{src}">{text}</a>')
 
 
 PRO_VALUE = "Pro shows how to fix every problem, gives you code to paste, and lets you export a PDF report."
@@ -419,8 +428,7 @@ def buy_block(src: str, *, sample: bool = True, big: bool = True,
     if sale_first:
         out.append(requirements)
     if try_app and WINDOWS:
-        out.append(f'<p class="mac-alt hero-note">On a Mac? <a href="{download_url(src + "-mac")}" data-ev="Download" '
-                   f'data-ev-button="{src}-mac">Get the Mac version</a>.</p>')
+        out.append(f'<p class="mac-alt hero-note">On a Mac? {installer_link(src + "-mac", "Get the app")}.</p>')
     if try_app and phone:
         out.append(PHONE_LINK)
     if FOUNDING_LINE:
@@ -457,20 +465,18 @@ def buy_strip(src: str) -> str:
     refund next to Buy."""
     try_src = tag(src, "-try-free")
     intel_src = tag(src, "-try-free-intel")
-    intel = (f'<span class="dl-mac"> (<a href="{download_url(intel_src, to=INTEL_DMG)}" data-ev="Download" '
-             f'data-ev-button="{intel_src}">Intel Mac</a>)</span>' if INTEL else "")
+    intel = (f'<span class="dl-mac"> &middot; {installer_link(intel_src, to=INTEL_DMG)}</span>'
+             if INTEL else "")
     win_src = tag(src, "-try-free-win")
-    win = (f'<noscript> &middot; </noscript><a class="dl-win" href="{download_url(win_src, to=WIN_SETUP)}" '
-           f'data-ev="Download" data-ev-button="{win_src}">'
-           '<strong>Download for Windows</strong></a>' if WINDOWS else "")
+    win = ('<noscript> &middot; </noscript>' + installer_link(win_src, to=WIN_SETUP, css="dl-win", strong=True)
+           if WINDOWS else "")
     sample = (f' &middot; <a href="{SAMPLE_REPORT}" data-ev="Sample report" data-ev-button="{src}">'
               f'See a sample report</a>' if HAS_SAMPLE else "")
     # The founding part carries its own separator, so the page's switch can remove it whole at FOUNDING_ENDS_AT.
     founding = (f'<span{FOUNDING_UNTIL}> &middot; {founding_price_sentence()} '
                 f'{CHECKOUT_HELP}</span>'
                 if FOUNDING_OPEN else "")
-    strip = (f'<aside class="buy-strip"><p><a class="dl-mac" href="{download_url(try_src)}" data-ev="Download" '
-            f'data-ev-button="{try_src}"><strong>Download for Mac</strong></a>{intel}{win}: your score and '
+    strip = (f'<aside class="buy-strip"><p>{installer_link(try_src, css="dl-mac", strong=True)}{intel}{win}: your score and '
             f'every problem by name, worst first, with the worst one in full &middot; '
             f'<a href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" '
             f'data-ev-button="{src}">Buy Docket</a>, {REFUND_DAYS}-day refund'
@@ -497,8 +503,7 @@ def next_step_block(src: str, *, short: bool = False) -> str:
     block (buy_strip), and the section hubs, which are where a visitor lands to
     choose, ended in nothing. `src` is the page's tag ("hub-vs"); the free
     download is counted as `<src>-try-free`, and `<src>-try-free-intel` for Intel."""
-    intel = (f'<p class="intel-dl dl-mac">Intel Mac? <a href="{download_url(src + "-try-free-intel", to=INTEL_DMG)}" '
-             f'data-ev="Download" data-ev-button="{src}-try-free-intel">Get the Intel version</a></p>'
+    intel = (f'<p class="intel-dl dl-mac">Intel Mac? {installer_link(src + "-try-free-intel", "Get the app", to=INTEL_DMG)}</p>'
              if INTEL and not short else "")
     # `short` is for the small support pages (/help/, /support/, /faq/): the whole block is most of such a page, and the
     # lint's near-duplicate check (28% shared 8-word shingles) failed them against 50 pages on 24 Nov 2026. It keeps the
@@ -668,15 +673,15 @@ NO_BUILDS = ("" if WINDOWS else
 #: tablet is never `win` (an iPad reports a Mac, so a "Mac" with a touch screen is a tablet). Nothing is sent anywhere.
 WIN_HEAD_JS = ("<script>(function(n){var u=n.userAgent||'';if(/iPhone|iPad|iPod|Android|Mobi/i.test(u)||"
                "(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;if(/Windows NT/.test(u))"
-               "document.documentElement.classList.add('win')})(navigator)</script>") if WINDOWS else ""
+               "document.documentElement.classList.add('win');else if(/Macintosh/.test(u))"
+               "document.documentElement.classList.add('mac')})(navigator)</script>") if WINDOWS else ""
 
 
 def windows_download(src: str, *, lead: str = "On Windows?") -> str:
     """One line offering the Windows installer, through the counted /dl link. "" before WINDOWS."""
     if not WINDOWS:
         return ""
-    paragraph = (f'<p class="win-dl">{lead} <a href="{download_url(src + "-windows", to=WIN_SETUP)}" '
-            f'data-ev="Download" data-ev-button="{src}-windows">Download Docket {RELEASE} for Windows</a> '
+    paragraph = (f'<p class="win-dl">{lead} {installer_link(src + "-windows", "Download Docket", to=WIN_SETUP)} '
             f'({WIN_SETUP_SIZE}, 64-bit, signed by {WIN_PUBLISHER}). Or '
             # The Store is the second option, never instead of the direct link: the direct link is the counted path
             # (hub /dl). Store installs are rated there, which the listing needs (CEO, 2026-11-08). cid tags the placement
@@ -1822,9 +1827,11 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
   -webkit-text-fill-color:currentColor}
 .hero-sub{font-size:var(--t-xl);color:var(--text-mid);max-width:33rem;margin-bottom:1.9rem;line-height:1.6}
 .hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
-/* THE WINDOWS DOWNLOAD FIRST ON A WINDOWS DESKTOP (CEO, 2026-11-06). The head script marks the page `win` for a Windows desktop and
-   never for a phone or tablet; with no script, or on anything else, the Mac button leads as before and these stay hidden. */
+/* Offer both installers when the system is unknown, including without script. */
 .dl-win,.mac-alt{display:none}
+html:not(.mac):not(.win) a.dl-win{display:inline-block}
+html:not(.mac):not(.win) .buy-strip a.dl-win,
+html:not(.mac):not(.win) a.article-download:not(.btn){margin-left:.4em}
 .win .dl-win{display:inline-block;order:-1}
 .win .dl-mac{display:none}
 .win .mac-alt{display:block}
@@ -1930,6 +1937,10 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
 .buy-block.compact .price-big{font-size:2rem}.buy-block.compact .price-pay4{font-size:.8rem}
 .cta-band .price-line{justify-content:center}
 @media(max-width:480px){.price-pay4{flex-basis:100%}}
+@media(max-width:480px){
+  a:is(.btn,.btn-ghost)[href^="/dl/"]{max-width:100%;padding-inline:.35rem;letter-spacing:-.02em}
+  a.btn[href^="/dl/"][data-ev-button^="learn-"]{font-size:clamp(.8125rem,4vw,.9375rem);letter-spacing:-.04em;min-height:44px;align-content:center}
+}
 #buy{scroll-margin-top:4.5rem}.buy-block .hero-cta{margin-bottom:.7rem}
 .founding-note{margin:.2rem 0 .5rem}.founding-note code{font-size:.92em}
 .price-anchor{margin:.2rem 0 .5rem}
@@ -2714,8 +2725,15 @@ BUY_ATTRIBUTION_JS = f"""<script id="buy-attribution">
 (function () {{
   var query = new URLSearchParams(location.search);
   var params = new URLSearchParams();
-  var ct = query.get('ct');
-  if (ct !== null) params.set('ct', ct);
+  // An entry marker describes the previous hop. Confirm only this press.
+  document.addEventListener('click', function (event) {{
+    if (!event.isTrusted || event.defaultPrevented) return;
+    var link = event.target.closest && event.target.closest('a[href^="/buy/?src="]');
+    if (!link) return;
+    var press = new URLSearchParams(link.search);
+    press.set('ct', '1');
+    link.setAttribute('href', '/buy/?' + press.toString());
+  }}, true);
   var sources = /{LANDING_SOURCE_PATTERN}/;
   var landing = (query.get('ref') || query.get('via') || query.get('utm_source') || '').toLowerCase();
   if (landing === 'chatgpt.com') landing = 'chatgpt';
@@ -2744,9 +2762,9 @@ PLAUSIBLE_STUB = (
     'plausible.init()\n'
 )
 
-ANALYTICS = (
+WIDGETS = (
     '<!-- Privacy-friendly analytics by Plausible -->\n'
-        # The assistant. One widget served from the worker, one factbase per site,
+    # The assistant. One widget served from the worker, one factbase per site,
     # so nothing about prices or terms is duplicated into this repo.
     '<script src="https://kerr-lead-agent.kerrco.workers.dev/embed.js" defer></script>\n'
     # The hub's click snippet, on every page like the other sites (CEO, 2026-10-13). Without it no
@@ -2754,13 +2772,16 @@ ANALYTICS = (
     # week, against 20 for Crisp) and affiliate and launch-source ids never reached checkout. The
     # privacy page names it in the same commit, as the hub plan requires.
     '<script src="https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js" defer></script>\n'
-    + PLAUSIBLE_LOADER + '<script>\n' + PLAUSIBLE_STUB +
+)
+EVENTS = (
+    PLAUSIBLE_LOADER + '<script>\n' + PLAUSIBLE_STUB +
     # Custom events, Matthew's plan 2026-09-24: "Buy" with the button name, and
     # "Download". One delegated listener instead of a handler per link, so a
     # button added to any page is counted by carrying data-ev. Nothing new is
     # loaded: this calls the Plausible function already defined above.
     "document.addEventListener('click',function(e){var a=e.target.closest&&"
     "e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;"
+    "if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;"
     "var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');"
     "plausible(a.getAttribute('data-ev'),{props:p});"
     # The price on offer, kept for the thank-you page: Dodo's redirect carries
@@ -3061,7 +3082,7 @@ def render(
     #: names itself canonical: /pricing/, which people and assistants guess.
     #: The 404 and the redirect stubs keep neither (see not_found()).
     self_canonical: bool = False,
-    #: Local generators omit analytics, widgets and remote offer scripts.
+    #: Local generators omit widgets. Tools with downloads share the click listener.
     browser_only: bool = False,
     social_title_matches_title: bool = False,
     redirect_to: str = "",
@@ -3270,10 +3291,13 @@ def render(
     checkout_style = CHECKOUT_CTA_STYLE + "\n" if 'class="checkout-cta"' in body + closer else ""
     # The parser has seen every link at the foot of the page. Do not wait for
     # a deferred widget to finish before adding the visit source to downloads.
-    landing = "" if browser_only else f"<script>\n{LANDING_SOURCE_JS}\n</script>"
-    analytics = ANALYTICS if not browser_only else ""
+    tool_downloads = browser_only and cat == "tools" and 'href="/dl/?src=' in body + closer
+    landing = f"<script>\n{LANDING_SOURCE_JS}\n</script>" if not browser_only or tool_downloads else ""
+    analytics = WIDGETS + EVENTS if not browser_only else ""
     if browser_only and ((cat, slug) == ("", "dl") or cat == "tools" and slug):
         analytics = f'<script src="{HUB}/snippet.js" defer></script>\n'
+        if tool_downloads:
+            analytics += EVENTS
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>

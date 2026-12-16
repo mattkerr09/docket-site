@@ -100,6 +100,30 @@ async function checkFirstScreen(page, route, src, viewport) {
   }
 }
 
+async function checkDownloads(page) {
+  for (const route of ['/', '/download/', '/pricing/', '/learn/seo-audit/', '/learn/javascript-rendering/',
+                       '/vs/ahrefs-site-audit-alternative/', '/ai-assistants/']) {
+    await page.goto(origin + route);
+    await page.evaluate(() => document.fonts.ready);
+    const failures = await page.evaluate(() => {
+      document.documentElement.classList.remove('mac', 'win');
+      const buttons = [...document.querySelectorAll('a:is(.btn,.btn-ghost)[href^="/dl/"]')]
+        .filter(button => button.offsetWidth);
+      const errors = [];
+      for (const button of buttons) {
+        const box = button.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(button);
+        if (box.left < 0 || box.right > innerWidth || range.getClientRects().length !== 1 ||
+            button.scrollWidth > button.clientWidth) errors.push(button.dataset.evButton);
+      }
+      if (!buttons.length) errors.push('no visible downloads');
+      return errors;
+    });
+    assert.deepEqual(failures, [], route + ' at ' + page.viewportSize().width + 'px: ' + failures);
+  }
+}
+
 async function checkOtherPages(page) {
   for (const [route, src] of [['/dl/', 'dl-pro'], ['/thank-you/', 'thank-you-pro'],
                               ['/ai-crawlers/hosts/webflow/', 'host-webflow']]) {
@@ -164,6 +188,11 @@ async function withBrowser(check) {
       await page.clock.setFixedTime(new Date('2026-12-11T23:42:00Z'));
       for (const [route, src] of Object.entries(routes)) await checkFirstScreen(page, route, src, viewport);
       await checkOtherPages(page);
+      if (viewport.width === 375) {
+        await checkDownloads(page);
+        await page.setViewportSize({width: 320, height: 568});
+        await checkDownloads(page);
+      }
     });
     if (!checked) return;
   }

@@ -252,6 +252,8 @@ echo "==> release gate"
 # leaves every one of them green. Cheap tier here; `--full` downloads the DMG
 # and is for a release rather than a deploy.
 echo "==> download-path gate"
+"$PY" scripts/verify_download_links.py --self-test || exit 1
+"$PY" scripts/verify_download_links.py || exit 1
 retry_once "$PY" scripts/verify_download_path.py || exit 1
 
 if [ -f scripts/publish_knowledge.py ]; then

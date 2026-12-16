@@ -317,24 +317,33 @@ const script = fs.readFileSync(0, 'utf8');
 const href = '/buy/?src=home-hero';
 const cases = [
   ['', null, ''],
-  ['?ct=A%20%2B%26', null, '&ct=A+%2B%26'],
-  ['?ct=xyz&ref=chatgpt.com', 'blocked', '&ct=xyz&metadata_landing_source=chatgpt'],
+  ['?ct=A%20%2B%26', null, ''],
+  ['?ct=xyz&ref=chatgpt.com', 'blocked', '&metadata_landing_source=chatgpt'],
   ['?utm_source=unknown', 'claude-directory', '&metadata_landing_source=claude-directory'],
 ];
 for (const [search, stored, suffix] of cases) {
-  const link = {href, getAttribute: key => link[key], setAttribute: (key, value) => link[key] = value};
+  let press;
+  const link = {href, closest: () => link,
+    get search() {return new URL(this.href, 'https://example.org').search;},
+    getAttribute: key => link[key], setAttribute: (key, value) => link[key] = value};
   vm.runInNewContext(script, {
     URLSearchParams, location: {search},
     sessionStorage: {getItem(key) {
       if (stored === 'blocked') throw new Error('storage blocked');
       return key === 'dk_ls' ? stored : null;
     }},
-    document: {querySelectorAll(selector) {
+    document: {addEventListener(type, fn) {assert.equal(type, "click"); press = fn;}, querySelectorAll(selector) {
       assert.equal(selector, 'a[href^="/buy/?src="]');
       return [link];
     }}
   });
   assert.equal(link.href, href + suffix);
+  press({target: link, isTrusted: false});
+  assert.equal(link.href, href + suffix);
+  press({target: link, isTrusted: true});
+  assert.equal(link.href, href + suffix + '&ct=1');
+  press({target: link, isTrusted: true});
+  assert.equal(link.href, href + suffix + '&ct=1');
 }
 """], input=script[1], text=True, check=True, timeout=15)
 

@@ -30,7 +30,7 @@ import facts as F  # noqa: E402
 from comparisons import AGENCY_SEO_MONTHLY, HOME_CLAIM_CHECKED_HUMAN, SEO_AUDIT_RANGE, _verified_note, source_link  # noqa: E402
 from hero_check import hero_check_block  # noqa: E402
 from render import SITE_BRAND, TAGLINE, proof_row, recorded_with
-from render import (_human_date, SAMPLE_REPORT, speed_words, windows_waitlist, WINDOWS, WIN_SETUP_SIZE, WIN_PUBLISHER, RELEASE, download_url, FREE_LINE, INTEL, INTEL_DMG, MAC_HW, MACS, NO_BUILDS, PHONE_LINK, PHONE_LINK_JS, BNPL_NOTE_HTML, AGENCIES as AG, BETA_NOTE, BNPL_NOTE, CHECKOUT, DMG, DMG_SIZE, MACOS,
+from render import (_human_date, SAMPLE_REPORT, speed_words, windows_waitlist, WINDOWS, WIN_SETUP_SIZE, WIN_PUBLISHER, RELEASE, installer_link, FREE_LINE, INTEL, INTEL_DMG, MAC_HW, MACS, NO_BUILDS, PHONE_LINK, PHONE_LINK_JS, BNPL_NOTE_HTML, AGENCIES as AG, BETA_NOTE, BNPL_NOTE, CHECKOUT, DMG, DMG_SIZE, MACOS,
                     buy_block, download_buttons, PHONE_DOWNLOAD_BLOCK, founding_price_sentence, SUPPORT_EMAIL, REPO,
                     FOUNDING_NOW, FOUNDING_OPEN, FOUNDING_END_DAY, agency_amount, agency_multiple, agency_note_html,
                     FOUNDING_WAS, N_AI_CHECKS, N_CHECKS,
@@ -370,8 +370,7 @@ def hero_card(src: str, *, try_app: str) -> str:
            PHONE_DOWNLOAD_BLOCK,
            f'<div class="hero-cta">{downloads}</div>']
     if WINDOWS:
-        out.append(f'<p class="mac-alt hero-note">On a Mac? <a href="{download_url(src + "-mac")}" data-ev="Download" '
-                   f'data-ev-button="{src}-mac">Get the Mac version</a>.</p>')
+        out.append(f'<p class="mac-alt hero-note">On a Mac? {installer_link(src + "-mac", "Get the app")}.</p>')
     pills = ['<span class="pill">Notarized by Apple</span>']
     if WINDOWS:
         pills.append(f'<span class="pill">Signed by {escape(WIN_PUBLISHER)}</span>')
@@ -485,7 +484,7 @@ def body() -> str:
   <p class="hero-maker">I'm Matthew Kerr, and I build Check Engine in Grand Rapids. Our screen recording shows it auditing this site in {speed_words(HERO['seconds'])}.</p>
   {BNPL_BLOCK}
   <!-- The sample report is linked beside the download note. -->
-  <p class="hero-note">The free version is the {DMG_SIZE} Mac download.{(f' Intel Mac? <a href="{download_url("home-try-free-intel", to=INTEL_DMG)}" data-ev="Download" data-ev-button="home-try-free-intel">Get the Intel version</a>.') if INTEL else ''}{sample_link("home-hero")}</p>
+  <p class="hero-note">The free version is the {DMG_SIZE} Mac download.{(f' Intel Mac? {installer_link("home-try-free-intel", "Get", to=INTEL_DMG)}.') if INTEL else ''}{sample_link("home-hero")}</p>
   {proof}
   <p class="hero-note">No page meter, no credit counter, nothing to check before you run an audit.</p>
 </div>

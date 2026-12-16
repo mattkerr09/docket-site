@@ -288,7 +288,7 @@ async function main() {
   const blocked = setup(() => response(result({results: blockedResults})));
   await blocked.submit('example.com');
   assert.deepEqual([0, 1, 2].map(i => blocked.text('verdict-' + i)), ['Blocked', 'Blocked', 'Can read']);
-  assert.equal(blocked.text('summary'), 'Your robots.txt blocks 3 AI search crawlers, so those assistants cannot quote your site. The free audit shows the fix in full.');
+  assert.equal(blocked.text('summary'), '3 crawlers are blocked. Check whether that matches your policy. The free audit shows up to one eligible fix.');
   assert.equal(blocked.hidden('fix'), false);
   assert.equal(blocked.hidden('fix-server'), false);
   assert.equal(blocked.hidden('fix-wildcard'), true);
@@ -299,7 +299,7 @@ async function main() {
     const index = assistants.findIndex(a => a.agents.includes(agent));
     assert.equal(one.text('verdict-' + index), 'Blocked');
     assert.equal(one.events[1].props.props.blocked, 1);
-    assert(one.text('summary').startsWith('Your robots.txt blocks 1 AI search crawlers,'));
+    assert.equal(one.text('summary'), '1 crawler is blocked. Check whether that matches your policy. The free audit shows up to one eligible fix.');
   }
   for (const status of [401, 403]) {
     const refused = setup(() => response(result({state: 'unavailable', status, results: blockedResults})));

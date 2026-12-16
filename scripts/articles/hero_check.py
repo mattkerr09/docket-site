@@ -172,7 +172,7 @@ minutes so repeated checks do not hit your server, and stores nothing about you 
         server.textContent = fix.byServer.length ? 'These crawlers were blocked by the way your server answered for robots.txt, not by a rule: ' + fix.byServer.join(', ') + '. Make /robots.txt answer 200 or 404.' : '';
         summary.textContent = '';
         if (blocked) {{
-          summary.textContent = 'Your robots.txt blocks ' + blockedCrawlers + ' AI search crawlers, so those assistants cannot quote your site. The free audit shows the fix in full.';
+          summary.textContent = blockedCrawlers + (blockedCrawlers === 1 ? ' crawler is blocked.' : ' crawlers are blocked.') + ' Check whether that matches your policy. The free audit shows up to one eligible fix.';
           if (window.plausible) window.plausible('result_blocked', {{ props: {{ blocked: blocked }} }});
         }} else if (readable === ASSISTANTS.length) {{
           summary.textContent = 'Your robots.txt lets all three read your site. The free audit checks the rest, in order.';

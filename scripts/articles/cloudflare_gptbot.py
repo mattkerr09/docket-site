@@ -59,7 +59,7 @@ themselves keep your site out of ChatGPT search.</p>
 <p>Check your domain&rsquo;s settings and test what your server returns for each crawler.
 Your robots.txt can allow a crawler while your server blocks it. An existing domain starts
 from the settings its owner chose.</p>
-<p class="next-step">{download_links("learn-does-cloudflare-block-gptbot", "Run a free audit of your site", mac_event_attrs="")}.</p>
+<p class="next-step">{download_links("learn-does-cloudflare-block-gptbot", "Run a free audit of your site")}.</p>
 {known_issue_edge_cloudflare()}
 
 <h2>Which defaults apply?</h2>

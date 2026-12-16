@@ -54,8 +54,9 @@ def check_tool():
     assert path.is_file(), f"missing {ROUTE}index.html"
     page = Page(path.read_text(encoding="utf-8").replace(SALE_BAR_TAG + "\n", "", 1))
     scripts = [attrs["src"] for tag, attrs in page.tags if tag == "script" and "src" in attrs]
-    assert scripts == ["https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js"], \
-        "the generator must run in the browser with only the shared click snippet"
+    from render import PLAUSIBLE_LOADER
+    assert scripts == ["https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js",
+                       PLAUSIBLE_LOADER.split('"')[1]], "only the hub and the site event loader are expected"
     assert not any(tag == "form" and ("action" in attrs or "method" in attrs)
                    for tag, attrs in page.tags), "the generator must stay in the browser"
     ids = {attrs["id"]: attrs for tag, attrs in page.tags if "id" in attrs}

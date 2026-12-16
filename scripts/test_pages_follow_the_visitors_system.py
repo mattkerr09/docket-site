@@ -34,6 +34,16 @@ PAGES = (
 )
 
 
+ACTIONS = {
+    "learn-seo-audit": "Run a free audit",
+    "learn-seo-audit-box": "Run a free audit",
+    "learn-does-cloudflare-block-gptbot": "Run a free audit of your site",
+    "host-vercel": "download Check Engine",
+    "learn-javascript-rendering": "Download Check Engine",
+    "tools-checker-result-try-free": "Download",
+}
+
+
 def installers(node):
     for link in node.all("a"):
         url = urlsplit(link.attrs.get("href", ""))
@@ -45,7 +55,21 @@ class PageDownloadTests(unittest.TestCase):
     def assert_download(self, link, src, target):
         url = urlsplit(link.attrs["href"])
         self.assertEqual((url.scheme, url.netloc, url.path), ("", "", "/dl/"))
-        self.assertEqual(parse_qs(url.query), {"src": [src], "to": [target]})
+        self.assertEqual(parse_qs(url.query, keep_blank_values=True), {"src": [src], "to": [target]})
+        self.assertEqual(link.attrs.get("data-ev"), "Download")
+        self.assertEqual(link.attrs.get("data-ev-button"), src)
+        label = normal(text(link, {"noscript"}))
+        self.assertEqual(link.attrs.get("aria-label"), label)
+        if target == render.DMG:
+            self.assertTrue(label.endswith(" for Mac (Apple silicon)"), label)
+            self.assertNotRegex(label, "Intel|Windows")
+        elif target == render.INTEL_DMG:
+            self.assertTrue(label.endswith(" for Mac (Intel)"), label)
+            self.assertNotRegex(label, "Apple silicon|Windows")
+        else:
+            self.assertEqual(target, render.WIN_SETUP)
+            self.assertTrue(label.endswith(" for Windows"), label)
+            self.assertNotRegex(label, "Mac|Intel|Apple silicon")
 
     def check_pages(self, *, windows):
         with tempfile.TemporaryDirectory(prefix="test-page-downloads-") as tmp, \
@@ -59,6 +83,7 @@ class PageDownloadTests(unittest.TestCase):
                     self.assertEqual(tuple(src for _, src in mac_links), sources)
                     for mac, src in mac_links:
                         self.assert_download(mac, src, render.DMG)
+                        self.assertEqual(normal(text(mac)), ACTIONS[src] + " for Mac (Apple silicon)")
                         siblings = list(installers(mac.parent))
                         self.assertEqual(len(siblings), 2 if windows else 1)
                         self.assertEqual("dl-mac" in mac.attrs.get("class", "").split(), windows)
@@ -72,13 +97,13 @@ class PageDownloadTests(unittest.TestCase):
                             self.assert_download(win, src + "-win", render.WIN_SETUP)
                             self.assertEqual(win.attrs.get("data-ev"), "Download")
                             self.assertEqual(win.attrs.get("data-ev-button"), src + "-win")
-                            mac_label = normal(text(mac))
                             win_label = normal(text(win, {"noscript"}))
-                            self.assertEqual(win_label, mac_label.replace(" for Mac", " for Windows"))
+                            self.assertEqual(win_label, ACTIONS[src] + " for Windows")
                     if intel_src:
                         intel = [link for link, src in links if src == intel_src]
                         self.assertEqual(len(intel), 1)
                         self.assert_download(intel[0], intel_src, render.INTEL_DMG)
+                        self.assertLess(links.index(mac_links[-1]), links.index((intel[0], intel_src)))
                         self.assertIn("dl-mac", intel[0].parent.attrs.get("class", "").split())
                     if windows:
                         self.assertIn(render.WIN_HEAD_JS, raw)
@@ -88,6 +113,15 @@ class PageDownloadTests(unittest.TestCase):
 
     def test_downloads_follow_the_visitors_system(self):
         self.check_pages(windows=True)
+
+    def test_rejects_swapped_mac_targets(self):
+        for expected, swapped in ((render.DMG, render.INTEL_DMG), (render.INTEL_DMG, render.DMG)):
+            markup = render.installer_link("swap", to=expected).replace(expected, swapped)
+            (link, _), = installers(Document(markup).root)
+            with self.assertRaises(AssertionError):
+                self.assert_download(link, "swap", expected)
+            with self.assertRaises(AssertionError):
+                self.assert_download(link, "swap", swapped)
 
     def test_no_windows_download_without_an_installer(self):
         self.check_pages(windows=False)

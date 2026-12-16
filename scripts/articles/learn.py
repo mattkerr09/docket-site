@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import facts as F  # noqa: E402
 from articles.tools_download import download_links  # noqa: E402
 from guide_crawler_links import render_section as crawler_links  # noqa: E402
-from render import DATA, FREE_LINE, INTEL, INTEL_DMG, N_CHECKS, PLATFORMS, _human_date, download_url, render  # noqa: E402
+from render import DATA, FREE_LINE, INTEL, INTEL_DMG, N_CHECKS, PLATFORMS, _human_date, installer_link, render  # noqa: E402
 
 
 def _index_numbers() -> dict:
@@ -251,13 +251,12 @@ def seo_audit() -> Path:
     counts = Counter(row["lane_label"] for row in F.check_pages()["rows"])
     area_rows = "".join(f'<tr><th scope="row">{escape(area)}</th><td>{count}</td></tr>'
                         for area, count in sorted(counts.items()))
-    label = "Run a free audit of your site"
+    label = "Run a free audit"
     free_sentence = FREE_LINE.partition(". Pro:")[0].replace("Free: ", "The free version shows ", 1) + "."
     free_path = (f'<p class="free-audit-path">{free_sentence} '
                  f'{download_links("learn-seo-audit", label)}.</p>')
     intel_src = SEO_AUDIT_BOX + "-intel"
-    intel = (f'<span class="dl-mac"><a href="{download_url(intel_src, to=INTEL_DMG)}" '
-             f'data-ev="Download" data-ev-button="{intel_src}">Intel Mac download</a>, </span>'
+    intel = (f'<span class="dl-mac">{installer_link(intel_src, to=INTEL_DMG)}, </span>'
              if INTEL else "")
     body = f"""
 <div class="callout" id="answer">

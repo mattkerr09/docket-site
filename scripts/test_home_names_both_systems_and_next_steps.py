@@ -86,7 +86,7 @@ class HomeNextStepsTests(unittest.TestCase):
                          "Runs on Mac and Windows. Free to try.")
 
     def check_download_buttons(self, controls, src):
-        expected = [(src, "btn-ghost", "dl-mac" if WINDOWS else "", DMG, "Download for Mac")]
+        expected = [(src, "btn-ghost", "dl-mac" if WINDOWS else "", DMG, "Download for Mac (Apple silicon)")]
         if WINDOWS:
             expected.append((src + "-win", "btn", "dl-win", WIN_SETUP, "Download for Windows"))
         self.assertEqual(len(controls), len(expected), src)

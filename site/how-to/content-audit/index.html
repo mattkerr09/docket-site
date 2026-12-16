@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>(function(n){var u=n.userAgent||'';if(/iPhone|iPad|iPod|Android|Mobi/i.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;if(/Windows NT/.test(u))document.documentElement.classList.add('win')})(navigator)</script>
+<script>(function(n){var u=n.userAgent||'';if(/iPhone|iPad|iPod|Android|Mobi/i.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;if(/Windows NT/.test(u))document.documentElement.classList.add('win');else if(/Macintosh/.test(u))document.documentElement.classList.add('mac')})(navigator)</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="msvalidate.01" content="34D102FD9C044A2BDA597B176842725B" />
@@ -16,7 +16,7 @@
 <meta name="description" content="Ahrefs sells no product called Content Audit. What the job is, which of their tools covers which part, and the order that wastes least time.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="84b823c85df1">
+<meta name="build-id" content="8bc742050ce5">
 <link rel="canonical" href="https://checkengineseo.com/how-to/content-audit/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -631,9 +631,11 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
   -webkit-text-fill-color:currentColor}
 .hero-sub{font-size:var(--t-xl);color:var(--text-mid);max-width:33rem;margin-bottom:1.9rem;line-height:1.6}
 .hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
-/* THE WINDOWS DOWNLOAD FIRST ON A WINDOWS DESKTOP (CEO, 2026-11-06). The head script marks the page `win` for a Windows desktop and
-   never for a phone or tablet; with no script, or on anything else, the Mac button leads as before and these stay hidden. */
+/* Offer both installers when the system is unknown, including without script. */
 .dl-win,.mac-alt{display:none}
+html:not(.mac):not(.win) a.dl-win{display:inline-block}
+html:not(.mac):not(.win) .buy-strip a.dl-win,
+html:not(.mac):not(.win) a.article-download:not(.btn){margin-left:.4em}
 .win .dl-win{display:inline-block;order:-1}
 .win .dl-mac{display:none}
 .win .mac-alt{display:block}
@@ -739,6 +741,10 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
 .buy-block.compact .price-big{font-size:2rem}.buy-block.compact .price-pay4{font-size:.8rem}
 .cta-band .price-line{justify-content:center}
 @media(max-width:480px){.price-pay4{flex-basis:100%}}
+@media(max-width:480px){
+  a:is(.btn,.btn-ghost)[href^="/dl/"]{max-width:100%;padding-inline:.35rem;letter-spacing:-.02em}
+  a.btn[href^="/dl/"][data-ev-button^="learn-"]{font-size:clamp(.8125rem,4vw,.9375rem);letter-spacing:-.04em;min-height:44px;align-content:center}
+}
 #buy{scroll-margin-top:4.5rem}.buy-block .hero-cta{margin-bottom:.7rem}
 .founding-note{margin:.2rem 0 .5rem}.founding-note code{font-size:.92em}
 .price-anchor{margin:.2rem 0 .5rem}
@@ -973,7 +979,7 @@ a>.offer-slot{margin-inline-start:.35em}
 <script>
 window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
 plausible.init()
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
 <script src="/sale-bar.js" data-app="checkengine" defer></script>
@@ -1015,7 +1021,7 @@ Its <a href="https://ahrefs.com/blog/content-audit/" rel="nofollow noopener">con
 The crawler is Site Audit, whose <a href="https://ahrefs.com/site-audit" rel="nofollow noopener">product page</a> lists 180+ SEO and AEO issues; <a href="https://ahrefs.com/webmaster-tools" rel="nofollow noopener">Ahrefs Free</a> gives 5,000 crawl credits per verified project per month.</p>
 <p class="verified-note">Checked on Ahrefs' own pages on 20 November 2026. Sources: <a href="https://ahrefs.com/pricing" rel="nofollow noopener">Pricing</a>, <a href="https://ahrefs.com/site-audit" rel="nofollow noopener">Site Audit</a>, <a href="https://ahrefs.com/webmaster-tools" rel="nofollow noopener">Webmaster Tools</a>, <a href="https://ahrefs.com/blog/content-audit/" rel="nofollow noopener">Content-audit process</a>.</p>
 
-<aside class="callout compact answer-box"><div class="hero-cta"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=how-to-content-audit-answer-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="how-to-content-audit-answer-try-free">Download for Mac</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=how-to-content-audit-answer-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="how-to-content-audit-answer-try-free-win">Download for Windows</a><a rel="nofollow" class="btn buy-btn" href="/buy/?src=how-to-content-audit-answer" data-ev="Buy" data-ev-price="19.5" data-ev-button="how-to-content-audit-answer">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 31</span></span></a></div><p><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span> 30-day refund.</p></aside><h2>What a content audit actually answers</h2>
+<aside class="callout compact answer-box"><div class="hero-cta"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=how-to-content-audit-answer-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="how-to-content-audit-answer-try-free">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=how-to-content-audit-answer-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="how-to-content-audit-answer-try-free-win">Download for Windows</a><a rel="nofollow" class="btn buy-btn" href="/buy/?src=how-to-content-audit-answer" data-ev="Buy" data-ev-price="19.5" data-ev-button="how-to-content-audit-answer">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 31</span></span></a></div><p><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span> 30-day refund.</p></aside><h2>What a content audit actually answers</h2>
 
 <p>Four questions, and they are separable:</p>
 
@@ -1109,7 +1115,7 @@ probably not the constraint: <a href="/learn/conversion-audit/">a conversion aud
 different question of the same pages. If the audit turns up short pages, what to do with each
 one is at <a href="/how-to/fix-thin-content-pages/">how to fix thin content pages</a>.</p>
 
-<aside class="buy-strip"><p><a rel="nofollow" class="dl-mac" href="/dl/?src=how-to-content-audit-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="how-to-content-audit-try-free"><strong>Download for Mac</strong></a><span class="dl-mac"> (<a rel="nofollow" href="/dl/?src=how-to-content-audit-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x86_64.dmg" data-ev="Download" data-ev-button="how-to-content-audit-try-free-intel">Intel Mac</a>)</span><noscript> &middot; </noscript><a rel="nofollow" class="dl-win" href="/dl/?src=how-to-content-audit-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="how-to-content-audit-try-free-win"><strong>Download for Windows</strong></a>: your score and every problem by name, worst first, with the worst one in full &middot; <a rel="nofollow" href="/buy/?src=how-to-content-audit" data-ev="Buy" data-ev-price="19.5" data-ev-button="how-to-content-audit">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 31</span></span></a>, 30-day refund &middot; <a href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="how-to-content-audit">See a sample report</a> &middot; <span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span></p></aside>
+<aside class="buy-strip"><p><a rel="nofollow" class="dl-mac" href="/dl/?src=how-to-content-audit-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="how-to-content-audit-try-free"><strong>Download for Mac (Apple silicon)</strong></a><span class="dl-mac"> &middot; <a rel="nofollow" href="/dl/?src=how-to-content-audit-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x86_64.dmg" aria-label="Download for Mac (Intel)" data-ev="Download" data-ev-button="how-to-content-audit-try-free-intel">Download for Mac (Intel)</a></span><noscript> &middot; </noscript><a rel="nofollow" class="dl-win" href="/dl/?src=how-to-content-audit-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="how-to-content-audit-try-free-win"><strong>Download for Windows</strong></a>: your score and every problem by name, worst first, with the worst one in full &middot; <a rel="nofollow" href="/buy/?src=how-to-content-audit" data-ev="Buy" data-ev-price="19.5" data-ev-button="how-to-content-audit">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 31</span></span></a>, 30-day refund &middot; <a href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="how-to-content-audit">See a sample report</a> &middot; <span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span></p></aside>
 <section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Does Ahrefs have a content audit tool?</h3><p>Ahrefs does not sell one under that name on the pages read. Its blog describes a process, and Site Audit is the crawler used to collect URLs. <a href="https://ahrefs.com/blog/content-audit/" rel="nofollow noopener">Content-audit process</a> and <a href="https://ahrefs.com/pricing" rel="nofollow noopener">Ahrefs pricing</a>. Checked 20 November 2026.</p></div><div class="faq-item"><h3>What should a content audit start with?</h3><p>A complete list of your indexable pages, taken from a crawl rather than from your sitemap. The sitemap says what you claim to have published; the crawl says what a crawler can reach, and the gap between the two is a finding in itself.</p></div><div class="faq-item"><h3>Why is a short page not automatically a problem?</h3><p>Because index pages are short on purpose. A category listing, an A to Z or a tag page exists to point elsewhere, and the usual advice to write more, merge it or delete it is wrong for all three. Judge it on whether the list is worth having and whether anything links to it.</p></div><div class="faq-item"><h3>Can a tool tell me whether my content is good?</h3><p>No, and one that claims to is scoring a proxy. Tools are reliable on the mechanical questions: is it indexable, is it duplicated, is it in the HTML, and those are worth clearing first, because they are cheap and they support everything else. The judgment about depth stays yours.</p></div></div></section>
 </div></article>
 </main>
@@ -1245,8 +1251,15 @@ one is at <a href="/how-to/fix-thin-content-pages/">how to fix thin content page
 (function () {
   var query = new URLSearchParams(location.search);
   var params = new URLSearchParams();
-  var ct = query.get('ct');
-  if (ct !== null) params.set('ct', ct);
+  // An entry marker describes the previous hop. Confirm only this press.
+  document.addEventListener('click', function (event) {
+    if (!event.isTrusted || event.defaultPrevented) return;
+    var link = event.target.closest && event.target.closest('a[href^="/buy/?src="]');
+    if (!link) return;
+    var press = new URLSearchParams(link.search);
+    press.set('ct', '1');
+    link.setAttribute('href', '/buy/?' + press.toString());
+  }, true);
   var sources = /^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/;
   var landing = (query.get('ref') || query.get('via') || query.get('utm_source') || '').toLowerCase();
   if (landing === 'chatgpt.com') landing = 'chatgpt';

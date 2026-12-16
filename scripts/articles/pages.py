@@ -22,7 +22,7 @@ CONNECTORS_WORD = F.optional_connectors_word()
 CONNECTORS_WORD_CAP = CONNECTORS_WORD.capitalize()
 from render import SITE_BRAND, recorded_with, KEY_REPORT_INSTRUCTION
 from brand import CLI, HOST, LEGACY_HOST, NAME, STORE_NOTE, DOWNLOAD_NAME_NOTE
-from render import (MS_STORE, _human_date, bundle_link, windows_waitlist, windows_download, WINDOWS, WIN_SETUP, WIN_SETUP_SIZE, WIN_PUBLISHER, with_next_step, download_url, FREE_LINE, INTEL, INTEL_DMG, INTEL_DMG_SIZE, MAC_HW, MACS, NO_BUILDS, PAY4_FOUNDING,
+from render import (MS_STORE, _human_date, bundle_link, windows_waitlist, windows_download, WINDOWS, WIN_SETUP, WIN_SETUP_SIZE, WIN_PUBLISHER, with_next_step, installer_link, FREE_LINE, INTEL, INTEL_DMG, INTEL_DMG_SIZE, MAC_HW, MACS, NO_BUILDS, PAY4_FOUNDING,
     FREE_CLAUSE,  # noqa: E402
     BETA_FREE, BILLING_EMAIL, COMPETITORS, DMG, DMG_SIZE, MACOS, GOVERNING_LAW, ISSUES,
     LINUX, LINUX_NAME, LINUX_SIZE, N_CHECKS, N_LANES, PRICE_COMPACT, PROCESSOR,
@@ -295,8 +295,7 @@ Our <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_FRE
 <p>{DOWNLOAD_NAME_NOTE}</p>
 
 <ol class="steps">
-<li><strong>Download</strong> the app, free to try: <a href="{download_url('download-steps')}" data-ev="Download"
-data-ev-button="download-steps">Docket {RELEASE} for Mac</a>, {DMG_SIZE}.{(f' On an Intel Mac, <a href="{download_url("download-steps-intel", to=INTEL_DMG)}" data-ev="Download" data-ev-button="download-steps-intel">the Intel version</a>.') if INTEL else ''}{(f' On Windows, <a href="{download_url("download-steps-windows", to=WIN_SETUP)}" data-ev="Download" data-ev-button="download-steps-windows">the Windows installer</a>, {WIN_SETUP_SIZE}.') if WINDOWS else ''}</li>
+<li><strong>Download</strong> the app, free to try: {installer_link("download-steps", "Docket")}, {DMG_SIZE}.{(f' On an Intel Mac, {installer_link("download-steps-intel", "get the app", to=INTEL_DMG)}.') if INTEL else ''}{(f' On Windows, {installer_link("download-steps-windows", "the {system} installer", to=WIN_SETUP)}, {WIN_SETUP_SIZE}.') if WINDOWS else ''}</li>
 <li><strong>Buy once</strong> when you are ready. The license key arrives with your receipt.
 <p class="hero-note">{bundle_link("docket-download-bundle", "download-bundle", lead=f"Or all three of our apps, {NAME}, Crisp and Outlier,", sale_price=True)}.</p></li>
 <li>{KEY_REPORT_INSTRUCTION}
@@ -323,8 +322,8 @@ top pages, and Google's autocomplete, which is sent your site's topic words;
 
 {_payment_note()}
 
-<p><a class="btn btn-lg" href="{download_url('download-page')}" data-ev="Download" data-ev-button="download-page">Download Docket {RELEASE} for Mac</a></p>
-{(f'<p class="intel-dl">Intel Mac? <a href="{download_url("download-intel", to=INTEL_DMG)}" data-ev="Download" data-ev-button="download-intel">Download the Intel version</a> ({INTEL_DMG_SIZE}).</p>') if INTEL else ''}
+<p>{installer_link("download-page", css="btn btn-lg")}</p>
+{(f'<p class="intel-dl">Intel Mac? {installer_link("download-intel", to=INTEL_DMG)} ({INTEL_DMG_SIZE}).</p>') if INTEL else ''}
 <p style="font-size:var(--t-md);color:var(--text-dim)">Apple Silicon · {MACOS}+ · {DMG_SIZE} ·
 <a href="https://github.com/mattkerr09/docket-site/releases">all releases</a></p>
 <p class="brew">Prefer the terminal? <code>brew install --cask mattkerr09/docket/docket-seo</code> installs the same app on a Mac
@@ -818,8 +817,7 @@ __AGENCY_FORM__
 <a href="/for/local-businesses/">check your own business site</a> or
 <a href="/for/freelancers/">prepare an audit for a first client call</a>.</p>
 """
-    intel = (f'<span class="dl-mac"><a href="{download_url("for-agencies-try-free-intel", to=INTEL_DMG)}" '
-             'data-ev="Download" data-ev-button="for-agencies-try-free-intel">Intel Mac download</a> &middot; </span>'
+    intel = (f'<span class="dl-mac">{installer_link("for-agencies-try-free-intel", to=INTEL_DMG)} &middot; </span>'
              if INTEL else '')
     sample = (f' &middot; <a href="{_R.SAMPLE_REPORT}" data-ev="Sample report" '
               'data-ev-button="for-agencies">See a sample report</a>' if _R.HAS_SAMPLE else '')

@@ -32,6 +32,8 @@ def answers() -> list[dict]:
     # Keep the old data record from making activation a condition of running an audit.
     # This launch fix is confined to scripts; the source claim still matches /download/.
     for item in records:
+        if item["id"] == "mac":
+            item["source"]["claim"][0] = "On an Intel Mac, get the app for Mac (Intel)"
         if item["id"] == "activate":
             item["answer"] = "Your license key arrives by email with your receipt. {KEY_REPORT_INSTRUCTION}"
             item["help_answer"] = "Use the key sent with your purchase receipt. {KEY_REPORT_INSTRUCTION}"
