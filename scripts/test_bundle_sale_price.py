@@ -2,6 +2,8 @@
 """Check bundle checkout links, fallback prices, and structured data after building offline."""
 
 from collections import Counter
+import csv
+import io
 import json
 
 import render
@@ -38,7 +40,17 @@ def destinations(raw):
     return Counter(normalize_download(attrs.get("href")) for attrs, _ in Anchors(raw).anchors)
 
 
-def check_page(destination, route, src, lead):
+def update_check_count(block, base_count, build_count):
+    # These are the only catalogue counts printed in the two base pages' JSON-LD.
+    for prefix, suffix in (
+        ('"description": "Check Engine crawls a website, runs ', ' checks across '),
+        ('"featureList": "', ' checks,'),
+    ):
+        block = block.replace(f"{prefix}{base_count}{suffix}", f"{prefix}{build_count}{suffix}")
+    return block
+
+
+def check_page(destination, route, src, lead, base_count):
     path = f"site/{route}/index.html"
     raw = (destination / path).read_text(encoding="utf-8")
     base = subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=ROOT, text=True)
@@ -58,7 +70,11 @@ def check_page(destination, route, src, lead):
     original = dict(paid, price=f"{render.PRICE:.2f}")
     original.pop("priceValidUntil", None)
     expected_ld = expected_ld.replace(json.dumps(original), json.dumps(paid))
-    assert JSON_LD.findall(raw) == JSON_LD.findall(expected_ld), f"{path}: JSON-LD changed"
+    expected_blocks = [
+        update_check_count(block, base_count, render.N_CHECKS)
+        for block in JSON_LD.findall(expected_ld)
+    ]
+    assert JSON_LD.findall(raw) == expected_blocks, f"{path}: JSON-LD changed"
 
     assert raw.count(f'href="{BUNDLE}{src}"') == 1, path
     cents = round(render._bundle()["standard_price"] * 100)
@@ -69,6 +85,19 @@ def check_page(destination, route, src, lead):
 
 
 def main():
+    base_catalogue = subprocess.check_output(
+        ["git", "show", f"{BASE}:data/checks.csv"], cwd=ROOT, text=True
+    )
+    base_count = sum(1 for _ in csv.DictReader(io.StringIO(base_catalogue)))
+    sample = ('{"description": "Check Engine crawls a website, runs 7 checks across SEO.", '
+              '"featureList": "7 checks, PDF report", "other": "7 checks", "count": 7}')
+    built = ('{"description": "Check Engine crawls a website, runs 12 checks across SEO.", '
+             '"featureList": "12 checks, PDF report", "other": "7 checks", "count": 7}')
+    different = sample.replace("7 checks across", "8 checks across").replace("7 checks,", "8 checks,")
+    assert update_check_count(sample, 7, 12) == built
+    assert update_check_count(different, 7, 12) == different != built
+    assert update_check_count(sample, 7, 12) != sample
+
     link = ('<a href="/dl/?src=download-page&to=https://github.com/mattkerr09/docket-site/'
             'releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg"></a>')
     original = destinations(link)
@@ -88,7 +117,7 @@ def main():
             (destination / f"site/{route}/index.html").unlink(missing_ok=True)
         run(destination, [sys.executable, "-B", "scripts/build.py"], environment(destination), quiet=True)
         for route, (src, lead) in ROUTES.items():
-            check_page(destination, route, src, lead)
+            check_page(destination, route, src, lead, base_count)
     print("Both bundle checkout links, no-script prices, and structured data passed")
 
 
