@@ -16,7 +16,7 @@
 <meta name="description" content="GoogleOther in the October 2026 robots.txt survey. Operator, purpose, named and blocked counts, and rules to allow or block it.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="f5501527ad6b">
+<meta name="build-id" content="1e937b266097">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://checkengineseo.com/ai-crawlers/googleother/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -635,7 +635,7 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
 /* Offer both installers when the system is unknown, including without script. */
 .dl-win,.mac-alt{display:none}
 html:not(.mac):not(.win) a.dl-win{display:inline-block}
-html:not(.mac):not(.win) .buy-strip a.dl-win,
+html:not(.mac):not(.win) .buy-strip span.dl-win{display:inline}
 html:not(.mac):not(.win) a.article-download:not(.btn){margin-left:.4em}
 .win .dl-win{display:inline-block;order:-1}
 .win .dl-mac{display:none}
@@ -745,6 +745,8 @@ html:not(.mac):not(.win) a.article-download:not(.btn){margin-left:.4em}
 @media(max-width:480px){
   a:is(.btn,.btn-ghost)[href^="/dl/"]{max-width:100%;padding-inline:.35rem;letter-spacing:-.02em}
   a.btn[href^="/dl/"][data-ev-button^="learn-"]{font-size:clamp(.8125rem,4vw,.9375rem);letter-spacing:-.04em;min-height:44px;align-content:center}
+  .callout a.btn-ghost.btn-lg[href^="/dl/"]{font-size:.9375rem}
+  a.btn[href^="/dl/"][data-ev-button="learn-seo-audit-box"]{margin-inline:-1rem;max-width:calc(100% + 2rem);padding-inline:.2rem;font-size:clamp(.75rem,3.7vw,.9375rem)}
 }
 #buy{scroll-margin-top:4.5rem}.buy-block .hero-cta{margin-bottom:.7rem}
 .founding-note{margin:.2rem 0 .5rem}.founding-note code{font-size:.92em}
