@@ -10,12 +10,22 @@ could see that because nothing regenerated it.
 So the rule is executable here and the dataset records which files it matched.
 Anybody can run this against the app repo and get the same answer.
 
+The site repo is public and the app repo is private. Only names already
+public in `files` appear in plain text. Other per-file counts use hashed names.
+
 Two deliberate choices:
 
   * The total comes from `pytest --collect-only -q`, not from counting `def
     test_` with a regex. Parametrised tests are many tests from one function
     and the regex undercounts them by a lot. The number published is the
     number pytest reports.
+
+    Collection runs from the app root so pytest uses the app's config.
+    The cache provider is disabled to keep local pytest cache state out of
+    collection. PYTHONHASHSEED=0 fixes hash iteration order. The child env
+    keeps PATH for tool lookup and HOME for the user-site pytest install.
+    Other variables, including PYTEST_ADDOPTS, are omitted so local settings
+    cannot silently filter the collection.
 
   * A file counts only when its own prose names a specific thing Docket got
     wrong. Every test file in the repo describes a contract; that is not the
@@ -51,13 +61,14 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import app_path  # noqa: E402
 
+import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-APP = app_path.find()
 OUT = Path(__file__).resolve().parent.parent / "data" / "regressions.json"
 
 # The published rule, as a regex. Each alternative describes a mistake in the
@@ -88,7 +99,11 @@ RULE = (
 )
 
 
-def _collected() -> dict[str, int]:
+def hashed_test_name(name: str) -> str:
+    return "sha256:" + hashlib.sha256(name.encode("utf-8")).hexdigest()[:16]
+
+
+def _collected(app: Path) -> dict[str, int]:
     """Ask pytest for the count per file.
 
     A regex over `def test_` undercounts parametrised tests badly, so the
@@ -97,9 +112,11 @@ def _collected() -> dict[str, int]:
     set of files it names is cross-checked against the glob below, because a
     file pytest cannot import contributes 0 tests silently.
     """
+    env = {name: os.environ[name] for name in ("PATH", "HOME") if name in os.environ}
+    env["PYTHONHASHSEED"] = "0"
     proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "--collect-only", "-q"],
-        cwd=APP, capture_output=True, text=True, timeout=900,
+        [sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider"],
+        cwd=app, env=env, capture_output=True, text=True, timeout=900,
     )
     if proc.returncode != 0:
         raise SystemExit(
@@ -113,16 +130,31 @@ def _collected() -> dict[str, int]:
 
 
 def main() -> None:
-    files = sorted((APP / "tests").glob("test_*.py"))
+    app = app_path.find()
+    files = sorted((app / "tests").glob("test_*.py"))
     if not files:
-        raise SystemExit(f"no test files under {APP / 'tests'}")
+        raise SystemExit(f"no test files under {app / 'tests'}")
 
     matched = [f.name for f in files if PAST_MISTAKE.search(f.read_text())]
     total_files = len(files)
 
-    counts = _collected()
-    seen = {Path(p).name for p in counts}
-    missing = {f.name for f in files} - seen
+    counts = _collected(app)
+    tests_by_name = {Path(path).name: count for path, count in counts.items()}
+    tests_total = sum(counts.values())
+
+    public_names = set(matched)
+    tests_by_file = {}
+    for name, count in tests_by_name.items():
+        key = name if name in public_names else hashed_test_name(name)
+        if key in tests_by_file:
+            raise SystemExit("Test file hash collision. Refusing to publish the per-file counts.")
+        tests_by_file[key] = count
+
+    if sum(tests_by_file.values()) != tests_total:
+        raise SystemExit("The per-file counts do not add up to the pytest total. "
+                         "Check for duplicate test file names.")
+
+    missing = {f.name for f in files} - tests_by_name.keys()
     if missing:
         raise SystemExit(
             f"pytest did not collect {sorted(missing)} — a file it cannot "
@@ -133,7 +165,8 @@ def main() -> None:
         "test_files": total_files,
         "files_pinning_a_past_mistake": len(matched),
         "pct": round(100 * len(matched) / total_files, 1),
-        "tests_total": sum(counts.values()),
+        "tests_total": tests_total,
+        "tests_by_file": dict(sorted(tests_by_file.items())),
         "rule": RULE,
         "files": matched,
         "note": (

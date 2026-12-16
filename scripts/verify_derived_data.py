@@ -31,12 +31,20 @@ because those sites changed. That is a new measurement, and it needs a fresh
 date, a look at the prose that cites it, and sixteen requests to people who
 never asked to be measured twice. A deploy gate must not do any of that
 silently, so measurement datasets stay out and stay dated.
+
+The site repo is public and the app repo is private. Only test names already
+public appear in plain text in regressions.json. Resolve other names from the
+local app checkout for terminal diagnostics when possible.
 """
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 from pathlib import Path
+
+import app_path
+from collect_regressions import hashed_test_name
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -87,6 +95,35 @@ APP_CHECKS = [
 ]
 
 
+def _local_test_names() -> dict[str, str]:
+    try:
+        tests = app_path.find() / "tests"
+    except FileNotFoundError:
+        return {}
+    return {hashed_test_name(path.name): path.name for path in tests.rglob("*.py")
+            if path.is_file()}
+
+
+def regression_count_changes(before: bytes, after: bytes) -> list[str]:
+    try:
+        old, new = json.loads(before), json.loads(after)
+    except ValueError:
+        return []
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        return []
+    old_counts, new_counts = old.get("tests_by_file"), new.get("tests_by_file")
+    if not isinstance(old_counts, dict) or not isinstance(new_counts, dict):
+        return []
+    changed = sorted(key for key in old_counts.keys() | new_counts.keys()
+                     if old_counts.get(key) != new_counts.get(key))
+    names = _local_test_names() if any(key.startswith("sha256:") for key in changed) else {}
+    return [
+        f"  tests/{names.get(key, key)}: {old_counts.get(key, 'absent')} -> "
+        f"{new_counts.get(key, 'absent')}"
+        for key in changed
+    ]
+
+
 def main() -> int:
     fix = "--fix" in sys.argv
     stale = []
@@ -103,16 +140,16 @@ def main() -> int:
             return 1
         after = path.read_bytes()
         if after != before:
-            stale.append((collector, target))
             if not fix:
                 # Put it back. A gate that edits the tree it is checking turns
                 # "you have not run the collector" into "you have uncommitted
                 # changes", which is a different and more confusing failure.
                 path.write_bytes(before)
+            changes = regression_count_changes(before, after) if target == "data/regressions.json" else []
+            stale.append((collector, target, changes))
 
-    import app_path
-    app = app_path.find()
     for label, argv in APP_CHECKS:
+        app = app_path.find()
         result = subprocess.run([sys.executable, *[str(app / a) if a.endswith(".py") else a
                                                    for a in argv]],
                                 capture_output=True, text=True, cwd=str(app))
@@ -128,8 +165,10 @@ def main() -> int:
               f"{len(APP_CHECKS)} catalogue check(s) match the app repo")
         return 0
 
-    for collector, target in stale:
+    for collector, target, changes in stale:
         print(f"STALE  {target} — regenerate it:  python3 scripts/{collector}")
+        for line in changes:
+            print(line)
     if fix:
         print("  (--fix given: the files above have been regenerated, commit them)")
         return 0
