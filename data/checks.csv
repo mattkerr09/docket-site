@@ -15,17 +15,24 @@ brand.positioning,brand,Brand consistency,Consistent positioning statement
 brand.social_consistency,brand,Brand consistency,Social profile consistency
 brand.visual_consistency,brand,Brand consistency,Typography and colour consistency
 brand.voice_consistency,brand,Brand consistency,Writing voice consistency
+content.affiliate_disclosure,content,Content quality,Affiliate link disclosures
 content.ai_slop,content,Content quality,Generic AI-sounding copy
 content.competing_pages,content,Content quality,Pages competing with each other
 content.dates,content,Content quality,Freshness signals
 content.eeat,content,Content quality,Trust and authorship signals
+content.heading_length,content,Content quality,Empty and long headings
+content.heading_unique,content,Content quality,Distinct section headings
 content.js_rendering,content,Content quality,JavaScript-dependent content
 content.lang_mismatch,content,Content quality,Declared page language
 content.language_scope,content,Content quality,Language coverage
+content.meta_in_body,content,Content quality,Search metadata in the head
+content.mojibake,content,Content quality,Broken text encoding
 content.placeholder,content,Content quality,Placeholder content
 content.readability,content,Content quality,Readability
 content.thin,content,Content quality,Thin content
+content.title_same_as_description,content,Content quality,Title repeats the search description
 content.topic_gaps,content,Content quality,Topics worth writing about
+content.unrendered_markup,content,Content quality,Raw Markdown in visible text
 cvr.dead_contact,conversion,Conversion & landing pages,Published email addresses that cannot receive mail
 cvr.form_friction,conversion,Conversion & landing pages,Form friction
 cvr.funnel,conversion,Conversion & landing pages,Funnel coverage
@@ -35,19 +42,42 @@ cvr.pricing,conversion,Conversion & landing pages,Pricing transparency
 cvr.social_proof,conversion,Conversion & landing pages,Social proof
 cvr.unusable_phone,conversion,Conversion & landing pages,Phone links that will not dial
 cvr.value_prop,conversion,Conversion & landing pages,Above-the-fold value proposition
+index.blocked_images,indexability,Crawlability & indexing,Images allowed by robots.txt
+index.blocked_resources,indexability,Crawlability & indexing,Scripts and styles allowed by robots.txt
 index.broken,indexability,Crawlability & indexing,Broken pages (4xx/5xx)
 index.byte_cap,indexability,Crawlability & indexing,Googlebot's 2MB fetch limit
 index.canonical,indexability,Crawlability & indexing,Canonical tags
+index.canonical_attributes,indexability,Crawlability & indexing,Preferred URL tag attributes
 index.canonical_conflict,indexability,Crawlability & indexing,Conflicting canonical tags
+index.canonical_fragment,indexability,Crawlability & indexing,Preferred URL fragments
+index.canonical_multiple,indexability,Crawlability & indexing,Repeated canonical tags
+index.canonical_outside_head,indexability,Crawlability & indexing,Preferred URL tags outside the head
+index.canonical_to_disallowed,indexability,Crawlability & indexing,Canonical targets blocked by robots.txt
+index.click_depth,indexability,Crawlability & indexing,Click distance along page links
 index.depth,indexability,Crawlability & indexing,Click depth and orphans
 index.duplicate_content,indexability,Crawlability & indexing,Duplicate pages
+index.js_canonical_mismatch,indexability,Crawlability & indexing,Scripts change the preferred URL
+index.js_noindex_mismatch,indexability,Crawlability & indexing,Scripts change search access
 index.meta_refresh,indexability,Crawlability & indexing,Client-side redirects
+index.missing_charset,indexability,Crawlability & indexing,Text encoding declaration
+index.missing_doctype,indexability,Crawlability & indexing,Document type declaration
+index.multiple_descriptions,indexability,Crawlability & indexing,One description per page
+index.multiple_titles,indexability,Crawlability & indexing,One title per page
 index.noindex,indexability,Crawlability & indexing,Pages blocked from indexing
+index.nosnippet,indexability,Crawlability & indexing,Search text previews blocked
+index.obsolete_robots_directives,indexability,Crawlability & indexing,Retired search directives
 index.redirects,indexability,Crawlability & indexing,Redirect problems
 index.robots_blocks_all,indexability,Crawlability & indexing,robots.txt blocks the whole site
 index.sitemap,indexability,Crawlability & indexing,XML sitemap
+index.sitemap_cross_duplicates,indexability,Crawlability & indexing,URLs shared by separate sitemaps
+index.sitemap_disallowed,indexability,Crawlability & indexing,Sitemap URLs blocked by robots.txt
+index.sitemap_duplicate_urls,indexability,Crawlability & indexing,Repeated URLs within a sitemap
+index.sitemap_in_robotstxt,indexability,Crawlability & indexing,Sitemap named in robots.txt
+index.sitemap_lastmod,indexability,Crawlability & indexing,Sitemap date quality
+index.sitemap_url_limit,indexability,Crawlability & indexing,Sitemap URL count limit
 index.soft_404,indexability,Crawlability & indexing,Soft 404 handling
 index.soft_404_pages,indexability,Crawlability & indexing,Soft 404 pages in the crawl
+index.unavailable_after,indexability,Crawlability & indexing,Search removal dates
 index.url_hygiene,indexability,Crawlability & indexing,URL structure
 index.www,indexability,Crawlability & indexing,www / apex canonicalisation
 intl.hreflang_codes,indexability,Crawlability & indexing,hreflang language codes
@@ -55,13 +85,24 @@ intl.hreflang_return,indexability,Crawlability & indexing,hreflang return tags
 intl.hreflang_self,indexability,Crawlability & indexing,hreflang self-reference
 intl.hreflang_targets,indexability,Crawlability & indexing,hreflang target health
 links.broken_external,links,Links,Broken outbound links
+links.broken_fragment,links,Links,Working links within the page
+links.excessive,links,Links,Total links on each page
+links.external_count,links,Links,Outside links on each page
 links.http_on_https,links,Links,Insecure internal links
+links.inbound_all_nofollow,links,Links,Pages linked only with nofollow
 links.internal_volume,links,Links,Internal links into and out of each page
+links.local_file,links,Links,Local file links
+links.localhost,links,Links,Local network links
 links.money_page_weak_inlinks,links,Links,Internal links to the pages that sell
 links.nav_not_in_html,links,Links,Navigation reachable without JavaScript
+links.nofollow_internal,links,Links,Followed links within the site
+links.non_http_protocol,links,Links,Misspelled link schemes
 links.outbound_quality,links,Links,Outbound link handling
 links.pagination,links,Links,Pagination handling
+links.url_underscores,links,Links,Underscores between address words
+links.whitespace_href,links,Links,Whitespace in link addresses
 local.applicable,local,Local business SEO,Local business detection
+local.branch_schema,local,Local business SEO,Each branch's contact markup
 local.contact_signals,local,Local business SEO,Contact and conversion signals
 local.geo_targeting,local,Local business SEO,Location targeting in content
 local.nap,local,Local business SEO,NAP consistency
@@ -70,15 +111,56 @@ local.schema,local,Local business SEO,LocalBusiness schema
 mar.ad_pixels,martech,Tracking & campaign readiness,Advertising pixels
 mar.analytics,martech,Tracking & campaign readiness,Analytics installed
 mar.consent,martech,Tracking & campaign readiness,Consent and privacy compliance
+mar.consent_review,martech,Tracking & campaign readiness,Review tracking consent controls
+mar.cookie_before_consent,martech,Tracking & campaign readiness,Server cookies before a consent choice
+mar.duplicate_ga,martech,Tracking & campaign readiness,Repeated Google Analytics setup
+mar.duplicate_gtm,martech,Tracking & campaign readiness,Repeated Google Tag Manager loads
 mar.email_capture,martech,Tracking & campaign readiness,Email list building
 mar.stack,martech,Tracking & campaign readiness,Marketing stack inventory
 mar.utm_hygiene,martech,Tracking & campaign readiness,UTM tagging hygiene
+onpage.accesskey_unique,onpage,On-page SEO,Distinct keyboard access keys
 onpage.anchors,onpage,On-page SEO,Internal link anchor text
+onpage.aria_hidden_body,onpage,On-page SEO,Document visible to screen readers
+onpage.aria_hidden_focusable,onpage,On-page SEO,Hidden regions and keyboard controls
+onpage.aria_valid,onpage,On-page SEO,Valid ARIA role and attribute names
+onpage.autocomplete,onpage,On-page SEO,Email and phone completion hints
+onpage.button_name,onpage,On-page SEO,Button names
 onpage.description,onpage,On-page SEO,Meta descriptions
+onpage.duplicate_id,onpage,On-page SEO,Unique IDs used by labels and links
+onpage.figure_captions,onpage,On-page SEO,Captions for figures
+onpage.form_labels,onpage,On-page SEO,Form field labels
+onpage.form_multiple_labels,onpage,On-page SEO,One label per field
 onpage.headings,onpage,On-page SEO,Heading structure
+onpage.identical_links_purpose,onpage,On-page SEO,Clear names for different link destinations
+onpage.iframe_title,onpage,On-page SEO,Frame titles
 onpage.images,onpage,On-page SEO,Image optimisation
+onpage.images_alt_length,onpage,On-page SEO,Short image descriptions
+onpage.images_broken,onpage,On-page SEO,Broken image sources
+onpage.images_filename_quality,onpage,On-page SEO,Descriptive image filenames
+onpage.images_picture_element,onpage,On-page SEO,Picture image fallbacks
+onpage.images_responsive,onpage,On-page SEO,Image sizes for small screens
+onpage.inline_svg_size,onpage,On-page SEO,Inline vector image size
+onpage.input_image_alt,onpage,On-page SEO,Image button names
+onpage.label_name_mismatch,onpage,On-page SEO,Spoken names include visible labels
+onpage.landmark_regions,onpage,On-page SEO,Distinct names for navigation regions
 onpage.lang,onpage,On-page SEO,Language and viewport declarations
+onpage.list_structure,onpage,On-page SEO,List child elements
+onpage.main_landmark,onpage,On-page SEO,One main content region
+onpage.mobile_font_size,onpage,On-page SEO,Readable body text on phones
+onpage.object_alt,onpage,On-page SEO,Text alternatives for objects
+onpage.presentation_role_conflict,onpage,On-page SEO,Decorative roles on usable controls
+onpage.redundant_alt,onpage,On-page SEO,Image descriptions beside matching link text
+onpage.skip_link,onpage,On-page SEO,A way past long navigation
+onpage.svg_img_name,onpage,On-page SEO,Names for inline vector images
+onpage.tabindex_positive,onpage,On-page SEO,Natural keyboard order
+onpage.table_caption,onpage,On-page SEO,Names for data tables
+onpage.table_headers,onpage,On-page SEO,Data table header cells
 onpage.title,onpage,On-page SEO,Title tags
+onpage.valid_lang_element,onpage,On-page SEO,Element language values
+onpage.video_captions,onpage,On-page SEO,Captions or transcripts for video
+onpage.viewport_content,onpage,On-page SEO,Mobile viewport settings
+onpage.xml_lang_mismatch,onpage,On-page SEO,Matching page language declarations
+onpage.zoom_disabled,onpage,On-page SEO,Visitors can enlarge text
 perf.cls_risk,performance,Speed & Core Web Vitals,Layout shift risk
 perf.compression,performance,Speed & Core Web Vitals,Compression and caching headers
 perf.modern_images,performance,Speed & Core Web Vitals,Image formats
@@ -86,15 +168,36 @@ perf.page_weight,performance,Speed & Core Web Vitals,Page weight
 perf.redirect_cost,performance,Speed & Core Web Vitals,Redirect latency
 perf.render_blocking,performance,Speed & Core Web Vitals,Render-blocking resources
 perf.ttfb,performance,Speed & Core Web Vitals,Server response time
+schema.entity_id,structured,Structured data,Full entity identity addresses
+schema.entity_split,structured,Structured data,One ID per named business or website
+schema.entity_type_drift,structured,Structured data,Consistent entity types on a page
 schema.incomplete,structured,Structured data,Incomplete structured data
 schema.invalid,structured,Structured data,Invalid JSON-LD
 schema.mismatch,structured,Structured data,Structured data vs visible content
 schema.missing,structured,Structured data,Missing structured data
 schema.opportunity,structured,Structured data,Rich result opportunities
 schema.price,structured,Structured data,Schema price vs visible price
+schema.product_offers,structured,Structured data,Product offer details
+security.cookie_httponly,security,Security & trust,Session cookies hidden from scripts
+security.cookie_lifetime,security,Security & trust,Cookie lifetimes within 400 days
+security.cookie_samesite,security,Security & trust,Explicit cookie SameSite settings
+security.cookie_secure,security,Security & trust,Cookies sent only over HTTPS
+security.external_links,security,Security & trust,New-window link protection
+security.form_get_method,security,Security & trust,Private form data kept out of addresses
+security.form_https,security,Security & trust,Forms that submit over HTTP
 security.headers,security,Security & trust,Security headers
 security.https,security,Security & trust,HTTPS
+security.info_disclosure,security,Security & trust,Software versions in response headers
+security.leaked_secrets,security,Security & trust,Exposed credentials in source
 security.mixed_content,security,Security & trust,Mixed content
+security.paste_blocking,security,Security & trust,Fields allow pasted text
+security.protocol_relative,security,Security & trust,Explicit HTTPS resource addresses
+security.sri,security,Security & trust,Integrity hashes for public CDN files
 social.favicon,social,Social & sharing,Favicon
+social.meta_multiple,social,Social & sharing,Conflicting sharing tags
+social.og_url,social,Social & sharing,Absolute sharing URL
+social.og_url_canonical,social,Social & sharing,Sharing URL agrees with the preferred URL
 social.open_graph,social,Social & sharing,Open Graph tags
+social.share_image,social,Social & sharing,Share image source hints
 social.twitter,social,Social & sharing,Twitter/X card
+social.twitter_attribute,social,Social & sharing,Twitter card attribute names
