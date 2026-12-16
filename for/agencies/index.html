@@ -16,7 +16,7 @@
 <meta name="description" content="50% off, $19.50 until December 31. White-label SEO audits for agencies. Put your name and logo on PDF and HTML reports. Audit as many client sites as you like.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="2e247e5f2c14">
+<meta name="build-id" content="8c824927712e">
 <link rel="canonical" href="https://checkengineseo.com/for/agencies/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1130,59 +1130,10 @@ aside, so a very large single-page application still wants a dedicated rendering
 <p>Being straight about the boundary is also, in practice, a good sales posture. A tool that
 claims everything invites the client to test the claim.</p>
 
-<h2>What exists today, and what does not yet</h2>
-<p>Today Check Engine audits one site at a time: you type or paste an address and run it. In the paid version your
-name and logo go on the client PDF, under Reports and then Report branding. That is everything it does for an
-agency right now.</p>
+<h2>What it does for an agency today</h2>
+<p>Check Engine audits one site at a time: you type or paste an address and run it. In the paid version your
+name and logo go on the client PDF, under Reports and then Report branding.</p>
 
-<h2>Agency batch edition: tell me when it&rsquo;s ready</h2>
-<p>I am thinking about an edition for agencies that would read a spreadsheet of prospect sites, audit each one on your
-own computer, make a one-page findings sheet per business with their logo and the top three fixes in plain words,
-and draft a short note about each that you edit and send yourself. Check Engine would never send email for you. It is not
-built, it has no price, and nothing on this page promises it will be. If it would help your agency, leave your address
-and I will write once if I build it.</p>
-<form class="win-wait" data-interest method="post" action="https://kerr-subscribe.kerrco.workers.dev"
-  data-endpoint="https://kerr-subscribe.kerrco.workers.dev" data-source="checkengine-agency" data-done="Done. I will write once, the day it is ready, and send nothing else." novalidate>
-  <input type="hidden" name="source" value="checkengine-agency">
-  <label class="win-wait-ask" for="interest-agency">Tell me if an agency batch edition gets built. I will write once, the day it is ready, and nothing else.</label>
-  <div class="win-wait-row">
-    <input id="interest-agency" name="email" type="email" inputmode="email" autocomplete="email"
-      placeholder="you@example.com" required>
-    <button type="submit" class="btn btn-ghost btn-sm">Tell me when it&rsquo;s ready</button>
-  </div>
-  <div class="win-wait-hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
-  <p class="win-wait-msg" role="status" aria-live="polite"></p>
-  <p class="hero-note">How this is used: <a href="/legal/privacy/">see the privacy page</a>.</p>
-</form>
-<script>(function () {
-  var forms = document.querySelectorAll('form[data-interest]');
-  Array.prototype.forEach.call(forms, function (f) {
-    var input = f.querySelector('input[type="email"]'), go = f.querySelector('button'),
-        msg = f.querySelector('.win-wait-msg'), trap = f.querySelector('.win-wait-hp input');
-    function say(t, bad) { msg.textContent = t; msg.className = 'win-wait-msg' + (bad ? ' is-bad' : ' is-ok'); }
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var email = (input.value || '').trim();
-      if (!email || email.indexOf('@') < 1) { say('That address looks incomplete.', true); input.focus(); return; }
-      if (trap && trap.value) { say(f.getAttribute('data-done'), false); return; }
-      go.disabled = true; say('Saving\u2026', false);
-      fetch(f.getAttribute('data-endpoint'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, source: f.getAttribute('data-source') })
-      }).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (d) { return r.ok && !!d && d.ok === true; });
-      }).then(function (ok) {
-        if (!ok) { say('That did not save. Try again in a moment.', true); go.disabled = false; return; }
-        f.querySelector('.win-wait-row').hidden = true;
-        say(f.getAttribute('data-done'), false);
-      }).catch(function () {
-        say('Could not reach us just now. Check your connection and try again.', true);
-        go.disabled = false;
-      });
-    });
-  });
-})();</script>
 
 <div class="buy-block compact"><p class="price-line"><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span></p>
 <div class="hero-cta"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=for-agencies-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.170/Check-Engine-SEO-1.3.170-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="for-agencies-try-free">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=for-agencies-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.170/Check-Engine-SEO-1.3.170-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="for-agencies-try-free-win">Download for Windows</a>
