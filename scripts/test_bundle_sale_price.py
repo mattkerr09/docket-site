@@ -25,8 +25,17 @@ ROUTES = {
 }
 
 
+def normalize_download(href):
+    match = re.search(r"/releases/download/v(1\.3\.[0-9]+)/([^/?&#]+)", href or "")
+    if not match:
+        return href
+    version, filename = match.groups()
+    filename = filename.replace(f"-{version}-", "-{release}-", 1)
+    return href[:match.start(1)] + "{release}/" + filename + href[match.end():]
+
+
 def destinations(raw):
-    return Counter(attrs.get("href") for attrs, _ in Anchors(raw).anchors)
+    return Counter(normalize_download(attrs.get("href")) for attrs, _ in Anchors(raw).anchors)
 
 
 def check_page(destination, route, src, lead):
@@ -39,6 +48,12 @@ def check_page(destination, route, src, lead):
         expected.update(PRICING_AUDIT_LINKS)
     assert links == expected, (path, links - expected, expected - links)
     expected_ld = base.replace(render.OFFER["variants"][0]["checkengine"], render.price_sentence())
+    # The structured download URL must match the build's exact release.
+    version = json.loads((destination / "data/download.json").read_text())["version"]
+    assert re.fullmatch(r"1\.3\.[0-9]+", version)
+    base_download = ('"downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/'
+                     'v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg"')
+    expected_ld = expected_ld.replace(base_download, base_download.replace("1.3.169", version))
     paid, = render._price_offers(False)
     original = dict(paid, price=f"{render.PRICE:.2f}")
     original.pop("priceValidUntil", None)
@@ -54,6 +69,18 @@ def check_page(destination, route, src, lead):
 
 
 def main():
+    link = ('<a href="/dl/?src=download-page&to=https://github.com/mattkerr09/docket-site/'
+            'releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg"></a>')
+    original = destinations(link)
+    assert original == destinations(link.replace("1.3.169", "1.3.170"))
+    assert original != destinations(link.replace("github.com", "example.org"))
+    assert original != destinations(link.replace("download-page", "download-steps"))
+    assert original != destinations(link.replace("arm64", "x86_64"))
+    assert original != destinations(link.replace("arm64", "x64-setup"))
+    assert original != destinations(link.replace(".dmg", ".exe"))
+    assert original != destinations(link + link)
+    assert original != destinations("")
+
     with tempfile.TemporaryDirectory(prefix="test-bundle-sale-price-") as temporary:
         destination = Path(temporary)
         scratch_copy(destination)
