@@ -19,6 +19,7 @@ import facts as F  # noqa: E402
 from articles.tools_download import download_links  # noqa: E402
 from guide_crawler_links import render_section as crawler_links  # noqa: E402
 from check_merges import check_reference  # noqa: E402
+from pages import agency_sample_run  # noqa: E402
 from render import DATA, FREE_LINE, INTEL, INTEL_DMG, N_CHECKS, PLATFORMS, _human_date, installer_link, render  # noqa: E402
 
 
@@ -47,6 +48,7 @@ def _index_numbers() -> dict:
 
 
 def ai_search_visibility() -> Path:
+    pdf = agency_sample_run()["branded_pdf"]
     m = _index_numbers()
     body = f"""
 <p class="lede">AI search visibility is whether a language model can reach your website, read
@@ -124,7 +126,7 @@ no score.</p>
 Check robots.txt and the server response separately to see what a public crawler can reach.</p>
 
 <h3>Can an audit see every AI visibility control?</h3>
-<p>No. In our <a href="/assets/agency-sample-2026-12-16.pdf#page=16">sample report on page sixteen</a>,
+<p>No. In our <a href="{pdf['src']}#page=16">sample report on page sixteen</a>,
 the notice reads “One AI visibility control cannot be checked from outside, including
 by this audit”. It concerns a choice in Google Search Console. Reading more pages
 or making an article longer cannot reveal that choice.</p>

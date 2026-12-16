@@ -28,5 +28,9 @@
   "height": 972,
   "name": "Your agency name"
  },
+ "branded_pdf": {
+  "src": "/assets/agency-sample-2026-12-16.pdf",
+  "pages": 18
+ },
  "site_brand": "checkengine"
 }

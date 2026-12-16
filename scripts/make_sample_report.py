@@ -27,6 +27,7 @@ suggestions are for what the business sells rather than a guess.
 from __future__ import annotations
 
 import argparse
+from io import BytesIO
 import json
 import re
 import sys
@@ -175,6 +176,25 @@ def write_sample_run(run: dict, path: Path) -> None:
     path.write_text(json.dumps(run, indent=1) + "\n", encoding="utf-8")
 
 
+def write_branded_pdf(branded_pdf: bytes, report_date: str, assets_dir: Path) -> dict:
+    """Save the same report the agency preview shows and retire earlier copies."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        pages = len(re.findall(rb"/Type\s*/Page\b", branded_pdf))
+    else:
+        pages = len(PdfReader(BytesIO(branded_pdf)).pages)
+    if not pages:
+        raise ValueError("Cannot count pages in the branded sample PDF")
+
+    target = assets_dir / f"agency-sample-{report_date}.pdf"
+    target.write_bytes(branded_pdf)
+    for old in assets_dir.glob("agency-sample-*.pdf"):
+        if old != target and old.is_file():
+            old.unlink()
+    return {"src": "/assets/" + target.name, "pages": pages}
+
+
 def write_cover(result, pdf_path: Path, version: str, branded_pdf: bytes = b"") -> None:
     """The home page's 'This is the actual report' image and its caption's figures, from this run.
 
@@ -184,20 +204,10 @@ def write_cover(result, pdf_path: Path, version: str, branded_pdf: bytes = b"") 
     and data/sample-run.json carries what that page prints, so the caption re-captions itself on every ship and
     verify_recordings_fresh.py refuses it once it falls behind the build."""
     import datetime as dt
-    import tempfile
     from seo_engine.words import local_date
 
     still = _cover_still(pdf_path)
     still.save(COVER, "WEBP", quality=86)
-    branded = None
-    if branded_pdf:
-        with tempfile.TemporaryDirectory() as tmp:
-            bp = Path(tmp) / "branded.pdf"
-            bp.write_bytes(branded_pdf)
-            b = _cover_still(bp)
-        b.save(BRANDED_COVER, "WEBP", quality=86)
-        branded = {"src": "/assets/" + BRANDED_COVER.name, "width": b.width, "height": b.height,
-                   "name": PLACEHOLDER_NAME}
     d = result.score.to_dict()
     projection = getattr(result, "projection", None)
     run = {"engine": version, "recorded": dt.datetime.now(dt.timezone.utc).date().isoformat(),
@@ -211,7 +221,14 @@ def write_cover(result, pdf_path: Path, version: str, branded_pdf: bytes = b"") 
            "excluded": projection.blocked if projection else 0,
            "image": {"src": "/assets/" + COVER.name, "width": still.width, "height": still.height},
            # The same report with Report branding set to a placeholder (PLACEHOLDER_NAME), for /for/agencies/.
-           "branded_image": branded}
+           "branded_image": None}
+    if branded_pdf:
+        assets = BRANDED_COVER.parent
+        run["branded_pdf"] = write_branded_pdf(branded_pdf, run["report_date"], assets)
+        b = _cover_still(assets / Path(run["branded_pdf"]["src"]).name)
+        b.save(BRANDED_COVER, "WEBP", quality=86)
+        run["branded_image"] = {"src": "/assets/" + BRANDED_COVER.name, "width": b.width, "height": b.height,
+                                "name": PLACEHOLDER_NAME}
     write_sample_run(run, SAMPLE_RUN)
 
 

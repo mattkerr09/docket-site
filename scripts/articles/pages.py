@@ -682,14 +682,38 @@ be written, and this paragraph will say so rather than promising it indefinitely
     )
 
 
+# Recheck pages four and eighteen below and the page sixteen citation in learn.py together.
+AGENCY_WALKTHROUGH_SAMPLE = "2026-12-16"
+
+
+def agency_sample_run() -> dict:
+    run = _json.loads((_R.DATA / "sample-run.json").read_text())
+    date = run.get("report_date")
+    pdf = run.get("branded_pdf")
+    message = (f"the agency walkthrough describes the {AGENCY_WALKTHROUGH_SAMPLE} sample; "
+               f"rewrite it for {date} and move the constant")
+    if date != AGENCY_WALKTHROUGH_SAMPLE:
+        raise SystemExit(message)
+    if not isinstance(pdf, dict) or type(pdf.get("pages")) is not int or pdf["pages"] < 1:
+        raise SystemExit(f"{message}. Missing branded PDF or page count.")
+    assets = _R.SITE / "assets"
+    if pdf.get("src") != f"/assets/agency-sample-{date}.pdf":
+        raise SystemExit(f"{message}. Expected the branded PDF for {date} under site/assets/.")
+    path = assets / Path(pdf["src"]).name
+    if not path.is_file() or path.resolve().parent != assets.resolve():
+        raise SystemExit(f"{message}. Branded PDF missing from site/assets/.")
+    return run
+
+
 def for_agencies() -> Path:
     # WHAT-WORKS pass for "white label seo audit tool" (CEO, 2026-11-05: about 1,600 searches a month, little
     # advertiser competition), made only once 1.3.147 shipped Report branding. This page already served agencies,
     # so it is improved rather than twinned. The picture is our own site's sample report with the branding set to
     # a placeholder (make_sample_report.py), and every figure comes from data/sample-run.json or COMPETITORS.
     from comparisons import _SEOPT_PLANS
-    run = _json.loads((Path(__file__).resolve().parent.parent.parent / "data" / "sample-run.json").read_text())
+    run = agency_sample_run()
     br = run["branded_image"]
+    pdf = run["branded_pdf"]
     so = COMPETITORS["seoptimer"]
     so_plans = {n: p for n, p, *_ in _SEOPT_PLANS}
     year = run["recorded"][:4]
@@ -701,11 +725,11 @@ The report below is a real one, of our own site: __PAGES__ pages audited in __SE
 __ISSUES__ findings including notices, shown here with a placeholder in place of your name and logo.</p>
 
 <figure class="shot">
-  <a href="/assets/agency-sample-2026-12-16.pdf">
+  <a href="__BR_PDF__">
     <img src="__BR_SRC__" width="__BR_W__" height="__BR_H__" decoding="async"
          alt="Open the full branded audit PDF. The cover shows YOUR LOGO and __BR_NAME__ above the results.">
   </a>
-  <figcaption><a href="/assets/agency-sample-2026-12-16.pdf">Open the full branded sample (18-page PDF)</a>
+  <figcaption><a href="__BR_PDF__">Open the full branded sample (__BR_PAGES__-page PDF)</a>
   or <a href="#report-branding">set up your own name and logo</a>.</figcaption>
 </figure>
 
@@ -850,7 +874,8 @@ __AGENCY_FORM__
             "Done. I will write once, the day it is ready, and send nothing else."),
         "__PRICE__": PRICE_COMPACT, "__COVERS__": F.licence_covers(), "__PAGES__": str(run["pages"]),
         "__SECONDS__": str(run["seconds"]), "__ISSUES__": str(run["issues"]), "__BR_SRC__": br["src"],
-        "__BR_DATE__": _human_date("2026-12-16"), "__BR_W__": str(br["width"]), "__BR_H__": str(br["height"]), "__BR_NAME__": _html.escape(br["name"]),
+        "__BR_PDF__": pdf["src"], "__BR_PAGES__": str(pdf["pages"]),
+        "__BR_DATE__": _human_date(run["report_date"]), "__BR_W__": str(br["width"]), "__BR_H__": str(br["height"]), "__BR_NAME__": _html.escape(br["name"]),
         "__SO_PRO__": str(so_plans["Pro"]), "__SO_MAX__": str(so_plans["Max"]),
         "__SO_PRO_YEAR__": f"{so_plans['Pro'] * 12:,}", "__SO_MAX_YEAR__": f"{so_plans['Max'] * 12:,}",
         "__SO_READ__": _human_date(so["price_checked"]),
