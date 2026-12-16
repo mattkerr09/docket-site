@@ -11,6 +11,7 @@ import sys
 import tempfile
 
 import app_path
+import render
 from test_measured_answers import Visible
 from test_real_questions_1120 import (
     article_html, check_article_date, check_current_inventory, prose, schemas,
@@ -92,7 +93,7 @@ def check_page(raw, facts):
     ahead = re.search(r'<h2>Where SEOmator is ahead</h2>(.*?)<h2>', body, re.S).group(1)
     assert ('Check Engine does not do AI-prompt tracking, Google rank tracking, '
             'Search Console data or CMS publishing.') in text(ahead)
-    for phrase in ('MIT', '398 rules', '99 checks', 'more rules', 'score gates', 'MCP server',
+    for phrase in ('MIT', '398 rules', f'{render.N_CHECKS} checks', 'more rules', 'score gates', 'MCP server',
                    'Claude Code skill', 'Core Web Vitals', 'ChatGPT, Gemini and Google AI Mode',
                    'GitHub Action', 'CLI', 'MCP connector for Claude and ChatGPT'):
         assert phrase in text(ahead), 'missing concession or shared feature: ' + phrase

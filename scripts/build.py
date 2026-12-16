@@ -580,8 +580,7 @@ its own pages, and when to pick it instead of Docket:
         title=f"Docket SEO audit checklist: all {len(rows)} checks",
         desc=(
             (f"Every check in a Docket audit, by area: crawlability, AI search visibility, content, "
-             f"structured data and speed. {len(rows)} checks in {len(by_lane)} areas, from the "
-             f"app build.")
+             f"structured data and speed. {len(rows)} checks in {len(by_lane)} areas, from the build.")
             if brand.SITE_BRAND == "checkengine"
             else (f"Every check in a Docket audit, by area: crawlability, AI search visibility, content, "
                   f"structured data and speed. {len(rows)} checks across {len(by_lane)} areas, "

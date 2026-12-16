@@ -14,6 +14,8 @@ import sys
 import tempfile
 from urllib.parse import parse_qs, urlsplit
 
+import render
+
 ROOT = Path(__file__).resolve().parent.parent
 ROUTE = '/tools/website-checker/'
 
@@ -95,7 +97,8 @@ def check_page(destination):
     assert any(tag == 'img' and attrs.get('width') and attrs.get('height')
                and attrs.get('src') == '/assets/sample-report-cover.webp' for tag, attrs in page.tags)
     words = ' '.join(' '.join(page.words).split())
-    for phrase in ('one-hour cached summary', 'CheckEngineBot', 'robots.txt', '99 checks', '13 areas'):
+    for phrase in ('one-hour cached summary', 'CheckEngineBot', 'robots.txt',
+                   f'{render.N_CHECKS} checks', f'{render.N_LANES} areas'):
         assert phrase in words, phrase
 
     sys.path.insert(0, str(destination / 'scripts'))
@@ -227,7 +230,7 @@ async function main() {
   assert.match(worker.text('website-issues'), /14 of the 25 pages read have no meta description/);
   assert.match(success.text('website-issues'), /\/services\//);
   assert.match(success.text('website-fine'), /All checked pages use HTTPS/);
-  assert.match(success.text('checker-own'), /This quick check read 25 pages\. Check Engine reads every page and runs 99 checks across 13 areas\./);
+  assert.match(success.text('checker-own'), /This quick check read 25 pages\. Check Engine reads every page and runs """ + f"{render.N_CHECKS} checks across {render.N_LANES}" + r""" areas\./);
   assert.match(success.requests[0][0], /^https:\/\/site-check\.kerrco\.workers\.dev\/site-check\?url=https%3A%2F%2Fexample\.com%2F$/);
   assert.equal(success.requests[0][1].credentials, 'omit');
   assert.equal(success.events[0][0], 'Checker');
