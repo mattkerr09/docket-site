@@ -24,7 +24,7 @@ PAGE = 'how-to/backlink-audit/index.html'
 URL = '/how-to/backlink-audit/'
 READ = '20 November 2026'
 OLDER_READ = '19 October 2026'
-FACTS = Path.home() / 'ops/research/articles/data-2026-11-20/backlink-audit-upgrade/FACTS.md'
+FACTS = Path('/Users/matthewkerr/ops/research/articles/data-2026-11-20/backlink-audit-upgrade/FACTS.md')
 LINKS = 'https://support.google.com/webmasters/answer/9049606?hl=en'
 DISAVOW = 'https://support.google.com/webmasters/answer/2648487?hl=en'
 SPAM = 'https://developers.google.com/search/docs/essentials/spam-policies'
