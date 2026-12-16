@@ -1032,9 +1032,10 @@ def build() -> Path:
         faq=FAQ,
         closer=f'<div class="wrap">{next_step("home-after-faq")}</div>\n{closer()}',
         landing=True,
-        modified="2026-12-07",  # 7 Dec 2026: fact check of the home (ops DUE row 142). Agency prices re-read and re-dated; Screaming Frog
+        modified="2026-12-16",  # 7 Dec 2026: fact check of the home (ops DUE row 142). Agency prices re-read and re-dated; Screaming Frog
         # $279/yr and Ahrefs $129-$449/mo re-read live and unchanged (dated 22 Nov in data/competitors.csv, kept so 224 pages are not
         # re-dated before the Google re-reads of 8 and 15 Dec); $39 once.
+        # On 16 December the price wording moved to one source and the recordings were re-made.
     )
     html = page.read_text(encoding="utf-8")
     # Omit internal review comments inherited from the shared styles.

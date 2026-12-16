@@ -192,6 +192,16 @@ class PhoneDownloadTests(unittest.TestCase):
                                  [render.FOUNDING_NOW[1:], f"{render.PRICE:.2f}"] if opened else [f"{today:.2f}"])
                 self.assertEqual("priceValidUntil" in offers[0], opened or bool(render.OFFER["valid"]))
 
+    def test_inline_buy_and_prose_price_markup(self):
+        raw = ('<main id="main"><a href="/buy/?src=phone-test" data-ev="Buy">Buy</a>'
+               '<p>Pro costs $39 once.</p></main>')
+        expected = ('<main id="main"><a href="/buy/?src=phone-test" data-ev="Buy">Buy'
+                    '<span class="offer-slot"><span data-checkout-price="checkengine">$39 once.</span></span></a>'
+                    '<p>Pro costs <span class="offer-slot"><span data-offer-copy="sentence">$39 once.</span></span></p></main>')
+        with patch.multiple(render, PRICE_COMPACT="$39 once", OFFER={"text": "$39 once.", "sale": None}):
+            self.assertEqual(render.offer_markup(raw), expected)
+            self.assertEqual(render.offer_markup(expected), expected)
+
     def test_other_pages_match_expected_shared_changes(self):
         args = dict(cat="learn", slug="phone-test", title="A title", desc="An answer", h1="A title",
                     crumb="Home", body="<p>A useful answer.</p>", published="2026-11-19")

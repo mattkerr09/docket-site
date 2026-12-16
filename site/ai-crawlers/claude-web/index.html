@@ -16,7 +16,7 @@
 <meta name="description" content="Claude-Web in the October 2026 robots.txt survey. Operator, purpose, named and blocked counts, and rules to allow or block it.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="8bc742050ce5">
+<meta name="build-id" content="f5501527ad6b">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://checkengineseo.com/ai-crawlers/claude-web/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -955,8 +955,6 @@ nav{background:rgba(7,12,13,.72);
 </style>
 
 <style>
-html{scroll-padding-top:5rem}
-body>nav{position:sticky;top:0;z-index:20}
 .offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
 .offer-slot::before{content:"                                 ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
@@ -1126,22 +1124,26 @@ Allow: /</code></pre><p>It's the 16th most-named crawler of the 171 we counted i
   window.addEventListener(pointer ? "pointerup" : "touchend", move, true);
   window.addEventListener("pointercancel", cancel, true);
   window.addEventListener("touchcancel", cancel, true);
-  window.addEventListener("click", function (event) {
+  function activate(event) {
     var link = action(event.target);
+    var buy = link && !download(link);
+    var middle = event.type === "auxclick";
+    if (middle && (event.button !== 1 || !buy)) { return; }
     var press = pressed;
+    var fromPress = event.detail || middle || (buy && (event.ctrlKey || event.metaKey));
     var stopped = cancelled || (press && press.link !== link);
     cancel();
     cancelled = false;
     if (!link) { return; }
-    if (event.detail && stopped) {
+    if (fromPress && stopped) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
     }
-    if (download(link)) { return; }
+    if (!buy) { return; }
     var price = label(link);
     if (!price) { return; }
-    var before = event.detail && press ? press.text : price.textContent;
+    var before = fromPress && press ? press.text : price.textContent;
     if (window.refreshCheckout) { window.refreshCheckout(); }
     var note = document.getElementById("offer-change");
     var confirmation = link.querySelector("[data-confirm]");
@@ -1155,16 +1157,12 @@ Allow: /</code></pre><p>It's the 16th most-named crawler of the 171 we counted i
     if (confirmation) { confirmation.textContent = "Buy: " + price.textContent; }
     note.textContent =
       "The price changed. " + price.textContent + " Tap Buy again to confirm.";
-  }, true);
-
-  function measureStack() {
-    document.documentElement.style.scrollPaddingTop = (nav.offsetHeight + 8) + "px";
   }
+  window.addEventListener("click", activate, true);
+  window.addEventListener("auxclick", activate, true);
+
   var nav = document.querySelector("body > nav");
   if (!nav) { return; }
-  measureStack();
-  if (window.ResizeObserver) { new ResizeObserver(measureStack).observe(nav); }
-  else { window.addEventListener("resize", measureStack); }
   document.addEventListener("focusin", function (event) {
     if (!action(event.target)) { return; }
     var menu = nav.querySelector("details[open]");

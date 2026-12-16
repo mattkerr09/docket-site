@@ -2998,8 +2998,6 @@ def _reserve(key):
 
 
 OFFER_STYLE = """<style>
-html{scroll-padding-top:5rem}
-body>nav{position:sticky;top:0;z-index:20}
 .offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
 .offer-slot::before{content:"__APP__";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}

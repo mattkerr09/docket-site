@@ -6,7 +6,7 @@ import tempfile
 from offer_browser import BUY, WIDTHS, build, check, instant, pages, playwright, snapshot
 
 
-def press_across(page, end, navs):
+def press_across(page, boundary, navs):
     buy = page.locator(BUY).first
     buy.evaluate("a => a.scrollIntoView({block:'center',behavior:'instant'})")
     box = buy.bounding_box()
@@ -31,9 +31,9 @@ def press_across(page, end, navs):
     page.mouse.up()
     assert not navs and page.evaluate("delivered") == 0
     touch("Start")
-    # The table uses inclusive millisecond endpoints. Let the real timer fire.
-    page.evaluate("ms => Date.now = () => ms", end + 1)
-    expected = snapshot(instant(end + 1))
+    # Advance one millisecond and let the real browser timer fire.
+    page.evaluate("ms => Date.now = () => ms", boundary)
+    expected = snapshot(instant(boundary))
     page.wait_for_function("text => document.querySelector('[data-checkout-price]').textContent === text",
                            arg=expected["text"])
     assert buy.bounding_box() == box, (page.url, box, buy.bounding_box())
@@ -51,25 +51,79 @@ def press_across(page, end, navs):
     assert page.evaluate("delivered") == 1
 
 
+def new_tab_presses(page, boundary):
+    buy = page.locator(BUY).first
+    buy.evaluate("a => a.scrollIntoView({block:'center',behavior:'instant'})")
+    expected = snapshot(instant(boundary))["text"]
+    for kind, modifier in (("auxclick", None), ("click", "ctrlKey"), ("click", "metaKey")):
+        # Observe delivery after the window guard and prevent actual tab creation.
+        # Include modified activations with no click count.
+        result = buy.evaluate("""(link, [kind, modifier, boundary]) => {
+          const options = {bubbles:true, cancelable:true, button:modifier ? 0 : 1};
+          if (modifier) options[modifier] = true;
+          let delivered = 0;
+          function intercept(e) { delivered++; e.preventDefault(); }
+          document.addEventListener(kind, intercept, true);
+          const press = () => link.dispatchEvent(new PointerEvent('pointerdown', options));
+          const activate = () => link.dispatchEvent(new MouseEvent(kind, options));
+          const note = () => document.getElementById('offer-change').textContent;
+          Date.now = () => boundary - 1;
+          window.refreshCheckout();
+          press();
+          link.dispatchEvent(new PointerEvent('pointercancel', options));
+          const cancelled = [activate(), delivered, note()];
+          press();
+          Date.now = () => boundary;
+          if (modifier) window.refreshCheckout();
+          const changed = [activate(), delivered, note()];
+          press();
+          activate();
+          document.removeEventListener(kind, intercept, true);
+          return [cancelled, changed, [delivered, note()]];
+        }""", [kind, modifier, boundary])
+        cancelled, changed, confirmed = result
+        assert cancelled == [False, 0, ""], (kind, modifier, result)
+        assert changed[:2] == [False, 0] and changed[2].count(expected) == 1, (kind, modifier, result)
+        assert confirmed == [1, ""], (kind, modifier, result)
+
+
 def main():
     with playwright() as pw:
-        sales = snapshot()["sales"]
-        first = sales[0]
-        for ms in (first["starts"], first["ends"], first["ends"] + 1000, sales[-1]["ends"] + 1000):
+        first, second = snapshot()["sales"]
+        assert first["ends"] + 1000 == second["starts"]
+        # Test both sides of every transition against the scheduled sale,
+        # independently of the state the browser and build agree on.
+        edges = (
+            (first["starts"] - 1, None, True),
+            (first["starts"], first, False),
+            (first["ends"], first, False),
+            (first["ends"] + 999, first, True),
+            (second["starts"], second, False),
+            (second["ends"] + 999, second, True),
+            (second["ends"] + 1000, None, False),
+        )
+        for ms, sale, crosses in edges:
             with tempfile.TemporaryDirectory() as temp:
-                site = build(Path(temp), ms)
                 expected = snapshot(instant(ms))
+                assert (expected["sale"] or {}).get("code") == (sale or {}).get("code"), (ms, expected)
+                site = build(Path(temp), ms)
                 for size in WIDTHS:
                     with pages(pw, site, size, ms) as (opened, held, navs, server):
                         for page in opened:
                             page.wait_for_load_state("domcontentloaded")
                             check(page, expected)
-                        if ms == first["ends"]:
-                            press_across(opened[0], ms, navs)
+                        nav = opened[0].locator("body > nav")
+                        assert nav.evaluate("el => [getComputedStyle(el).position, getComputedStyle(el).zIndex]") == ["relative", "40"]
+                        if crosses:
+                            boundary = ms + 1
+                            press_across(opened[0], boundary, navs)
+                            following = snapshot(instant(boundary))
                             for page in opened[1:]:
-                                page.evaluate("ms => Date.now = () => ms", ms + 1000)
+                                page.evaluate("ms => Date.now = () => ms", boundary)
                                 page.wait_for_timeout(100)
-                                check(page, snapshot(instant(ms + 1000)))
+                                check(page, following)
+                            if size == WIDTHS[1]:
+                                new_tab_presses(opened[0], boundary)
                     print("PASS boundary", instant(ms), size, flush=True)
 
 

@@ -43,22 +43,26 @@
   window.addEventListener(pointer ? "pointerup" : "touchend", move, true);
   window.addEventListener("pointercancel", cancel, true);
   window.addEventListener("touchcancel", cancel, true);
-  window.addEventListener("click", function (event) {
+  function activate(event) {
     var link = action(event.target);
+    var buy = link && !download(link);
+    var middle = event.type === "auxclick";
+    if (middle && (event.button !== 1 || !buy)) { return; }
     var press = pressed;
+    var fromPress = event.detail || middle || (buy && (event.ctrlKey || event.metaKey));
     var stopped = cancelled || (press && press.link !== link);
     cancel();
     cancelled = false;
     if (!link) { return; }
-    if (event.detail && stopped) {
+    if (fromPress && stopped) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
     }
-    if (download(link)) { return; }
+    if (!buy) { return; }
     var price = label(link);
     if (!price) { return; }
-    var before = event.detail && press ? press.text : price.textContent;
+    var before = fromPress && press ? press.text : price.textContent;
     if (window.refreshCheckout) { window.refreshCheckout(); }
     var note = document.getElementById("offer-change");
     var confirmation = link.querySelector("[data-confirm]");
@@ -72,16 +76,12 @@
     if (confirmation) { confirmation.textContent = "Buy: " + price.textContent; }
     note.textContent =
       "The price changed. " + price.textContent + " Tap Buy again to confirm.";
-  }, true);
-
-  function measureStack() {
-    document.documentElement.style.scrollPaddingTop = (nav.offsetHeight + 8) + "px";
   }
+  window.addEventListener("click", activate, true);
+  window.addEventListener("auxclick", activate, true);
+
   var nav = document.querySelector("body > nav");
   if (!nav) { return; }
-  measureStack();
-  if (window.ResizeObserver) { new ResizeObserver(measureStack).observe(nav); }
-  else { window.addEventListener("resize", measureStack); }
   document.addEventListener("focusin", function (event) {
     if (!action(event.target)) { return; }
     var menu = nav.querySelector("details[open]");

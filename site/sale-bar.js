@@ -36,9 +36,12 @@
   function money(cents) { return "$" + (cents / 100).toFixed(2); }
   function priceWith(cents, bp) { return cents - Math.round(cents * bp / 10000); }
 
+  // The table names the last whole second of each sale.
+  function endExclusive(sale) { return sale.ends + 1000; }
+
   function current(now) {
     for (var i = 0; i < SALES.length; i++) {
-      if (now >= SALES[i].starts && now <= SALES[i].ends) { return SALES[i]; }
+      if (now >= SALES[i].starts && now < endExclusive(SALES[i])) { return SALES[i]; }
     }
     return null;
   }
@@ -64,7 +67,7 @@
       endsText: s.endsText, endsShort: s.endsShort, soon: soon,
       lead: s.name + ": " + pct + " off " + a[0] + ", " + price + " until " + s.endsText + ", with code",
       tail: (soon ? "when it comes out " + o[1] : "applied for you when you press Buy") + ".",
-      left: leftText(s.ends + 1000 - now)
+      left: leftText(endExclusive(s) - now)
     };
   }
 
@@ -95,7 +98,7 @@
   function countdown(now) {
     var sale = current(now);
     if (!sale) { return ""; }
-    var remaining = sale.ends + 1000 - now;
+    var remaining = endExclusive(sale) - now;
     var days = Math.floor(remaining / 86400000);
     var left = days ? plural(days, "day") + " left" : leftText(remaining);
     return (remaining >= 60000 ? left : "Less than 1 minute left") + ". " + deadline(sale);
@@ -173,7 +176,7 @@
       var now = Date.now(), sale = current(now);
       refresh(now);
       var next = SALES.find(function (s) { return s.starts > now; });
-      var boundary = sale ? sale.ends + 1 : next && next.starts;
+      var boundary = sale ? endExclusive(sale) : next && next.starts;
       win.clearTimeout(timer);
       if (boundary) { timer = win.setTimeout(tick, Math.min(30000, boundary - now)); }
     }

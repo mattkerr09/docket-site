@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build offline and check the thank-you offers against the sale master and base page."""
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html import unescape
+import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -19,7 +21,7 @@ PAGE = "site/thank-you/index.html"
 # The 9 Dec search quality cut changed these links on purpose.
 BASE = "99fdf2ea9bf003ea4ac919382cfed31e9ab7314c"
 OFFER_BASE = "f6b28f706059f3a1680b18abdcada6dce51669e3"
-MASTER = ROOT / "site/sale-bar.js"
+SALES = re.compile(r"\bvar SALES\s*=\s*(\[.*?\])\s*;", re.S)
 OFFER_LIST = re.compile(r"<h2>Also from Kerr &amp; Company</h2>\s*<ul\b[^>]*>(.*?)</ul>", re.S)
 OFFER_LINE = re.compile(r"<li data-sister-offer>.*?</li>", re.S)
 LINK = re.compile(rb"<a\s[^>]*>.*?</a>", re.I | re.S)
@@ -28,22 +30,64 @@ BANNED = re.compile(
     r"|\bonly\s+(?:\d[\d,.]*|N)\s+left\b|</?(?:s|del)(?=[\s/>])|line-through|\.\s*\.",
     re.I,
 )
-LIST_PRICES = tuple(render.OFFER["variants"][0][key] for key in ("crisp", "outlier"))
+LIST_PRICES = ("$29 once.", "$39 once.")
 BASE_CRISP_PRICE = ("4K on your own Mac or PC. $19 once. <a ", "4K on your own Mac or PC. $29 once. <a ")
 
 
+def check_master():
+    master = os.environ.get("SALE_BAR_MASTER")
+    if not master or not Path(master).is_file():
+        print("Skipped sale table comparison: SALE_BAR_MASTER is unset or missing.")
+        return
+    tables = SALES.findall(Path(master).read_text())
+    assert len(tables) == 1, "Expected one master SALES table"
+    read = "const vm = require('node:vm'); console.log(JSON.stringify(vm.runInNewContext(process.argv[1])))"
+    expected = json.loads(subprocess.check_output(["node", "-e", read, tables[0]], text=True))
+    assert render.OFFER["sales"] == expected, "SALES differs from the master"
+
+
 def check_table():
-    # Exercise the browser export on either side of every scheduled transition.
-    assert MASTER.is_file()
-    for sale in render.OFFER["sales"]:
-        start = datetime.fromtimestamp(sale["starts"] / 1000, timezone.utc)
-        end = datetime.fromtimestamp(sale["ends"] / 1000, timezone.utc)
-        first, last = render.snapshot(start), render.snapshot(end)
-        assert first["sale"]["code"] == sale["code"]
-        assert last["labels"] == first["labels"]
-        for key in ("crisp", "outlier"):
-            assert first["labels"][key].endswith(sale["endsShort"])
-            assert first["labels"][key] != render.OFFER["variants"][0][key]
+    check_master()
+    holiday, january = render.OFFER["sales"]
+    first = datetime.fromtimestamp(holiday["starts"] / 1000, timezone.utc)
+    last = datetime.fromtimestamp(holiday["ends"] / 1000, timezone.utc)
+    start = datetime.fromtimestamp(january["starts"] / 1000, timezone.utc)
+    end = datetime.fromtimestamp(january["ends"] / 1000, timezone.utc)
+    second, ms = timedelta(seconds=1), timedelta(milliseconds=1)
+    after = end + second
+    assert last + second == start
+    labels = {sale["code"]: row for sale, row in zip(render.OFFER["sales"], render.OFFER["variants"][1:])}
+    # Check the two sister prices independently of the renderer, including
+    # the next whole hour, the old Pacific cutoff and a date months later.
+    december_prices = ("50% off, $14.50", "50% off, $19.50")
+    january_prices = ("33% off, $19.43", "33% off, $26.13")
+    cases = (
+        (first - second, None, LIST_PRICES),
+        (first, holiday, december_prices),
+        (first.replace(minute=0, second=0) + timedelta(hours=1), holiday, december_prices),
+        (last, holiday, december_prices),
+        (last + ms, holiday, december_prices),
+        (start - ms, holiday, december_prices),
+        (start, january, january_prices),
+        (end, january, january_prices),
+        (end + ms, january, january_prices),
+        (after - ms, january, january_prices),
+        (after, None, LIST_PRICES),
+        (after + timedelta(hours=3) - ms, None, LIST_PRICES),
+        (after + timedelta(hours=3), None, LIST_PRICES),
+        (after.replace(hour=0) + timedelta(days=120), None, LIST_PRICES),
+    )
+    for moment, sale, prices in cases:
+        actual = render.snapshot(moment)
+        if sale:
+            assert actual["sale"]["code"] == sale["code"], moment
+            assert actual["labels"] == labels[sale["code"]], moment
+            prices = tuple(f'{price} until {sale["endsShort"]}' for price in prices)
+        else:
+            assert actual["sale"] is None, moment
+            assert actual["labels"] == render.OFFER["variants"][0], moment
+        assert tuple(actual["labels"][key] for key in ("crisp", "outlier")) == prices, moment
+    print(f"Checked {len(cases)} thank-you clocks")
 
 
 def visible(markup):
@@ -51,17 +95,20 @@ def visible(markup):
 
 
 def main():
-    check_table()
     node = shutil.which("node")
     if not node:
         raise SystemExit("Node.js is required to run the thank-you sale script test.")
 
+    check_table()
     with tempfile.TemporaryDirectory(prefix="test-thank-you-sale-lines-") as temporary:
         destination = Path(temporary)
         scratch_copy(destination)
         page_path = destination / PAGE
         page_path.unlink(missing_ok=True)
-        run(destination, [sys.executable, "-B", "scripts/build.py"], environment(destination), quiet=True)
+        env = environment(destination)
+        if "DOCKET_OFFER_NOW" in os.environ:
+            env["DOCKET_OFFER_NOW"] = os.environ["DOCKET_OFFER_NOW"]
+        run(destination, [sys.executable, "-B", "scripts/build.py"], env, quiet=True)
         raw = page_path.read_bytes()
 
     base = subprocess.check_output(["git", "show", f"{BASE}:{PAGE}"], cwd=ROOT)

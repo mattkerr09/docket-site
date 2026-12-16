@@ -160,10 +160,11 @@ async function checkDateChange(page, route) {
   await page.clock.runFor(2500);
   if (route !== '/') assert.equal(await bundle.textContent(), cart(second.starts));
   assert.equal(await price.textContent(), api.offer(second.starts, 'checkengine'));
-  await page.clock.setFixedTime(new Date(second.ends + 1000));
+  const afterSale = second.ends + 1000;
+  await page.clock.setFixedTime(new Date(afterSale));
   await page.reload();
-  assert.equal(await price.textContent(), api.checkout(second.ends + 1, 'checkengine'));
-  if (route !== '/') assert.equal(await bundle.textContent(), cart(second.ends + 1));
+  assert.equal(await price.textContent(), api.checkout(afterSale, 'checkengine'));
+  if (route !== '/') assert.equal(await bundle.textContent(), cart(afterSale));
   assert.ok(!await row.locator('[data-checkout-time]').isVisible());
 }
 
