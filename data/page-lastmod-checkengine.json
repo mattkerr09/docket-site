@@ -935,7 +935,7 @@
   "hash": "8b674fd71771c653"
  },
  "best/white-label-seo-audit-tools/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-16",
   "hash": "8babd92f5c8cd4ba"
  },
@@ -1380,7 +1380,7 @@
   "hash": "23dbae6618c70068"
  },
  "download/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-16",
   "hash": "462b1a76ff6cc92b"
  },
@@ -1390,7 +1390,7 @@
   "hash": "8dfefd72bce15541"
  },
  "for/agencies/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-16",
   "hash": "15513e603a0a4f60"
  },
@@ -1767,7 +1767,7 @@
  "index.html": {
   "changed_in_build": true,
   "date": "2026-12-16",
-  "hash": "594c077a9d043666"
+  "hash": "0e79dbc8e53596bf"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -2050,7 +2050,7 @@
   "hash": "bea04a4d019b5249"
  },
  "legal/privacy/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-16",
   "hash": "fa1e81822bf12e82"
  },
@@ -2135,7 +2135,7 @@
   "hash": "d218f247e42bb23a"
  },
  "vs/ahrefs-site-audit-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-16",
   "hash": "eeb6f013d5e844db"
  },
@@ -2195,7 +2195,7 @@
   "hash": "33665b41a5bb13e9"
  },
  "vs/se-ranking-vs-screaming-frog/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-16",
   "hash": "7b529c48a51cf18e"
  },
@@ -2205,7 +2205,7 @@
   "hash": "e9cc9400b1ef595a"
  },
  "vs/seomator-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-16",
   "hash": "f09c314945fe87c9"
  },
@@ -2225,7 +2225,7 @@
   "hash": "d8316b0283fa8934"
  },
  "vs/sitechecker-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-16",
   "hash": "1118ce7c98ec5588"
  }
