@@ -16,7 +16,7 @@
 <meta name="description" content="50% off, $19.50 until December 31 · SEO audits for Mac and Windows. Try it free. Pro gives you a list of fixes in order.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="65d40309711d">
+<meta name="build-id" content="ab75d5d7e588">
 <link rel="canonical" href="https://checkengineseo.com/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1979,6 +1979,11 @@ support inbox and the issue tracker myself. <a href="/about/">About me, and what
   window.addEventListener(pointer ? "pointerup" : "touchend", move, true);
   window.addEventListener("pointercancel", cancel, true);
   window.addEventListener("touchcancel", cancel, true);
+  window.addEventListener("keydown", function (event) {
+    if (!cancelled || (event.key !== "Enter" && event.key !== " ")) { return; }
+    var link = action(event.target);
+    if (link && !download(link)) { cancelled = false; }
+  }, true);
   function activate(event) {
     var link = action(event.target);
     var buy = link && !download(link);

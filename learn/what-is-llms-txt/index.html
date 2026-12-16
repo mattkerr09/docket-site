@@ -16,7 +16,7 @@
 <meta name="description" content="llms.txt is a Markdown map of your site for language models. Google says you don't need it for AI Overviews. What goes in it, who has one, and when it helps.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="65d40309711d">
+<meta name="build-id" content="ab75d5d7e588">
 <link rel="canonical" href="https://checkengineseo.com/learn/what-is-llms-txt/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1168,6 +1168,11 @@ and which rule decided it.</p>
   window.addEventListener(pointer ? "pointerup" : "touchend", move, true);
   window.addEventListener("pointercancel", cancel, true);
   window.addEventListener("touchcancel", cancel, true);
+  window.addEventListener("keydown", function (event) {
+    if (!cancelled || (event.key !== "Enter" && event.key !== " ")) { return; }
+    var link = action(event.target);
+    if (link && !download(link)) { cancelled = false; }
+  }, true);
   function activate(event) {
     var link = action(event.target);
     var buy = link && !download(link);
