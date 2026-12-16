@@ -29,6 +29,7 @@ def _json_text(value) -> str:
     return json.dumps(str(value), ensure_ascii=False)[1:-1].replace("</", "<\\/")
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from offer_clock import snapshot
 import facts as _facts  # noqa: E402
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -289,12 +290,12 @@ def founding_last_day() -> str:
 
 
 def app_price(app: str) -> str:
-    """The sister app price through the sale end day, then its list price, from bundle.json."""
-    b = _bundle()
-    lp = b["list_prices"][app]
+    """Use the shared app offer, retaining the historical launch replay."""
     if founding_open():
+        b = _bundle()
+        lp = b["list_prices"][app]
         return f"{_usd(b['sale_prices'][app])} through {FOUNDING_END_DAY_US}, then {_usd(lp)}"
-    return f"{_usd(lp)} once"
+    return OFFER["labels"]["checkengine" if app == "Docket SEO" else app.lower()].rstrip(".")
 
 
 def bundle_link(src: str, button: str, *, lead: str = f"All three apps, {NAME}, Crisp and Outlier,",
@@ -303,10 +304,10 @@ def bundle_link(src: str, button: str, *, lead: str = f"All three apps, {NAME}, 
     b = _bundle()
     opened = founding_open()
     price = (f"for {_usd(b['founding_price'])} once through {FOUNDING_END_DAY_US}. Then {_usd(b['standard_price'])}"
-             if opened else f"for {_usd(b['standard_price'])} once")
+             if opened else OFFER["labels"]["bundle"])
     if sale_price and not opened:
-        price = (f'<span data-checkout-price="bundle" '
-                 f'data-list-cents="{round(b["standard_price"] * 100)}">{price}</span>')
+        price = ('<span class="offer-slot bundle-slot"><span data-checkout-price="bundle" '
+                 f'data-list-cents="{round(b["standard_price"] * 100)}">{price}</span></span>')
     return (f'<a href="{b["url"]}?src={src}" rel="nofollow" data-ev="Buy" data-ev-button="{button}">'
             f'{lead} {price}</a>')
 
@@ -350,18 +351,30 @@ PRO_VALUE = "Pro shows how to fix every problem, gives you code to paste, and le
 
 CHECKOUT_CTA_STYLE = """<style>
 .checkout-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 .9rem}
-.checkout-price{line-height:1.3}
-.checkout-price small:not([hidden]){display:block;margin-top:.15rem;color:var(--text-mid)}
-.checkout-cta .buy-btn{min-height:44px;align-content:center}
+.price-card>.checkout-cta{order:2}
+.checkout-price{line-height:1.3;width:min(100%,22rem);container-type:inline-size}
+.checkout-price strong{display:block;min-height:1.3em}
+.checkout-price:has(small){min-height:calc(1.3em + 2.75rem)}
+@container (max-width:19rem){.checkout-price strong{min-height:2.6em}}
+@container (min-width:20rem){.checkout-price small{font-size:.8rem}}
+.checkout-price small{display:block;line-height:1.3;min-height:2.6em;margin-top:.15rem;color:var(--text-mid)}
+.checkout-price small[hidden]{display:block!important;visibility:hidden}
+.checkout-cta .buy-btn{min-height:44px;align-content:center;position:relative}
+.checkout-cta .buy-btn [data-confirm]:not(:empty){position:absolute;inset:0;display:grid;align-items:center;
+  text-align:center;background:var(--brand);color:var(--on-accent);border-radius:inherit;
+  line-height:1.15;font-size:.8rem;white-space:normal;padding:.1rem;pointer-events:none}
 </style>"""
 
 def checkout_cta(src: str, *, label: str = "Buy Docket", big: bool = True, details: bool = True) -> str:
     size = " btn-lg" if big else ""
-    time = '<small data-checkout-time hidden></small>' if details else ""
+    # A relative count would grow stale on a static page with scripts blocked.
+    clock = OFFER["deadline"]
+    hidden = "" if clock else " hidden"
+    time = f'<small data-checkout-time{hidden}>{clock}</small>' if details else ""
     return (f'<div class="checkout-cta"><div class="checkout-price">'
-            f'<strong data-checkout-price="checkengine">{price_sentence()}</strong>{time}</div>'
+            f'<strong data-checkout-price="checkengine">{price_sentence() if FOUNDING_OPEN else OFFER["text"]}</strong>{time}</div>'
             f'<a rel="nofollow" class="btn{size} buy-btn" href="{checkout_url(src)}" data-ev="Buy" '
-            f'data-ev-price="{PRICE_TODAY}" data-ev-button="{src}">{label}</a></div>')
+            f'data-ev-price="{PRICE_TODAY}" data-ev-button="{src}">{label}<span data-confirm></span></a></div>')
 
 
 def buy_block(src: str, *, sample: bool = True, big: bool = True,
@@ -456,12 +469,13 @@ def buy_strip(src: str) -> str:
     founding = (f'<span{FOUNDING_UNTIL}> &middot; {founding_price_sentence()} '
                 f'{CHECKOUT_HELP}</span>'
                 if FOUNDING_OPEN else "")
-    return (f'<aside class="buy-strip"><p><a class="dl-mac" href="{download_url(try_src)}" data-ev="Download" '
+    strip = (f'<aside class="buy-strip"><p><a class="dl-mac" href="{download_url(try_src)}" data-ev="Download" '
             f'data-ev-button="{try_src}"><strong>Download for Mac</strong></a>{intel}{win}: your score and '
             f'every problem by name, worst first, with the worst one in full &middot; '
             f'<a href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" '
             f'data-ev-button="{src}">Buy Docket</a>, {REFUND_DAYS}-day refund'
             f'{sample}{founding if FOUNDING_OPEN else " &middot; " + price_sentence()}</p></aside>')
+    return offer_fragment(strip) if SITE_BRAND == "checkengine" and not FOUNDING_OPEN else strip
 
 
 def answer_box(src: str) -> str:
@@ -674,7 +688,7 @@ def windows_download(src: str, *, lead: str = "On Windows?") -> str:
 
 #: Where a Windows waiting-list sign-up is posted and under which source. The source is the one the shared
 #: widget this replaces used (host + "-windows"), so earlier sign-ups and new ones are ONE list, kept apart from
-#: every other list on that server. See ~/ops/subscribe-worker/README.md.
+#: every other list on that server. See subscribe-worker/README.md.
 WIN_WAIT_ENDPOINT = "https://kerr-subscribe.kerrco.workers.dev"
 WIN_WAIT_SOURCE = "docketseo.app-windows"
 WIN_WAIT_LINE = "Docket for Windows is on the way. Leave your email and we\u2019ll write once, the day it\u2019s ready."
@@ -848,9 +862,10 @@ PLATFORMS = (f"{MACS}, {MACOS} or later, and 64-bit Windows" if WINDOWS
 # FOUNDINGDOCKET flat 1901 cents off, restricted to this product.
 # PRICE remains the checkout list price while the launch code is active.
 # Displayed launch copy uses FOUNDING_NOW. Comparison arithmetic uses LATER_PRICE.
-PRICE = 39
+OFFER = snapshot()
+PRICE = OFFER["list"] / 100 if OFFER["list"] % 100 else OFFER["list"] // 100
 #: The price after the launch code expires is the current list price.
-LATER_PRICE = 39
+LATER_PRICE = PRICE
 LATER_STR = f"${LATER_PRICE}"
 
 #: No price transition is open. `verify_checkout.py` reads this and, when it is
@@ -871,7 +886,7 @@ NOVEMBER_PRICE_CENTS = PRICE * 100 - NOVEMBER_OFF_CENTS
 NOVEMBER_PRICE_STR = f"${NOVEMBER_PRICE_CENTS / 100:.2f}"
 FOUNDING_WAS = f"${PRICE}"
 FOUNDING_NOW = f"${(PRICE * 100 - FOUNDING_OFF_CENTS) / 100:.2f}"
-PRICE_STR = f"${PRICE}"
+PRICE_STR = OFFER["price"]
 #: Product-restricted flat code. Keep the name for installed apps.
 FOUNDING_CODE = "FOUNDINGDOCKET"
 #: No cap since 2026-11-02 ("Everyone, all of November"), so no page says "first N buyers" any more.
@@ -933,11 +948,11 @@ def founding_price_sentence() -> str:
 
 def price_sentence() -> str:
     """The full displayed price, including the sale end day while open."""
-    return founding_price_sentence() if FOUNDING_OPEN else f"{PRICE_STR} once."
+    return founding_price_sentence() if FOUNDING_OPEN else PRICE_COMPACT + "."
 
 
 PRICE_COMPACT = (f"{FOUNDING_NOW} once through {FOUNDING_END_DAY_US}, then {LATER_STR}"
-                 if FOUNDING_OPEN else f"{PRICE_STR} once")
+                 if FOUNDING_OPEN else OFFER["text"].rstrip("."))
 
 
 #: Beside every buy button, as page text — the founding bar is a script that
@@ -956,7 +971,8 @@ PRICE_COMPACT = (f"{FOUNDING_NOW} once through {FOUNDING_END_DAY_US}, then {LATE
 #: own schema.price_not_visible check found it, which is the strongest argument
 #: for the check that exists.
 BETA_FREE = False
-PRICE_TODAY = 0 if BETA_FREE else ((PRICE * 100 - FOUNDING_OFF_CENTS) / 100 if FOUNDING_OPEN else PRICE)
+PRICE_TODAY = 0 if BETA_FREE else ((PRICE * 100 - FOUNDING_OFF_CENTS) / 100 if FOUNDING_OPEN
+                                   else OFFER["cents"] / 100 if OFFER["sale"] else PRICE)
 #: The qualifier that travels with every mention of the price.
 BETA_NOTE = (f"{RELEASE} is free while it is in beta; {PRICE_STR} applies "
              f"from v1.0." if BETA_FREE else "")
@@ -1041,7 +1057,7 @@ CHECKOUT = ("https://checkout.dodopayments.com/buy/pdt_0Nlgdu6xbdzeG5tDAWx79"
 #: and methods appear after a country and email are entered — a screen I will
 #: not drive, because it means typing personal details into a live checkout.
 #: So "I saw nothing" is a fact about where my probe stops, not about the page.
-#: BACK ON 2026-09-24 23:04Z, on Matthew's word (recorded in ~/ops
+#: BACK ON 2026-09-24 23:04Z, on Matthew's word (recorded in the operations log
 #: launch/MATTHEW-ORDERS-2026-09-07.md, commit 47d187e): "put these back, the
 #: bnpl options are offered after putting in your info". It had been switched
 #: off an hour earlier because no check from here could see the methods — the
@@ -1721,7 +1737,7 @@ body.landing article{padding:0}
    below it on a phone, where the one-line version above the buttons does the work. */
 .hero-free-line{font-size:var(--t-md);color:var(--text);line-height:1.55;margin:0 0 1.1rem;max-width:34rem}
 .hero-free-line strong{color:var(--brand-light);font-weight:600}
-/* RULES 77 (Article Studio's blind score, 23 Nov 2026): the real result sat at y=637 beside a 2,000px column at 1280 (the top
+/* rule 77 (Article Studio's blind score, 23 Nov 2026): the real result sat at y=637 beside a 2,000px column at 1280 (the top
    right empty beside the headline) and at y=2198 on a phone. It starts level with the eyebrow on a wide screen, and sits
    right under the buttons on a phone: the grid names three areas, the copy and the price card, the result, the notes. */
 .hero-grid{grid-template-areas:"main" "fig" "notes"}
@@ -2245,12 +2261,12 @@ _CHECKER_NAV = '<a href="/tools/" data-ev="Free check" data-ev-button="nav">Free
 #: Pages whose INTERNAL links are frozen by a registered experiment. They get
 #: the menu and footer as they were, without the checker link. Empty since
 #: 2026-10-08: the Ahrefs comparison was the one arm, and its read was scored and
-#: released on 2026-09-21 (~/ops/search/SEO-ORDERS-2026-09-07.md, "arm 4
-#: scored"), with no docketseo.app line left in ~/ops/search/ARMS.md. Add a page
+#: released on 2026-09-21 (search/SEO-ORDERS-2026-09-07.md, "arm 4
+#: scored"), with no docketseo.app line left in search/ARMS.md. Add a page
 #: here only while it is a registered arm.
 LINK_ARMS: set = set()
 
-# Registered search test in ~/ops/search/ARMS.md, row 76 (docket-site 6e2c97128).
+# Registered search test in search/ARMS.md, row 76 (docket-site 6e2c97128).
 # Keep the measured body while the test runs. Remove the page when its row is scored.
 ANSWER_BOX_SKIP = {("vs", "screaming-frog-alternative")}
 
@@ -2383,6 +2399,8 @@ def _price_offers(with_free: bool) -> list:
     if FOUNDING_OPEN:
         paid["priceValidUntil"] = (_dt.datetime.fromisoformat(FOUNDING_ENDS_AT.replace("Z", "+00:00"))
                                    - _dt.timedelta(hours=10)).date().isoformat()
+    elif OFFER["valid"]:
+        paid["priceValidUntil"] = OFFER["valid"]
     offers.append(paid)
     if FOUNDING_OPEN:
         # DEC-3 price sweep row 53 (CEO's list, 21 Nov 2026): when the sale line ends Google is left holding an expired
@@ -2585,9 +2603,9 @@ PHONE_DOWNLOAD_STYLE = '''<style id="phone-download-style">
 .phone-download{display:none}
 @media (max-width:700px){
   .phone-download{display:block;margin:.75rem 0 1rem}
-  /* RULES 68 row 22 (the CEO, 24 Nov 2026): on a phone Buy is the filled button and "Send myself the link" is the outline one
+  /* rule 68 row 22 (the CEO, 24 Nov 2026): on a phone Buy is the filled button and "Send myself the link" is the outline one
      under it, both inside the first 812px: heading, sale sentence, Buy, the link block, then the rest. It was the other way
-     round from 23 Nov (RULES 77); the 14 days after the swap measure Buy clicks against Send Mac Link taps (button phone-card). */
+     round from 23 Nov (rule 77); the 14 days after the swap measure Buy clicks against Send Mac Link taps (button phone-card). */
   .price-card{display:flex;flex-direction:column}
   .price-card>*{order:5}
   .price-card>.price-card-h{order:1}
@@ -2684,7 +2702,7 @@ LANDING_SOURCE_JS = (
     "a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'metadata_landing_source='+s)}}"
     "function all(){var a=document.querySelectorAll('a[href^=\"'+H+'\"],a[href^=\"/dl/?src=\"]');"
     "for(var i=0;i<a.length;i++)t(a[i],false)}"
-    "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();"
+    "all();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);"
     "document.addEventListener('click',function(e){var p=e.composedPath?e.composedPath():[e.target];"
     "for(var i=0;i<p.length;i++){if(p[i]&&p[i].tagName==='A'){t(p[i],e.isTrusted);break}}},true)})();"
 )
@@ -2715,7 +2733,7 @@ BUY_ATTRIBUTION_JS = f"""<script id="buy-attribution">
 </script>"""
 
 
-# The site-bound Plausible loader, for BOTH brands, now from Kerr & Company's own self-hosted Plausible (Matthew, MATTHEW-SAID
+# The site-bound Plausible loader, for BOTH brands, now from Kerr & Company's own self-hosted Plausible (Matthew, site log
 # 2026-11-24T21:32:36Z and 2026-11-25T13:02:57Z: "the new Plausible site isn't picking up any visitors yet"). The page loads
 # exactly one Plausible script: never this one and plausible.io together. Do not switch to a classic data-domain script:
 # the loader is bound to the Plausible site, whatever the hostname. The plausible.init() line is PLAUSIBLE_STUB.
@@ -2757,20 +2775,6 @@ ANALYTICS = (
     # its own override for an hour; it was removed so the two do not stack.
 
     '</script>\n'
-    # WHERE A VISIT CAME FROM, FOR THE LAUNCH COUNT (CEO, 2026-10-02). The hub
-    # counts a /dl or /buy click as "<src>~producthunt" when the link carries
-    # ls= (downloads) or metadata_landing_source= (Buy). The other sites get
-    # that from the shared affiliate snippet, which this site does not load
-    # (Matthew's to-do 37). So, inline and on its own: a ref or via on the
-    # landing URL that is on this FIXED list of public places (never an
-    # affiliate id) is kept for the visit in sessionStorage and nothing else,
-    # and added to every hub link, at load and on click. composedPath() reaches
-    # the founding bar's Buy inside its shadow root. ls goes BEFORE to=, so the
-    # release URL stays last and unencoded. Disclosed on /legal/privacy/.
-    + "<script>\n" + LANDING_SOURCE_JS + "\n</script>\n"
-    # Sled affiliate attribution (2026-08-14) is retired: Matthew, 2026-11-02, "retire it", and he closes the
-    # account. Affiliate credit is kept by the hub script above (ref/via in local storage, no cookie).
-    ""
 )
 
 
@@ -2963,6 +2967,59 @@ def tool_app_callout() -> str:
     """The same visible next step on every free tool page."""
     return ('<p class="tool-step-up" data-tool-app>'
             '<a href="/download/">Check the whole site in the free Check Engine SEO app</a>.</p>')
+
+
+# Size the same grid track for every offer, without a second readable price.
+# Figure spaces have the width of a digit, with ordinary spaces for wrapping.
+def _reserve(key):
+    label = max((row[key] for row in OFFER["variants"]), key=len)
+    return re.sub(r"\S", "\u2007", label)
+
+
+OFFER_STYLE = """<style>
+html{scroll-padding-top:5rem}
+body>nav{position:sticky;top:0;z-index:20}
+.offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
+.offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
+.offer-slot::before{content:"__APP__";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.bundle-slot::before{content:"__BUNDLE__"}
+td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
+a>.offer-slot{margin-inline-start:.35em}
+.btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
+.btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
+#offer-change:not(:empty){position:fixed;bottom:1rem;left:1rem;right:1rem;max-width:36rem;
+  padding:.7rem;background:var(--surface);color:var(--text);z-index:40;pointer-events:none}
+</style>
+""".replace("__APP__", _reserve("checkengine")).replace("__BUNDLE__", _reserve("bundle"))
+OFFER_GUARD = ('<div id="offer-change" role="status" aria-live="polite"></div>\n<script>\n'
+               + Path(__file__).with_name("offer_press.js").read_text() + '</script>\n')
+
+
+def offer_fragment(main: str) -> str:
+    """Mark prose and inline Buy prices. Preserve existing checkout rows and non-text content."""
+    def mark(match):
+        if match["link"]:
+            return match["link"] + f'<span class="offer-slot"><span data-checkout-price="checkengine">{OFFER["text"]}</span></span></a>'
+        if match["copy"]:
+            kind = "sentence" if match["copy"].endswith(".") else "compact"
+            return f'<span class="offer-slot"><span data-offer-copy="{kind}">{match["copy"]}</span></span>'
+        return match[0]
+
+    main = re.sub(
+        r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<div class="checkout-cta">.*?</a></div>'
+        r'|<span data-(?:checkout-price|offer-copy)=[^>]+>.*?</span>'
+        r'|(?P<link><a\b[^>]* href="/buy/\?src=[^>]+>(?:(?!</a>|<span class="offer-slot").)*)</a>'
+        r'|<[^>]+>|(?P<copy>' + re.escape(PRICE_COMPACT) + r'\.?)', mark, main, flags=re.S)
+    # A comparison cell must specify the payment frequency even during a promotion.
+    hidden = "" if OFFER["sale"] else " hidden"
+    return re.sub(r'(<td[^>]*>(?:<strong>)?<span class="offer-slot"><span data-offer-copy="compact">[^<]+</span></span>)(?=(?:</strong>)?</td>)',
+                  rf'\1<small data-offer-once{hidden}> Pay once.</small>', main)
+
+
+def offer_markup(html: str) -> str:
+    head, start, rest = html.partition('<main id="main">')
+    main, end, tail = rest.partition("</main>")
+    return head + start + offer_fragment(main) + end + tail
 
 
 def _write_page(path_parts: list[str], filename: str, html: str) -> Path:
@@ -3211,6 +3268,9 @@ def render(
     ):
         sale_bar = '<script src="/sale-bar.js" data-app="checkengine" defer></script>\n'
     checkout_style = CHECKOUT_CTA_STYLE + "\n" if 'class="checkout-cta"' in body + closer else ""
+    # The parser has seen every link at the foot of the page. Do not wait for
+    # a deferred widget to finish before adding the visit source to downloads.
+    landing = "" if browser_only else f"<script>\n{LANDING_SOURCE_JS}\n</script>"
     analytics = ANALYTICS if not browser_only else ""
     if browser_only and ((cat, slug) == ("", "dl") or cat == "tools" and slug):
         analytics = f'<script src="{HUB}/snippet.js" defer></script>\n'
@@ -3251,7 +3311,7 @@ def render(
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{BASE}/og.png?v={OG_VERSION}">
 {STYLE}{strip_no_script}{chr(10) + PHONE_DOWNLOAD_STYLE if phone_download else ""}{chr(10) + HOME_SALE_STYLE if home_sale else ""}
-{HOME_PROOF_STYLE + chr(10) if home_page else ""}{checkout_style}{schema}
+{HOME_PROOF_STYLE + chr(10) if home_page else ""}{OFFER_STYLE if sale_bar else ""}{checkout_style}{schema}
 {sale_bar if checkout_style else ''}{analytics}
 {"" if browser_only else META_PIXEL}{'' if checkout_style else sale_bar}</head>
 <body{body_class}>
@@ -3265,7 +3325,7 @@ def render(
 {closing}
 </main>
 {FOOTER_ARM if (cat, slug) in LINK_ARMS else FOOTER}{chr(10) + PHONE_DOWNLOAD_JS if phone_download else ""}
-{BUY_ATTRIBUTION_JS + chr(10) if 'href="/buy/?src=' in price_copy else ''}{"" if browser_only or (cat, slug) == ("", "thank-you") else FOUNDING_MOUNT}
+{landing}{OFFER_GUARD if sale_bar else ""}{BUY_ATTRIBUTION_JS + chr(10) if 'href="/buy/?src=' in price_copy else ''}{"" if browser_only or (cat, slug) == ("", "thank-you") else FOUNDING_MOUNT}
 <script>
 /* Scroll reveal. Every reference site animates content in; this one shipped no
    behavioral JavaScript at all, which is part of why it read as inert.
@@ -3369,5 +3429,7 @@ def render(
             html = html.replace("</h1>", "</h1>" + formerly_note(), 1)
 
     html = nofollow_hub_links(html)
+    if sale_bar and not FOUNDING_OPEN:
+        html = offer_markup(html)
 
     return _write_page(path_parts, filename, html)

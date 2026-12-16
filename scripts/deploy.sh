@@ -36,13 +36,14 @@ echo "==> build"
 # anchor the deployed-matches-committed gate compares the live build against.
 # Any other build writes it to a scratch path so the checkout stays clean.
 DOCKET_DEPLOY=1 "$PY" scripts/build.py >/dev/null
+"$PY" scripts/verify_offer_matches_clock.py || exit 1
 
 echo "==> release churn gate"
 "$PY" scripts/release_churn_gate.py || exit 1
 
 echo "==> em-dash gate"
 # Matthew, 2026-10-05: everything public reads as a person wrote it; the content
-# standard (~/ops/launch/CONTENT-STANDARD.md rule 11) names em-dash chains. 45
+# standard (the content standard rule 11) names em-dash chains. 45
 # pages carried 192 visible em-dashes on 2026-10-08 after two passes had cleared
 # most of them, because nothing stopped new ones arriving. This refuses to push
 # a page with one. It reads HTML with a real parser, so a comment is skipped

@@ -263,6 +263,8 @@ def _check_downloads(body: str) -> list:
 
 
 def main() -> None:
+    from verify_offer_matches_clock import problems, snapshot
+    expected = snapshot()
     renderer = _renderer()
     failures: list[str] = []
 
@@ -271,6 +273,7 @@ def main() -> None:
         if status != 200:
             failures.append(f"{path} returned {status or body[:60]}")
             continue
+        failures.extend(f"{path}: {error}" for error in problems(body, expected))
         for bad in MUST_NOT_SAY:
             if bad in QUOTED_TO_CORRECT_IT.get(path, ()):
                 continue
@@ -336,7 +339,7 @@ def main() -> None:
     # deploy.sh's closing line tells you to wait for.
     built = _built_paths()
     unserved = []
-    for path in built:
+    for path in [*built, "/llms.txt"]:
         if path in PAGES:
             continue                      # already fetched in full above
         # Paced, and retried on anything that is not a clean 404.
@@ -354,7 +357,11 @@ def main() -> None:
             if status == 200 or status == 404:
                 break
         time.sleep(0.15)                  # be a good guest, even to our own CDN
-        if status != 200:
+        if status == 200:
+            if path == "/llms.txt":
+                body = re.sub(r"(?m)^> ?", "", body)
+            failures.extend(f"{path}: {error}" for error in problems(body, expected))
+        else:
             why = "404 — missing" if status == 404 else f"{status or body[:40]} after 3 tries"
             unserved.append(f"{path} was built but the CDN returns {why}")
     if unserved:

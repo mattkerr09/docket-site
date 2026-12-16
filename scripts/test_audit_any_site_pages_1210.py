@@ -5,7 +5,7 @@ import re
 from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
-from render import BASE, DMG, SITE, WIN_SETUP
+from render import BASE, DMG, SITE, WIN_SETUP, PRICE_COMPACT, PRICE_STR
 from test_buy_links_stay_on_our_domain import Anchors
 from test_real_questions_1120 import article_html, prose
 from test_sale_bar_tag import TAG as SALE_BAR_TAG
@@ -58,7 +58,7 @@ def main():
         assert f'<link rel="canonical" href="{BASE}{route}">' in raw, route
         assert urls.count(BASE + route) == 1, route
         assert SALE_BAR_TAG in raw.partition('</head>')[0], route
-        assert not re.search(r'HOLIDAY|NEWYEAR|\d+% off', copy), route
+        assert not re.search(r'HOLIDAY|NEWYEAR|\d+% off', copy.replace(PRICE_COMPACT, '')), route
         check_buy(links, source)
         assert sum(link['href'].startswith('/buy/?') for link in links) == 1, route
         downloads = set()
@@ -72,7 +72,7 @@ def main():
             assert link['data-ev'] == 'Download' and link['data-ev-button'] == tag, link
             downloads.add((tag, target))
         assert downloads == {(source + '-mac', DMG), (source + '-win', WIN_SETUP)}, route
-        assert '$39 once' in copy and set(re.findall(r'\$\s?\d+(?:[,.]\d+)*', copy)) == {'$39'}, route
+        assert PRICE_COMPACT in copy and set(re.findall(r'\$\s?\d+(?:[,.]\d+)*', copy)) == {PRICE_STR}, route
         assert all(char not in title + desc + copy for char in '\u2014\u2013!'), route
         assert any(all(phrase in paragraph for phrase in (
             'does not check or edit', 'google business profile', 'citations', 'rank tracking',
@@ -84,7 +84,7 @@ def main():
         links = anchors(article_html(read(route)))
         check_buy(links, source)
         assert {peer, PRICING, *PAGES} <= {link['href'] for link in links}, route
-        assert '$39 once' in prose(read(route)), route
+        assert PRICE_COMPACT in prose(read(route)), route
 
     for route, destinations in ((PRICING, {AGENCIES, COMPARISON}),
                                 ('/for/', {LOCAL_GUIDE, '/for/freelancers/'}),

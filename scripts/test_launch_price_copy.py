@@ -136,7 +136,8 @@ def check_site(site, model, opened):
         if path == site / 'index.html':
             hero = re.search(r'<section class="hero-sec">.*?</section>', raw, re.S)
             assert hero, 'missing home hero'
-            assert [visible(line) for line in price_line.findall(hero[0])] == [f"{model['PRICE_STR']} once."]
+            hero_prices = re.findall(r'<strong data-checkout-price="checkengine">([^<]+)</strong>', hero[0])
+            assert hero_prices == [price]
             raw = raw.replace(hero[0], '', 1)
             heroes += 1
         for line in price_line.findall(raw):
@@ -251,19 +252,22 @@ def main():
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', SITE_BRAND='checkengine', TZ='UTC',
                DOCKET_SKIP_BRAND_ASSETS='1')
     env.pop('DOCKET_DEPLOY', None)
+    env['DOCKET_OFFER_NOW'] = expiry.isoformat()
     with tempfile.TemporaryDirectory(prefix='test-launch-price-') as temporary:
         destination = Path(temporary)
         scratch(destination)
         for opened, moment in ((True, expiry - timedelta(seconds=1)), (False, expiry)):
             build_at(destination, moment, env)
             assert R.founding_open(moment) == opened
-            with patch.object(R, 'FOUNDING_OPEN', opened), patch.object(
+            with patch.multiple(R, FOUNDING_OPEN=opened, OFFER=R.snapshot(expiry),
+                                PRICE_COMPACT=R.OFFER["variants"][0]["checkengine"].rstrip(".")), patch.object(
                     R, 'PRICE_TODAY', R.PRICE - R.FOUNDING_OFF_CENTS / 100 if opened else R.PRICE):
                 model = dict(vars(R), CHECKOUT_HELP=(
                     'The Buy button applies the sale for you; there is no code to type.' if opened else ''))
                 counts = check_site(destination / 'site', model, opened)
             print(f'PASS {counts[0]} priced pages, {counts[1]} price blocks, {counts[2]} checkout help lines, sale open={opened}')
-        check_comparisons(destination / 'site')
+        with patch.object(R, "PRICE_TODAY", R.PRICE):
+            check_comparisons(destination / 'site')
         for script, args in (
             ('verify_price_claims.py', []), ('verify_founding_offer.py', ['--offline']),
             ('verify_structured_data_matches_page.py', []), ('verify_numbers.py', []),

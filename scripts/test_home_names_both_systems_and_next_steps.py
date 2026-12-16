@@ -8,7 +8,7 @@ import re
 import unittest
 from urllib.parse import parse_qs, urlsplit
 
-from render import (DMG, DMG_SIZE, MAC_HW, MACOS, WINDOWS, WIN_PUBLISHER, WIN_SETUP, WIN_SETUP_SIZE,
+from render import (OFFER, DMG, DMG_SIZE, MAC_HW, MACOS, WINDOWS, WIN_PUBLISHER, WIN_SETUP, WIN_SETUP_SIZE,
                     checkout_url, download_url)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -122,7 +122,7 @@ class HomeNextStepsTests(unittest.TestCase):
             buy = [(a, label) for a, label in buys if src in sources(a)]
             self.assertEqual(len(buy), 1, f"Expected one Buy link for {src}")
             attrs, label = buy[0]
-            self.assertEqual(label, hero_label, src)
+            self.assertEqual(label, hero_label + OFFER["text"], src)
             self.assertEqual(attrs.get("class"), hero_attrs.get("class"), src)
             self.assertEqual(attrs.get("data-ev-button"), src)
             self.assertEqual(link_parts(attrs["href"]), link_parts(checkout_url(src)), src)

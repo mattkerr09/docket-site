@@ -711,11 +711,11 @@ def write_llms_txt() -> None:
         f"with the markup to paste and a client-ready PDF report. {price_sentence()} "
         f"There is no subscription.", "> ", "> "))
     out += ["", f"Price: {price_sentence()}"]
-    if brand.SITE_BRAND == "checkengine":
-        out += [
-            "Holiday sale: 50% off, $19.50 until December 31. Buy applies HOLIDAY for you. The sale ends at midnight Eastern.",
-            "New Year sale: 33% off, $26.13 until January 31. Buy applies NEWYEAR for you from January 1.",
-        ]
+    from render import OFFER
+    sale = OFFER["sale"]
+    if brand.SITE_BRAND == "checkengine" and sale:
+        out.append(f'{sale["name"]}: {OFFER["text"]}. Buy applies {sale["code"]} for you. '
+                   f'{OFFER["deadline"]}')
     out += ["", wrap(
         "The crawl and the report stay on your computer, and there is no account. "
         "The app sends three anonymous counts, with no site address or audit result. "
@@ -979,6 +979,7 @@ _MONEY = r"\$[\d,]+(?:\.\d+)?"
 _LASTMOD_SHARED_TEXT = re.compile(
     r"Black Friday sale: " + _MONEY + r" once(?:, \d+% off our November price of "
     + _MONEY + r",)? through [A-Za-z]+ \d{1,2}\. Then " + _MONEY + r"\."
+    r"|\d+% off, " + _MONEY + r" until [A-Za-z]+ \d{1,2}"
     r"|" + _MONEY + r" once(?:,? through [A-Za-z]+ \d{1,2}(?:,? then " + _MONEY + r")?)?"
     r"|" + _MONEY + r", paid once"
     r"|" + _MONEY + r" applies from v1\.0"
@@ -1351,7 +1352,7 @@ def thank_you() -> Path:
     The checkout's success_url is a Dodo dashboard setting and Matthew's to
     change. The page exists first so the redirect has somewhere to point.
     """
-    from render import PRO_VALUE, checkout_cta
+    from render import PRO_VALUE, PRICE_TODAY, checkout_cta
 
     body = """
 <p id="ty-lede">If you paid, Dodo Payments sends your receipt and license key by email.</p>
@@ -1400,7 +1401,7 @@ __XSELL__"""
         # linked from nowhere, so a crawl of the site cannot reach the one page
         # every buyer lands on. Found 2026-09-24 reading the page by hand. The
         # address now comes from render.SUPPORT_EMAIL like every other page's.
-        closer=(_THANK_YOU_JS.replace("__PRICE__", str(PRICE)).replace("__SUPPORT__", SUPPORT_EMAIL)
+        closer=(_THANK_YOU_JS.replace("__PRICE__", str(PRICE_TODAY)).replace("__SUPPORT__", SUPPORT_EMAIL)
                 .replace("__PAID_ENDPOINT__", PAID_ENDPOINT)),
         schema_type="",
         noindex=True,

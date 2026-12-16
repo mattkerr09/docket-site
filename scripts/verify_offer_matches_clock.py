@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Check the HTML and crawler copy without executing page JavaScript."""
+import argparse
+from html import unescape
+import json
+from pathlib import Path
+import re
+
+from offer_clock import snapshot
+
+SITE = Path(__file__).resolve().parents[1] / "site"
+SCHEMA = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.I | re.S)
+NODE = re.compile(r'<(span|strong)\b[^>]*data-checkout-price=["\'](\w+)["\'][^>]*>(.*?)</\1>', re.S)
+PROMO = re.compile(r'\d+% off, \$[\d.]+ until \w+ \d+')
+# Competitor plans are recurring or explicitly named rows, never our one-time offer.
+PLAN = re.compile(r'\$\d+, \$\d+ and \$\d+ a month|SEOptimer Pro\s*\$\d+(?=\s*10 crawls)|\$\d+ a month\b')
+
+
+def plain(raw):
+    raw = re.sub(r'<!--.*?-->|<(script|style)\b[^>]*>.*?</\1>', ' ', raw, flags=re.S | re.I)
+    return ' '.join(unescape(re.sub(r'<[^>]+>', ' ', raw)).split())
+
+
+def objects(value):
+    if isinstance(value, dict):
+        yield value
+        value = list(value.values())
+    if isinstance(value, list):
+        for item in value:
+            yield from objects(item)
+
+
+def problems(raw, expected):
+    errors = set()
+    label = expected["text"].rstrip(".")
+    for _, key, text in NODE.findall(raw):
+        target = expected["labels"].get(key)
+        if target is None or plain(text) != (target.rstrip(".") if key in ("crisp", "outlier") else target):
+            errors.add(f"wrong {key} checkout text {plain(text)!r}")
+    for kind, copy in re.findall(r'<span data-offer-copy="(\w+)">(.*?)</span>', raw, re.S):
+        if plain(copy) != label + ("." if kind == "sentence" else ""):
+            errors.add("wrong offer in prose")
+    # Exclude only the separately verified labels, even after a browser
+    # serializes boolean attributes as empty strings.
+    own = NODE.sub(lambda m: m[0] if m[2] == "checkengine" else "", raw)
+    body = plain(re.sub(r'<head\b.*?</head>', '', own, flags=re.S | re.I))
+    surfaces = [body, *re.findall(r'<title>(.*?)</title>', own, re.I | re.S)]
+    surfaces.extend(value for _, value in re.findall(r"""<meta\b[^>]*\bcontent=(["'])(.*?)\1""", own, re.I))
+    for amount in re.findall(r'<a\b[^>]*\bdata-ev-price="([^"]*)"', own):
+        if not re.fullmatch(r'\d+(?:\.\d{1,2})?', amount) or round(float(amount) * 100) != expected["cents"]:
+            errors.add("wrong Buy event price")
+    for source in SCHEMA.findall(own):
+        try:
+            data = json.loads(source)
+        except ValueError:
+            errors.add("invalid JSON-LD")
+            continue
+        for obj in objects(data):
+            surfaces.extend(value for value in obj.values() if isinstance(value, str))
+            if obj.get("@type") != "Offer" or obj.get("name") == "Free" and str(obj.get("price")) == "0":
+                continue
+            if (str(obj.get("price")) != f'{expected["cents"] / 100:.2f}'
+                    or obj.get("priceValidUntil") != expected["valid"] or label not in body):
+                errors.add("JSON-LD price or validity differs from visible offer")
+    if re.search(r'<a\b[^>]*href="/buy/\?src=', raw) and label not in body:
+        errors.add("missing visible offer")
+    amounts = {re.search(r'\$[\d]+(?:\.\d+)?', row["checkengine"])[0] for row in expected["variants"]}
+    for text in surfaces:
+        text = ' '.join(unescape(text).split())
+        for price in PROMO.findall(text):
+            if price != label:
+                errors.add(f"unexpected offer {price!r}")
+        rest = text.replace(label, '')
+        if re.search(r'(?:Check Engine(?: SEO)?|Docket) (?:is|costs) \$\d+|^\$\d+(?:\.\d+)? once\b', rest):
+            errors.add("unexpected one-time price")
+        rest = PLAN.sub('', rest)
+        for amount in amounts:
+            if re.search(re.escape(amount) + r'(?:\.00)?(?!\d|\.\d)', rest):
+                errors.add(f"unexpected amount {amount}")
+    return sorted(errors)
+
+
+def self_test(expected):
+    right = expected["text"]
+    stale = next(row["checkengine"] for row in expected["variants"] if row["checkengine"] != right)
+    for name, values, fail in (("right", [right], False), ("stale", [stale], True),
+                               ("two prices", [right, stale], True)):
+        page = ''.join(f'<p>{text}</p>' for text in values)
+        assert bool(problems(page, expected)) == fail, name
+    paid = {"@type": "Offer", "price": f'{expected["cents"] / 100:.2f}', "priceValidUntil": expected["valid"]}
+    def schema(**changes):
+        return f'<script type="application/ld+json">{json.dumps(dict(paid, **changes))}</script>'
+    assert not problems(right + schema(), expected)
+    assert problems(right + schema(price="0.01"), expected)
+    assert problems(right + schema(priceValidUntil="2000-01-01"), expected)
+    assert problems(f'<head><title>{right}</title></head>' + schema(), expected)
+    assert problems(f'<meta name="description" content="{stale}">{right}', expected)
+    sister = expected["labels"]["crisp"].rstrip(".")
+    cross_sell = f'<li data-sister-offer=""><span data-checkout-price="crisp">{sister}</span>.</li>'
+    assert not problems(right + cross_sell, expected)
+    assert problems(right + cross_sell.replace(sister, stale), expected)
+    print("Offer fixtures passed (right, stale, two prices)")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    expected = snapshot()
+    if args.self_test:
+        self_test(expected)
+        return 0
+    pages = sorted(SITE.rglob("*.html"))
+    bad = 0
+    for page in pages + [SITE / "llms.txt"]:
+        raw = page.read_text(encoding="utf-8")
+        if page.suffix == ".txt":
+            raw = re.sub(r"(?m)^> ?", "", raw)
+        errors = problems(raw, expected)
+        if errors:
+            bad += 1
+            print(f"{page.relative_to(SITE)}: {', '.join(errors)}")
+    print(f"{len(pages)} pages and llms.txt checked, {bad} failing")
+    return int(bool(bad) or not pages)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

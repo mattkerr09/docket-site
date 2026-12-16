@@ -48,7 +48,7 @@ def check_built(root):
             answer = item[field].format_map(values)
             assert not re.search(r"\d|\$", item[field]), item["id"]
             assert set(re.findall(r"\d+(?:\.\d+)*", answer)) <= constant_numbers, item["id"]
-            assert not FORBIDDEN.search(answer.replace(R.founding_price_sentence(), "")), item["id"]
+            assert not FORBIDDEN.search(answer.replace(R.founding_price_sentence(), "").replace(R.PRICE_COMPACT, "")), item["id"]
             assert not any(dash in answer for dash in ("\u2014", "\u2013")), item["id"]
             assert 2 <= len(re.split(r"(?<=[.!?])\s+(?=[A-Z])", answer)) <= 4, item["id"]
         source = item["source"]
@@ -76,7 +76,7 @@ def check_built(root):
         descriptions = [attrs["content"] for tag, attrs in page.tags
                         if tag == "meta" and attrs.get("name") == "description"]
         assert len(descriptions) == 1 and 0 < len(descriptions[0]) <= 165, route
-        assert not FORBIDDEN.search(words(raw).replace(R.founding_price_sentence(), "")), route
+        assert not FORBIDDEN.search(words(raw).replace(R.founding_price_sentence(), "").replace(R.PRICE_COMPACT, "")), route
         assert "\u2014" not in words(raw) and "\u2013" not in words(raw), route
         canonical = [attrs["href"] for tag, attrs in page.tags
                      if tag == "link" and attrs.get("rel") == "canonical"]
@@ -131,7 +131,7 @@ def check_built(root):
                     f'Then {R._usd(bundle["standard_price"])}.')
         assert f'data-founding-until="{bundle["founding_ends_at"]}"' in pricing
     else:
-        expected = f'{R._usd(bundle["standard_price"])} once.'
+        expected = R.OFFER["labels"]["bundle"] + "."
     assert expected in words(pricing)
     assert f"All three apps, {brand.NAME}, Crisp and Outlier," in words(pricing)
     download = (site / "download/index.html").read_text()
@@ -158,7 +158,8 @@ def check_built(root):
     with patch.object(builder.datetime, "datetime", AfterLaunch), patch.object(
             builder, "render", side_effect=lambda **kwargs: kwargs):
         closed_pricing = builder.pricing_page()["body"]
-    assert f'<span data-bundle-price>for {R._usd(bundle["standard_price"])} once</span>.</a>' in closed_pricing
+    cents = round(bundle["standard_price"] * 100)
+    assert f'<span class="offer-slot bundle-slot"><span data-checkout-price="bundle" data-list-cents="{cents}">{R.OFFER["labels"]["bundle"]}</span></span></a>.' in closed_pricing
     assert "data-founding-until" not in closed_pricing
     assert "bought apart" not in closed_pricing and "$107" not in closed_pricing
     # The Microsoft Store listing keeps the name Docket SEO: wherever the site says the app is in the Store,

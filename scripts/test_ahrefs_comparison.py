@@ -84,7 +84,7 @@ class AhrefsComparisonTests(unittest.TestCase):
     def test_offer_uses_site_constants_and_changes_after_sale(self):
         for opened in (True, False):
             with self.subTest(opened=opened), patch.object(render, 'FOUNDING_OPEN', opened), \
-                    patch.object(A, 'PRICE_COMPACT', f'{render.PRICE_STR} once'), \
+                    patch.object(A, 'PRICE_COMPACT', render.PRICE_COMPACT), \
                     patch.object(A, 'CTA_LINK_EXPERIMENT', ''):
                 page = self.page()
                 offer = render.price_sentence()

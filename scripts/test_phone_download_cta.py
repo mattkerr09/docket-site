@@ -162,14 +162,15 @@ class PhoneDownloadTests(unittest.TestCase):
         for now in (expiry - timedelta(seconds=1), expiry):
             opened = now < expiry
             self.assertEqual(render.founding_open(now), opened)
-            today = render.PRICE - render.FOUNDING_OFF_CENTS / 100 if opened else render.PRICE
+            today = render.PRICE - render.FOUNDING_OFF_CENTS / 100 if opened else render.PRICE_TODAY
             with self.subTest(opened=opened), patch.multiple(
                     render, SITE=Path(self.temp.name), FOUNDING_OPEN=opened, PRICE_TODAY=today):
                 raw = pages.download().read_text()
                 app = next(b for b in schema_blocks(raw) if b.get("@type") == "SoftwareApplication")
                 offers = [offer for offer in app["offers"] if offer["price"] != "0"]
                 self.assertEqual(offers, render._price_offers(False))
-                self.assertEqual(raw.count(f'<p class="price-line">{render.price_sentence()}</p>'), 1)
+                label = render.price_sentence() if opened else render.OFFER["text"]
+                self.assertEqual(raw.count(f'<strong data-checkout-price="checkengine">{label}</strong>'), 1)
                 if opened:
                     sale = render.founding_price_sentence()
                     self.assertTrue(sale)
@@ -177,8 +178,8 @@ class PhoneDownloadTests(unittest.TestCase):
                 else:
                     self.assertNotIn(render.SALE_NAME, raw)
                 self.assertEqual([offer["price"] for offer in offers],
-                                 ([render.FOUNDING_NOW[1:]] if opened else []) + [f"{render.PRICE:.2f}"])
-                self.assertEqual("priceValidUntil" in offers[0], opened)
+                                 [render.FOUNDING_NOW[1:], f"{render.PRICE:.2f}"] if opened else [f"{today:.2f}"])
+                self.assertEqual("priceValidUntil" in offers[0], opened or bool(render.OFFER["valid"]))
 
     def test_other_pages_match_expected_shared_changes(self):
         args = dict(cat="learn", slug="phone-test", title="A title", desc="An answer", h1="A title",
@@ -201,6 +202,25 @@ class PhoneDownloadTests(unittest.TestCase):
             expected = expected.replace('<a href="/support/">Support</a>', '<a href="/contact/">Support</a>')
             if brand.SITE_BRAND == "checkengine" and overrides.get("filename") != "404.html":
                 expected = expected.replace("</head>", f"{SALE_BAR_TAG}\n</head>", 1)
+            expected = re.sub(r"RULES (\d+)", r"rule \1", expected)
+            landing = "<script>\n" + render.LANDING_SOURCE_JS + "\n</script>\n"
+            self.assertIn(landing, expected)
+            expected = expected.replace(landing, "", 1)
+            guard = ""
+            if SALE_BAR_TAG in expected:
+                guard = render.OFFER_GUARD
+                expected = expected.replace('<script type="application/ld+json">',
+                                            render.OFFER_STYLE + '<script type="application/ld+json">', 1)
+            position = '<script id="buy-attribution">' if 'href="/buy/?src=' in expected else '\n<script>\n/* Scroll reveal.'
+            expected = expected.replace(position, landing.rstrip() + guard + position, 1)
+            if guard:
+                old = render.OFFER["variants"][0]["checkengine"]
+                expected = expected.replace(old, render.price_sentence())
+                expected = expected.replace(f'data-ev-price="{render.PRICE}"',
+                                            f'data-ev-price="{render.PRICE_TODAY}"')
+                expected = expected.replace(json.dumps(self.old_render._price_offers(False)[0]),
+                                            json.dumps(render._price_offers(False)[0]))
+                expected = render.offer_markup(expected)
             self.assertEqual(expected.encode(), after)
 
     def test_email_referrals_and_clipboard_with_fallback(self):

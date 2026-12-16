@@ -47,7 +47,11 @@ async function launch() {
 }
 
 const site = path.dirname(homePath);
-const offer = '50% off, $19.50 until December 31';
+const api = require(saleBarPath);
+const [first, second] = api.SALES;
+const offer = api.offer(first.starts, 'checkengine');
+const list = JSON.parse(fs.readFileSync(path.join(site, '../data/bundle.json'))).standard_price * 100;
+const cart = time => api.checkout(time, 'bundle', list);
 const hub = 'https://kerr-affiliate-hub.kerrco.workers.dev';
 const routes = { '/': 'home-hero', '/pricing/': 'pricing-page', '/download/': 'download-steps' };
 
@@ -86,7 +90,7 @@ async function checkFirstScreen(page, route, src, viewport) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), where);
   if (route === '/pricing/' || route === '/download/') {
     assert.equal(await page.locator('[data-checkout-price="bundle"]').textContent(),
-      'for $53.50 once until December 31');
+      cart(first.starts));
   }
   if (route === '/' && viewport.width === 375) {
     const send = await page.locator(sendSelector).boundingBox();
@@ -111,7 +115,7 @@ async function checkOtherPages(page) {
   await page.goto(origin + '/thank-you/?status=succeeded');
   assert.ok(!await page.locator('#ty-pro').isVisible());
   assert.ok(await page.locator('#ty-activate').isVisible());
-  assert.equal(await page.locator('[data-checkout-price="crisp"]').textContent(), '50% off, $14.50 until December 31');
+  assert.equal(await page.locator('[data-checkout-price="crisp"]').textContent(), api.offer(first.starts, 'crisp'));
   assert.equal(await page.locator('[data-checkout-price="outlier"]').textContent(), offer);
   await page.goto(origin + '/learn/seo-audit/');
   const inlineOffer = page.locator('main a[href^="/buy/?src="] ' + offerSelector).first();
@@ -119,8 +123,8 @@ async function checkOtherPages(page) {
 }
 
 async function checkDateChange(page, route) {
-  await page.clock.install({time: new Date('2027-01-01T04:58:00Z')});
-  await page.clock.pauseAt(new Date('2027-01-01T04:59:58Z'));
+  await page.clock.install({time: new Date(first.ends - 120000)});
+  await page.clock.pauseAt(new Date(first.ends - 1000));
   await page.goto(origin + route);
   const bundle = page.locator('[data-checkout-price="bundle"]');
   const row = page.locator('.checkout-cta').first();
@@ -128,14 +132,14 @@ async function checkDateChange(page, route) {
   assert.equal(await price.textContent(), offer);
   assert.equal(await row.locator('[data-checkout-time]').textContent(),
     'Less than 1 minute left. Ends at midnight Eastern.');
-  if (route !== '/') assert.equal(await bundle.textContent(), 'for $53.50 once until December 31');
+  if (route !== '/') assert.equal(await bundle.textContent(), cart(first.starts));
   await page.clock.runFor(2500);
-  if (route !== '/') assert.equal(await bundle.textContent(), 'for $71.69 once until January 31');
-  assert.equal(await price.textContent(), '33% off, $26.13 until January 31');
-  await page.clock.setFixedTime(new Date('2027-02-02T00:00:00Z'));
+  if (route !== '/') assert.equal(await bundle.textContent(), cart(second.starts));
+  assert.equal(await price.textContent(), api.offer(second.starts, 'checkengine'));
+  await page.clock.setFixedTime(new Date(second.ends + 1000));
   await page.reload();
-  assert.equal(await price.textContent(), '$39 once.');
-  if (route !== '/') assert.equal(await bundle.textContent(), 'for $79 once');
+  assert.equal(await price.textContent(), api.checkout(second.ends + 1, 'checkengine'));
+  if (route !== '/') assert.equal(await bundle.textContent(), cart(second.ends + 1));
   assert.ok(!await row.locator('[data-checkout-time]').isVisible());
 }
 

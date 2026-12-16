@@ -6,7 +6,7 @@ from html import unescape
 import re
 import sys
 
-from render import ANSWER_BOX_SKIP, LINK_ARMS, SITE, WINDOWS
+from render import ANSWER_BOX_SKIP, LINK_ARMS, SITE, WINDOWS, PRICE_COMPACT
 
 
 SECTIONS = ("learn", "how-to", "vs", "best")
@@ -89,7 +89,9 @@ def main() -> int:
                     errors.append(f"{route}: answer box event button does not match {link[2]!r}")
 
             copy = unescape(re.sub(r'<[^>]+>', ' ', box[0]))
-            if BAD_COPY.search(copy) or STRIKE.search(box[0]):
+            if copy.count(PRICE_COMPACT) != 2:
+                errors.append(f"{route}: expected the current offer in and beside Buy")
+            if BAD_COPY.search(copy.replace(PRICE_COMPACT, "")) or STRIKE.search(box[0]):
                 errors.append(f"{route}: price comparison in the answer box")
             if len(copy.split()) >= 30:
                 errors.append(f"{route}: answer box must be under 30 words")

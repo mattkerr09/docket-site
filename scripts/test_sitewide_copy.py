@@ -76,6 +76,12 @@ def sale_comparison(raw: str, name: str):
             section = brand.html(corrections._entry(entry))
             assert section in raw, (name, entry["release"])
             raw = raw.replace(section, "", 1)
+    for key in ("checkengine", "crisp", "outlier"):
+        label = render.OFFER["labels"][key]
+        if name == "llms.txt":
+            raw = re.sub(r"(?m)^> ?", "", raw)
+            raw = " ".join(raw.split())
+        raw = raw.replace(label, "")
     return SALE_COMPARISON.search(html.unescape(raw)) or SALE_COMPARISON.search(published_copy(raw))
 
 

@@ -2,6 +2,9 @@
 """Check bundle checkout links, fallback prices, and structured data after building offline."""
 
 from collections import Counter
+import json
+
+import render
 from pathlib import Path
 import re
 import subprocess
@@ -35,10 +38,16 @@ def check_page(destination, route, src, lead):
     if route == "pricing":
         expected.update(PRICING_AUDIT_LINKS)
     assert links == expected, (path, links - expected, expected - links)
-    assert JSON_LD.findall(raw) == JSON_LD.findall(base), f"{path}: JSON-LD changed"
+    expected_ld = base.replace(render.OFFER["variants"][0]["checkengine"], render.price_sentence())
+    paid, = render._price_offers(False)
+    original = dict(paid, price=f"{render.PRICE:.2f}")
+    original.pop("priceValidUntil", None)
+    expected_ld = expected_ld.replace(json.dumps(original), json.dumps(paid))
+    assert JSON_LD.findall(raw) == JSON_LD.findall(expected_ld), f"{path}: JSON-LD changed"
 
     assert raw.count(f'href="{BUNDLE}{src}"') == 1, path
-    span = '<span data-checkout-price="bundle" data-list-cents="7900">for $79 once</span>'
+    cents = round(render._bundle()["standard_price"] * 100)
+    span = f'<span class="offer-slot bundle-slot"><span data-checkout-price="bundle" data-list-cents="{cents}">{render.OFFER["labels"]["bundle"]}</span></span>'
     assert raw.count(span) == 1, path
     assert f'>{lead} {span}</a>' in raw, path
     assert 'src="/sale-bar.js" data-app="checkengine"' in raw, path

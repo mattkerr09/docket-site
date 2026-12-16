@@ -11,7 +11,7 @@ import tempfile
 from xml.etree import ElementTree
 
 from articles.comparisons import AGENCY_SEO_MONTHLY, SEO_AUDIT_RANGE, _verified_note, source_link
-from render import FOUNDING_ENDS_AT, N_CHECKS, PRICE_STR, _human_date
+from render import FOUNDING_ENDS_AT, N_CHECKS, OFFER, FOUNDING_NOW, FOUNDING_END_DAY_US, LATER_STR, SALE_NAME, _human_date
 from test_launch_price_copy import scratch
 
 
@@ -45,7 +45,9 @@ def check_home(site, opened):
     ]
 
     hero = re.search(r'<section class="hero-sec">.*?</section>', html, re.S)[0]
-    assert f'<p class="price-line">{PRICE_STR} once.</p>' in hero
+    price = (f"{SALE_NAME}: {FOUNDING_NOW} once through {FOUNDING_END_DAY_US}. Then {LATER_STR}."
+             if opened else OFFER["variants"][0]["checkengine"])
+    assert f'<strong data-checkout-price="checkengine">{price}</strong>' in hero
     assert ('<p class="price-line">Black Friday sale:' in html.replace(hero, "", 1)) == opened
     notes = html.split('<div class="hero-notes">', 1)[1].split('<div class="wrap-wide hero-media-wrap">', 1)[0]
     rows = re.findall(r'<div class="caps-in metrics">.*?\n</div>', notes, re.S)
@@ -78,6 +80,7 @@ def main():
     end = dt.datetime.fromisoformat(FOUNDING_ENDS_AT.replace("Z", "+00:00"))
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", SITE_BRAND="checkengine", TZ="UTC")
     env.pop("DOCKET_DEPLOY", None)
+    env.pop("DOCKET_OFFER_NOW", None)
     with tempfile.TemporaryDirectory(prefix="test-home-proof-row-") as temporary:
         destination = Path(temporary)
         scratch(destination)

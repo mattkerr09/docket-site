@@ -80,8 +80,10 @@ def check_pages(site, price):
             assert '<h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client\'s.</em></h1>' in hero
             assert added not in hero and note[0] not in hero
             assert '<h2>Can ChatGPT, Claude and Perplexity <em>read your site?</em></h2>' in raw
-            price_card = re.search(r'<div class="buy-block price-card">.*?<p class="price-line">(.*?)</p>', hero, re.S)
-            assert price_card and visible(price_card[1]) == f"{R.PRICE_STR} once.", relative
+            price_card = re.search(r'<div class="buy-block price-card">.*?<strong data-checkout-price="checkengine">(.*?)</strong>', hero, re.S)
+            expected_label = next(row["checkengine"] for row in R.OFFER["variants"]
+                                  if row["checkengine"].rstrip(".") == price)
+            assert price_card and visible(price_card[1]) == expected_label, relative
         elif relative == "pricing/index.html":
             expected = ("SEOProfy", "WebFX", "Ahrefs")
             section = raw.split("<h2>What an audit costs elsewhere</h2>", 1)[1].split("<h2>What you get</h2>", 1)[0]
@@ -100,6 +102,7 @@ def check_pages(site, price):
                 import brand
                 from articles.tools_free import audit_next
                 original = R.nofollow_hub_links(brand.html(audit_next("tools-checker-result", what="one file, read for one page")))
+                original = R.offer_fragment(original)
                 opening = '<div class="checker-next" id="checker-next" hidden>'
                 restored = opening + section.replace(added, "", 1).replace(note[0], "", 1)
                 assert " ".join(restored.split()) == " ".join(original.split())
@@ -182,10 +185,11 @@ with patch('datetime.datetime', DecemberClock):
     assert not R.FOUNDING_OPEN
     print(json.dumps(R.PRICE_COMPACT))
 """
+    env = dict(env, DOCKET_OFFER_NOW=R.FOUNDING_ENDS_AT)
     result = subprocess.run([sys.executable, "-c", source], cwd=destination, env=env, capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
     price = json.loads(result.stdout)
-    assert price == f"{R.PRICE_STR} once", price
+    assert price + "." == R.OFFER["variants"][0]["checkengine"], price
     check_pages(destination / "december-site", price)
     print("PASS normal page builders after the 3 December price change")
 

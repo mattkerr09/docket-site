@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
 from pathlib import Path
 import runpy
 import tempfile
@@ -45,16 +46,16 @@ def check_expiry():
         def now(cls, tz=None):
             return expiry.astimezone(tz)
 
-    with patch("datetime.datetime", DecemberClock):
+    with patch("datetime.datetime", DecemberClock), patch.dict(os.environ, DOCKET_OFFER_NOW=expiry.isoformat()):
         closed = runpy.run_path(str(ROOT / "scripts/render.py"))
     assert not closed["FOUNDING_OPEN"]
     assert closed["PRICE_TODAY"] == render.PRICE
     assert closed["founding_price_sentence"]() == ""
-    assert closed["price_sentence"]() == f"{render.PRICE_STR} once."
+    assert closed["price_sentence"]() == render.OFFER["variants"][0]["checkengine"]
     for name in ("CHECKOUT_HELP", "FOUNDING_LINE", "FOUNDING_MOUNT", "PAY4", "PAY4_BUY",
                  "PAY4_FOUNDING", "BNPL_NOTE", "BNPL_NOTE_HTML"):
         assert closed[name] == "", name
-    with patch("datetime.datetime", DecemberClock):
+    with patch("datetime.datetime", DecemberClock), patch.dict(os.environ, DOCKET_OFFER_NOW=expiry.isoformat()):
         for app in ("Crisp", "Outlier"):
             assert closed["app_price"](app) == f"{render._usd(render._bundle()['list_prices'][app])} once"
         link = closed["bundle_link"]("test", "test")

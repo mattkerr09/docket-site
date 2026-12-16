@@ -20,12 +20,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from brand import FORMER_ADDRESS_SENTENCE  # noqa: E402
 import facts as F  # noqa: E402
 from render import SITE_BRAND, recorded_with
-from render import (_human_date, speed_words, BETA_NOTE, FREE_CLAUSE, FOUNDING_OPEN, MAC_HW, MACOS, N_CHECKS, LATER_PRICE, PRICE_COMPACT, RELEASE,  # noqa: E402
+from render import (_human_date, speed_words, BETA_NOTE, FREE_CLAUSE, FOUNDING_OPEN, MAC_HW, MACOS, N_CHECKS, LATER_PRICE, PRICE_COMPACT, PRICE_TODAY, RELEASE,  # noqa: E402
                     price, price_note_html, render, buy_block, rival_monthly_range, COMPETITORS,
                     INTEL, INTEL_DMG, download_url, DATA, REFUND_DAYS, WINDOWS, N_LANES, founding_price_sentence, price_sentence)
 
-#: "Docket's later price of $39" is only true while the sale line is up; after 3 December the price is plainly $39 (the 3 Dec price-flip review, gap 7).
-_DOCKET_LATER = f"Docket's later price of ${LATER_PRICE}" if FOUNDING_OPEN else f"Docket's ${LATER_PRICE}"
+_DOCKET_LATER = f"Docket's price of {PRICE_COMPACT}"
 
 #: "Choose the other tool when..." items about which computers Docket runs on. Derived, because one of them
 #: still said an Intel Mac could not start Docket after the Intel build shipped.
@@ -58,7 +57,7 @@ turns all {CONNECTORS_WORD} off.</p>
 </div>"""
 
 #: The same callout for the Ahrefs page, which was inside a registered link
-#: experiment until its read was scored on 2026-09-21 (~/ops/search). It had a
+#: experiment until its read was scored on 2026-09-21 (search). It had a
 #: Buy button and one internal link and nothing else, so an added link would not
 #: change what was being measured. It now gets the standard block, Try it free,
 #: the sample report and the refund link included. The src stays "vs-ahrefs" so
@@ -820,7 +819,7 @@ for _key, _tools in (("sf-alternatives", CRAWLERS), ("wl-tools", WHITE_LABEL),
 #: passes its own.
 #: Prices (and, for a free tool, the free claim) read again on 20 November 2026 for sets whose full claim list
 #: was NOT re-read that day. Only what was read is said: the Checked date above it stays the date the whole claim
-#: set was read (RULES 61), and these sentences say what was re-read since.
+#: set was read (rule 61), and these sentences say what was re-read since.
 PRICES_REREAD: dict[str, str] = {
 }
 
@@ -1247,17 +1246,17 @@ _AH_LO, _AH_HI = rival_monthly_range("ahrefs-site-audit")
 
 
 def _months_past_docket(monthly: int) -> int:
-    """The first month in which paying `monthly` a month has cost more than Docket's one price."""
+    """A conservative comparison that stays true when a cached offer expires."""
     m = 1
     while monthly * m <= LATER_PRICE:
         m += 1
     return m
 
 
-def _first_months_phrase(monthly: int) -> str:
-    """'the first month only' or 'the first N months': the months a plan at `monthly` costs less than Docket's later price."""
-    n = _months_past_docket(monthly) - 1
-    return "the first month only" if n == 1 else f"the first {n} months"
+def _starter_comparison(monthly: int) -> str:
+    month = _months_past_docket(monthly)
+    return (f"Starter adds up to ${month * monthly} by month {month}. "
+            f"Compared with {_DOCKET_LATER}, from month {month} it has cost more.")
 
 
 def _credit_rows() -> str:
@@ -1281,7 +1280,7 @@ def ahrefs() -> Path:
 #: competitors.csv and LATER_PRICE, because "roughly five weeks" was typed when Docket cost far less and stayed on the
 #: page after the price moved to $349 (it is about eleven weeks of $139 a month).
 _SEM_LO, _SEM_HI = rival_monthly_range("semrush-site-audit")
-_SEM_WEEKS = round(LATER_PRICE / (int(_SEM_LO) * 12 / 52))
+_SEM_WEEKS = round(PRICE_TODAY / (int(_SEM_LO) * 12 / 52))
 
 
 def semrush() -> Path:
@@ -2148,10 +2147,7 @@ against the same limit: it caps pages per session rather than crawls per month.<
              "on its Pro and Max plans."),
             ("Which is cheaper, Docket or SEOptimer?",
              f"Docket is {PRICE_COMPACT}, and SEOptimer's Starter plan is ${_SEOPT_LO} a month. "
-             f"Even against {_DOCKET_LATER}, Starter costs less for "
-             + ("the first month only" if _months_past_docket(_SEOPT_LO) - 1 == 1
-                else f"the first {_months_past_docket(_SEOPT_LO) - 1} months") +
-             f"; from month {_months_past_docket(_SEOPT_LO)} it has cost more. Docket has no recurring fee, "
+             f"{_starter_comparison(_SEOPT_LO)} Docket has no recurring fee, "
              "but a subscription you can cancel is genuinely better value if you only need one audit."),
             ("How many crawls does SEOptimer allow?",
              "Its published plans buy four crawls a month for one website on Starter, ten on Pro "
@@ -2544,8 +2540,8 @@ publishes about its own product.</p>
             ("How much does JetOctopus cost?",
              f"Its published In-House plans are {price('jetoctopus')}, which is "
              f"{F.rival_annual_low('jetoctopus'):,} US dollars for a year on the entry plan at the "
-             f"cheaper annual rate, with an Unlimited tier quoted only on request. Docket is {PRICE_COMPACT} "
-             "once. They are not sold to the same buyer."),
+             f"cheaper annual rate, with an Unlimited tier quoted only on request. Docket is {PRICE_COMPACT}. "
+             "They are not sold to the same buyer."),
             ("Do both have an MCP integration?",
              "Yes. Docket ships an MCP server so an assistant can run an audit, and "
              "JetOctopus's product list names an MCP integration too. It is not a difference "
@@ -2645,7 +2641,7 @@ lists the lifetime plan; the monthly plans are the ones it leads with.</p>
 <tr><td class="yes">Docket</td><td class="yes">{PRICE_COMPACT}</td><td class="yes">Any site</td></tr>
 </tbody></table></div>
 
-<p>CrawlRaven's Starter plan is ${_CR_STARTER} a month and Docket is {PRICE_COMPACT}. Even against {_DOCKET_LATER}, Starter costs less for {_first_months_phrase(_CR_STARTER)}; from month {_months_past_docket(_CR_STARTER)} it has cost more. Twelve months of Starter come to
+<p>CrawlRaven's Starter plan is ${_CR_STARTER} a month and Docket is {PRICE_COMPACT}. {_starter_comparison(_CR_STARTER)} Twelve months of Starter come to
 ${_CR_STARTER * 12} for one site, against {PRICE_COMPACT} for any site; the lifetime plan lists at
 ${_CR_LIFETIME} for {_CR_PRO_SITES}. They are not the same purchase: one is a content-insights platform with a
 metered audit, the other is the audit, running locally on your own computer with no account and no site limit.</p>
@@ -2683,7 +2679,7 @@ for {price('scrutiny')}, and stronger than either of us at link checking.</p>
              "keyword work, which Docket does not do."),
             ("Which is cheaper, Docket or CrawlRaven?",
              f"Docket is {PRICE_COMPACT} for any site and CrawlRaven's Starter plan is ${_CR_STARTER} a month for one site. "
-             f"Even against {_DOCKET_LATER}, Starter costs less for {_first_months_phrase(_CR_STARTER)} and more after. Twelve months of Starter come to ${_CR_STARTER * 12}, and its "
+             f"{_starter_comparison(_CR_STARTER)} Twelve months of Starter come to ${_CR_STARTER * 12}, and its "
              f"lifetime plan for {_CR_PRO_SITES} sites lists at ${_CR_LIFETIME} (${_CR_LIFETIME_PROMO} with its Black Friday code until {_CR_PROMO_END}), as read on {CHECKED_HUMAN['crawlraven']}."),
             ("Does CrawlRaven have a technical SEO audit?",
              f"Yes. On {CHECKED_HUMAN['crawlraven']} its pricing page listed it among the Starter features, and "
