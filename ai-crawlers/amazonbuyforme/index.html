@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>(function(n){var u=n.userAgent||'';if(/iPhone|iPad|iPod|Android|Mobi/i.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;if(/Windows NT/.test(u))document.documentElement.classList.add('win')})(navigator)</script>
+<script>(function(n){var u=n.userAgent||'';if(/iPhone|iPad|iPod|Android|Mobi/i.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;if(/Windows NT/.test(u))document.documentElement.classList.add('win');else if(/Macintosh/.test(u))document.documentElement.classList.add('mac')})(navigator)</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="msvalidate.01" content="34D102FD9C044A2BDA597B176842725B" />
@@ -16,7 +16,7 @@
 <meta name="description" content="AmazonBuyForMe in the October 2026 robots.txt survey. Operator, purpose, named and blocked counts, and rules to allow or block it.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="84b823c85df1">
+<meta name="build-id" content="8bc742050ce5">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://checkengineseo.com/ai-crawlers/amazonbuyforme/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -632,9 +632,11 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
   -webkit-text-fill-color:currentColor}
 .hero-sub{font-size:var(--t-xl);color:var(--text-mid);max-width:33rem;margin-bottom:1.9rem;line-height:1.6}
 .hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
-/* THE WINDOWS DOWNLOAD FIRST ON A WINDOWS DESKTOP (CEO, 2026-11-06). The head script marks the page `win` for a Windows desktop and
-   never for a phone or tablet; with no script, or on anything else, the Mac button leads as before and these stay hidden. */
+/* Offer both installers when the system is unknown, including without script. */
 .dl-win,.mac-alt{display:none}
+html:not(.mac):not(.win) a.dl-win{display:inline-block}
+html:not(.mac):not(.win) .buy-strip a.dl-win,
+html:not(.mac):not(.win) a.article-download:not(.btn){margin-left:.4em}
 .win .dl-win{display:inline-block;order:-1}
 .win .dl-mac{display:none}
 .win .mac-alt{display:block}
@@ -740,6 +742,10 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
 .buy-block.compact .price-big{font-size:2rem}.buy-block.compact .price-pay4{font-size:.8rem}
 .cta-band .price-line{justify-content:center}
 @media(max-width:480px){.price-pay4{flex-basis:100%}}
+@media(max-width:480px){
+  a:is(.btn,.btn-ghost)[href^="/dl/"]{max-width:100%;padding-inline:.35rem;letter-spacing:-.02em}
+  a.btn[href^="/dl/"][data-ev-button^="learn-"]{font-size:clamp(.8125rem,4vw,.9375rem);letter-spacing:-.04em;min-height:44px;align-content:center}
+}
 #buy{scroll-margin-top:4.5rem}.buy-block .hero-cta{margin-bottom:.7rem}
 .founding-note{margin:.2rem 0 .5rem}.founding-note code{font-size:.92em}
 .price-anchor{margin:.2rem 0 .5rem}
@@ -972,7 +978,7 @@ a>.offer-slot{margin-inline-start:.35em}
 <script>
 window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
 plausible.init()
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
 <script src="/sale-bar.js" data-app="checkengine" defer></script>
@@ -1026,8 +1032,8 @@ Allow: /</code></pre><p>It's the 112th most-named crawler of the 171 we counted 
 <h2>How we counted</h2>
 <p>For AmazonBuyForMe, we surveyed Tranco’s top 10,000 sites on 19 October 2026. Requests could run for 8 seconds, with a 262,144-byte file limit. Only available files we could read enter the percentages. Repeat readings are included, using <code>scripts/robots_2026_08_06.py (robots.py at app commit 07104ff)</code>. See the <a href="/learn/ai-crawler-directives/">full survey method</a>.</p><section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>What does naming this crawler tell me?</h3><p>A name identifies the crawler addressed by a group. The survey found 4 files with that name and no recorded whole-site ban, out of 56.</p></div><div class="faq-item"><h3>Are leading sites different?</h3><p>Within readable robots.txt files near the top of the ranking, 1.4% name it and 1.3% block it. Overall, naming reaches 0.9% and blocking 0.8%.</p></div><div class="faq-item"><h3>How does the nearby crawler compare?</h3><p>GoogleOther-Video is named by 56 files and blocked by 177, or 2.9%. For this crawler, 56 files name it and 52 block it, a 0.8% share.</p></div></div></section><footer aria-label="Next step">
 <div class="callout compact" id="try">
-<div class="buy-block compact"><p class="price-line"><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span></p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><div class="hero-cta"><a rel="nofollow" class="btn buy-btn" href="/buy/?src=ai-crawlers-amazonbuyforme" data-ev="Buy" data-ev-price="19.5" data-ev-button="ai-crawlers-amazonbuyforme">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 31</span></span></a><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=ai-crawlers-amazonbuyforme-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="ai-crawlers-amazonbuyforme-try-free">Download for Mac</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=ai-crawlers-amazonbuyforme-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="ai-crawlers-amazonbuyforme-win">Download for Windows</a><a class="btn-ghost" href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="ai-crawlers-amazonbuyforme">See a full sample report</a></div><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="/dl/?src=ai-crawlers-amazonbuyforme-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="ai-crawlers-amazonbuyforme-mac">Get the Mac version</a>.</p><p class="phone-link">On your phone? <button type="button" data-send-mac-link>Send the Mac link to yourself</button></p><p class="hero-note price-anchor"><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span> Screaming Frog is $279 a year. Ahrefs plans with Site Audit run $129-$449 a month. <span class="qual">Their prices read 22 November 2026.</span></p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p></div>
-<p class="intel-dl dl-mac">Intel Mac? <a rel="nofollow" href="/dl/?src=ai-crawlers-amazonbuyforme-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x86_64.dmg" data-ev="Download" data-ev-button="ai-crawlers-amazonbuyforme-try-free-intel">Get the Intel version</a></p>
+<div class="buy-block compact"><p class="price-line"><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span></p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><div class="hero-cta"><a rel="nofollow" class="btn buy-btn" href="/buy/?src=ai-crawlers-amazonbuyforme" data-ev="Buy" data-ev-price="19.5" data-ev-button="ai-crawlers-amazonbuyforme">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 31</span></span></a><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=ai-crawlers-amazonbuyforme-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="ai-crawlers-amazonbuyforme-try-free">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=ai-crawlers-amazonbuyforme-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="ai-crawlers-amazonbuyforme-win">Download for Windows</a><a class="btn-ghost" href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="ai-crawlers-amazonbuyforme">See a full sample report</a></div><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="/dl/?src=ai-crawlers-amazonbuyforme-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" aria-label="Get the app for Mac (Apple silicon)" data-ev="Download" data-ev-button="ai-crawlers-amazonbuyforme-mac">Get the app for Mac (Apple silicon)</a>.</p><p class="phone-link">On your phone? <button type="button" data-send-mac-link>Send the Mac link to yourself</button></p><p class="hero-note price-anchor"><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span> Screaming Frog is $279 a year. Ahrefs plans with Site Audit run $129-$449 a month. <span class="qual">Their prices read 22 November 2026.</span></p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p></div>
+<p class="intel-dl dl-mac">Intel Mac? <a rel="nofollow" href="/dl/?src=ai-crawlers-amazonbuyforme-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x86_64.dmg" aria-label="Get the app for Mac (Intel)" data-ev="Download" data-ev-button="ai-crawlers-amazonbuyforme-try-free-intel">Get the app for Mac (Intel)</a></p>
 </div></footer>
 </div></article>
 </main>
@@ -1163,8 +1169,15 @@ Allow: /</code></pre><p>It's the 112th most-named crawler of the 171 we counted 
 (function () {
   var query = new URLSearchParams(location.search);
   var params = new URLSearchParams();
-  var ct = query.get('ct');
-  if (ct !== null) params.set('ct', ct);
+  // An entry marker describes the previous hop. Confirm only this press.
+  document.addEventListener('click', function (event) {
+    if (!event.isTrusted || event.defaultPrevented) return;
+    var link = event.target.closest && event.target.closest('a[href^="/buy/?src="]');
+    if (!link) return;
+    var press = new URLSearchParams(link.search);
+    press.set('ct', '1');
+    link.setAttribute('href', '/buy/?' + press.toString());
+  }, true);
   var sources = /^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/;
   var landing = (query.get('ref') || query.get('via') || query.get('utm_source') || '').toLowerCase();
   if (landing === 'chatgpt.com') landing = 'chatgpt';

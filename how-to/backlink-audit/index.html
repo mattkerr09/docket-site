@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>(function(n){var u=n.userAgent||'';if(/iPhone|iPad|iPod|Android|Mobi/i.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;if(/Windows NT/.test(u))document.documentElement.classList.add('win')})(navigator)</script>
+<script>(function(n){var u=n.userAgent||'';if(/iPhone|iPad|iPod|Android|Mobi/i.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;if(/Windows NT/.test(u))document.documentElement.classList.add('win');else if(/Macintosh/.test(u))document.documentElement.classList.add('mac')})(navigator)</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="msvalidate.01" content="34D102FD9C044A2BDA597B176842725B" />
@@ -16,7 +16,7 @@
 <meta name="description" content="Start a backlink audit in Google Search Console. Export linking sites, check unfamiliar links, compare sources and use Google's narrow disavow test.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="84b823c85df1">
+<meta name="build-id" content="8bc742050ce5">
 <link rel="canonical" href="https://checkengineseo.com/how-to/backlink-audit/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -631,9 +631,11 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
   -webkit-text-fill-color:currentColor}
 .hero-sub{font-size:var(--t-xl);color:var(--text-mid);max-width:33rem;margin-bottom:1.9rem;line-height:1.6}
 .hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
-/* THE WINDOWS DOWNLOAD FIRST ON A WINDOWS DESKTOP (CEO, 2026-11-06). The head script marks the page `win` for a Windows desktop and
-   never for a phone or tablet; with no script, or on anything else, the Mac button leads as before and these stay hidden. */
+/* Offer both installers when the system is unknown, including without script. */
 .dl-win,.mac-alt{display:none}
+html:not(.mac):not(.win) a.dl-win{display:inline-block}
+html:not(.mac):not(.win) .buy-strip a.dl-win,
+html:not(.mac):not(.win) a.article-download:not(.btn){margin-left:.4em}
 .win .dl-win{display:inline-block;order:-1}
 .win .dl-mac{display:none}
 .win .mac-alt{display:block}
@@ -739,6 +741,10 @@ h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
 .buy-block.compact .price-big{font-size:2rem}.buy-block.compact .price-pay4{font-size:.8rem}
 .cta-band .price-line{justify-content:center}
 @media(max-width:480px){.price-pay4{flex-basis:100%}}
+@media(max-width:480px){
+  a:is(.btn,.btn-ghost)[href^="/dl/"]{max-width:100%;padding-inline:.35rem;letter-spacing:-.02em}
+  a.btn[href^="/dl/"][data-ev-button^="learn-"]{font-size:clamp(.8125rem,4vw,.9375rem);letter-spacing:-.04em;min-height:44px;align-content:center}
+}
 #buy{scroll-margin-top:4.5rem}.buy-block .hero-cta{margin-bottom:.7rem}
 .founding-note{margin:.2rem 0 .5rem}.founding-note code{font-size:.92em}
 .price-anchor{margin:.2rem 0 .5rem}
@@ -973,7 +979,7 @@ a>.offer-slot{margin-inline-start:.35em}
 <script>
 window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
 plausible.init()
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
 <script src="/sale-bar.js" data-app="checkengine" defer></script>
@@ -1017,7 +1023,7 @@ which shows a sample with up to 1,000 rows per table.
 Disavow only in the narrow case in <a href="https://support.google.com/webmasters/answer/2648487?hl=en" rel="nofollow noopener">Google&#x27;s disavow guide</a>: many spammy,
 artificial or low-quality links that caused, or are likely to cause, a manual action.</p>
 
-<aside class="callout compact answer-box"><div class="hero-cta"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=how-to-backlink-audit-answer-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="how-to-backlink-audit-answer-try-free">Download for Mac</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=how-to-backlink-audit-answer-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="how-to-backlink-audit-answer-try-free-win">Download for Windows</a><a rel="nofollow" class="btn buy-btn" href="/buy/?src=how-to-backlink-audit-answer" data-ev="Buy" data-ev-price="19.5" data-ev-button="how-to-backlink-audit-answer">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 31</span></span></a></div><p><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span> 30-day refund.</p></aside><h2>How to do a backlink audit, step by step</h2>
+<aside class="callout compact answer-box"><div class="hero-cta"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=how-to-backlink-audit-answer-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="how-to-backlink-audit-answer-try-free">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=how-to-backlink-audit-answer-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="how-to-backlink-audit-answer-try-free-win">Download for Windows</a><a rel="nofollow" class="btn buy-btn" href="/buy/?src=how-to-backlink-audit-answer" data-ev="Buy" data-ev-price="19.5" data-ev-button="how-to-backlink-audit-answer">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 31</span></span></a></div><p><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span> 30-day refund.</p></aside><h2>How to do a backlink audit, step by step</h2>
 <ol>
 <li><strong>Open the Links report.</strong> In Google Search Console, select your own verified
 site, then go to <strong>Links &gt; External links &gt; Top linking sites</strong>.
@@ -1139,7 +1145,7 @@ equity</a> for how internal links connect the pages that receive backlinks.</p>
 <li><a href="/how-to/fix-your-money-pages-first/">Fix the pages that make you money first</a></li>
 <li><a href="/learn/priority-model/">How Check Engine decides what to fix first</a></li>
 </ul>
-<aside class="buy-strip"><p><a rel="nofollow" class="dl-mac" href="/dl/?src=how-to-backlink-audit-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" data-ev="Download" data-ev-button="how-to-backlink-audit-try-free"><strong>Download for Mac</strong></a><span class="dl-mac"> (<a rel="nofollow" href="/dl/?src=how-to-backlink-audit-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x86_64.dmg" data-ev="Download" data-ev-button="how-to-backlink-audit-try-free-intel">Intel Mac</a>)</span><noscript> &middot; </noscript><a rel="nofollow" class="dl-win" href="/dl/?src=how-to-backlink-audit-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" data-ev="Download" data-ev-button="how-to-backlink-audit-try-free-win"><strong>Download for Windows</strong></a>: your score and every problem by name, worst first, with the worst one in full &middot; <a rel="nofollow" href="/buy/?src=how-to-backlink-audit" data-ev="Buy" data-ev-price="19.5" data-ev-button="how-to-backlink-audit">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 31</span></span></a>, 30-day refund &middot; <a href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="how-to-backlink-audit">See a sample report</a> &middot; <span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span></p></aside>
+<aside class="buy-strip"><p><a rel="nofollow" class="dl-mac" href="/dl/?src=how-to-backlink-audit-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="how-to-backlink-audit-try-free"><strong>Download for Mac (Apple silicon)</strong></a><span class="dl-mac"> &middot; <a rel="nofollow" href="/dl/?src=how-to-backlink-audit-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x86_64.dmg" aria-label="Download for Mac (Intel)" data-ev="Download" data-ev-button="how-to-backlink-audit-try-free-intel">Download for Mac (Intel)</a></span><noscript> &middot; </noscript><a rel="nofollow" class="dl-win" href="/dl/?src=how-to-backlink-audit-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.169/Check-Engine-SEO-1.3.169-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="how-to-backlink-audit-try-free-win"><strong>Download for Windows</strong></a>: your score and every problem by name, worst first, with the worst one in full &middot; <a rel="nofollow" href="/buy/?src=how-to-backlink-audit" data-ev="Buy" data-ev-price="19.5" data-ev-button="how-to-backlink-audit">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 31</span></span></a>, 30-day refund &middot; <a href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="how-to-backlink-audit">See a sample report</a> &middot; <span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 31.</span></span></p></aside>
 <section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Which Search Console view should I open first for a backlink audit?</h3><p>Open Links, then External links, then Top linking sites for your own verified site. Export the sample and review the linking sites you do not recognize. Source: <a href="https://support.google.com/webmasters/answer/9049606?hl=en" rel="nofollow noopener">Google Links report</a>, read 20 November 2026.</p></div><div class="faq-item"><h3>Does a missing open-graph result mean my small site has no backlinks?</h3><p>No. In our run on 20 November 2026, none of our own four sites was found in the scanned ranks. That result was inconclusive. Start with your verified site's Search Console Links report. Source: <a href="https://support.google.com/webmasters/answer/9049606?hl=en" rel="nofollow noopener">Google Links report</a>, read 20 November 2026.</p></div><div class="faq-item"><h3>Can I use the open graph to read the words in a backlink?</h3><p>No. It records links between domains, not linking URLs or anchor text. For your own site, open Links report, External links, then Top linking text. Source: <a href="https://support.google.com/webmasters/answer/9049606?hl=en" rel="nofollow noopener">Google Links report</a>, read 20 November 2026.</p></div><div class="faq-item"><h3>Is an unfamiliar linking site enough reason to submit a disavow file?</h3><p>No. Google's conditions require a considerable number of spammy, artificial or low-quality links and a manual action caused, or likely to be caused, by them. Incorrect use can harm search performance. Source: <a href="https://support.google.com/webmasters/answer/2648487?hl=en" rel="nofollow noopener">Google disavow guide</a>, read 20 November 2026.</p></div><div class="faq-item"><h3>What should I save so I can repeat a backlink audit later?</h3><p>Keep the dated export, notes on the linking sites you checked and any removal requests. Compare it with a later export, remembering that Google's report is a sample: a missing row does not prove removal. Source: <a href="https://support.google.com/webmasters/answer/9049606?hl=en" rel="nofollow noopener">Google Links report</a>, read 20 November 2026.</p></div></div></section>
 </div></article>
 </main>
@@ -1275,8 +1281,15 @@ equity</a> for how internal links connect the pages that receive backlinks.</p>
 (function () {
   var query = new URLSearchParams(location.search);
   var params = new URLSearchParams();
-  var ct = query.get('ct');
-  if (ct !== null) params.set('ct', ct);
+  // An entry marker describes the previous hop. Confirm only this press.
+  document.addEventListener('click', function (event) {
+    if (!event.isTrusted || event.defaultPrevented) return;
+    var link = event.target.closest && event.target.closest('a[href^="/buy/?src="]');
+    if (!link) return;
+    var press = new URLSearchParams(link.search);
+    press.set('ct', '1');
+    link.setAttribute('href', '/buy/?' + press.toString());
+  }, true);
   var sources = /^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/;
   var landing = (query.get('ref') || query.get('via') || query.get('utm_source') || '').toLowerCase();
   if (landing === 'chatgpt.com') landing = 'chatgpt';
