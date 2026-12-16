@@ -900,9 +900,9 @@
   "hash": "6184ddd4979480b4"
  },
  "audit-any-website/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-10",
-  "hash": "675c0732227fb012"
+  "changed_in_build": true,
+  "date": "2026-12-16",
+  "hash": "f3f5318c0edf2c7c"
  },
  "best/free-seo-audit-plugins-wordpress/index.html": {
   "changed_in_build": false,
@@ -1380,9 +1380,9 @@
   "hash": "b5cb12f36a428b93"
  },
  "download/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-11",
-  "hash": "4fe3c600fc310662"
+  "changed_in_build": true,
+  "date": "2026-12-16",
+  "hash": "c571dd828796aa2a"
  },
  "faq/index.html": {
   "changed_in_build": false,
@@ -1390,9 +1390,9 @@
   "hash": "8dfefd72bce15541"
  },
  "for/agencies/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-10",
-  "hash": "ed64a23bbcc91054"
+  "changed_in_build": true,
+  "date": "2026-12-16",
+  "hash": "d4f80981f3e07122"
  },
  "for/developers/index.html": {
   "changed_in_build": false,
@@ -1765,9 +1765,9 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-11",
-  "hash": "ba1a95e40ea97ed9"
+  "changed_in_build": true,
+  "date": "2026-12-16",
+  "hash": "930fe40cabbd66ff"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -1905,9 +1905,9 @@
   "hash": "3d5f3a14aa39dd7c"
  },
  "learn/internal-link-equity/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-10",
-  "hash": "291f8904f4c1d2c8"
+  "changed_in_build": true,
+  "date": "2026-12-16",
+  "hash": "e4a292bb7d42ab5b"
  },
  "learn/internal-utm-links/index.html": {
   "changed_in_build": false,
@@ -2065,9 +2065,9 @@
   "hash": "0ce00331afcd4ea1"
  },
  "mac-seo-audit-tool/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "84cb4b17aec2ea4f"
+  "changed_in_build": true,
+  "date": "2026-12-16",
+  "hash": "e45c8f4b5eaa7165"
  },
  "score-card/index.html": {
   "changed_in_build": false,
@@ -2130,9 +2130,9 @@
   "hash": "3fc8319e463e4056"
  },
  "tools/website-checker/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-23",
-  "hash": "c70f2d8b7db5956c"
+  "changed_in_build": true,
+  "date": "2026-12-16",
+  "hash": "0de45ec1e45258d3"
  },
  "vs/ahrefs-site-audit-alternative/index.html": {
   "changed_in_build": false,
@@ -2150,9 +2150,9 @@
   "hash": "2c5980b05a5c9e73"
  },
  "vs/crawlraven-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "adf7eb846c0d2d2d"
+  "changed_in_build": true,
+  "date": "2026-12-16",
+  "hash": "6501556b8d6ad780"
  },
  "vs/google-search-console/index.html": {
   "changed_in_build": false,
@@ -2165,9 +2165,9 @@
   "hash": "09e83d51bab32473"
  },
  "vs/jetoctopus-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-21",
-  "hash": "adda6e5fac77bcbf"
+  "changed_in_build": true,
+  "date": "2026-12-16",
+  "hash": "fe11b74aed2d9a57"
  },
  "vs/lighthouse-alternative/index.html": {
   "changed_in_build": false,
@@ -2180,9 +2180,9 @@
   "hash": "379e42262bab8dca"
  },
  "vs/screaming-frog-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "a687f0044d62ac4f"
+  "changed_in_build": true,
+  "date": "2026-12-16",
+  "hash": "3c81525f6e84747e"
  },
  "vs/screaming-frog-vs-semrush/index.html": {
   "changed_in_build": false,
@@ -2195,9 +2195,9 @@
   "hash": "52e7d3c4ee256bbb"
  },
  "vs/se-ranking-vs-screaming-frog/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-24",
-  "hash": "47fc824c4aa8d691"
+  "changed_in_build": true,
+  "date": "2026-12-16",
+  "hash": "865e9e0c7d032b2b"
  },
  "vs/semrush-site-audit-alternative/index.html": {
   "changed_in_build": false,
@@ -2210,9 +2210,9 @@
   "hash": "78faebca32e211e3"
  },
  "vs/seoptimer-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "9ed4c715d8e0c15d"
+  "changed_in_build": true,
+  "date": "2026-12-16",
+  "hash": "92a57a2e057c7894"
  },
  "vs/sitebulb-alternative/index.html": {
   "changed_in_build": false,
