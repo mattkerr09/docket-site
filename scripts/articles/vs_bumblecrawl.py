@@ -30,7 +30,7 @@ Choose Check Engine when you want a ranked fix plan and a finished PDF to share.
 <div class="wrap-tbl"><table class="cmp">
 <thead><tr><th scope="col">What matters</th><th scope="col">BumbleCrawl</th><th scope="col">Check Engine</th><th scope="col">Edge</th></tr></thead>
 <tbody>
-<tr><th scope="row">Price</th><td>{rival_price} once for Pro on one computer, $199 for three</td><td>{PRICE_COMPACT}, for up to three computers at a time, with free 1.x updates. <a href="/pricing/">See pricing</a>.</td><td>Check Engine</td></tr>
+<tr><th scope="row">Price</th><td>{rival_price} once for Pro on one computer, $199 for three</td><td>{PRICE_COMPACT}. Paid once, for up to three computers at a time, with free 1.x updates. <a href="/pricing/">See pricing</a>.</td><td>Check Engine</td></tr>
 <tr><th scope="row">Free tier</th><td>Every feature, up to {BUMBLECRAWL_FREE_LIMIT} URLs per crawl</td><td>Shows the score and names every problem. Shows the top problem and its fix in full.</td><td>BumbleCrawl</td></tr>
 <tr><th scope="row">Check count</th><td>200+ checks</td><td>{N_CHECKS} checks</td><td>Even</td></tr>
 <tr><th scope="row">JavaScript rendering</th><td>Renders pages in Chromium</td><td>Renders a sample of pages by default, in the WebKit engine macOS ships</td><td>BumbleCrawl</td></tr>
