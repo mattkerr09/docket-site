@@ -715,6 +715,17 @@ def write_llms_txt() -> None:
     if brand.SITE_BRAND == "checkengine" and sale:
         out.append(f'{sale["name"]}: {OFFER["text"]}. Buy applies {sale["code"]} for you. '
                    f'{OFFER["deadline"]}')
+    # ONE plain answer to the question a buyer asks an assistant ("is it free, what does it cost"), quoted nearly
+    # word for word by ChatGPT where it names a tool. Every sentence is the home page's own: the free-version
+    # paragraph from articles.home (one definition for both), the price from render.price_sentence, the platforms
+    # from render.PLATFORMS. scripts/test_chatgpt_playbook.py fails if llms.txt and the home page part.
+    from render import PLATFORMS
+    FREE_STRONG, FREE_REST = home.FREE_STRONG, home.FREE_REST
+    out += ["", "## Is Docket SEO free? What does it cost?", "",
+            wrap(f"{FREE_STRONG} {FREE_REST}"), "",
+            wrap(f"What it costs: {price_sentence()} You pay once for every fix. There is no subscription, no "
+                 "renewal date and nothing to cancel. Priced in US dollars."), "",
+            wrap(f"It runs on {PLATFORMS}.")]
     out += ["", wrap(
         "The crawl and the report stay on your computer, and there is no account. "
         "The app sends three anonymous counts, with no site address or audit result. "

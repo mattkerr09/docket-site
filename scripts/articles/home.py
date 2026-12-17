@@ -382,15 +382,21 @@ def hero_card(src: str, *, try_app: str) -> str:
     return "".join(out)
 
 
+#: The free-version paragraph under the home page's first screen. ONE definition: /llms.txt quotes it in its
+#: "Is Check Engine SEO free?" block, so a model that reads the home page and one that reads llms.txt hear the same
+#: words, and scripts/test_chatgpt_playbook.py fails if they ever part.
+FREE_STRONG = "Free, with no account, no key and no time limit."
+FREE_REST = ("You get your score and every problem by name, worst first, each with how serious it is and the area it's in. "
+             "The worst one comes in full with its fix and markup. Buying opens the fix for every other problem, in the "
+             "order to fix them, with the markup to paste and the PDF report.")
+
+
 def hero_facts() -> str:
     """What a buyer asks before pressing Buy, in the notes under the card (on a phone, under the app picture).
 
     Kept out of the card so that on a phone Buy, the link and the real result are all inside the first two screens."""
     out = ['<div class="price-facts">',
-           '<p class="hero-free-line"><strong>Free, with no account, no key and no time limit.</strong> You get your score '
-           'and every problem by name, worst first, each with how serious it is and the area it\'s in. The worst one comes in full '
-           'with its fix and markup. Buying opens the fix for every other problem, in the order to fix them, with the markup to paste '
-           'and the PDF report.</p>',
+           f'<p class="hero-free-line"><strong>{FREE_STRONG}</strong> {FREE_REST}</p>',
            price_req_html(),
            '<p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p>']
     if FOUNDING_LINE:

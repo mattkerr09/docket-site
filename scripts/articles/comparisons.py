@@ -26,6 +26,10 @@ from render import (_human_date, speed_words, BETA_NOTE, FREE_CLAUSE, FOUNDING_O
 
 _DOCKET_LATER = f"Docket's price of {PRICE_COMPACT}"
 
+#: The source tag on the Download and Buy links added under the Screaming Frog answer for the ChatGPT playbook
+#: (built 2026-12-17). Every link in that box carries it, so a click can be told from the page's lower box.
+CHATGPT_SRC = "cd-20261217-chatgpt-1"
+
 #: "Choose the other tool when..." items about which computers Docket runs on. Derived, because one of them
 #: still said an Intel Mac could not start Docket after the Intel build shipped.
 WRONG_COMPUTER = ("<li><strong>You are on Linux, or want it in a browser.</strong> Docket's desktop app runs on "
@@ -994,12 +998,21 @@ def screaming_frog() -> Path:
     sf_year = int(sf["annual_low"])
     year = sf["price_checked"][:4]
     run = json.loads((DATA / "free-run.json").read_text())
+    # ChatGPT playbook, E2 and E3 (research/chatgpt-playbook-2026-12-16.md): the first sentence answers "a Screaming
+    # Frog alternative for Mac" and "a cheaper one with a one-time purchase" in one line, and the Download / Buy box
+    # (the same buy_block every top lander uses, tagged for this placement) sits right under it, in the first screen.
+    top = CHATGPT_SRC
+    top_box = (f'{buy_block(top, big=False, try_app=top + "-try-free", anchor=False)}'
+               + (f'<p class="intel-dl">Intel Mac? {installer_link(top + "-try-free-intel", "Get the app", to=INTEL_DMG)}</p>'
+                  if INTEL else ""))
     body = f"""
-<p class="lede">Docket is a Screaming Frog alternative for people who want to be told what to fix
-first rather than handed the crawl data. It is {PRICE_COMPACT}, where Screaming Frog is ${sf_year} a
+<p class="lede">Docket is a Screaming Frog alternative for Mac and Windows with a free version and a one-time
+purchase, for people who want to be told what to fix first rather than handed the crawl data. It is
+{PRICE_COMPACT}, where Screaming Frog is ${sf_year} a
 year for each user, and when we pointed the free version at this site it read {run["pages"]} pages in
 {run["seconds"]} seconds and put the most important of its {run["problems"]} problems first, with the fix.
 Screaming Frog is still the better tool for raw crawl data, custom extraction and very large sites.</p>
+{top_box}
 
 <h2>What each costs, from their own price</h2>
 <div class="wrap-tbl"><table class="cmp">
