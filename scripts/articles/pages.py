@@ -682,8 +682,8 @@ be written, and this paragraph will say so rather than promising it indefinitely
     )
 
 
-# Recheck pages four and eighteen below and the page sixteen citation in learn.py together.
-AGENCY_WALKTHROUGH_SAMPLE = "2026-12-16"
+# Recheck pages four and thirteen below and the page eleven citation in learn.py together.
+AGENCY_WALKTHROUGH_SAMPLE = "2026-12-17"
 
 
 def agency_sample_run() -> dict:
@@ -744,7 +744,7 @@ pages and a legal disclaimer. All four returned a successful response and carrie
 <code>noindex</code>. Ask the client which of those pages should appear in search.
 Give the developer only the addresses the client wants indexed. Keep the others
 with a note explaining why the instruction should stay.</p>
-<p>End with the method on page eighteen. It explains what the audit sampled. For
+<p>End with the method on page thirteen. It explains what the audit sampled. For
 instance, the scorecard says PageSpeed Insights did not run, so this score cannot
 answer a question about real visitors’ Core Web Vitals. Before promising a follow-up
 report, agree on the pages to recheck and any separate measurements the client needs.</p>

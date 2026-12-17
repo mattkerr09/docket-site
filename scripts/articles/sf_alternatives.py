@@ -6,7 +6,7 @@ from pathlib import Path
 from best_compared_layout import checked, disclosure, method, sections, table
 from best_compared_sources import CRAWLERS, READ
 from comparisons import source_link
-from render import DATA, N_CHECKS, N_LANES, PRICE_COMPACT, REFUND_DAYS, buy_block, render, speed_words
+from render import DATA, N_CHECKS, N_LANES, PRICE_COMPACT, REFUND_DAYS, _human_date, buy_block, render, speed_words
 
 _RUN = json.loads((DATA / 'free-run.json').read_text())
 _LIMITS = json.loads((DATA / 'limits.json').read_text())
@@ -39,7 +39,7 @@ A technical SEO audit that finds broken links and other problems, then ranks wha
 Its default crawl is {_LIMITS['ui_default_pages']} pages with a {_LIMITS['wall_clock_minutes']}-minute limit; both can be raised.
 It has no custom extraction. It renders a sample of pages in WebKit rather than rendering every page.</p>
 {free_result_figure()}
-<p>Our <a href="/vs/screaming-frog-alternative/">published free audit</a>, recorded on 9 November 2026 on our own company site, read {_RUN['pages']} pages in {speed_words(_RUN['seconds'])} and found {_RUN['problems']} problems.
+<p>Our <a href="/vs/screaming-frog-alternative/">published free audit</a>, recorded on {_human_date(_RUN['date'])} on our own company site, read {_RUN['pages']} pages in {speed_words(_RUN['seconds'])} and found {_RUN['problems']} problems.
 The score was {_RUN['score']} out of 100. This small run does not show large-site coverage, and we did not run the rivals for this comparison.</p>
 <p>The free app shows a score, counts and the main problem with its fix. The full repair plan and reports need a license.
 Scheduled re-audits run only while the app is open and the computer is awake.</p>

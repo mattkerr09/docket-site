@@ -81,7 +81,7 @@ class AgencySampleTests(unittest.TestCase):
         learn_page = (SITE / "learn/ai-search-visibility/index.html").read_text()
         links = re.compile(r'href="([^"]*agency-sample-[^"]*\.pdf[^"]*)"')
         self.assertEqual(links.findall(agency), [PDF["src"]] * 2)
-        self.assertEqual(links.findall(learn_page), [PDF["src"] + "#page=16"])
+        self.assertEqual(links.findall(learn_page), [PDF["src"] + "#page=11"])
         self.assertIn(f"({count}-page PDF)", agency)
 
     def test_next_recording_needs_review_even_with_a_matching_file(self):
@@ -103,7 +103,7 @@ class AgencySampleTests(unittest.TestCase):
             body = agency.call_args.kwargs["body"]
             self.assertEqual(body.count(f'href="{src}"'), 2)
             self.assertIn(f"({count}-page PDF)", body)
-            self.assertIn(f'href="{src}#page=16"', guide.call_args.kwargs["body"])
+            self.assertIn(f'href="{src}#page=11"', guide.call_args.kwargs["body"])
 
     def test_both_builders_reject_stale_or_missing_reports(self):
         for module, build in [(pages, pages.for_agencies), (learn, learn.ai_search_visibility)]:
