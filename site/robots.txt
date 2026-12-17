@@ -1,49 +1,77 @@
 # Check Engine SEO. checkengineseo.com
-# Everything is open, including AI search and training crawlers.
+# Every page is open to every crawler, including AI search and training crawlers,
+# except the tracked Buy and Download hand-off links: /buy/ and /dl/ send a visitor to
+# checkout or to the app file, and hold no page to read.
 # Named individually so the next person to edit this file can see the
 # difference between a search crawler and a training crawler.
 
 User-agent: *
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 # Search engines.
 User-agent: Googlebot
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 User-agent: Applebot
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 # AI search crawlers: these decide whether we appear in AI answers.
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 # These fetch a page when a person asks the assistant about it.
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 # Training crawlers. Allowed here; blocking these is a valid choice for others.
 User-agent: GPTBot
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 User-agent: CCBot
 Allow: /
+Disallow: /buy/
+Disallow: /dl/
 
 Sitemap: https://checkengineseo.com/sitemap.xml
