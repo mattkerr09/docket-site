@@ -1,7 +1,7 @@
 {
   "site": "checkengineseo.com",
   "pages": 451,
-  "edges": 15053,
+  "edges": 15054,
   "average_share_pct": 0.22,
   "below_half": 414,
   "nodes": [
@@ -1135,7 +1135,7 @@
     },
     {
       "path": "/best/white-label-seo-audit-tools/",
-      "inlinks": 13,
+      "inlinks": 14,
       "share_pct": 0.09,
       "index": 0.41
     },

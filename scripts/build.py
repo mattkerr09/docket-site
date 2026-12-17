@@ -319,6 +319,8 @@ money.</p>
         [
             ("/learn/seo-audit-report/", "Read a real SEO audit report",
              "The score, ranked fixes and limits from a capped crawl of our own site."),
+            ("/best/white-label-seo-audit-tools/", "White-label SEO audit tools compared",
+             "Which tools put your own name on the report, on which plan, and what a year costs."),
             ("/learn/free-seo-audit-api/", "Free SEO audit API options",
              "Google's key rules, a saved quota error and the local command options."),
             ("/best/free-seo-audit-plugins-wordpress/", "WordPress audit plugin claims",
