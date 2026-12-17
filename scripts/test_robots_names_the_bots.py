@@ -2,6 +2,7 @@
 """Check the built robots.txt names each crawler and preserves site-wide rules."""
 
 from pathlib import Path
+import re
 import unittest
 
 ROBOTS = Path(__file__).resolve().parent.parent / "site" / "robots.txt"
@@ -48,13 +49,15 @@ class RobotsGroups(unittest.TestCase):
         for agent, paths in disallows.items():
             self.assertEqual(paths, disallows["*"], f"Different Disallow rules for {agent}")
         self.assertIn("https://checkengineseo.com/sitemap.xml", sitemaps)
+        # Only the tracked Buy and Download hand-off links are closed; no page anyone reads is.
+        self.assertEqual(disallows["*"], {"/buy/", "/dl/"})
 
     def test_built_robots(self):
         self.check_robots(ROBOTS.read_text(encoding="utf-8"))
 
     def test_missing_bingbot_fails(self):
         raw = ROBOTS.read_text(encoding="utf-8")
-        without_bingbot = raw.replace("User-agent: Bingbot\nAllow: /\n\n", "", 1)
+        without_bingbot = re.sub(r"User-agent: Bingbot\n(?:(?:Allow|Disallow):[^\n]*\n)+\n", "", raw, count=1)
         self.assertNotEqual(without_bingbot, raw)
         with self.assertRaisesRegex(AssertionError, "Missing user-agents: .*Bingbot"):
             self.check_robots(without_bingbot)

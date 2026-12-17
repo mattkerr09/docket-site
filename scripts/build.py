@@ -592,21 +592,33 @@ its own pages, and when to pick it instead of Docket:
     )
 
 
+#: The tracked hand-off links. /buy/ sends a visitor to checkout and /dl/ to the app file; each carries a
+#: ?src= tag that says which button was pressed, so the site links to about 2,400 addresses that all
+#: answer with the same short "your download is starting" page, marked noindex. They hold nothing to
+#: read, so a crawler gains nothing by following them, and a site audit that does follow them counts
+#: 680 noindex pages and 540 pages without the analytics tag (checkengineseo.com, 2026-12-17).
+#: Every group repeats the rules, because a crawler named in its own group ignores the `*` group.
+HANDOFF_PATHS = ("/buy/", "/dl/")
+
+
 def write_robots() -> None:
-    """Allow everything, and name the search and AI crawlers explicitly.
+    """Allow everything except the tracked hand-off links, and name the search and AI crawlers explicitly.
 
     Naming them costs nothing and makes the file self-documenting for whoever
     edits it next: which, given the Index found three quarters of blocking
     sites did it by accident, is the entire point.
     """
+    rules = ["Allow: /"] + [f"Disallow: {path}" for path in HANDOFF_PATHS]
     lines = [
         f"# {brand.NAME}. {brand.HOST}",
-        "# Everything is open, including AI search and training crawlers.",
+        "# Every page is open to every crawler, including AI search and training crawlers,",
+        "# except the tracked Buy and Download hand-off links: /buy/ and /dl/ send a visitor to",
+        "# checkout or to the app file, and hold no page to read.",
         "# Named individually so the next person to edit this file can see the",
         "# difference between a search crawler and a training crawler.",
         "",
         "User-agent: *",
-        "Allow: /",
+        *rules,
         "",
     ]
     crawler_groups = (
@@ -621,7 +633,7 @@ def write_robots() -> None:
     for comment, bots in crawler_groups:
         lines.append(comment)
         for bot in bots:
-            lines += [f"User-agent: {bot}", "Allow: /", ""]
+            lines += [f"User-agent: {bot}", *rules, ""]
     lines.append(f"Sitemap: {BASE}/sitemap.xml")
     (SITE / "robots.txt").write_text("\n".join(lines) + "\n")
 
@@ -647,7 +659,8 @@ def write_llms_txt() -> None:
 
     Matthew's order, 2026-09-26 01:28Z ("AI-search visibility"). Written here,
     beside robots.txt and the sitemap, so every build rewrites it with them.
-    robots.txt allows every path to every agent, so nothing there blocks it.
+    robots.txt allows every page to every agent (only the /buy/ and /dl/ hand-off links are
+    disallowed), so nothing there blocks it.
 
     ⚠️ NO FACT IN THIS FUNCTION IS TYPED. The check count and the areas come
     from data/checks.csv, the price, the founding offer, the instalments and the

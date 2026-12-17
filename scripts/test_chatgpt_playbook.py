@@ -45,7 +45,8 @@ class RobotsLetsChatGPTIn(unittest.TestCase):
             self.assertIn(agent, groups, f"robots.txt does not name {agent}")
             allows, disallows = groups[agent]
             self.assertIn("/", allows, f"{agent} is not allowed")
-            self.assertEqual(disallows, [], f"{agent} is disallowed somewhere")
+            # Only the tracked Buy and Download hand-off links are closed; no page is.
+            self.assertEqual(sorted(disallows), ["/buy/", "/dl/"], f"{agent} is disallowed somewhere")
 
 
 class LlmsTxtAndHomeAgree(unittest.TestCase):
