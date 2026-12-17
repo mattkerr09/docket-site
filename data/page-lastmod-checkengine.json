@@ -5,9 +5,9 @@
   "hash": "e6ff5c6410332187"
  },
  "ai-assistants/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-17",
-  "hash": "c1c11c2a867c7778"
+  "hash": "e1f9ed53a07a88f3"
  },
  "ai-crawlers/addsearchbot/index.html": {
   "changed_in_build": false,
@@ -2140,7 +2140,7 @@
   "hash": "eeb6f013d5e844db"
  },
  "vs/bumblecrawl-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-17",
   "hash": "93d1a4763a6e8319"
  },
