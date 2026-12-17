@@ -21,7 +21,7 @@ BASE = "99fdf2ea9bf003ea4ac919382cfed31e9ab7314c"
 BUNDLE = 'https://kerr-affiliate-hub.kerrco.workers.dev/buy/bundle?src='
 JSON_LD = re.compile(r'<script type="application/ld\+json">.*?</script>', re.S)
 DATE_MODIFIED = re.compile(r'"dateModified": "[0-9-]+"')
-PRICING_AUDIT_LINKS = ["/for/agencies/", "/best/white-label-seo-audit-tools/"]
+PRICING_AUDIT_LINKS = ["/for/agencies/", "/best/white-label-seo-audit-tools/", "/vs/bumblecrawl-alternative/"]
 ROUTES = {
     "pricing": ("docket-pricing", "All three apps, Check Engine SEO, Crisp and Outlier,"),
     "download": ("docket-download-bundle", "Or all three of our apps, Check Engine SEO, Crisp and Outlier,"),

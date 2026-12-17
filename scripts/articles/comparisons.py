@@ -102,6 +102,7 @@ CHECKED_ON_HUMAN = "10 August 2026"
 #: Found by fetching the deployed page and reading it, not from the source.
 CHECKED_HUMAN: dict[str, str] = {
     "seomator": "16 December 2026",
+    "bumblecrawl": "17 December 2026",
     # Host read the three market-price sources on 2026-11-12 and again on 2026-11-22 (SEOProfy: starts around $500, up to
     # $5,000, page last updated 26 Oct 2026; WebFX: $101 to $750 for 43% of 250 surveyed; Ahrefs: agencies $3,209 a month,
     # page updated 15 August 2024): all three unchanged.
@@ -179,6 +180,7 @@ CHECKED_HUMAN: dict[str, str] = {
 }
 CHECKED_ISO: dict[str, str] = {
     "seomator": "2026-12-16",
+    "bumblecrawl": "2026-12-17",
     "audit-agency-prices-home": "2026-12-07",
     "audit-agency-prices-pricing": "2026-12-07",
     "audit-agency-prices-checker": "2026-11-22",
@@ -231,6 +233,24 @@ HOME_CLAIM_CHECKED = "2026-11-21"
 HOME_CLAIM_CHECKED_HUMAN = "21 November 2026"
 
 VERIFIED: dict[str, list[tuple[str, str]]] = {
+    "bumblecrawl": [
+        ('Pro is a one-time lifetime licence: $99 for 1 computer, $199 for 3, $399 for 10 and $999 for 30',
+         'https://www.bumblecrawl.com/pricing'),
+        ('The free version crawls up to 500 URLs at a time with every feature; Pro removes the limit',
+         'https://www.bumblecrawl.com/pricing'),
+        ('The home page lists 200+ checks, JavaScript rendering in Chromium, crawling behind a login through a form, and crawling as AI bots such as GPTBot, ClaudeBot and PerplexityBot',
+         'https://www.bumblecrawl.com/'),
+        ('Search Console, Google Analytics 4 and real-user Core Web Vitals appear for each URL; every issue explains why and how to fix it',
+         'https://www.bumblecrawl.com/'),
+        ('The app has a link graph and checks for duplicates and similar topics',
+         'https://www.bumblecrawl.com/docs'),
+        ('Claude and other AI assistants can read crawls, explain issues and start new crawls through an MCP server',
+         'https://www.bumblecrawl.com/docs'),
+        ('The Linux build is an AppImage for 64-bit Linux, next to Windows and macOS',
+         'https://www.bumblecrawl.com/roadmap'),
+        ("Branded client reports, a PDF with your agency's logo, colours and contact details, are listed as In Progress; the PDF report exists today",
+         'https://www.bumblecrawl.com/roadmap'),
+    ],
     "seomator": [
         ("SEOmator positions its platform as an AI SEO Manager for B2B SaaS teams",
          "https://seomator.com/"),

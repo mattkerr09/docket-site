@@ -48,6 +48,7 @@ import best_windows_crawlers  # noqa: E402
 import howto_find_broken_links  # noqa: E402
 import white_label  # noqa: E402
 import comparisons  # noqa: E402
+import vs_bumblecrawl  # noqa: E402
 import ahrefs_first_screen  # noqa: E402
 import real_questions_comparisons  # noqa: E402
 import howto_test_googlebot  # noqa: E402
@@ -221,6 +222,8 @@ def build_hubs() -> list[Path]:
              "Both draw your site architecture: Sitebulb interactively, Docket as rings by "
              "depth sized by link equity. Docket covers "
              "AI visibility, conversion and tracking, which Sitebulb does not."),
+            ("/vs/bumblecrawl-alternative/", "Check Engine vs BumbleCrawl",
+             "Compare free crawl limits, signed-in crawls, ranked fixes and client reports."),
             ("/vs/ahrefs-site-audit-alternative/", "Docket vs Ahrefs Site Audit",
              "Ahrefs has a web-scale index and Docket never will. What you get for $129 a month "
              "if the audit is the part you use."),
@@ -867,6 +870,8 @@ def write_llms_txt() -> None:
         ("How Docket compares", f"{BASE}/vs/", "comparisons with Screaming Frog, "
          "Sitebulb, Ahrefs, Semrush and others, each naming at least one thing the "
          "other tool does better"),
+        ("BumbleCrawl alternative", f"{BASE}/vs/bumblecrawl-alternative/",
+         "compare one-time prices, the free crawl, ranked fixes and client reports"),
         ("Docket for your situation", f"{BASE}/for/", "SEO agencies, freelancers, developers, online "
          "shops, local businesses and SaaS companies"),
         ("How to audit any website yourself", f"{BASE}/audit-any-website/", "run a crawl, "
@@ -1779,6 +1784,7 @@ changes, and a license bought at an earlier price is never asked to pay a differ
 {buy_block("pricing-page", try_app="pricing-page-try-free", phone=False, sale_first=True)}
 <p class="hero-note"{' data-founding-until="' + bundle["founding_ends_at"] + '"' if founding else ""}>{bundle_line}.</p>
 <p class="hero-note">Bought it already? {installer_link("pricing-page", f"Get the {DMG_SIZE} download")}{(f' or {installer_link("pricing-page-windows", "the " + WIN_SETUP_SIZE + " {system} installer", to=WIN_SETUP)}') if WINDOWS else ''} and paste the key from your receipt.</p>
+<p><a href="/vs/bumblecrawl-alternative/">Compare Check Engine and BumbleCrawl</a>.</p>
 
 <h2>What an audit costs elsewhere</h2>
 <p>{comparisons.source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")} quotes an SEO audit at {comparisons.SEO_AUDIT_RANGE}, read {comparisons.CHECKED_HUMAN['audit-agency-prices-pricing']}.
@@ -2114,6 +2120,7 @@ def main() -> int:
     pages += [ahrefs_first_screen.build() if builder.__name__ == "ahrefs" else builder()
               for builder in comparisons.BUILDERS]
     pages += real_questions_comparisons.build_all()
+    pages.append(vs_bumblecrawl.build())
     pages += [howto_test_googlebot.build(), howto_check_noindex.build()]
     pages.append(howto_core_update_traffic_drop.build())
     pages.append(howto_ai_assistant_traffic.build())
