@@ -54,6 +54,9 @@ echo "==> template-leak gate"
 # 2026-11-07: the privacy page printed f-string code; no other gate reads prose for generator code.
 "$PY" scripts/verify_no_template_leak.py || { echo "  refusing to deploy: a page prints its own template code"; exit 1; }
 
+echo "==> internal-names gate"
+"$PY" scripts/test_no_internal_names_in_page_heads.py || { echo "  refusing to deploy: a page head names one of our own teams or rules"; exit 1; }
+
 echo "==> derived-number gate"
 # The Index published 30% over a 26% dataset because a correction updated the
 # prose and not the stored aggregate. This refuses to ship a measurement that

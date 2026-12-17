@@ -902,13 +902,7 @@ read from the Chrome UX Report; and so did keyword research and domain authority
 computed from free public data rather than a bought index.</p>
 </div></section>
 
-<!-- ================= NOT READY YET =================
-     Docket is the highest price in the portfolio, so the largest group leaving
-     this page is people who are interested and not ready to spend it. Since
-     the free version shipped they can try it: the free version runs the full audit and shows the
-     score, how many problems each area has and, since the CEO's order of 2026-10-09, the top problem in full (Matthew, 2026-10-01). This
-     block used to collect addresses for "when the free audit lands"; it has.
-     The list is the CEO's to email, once, as it promised. -->
+<!-- ================= NOT READY YET ================= -->
 <section class="sec"><div class="wrap" style="max-width:34rem">
 <div class="sec-head"><h2>Not ready to buy? Try it free.</h2></div>
 <p>Download Docket and audit any site, with no key and no account. {FREE_LINE}</p>

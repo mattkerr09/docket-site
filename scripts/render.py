@@ -3046,11 +3046,26 @@ def offer_markup(html: str) -> str:
     return head + start + offer_fragment(main) + end + tail
 
 
+_STYLE_BLOCK = re.compile(r"(<style\b[^>]*>)(.*?)(</style>)", re.S)
+_CSS_COMMENT = re.compile(r"/\*.*?\*/", re.S)
+
+
+def bare_css(html: str) -> str:
+    """Take the /* ... */ comments out of every <style> block in the head of a page.
+
+    The stylesheet is written for the people who edit it, and its comments say who asked, which rule, which review.
+    That is for the source and not for a visitor, so none of it is published. The head is the only part touched.
+    """
+    head, mark, rest = html.partition("</head>")
+    head = _STYLE_BLOCK.sub(lambda m: m[1] + _CSS_COMMENT.sub("", m[2]) + m[3], head)
+    return head + mark + rest
+
+
 def _write_page(path_parts: list[str], filename: str, html: str) -> Path:
     out_dir = SITE.joinpath(*path_parts)
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / filename
-    out.write_text(html, encoding="utf-8")
+    out.write_text(bare_css(html), encoding="utf-8")
     _record_source(out)
     return out
 
