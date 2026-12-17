@@ -106,7 +106,7 @@ def generator() -> Path:
 <p class="lede">Write an llms.txt file for your site. Enter its name, a short summary and up to
 10 key pages. The file updates as you type. No account is needed, and the text stays in your browser.</p>
 
-<form class="checker-form serp-form" id="llms-form" autocomplete="off">
+<form class="checker-form serp-form" id="llms-form" method="post" autocomplete="off">
   <label for="llms-name">Site name</label>
   <input id="llms-name" type="text" maxlength="200" required>
   <label for="llms-summary">Site summary</label>

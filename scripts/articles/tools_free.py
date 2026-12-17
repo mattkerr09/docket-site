@@ -378,7 +378,7 @@ console.log(JSON.stringify(urls.map(url => agents.map(agent => exampleVerdict(pa
 <p>Try the sample below, or paste your own rules over it. The table checks the example addresses
 using the text in the box. You can change that text without changing a file on your site.
 The check runs in this page with the same matcher as the live URL test above.</p>
-<form id="robots-example" class="serp-form">
+<form id="robots-example" class="serp-form" method="post">
   <label for="robots-example-file">Robots.txt rules</label>
   <textarea id="robots-example-file" rows="8" spellcheck="false">{html.escape(robots)}</textarea>
   <button class="btn" type="submit">Test these rules</button>
@@ -1081,7 +1081,7 @@ def serp_preview() -> Path:
 cuts a title off at about {TITLE_PX} pixels, roughly {tmax} Latin characters, and this preview cuts it
 where Docket does, so you can move the important words to the front before anything goes live.</p>
 
-<form class="checker-form serp-form" id="serp" autocomplete="off" novalidate onsubmit="return false">
+<form class="checker-form serp-form" id="serp" method="post" autocomplete="off" novalidate onsubmit="return false">
   <label for="serp-title">Title</label>
   <input id="serp-title" type="text" maxlength="300" spellcheck="true"
          value="Emergency plumber in Grand Rapids, open 24 hours a day | Your Business Name">
