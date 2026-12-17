@@ -63,7 +63,7 @@ Michigan, United States.
 ## Requirements
 
 - A Mac with Apple silicon or Intel running macOS 12 or later.
-- The Mac app is a 31.9 MB download, signed with a Developer ID and notarized by
+- The Mac app is a 32.0 MB download, signed with a Developer ID and notarized by
   Apple.
 - Or a PC with 64-bit Windows: the installer is a 17.8 MB download, signed by Kerr &
   Company LLC.
@@ -130,7 +130,7 @@ Michigan, United States.
 - Can I use it for client work? Yes. Audit any number of sites (yours, a client's, a
   prospect's or a competitor's) and charge clients for the work. The license belongs
   to the person or company that paid; it may not be resold or sublicensed.
-- Does it run on Windows? Yes. Check Engine v1.3.171 has an installer for 64-bit Windows,
+- Does it run on Windows? Yes. Check Engine v1.3.172 has an installer for 64-bit Windows,
   17.8 MB, signed by Kerr & Company LLC. It is on the download page beside the Mac app
   and a command-line build for Linux x86_64.
 - How do I get help? Email support@checkengineseo.com. Questions whose answers would
@@ -170,6 +170,7 @@ Michigan, United States.
 - [Learn](https://checkengineseo.com/learn/): plain explanations of what an SEO audit covers, how AI search visibility works, and what Check Engine checks
 - [Fix guides](https://checkengineseo.com/how-to/): the specific problems Check Engine reports, what each one costs you, and the change to make
 - [How Check Engine compares](https://checkengineseo.com/vs/): comparisons with Screaming Frog, Sitebulb, Ahrefs, Semrush and others, each naming at least one thing the other tool does better
+- [BumbleCrawl alternative](https://checkengineseo.com/vs/bumblecrawl-alternative/): compare one-time prices, the free crawl, ranked fixes and client reports
 - [Check Engine for your situation](https://checkengineseo.com/for/): SEO agencies, freelancers, developers, online shops, local businesses and SaaS companies
 - [How to audit any website yourself](https://checkengineseo.com/audit-any-website/): run a crawl, read the score and findings, work through the fixes and export the report
 - [Audit your own business website](https://checkengineseo.com/for/local-businesses/): ten fixes for the pages customers use to find your services, get directions or call
