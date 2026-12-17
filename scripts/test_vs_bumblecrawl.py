@@ -4,7 +4,7 @@ from html import unescape
 import re
 from xml.etree import ElementTree
 
-from render import BASE, DMG, N_CHECKS, SITE, WIN_SETUP
+from render import BASE, DMG, N_CHECKS, PRICE_COMPACT, PRICE_TODAY, SITE, WIN_SETUP
 from test_buy_links_stay_on_our_domain import Anchors
 from test_real_questions_1120 import article_html, prose, shingles, similarity
 
@@ -39,8 +39,10 @@ def main():
     assert copy.count(FACTS_LINE) == 1
     assert re.findall(r'<time datetime="[^"]+">([^<]+)</time>', raw) == ["17 December 2026"]
     assert "Checked and updated" in copy
-    assert set(re.findall(r"\$\s?\d+(?:[,.]\d+)*", own_copy)) == {"$39", "$99", "$199"}
-    assert not re.search(r"HOLIDAY|NEWYEAR|\d+%|\bwas \$|[\u2013\u2014!]", own_copy)
+    money = r"\$\s?\d+(?:[,.]\d+)*"
+    assert own_copy.count(PRICE_COMPACT) == 2, own_copy.count(PRICE_COMPACT)
+    assert set(re.findall(money, own_copy)) == {*re.findall(money, PRICE_COMPACT), "$99", "$199"}
+    assert not re.search(r"HOLIDAY|NEWYEAR|\d+%|\bwas \$|[\u2013\u2014!]", own_copy.replace(PRICE_COMPACT, ""))
 
     table = re.search(r'<table class="cmp">(.*?)</table>', article, re.S)[1]
     rows = {}
@@ -55,7 +57,8 @@ def main():
     assert "Every feature, up to 500 URLs per crawl" in rows["Free tier"][0]
     assert rows["Check count"][:2] == ("200+ checks", f"{N_CHECKS} checks")
     assert "$99 once" in rows["Price"][0] and "$199 for three" in rows["Price"][0]
-    assert "$39 once" in rows["Price"][1] and "free 1.x" in rows["Price"][1] and "three computers" in rows["Price"][1]
+    assert PRICE_COMPACT in rows["Price"][1] and "Paid once" in rows["Price"][1]
+    assert "free 1.x" in rows["Price"][1] and "three computers" in rows["Price"][1]
     assert "PerplexityBot" in rows["AI crawler checks"][0] and "in progress" in rows["Client-ready PDF"][0]
     assert "Command line only" in rows["Linux"][1]
 
@@ -64,7 +67,7 @@ def main():
     expected = [
         (f"/dl/?src=vs-bumblecrawl-mac&to={DMG}", "Download", "vs-bumblecrawl-mac", "btn-ghost dl-mac", None),
         (f"/dl/?src=vs-bumblecrawl-win&to={WIN_SETUP}", "Download", "vs-bumblecrawl-win", "btn dl-win", None),
-        ("/buy/?src=vs-bumblecrawl", "Buy", "vs-bumblecrawl", "btn buy-btn", "39"),
+        ("/buy/?src=vs-bumblecrawl", "Buy", "vs-bumblecrawl", "btn buy-btn", f"{PRICE_TODAY}"),
     ]
     assert [tuple(a.get(key) for key in ("href", "data-ev", "data-ev-button", "class", "data-ev-price"))
             for a in anchors] == expected
