@@ -302,6 +302,8 @@ COMPARE_LINKS = (
     ("/how-to/find-broken-links-and-seo-problems/", "How to find broken links and SEO problems on your site"),
     ("/best/free-seo-audit-tools/", "Free SEO audit tools and their limits"),
     ("/mac-seo-audit-tool/", "SEO audit tools for Mac"),
+    ("/best/white-label-seo-audit-tools/", "White-label SEO audit tools for agencies"),
+    ("/for/agencies/", "Put your agency's name on SEO audit reports"),
 )
 
 
