@@ -56,10 +56,17 @@ class Local(SimpleHTTPRequestHandler):
 def pages(pw, site, size, ms, mode="normal"):
     cache = Path.home() / "Library/Caches/ms-playwright"
     args = ["--mute-audio", "--disable-background-networking"]
-    if sys.platform == "darwin":
-        args += ["--single-process", "--disable-gpu"]
     shell = next(cache.glob("chromium_headless_shell-*/**/chrome-headless-shell"), None)
-    browser = pw.chromium.launch(args=args, executable_path=shell)
+    try:
+        # A plain launch first: --single-process crashes the headless shell on macOS
+        # (EXC_BREAKPOINT, one crash box on the desktop each time).
+        browser = pw.chromium.launch(args=args, executable_path=shell)
+    except Exception:
+        if sys.platform != "darwin":
+            raise
+        # Only the job sandbox needs one process, so keep the old flags as the fallback.
+        browser = pw.chromium.launch(args=args + ["--single-process", "--disable-gpu"],
+                                     executable_path=shell)
     server = None
     try:
         try:

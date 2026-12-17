@@ -33,17 +33,26 @@ async function launch() {
   const {chromium, webkit} = playwright;
   const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const args = ['--mute-audio', '--disable-background-networking'];
-  // Headless Chromium can run inside the macOS job sandbox in one process.
-  if (process.platform === 'darwin') args.push('--single-process', '--disable-gpu');
+  // A plain launch first: --single-process crashes headless Chromium on macOS
+  // (EXC_BREAKPOINT, one crash box on the desktop each time). Only the macOS job
+  // sandbox needs one process, so those flags stay as the fallback.
+  async function start(options) {
+    try {
+      return await chromium.launch({...options, args});
+    } catch (error) {
+      if (error.message.includes("Executable doesn't exist at") || process.platform !== 'darwin') throw error;
+    }
+    return chromium.launch({...options, args: [...args, '--single-process', '--disable-gpu']});
+  }
   try {
-    return await chromium.launch({args});
+    return await start({});
   } catch (error) {
     if (!error.message.includes("Executable doesn't exist at")) throw error;
   }
   const chromiumPath = chromium.executablePath();
-  if (fs.existsSync(chromiumPath)) return chromium.launch({executablePath: chromiumPath, args});
+  if (fs.existsSync(chromiumPath)) return start({executablePath: chromiumPath});
   if (fs.existsSync(webkit.executablePath())) return webkit.launch();
-  if (fs.existsSync(chrome)) return chromium.launch({executablePath: chrome, args});
+  if (fs.existsSync(chrome)) return start({executablePath: chrome});
 }
 
 const site = path.dirname(homePath);
