@@ -2,7 +2,7 @@
 from pathlib import Path
 
 import comparisons
-from render import LATER_PRICE, N_CHECKS, REFUND_DAYS, SAMPLE_REPORT, checkout_url, download_buttons, render
+from render import N_CHECKS, PRICE_COMPACT, PRICE_TODAY, REFUND_DAYS, SAMPLE_REPORT, checkout_url, download_buttons, price_sentence, render
 
 
 # The vendor's list price and free crawl limit from the sources cited below.
@@ -12,18 +12,17 @@ BUMBLECRAWL_FREE_LIMIT = 500
 
 def build() -> Path:
     source = "vs-bumblecrawl"
-    price = f"${LATER_PRICE}"
     rival_price = f"${BUMBLECRAWL_PRO_PRICE}"
     sample = f'<a href="{SAMPLE_REPORT}">See the sample report</a>'
     body = f"""
 <p class="ownership">We make Check Engine. We earn money if you buy it.</p>
 <p id="measured-answer">BumbleCrawl is the better pick for crawling pages behind a login, running a desktop crawler on Linux,
 or reading Search Console data next to crawl results. Its free version runs every feature on up to {BUMBLECRAWL_FREE_LIMIT} URLs per crawl.
-Choose Check Engine when you want a ranked fix plan and a finished PDF to share. Check Engine costs {price} once and BumbleCrawl Pro costs {rival_price} once for one computer.</p>
+Choose Check Engine when you want a ranked fix plan and a finished PDF to share. Check Engine is {PRICE_COMPACT}, and BumbleCrawl Pro costs {rival_price} once for one computer.</p>
 <aside class="buy-block callout compact answer-box" id="buy"><div class="hero-cta">
 {download_buttons(source + '-mac', source + '-win')}
-<a class="btn buy-btn" href="{checkout_url(source)}" data-ev="Buy" data-ev-price="{LATER_PRICE}" data-ev-button="{source}">Buy Check Engine</a></div>
-<p>{price} once. {REFUND_DAYS}-day refund.</p></aside>
+<a class="btn buy-btn" href="{checkout_url(source)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" data-ev-button="{source}">Buy Check Engine</a></div>
+<p>{price_sentence()} {REFUND_DAYS}-day refund.</p></aside>
 <p class="claims-note byline"><strong>Checked and updated</strong><span class="sep">·</span>Facts about BumbleCrawl read <time datetime="{comparisons.CHECKED_ISO["bumblecrawl"]}">{comparisons.CHECKED_HUMAN["bumblecrawl"]}</time> from its <a href="https://www.bumblecrawl.com/" rel="nofollow noopener">home</a>, <a href="https://www.bumblecrawl.com/pricing" rel="nofollow noopener">pricing</a>, <a href="https://www.bumblecrawl.com/docs" rel="nofollow noopener">docs</a> and <a href="https://www.bumblecrawl.com/roadmap" rel="nofollow noopener">roadmap</a> pages. We have not run BumbleCrawl ourselves, so this page compares what each vendor says its app does.</p>
 
 <h2>BumbleCrawl and Check Engine side by side</h2>
@@ -31,7 +30,7 @@ Choose Check Engine when you want a ranked fix plan and a finished PDF to share.
 <div class="wrap-tbl"><table class="cmp">
 <thead><tr><th scope="col">What matters</th><th scope="col">BumbleCrawl</th><th scope="col">Check Engine</th><th scope="col">Edge</th></tr></thead>
 <tbody>
-<tr><th scope="row">Price</th><td>{rival_price} once for Pro on one computer, $199 for three</td><td>{price} once for up to three computers at a time, with free 1.x updates. <a href="/pricing/">See pricing</a>.</td><td>Check Engine</td></tr>
+<tr><th scope="row">Price</th><td>{rival_price} once for Pro on one computer, $199 for three</td><td>{PRICE_COMPACT}, for up to three computers at a time, with free 1.x updates. <a href="/pricing/">See pricing</a>.</td><td>Check Engine</td></tr>
 <tr><th scope="row">Free tier</th><td>Every feature, up to {BUMBLECRAWL_FREE_LIMIT} URLs per crawl</td><td>Shows the score and names every problem. Shows the top problem and its fix in full.</td><td>BumbleCrawl</td></tr>
 <tr><th scope="row">Check count</th><td>200+ checks</td><td>{N_CHECKS} checks</td><td>Even</td></tr>
 <tr><th scope="row">JavaScript rendering</th><td>Renders pages in Chromium</td><td>Renders a sample of pages by default, in the WebKit engine macOS ships</td><td>BumbleCrawl</td></tr>

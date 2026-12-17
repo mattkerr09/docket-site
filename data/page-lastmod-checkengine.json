@@ -2140,9 +2140,9 @@
   "hash": "eeb6f013d5e844db"
  },
  "vs/bumblecrawl-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-17",
-  "hash": "6e635c0a59144c04"
+  "hash": "5f019d07353ed7e9"
  },
  "vs/contentking-vs-se-ranking/index.html": {
   "changed_in_build": false,
