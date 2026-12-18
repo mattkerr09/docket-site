@@ -552,6 +552,32 @@ def body() -> str:
 }})();
 </script>
 </section>
+<!-- ================= WHAT IT DOES AND DOES NOT DO =================
+     18 Dec 2026 (CEO order, conversion test 1). Every claim is read from the shipped app and the privacy page:
+     the engine only sends GET and HEAD (fetcher.py), the crawl and checks run locally, the optional checks and the
+     three anonymous counts are listed on /legal/privacy/. "Sends nothing unless you export" was NOT used: Google
+     PageSpeed, the license check and the counts do leave the computer, and the privacy page says so. -->
+<section class="sec" id="does-and-does-not"><div class="wrap-wide">
+<div class="sec-head">
+  <h2>What it does and does not do</h2>
+</div>
+<div class="grid-3">
+  <div class="card"><div class="card-ico">{ICONS['eye']}</div>
+    <h3>It reads your pages</h3>
+    <p>The crawl and every check run on your computer. It asks for your pages the way a visitor does,
+    and it waits between requests when your robots.txt asks it to.</p></div>
+  <div class="card"><div class="card-ico">{ICONS['order']}</div>
+    <h3>It changes nothing on your site</h3>
+    <p>It only asks to read pages. It never posts a form, edits or deletes anything, so there is
+    nothing on your site to undo afterward.</p></div>
+  <div class="card"><div class="card-ico">{ICONS['lock']}</div>
+    <h3>Your audit stays on your computer</h3>
+    <p>No account, and nothing about the site you audit is sent to us. The report leaves your computer
+    only when you export it. {CONNECTORS_WORD_CAP} optional checks do contact others, and page speed sends up to five of
+    your page addresses to Google; tick &ldquo;Keep it private&rdquo; to skip them. The app also sends three anonymous
+    counts and checks your license about once a day. <a href="/legal/privacy/">Every request, listed</a>.</p></div>
+</div>
+</div></section>
 <!-- ================= FREE AI CRAWLER CHECK ================= -->
 <section class="sec" id="ai-check"><div class="wrap">
 <div class="sec-head">
