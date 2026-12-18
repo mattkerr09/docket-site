@@ -922,17 +922,17 @@
  "best/screaming-frog-alternatives/index.html": {
   "changed_in_build": true,
   "date": "2026-12-18",
-  "hash": "e58bd2850ab375a8"
+  "hash": "9a17ee073aa8b2b9"
  },
  "best/seo-audit-software-no-subscription/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "a13087b9776aefef"
+  "changed_in_build": true,
+  "date": "2026-12-18",
+  "hash": "736f9976237d717a"
  },
  "best/seo-crawler-for-windows/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "8b674fd71771c653"
+  "changed_in_build": true,
+  "date": "2026-12-18",
+  "hash": "ac3a05cb2d41caa6"
  },
  "best/white-label-seo-audit-tools/index.html": {
   "changed_in_build": false,
@@ -1765,7 +1765,7 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-18",
   "hash": "deb6dcac8fa7c9a7"
  },
@@ -2135,9 +2135,9 @@
   "hash": "a16967b7b8c91e64"
  },
  "vs/ahrefs-site-audit-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "eeb6f013d5e844db"
+  "changed_in_build": true,
+  "date": "2026-12-18",
+  "hash": "9917ba752c42e36c"
  },
  "vs/bumblecrawl-alternative/index.html": {
   "changed_in_build": false,
