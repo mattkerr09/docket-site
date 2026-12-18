@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""A free Download button, and a plain line on what the free version gives, in the first screen of five pages (18 Dec 2026).
+"""A free Download button, and a plain line on what the free version gives, near the top of five pages (18 Dec 2026).
 
+The tests check order and wording in the built HTML; the first-screen position was measured in a browser at 1024x768 and 1440x800.
 The pages are the home page, /download/, /pricing/, /best/screaming-frog-alternatives/ and /learn/what-is-claudebot/.
 The home page's row sits under the picture of the free result, beside the price card, and is hidden on a phone, where the
 card's "Send myself the link" is the next step. Each page is built into a scratch folder, so nothing under site/ changes.
@@ -19,9 +20,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build  # noqa: E402
+import ai_questions  # noqa: E402
 import home  # noqa: E402
 import pages  # noqa: E402
 import render  # noqa: E402
+import sf_alternatives  # noqa: E402
 
 DASHES = re.compile("[–—]")
 LINE = re.compile(r'<p class="free-dl-line">(.*?)</p>', re.S)
@@ -37,6 +40,10 @@ class FreeDownloadRows(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="test-free-dl-") as scratch, patch.object(render, "SITE", Path(scratch)):
             cls.download = Path(pages.download()).read_text(encoding="utf-8")
             cls.pricing = Path(build.pricing_page()).read_text(encoding="utf-8")
+            cls.answer_pages = {
+                "best/screaming-frog-alternatives": Path(sf_alternatives.sf_alternatives()).read_text(encoding="utf-8"),
+                "learn/what-is-claudebot": Path(ai_questions.what_is_claudebot()).read_text(encoding="utf-8"),
+            }
         cls.home = home.body()
 
     def test_the_line_says_what_the_free_version_gives_in_the_homes_own_words(self):
@@ -72,8 +79,10 @@ class FreeDownloadRows(unittest.TestCase):
         self.assertLess(figure[1].index("</figcaption>"), figure[1].index('<div class="hero-dl">'))
         self.assertIn("home-top-free", figure[1])
         self.assertEqual(len(LINE.findall(self.home)), 1)
-        phone = render.PHONE_DOWNLOAD_STYLE.split("@media", 1)[1]
-        self.assertIn(".hero-sec .hero-dl{display:none}", phone)
+        phone = re.search(r"@media \(max-width:700px\)\{(.*?)\n\}\n@media", render.PHONE_DOWNLOAD_STYLE, re.S)
+        self.assertIsNotNone(phone)
+        self.assertIn(".hero-sec .hero-dl{display:none}", phone[1])
+        self.assertNotIn(".hero-dl{display:none}", render.PHONE_DOWNLOAD_STYLE.split("@media", 1)[0])
         # The price card still has its own Download buttons, after Buy.
         self.assertIn('data-ev-button="home-try-free"', self.home)
 
@@ -94,16 +103,31 @@ class FreeDownloadRows(unittest.TestCase):
         self.assertLess(button, body.index('class="free-dl-line"'))
         self.assertLess(body.index('class="free-dl-line"'), body.index('class="price-req"'))
 
-    def test_the_short_line_sits_just_above_an_unchanged_answer_box(self):
-        self.assertEqual(render.FREE_LINE_PAGES, {("best", "screaming-frog-alternatives"), ("learn", "what-is-claudebot")})
-        box = render.answer_box("best-example")
-        # The box is held under 30 words and has room for four more, so the line is not inside it.
-        self.assertNotIn("free-dl-line", box)
-        self.assertLess(len(text(box).split()), 30)
+    def test_the_two_answer_pages_name_the_app_in_a_line_just_above_the_box(self):
+        self.assertEqual(set(self.answer_pages), {f"{cat}/{slug}" for cat, slug in render.FREE_LINE_PAGES})
         said = text(render.FREE_SHORT_LINE)
-        self.assertEqual(said, "Free, no account: your score and every problem by name.")
-        self.assertIn("no account", home.FREE_STRONG)
+        self.assertTrue(said.startswith("Check Engine SEO is free to try, no account:"), said)
+        self.assertIn("your score and every problem by name", said)
         self.assertFalse(DASHES.search(said))
+        for path, page in self.answer_pages.items():
+            with self.subTest(path):
+                article = re.search(r"<article.*?</article>", page, re.S)[0]
+                self.assertEqual(article.count('class="free-dl-line"'), 1)
+                line = article.index('class="free-dl-line"')
+                box = article.index('<aside class="callout compact answer-box">')
+                between = article[line:box]
+                # The line is the last thing before the box, and the box is still just before the first section.
+                self.assertEqual(between.count("</p>"), 1, between)
+                self.assertTrue(between.endswith("</p>"), between)
+                self.assertLess(box, article.index("<h2"))
+                self.assertEqual(article[box:].index("</aside>") + len("</aside>"), article[box:].index("<h2"))
+                self.assertLess(len(text(article[box:article.index("</aside>", box)]).split()), 30)
+
+    def test_other_answer_pages_do_not_get_the_line(self):
+        # An answer page outside the list keeps the box alone.
+        with tempfile.TemporaryDirectory(prefix="test-free-dl-") as scratch, patch.object(render, "SITE", Path(scratch)):
+            page = Path(ai_questions.what_is_llms_txt()).read_text(encoding="utf-8")
+        self.assertNotIn("free-dl-line", page)
 
     def test_no_other_page_family_changed(self):
         # Buy blocks without the switch keep their markup, so the many pages that use them stay as they were.

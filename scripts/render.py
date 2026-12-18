@@ -360,7 +360,7 @@ def installer_link(src: str, action: str = "Download", *, to: str = "", css: str
 #: and clicks and people using it"). The words follow FREE_STRONG and FREE_REST on the home page: no account, no time limit,
 #: the score and every problem by name, the worst one in full.
 FREE_DL_STYLE = ('<style id="free-dl-style">.free-dl-line{margin:.45rem 0 .9rem;color:var(--text-mid);line-height:1.5;'
-                 'font-size:var(--t-md);max-width:34rem}.free-dl-line strong{color:var(--text)}'
+                 'font-size:var(--t-md);max-width:44rem}.free-dl-line strong{color:var(--text)}'
                  '.free-dl .hero-cta{margin-bottom:.3rem}.hero-dl{margin-top:1.1rem}</style>')
 
 
@@ -514,7 +514,8 @@ def buy_strip(src: str) -> str:
 #: Pages that also say what the free version gives, in one short line just above their answer box (CEO, 18 Dec 2026).
 #: The box itself is held under 30 words and immediately before the first section (scripts/test_answer_box_1205.py), and
 #: it has room for only four more, so the line comes before it and the style that sets it comes with the line.
-FREE_SHORT_LINE = '<p class="free-dl-line"><strong>Free, no account:</strong> your score and every problem by name.</p>'
+FREE_SHORT_LINE = ('<p class="free-dl-line"><strong>Check Engine SEO is free to try, no account:</strong> '
+                   'your score and every problem by name.</p>')
 FREE_LINE_PAGES = {("best", "screaming-frog-alternatives"), ("learn", "what-is-claudebot")}
 
 
