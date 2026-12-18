@@ -922,15 +922,15 @@
  "best/screaming-frog-alternatives/index.html": {
   "changed_in_build": true,
   "date": "2026-12-18",
-  "hash": "9a17ee073aa8b2b9"
+  "hash": "8fda40890559a0ef"
  },
  "best/seo-audit-software-no-subscription/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-18",
   "hash": "736f9976237d717a"
  },
  "best/seo-crawler-for-windows/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-18",
   "hash": "ac3a05cb2d41caa6"
  },
@@ -1380,9 +1380,9 @@
   "hash": "23dbae6618c70068"
  },
  "download/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "ab2fe32098021098"
+  "changed_in_build": true,
+  "date": "2026-12-18",
+  "hash": "02cfb1a0e671f326"
  },
  "faq/index.html": {
   "changed_in_build": false,
@@ -1765,9 +1765,9 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-18",
-  "hash": "deb6dcac8fa7c9a7"
+  "hash": "7bf0f50337d233e4"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -2010,9 +2010,9 @@
   "hash": "065151be0987d34e"
  },
  "learn/what-is-claudebot/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "1182b6f251fd9486"
+  "changed_in_build": true,
+  "date": "2026-12-18",
+  "hash": "bf930e053baef45e"
  },
  "learn/what-is-https/index.html": {
   "changed_in_build": false,
@@ -2135,7 +2135,7 @@
   "hash": "a16967b7b8c91e64"
  },
  "vs/ahrefs-site-audit-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-18",
   "hash": "9917ba752c42e36c"
  },
