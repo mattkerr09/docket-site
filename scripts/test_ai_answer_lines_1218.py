@@ -33,7 +33,9 @@ PAGES = (
     ("best/seo-audit-software-no-subscription", best_no_subscription, "check-engine-answer", "Mac and Windows"),
     ("vs/ahrefs-site-audit-alternative", ahrefs_first_screen, "check-engine-answer", "Mac and Windows"),
 )
-DATA_CLAIM = re.compile(r"stays on your computer|never leaves|nothing leaves|your data|no data", re.I)
+DATA_CLAIM = re.compile(r"stays on your|never leaves|nothing leaves|your data|no data|local|offline|private|sent to|no upload", re.I)
+DASHES = re.compile("[\u2013\u2014]")
+PRICE_FIGURE = re.compile(r"\$(\d+(?:\.\d+)?)")
 
 
 def text(fragment: str) -> str:
@@ -96,12 +98,31 @@ class AnswerLines(unittest.TestCase):
         # The page says so in words; this keeps it true if either price moves.
         lite = ahrefs_first_screen.PLANS_READ[0][1]
         self.assertLess(float(render.LATER_PRICE), lite)
+        for figure in PRICE_FIGURE.findall(text(render.price_sentence())):
+            self.assertLess(float(figure), lite)
         self.assertIn("less than one month", self.article("vs/ahrefs-site-audit-alternative"))
+
+    def test_the_ahrefs_page_says_who_makes_the_app_in_the_first_screen(self):
+        article = self.article("vs/ahrefs-site-audit-alternative")
+        self.assertLess(article.index("We make Check Engine SEO."), article.index("<h2"))
+
+    def test_search_snippet_text_is_in_range_and_makes_no_data_claim(self):
+        page = self.built["vs/ahrefs-site-audit-alternative"]
+        title = html.unescape(re.search(r"<title>(.*?)</title>", page, re.S)[1])
+        desc = html.unescape(re.search(r'<meta name="description" content="(.*?)"', page, re.S)[1])
+        self.assertLessEqual(len(title), 60)
+        self.assertTrue(80 <= len(desc) <= 160, len(desc))
+        for part in (title, desc):
+            self.assertFalse(DATA_CLAIM.search(part), part)
+            self.assertNotRegex(part, DASHES)
 
     def test_no_dashes_in_the_new_text(self):
         for path, _module, element, _platforms in PAGES:
             line = text(re.search(rf'<p id="{element}">(.*?)</p>', self.article(path), re.S)[1])
-            self.assertNotRegex(line, "[–—]", path)
+            self.assertNotRegex(line, DASHES, path)
+        row = text(re.search(r'<ul id="price-row">(.*?)</ul>', self.built["vs/ahrefs-site-audit-alternative"], re.S)[1])
+        self.assertNotRegex(row, DASHES)
+        self.assertFalse(DATA_CLAIM.search(row), row)
 
 
 if __name__ == "__main__":

@@ -71,7 +71,7 @@ def build() -> Path:
 {source_link("Ahrefs pricing", PLANS)} lists Lite at ${lite_price:.2f} a month on monthly billing, with {lite_credits:,} crawl credits a month and at most {lite_pages:,} pages per project.
 Ahrefs does not list a separate Content Audit tool on the pages read; its {source_link("content-audit blog", CONTENT)} describes a process.</p>
 {checked("Ahrefs", ("Site Audit", AUDIT), ("Ahrefs Free", FREE), ("pricing", PLANS), ("content audit", CONTENT))}
-<p id="check-engine-answer">{check_engine_answer()} Ahrefs Lite is ${lite_price:.2f} a month, so one payment here is less than one month of it.
+<p id="check-engine-answer">{check_engine_answer()} We make Check Engine SEO. Ahrefs Lite is ${lite_price:.2f} a month, so one payment here is less than one month of it.
 The two are different tools: Ahrefs is a cloud suite with Site Audit as one part of it, and Check Engine runs on your computer and audits the site you point it at.</p>
 <ul id="price-row">
 <li><strong>Ahrefs Lite:</strong> ${lite_price:.2f} a month, billed monthly. {source_link("Ahrefs pricing", PLANS)}, read {READ}.</li>
