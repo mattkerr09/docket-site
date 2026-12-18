@@ -10,7 +10,7 @@ from html import escape
 from pathlib import Path
 
 from comparisons import source_link
-from render import COMPETITORS, N_CHECKS, N_LANES, PRICE_COMPACT, REFUND_DAYS, buy_block, rival_monthly_range, render
+from render import COMPETITORS, N_CHECKS, N_LANES, PRICE_COMPACT, REFUND_DAYS, buy_block, check_engine_answer, rival_monthly_range, render
 
 READ_ONE_TIME = '22 November 2026'
 OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe every tool from its own pages, read on '
@@ -94,6 +94,7 @@ def build() -> Path:
 Six are compared here, each sold once: Check Engine at {PRICE_COMPACT}, and five others read from their own pages.
 Three run on a Mac: Check Engine, Scrutiny and BumbleCrawl. Four run on Windows: Check Engine, BumbleCrawl, SEO Site Auditor and SiteAuditLint. One runs in the browser: SEOPilot.</p>
 {_checked('Check Engine', (('Check Engine pricing', '/pricing/'),))}
+<p id="check-engine-answer">{check_engine_answer()}</p>
 <h2>How this comparison works</h2>
 <p>We compare how each tool is sold, where it runs, what the free version does, and the refund where a page states one.
 The sources are each vendor's own pages, read on {READ_ONE_TIME}. This is a comparison of stated facts, not a test score:
@@ -130,7 +131,7 @@ For free limits, see <a href="/best/free-seo-audit-tools/">free SEO audit tools 
         h1='SEO audit software with no monthly subscription',
         desc=f'Six SEO audit tools sold for a one-time price, for Mac, Windows or the browser: prices, free versions and refunds, read {READ_ONE_TIME}.',
         crumb='<a href="/best/">SEO tools compared</a> / SEO audit software with no monthly subscription',
-        body=body, published="2026-11-22", modified="2026-11-24",
+        body=body, published="2026-11-22", modified="2026-12-18",
         faq=[
             ('Is there SEO audit software with no monthly subscription?',
              'Yes. Six are compared on this page, each sold for a one-time price: Check Engine, Scrutiny, SiteAuditLint, BumbleCrawl, SEO Site Auditor and SEOPilot. Prices and terms were read from each vendor\'s own pages on ' + READ_ONE_TIME + ' and can change.'),

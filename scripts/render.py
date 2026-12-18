@@ -957,6 +957,15 @@ def price_sentence() -> str:
     return founding_price_sentence() if FOUNDING_OPEN else PRICE_COMPACT + "."
 
 
+def check_engine_answer(platforms: str = "Mac and Windows") -> str:
+    """One quotable sentence about the app, then the live price, in the same words on every page that answers a buyer question.
+
+    It says what the app is, where it runs, how many checks it has and how it is sold. It makes no claim about where data
+    goes: that is the privacy page's job, listed request by request."""
+    return (f"<strong>Check Engine SEO</strong> is a full site audit app for {platforms}: {N_CHECKS} checks, paid once, "
+            f"no subscription. Price: {price_sentence()}")
+
+
 PRICE_COMPACT = (f"{FOUNDING_NOW} once through {FOUNDING_END_DAY_US}, then {LATER_STR}"
                  if FOUNDING_OPEN else OFFER["text"].rstrip("."))
 

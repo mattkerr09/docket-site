@@ -6,7 +6,7 @@ from pathlib import Path
 
 import facts as F
 from comparisons import CTA_LINK_EXPERIMENT, _measured, source_link
-from render import DATA, N_CHECKS, N_LANES, PRICE_COMPACT, _human_date, founding_price_sentence, render
+from render import DATA, N_CHECKS, N_LANES, PRICE_COMPACT, _human_date, check_engine_answer, founding_price_sentence, price_sentence, render
 
 READ = "20 November 2026"
 AUDIT = "https://ahrefs.com/site-audit"
@@ -71,6 +71,12 @@ def build() -> Path:
 {source_link("Ahrefs pricing", PLANS)} lists Lite at ${lite_price:.2f} a month on monthly billing, with {lite_credits:,} crawl credits a month and at most {lite_pages:,} pages per project.
 Ahrefs does not list a separate Content Audit tool on the pages read; its {source_link("content-audit blog", CONTENT)} describes a process.</p>
 {checked("Ahrefs", ("Site Audit", AUDIT), ("Ahrefs Free", FREE), ("pricing", PLANS), ("content audit", CONTENT))}
+<p id="check-engine-answer">{check_engine_answer()} Ahrefs Lite is ${lite_price:.2f} a month, so one payment here is less than one month of it.
+The two are different tools: Ahrefs is a cloud suite with Site Audit as one part of it, and Check Engine runs on your computer and audits the site you point it at.</p>
+<ul id="price-row">
+<li><strong>Ahrefs Lite:</strong> ${lite_price:.2f} a month, billed monthly. {source_link("Ahrefs pricing", PLANS)}, read {READ}.</li>
+<li><strong>Check Engine SEO:</strong> one payment, no subscription. {price_sentence()} {source_link("Check Engine pricing", "/pricing/")}, the live price.</li>
+</ul>
 
 <h2>What spends an Ahrefs Site Audit crawl credit?</h2>
 <p>Ahrefs counts one credit for {rules["spends_a_credit"].replace(" (OK)", " OK")}. These are free to crawl.</p>
@@ -190,11 +196,13 @@ For Check Engine's license and refund terms, read <a href="/pricing/">our pricin
         # 22 Nov 2026 (AI visibility, CEO go): ChatGPT's E4 was "Ahrefs Site Audit alternative that's cheaper"; the title,
         # H1 and description now say alternative and cheaper in the question's words. The comparison is a fact: Ahrefs Lite is
         # a monthly plan, Check Engine one payment.
-        title="Cheaper Ahrefs Site Audit alternative: limits and plans",
-        desc="A cheaper Ahrefs Site Audit alternative? Its prices and crawl limits, read 20 November 2026, compared with a one-time local fix plan.",
-        h1="Ahrefs Site Audit alternative: free limits and paid plans",
+        # The buyer's own question, word for word (research/ai-visibility/buyer-questions.md, E4): Brave ranked this page
+        # eighth for it. The title and heading say the question; the answer and the price row follow in the first screen.
+        title="Ahrefs Site Audit alternative that's cheaper (2026)",
+        desc=f"Ahrefs Site Audit alternative that's cheaper: Ahrefs Lite is ${lite_price:.2f} a month and Check Engine SEO is paid once. Read {READ}.",
+        h1="Ahrefs Site Audit alternative that's cheaper",
         crumb='<a href="/">Check Engine</a> / <a href="/vs/">Compare</a> / Ahrefs',
-        body=body, modified="2026-12-16",
+        body=body, modified="2026-12-18",
         faq=[
             ("How many free Ahrefs crawl credits does a verified project get?",
              f"Ahrefs Free gives {FREE_CREDITS:,} crawl credits per verified project per month. "
