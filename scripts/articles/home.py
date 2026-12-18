@@ -482,8 +482,8 @@ def body() -> str:
 <div class="hero-main">
   <span class="eyebrow">SEO audit app for Mac and Windows: {N_CHECKS} checks, free to try, pay once</span>
   <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
-  <!-- 18 Dec 2026 (CEO order, Conversion Desk, sales RED 163 visitors and 0 downloads): the approved line under the H1.
-       The check count is the catalogue's (202 on 1.3.172: data/checks.csv rows and the engine's registered checks agree). -->
+  <!-- The approved line under the headline (CEO order, Conversion Desk, sales red). The check count is the catalogue's:
+       the check list and the engine's registered checks agree, so the line follows the site. -->
   <p class="hero-sub hero-sub-line">Full site audit on your Mac. {N_CHECKS} checks, paid once, no subscription.</p>
   <p class="hero-sub">Check Engine SEO names every problem and puts the fixes in order.</p>
   {hero_jobs()}
@@ -556,7 +556,7 @@ def body() -> str:
 </script>
 </section>
 <!-- ================= WHAT IT DOES AND DOES NOT DO =================
-     18 Dec 2026 (CEO order, conversion test 1). Every claim is read from the shipped app and the privacy page:
+     (CEO order, conversion test one). Every claim is read from the shipped app and the privacy page:
      the engine only sends GET and HEAD (fetcher.py), the crawl and checks run locally, the optional checks and the
      three anonymous counts are listed on /legal/privacy/. "Sends nothing unless you export" was NOT used: Google
      PageSpeed, the license check and the counts do leave the computer, and the privacy page says so. -->
