@@ -31,7 +31,7 @@ from comparisons import AGENCY_SEO_MONTHLY, HOME_CLAIM_CHECKED_HUMAN, SEO_AUDIT_
 from hero_check import hero_check_block  # noqa: E402
 from render import SITE_BRAND, TAGLINE, proof_row, recorded_with
 from render import (_human_date, SAMPLE_REPORT, speed_words, windows_waitlist, WINDOWS, WIN_SETUP_SIZE, WIN_PUBLISHER, RELEASE, installer_link, FREE_LINE, INTEL, INTEL_DMG, MAC_HW, MACS, NO_BUILDS, PHONE_LINK, PHONE_LINK_JS, BNPL_NOTE_HTML, AGENCIES as AG, BETA_NOTE, BNPL_NOTE, CHECKOUT, DMG, DMG_SIZE, MACOS,
-                    buy_block, download_buttons, PHONE_DOWNLOAD_BLOCK, founding_price_sentence, SUPPORT_EMAIL, REPO,
+                    buy_block, download_buttons, free_download_row, PHONE_DOWNLOAD_BLOCK, founding_price_sentence, SUPPORT_EMAIL, REPO,
                     FOUNDING_NOW, FOUNDING_OPEN, FOUNDING_END_DAY, agency_amount, agency_multiple, agency_note_html,
                     FOUNDING_WAS, N_AI_CHECKS, N_CHECKS,
                     N_LANES, PRICE_COMPACT, PRICE_STR,
@@ -494,6 +494,7 @@ def body() -> str:
        alt="Check Engine's free result for {FREE['target']}: a score of {FREE['score']} out of 100, grade {FREE['grade']}, {FREE['problems']} problems found, the most important one shown in full with its fix, and {FREE['more']} more whose fixes come with Buy."
        decoding="async" fetchpriority="high">
   <figcaption>The free audit of our own company site, in the app. <strong>{FREE['score']}/100, {FREE['problems']} problems, every one named, the worst in full.</strong></figcaption>
+  <div class="hero-dl">{free_download_row("home-top")}</div>
 </figure>
 <div class="hero-notes">
   {hero_facts()}

@@ -356,6 +356,30 @@ def installer_link(src: str, action: str = "Download", *, to: str = "", css: str
             f'data-ev="Download" data-ev-button="{src}">{text}</a>')
 
 
+#: One plain line on what the free version gives, set beside a Download button (CEO, 18 Dec 2026, Matthew: "more downloads
+#: and clicks and people using it"). The words follow FREE_STRONG and FREE_REST on the home page: no account, no time limit,
+#: the score and every problem by name, the worst one in full.
+FREE_DL_STYLE = ('<style id="free-dl-style">.free-dl-line{margin:.45rem 0 .9rem;color:var(--text-mid);line-height:1.5;'
+                 'font-size:var(--t-md);max-width:34rem}.free-dl-line strong{color:var(--text)}'
+                 '.free-dl .hero-cta{margin-bottom:.3rem}.hero-dl{margin-top:1.1rem}</style>')
+
+
+def free_dl_line() -> str:
+    return (f'{FREE_DL_STYLE}<p class="free-dl-line"><strong>Free, with no account and no time limit.</strong> '
+            'You get your score and every problem by name, and the worst one in full with its fix.</p>')
+
+
+def free_download_row(src: str) -> str:
+    """The free Download button for the visitor's system with the line on what it gives, for a first screen.
+    The tags are the page's own, so the hub counts each placement apart."""
+    mac_src, win_src = tag(src, "-free"), tag(src, "-free-win")
+    # Both are filled buttons: this is the one thing the first screen asks for. The system classes are the ones
+    # download_buttons uses, so a Windows visitor sees the Windows button first and an unknown system sees both.
+    mac = installer_link(mac_src, css="btn btn-lg" + (" dl-mac" if WINDOWS else ""))
+    win = installer_link(win_src, to=WIN_SETUP, css="btn btn-lg dl-win") if WINDOWS else ""
+    return f'<div class="free-dl"><div class="hero-cta">{mac}{win}</div>{free_dl_line()}</div>'
+
+
 PRO_VALUE = "Pro shows how to fix every problem, gives you code to paste, and lets you export a PDF report."
 
 CHECKOUT_CTA_STYLE = """<style>
@@ -389,7 +413,7 @@ def checkout_cta(src: str, *, label: str = "Buy Docket", big: bool = True, detai
 def buy_block(src: str, *, sample: bool = True, big: bool = True,
               anchor: bool = True, refund: bool = True, refund_link: bool = True,
               try_free: bool = False, try_app: str = "", phone: bool = True,
-              sale_first: bool = False) -> str:
+              sale_first: bool = False, free_line: bool = False) -> str:
     """Buy button, founding offer, what the alternatives cost, the refund.
 
     One definition, because the buy path is now on every kind of page and a
@@ -425,6 +449,8 @@ def buy_block(src: str, *, sample: bool = True, big: bool = True,
                    f'data-ev-button="{src}">See a full sample report</a>')
     if actions:
         out.append('<div class="hero-cta">' + ''.join(actions) + '</div>')
+        if try_app and free_line:
+            out.append(free_dl_line())
     if sale_first:
         out.append(requirements)
     if try_app and WINDOWS:
@@ -483,6 +509,13 @@ def buy_strip(src: str) -> str:
             f'data-ev-button="{src}">Buy Docket</a>, {REFUND_DAYS}-day refund'
             f'{sample}{founding if FOUNDING_OPEN else " &middot; " + price_sentence()}</p></aside>')
     return offer_fragment(strip) if SITE_BRAND == "checkengine" and not FOUNDING_OPEN else strip
+
+
+#: Pages that also say what the free version gives, in one short line just above their answer box (CEO, 18 Dec 2026).
+#: The box itself is held under 30 words and immediately before the first section (scripts/test_answer_box_1205.py), and
+#: it has room for only four more, so the line comes before it and the style that sets it comes with the line.
+FREE_SHORT_LINE = '<p class="free-dl-line"><strong>Free, no account:</strong> your score and every problem by name.</p>'
+FREE_LINE_PAGES = {("best", "screaming-frog-alternatives"), ("learn", "what-is-claudebot")}
 
 
 def answer_box(src: str) -> str:
@@ -2644,6 +2677,7 @@ PHONE_DOWNLOAD_STYLE = '''<style id="phone-download-style">
   .hero-sec [data-ev-button="home-try-free"],
   .hero-sec [data-ev-button="home-hero-win"],
   .hero-sec .phone-link,.hero-sec .mac-alt{display:none}
+  .hero-sec .hero-dl{display:none}
 }
 @media (max-width:700px) and (pointer:coarse){
   .phone-download .btn,.phone-download .btn-ghost{min-height:44px}
@@ -3286,7 +3320,8 @@ def render(
         if (cat, slug) not in ANSWER_BOX_SKIP and (cat, slug) not in LINK_ARMS:
             lead, h2, rest = body.partition("<h2")
             if h2 and 'class="buy-block' not in lead:
-                body = lead + answer_box(_src) + h2 + rest
+                free = (FREE_DL_STYLE + FREE_SHORT_LINE) if (cat, slug) in FREE_LINE_PAGES else ""
+                body = lead + free + answer_box(_src) + h2 + rest
 
     wrap_class = "wrap-wide" if wide else "wrap"
 

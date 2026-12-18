@@ -284,6 +284,7 @@ def _payment_note() -> str:
 def download() -> Path:
     # Show Pro and its offer early. Keep the install steps in order for free users.
     body = f"""
+{_R.free_download_row("download-top")}
 <div id="buy">
 <p>{_R.PRO_VALUE}</p>
 {buy_block("download-steps", sample=True, big=True, sale_first=True)}

@@ -1783,7 +1783,7 @@ and a license bought in the sale is never asked to pay the difference later.</p>
 changes, and a license bought at an earlier price is never asked to pay a difference later.</p>""")
     body = f"""
 <p class="lede">Pay once for the full fix plan and PDF report. No subscription.</p>
-{buy_block("pricing-page", try_app="pricing-page-try-free", phone=False, sale_first=True)}
+{buy_block("pricing-page", try_app="pricing-page-try-free", phone=False, sale_first=True, free_line=True)}
 <p class="hero-note"{' data-founding-until="' + bundle["founding_ends_at"] + '"' if founding else ""}>{bundle_line}.</p>
 <p class="hero-note">Bought it already? {installer_link("pricing-page", f"Get the {DMG_SIZE} download")}{(f' or {installer_link("pricing-page-windows", "the " + WIN_SETUP_SIZE + " {system} installer", to=WIN_SETUP)}') if WINDOWS else ''} and paste the key from your receipt.</p>
 <p><a href="/vs/bumblecrawl-alternative/">Compare Check Engine and BumbleCrawl</a>.</p>
