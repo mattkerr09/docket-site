@@ -482,6 +482,9 @@ def body() -> str:
 <div class="hero-main">
   <span class="eyebrow">SEO audit app for Mac and Windows: {N_CHECKS} checks, free to try, pay once</span>
   <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
+  <!-- 18 Dec 2026 (CEO order, Conversion Desk, sales RED 163 visitors and 0 downloads): the approved line under the H1.
+       The check count is the catalogue's (202 on 1.3.172: data/checks.csv rows and the engine's registered checks agree). -->
+  <p class="hero-sub hero-sub-line">Full site audit on your Mac. {N_CHECKS} checks, paid once, no subscription.</p>
   <p class="hero-sub">Check Engine SEO names every problem and puts the fixes in order.</p>
   {hero_jobs()}
   {hero_card("home-hero", try_app="home-try-free")}
