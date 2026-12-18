@@ -6,10 +6,11 @@ from pathlib import Path
 from best_compared_layout import checked, disclosure, method, sections, table
 from best_compared_sources import CRAWLERS, READ
 from comparisons import source_link
-from render import DATA, N_CHECKS, N_LANES, PRICE_COMPACT, REFUND_DAYS, _human_date, buy_block, render, speed_words
+from render import DATA, N_CHECKS, N_LANES, PRICE_COMPACT, REFUND_DAYS, _human_date, buy_block, price_sentence, render, speed_words
 
 _RUN = json.loads((DATA / 'free-run.json').read_text())
 _LIMITS = json.loads((DATA / 'limits.json').read_text())
+_SF = next(t for t in CRAWLERS if t.name == 'Screaming Frog SEO Spider')
 
 
 def sf_alternatives() -> Path:
@@ -20,6 +21,8 @@ def sf_alternatives() -> Path:
 <p id="measured-answer">Screaming Frog alternatives differ in where they run, their crawl limits and the way you pay.
 {source_link('Screaming Frog SEO Spider', 'https://www.screamingfrog.co.uk/seo-spider/')} allows 500 URLs per free crawl.
 Compare that allowance with your URL list, then decide whether a desktop crawl, cloud audit or continuous monitor fits your work.</p>
+<p id="one-time-price"><strong>Pay once:</strong> Check Engine SEO is our own app for Mac and Windows. Price: {price_sentence()}
+One payment, no subscription. Screaming Frog SEO Spider lists {_SF.price.rstrip('.')} (read {READ}).</p>
 {checked('Screaming Frog', ('SEO Spider', 'https://www.screamingfrog.co.uk/seo-spider/'))}
 {method('crawl coverage and the stated audit features', 'The reference crawler stays in the table. A continuous monitor and a one-off crawl answer different questions.', read=READ)}
 <h2>Crawlers and monitors side by side</h2>
