@@ -5,7 +5,7 @@
   "hash": "e6ff5c6410332187"
  },
  "ai-assistants/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-17",
   "hash": "e1f9ed53a07a88f3"
  },
@@ -920,9 +920,9 @@
   "hash": "df5523870e9f4dad"
  },
  "best/screaming-frog-alternatives/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "bb12e4a7bdf275e6"
+  "changed_in_build": true,
+  "date": "2026-12-18",
+  "hash": "e58bd2850ab375a8"
  },
  "best/seo-audit-software-no-subscription/index.html": {
   "changed_in_build": false,
@@ -1765,9 +1765,9 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "f25cec4a94735685"
+  "changed_in_build": true,
+  "date": "2026-12-18",
+  "hash": "deb6dcac8fa7c9a7"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
