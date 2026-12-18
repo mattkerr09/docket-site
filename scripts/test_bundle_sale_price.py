@@ -22,6 +22,11 @@ BUNDLE = 'https://kerr-affiliate-hub.kerrco.workers.dev/buy/bundle?src='
 JSON_LD = re.compile(r'<script type="application/ld\+json">.*?</script>', re.S)
 DATE_MODIFIED = re.compile(r'"dateModified": "[0-9-]+"')
 PRICING_AUDIT_LINKS = ["/for/agencies/", "/best/white-label-seo-audit-tools/", "/vs/bumblecrawl-alternative/"]
+# 2026-12-18: the download page opens with a free Download row, one link for the Mac and one for Windows.
+DOWNLOAD_FREE_LINKS = [
+    "/dl/?src=download-top-free&to=https://github.com/mattkerr09/docket-site/releases/download/v{release}/Check-Engine-SEO-{release}-arm64.dmg",
+    "/dl/?src=download-top-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v{release}/Check-Engine-SEO-{release}-x64-setup.exe",
+]
 ROUTES = {
     "pricing": ("docket-pricing", "All three apps, Check Engine SEO, Crisp and Outlier,"),
     "download": ("docket-download-bundle", "Or all three of our apps, Check Engine SEO, Crisp and Outlier,"),
@@ -63,6 +68,8 @@ def check_page(destination, route, src, lead, base_count):
     expected = +expected
     if route == "pricing":
         expected.update(PRICING_AUDIT_LINKS)
+    if route == "download":
+        expected.update(DOWNLOAD_FREE_LINKS)
     assert links == expected, (path, links - expected, expected - links)
     expected_ld = base.replace(render.OFFER["variants"][0]["checkengine"], render.price_sentence())
     # The structured download URL must match the build's exact release.
