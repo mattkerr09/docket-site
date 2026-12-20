@@ -135,8 +135,8 @@ class RegressionsCount(unittest.TestCase):
         data = json.loads(collect_regressions.OUT.read_text())
         public_names = set(data["files"])
         counts = data["tests_by_file"]
-        self.assertEqual(data["tests_total"], 11378)
-        self.assertEqual(data["test_files"], 756)
+        self.assertEqual(data["tests_total"], 11601)
+        self.assertEqual(data["test_files"], 768)
         self.assertEqual(data["files_pinning_a_past_mistake"], 199)
         self.assertEqual(len(counts), data["test_files"])
         self.assertEqual(len(public_names), data["files_pinning_a_past_mistake"])

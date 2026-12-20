@@ -257,7 +257,7 @@ class PhoneDownloadTests(unittest.TestCase):
                 expected = expected.replace(json.dumps(self.old_render._price_offers(False)[0]),
                                             json.dumps(render._price_offers(False)[0]))
                 expected = render.offer_markup(expected)
-            self.assertEqual(expected.encode(), after)
+            self.assertEqual(render.bare_css(expected).encode(), after)
 
     def test_email_referrals_and_clipboard_with_fallback(self):
         source = re.search(r'<script[^>]*>(.*?)</script>', render.PHONE_DOWNLOAD_JS, re.S)[1]

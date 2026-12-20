@@ -9,7 +9,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import facts as F
-import noindex_list
 from articles.ai_crawler_pages import _n, _p, _role
 
 OUTPUT = F.ROOT / "data" / "guide-crawler-links-2026-12.json"
@@ -44,7 +43,9 @@ def _path(row: dict) -> str:
 
 
 def _kept_rows() -> list[dict]:
-    excluded = noindex_list.paths()
+    # Replay the original December guide selection only when deriving tables.
+    # Search visibility is independent of which examples the guides feature.
+    excluded = set(json.loads((F.ROOT / "data/noindex-2026-12.json").read_text())["paths"])
     return [row for row in F.ai_crawler_pages()["rows"]
             if row["publish"] and _path(row) not in excluded]
 
@@ -74,7 +75,7 @@ def _cell(row: dict, group: str | None, field: str) -> str:
 def render_section(path: str, question: str) -> str:
     guide = F.guide_crawler_links()[path]
     heading, group, field = GUIDES[path][1]
-    by_token = {row["token"]: row for row in _kept_rows()}
+    by_token = {row["token"]: row for row in F.ai_crawler_pages()["rows"] if row["publish"]}
     by_role = {role: [] for role in guide["roles"]}
     for token in guide["tokens"]:
         row = by_token[token]

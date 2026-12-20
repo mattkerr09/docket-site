@@ -2,7 +2,7 @@
 
 import csv
 import json
-from hashlib import sha256
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -11,8 +11,6 @@ from xml.etree import ElementTree
 import pytest
 
 import lint
-import noindex_list
-from search_quality_cut import MIN_BODY_WORDS, SCOPED, body_word_count
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 BASE = "https://checkengineseo.com"
@@ -28,7 +26,7 @@ MERGES = {
     "/ai-crawlers/ai2bot-deepresearcheval/": "/ai-crawlers/",
     "/ai-crawlers/ai2bot-dolma/": "/ai-crawlers/",
 }
-NOINDEX = ("/ai-crawlers/qodercli/", "/ai-crawlers/azureai-searchbot/")
+UTILITIES = {"/thank-you/", "/dl/", "/buy/", "/404.html", "/ig/", "/tt/", "/yt/"}
 
 
 class Page(HTMLParser):
@@ -45,7 +43,8 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if tag == "meta":
             content = attrs.get("content", "")
-            if attrs.get("name", "").lower() in {"robots", "googlebot"}:
+            if (attrs.get("name", "").lower() in {"robots", "googlebot"}
+                    or attrs.get("http-equiv", "").lower() == "x-robots-tag"):
                 self.robots.update(item.strip().lower() for item in content.split(","))
             if attrs.get("http-equiv", "").lower() == "refresh":
                 self.refresh.add(content)
@@ -133,13 +132,6 @@ def test_merged_urls_redirect():
             assert dest.fragment in Page(page_file(dest.path)).ids, target
 
 
-def test_named_noindex_pages():
-    for path in NOINDEX:
-        page = Page(page_file(path))
-        assert page.robots == {"noindex", "follow"}, path
-        assert page.canonicals == {BASE + path}, path
-
-
 def test_no_links_to_merged_urls():
     bad = []
     for file in SITE.rglob("*.html"):
@@ -153,41 +145,27 @@ def test_no_links_to_merged_urls():
     assert not bad, bad[:15]
 
 
-def test_thin_pages_keep_follow_directive():
-    sitemap = set(sitemap_urls())
-    for prefix in SCOPED:
-        for file in (SITE / prefix.strip("/")).rglob("index.html"):
-            page = Page(file)
-            if page.refresh or body_word_count(file.read_text(encoding="utf-8")) >= MIN_BODY_WORDS:
-                continue
-            path = "/" + file.relative_to(SITE).as_posix().removesuffix("index.html")
-            assert page.robots == {"noindex", "follow"}, path
-            assert BASE + path not in sitemap, path
-
-
-def test_full_pages_are_indexable():
-    legacy_exclusions = noindex_list.paths()
-    assert len(legacy_exclusions) == 140
-    digest = sha256("\n".join(sorted(legacy_exclusions)).encode("utf-8")).hexdigest()
-    assert digest == "630ba91b0f2b1440d0992ab79b8f0aa405503db63cd9c0733fc44890155a3661"
-    # /pricing/ already carried noindex in d7367bb's parent (362111c9).
-    excluded = legacy_exclusions | set(NOINDEX) | MERGES.keys() | {"/pricing/"}
-    blocked = []
+def test_all_content_is_indexable_and_dated():
+    # Inventory the files independently of the build and of article length.
+    dates = json.loads((SITE.parent / "data/page-lastmod-checkengine.json").read_text())
+    sitemap = {entry.findtext("{*}loc"): entry.findtext("{*}lastmod")
+               for entry in ElementTree.parse(SITE / "sitemap.xml").findall("{*}url")}
+    expected = set()
     for file in SITE.rglob("*.html"):
-        path = "/" + file.relative_to(SITE).as_posix().removesuffix("index.html")
-        if path not in excluded and body_word_count(file.read_text(encoding="utf-8")) >= MIN_BODY_WORDS:
-            if "noindex" in Page(file).robots:
-                blocked.append(path)
-    assert not blocked, sorted(blocked)
-
-
-def test_cut_record_matches_built_pages():
-    cuts = {}
-    for prefix in SCOPED:
-        for file in (SITE / prefix.strip("/")).rglob("index.html"):
-            path = "/" + file.relative_to(SITE).as_posix().removesuffix("index.html")
-            words = body_word_count(file.read_text(encoding="utf-8"))
-            if path not in MERGES and not Page(file).refresh and (words < MIN_BODY_WORDS or path in NOINDEX):
-                cuts[path] = words
-    record = SITE.parent / "data" / "search-quality-cut-2026-12-09.json"
-    assert json.loads(record.read_text(encoding="utf-8")) == {"noindex": cuts}
+        key = file.relative_to(SITE).as_posix()
+        if key == "google384d8f3f1de83e9f.html":
+            continue
+        path = "/" + key.removesuffix("index.html")
+        page = Page(file)
+        if path in UTILITIES:
+            assert "noindex" in page.robots, path
+            continue
+        if page.refresh:
+            continue
+        assert page.robots.isdisjoint({"noindex", "none"}), path
+        assert page.canonicals == {BASE + path}, path
+        expected.add(BASE + path)
+        assert sitemap.get(BASE + path) == dates[key]["date"], path
+        date.fromisoformat(sitemap[BASE + path])
+    assert BASE + "/pricing/" in expected
+    assert sitemap.keys() == expected

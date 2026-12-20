@@ -30,7 +30,7 @@ def exercise(pw, site, ms, mode, built=None):
                     if server:
                         route.continue_()
                     else:
-                        route.fulfill(path=site / "sale-bar.js")
+                        route.fulfill(path=site / "checkout-offers.js")
             for i, page in enumerate(opened):
                 page.wait_for_load_state("domcontentloaded")
                 check(page, expected)
@@ -50,8 +50,11 @@ def main():
             exercise(pw, SITE, round(now.timestamp() * 1000), mode)
         sales = snapshot()["sales"]
         start, end = sales[0]["starts"], sales[-1]["ends"]
+        full = sales[0]["ends"] + 1000
+        january = sales[1]["starts"]
         with tempfile.TemporaryDirectory() as temp:
-            for built, visited in ((start - 1000, start), (end + 1000, start), (start, end + 1000)):
+            for built, visited in ((start - 1000, start), (end + 1000, start), (start, end + 1000),
+                                   (full - 1, full), (january - 1, january)):
                 cached = build(Path(temp) / str(built), built)
                 exercise(pw, cached, visited, "cached", built)
 

@@ -7,15 +7,15 @@
 
   var SALES = [
     { name: "Holiday sale", code: "HOLIDAY", bp: 5000,
-      starts: Date.UTC(2026, 11, 6, 8, 16, 44), ends: Date.UTC(2027, 0, 1, 4, 59, 59),
-      endsText: "December 31 at midnight Eastern", endsShort: "December 31" },
+      starts: Date.UTC(2026, 11, 6, 8, 16, 44), ends: Date.UTC(2026, 11, 25, 4, 59, 59),
+      endsText: "December 24 at midnight Eastern", endsShort: "December 24" },
     { name: "New Year sale", code: "NEWYEAR", bp: 3300,
       starts: Date.UTC(2027, 0, 1, 5, 0, 0), ends: Date.UTC(2027, 1, 1, 4, 59, 59),
       endsText: "January 31 at midnight Eastern", endsShort: "January 31" }
   ];
 
   var APPS = {
-    crisp:          ["Crisp Pro", 2900],
+    crisp:          ["Crisp Pro", 1900],
     outlier:        ["Outlier", 3900],
     checkengine:    ["Check Engine SEO", 3900],
     gridhound:      ["Grid Hound Pro", 2900],
@@ -35,13 +35,11 @@
 
   function money(cents) { return "$" + (cents / 100).toFixed(2); }
   function priceWith(cents, bp) { return cents - Math.round(cents * bp / 10000); }
-
-  // The table names the last whole second of each sale.
-  function endExclusive(sale) { return sale.ends + 1000; }
+  function endEdge(s) { return s.ends + 1000; }
 
   function current(now) {
     for (var i = 0; i < SALES.length; i++) {
-      if (now >= SALES[i].starts && now < endExclusive(SALES[i])) { return SALES[i]; }
+      if (now >= SALES[i].starts && now < endEdge(SALES[i])) { return SALES[i]; }
     }
     return null;
   }
@@ -67,7 +65,7 @@
       endsText: s.endsText, endsShort: s.endsShort, soon: soon,
       lead: s.name + ": " + pct + " off " + a[0] + ", " + price + " until " + s.endsText + ", with code",
       tail: (soon ? "when it comes out " + o[1] : "applied for you when you press Buy") + ".",
-      left: leftText(endExclusive(s) - now)
+      left: leftText(endEdge(s) - now)
     };
   }
 
@@ -77,120 +75,10 @@
 
   function css(el, styles) { for (var k in styles) { el.style[k] = styles[k]; } return el; }
 
-  // The static renderer and each browser tick use exactly the same values.
-  function checkout(now, key, list) {
-    var sale = current(now);
-    if (key === "bundle") {
-      // The hub tries the code on each cart line before the flat bundle code.
-      var total = sale && ["crisp", "checkengine", "outlier"].reduce(function (sum, app) {
-        return sum + priceWith(APPS[app][1], sale.bp);
-      }, 0);
-      return sale && total < list ? "for " + money(total) + " once until " + sale.endsShort
-        : "for " + money(list).replace(/\.00$/, "") + " once";
-    }
-    return offer(now, key) || money(APPS[key][1]).replace(/\.00$/, "") + " once.";
-  }
-
-  function deadline(st) {
-    return st ? "Ends " + st.endsText.slice(st.endsShort.length + 1) + "." : "";
-  }
-
-  function countdown(now) {
-    var sale = current(now);
-    if (!sale) { return ""; }
-    var remaining = endExclusive(sale) - now;
-    var days = Math.floor(remaining / 86400000);
-    var left = days ? plural(days, "day") + " left" : leftText(remaining);
-    return (remaining >= 60000 ? left : "Less than 1 minute left") + ". " + deadline(sale);
-  }
-
-  function details(now) {
-    var st = state(now, "checkengine");
-    var list = APPS.checkengine[1], sale = current(now);
-    var price = st ? st.price : money(list).replace(/\.00$/, "");
-    return {
-      text: checkout(now, "checkengine"), price: price, sale: st, deadline: deadline(st),
-      cents: st ? priceWith(list, sale.bp) : list,
-      valid: st && new Date(st.ends).toLocaleDateString("sv-SE", {timeZone: "America/New_York"})
-    };
-  }
-
-  function mountCheckoutOffers(win) {
-    var doc = win.document;
-    var nodes = doc.querySelectorAll("[data-checkout-price], [data-offer-copy]");
-    var clocks = doc.querySelectorAll("[data-checkout-time]");
-    var previous = doc.querySelector("[data-offer-copy], [data-checkout-price='checkengine']");
-    var compact = previous && previous.textContent.replace(/\.$/, "");
-    var timer;
-
-    function write(el, text) {
-      if (el.textContent !== text) { el.textContent = text; }
-    }
-    function refresh(now) {
-      var info = details(now);
-      var next = info.text.replace(/\.$/, "");
-      nodes.forEach(function (el) {
-        var key = el.getAttribute("data-checkout-price");
-        if (key) {
-          var text = checkout(now, key, Number(el.getAttribute("data-list-cents")));
-          write(el, el.closest("[data-sister-offer]") ? text.replace(/\.$/, "") : text);
-        } else {
-          write(el, next + (el.dataset.offerCopy === "sentence" ? "." : ""));
-        }
-      });
-      doc.querySelectorAll("[data-offer-once]").forEach(function (el) {
-        if (el.hidden !== !info.sale) { el.hidden = !info.sale; }
-      });
-      clocks.forEach(function (clock) {
-        write(clock, countdown(now));
-        if (clock.hidden !== !info.sale) { clock.hidden = !info.sale; }
-      });
-      if (!compact || compact === next) { return; }
-
-      doc.querySelectorAll("[data-confirm], #offer-change").forEach(function (el) { write(el, ""); });
-      // Cached pages need the same change in the FAQ, social cards and paid Offer.
-      function replace(text) { return text.split(compact).join(next); }
-      doc.querySelectorAll("title, meta[content]").forEach(function (el) {
-        if (el.tagName === "TITLE") { write(el, replace(el.textContent)); }
-        else if (el.content.includes(compact)) { el.content = replace(el.content); }
-      });
-      doc.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
-        var data = replace(el.textContent);
-        var parsed = JSON.parse(data, function (key, value) {
-          if (value && value["@type"] === "Offer" && value.name === "Pro") {
-            value.price = (info.cents / 100).toFixed(2);
-            if (info.valid) { value.priceValidUntil = info.valid; }
-            else { delete value.priceValidUntil; }
-          }
-          return value;
-        });
-        write(el, JSON.stringify(parsed).replace(/<\//g, "<\\/"));
-      });
-      doc.querySelectorAll('a[data-ev-price]').forEach(function (link) {
-        link.dataset.evPrice = String(info.cents / 100);
-      });
-      compact = next;
-    }
-
-    function tick() {
-      var now = Date.now(), sale = current(now);
-      refresh(now);
-      var next = SALES.find(function (s) { return s.starts > now; });
-      var boundary = sale ? endExclusive(sale) : next && next.starts;
-      win.clearTimeout(timer);
-      if (boundary) { timer = win.setTimeout(tick, Math.min(30000, boundary - now)); }
-    }
-    win.addEventListener("pageshow", tick);
-    doc.addEventListener("visibilitychange", tick);
-    win.refreshCheckout = tick;
-    tick();
-  }
-
   function mount(win) {
     var doc = win.document;
     var tag = doc.currentScript || doc.querySelector('script[src*="sale-bar"][data-app]');
     var app = tag && tag.getAttribute("data-app");
-    if (app === "checkengine") { mountCheckoutOffers(win); return; }
     var bar = null, timer = null, shownSoon;
 
     function hiddenKey(code) { return "kc-sale-hidden-" + code; }
@@ -200,9 +88,78 @@
       for (var i = 0; i < own.length; i++) { css(own[i], { display: show ? "" : "none" }); }
     }
 
+    var compact = win.matchMedia && win.matchMedia("(max-width: 760px), (max-height: 500px)");
+    var observer, nav, dismissed, boundaryTimer;
+    function measureStack() {
+      var height = bar ? Math.ceil(bar.getBoundingClientRect().height) : 0;
+      if (doc.documentElement.classList.contains("kc-sale-space")) {
+        doc.body.style.paddingTop = height + "px";
+      }
+      if (nav) {
+        nav.style.top = height + "px";
+        height += Math.ceil(nav.getBoundingClientRect().height);
+      }
+      doc.documentElement.style.scrollPaddingTop = (height + 8) + "px";
+    }
+
+    function pinStack() {
+      if (!doc.documentElement || !win.getComputedStyle) { return; }
+      var root = doc.documentElement;
+      if (!bar && doc.body.hasAttribute("data-kc-reserved")) {
+        doc.body.style.removeProperty("padding-top");
+        doc.body.removeAttribute("data-kc-reserved");
+      }
+      if (root.classList.contains("kc-sale-space")) {
+        if (bar) {
+          doc.body.setAttribute("data-kc-reserved", "");
+          bar.style.setProperty("position", "fixed", "important");
+        } else {
+          doc.body.style.removeProperty("padding-top");
+          root.classList.remove("kc-sale-space");
+        }
+      }
+      if (!observer) {
+        nav = doc.querySelector("body > header, body > nav, .wrap > nav.crumbs, .wrap > a.back");
+        var body = win.getComputedStyle(doc.body);
+        if (body.overflowX === "hidden" && body.overflowY === "auto") {
+          doc.body.style.overflowX = "clip";
+        }
+        if (nav) {
+          var style = win.getComputedStyle(nav);
+          if (style.backgroundColor === "rgba(0, 0, 0, 0)") {
+            nav.style.backgroundColor = body.backgroundColor !== "rgba(0, 0, 0, 0)" ?
+              body.backgroundColor : win.getComputedStyle(doc.documentElement).backgroundColor;
+          }
+          if (style.display === "inline") { nav.style.display = "block"; }
+          css(nav, { position: "sticky", zIndex: "50" });
+        }
+        if (win.ResizeObserver) {
+          observer = new win.ResizeObserver(measureStack);
+        } else {
+          win.addEventListener("resize", measureStack);
+          observer = { disconnect: function () {}, observe: function () {} };
+        }
+      }
+      observer.disconnect();
+      if (nav) { observer.observe(nav); }
+      if (bar) { observer.observe(bar); }
+      measureStack();
+    }
+
     function render() {
+      renderOffer();
+      pinStack();
+    }
+
+    function renderOffer() {
       var now = Date.now();
       var st = state(now, app);
+      if (win.setTimeout && win.clearTimeout && !NOT_ON_SALE[app]) {
+        win.clearTimeout(boundaryTimer);
+        var nextSale = SALES.find(function (s) { return s.starts > now; });
+        var edge = st ? endEdge(st) : nextSale && nextSale.starts;
+        if (edge) { boundaryTimer = win.setTimeout(render, Math.min(2147483647, edge - now)); }
+      }
       var text = offerText(st);
       var offers = doc.querySelectorAll("[data-sale-offer]");
       for (var i = 0; i < offers.length; i++) {
@@ -217,11 +174,12 @@
         if (!pending && timer !== null) { win.clearInterval(timer); timer = null; }
         return;
       }
+      if (dismissed === st.code) { return; }
       try { if (win.sessionStorage.getItem(hiddenKey(st.code))) { return; } } catch (e) {}
 
       bar = css(doc.createElement("div"), {
         background: "#111827", color: "#ffffff", font: "15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif",
-        padding: "9px 44px 9px 14px", textAlign: "center", position: "relative", zIndex: "50"
+        padding: "9px 44px 9px 14px", textAlign: "center", position: "sticky", top: "0", zIndex: "51"
       });
       bar.className = "kc-sale";
       shownSoon = st.soon;
@@ -244,7 +202,8 @@
       copy.setAttribute("aria-label", "Copy code " + st.code);
       copy.addEventListener("click", function () {
         var done = function () { copy.textContent = "Copied"; };
-        try { win.navigator.clipboard.writeText(st.code).then(done, done); } catch (e) { done(); }
+        var failed = function () { copy.textContent = "Select code"; };
+        try { win.navigator.clipboard.writeText(st.code).then(done, failed); } catch (e) { failed(); }
       });
       var tail = doc.createElement("span");
       tail.textContent = " " + st.tail + " ";
@@ -260,11 +219,21 @@
       close.textContent = "\u00d7";
       close.setAttribute("aria-label", "Hide the sale bar");
       close.addEventListener("click", function () {
+        dismissed = st.code;
         try { win.sessionStorage.setItem(hiddenKey(st.code), "1"); } catch (e) {}
         if (bar && bar.parentNode) { bar.parentNode.removeChild(bar); }
         bar = null;
+        pinStack();
+        var link = nav && (nav.tagName === "A" ? nav : nav.querySelector("a[href], button"));
+        if (link && link.focus) { link.focus({ preventScroll: true }); }
       });
 
+      if (compact && compact.matches) {
+        lead.textContent = st.pct + " off " + st.app + ", " + st.price + " until " + (st.endsShort || st.endsText) + ". ";
+        tail.textContent = st.soon ? " " + st.tail : "";
+        left.style.display = "none";
+        css(bar, { padding: "5px 38px 5px 8px", fontSize: "13px" });
+      }
       bar.appendChild(lead); bar.appendChild(code); bar.appendChild(copy);
       bar.appendChild(tail); bar.appendChild(left); bar.appendChild(close);
       doc.body.insertBefore(bar, doc.body.firstChild);
@@ -280,6 +249,7 @@
 
     if (!app || !APPS[app]) { return; }
     function start() {
+      if (compact && compact.addEventListener) { compact.addEventListener("change", render); }
       timer = win.setInterval(tick, 30000);
       render();
     }
@@ -287,5 +257,5 @@
   }
 
   return { SALES: SALES, APPS: APPS, OPENS: OPENS, NOT_ON_SALE: NOT_ON_SALE, state: state, leftText: leftText, priceWith: priceWith, money: money, mount: mount,
-    offer: offer, offerText: offerText, checkout: checkout, details: details, countdown: countdown };
+    offer: offer };
 });

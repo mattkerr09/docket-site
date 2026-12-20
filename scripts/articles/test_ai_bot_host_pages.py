@@ -550,7 +550,7 @@ class HostPageTests(unittest.TestCase):
                 section = next(n for n in article(doc).all('section')
                                if n.attrs.get('aria-label') == 'Next step')
                 links = list(section.all('a'))
-                self.assertEqual(len(links), 3 if render.WINDOWS else 2)
+                self.assertEqual(len(links), 4 if render.WINDOWS else 3)
                 src = 'host-' + page['host']
                 self.assertEqual(links[0].attrs['href'], '/tools/ai-crawler-checker/?src=' + src)
                 # The explicitly requested tracking helper is the sole allowed Kerr service.
@@ -558,6 +558,10 @@ class HostPageTests(unittest.TestCase):
                 self.assertEqual(parse_qs(urlsplit(links[1].attrs['href']).query)['src'], [src])
                 if render.WINDOWS:
                     self.assertEqual(links[2].attrs['href'], render.download_url(src + '-win', to=render.WIN_SETUP))
+                buy = links[-1].attrs
+                self.assertEqual(buy['href'], render.checkout_url(src))
+                self.assertEqual((buy['data-ev'], buy['data-ev-button']), ('Buy', src))
+                self.assertEqual(buy['data-ev-price'], str(render.PRICE_TODAY))
                 for link in doc.root.all('a'):
                     href = link.attrs.get('href', '')
                     domain = (urlsplit(href).hostname or '').lower()
@@ -570,7 +574,8 @@ class HostPageTests(unittest.TestCase):
                                       'so read the rows before generalising.', '')
                 self.assertIsNone(BANNED.search(value))
                 self.assertNotRegex(value, '[\u2013\u2014]')
-                self.assertNotRegex(value, r'\$\d')
+                self.assertEqual(value.count(render.OFFER['text']), 1)
+                self.assertNotRegex(value.replace(render.OFFER['text'], ''), r'\$\d')
 
     def test_bot_links_reuse_existing_reference_addresses(self):
         crawlers = {row['token']: row for row in json.loads(

@@ -26,7 +26,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import brand
-import noindex_list
 import search_quality_cut
 sys.path.append(str(HERE / "articles"))
 
@@ -1070,7 +1069,7 @@ def _last_changed(page: Path, today: str, store: dict) -> str:
     return today
 
 
-def write_sitemap(pages: list[Path], *, exclude_paths: frozenset[str] = frozenset()) -> None:
+def write_sitemap(pages: list[Path]) -> None:
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()   # UTC, like every date the pages print: the local date lags the pages by a day from 00:00Z to 05:00Z
     store = json.loads(LASTMOD.read_text(encoding="utf-8")) if LASTMOD.exists() else {}
     urls = []
@@ -1086,10 +1085,8 @@ def write_sitemap(pages: list[Path], *, exclude_paths: frozenset[str] = frozense
         # Persist this build's evidence for the release gate, even after the
         # release commits its lastmod store. A later build replaces the flag.
         store[key]["changed_in_build"] = store[key]["hash"] != before
-        # Keep lastmod records for built pages so re-listing keeps their dates.
-        if path not in exclude_paths:
-            urls.append(f"  <url><loc>{BASE}{path}</loc><lastmod>{lastmod}</lastmod>"
-                        f"<priority>{priority}</priority></url>")
+        urls.append(f"  <url><loc>{BASE}{path}</loc><lastmod>{lastmod}</lastmod>"
+                    f"<priority>{priority}</priority></url>")
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.w3.org/1999/sitemaps/0.9">\n'.replace(
@@ -1163,6 +1160,9 @@ def write_offer() -> None:
 
 
 def write_static() -> None:
+    from offer_clock import browser_script
+    from render import OFFER
+    (SITE / "checkout-offers.js").write_text(browser_script(OFFER), encoding="utf-8")
     (SITE / "CNAME").write_text(brand.HOST + "\n")
     (ROOT / "workers/ai-crawler-check/src/site-brand.js").write_text(brand.worker_module(), encoding="utf-8")
     notices = SITE / "NOTICES.txt"
@@ -1752,14 +1752,7 @@ def social_redirects() -> None:
 
 
 def pricing_page() -> Path:
-    """/pricing/: the address people and AI assistants guess first.
-
-    It answered 404 until 2026-09-30 (CEO). A small real page, the same shape as
-    outlier.host/pricing/: noindexed with a self canonical, one heading, and the
-    homepage's own buy block, so every number on it comes from the same source
-    as every other price on the site. Not in the sitemap: it is a door, not an
-    article.
-    """
+    """/pricing/: the address people and AI assistants guess first."""
     from render import (_bundle, DMG_SIZE, FOUNDING_AFTER_DAY, FREE_LINE, MAC_HW, MACOS, MACS, NO_BUILDS, price_sentence, REFUND_DAYS,
                         FOUNDING_END_DAY, FOUNDING_END_DAY_US, PRICE_COMPACT, SALE_NAME, WINDOWS, WIN_SETUP, WIN_SETUP_SIZE,
                         bundle_link, buy_block, installer_link, windows_waitlist)
@@ -1846,8 +1839,6 @@ of the Kerr &amp; Company site (kerrandcompanyholdings.com/affiliates), linked f
         crumb='<a href="/">Docket</a> / Pricing',
         body=body,
         schema_type="",
-        noindex=True,
-        self_canonical=True,
     )
 
 
@@ -1977,7 +1968,7 @@ def repoint_moved_links(redirects: dict[str, str]) -> None:
             page.write_text(updated, encoding="utf-8")
 
 
-def stamp_build_id(excluded_copies: dict[Path, bytes] | None = None) -> str:
+def stamp_build_id() -> str:
     """One id over the whole tree, so a stale deploy is detectable from outside.
 
     The failure this exists for, 2026-08-17: two commits were merged and green,
@@ -2004,14 +1995,6 @@ def stamp_build_id(excluded_copies: dict[Path, bytes] | None = None) -> str:
     for page in SITE.rglob("*.html"):
         raw = page.read_text(encoding="utf-8")
         if "__BUILD_ID__" in raw:
-            # Hash the same placeholder on every build, even for an unchanged
-            # excluded page retaining the stamp of its last publication.
-            if excluded_copies and page in excluded_copies:
-                previous = excluded_copies[page]
-                stamp = re.search(rb'<meta name="build-id" content="([0-9a-f]{12})">', previous)
-                if stamp and raw.encode().replace(b"__BUILD_ID__", stamp[1]) == previous:
-                    page.write_bytes(previous)
-                    continue
             page.write_text(raw.replace("__BUILD_ID__", build_id), encoding="utf-8")
     # ⚠️ THE ANCHOR FILE IS WRITTEN ONLY BY A DEPLOY, AND HERE IS WHY.
     #
@@ -2104,18 +2087,8 @@ def main() -> int:
     check_redirects = {row["check_path"]: row["guide_path"] + "#check"
                        for row in merges if row["outcome"] == "redirect"}
     quality_redirects = search_quality_cut.redirects()
-    # Preserve the two explicitly excluded articles byte for byte on local
-    # rebuilds when nothing on them changed except the site-wide stamp.
-    # A changed article or a deployment always gets a fresh stamp.
-    excluded_copies = {}
-    if os.environ.get("DOCKET_DEPLOY") != "1":
-        for route in search_quality_cut.EXPLICIT_NOINDEX:
-            page = SITE / route.lstrip("/") / "index.html"
-            if page.exists():
-                excluded_copies[page] = page.read_bytes()
     check_redirects.update({path: target for path, target in quality_redirects.items()
                             if path.startswith("/checks/")})
-    check_noindex = frozenset(row["check_path"] for row in merges if row["outcome"] == "noindex")
     pages: list[Path] = [home.build(), index_page.build(), checks_page()]
     # 20 November 2026 first screens: register the refreshed Ahrefs page here
     # too, so historical tests replaying comparisons keep this later rewrite.
@@ -2243,7 +2216,7 @@ def main() -> int:
     pages += title_ii.build_all()
     pages += public_site_check.build_all()
     pages += help_pages.build_all()
-    pages += check_pages.build_all(redirects=check_redirects, noindex_paths=check_noindex)
+    pages += check_pages.build_all(redirects=check_redirects)
     pages += learn_seo_audit_report.build_all()
     pages += best_free_seo_audit_plugins.build_all()
     pages += learn_free_seo_audit_api.build_all()
@@ -2258,7 +2231,7 @@ def main() -> int:
     thank_you()
     buy_redirect()
     social_redirects()
-    pricing_page()
+    pages.append(pricing_page())
     # Redirect stubs are not sitemap entries, just like the retired article addresses.
     legal_redirect_stubs()
     vs_flat_redirect_stubs(pages)
@@ -2296,8 +2269,7 @@ def main() -> int:
     write_robots()
     write_llms_txt()
     write_offer()
-    write_sitemap(pages, exclude_paths=noindex_list.paths() | check_noindex
-                  | search_quality_cut.apply(pages, SITE))
+    write_sitemap(pages)
     write_static()
     stamp_competitor_claims(pages)
 
@@ -2313,7 +2285,7 @@ def main() -> int:
     paths.add("/_redirect-map.json")
     (SITE / "_redirect-map.json").write_text(json.dumps(sorted(paths), indent=2) + "\n")
 
-    build_id = stamp_build_id(excluded_copies)
+    build_id = stamp_build_id()
     print(f"build id {build_id}. Stamped into every page and data/build-id.txt")
 
     print(f"built {len(pages)} pages")

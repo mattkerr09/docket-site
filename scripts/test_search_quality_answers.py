@@ -137,10 +137,17 @@ def test_client_paths():
     assert preview and agency.select_one('figcaption a[href="#report-branding"]')
     assert agency.find(id="report-branding")
     report = PdfReader(SITE / preview["href"].lstrip("/"), strict=True)
-    assert len(report.pages) == 18
+    sample = json.loads((ROOT / "data/sample-run.json").read_text())["branded_pdf"]
+    assert preview["href"] == sample["src"]
+    assert len(report.pages) == sample["pages"]
     assert "Prepared by Your agency name" in report.pages[0].extract_text()
     assert "4 pages are blocked from indexing" in report.pages[3].extract_text()
-    assert "One AI visibility control" in report.pages[15].extract_text()
+    guide = main_text("learn/ai-search-visibility")
+    link = guide.find("a", href=lambda url: url and url.startswith(sample["src"] + "#page="))
+    assert link
+    page = int(link["href"].split("#page=")[1])
+    assert 1 <= page <= len(report.pages)
+    assert "One AI visibility control" in report.pages[page - 1].extract_text()
     assert "What was measured" in report.pages[-1].extract_text()
 
 

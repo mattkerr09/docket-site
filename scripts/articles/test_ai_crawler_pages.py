@@ -525,6 +525,10 @@ class CrawlerPageTests(unittest.TestCase):
             # The standard product CTA is shared chrome backed by its own facts.
             text = visible(self.raw[slug])
             allowed = numbers(row)
+            # The two consolidated pages compare both measured spellings.
+            peer = {'google-notebooklm': 'notebooklm', 'yandexadditionalbot': 'yandexadditional'}.get(slug)
+            if peer:
+                allowed |= numbers(self.rows[peer])
             if source := self.sources.get(row['token']):
                 allowed |= numbers(source)
                 allowed |= numbers(date.fromisoformat(source['read']).strftime('%-d %B %Y'))
@@ -549,6 +553,8 @@ class CrawlerPageTests(unittest.TestCase):
             next_step = next_step.replace('&ndash;', '-').replace('&mdash;', ', ')
             next_step = next_step.replace('\u2013', '-').replace('\u2014', ', ')
             next_step = render.nofollow_hub_links(render.brand_html(next_step))
+            if render.SITE_BRAND == 'checkengine' and not render.FOUNDING_OPEN:
+                next_step = render.offer_fragment(next_step)
             self.assertTrue(next_step in raw, f'{slug}: standard next step differs')
             self.assertIn('<h1>' + html.escape(row['token']) + '</h1>', raw)
             self.assertIn('<title>' + html.escape(crawlers._title(row['token'])) + '</title>', raw)

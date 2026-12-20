@@ -13,8 +13,7 @@ import facts
 import brand
 import render
 import lint
-import noindex_list
-from search_quality_cut import EXPLICIT_NOINDEX, MIN_BODY_WORDS, body_word_count, redirects as quality_redirects
+from search_quality_cut import redirects as quality_redirects
 from articles.test_ai_crawler_pages import numbers
 import ai_crawler_pages
 from crawler_masked_share import measure
@@ -55,7 +54,7 @@ def schema(page, kind):
                 for block in [json.loads(tag.string)] if block.get("@type") == kind)
 
 
-def check_identity(page, row, word_count):
+def check_identity(page, row):
     slug = row['slug']
     path = f'/ai-crawlers/{slug}/'
     assert page.title.get_text() and len(page.select('main h1')) == 1, slug
@@ -64,8 +63,7 @@ def check_identity(page, row, word_count):
     robots = {value.strip().lower()
               for tag in page.select('head meta[name="robots" i], head meta[name="googlebot" i]')
               for value in tag.get("content", "").split(",")}
-    expected = path in noindex_list.paths() | EXPLICIT_NOINDEX or word_count < MIN_BODY_WORDS
-    assert ("noindex" in robots) == expected, slug
+    assert robots.isdisjoint({'noindex', 'none'}), slug
     article = schema(page, 'Article')
     published = article['datePublished']
     assert published == '2026-11-11', slug
@@ -175,7 +173,7 @@ def check_page(path, row, sources, built):
     fallback = source["status"] == "no_operator_page_found"
     page = document(path)
     raw = path.read_text(encoding="utf-8")
-    check_identity(page, row, body_word_count(raw))
+    check_identity(page, row)
     article = page.select_one("main article")
     assert len(lint.visible_text(raw).split()) >= lint.MIN_WORDS, slug
     assert not article.find(string="How we counted") and article.select_one('a[href="/learn/ai-crawler-directives/"]'), slug

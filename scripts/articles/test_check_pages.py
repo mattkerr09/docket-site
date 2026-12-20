@@ -121,6 +121,7 @@ class CheckPageTests(unittest.TestCase):
         cls.temp.cleanup()
 
     def test_catalogue_and_source_are_complete_and_deterministic(self):
+        self.assertEqual(len(self.data["rows"]), 99)
         self.assertEqual(len(self.data["rows"]), len(checks.catalogue()))
         self.assertEqual({r["id"] for r in self.rows.values()}, set(checks.registry()))
         derived = checks.derive_data()
@@ -135,6 +136,10 @@ class CheckPageTests(unittest.TestCase):
             self.assertEqual(round(score, 8), score)
             self.assertEqual(score >= 0.5, recorded['owner'] is not None)
             recorded['ownership_jaccard'] = current['ownership_jaccard']
+            # The 11 November shell predates the inline offer. Only its exact
+            # current label can add numbers to the shared presentation.
+            ui = recorded["presentation"]
+            ui["numbers"] = sorted(set(ui["numbers"]) | numbers(render.OFFER["text"]))
         self.assertEqual(derived, saved)
         for row in self.rows.values():
             for name in ("condition", "pages", "reports", "fix"):
@@ -156,6 +161,11 @@ class CheckPageTests(unittest.TestCase):
                                  numbers(prose) - evidence_numbers(self.rows[slug]))
                 full_page = checks.visible(raw, include_chrome=True)
                 allowed = evidence_numbers(self.rows[slug]) | set(self.rows[slug]["presentation"]["numbers"])
+                self.assertIn(render.OFFER["text"], full_page)
+                full_page = full_page.replace(render.OFFER["text"], "")
+                if self.rows[slug]["id"] in checks.WORKED_EXAMPLES:
+                    self.assertIn("Updated 9 December 2026", full_page)
+                    full_page = full_page.replace("Updated 9 December 2026", "", 1)
                 self.assertFalse(numbers(full_page) - allowed, numbers(full_page) - allowed)
 
     def test_every_render_call_has_literal_publication_date(self):

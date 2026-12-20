@@ -59,8 +59,9 @@ const site = path.dirname(homePath);
 const api = require(saleBarPath);
 const [first, second] = api.SALES;
 const offer = api.offer(first.starts, 'checkengine');
-const list = JSON.parse(fs.readFileSync(path.join(site, '../data/bundle.json'))).standard_price * 100;
-const cart = time => api.checkout(time, 'bundle', list);
+const holidayCart = 'for $53.50 once until December 24';
+const januaryCart = 'for $71.69 once until January 31';
+const standardCart = 'for $79 once';
 const hub = 'https://kerr-affiliate-hub.kerrco.workers.dev';
 const routes = { '/': 'home-hero', '/pricing/': 'pricing-page', '/download/': 'download-steps' };
 
@@ -71,7 +72,7 @@ async function localPage(browser, viewport) {
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     const fromSite = url.origin === origin &&
-      (url.pathname.endsWith('/') || url.pathname === '/sale-bar.js' || /^\/fonts\/[^/]+\.woff2$/.test(url.pathname));
+      (url.pathname.endsWith('/') || url.pathname === '/checkout-offers.js' || /^\/fonts\/[^/]+\.woff2$/.test(url.pathname));
     if (!fromSite) return route.abort();
     const file = path.join(site, url.pathname, url.pathname.endsWith('/') ? 'index.html' : '');
     return fs.existsSync(file) ? route.fulfill({path: file}) : route.abort();
@@ -89,7 +90,7 @@ async function checkFirstScreen(page, route, src, viewport) {
   const where = `${route} at ${viewport.width}x${viewport.height}`;
   assert.equal(await price.textContent(), offer, where);
   assert.equal(await buy.getAttribute('href'), `/buy/?src=${src}`, where);
-  assert.equal(await countdown.textContent(), '20 days left. Ends at midnight Eastern.', where);
+  assert.equal(await countdown.textContent(), '13 days left. Ends at midnight Eastern.', where);
   assert.equal(await page.locator(`script[src="${hub}/snippet.js"]`).count(), 1, where);
   for (const el of [price, buy, countdown]) {
     const box = await el.boundingBox();
@@ -99,7 +100,7 @@ async function checkFirstScreen(page, route, src, viewport) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), where);
   if (route === '/pricing/' || route === '/download/') {
     assert.equal(await page.locator('[data-checkout-price="bundle"]').textContent(),
-      cart(first.starts));
+      holidayCart);
   }
   if (route === '/' && viewport.width === 375) {
     const send = await page.locator(sendSelector).boundingBox();
@@ -150,7 +151,7 @@ async function checkOtherPages(page) {
   await page.goto(origin + '/thank-you/?status=succeeded');
   assert.ok(!await page.locator('#ty-pro').isVisible());
   assert.ok(await page.locator('#ty-activate').isVisible());
-  assert.equal(await page.locator('[data-checkout-price="crisp"]').textContent(), api.offer(first.starts, 'crisp'));
+  assert.equal(await page.locator('[data-checkout-price="crisp"]').textContent(), '50% off, $14.50 until December 24');
   assert.equal(await page.locator('[data-checkout-price="outlier"]').textContent(), offer);
   await page.goto(origin + '/learn/seo-audit/');
   const inlineOffer = page.locator('main a[href^="/buy/?src="] ' + offerSelector).first();
@@ -167,15 +168,23 @@ async function checkDateChange(page, route) {
   assert.equal(await price.textContent(), offer);
   assert.equal(await row.locator('[data-checkout-time]').textContent(),
     'Less than 1 minute left. Ends at midnight Eastern.');
-  if (route !== '/') assert.equal(await bundle.textContent(), cart(first.starts));
-  await page.clock.runFor(2500);
-  if (route !== '/') assert.equal(await bundle.textContent(), cart(second.starts));
+  if (route !== '/') assert.equal(await bundle.textContent(), holidayCart);
+  await page.clock.runFor(1999);
+  assert.equal(await price.textContent(), offer);
+  await page.clock.runFor(1);
+  assert.equal(await price.textContent(), '$39 once.');
+  if (route !== '/') assert.equal(await bundle.textContent(), standardCart);
+  assert.ok(!await row.locator('[data-checkout-time]').isVisible());
+  await page.clock.fastForward(second.starts - first.ends - 1001);
+  assert.equal(await price.textContent(), '$39 once.');
+  await page.clock.runFor(1);
+  if (route !== '/') assert.equal(await bundle.textContent(), januaryCart);
   assert.equal(await price.textContent(), api.offer(second.starts, 'checkengine'));
   const afterSale = second.ends + 1000;
   await page.clock.setFixedTime(new Date(afterSale));
   await page.reload();
-  assert.equal(await price.textContent(), api.checkout(afterSale, 'checkengine'));
-  if (route !== '/') assert.equal(await bundle.textContent(), cart(afterSale));
+  assert.equal(await price.textContent(), '$39 once.');
+  if (route !== '/') assert.equal(await bundle.textContent(), standardCart);
   assert.ok(!await row.locator('[data-checkout-time]').isVisible());
 }
 
@@ -258,7 +267,7 @@ class HomePhoneTests(unittest.TestCase):
                     self.assertTrue(any(re.fullmatch(r"/buy/\?src=[a-z0-9_.-]{1,60}", attrs.get("href", ""))
                                         for attrs in tags))
                     self.assertEqual(sum(attrs.get("src") == hub_script for attrs in tags), 1)
-                    self.assertEqual(sum(attrs.get("src") == "/sale-bar.js" for attrs in tags), 1)
+                    self.assertEqual(sum(attrs.get("src") == "/checkout-offers.js" for attrs in tags), 1)
 
     def test_hero_ids_and_events_are_kept(self):
         ids = {

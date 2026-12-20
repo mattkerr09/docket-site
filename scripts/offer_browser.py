@@ -90,7 +90,7 @@ def pages(pw, site, size, ms, mode="normal"):
             if url.path == "/buy/":
                 navs.append(route.request.url)
                 return route.fulfill(status=204, body="")
-            if url.path == "/sale-bar.js":
+            if url.path == "/checkout-offers.js":
                 if mode == "blocked":
                     return route.abort()
                 if mode in ("delay", "cached"):

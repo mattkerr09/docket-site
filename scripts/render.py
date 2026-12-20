@@ -3138,12 +3138,6 @@ def render(
     landing: bool = False,
     filename: str = "index.html",
     noindex: bool = False,
-    #: Keep the full page and its canonical when excluding it from search.
-    noindex_only: bool = False,
-    #: A noindexed page that is still the one address for what it shows, so it
-    #: names itself canonical: /pricing/, which people and assistants guess.
-    #: The 404 and the redirect stubs keep neither (see not_found()).
-    self_canonical: bool = False,
     #: Local generators omit widgets. Tools with downloads share the click listener.
     browser_only: bool = False,
     social_title_matches_title: bool = False,
@@ -3317,7 +3311,7 @@ def render(
     )
 
     # Keep dates and schema based on the same body they used before the box.
-    if not noindex and not noindex_only and cat in ("learn", "how-to", "vs", "best") and slug:
+    if not noindex and cat in ("learn", "how-to", "vs", "best") and slug:
         if (cat, slug) not in ANSWER_BOX_SKIP and (cat, slug) not in LINK_ARMS:
             lead, h2, rest = body.partition("<h2")
             if h2 and 'class="buy-block' not in lead:
@@ -3342,15 +3336,13 @@ def render(
     social_title = title if social_title_matches_title else h1
     strip_no_script = ('\n<noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>'
                        if WINDOWS and '<aside class="buy-strip">' in body else "")
-    robots = '<meta name="robots" content="noindex">' if noindex or noindex_only else ""
-    if noindex_only and not noindex:
-        robots += "\n"
+    robots = '<meta name="robots" content="noindex">' if noindex else ""
     sale_bar = ""
     page_parts = Path(*path_parts, filename).with_suffix("").parts
     if SITE_BRAND == "checkengine" and not {"thankyou", "thanks", "404"}.intersection(
         part.lower() for part in page_parts
     ):
-        sale_bar = '<script src="/sale-bar.js" data-app="checkengine" defer></script>\n'
+        sale_bar = '<script src="/checkout-offers.js" data-app="checkengine" defer></script>\n'
     checkout_style = CHECKOUT_CTA_STYLE + "\n" if 'class="checkout-cta"' in body + closer else ""
     # The parser has seen every link at the foot of the page. Do not wait for
     # a deferred widget to finish before adding the visit source to downloads.
@@ -3380,7 +3372,7 @@ def render(
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
 <meta name="build-id" content="__BUILD_ID__">
-{robots}{f'<link rel="canonical" href="{url}">' if (not noindex or self_canonical) else ''}
+{robots}{f'<link rel="canonical" href="{url}">' if not noindex else ''}
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">

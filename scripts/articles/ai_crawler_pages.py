@@ -19,7 +19,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import facts as F
-import noindex_list
 from render import render, with_next_step
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1587,7 +1586,6 @@ def _page(row: dict, rows: list[dict]) -> Path:
                   crumb=f'<a href="/ai-crawlers/">AI crawlers</a> / {token}',
                   body=body + names, faq=faq,
                   published="2026-11-11", modified=modified,
-                  noindex_only=f'/ai-crawlers/{row["slug"]}/' in noindex_list.paths(),
                   closer=closer)
 
 

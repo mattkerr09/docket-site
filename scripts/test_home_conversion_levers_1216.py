@@ -8,6 +8,8 @@ import re
 import unittest
 from pathlib import Path
 
+from render import OFFER
+
 SITE = Path(__file__).resolve().parent.parent / "site"
 
 
@@ -32,7 +34,7 @@ class HomeLevers(unittest.TestCase):
         self.assertNotIn("product-hunt", self.page)
         card = re.search(r'<div class="buy-block price-card">(.*?)</div>\s*<div class="hero-cta">', self.hero, re.S)
         self.assertIsNotNone(card)
-        self.assertRegex(text(card[1]), r"50% off, \$\d+(\.\d\d)? until December 31")
+        self.assertIn(OFFER["text"], text(card[1]))
 
     def test_line_under_buy_names_the_key_email_and_the_refund_terms(self):
         line = re.search(r'<p class="buy-after">(.*?)</p>', self.hero, re.S)

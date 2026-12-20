@@ -30,7 +30,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import app_path
 import facts as F
-import noindex_list
 from render import render, with_next_step
 
 REVISION = "0bb8e8d38a7c204064544e0ee7409fba4c25b85a"
@@ -1960,10 +1959,16 @@ Is a missing twitter:card declaration treated as a serious error?|It is only a n
 
 
 def catalogue() -> list[dict]:
+    """The reference articles cover the checks registered at REVISION."""
+    registered = registry()
     with (ROOT / "data/checks.csv").open() as handle:
-        return list(csv.DictReader(handle))
+        rows = [row for row in csv.DictReader(handle) if row["id"] in registered]
+    if len(rows) != len(registered) or {row["id"] for row in rows} != registered.keys():
+        raise ValueError("Missing or duplicate catalogue entries for the pinned check registry")
+    return rows
 
 
+@lru_cache(maxsize=1)
 def registry() -> dict:
     paths = subprocess.run(["git", "-C", str(app_path.find()), "ls-tree", "-r", "--name-only",
                             REVISION, CHECKS], check=True, capture_output=True, text=True).stdout
@@ -2230,7 +2235,7 @@ def _check_description(answer: str) -> str:
     return answer if len(answer) >= _DESC_FLOOR else answer + _DESC_TAIL
 
 
-def check_page(row: dict, *, noindex_only: bool = False) -> Path:
+def check_page(row: dict) -> Path:
     return render(
         cat="checks", slug=row["slug"], title=row["question"], h1=row["question"],
         desc=_check_description(row["answer"]),
@@ -2238,7 +2243,6 @@ def check_page(row: dict, *, noindex_only: bool = False) -> Path:
         body=body(row), closer=next_step("check-" + row["slug"]),
         faq=faq(row), published="2026-11-11",
         modified="2026-12-09" if row["id"] in WORKED_EXAMPLES else None,
-        noindex_only=noindex_only or f'/checks/{row["slug"]}/' in noindex_list.paths(),
     )
 
 
@@ -2274,15 +2278,14 @@ def index_page(rows: list[dict], redirects: dict[str, str] | None = None) -> Pat
     )
 
 
-def build_all(*, redirects: dict[str, str] | None = None,
-              noindex_paths: frozenset[str] = frozenset()) -> list[Path]:
+def build_all(*, redirects: dict[str, str] | None = None) -> list[Path]:
     rows = F.check_pages()["rows"]
     redirects = redirects or {}
     pages = [index_page(rows, redirects)]
     for row in rows:
         path = f'/checks/{row["slug"]}/'
         if row["publish"] and path not in redirects:
-            pages.append(check_page(row, noindex_only=path in noindex_paths))
+            pages.append(check_page(row))
     return pages
 
 

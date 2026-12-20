@@ -5,7 +5,7 @@ import re
 
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-TAG = '<script src="/sale-bar.js" data-app="checkengine" defer></script>'
+TAG = '<script src="/checkout-offers.js" data-app="checkengine" defer></script>'
 REDIRECT = re.compile(r'<meta\b[^>]*\bhttp-equiv\s*=\s*["\']?refresh\b', re.I)
 TRAILING_ROBOTS = '<meta name="robots" content="noindex,follow">\n'
 
@@ -13,17 +13,21 @@ TRAILING_ROBOTS = '<meta name="robots" content="noindex,follow">\n'
 def test_sale_bar_tag():
     assert (SITE / "sale-bar.js").is_file(), "site/sale-bar.js is missing"
 
+    from offer_clock import browser_script, snapshot
+    assert (SITE / "checkout-offers.js").read_text() == browser_script(snapshot())
+
     for page in sorted(SITE.rglob("*.html")):
         path = page.relative_to(SITE)
         raw = page.read_text(encoding="utf-8")
+        assert "sale-bar.js" not in raw, path  # No second banner above the inline offer.
         parts = {part.lower() for part in path.with_suffix("").parts}
         if {"thankyou", "thanks", "404"}.intersection(parts):
-            assert "sale-bar.js" not in raw, path
+            assert "checkout-offers.js" not in raw, path
             continue
         if "</head>" not in raw.lower() or REDIRECT.search(raw):
             continue
         assert raw.count(TAG) == 1, f"{path}: expected one sale bar tag"
-        assert raw.count("sale-bar.js") == 1, f"{path}: extra sale bar reference"
+        assert raw.count("checkout-offers.js") == 1, f"{path}: extra sale bar reference"
         head = re.split(r"</head>", raw, maxsplit=1, flags=re.I)[0]
         if 'class="checkout-cta"' in raw:
             hub_tag = '<script src="https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js" defer></script>'

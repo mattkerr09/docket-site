@@ -90,7 +90,8 @@ def new_tab_presses(page, boundary):
 def main():
     with playwright() as pw:
         first, second = snapshot()["sales"]
-        assert first["ends"] + 1000 == second["starts"]
+        assert instant(first["ends"] + 999).isoformat() == "2026-12-25T04:59:59.999000+00:00"
+        assert instant(second["starts"]).isoformat() == "2027-01-01T05:00:00+00:00"
         # Test both sides of every transition against the scheduled sale,
         # independently of the state the browser and build agree on.
         edges = (
@@ -98,6 +99,8 @@ def main():
             (first["starts"], first, False),
             (first["ends"], first, False),
             (first["ends"] + 999, first, True),
+            (first["ends"] + 1000, None, False),
+            (second["starts"] - 1, None, True),
             (second["starts"], second, False),
             (second["ends"] + 999, second, True),
             (second["ends"] + 1000, None, False),

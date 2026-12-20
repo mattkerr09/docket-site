@@ -1,18 +1,16 @@
-"""Check the December search exclusions against the built site."""
+"""Every retained article from the December exclusions must be discoverable."""
 
 import hashlib
+import json
 import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from tempfile import TemporaryDirectory
-from unittest.mock import patch
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
-from search_quality_cut import MIN_BODY_WORDS, body_word_count, redirects as quality_redirects
+from search_quality_cut import redirects as quality_redirects
 
-import noindex_list
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 BASE = "https://checkengineseo.com"
@@ -56,7 +54,10 @@ class Page(HTMLParser):
 
 
 def test_built_site():
-    listed = noindex_list.paths()
+    data = SITE.parent / "data"
+    original = json.loads((data / "noindex-2026-12.json").read_text())["paths"]
+    listed = set(original)
+    assert len(listed) == len(original)
     merges = check_merges.load()
     assert len(listed) == 140, len(listed)
     digest = hashlib.sha256("\n".join(sorted(listed)).encode("utf-8")).hexdigest()
@@ -67,18 +68,20 @@ def test_built_site():
     redirects = {row["check_path"]: row["guide_path"] + "#check"
                  for row in merges if row["outcome"] == "redirect"}
     redirects.update(quality_redirects())
-    excluded = listed | {row["check_path"] for row in merges if row["outcome"] != "left"}
+    december_cut = json.loads((data / "search-quality-cut-2026-12-09.json").read_text())["noindex"]
+    restored = (listed | set(december_cut)) - redirects.keys()
+    assert len(restored) == 137
     sitemap = ElementTree.parse(SITE / "sitemap.xml")
     urls = [entry.findtext("{*}loc") for entry in sitemap.findall("{*}url")]
-    assert len(urls) == len(set(urls)) == 310, len(urls)
-    assert excluded.isdisjoint(urlsplit(url).path for url in urls)
+    assert len(urls) == len(set(urls))
+    assert redirects.keys().isdisjoint(urlsplit(url).path for url in urls)
     urls = set(urls)
 
-    for path in sorted(excluded - redirects.keys()):
+    for path in sorted(restored):
+        assert BASE + path in urls, path
         raw = (SITE / path.lstrip("/") / "index.html").read_text(encoding="utf-8")
         page = Page(raw)
-        robots = "noindex,follow" if body_word_count(raw) < MIN_BODY_WORDS else "noindex"
-        assert page.robots == [(True, robots)], (path, page.robots)
+        assert not page.robots, path
         assert page.canonicals == [BASE + path], (path, page.canonicals)
         assert re.search(r"<title>[^<]+</title>", raw.split("</head>", 1)[0]), path
         assert page.json_ld, path
@@ -95,8 +98,7 @@ def test_built_site():
             built.add(path)
             if path not in redirects:
                 page = Page(file.read_text(encoding="utf-8"))
-                indexed = not any(re.search(r"\bnoindex\b", value, re.I) for _, value in page.robots)
-                assert (BASE + path in urls) == indexed, path
+                assert not page.robots and BASE + path in urls, path
         assert len(built) == count, (group, len(built))
         destinations = {redirects.get(path, path) for path in built} - {f"/{group}/"}
         assert destinations <= hub.links, (group, destinations - hub.links)
@@ -108,32 +110,9 @@ def test_built_site():
             prefix = re.escape(pattern.removesuffix("$")).replace(r"\*", ".*")
             if pattern.endswith("$"):
                 prefix += "$"
-            assert not any(re.match(prefix, path) for path in excluded), line
-
-
-def test_empty_list():
-    import ai_crawler_pages as crawlers
-    import check_pages as checks
-    import facts as F
-    import render
-
-    listed = noindex_list.paths()
-    crawler_rows = F.ai_crawler_pages()["rows"]
-    for group, rows, generator in (
-        ("ai-crawlers", crawler_rows, lambda row: crawlers._page(row, crawler_rows)),
-        ("checks", F.check_pages()["rows"], checks.check_page),
-    ):
-        row = next(row for row in rows if f'/{group}/{row["slug"]}/' in listed)
-        with TemporaryDirectory() as scratch, patch.object(render, "SITE", Path(scratch)):
-            marked = generator(row).read_text(encoding="utf-8")
-            with patch.object(noindex_list, "paths", return_value=frozenset()):
-                restored = generator(row).read_text(encoding="utf-8")
-        assert Page(marked).robots == [(True, "noindex")], group
-        assert Page(restored).robots == [], group
-        assert restored == marked.replace('<meta name="robots" content="noindex">\n', "", 1), group
+            assert not any(re.match(prefix, path) for path in restored), line
 
 
 if __name__ == "__main__":
     test_built_site()
-    test_empty_list()
-    print("NOINDEX 2026-12 ok: exclusion list, sitemap, both hubs and rollback verified")
+    print("December articles, sitemap, redirects and both hubs verified")

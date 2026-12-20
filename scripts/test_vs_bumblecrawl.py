@@ -72,7 +72,7 @@ def main():
     assert [tuple(a.get(key) for key in ("href", "data-ev", "data-ev-button", "class", "data-ev-price"))
             for a in anchors] == expected
     assert all("nofollow" in a.get("rel", "").split() for a in anchors)
-    assert '/sale-bar.js" data-app="checkengine" defer' in raw
+    assert '/checkout-offers.js" data-app="checkengine" defer' in raw
 
     urls = [entry.text for entry in ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc")]
     assert urls.count(BASE + ROUTE) == 1

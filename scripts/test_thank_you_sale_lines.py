@@ -46,7 +46,7 @@ def check_master():
     assert render.OFFER["sales"] == expected, "SALES differs from the master"
 
 
-def check_table():
+def test_offer_calendar():
     check_master()
     holiday, january = render.OFFER["sales"]
     first = datetime.fromtimestamp(holiday["starts"] / 1000, timezone.utc)
@@ -55,19 +55,31 @@ def check_table():
     end = datetime.fromtimestamp(january["ends"] / 1000, timezone.utc)
     second, ms = timedelta(seconds=1), timedelta(milliseconds=1)
     after = end + second
-    assert last + second == start
+    assert last + second == datetime(2026, 12, 25, 5, tzinfo=timezone.utc)
+    assert start == datetime(2027, 1, 1, 5, tzinfo=timezone.utc)
+    assert after == datetime(2027, 2, 1, 5, tzinfo=timezone.utc)
+    assert (holiday["code"], holiday["endsShort"]) == ("HOLIDAY", "December 24")
+    assert (january["code"], january["endsShort"]) == ("NEWYEAR", "January 31")
     labels = {sale["code"]: row for sale, row in zip(render.OFFER["sales"], render.OFFER["variants"][1:])}
     # Check the two sister prices independently of the renderer, including
     # the next whole hour, the old Pacific cutoff and a date months later.
     december_prices = ("50% off, $14.50", "50% off, $19.50")
     january_prices = ("33% off, $19.43", "33% off, $26.13")
+    checkout = {
+        "HOLIDAY": ("50% off, $19.50 until December 24", 1950, "2026-12-24", "for $53.50 once until December 24"),
+        None: ("$39 once.", 3900, None, "for $79 once"),
+        "NEWYEAR": ("33% off, $26.13 until January 31", 2613, "2027-01-31", "for $71.69 once until January 31"),
+    }
     cases = (
         (first - second, None, LIST_PRICES),
         (first, holiday, december_prices),
         (first.replace(minute=0, second=0) + timedelta(hours=1), holiday, december_prices),
         (last, holiday, december_prices),
         (last + ms, holiday, december_prices),
-        (start - ms, holiday, december_prices),
+        (last + second - ms, holiday, december_prices),
+        (last + second, None, LIST_PRICES),
+        (datetime(2026, 12, 31, 12, tzinfo=timezone.utc), None, LIST_PRICES),
+        (start - ms, None, LIST_PRICES),
         (start, january, january_prices),
         (end, january, january_prices),
         (end + ms, january, january_prices),
@@ -79,6 +91,8 @@ def check_table():
     )
     for moment, sale, prices in cases:
         actual = render.snapshot(moment)
+        expected = checkout[sale and sale["code"]]
+        assert (actual["text"], actual["cents"], actual["valid"], actual["labels"]["bundle"]) == expected, moment
         if sale:
             assert actual["sale"]["code"] == sale["code"], moment
             assert actual["labels"] == labels[sale["code"]], moment
@@ -99,7 +113,7 @@ def main():
     if not node:
         raise SystemExit("Node.js is required to run the thank-you sale script test.")
 
-    check_table()
+    test_offer_calendar()
     with tempfile.TemporaryDirectory(prefix="test-thank-you-sale-lines-") as temporary:
         destination = Path(temporary)
         scratch_copy(destination)
@@ -132,7 +146,7 @@ def main():
     assert block and base_block, "Missing sister offers"
     # The checkout update moved the thank-you prices onto the shared sale script on purpose:
     # render.py stopped skipping thank-you, the inline SALES table went, and each price is a data-checkout-price
-    # span that /sale-bar.js fills in. What a visitor reads with JavaScript off must still match the base page.
+    # span that /checkout-offers.js fills in. What a visitor reads with JavaScript off must still match the base page.
     expected = visible(base_block[1])
     copy = visible(block[1])
     for app, old in zip(("crisp", "outlier"), LIST_PRICES):
@@ -142,7 +156,7 @@ def main():
         copy = copy.replace(price, "")
     assert visible(block[1]) == expected, "The no-JavaScript offers changed"
     assert not BANNED.search(copy), "Banned copy or markup in the static offers"
-    assert re.search(r'<script src="/sale-bar\.js" data-app="checkengine" defer>', page), \
+    assert re.search(r'<script src="/checkout-offers\.js" data-app="checkengine" defer>', page), \
         "The thank-you page loads the shared sale script (11 Dec decision)"
     lines = OFFER_LINE.findall(block[1])
     assert len(lines) == len(OFFER_LINE.findall(base_block[1])) == 2, "Expected two sister offers"
