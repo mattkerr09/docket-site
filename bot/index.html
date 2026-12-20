@@ -16,7 +16,7 @@
 <meta name="description" content="What Check Engine's audit crawler does on your site, how fast it goes, and the robots.txt rule that asks it to stay out.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="561340e84265">
+<meta name="build-id" content="a985837ae0e5">
 <link rel="canonical" href="https://checkengineseo.com/bot/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -677,7 +677,7 @@ plausible.init()
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
-<script src="/sale-bar.js" data-app="checkengine" defer></script>
+<script src="/checkout-offers.js" data-app="checkengine" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
