@@ -1825,9 +1825,9 @@
   "hash": "965bfa120db7485f"
  },
  "learn/audit-tool-accuracy/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "d53dca7ed0a421fe"
+  "changed_in_build": true,
+  "date": "2026-12-20",
+  "hash": "2dfaa9363653e540"
  },
  "learn/brand-consistency/index.html": {
   "changed_in_build": false,
@@ -1975,9 +1975,9 @@
   "hash": "b203ac52fdb4f142"
  },
  "learn/what-docket-got-wrong/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "0485781a4fe8987b"
+  "changed_in_build": true,
+  "date": "2026-12-20",
+  "hash": "1d969481997c252e"
  },
  "learn/what-is-a-404-error/index.html": {
   "changed_in_build": false,
