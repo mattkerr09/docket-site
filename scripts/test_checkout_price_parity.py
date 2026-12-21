@@ -74,7 +74,7 @@ class CheckoutPriceParity(unittest.TestCase):
         for tag in ('id="buy-go"', '<noscript><p>JavaScript is off.'):
             link = raw.split(tag, 1)[1].split("</a>", 1)[0]
             self.assertIn(snapshot()["text"].rstrip("."), link)
-            self.assertIn("Confirm", link)
+            self.assertIn("Continue to checkout", link)
 
 
 if __name__ == "__main__":

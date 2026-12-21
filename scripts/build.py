@@ -1561,9 +1561,9 @@ def buy_redirect() -> Path:
     """
     from render import OFFER
     body = f"""
-<p class="lede" id="buy-lede">Check the amount before you continue to secure checkout.</p>
-<p><a id="buy-go" href="{BUY_ENDPOINT}?src=site-buy">Confirm {OFFER["text"].rstrip(".")} and continue to checkout</a></p>
-<noscript><p>JavaScript is off. <a href="{BUY_ENDPOINT}?src=site-buy">Confirm {OFFER["text"].rstrip(".")} and continue to checkout</a></p></noscript>
+<p class="lede" id="buy-lede">Opening secure checkout. If it does not open, use the link below.</p>
+<p><a id="buy-go" href="{BUY_ENDPOINT}?src=site-buy">Continue to checkout: {OFFER["text"].rstrip(".")}</a></p>
+<noscript><p>JavaScript is off. <a href="{BUY_ENDPOINT}?src=site-buy">Continue to checkout: {OFFER["text"].rstrip(".")}</a></p></noscript>
 <script id="buy-forward">
 (function () {{
   var query = new URLSearchParams(location.search);
@@ -1592,17 +1592,8 @@ def buy_redirect() -> Path:
   var to = {json.dumps(BUY_ENDPOINT)} + '?' + params.toString();
   var a = document.getElementById('buy-go');
   if (a) a.href = to;
-  // The fragment is local to this handoff. Never send the displayed amount
-  // as an instruction to the payment provider.
-  var quoted = /^#quote=([0-9]+)$/.exec(location.hash || '');
-  if (quoted) {{
-    if (window.refreshCheckout) window.refreshCheckout();
-    if (Number(quoted[1]) !== window.checkoutCents) {{
-      document.getElementById('buy-lede').textContent =
-        'The price changed. Confirm the new amount to continue.';
-      return;
-    }}
-  }}
+  // Go straight through. Checkout charges the price that is current when it
+  // opens, so no displayed amount is sent and none can stop the visitor.
   location.replace(to);
 }})();
 </script>

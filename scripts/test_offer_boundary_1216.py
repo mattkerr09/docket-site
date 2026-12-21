@@ -29,6 +29,7 @@ def press_across(page, boundary, navs):
     page.mouse.move(1, 1)
     page.mouse.move(**point)
     page.mouse.up()
+    # The browser itself treats this as dragging the link and sends no click.
     assert not navs and page.evaluate("delivered") == 0
     touch("Start")
     # Advance one millisecond and let the real browser timer fire.
@@ -37,18 +38,14 @@ def press_across(page, boundary, navs):
     page.wait_for_function("text => document.querySelector('[data-checkout-price]').textContent === text",
                            arg=expected["text"])
     assert buy.bounding_box() == box, (page.url, box, buy.bounding_box())
+    # The offer ended while the finger was down. The same press opens checkout.
     touch("End")
-    note = page.locator("#offer-change")
-    page.wait_for_function("document.getElementById('offer-change').textContent.length > 0")
-    assert expected["text"] in note.text_content()
-    assert expected["text"] in buy.inner_text()
-    assert buy.bounding_box() == box
-    assert not navs and page.evaluate("delivered") == 0
-    check(page, expected)
-    buy.tap()
     page.wait_for_timeout(250)
-    assert len(navs) == 1 and "/buy/?src=home-hero" in navs[0], navs
+    assert len(navs) == 1 and "/buy/?src=home-hero" in navs[0] and "quote" not in navs[0], navs
     assert page.evaluate("delivered") == 1
+    assert page.locator("#offer-change, [data-confirm]").count() == 0
+    assert buy.bounding_box() == box
+    check(page, expected)
 
 
 def new_tab_presses(page, boundary):
@@ -56,7 +53,7 @@ def new_tab_presses(page, boundary):
     buy.evaluate("a => a.scrollIntoView({block:'center',behavior:'instant'})")
     expected = snapshot(instant(boundary))["text"]
     for kind, modifier in (("auxclick", None), ("click", "ctrlKey"), ("click", "metaKey")):
-        # Observe delivery after the window guard and prevent actual tab creation.
+        # Observe delivery and prevent actual tab creation.
         # Include modified activations with no click count.
         result = buy.evaluate("""(link, [kind, modifier, boundary]) => {
           const options = {bubbles:true, cancelable:true, button:modifier ? 0 : 1};
@@ -66,25 +63,20 @@ def new_tab_presses(page, boundary):
           document.addEventListener(kind, intercept, true);
           const press = () => link.dispatchEvent(new PointerEvent('pointerdown', options));
           const activate = () => link.dispatchEvent(new MouseEvent(kind, options));
-          const note = () => document.getElementById('offer-change').textContent;
+          const price = () => document.querySelector('[data-checkout-price="checkengine"]').textContent;
           Date.now = () => boundary - 1;
           window.refreshCheckout();
           press();
           link.dispatchEvent(new PointerEvent('pointercancel', options));
-          const cancelled = [activate(), delivered, note()];
+          const cancelled = [activate(), delivered];
           press();
           Date.now = () => boundary;
           if (modifier) window.refreshCheckout();
-          const changed = [activate(), delivered, note()];
-          press();
-          activate();
+          const changed = [activate(), delivered, price()];
           document.removeEventListener(kind, intercept, true);
-          return [cancelled, changed, [delivered, note()]];
+          return [cancelled, changed];
         }""", [kind, modifier, boundary])
-        cancelled, changed, confirmed = result
-        assert cancelled == [False, 0, ""], (kind, modifier, result)
-        assert changed[:2] == [False, 0] and changed[2].count(expected) == 1, (kind, modifier, result)
-        assert confirmed == [1, ""], (kind, modifier, result)
+        assert result == [[False, 1], [False, 2, expected]], (kind, modifier, result)
 
 
 def main():

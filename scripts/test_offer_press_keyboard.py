@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A cancelled scroll must not block a fresh keyboard activation of Buy."""
+"""No earlier gesture may block Buy: every activation is delivered, at the current price."""
 from offer_browser import BUY, SITE, WIDTHS, instant, pages, playwright, snapshot
 
 
@@ -19,7 +19,7 @@ def keyboard_presses(page):
           function intercept(e) {
             delivered++;
             prevented = e.defaultPrevented;
-            e.preventDefault();  // Keep the test on this page after observing the guard.
+            e.preventDefault();  // Keep the test on this page after observing delivery.
           }
           document.addEventListener('click', intercept, true);
           if (key) {
@@ -32,14 +32,12 @@ def keyboard_presses(page):
           window.refreshCheckout = refresh;
           return [prevented ?? click.defaultPrevented, delivered, refreshed];
         }""", [key, modifier])
-    assert results[None, "ctrlKey"] == [True, 0, 0], results
-    for (key, modifier), result in results.items():
-        if key:
-            assert result == [False, 1, 1], results
+    for result in results.values():
+        assert result == [False, 1, 1], results
 
 
 def held_middle_press(page, boundary):
-    # Space can scroll without generating a click. Keep the held button's price.
+    # The sale ends while the button is held. The press still opens checkout.
     result = page.locator(BUY).first.evaluate("""(link, boundary) => {
       let delivered = 0;
       function intercept(e) { delivered++; e.preventDefault(); }
@@ -52,9 +50,10 @@ def held_middle_press(page, boundary):
       window.refreshCheckout();
       link.dispatchEvent(new MouseEvent('auxclick', options));
       document.removeEventListener('auxclick', intercept, true);
-      return [delivered, document.getElementById('offer-change').textContent];
+      return [delivered, document.querySelector('[data-checkout-price="checkengine"]').textContent,
+              document.querySelectorAll('#offer-change, [data-confirm]').length];
     }""", boundary)
-    assert result[0] == 0 and snapshot(instant(boundary))["text"] in result[1], result
+    assert result == [1, snapshot(instant(boundary))["text"], 0], result
 
 
 def main():

@@ -81,10 +81,6 @@ function mountCheckoutOffers(win, offers) {
     // the parser adds rows, including a split text node in a partial response.
     var nodes = doc.querySelectorAll("[data-checkout-price], [data-offer-copy]");
     var clocks = doc.querySelectorAll("[data-checkout-time]");
-    win.checkoutCents = info.cents;
-    // Some early pages have no price elements at all.
-    if (!win.checkoutQuote) { win.checkoutQuote = {}; }
-    win.checkoutQuote.textContent = info.text;
     nodes.forEach(function (el) {
       var key = el.getAttribute("data-checkout-price");
       if (key) {
@@ -106,9 +102,6 @@ function mountCheckoutOffers(win, offers) {
       link.dataset.evPrice = String(info.cents / 100);
     });
     if (compact === next) { return; }
-    win.checkoutRevision = (win.checkoutRevision || 0) + 1;
-
-    doc.querySelectorAll("[data-confirm], #offer-change").forEach(function (el) { write(el, ""); });
     // Cached pages need the same change in the FAQ, social cards and paid Offer.
     function replace(text) {
       labels.forEach(function (label) {

@@ -239,15 +239,15 @@ def page(raw, path, q, targets, stats):
         assert q["integrity"] in raw and raw.count(q["inline"]) == 1, path
         stats["adapter"] += 1
     if 'data-ev-price="' in raw:
-        assert '.offer-slot::before' in raw and "grid-area:1/1" in raw and 'id="offer-change"' in raw
+        assert '.offer-slot::before' in raw and "grid-area:1/1" in raw
         assert 'integrity="sha384-' in raw and raw.count(q["src"]) == 1
     assert "kc-sale-space" not in raw and 'src="/sale-bar.js"' not in raw
     for hidden, text in re.findall(r'<small data-checkout-time(.*?)>(.*?)</small>', raw):
         assert (hidden, text) == (("", "Ends at midnight Eastern.") if q["code"] else (" hidden", ""))
         assert "small[hidden]{display:block!important;visibility:hidden}" in raw
         stats["clock"] += 1
-    stats["confirm"] += raw.count('<span data-confirm></span>')
-    assert raw.count('<span data-confirm') == raw.count('<span data-confirm></span>')
+    # Buy goes straight through, so no page carries a place for a second question.
+    assert "data-confirm" not in raw and "offer-change" not in raw, path
     check_copy(plain(NODE.sub("", raw)), q, path)
     for text in re.findall(r'<meta [^>]*content="([^"]*)"', raw):
         check_copy(text, q, path)
@@ -296,7 +296,7 @@ def verify(site, targets, q, icon, baseline):
     assert stats["buy"] == stats["checkengine"]
     assert stats["adapter"] == stats["SoftwareApplication"] - 1  # 404
     assert stats["lang en"] == stats["pages"] - 1  # verification file
-    for key, n in dict(buy=594, dl=1921, adapter=451, confirm=18, checkengine=594, clock=5, bundle=2,
+    for key, n in dict(buy=594, dl=1921, adapter=451, checkengine=594, clock=5, bundle=2,
                        crisp=1, outlier=1, Pro=442, Free=6, SoftwareApplication=452, FAQPage=430).items():
         assert retained[key] == n, (key, retained)
     assert stats["Answer"] and stats["checks"] and stats["links"] and stats["lang en"] >= 514

@@ -393,9 +393,6 @@ CHECKOUT_CTA_STYLE = """<style>
 .checkout-price small{display:block;line-height:1.3;min-height:2.6em;margin-top:.15rem;color:var(--text-mid)}
 .checkout-price small[hidden]{display:block!important;visibility:hidden}
 .checkout-cta .buy-btn{min-height:44px;align-content:center;position:relative}
-.checkout-cta .buy-btn [data-confirm]:not(:empty){position:absolute;inset:0;display:grid;align-items:center;
-  text-align:center;background:var(--brand);color:var(--on-accent);border-radius:inherit;
-  line-height:1.15;font-size:.8rem;white-space:normal;padding:.1rem;pointer-events:none}
 </style>"""
 
 def checkout_cta(src: str, *, label: str = "Buy Docket", big: bool = True, details: bool = True) -> str:
@@ -413,7 +410,7 @@ def checkout_cta(src: str, *, label: str = "Buy Docket", big: bool = True, detai
                  f'<span data-offer-once{hidden}>.</span></strong>')
     return (f'<div class="checkout-cta"><div class="checkout-price">{price}{time}</div>'
             f'<a rel="nofollow" class="btn{size} buy-btn" href="{checkout_url(src)}" data-ev="Buy" '
-            f'data-ev-price="{PRICE_TODAY}" data-ev-button="{src}">{label}<span data-confirm></span></a></div>')
+            f'data-ev-price="{PRICE_TODAY}" data-ev-button="{src}">{label}</a></div>')
 
 
 def buy_block(src: str, *, sample: bool = True, big: bool = True,
@@ -3061,11 +3058,9 @@ td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
-#offer-change:not(:empty){position:fixed;bottom:1rem;left:1rem;right:1rem;max-width:36rem;
-  padding:.7rem;background:var(--surface);color:var(--text);z-index:40;pointer-events:none}
 </style>
 """.replace("__APP__", _reserve("checkengine")).replace("__BUNDLE__", _reserve("bundle"))
-OFFER_GUARD = ('<div id="offer-change" role="status" aria-live="polite"></div>\n<script>\n'
+OFFER_GUARD = ('<script>\n'
                + checkout_runtime(OFFER)
                + '</script>\n')
 

@@ -2276,14 +2276,20 @@ def guide_link(path, related):
 
 def check_page(row: dict, related=None) -> Path:
     guide = guide_link(f'/checks/{row["slug"]}/', related)
+    # One literal per revision, so verify_datelines.py can read each date here.
+    if row["id"] in {"index.canonical_conflict", "index.noindex"}:
+        modified = "2026-12-20"
+    elif row["id"] in WORKED_EXAMPLES:
+        modified = "2026-12-09"
+    else:
+        modified = None
     return render(
         cat="checks", slug=row["slug"], title=row["question"], h1=row["question"],
         desc=_check_description(row["answer"]),
         crumb='<a href="/">Check Engine</a> / <a href="/checks/">Checks</a> / Reference',
         body=body(row) + (f"<p>{guide}</p>" if guide else ""), closer=next_step("check-" + row["slug"]),
         faq=faq(row), published="2026-11-11",
-        modified=("2026-12-20" if row["id"] in {"index.canonical_conflict", "index.noindex"}
-                  else "2026-12-09" if row["id"] in WORKED_EXAMPLES else None),
+        modified=modified,
     )
 
 

@@ -16,7 +16,9 @@ assert.equal(edges.length,3);
 
 function page(html, key, ms, streaming = false) {
   const tag = html.match(/<script src="\/(sale-bar|checkout-offers)\.js(?:\?v=[a-f0-9]{16})?" [^>]*>/)[0];
-  const guard = html.match(/id="offer-change"[^>]*><\/div>\s*<script>([\s\S]*?)<\/script>/)?.[1];
+  // Older pages put a note element before the inline script. Current pages do not.
+  const guard = html.match(/id="offer-change"[^>]*><\/div>\s*<script>([\s\S]*?)<\/script>/)?.[1] ||
+    Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), m => m[1]).find(s => s.includes("window.checkoutGuard"));
   const listeners = {}, timers = new Map(), banners = [], deliveries = [], navs = [];
   function element(textContent = "") {
     return {textContent, style:{}, dataset:{}, addEventListener(){}, setAttribute(){}, appendChild(){}};
@@ -43,7 +45,8 @@ function page(html, key, ms, streaming = false) {
     setAttribute(name, value) { if (name === "href") link.href = value; },
     dataset:{ev:key === "download" ? "Download" : "Buy", evPrice:action[0].match(/data-ev-price="([^"]+)"/)?.[1]},
     pathname:new URL(href,"https://example.test").pathname, href,
-    closest: () => link, contains: el => el === link,
+    closest: s => s.includes("data-ev=") && !s.includes(`data-ev="${link.dataset.ev}"`) ? null : link,
+    contains: el => el === link,
     querySelector: s => s === "[data-confirm]" ? (key === "checkengine" ? confirm : null) : price
   };
   const metadata = Array.from(html.matchAll(/<meta [^>]+content="([^"]*)"/g), m => ({content:m[1]}));
@@ -169,6 +172,8 @@ function check(p, q) {
     if (el.app === "bundle") assert.equal(Number(el.dataset.listCents),q.standard);
   }
   if (p.link.dataset.evPrice) assert.equal(Math.round(Number(p.link.dataset.evPrice)*100),q.cents);
+  // A page from this build has no place to ask a second question.
+  assert.equal(p.note.textContent + p.confirm.textContent,"");
   assert.equal(p.clock.hidden,!q.code);
   assert.equal(p.clock.textContent.includes("Ends at midnight Eastern."),!!q.code);
   function inspect(o) {
@@ -221,31 +226,26 @@ for (const [i,edge] of edges.entries()) {
   p.fire("pointerdown",{pointerId:1});
   p.advance(edge);
   p.fire("click",{pointerId:1});
-  p.delivered(0);
+  p.delivered(1);
   check(p,expected[i+1]);
-  assert(p.note.textContent.includes(p.price.textContent));
 }
 
-// The clock may be corrected while a press is pending. Once the price
-// has changed, returning to the first amount still requires a fresh press.
+// The clock may be corrected while a press is pending. The press still counts.
 {
   const p = page(read("index.html"),"checkengine",edges[0]-1);
   p.fire("pointerdown");
   p.advance(edges[0],"timer");
   p.advance(edges[0]-1,"pageshow");
   p.fire("click");
-  p.delivered(0);
-  assert(p.note.textContent.includes(p.price.textContent));
-  p.fire("pointerdown"); p.fire("click"); p.delivered(1);
+  p.delivered(1);
+  check(p,expected[0]);
 }
 // A keyboard activation may arrive without a reliable click count.
 {
   const p = page(read("pricing/index.html"),"checkengine",edges[0]-1);
   p.fire("keydown",{key:"Enter"}); p.advance(edges[0],"timer"); p.fire("click");
-  p.delivered(0);
-  assert(p.note.textContent.includes(p.price.textContent));
-  p.fire("keyup",{key:"Enter"}); p.fire("keydown",{key:"Enter"}); p.fire("click");
   p.delivered(1);
+  check(p,expected[1]);
 }
 let runs = 0;
 for (const [file, key] of [["index.html","checkengine"], ["pricing/index.html","bundle"],
@@ -265,21 +265,9 @@ for (const [file, key] of [["index.html","checkengine"], ["pricing/index.html","
         p.fire("pointerup",{pointerId:1});
       }
       click();
-      p.delivered(0);
-      assert(p.note.textContent.includes(p.price.textContent));
-      if (held === "Enter") {
-        p.fire("keydown",{key:"Enter",repeat:true});
-        click();
-        p.delivered(0);
-        assert(p.note.textContent.includes(p.price.textContent));
-        p.fire("keydown",{key:"Enter",repeat:true});
-        p.fire("click"); // synthetic click with a nonzero detail
-        p.delivered(0);
-        assert(p.note.textContent.includes(p.price.textContent));
-        p.fire("keyup",{key:"Enter"});
-      }
-      down(); click(); p.delivered(1);
-      if (key === "checkengine") assert.equal(p.link.hash, "quote=" + after.cents);
+      p.delivered(1);
+      check(p,after);
+      assert.equal(p.link.hash,undefined);
     }
     for (const [at,q] of [[edge-1001,before],[edge-1000,before],[edge-1,before],[edge,after],[edge+1,after],
                           [edge+999,after],[edge+1000,after],[edge+1001,after]]) {
@@ -295,42 +283,22 @@ for (const [file, key] of [["index.html","checkengine"], ["pricing/index.html","
         assert.equal(typeof p.win.refreshCheckout,"function");
       }
     }
-    for (const [html,script] of [[old,bridge],[previous,adapter]]) {
-      const p = page(html,key,edge-1);
-      p.fire("pointerdown"); p.advance(edge); p.load(script); p.fire("click");
-      check(p,after);
-      if (p.note.textContent) {
-        p.delivered(0);
-        assert(p.note.textContent.includes(p.price.textContent));
-        p.fire("pointerdown"); p.fire("click");
-      } else {
-        // This cached document can already show the amount after the edge.
-        const original = page(html,key,edge-1);
-        assert.equal(original.price.textContent,p.price.textContent);
-      }
-      p.delivered(1);
-    }
-    for (const mode of ["normal","blocked","delayed","cached","missing","legacy","previous"]) {
-      const oldPage = mode === "legacy" || mode === "previous";
-      const p = page(mode === "legacy" ? old : mode === "previous" ? previous : fresh,key,edge-1);
-      if (mode === "normal" || oldPage) assert(p.load(mode === "legacy" ? bridge : adapter));
+    // Documents cached before this build keep their own inline copy of the
+    // press code. Only their prices can be corrected, which the loop above checks.
+    for (const mode of ["normal","blocked","delayed","cached","missing"]) {
+      const p = page(fresh,key,edge-1);
+      if (mode === "normal") assert(p.load(adapter));
       if (mode === "cached") assert.equal(p.load(oldAdapter),false);
       if (mode === "missing") delete p.win.refreshCheckout;
       check(p,before);
-      p.fire("pointerdown"); p.fire("pointercancel"); p.fire("click");
-      p.delivered(0);
       p.fire("pointerdown");
       p.advance(edge, mode === "missing" || mode === "blocked" ? null : mode === "cached" ? "visibilitychange" : "timer");
       p.fire("click");
-      p.delivered(0);
+      p.delivered(1);
       check(p,after);
-      assert(p.note.textContent.includes(p.price.textContent));
-      if (key === "checkengine") assert(p.confirm.textContent.includes(p.price.textContent));
       if (mode === "delayed") assert(p.load(adapter));
       p.fire("pointerdown"); p.fire("click");
-      p.delivered(1);
-      assert.equal(p.note.textContent,"");
-      assert.equal(p.confirm.textContent,"");
+      p.delivered(2);
       p.advance(edge-1,"pageshow");
       check(p,before);
       runs++;
@@ -340,18 +308,17 @@ for (const [file, key] of [["index.html","checkengine"], ["pricing/index.html","
       const click = options.button ? "auxclick" : "click";
       const start = () => options.button ? p.fire("pointerdown",options) : p.fire("keydown",{key:"Enter"});
       p.fire("pointerdown"); p.fire("pointercancel");
-      start(); p.fire(click,options); p.delivered(1); // unchanged quote
+      start(); p.fire(click,options); p.delivered(1); // unchanged price
       start();
       p.advance(edge,"visibilitychange");
       p.fire(click,options);
-      p.delivered(1);
-      assert(p.note.textContent.includes(p.price.textContent));
-      start(); p.fire(click,options); p.delivered(2);
+      p.delivered(2);
+      check(p,after);
       runs++;
     }
   }
 }
-assert.equal(runs,198);
+assert.equal(runs,162);
 
 // Space can scroll a focused anchor without creating a click. A subsequent
 // Enter must use the price currently on screen, even after the timer ran.
