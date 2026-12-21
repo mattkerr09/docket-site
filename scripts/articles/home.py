@@ -454,6 +454,27 @@ def body() -> str:
 }}
 /* The first sentence is longer than the old label, so on a phone it wraps instead of running off the screen. */
 @media(max-width:480px){{.hero-main .eyebrow{{display:flex;white-space:normal;line-height:1.4;font-size:.68rem}}}}
+/* On a small phone (375 by 667) the Buy button was cut by the bottom edge. */
+@media(max-width:480px){{.hero-main .hero-h1{{margin-bottom:.75rem}}.hero-main .hero-sub{{margin-bottom:.5rem}}.hero-main .hero-jobs{{margin-bottom:.75rem}}}}
+/* Buy belongs on the first screen of a laptop. At 1366 by 768 the button started at 763px, under the bottom edge, and a
+   browser's own bars take another 100px. Every wide screen loses the empty space above it; a short one also gets a
+   smaller headline and copy. */
+@media(min-width:941px){{
+  .hero-sec{{padding-top:2.2rem}}
+  .hero-main .eyebrow{{letter-spacing:.01em;padding:.4rem .8rem;margin-bottom:1.1rem}}
+  .hero-main .hero-h1{{margin-bottom:1rem}}
+  .hero-main .hero-sub{{font-size:var(--t-lg);line-height:1.5;max-width:none;margin-bottom:.5rem}}
+  .hero-main .hero-jobs{{margin-top:1rem}}
+}}
+@media(min-width:941px) and (max-height:860px){{
+  .hero-sec{{padding-top:1.4rem}}
+  .hero-main .eyebrow{{margin-bottom:.8rem}}
+  .hero-main .hero-h1{{font-size:2.6rem;max-width:none;margin-bottom:.7rem}}
+  .hero-main .hero-sub{{font-size:var(--t-md);margin-bottom:.25rem}}
+  .hero-main .hero-jobs{{margin:.7rem 0 .8rem}}
+  .hero-sec .price-card{{padding-top:.8rem}}
+  .hero-sec .price-card-h{{font-size:var(--t-lg)}}
+}}
 .hero-jobs{{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}}
 .hero-jobs a{{padding:.45rem .9rem}}
 .buy-after{{margin:.5rem 0 0;font-size:var(--t-base);color:var(--text-mid)}}
@@ -484,7 +505,7 @@ def body() -> str:
   <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
   <!-- The approved line under the headline (CEO order, Conversion Desk, sales red). The check count is the catalogue's:
        the check list and the engine's registered checks agree, so the line follows the site. -->
-  <p class="hero-sub hero-sub-line">Full site audit on your Mac. {N_CHECKS} checks, paid once, no subscription.</p>
+  <p class="hero-sub hero-sub-line">Full site audit on your Mac or PC. {N_CHECKS} checks, paid once, no subscription.</p>
   <p class="hero-sub">Check Engine SEO names every problem and puts the fixes in order.</p>
   {hero_jobs()}
   {hero_card("home-hero", try_app="home-try-free")}

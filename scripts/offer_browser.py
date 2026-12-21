@@ -56,16 +56,8 @@ def launch(pw):
     cache = Path.home() / "Library/Caches/ms-playwright"
     args = ["--mute-audio", "--disable-background-networking"]
     shell = next(cache.glob("chromium_headless_shell-*/**/chrome-headless-shell"), None)
-    try:
-        # A plain launch first: --single-process crashes the headless shell on macOS
-        # (EXC_BREAKPOINT, one crash box on the desktop each time).
-        return pw.chromium.launch(args=args, executable_path=shell)
-    except Exception:
-        if sys.platform != "darwin":
-            raise
-        # Only the job sandbox needs one process, so keep the old flags as the fallback.
-        return pw.chromium.launch(args=args + ["--single-process", "--disable-gpu"],
-                                  executable_path=shell)
+    # Never add --single-process: it crashes the headless shell on macOS, one crash box each time.
+    return pw.chromium.launch(args=args, executable_path=shell)
 
 
 @contextmanager
