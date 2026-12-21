@@ -77,6 +77,11 @@ def check_page(name, raw):
     for cta in lead.select('#try'):
         assert cta.select_one('a[href^="/buy/?src=hub-best"]'), 'missing hub checkout'
         cta.decompose()
+    # Our own line with the live price may open the page; who we are follows it at once, before anything about a rival.
+    price = lead.find('p')
+    if price is not None and price.get('id') == 'one-time-price':
+        assert price.find_next_sibling('p')['class'] == ['ownership'], 'ownership before answer'
+        price.decompose()
     assert ' '.join(lead.get_text().split()) == OWNERSHIP.replace(READ, read), 'ownership before answer'
     first = Visible(answer[1]).text()
     assert 2 <= len(re.split(r'(?<=[.!?])\s+', first)) <= 4, 'answer sentence count'

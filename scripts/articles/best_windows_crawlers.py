@@ -58,7 +58,8 @@ def _rows():
          'The terms are the deal page\'s, with a 30-day money-back guarantee. The vendor\'s own price page was not read, so confirm it before you buy.',
          (('Earlybird deal page', 'https://earlybird.so/products/bumblecrawl'),), READ_NEW),
     ]
-    return sorted(rows, key=lambda r: r[0].casefold())
+    # Our own app first, and the page says why; the others in alphabetical order.
+    return sorted(rows, key=lambda r: (r[0] != 'Check Engine SEO', r[0].casefold()))
 
 
 def _checked(name, sources, read):
@@ -95,15 +96,15 @@ def _sections(rows):
 def build() -> Path:
     rows = _rows()
     body = f'''
+<p id="check-engine-answer">{check_engine_answer("Windows and Mac")}</p>
 <p class="ownership">{OWNERSHIP}</p>
 <p id="measured-answer">Eight desktop SEO crawlers and audit apps run on Windows, from a free crawler to apps sold once or by the year.
 Check Engine is one of them, at {PRICE_COMPACT}. The others are read from their own pages, so each row says how it is sold, what its free version or trial does and where it runs.</p>
 {_checked('Check Engine', (('Check Engine pricing', '/pricing/'),), READ_NEW)}
-<p id="check-engine-answer">{check_engine_answer("Windows and Mac")}</p>
 <h2>What the table covers</h2>
 <p>Each row gives the platforms an app supports, its price and how it is sold, and what its free version or trial allows. Sources are the vendors' own pages, dated in the last column.
 These are stated facts from those pages; we ran none of the other seven apps, so the table says nothing about how many real problems each one finds on a site.</p>
-<p>Rows are in alphabetical order and carry no ranking. Where a cell says a detail was not stated, the passage we read was silent on it.</p>
+<p>Check Engine is first because we make it; the other seven are in alphabetical order. The order is not a ranking. Where a cell says a detail was not stated, the passage we read was silent on it.</p>
 <h2>Eight Windows crawlers and audit apps</h2>
 {_table(rows)}
 {_sections(rows)}
@@ -130,7 +131,7 @@ The free version shows a score, every problem by name, worst first, and the main
         h1='Best desktop SEO crawler for Windows, compared',
         desc="Eight desktop SEO crawlers and audit apps for Windows compared: where each runs, how it is sold and what its free version does, from vendor pages.",
         crumb='<a href="/best/">SEO tools compared</a> / Desktop SEO crawlers for Windows',
-        body=body, published="2026-11-22", modified="2026-12-18",
+        body=body, published="2026-11-22", modified="2026-12-21",
         faq=[
             ('What is a free desktop SEO crawler for Windows?',
              'Screaming Frog, Netpeak Spider and SEO PowerSuite WebSite Auditor each state a free crawl of up to 500 URLs, and SiteAuditLint states 100 URLs per crawl. Check Engine\'s free audit needs no key and shows the score, every problem by name and the main problem in full with its fix.'),

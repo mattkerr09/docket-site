@@ -71,13 +71,27 @@ class AnswerLines(unittest.TestCase):
                 self.assertLess(article.index(f'id="{element}"'), article.index("<h2"), path)
                 self.assertEqual(article.count(f'id="{element}"'), 1, path)
 
+    def test_the_three_buyer_pages_open_with_our_price_then_say_who_we_are(self):
+        for path, _module, element, _platforms in PAGES[:3]:
+            with self.subTest(path):
+                opening = re.findall(r'<p (?:id|class)="([^"]+)">', self.article(path))
+                self.assertLess(opening.index(element), opening.index("ownership"))
+                self.assertEqual(opening.index("ownership"), opening.index(element) + 1)
+
+    def test_our_row_is_first_on_the_windows_page_and_the_page_says_why(self):
+        article = self.article("best/seo-crawler-for-windows")
+        rows = re.findall(r'<tr data-tool="([^"]+)">', article)
+        self.assertEqual(rows[0], "Check Engine SEO")
+        self.assertEqual(rows[1:], sorted(rows[1:], key=str.casefold))
+        self.assertIn("Check Engine is first because we make it", text(article))
+
     def test_the_line_is_the_same_words_on_every_page(self):
         lines = {text(re.search(rf'<p id="{element}">(.*?)</p>', self.article(path), re.S)[1]).split(" Price: ")[0]
                  for path, _module, element, _platforms in PAGES}
         self.assertEqual(len(lines), 2, lines)  # the Windows page says "Windows and Mac"; the others "Mac and Windows"
 
     def test_the_screaming_frog_page_keeps_its_dated_rival_price(self):
-        line = text(re.search(r'<p id="one-time-price">(.*?)</p>', self.article("best/screaming-frog-alternatives"), re.S)[1])
+        line = text(re.search(r'<p id="rival-price">(.*?)</p>', self.article("best/screaming-frog-alternatives"), re.S)[1])
         self.assertRegex(line, r"Screaming Frog SEO Spider lists \$\d+ a year .* \(read \d+ \w+ \d{4}\)")
 
     def test_the_ahrefs_page_says_the_buyers_question_and_has_the_price_row(self):
