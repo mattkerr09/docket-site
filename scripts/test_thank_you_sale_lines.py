@@ -56,7 +56,7 @@ def test_offer_calendar():
     second, ms = timedelta(seconds=1), timedelta(milliseconds=1)
     after = end + second
     assert last + second == datetime(2026, 12, 25, 5, tzinfo=timezone.utc)
-    assert start == datetime(2027, 1, 1, 5, tzinfo=timezone.utc)
+    assert start == last + second
     assert after == datetime(2027, 2, 1, 5, tzinfo=timezone.utc)
     assert (holiday["code"], holiday["endsShort"]) == ("HOLIDAY", "December 24")
     assert (january["code"], january["endsShort"]) == ("NEWYEAR", "January 31")
@@ -80,9 +80,7 @@ def test_offer_calendar():
         (last, None, LIST_PRICES),
         (last + ms, None, LIST_PRICES),
         (last + second - ms, None, LIST_PRICES),
-        (last + second, None, LIST_PRICES),
-        (datetime(2026, 12, 31, 12, tzinfo=timezone.utc), None, LIST_PRICES),
-        (start - ms, None, LIST_PRICES),
+        (datetime(2026, 12, 31, 12, tzinfo=timezone.utc), january, january_prices),
         (start, january, january_prices),
         (end - second, january, january_prices),
         (end - ms, january, january_prices),

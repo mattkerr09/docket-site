@@ -83,7 +83,7 @@ def main():
     with playwright() as pw:
         first, second = snapshot()["sales"]
         assert instant(first["ends"] + 999).isoformat() == "2026-12-25T04:59:59.999000+00:00"
-        assert instant(second["starts"]).isoformat() == "2027-01-01T05:00:00+00:00"
+        assert instant(second["starts"]).isoformat() == "2026-12-25T05:00:00+00:00"
         assert instant(first["ends"]).isoformat() == "2026-12-25T04:59:59+00:00"
         assert instant(second["ends"]).isoformat() == "2027-02-01T04:59:59+00:00"
         # Test both sides of every transition against the scheduled sale,
@@ -95,7 +95,6 @@ def main():
             (first["ends"] - 1, first, True),
             (first["ends"], None, False),
             (first["ends"] + 999, None, False),
-            (first["ends"] + 1000, None, False),
             (second["starts"] - 1, None, True),
             (second["starts"], second, False),
             (second["ends"] - 1000, second, False),

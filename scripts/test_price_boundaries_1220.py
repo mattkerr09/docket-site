@@ -38,7 +38,7 @@ OPS = Path.home() / "ops"
 APPS = ("checkengine", "crisp", "outlier")
 SECOND = timedelta(seconds=1)
 EDGES = [datetime.fromisoformat(t + "+00:00") for t in
-         ("2026-12-25T04:59:59", "2027-01-01T05:00:00", "2027-02-01T04:59:59")]
+         ("2026-12-25T04:59:59", "2026-12-25T05:00:00", "2027-02-01T04:59:59")]
 CLOCK = """
 import datetime, runpy, sys
 from unittest.mock import patch
