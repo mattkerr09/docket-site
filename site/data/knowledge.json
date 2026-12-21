@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "compiled": "2026-11-30",
-  "revision": 10,
+  "compiled": "2026-12-21",
+  "revision": 11,
   "ai_crawlers": {
     "GPTBot": {
       "owner": "OpenAI",
@@ -21,7 +21,7 @@
     "ClaudeBot": {
       "owner": "Anthropic",
       "purpose": "training",
-      "impact": "Blocks Anthropic from training on your content. Since 30 October 2026 Anthropic also honours the shared 'no AI training' signal (user-agent: __usage_ai-training); a rule that names ClaudeBot takes priority over it."
+      "impact": "Blocks Anthropic from training on your content. On 30 October 2026 Anthropic began recognising the shared 'no AI training' signal and says it is rolling it out across its services over time; a rule that names ClaudeBot takes priority over it."
     },
     "Claude-SearchBot": {
       "owner": "Anthropic",
@@ -96,12 +96,12 @@
     "Google-CloudVertexBot": {
       "owner": "Google",
       "purpose": "grounding",
-      "impact": "Blocks Vertex AI grounding on your content for Google Cloud customers who ask it to index your site."
+      "impact": "Blocks Vertex AI grounding on your content. Google says a rule for this token only affects crawls that site owners request in order to build Vertex AI Agents."
     },
     "OAI-AdsBot": {
       "owner": "OpenAI",
       "purpose": "ads landing-page review",
-      "impact": "Affects advertising on ChatGPT, not organic or AI-answer visibility. OpenAI's documentation says it only visits pages submitted as ads, to check they comply with their policies, and that what it collects is not used to train their foundation models. Blocking it is the right call for most sites and costs nothing in search; it matters only if you advertise on ChatGPT."
+      "impact": "Affects advertising on ChatGPT, not organic or AI-answer visibility. OpenAI's documentation says it visits landing pages submitted as ads to check they comply with its policies, and may also use their content to decide when an ad is most relevant. It only visits pages submitted as ads, and what it collects is not used to train its foundation models. It matters only if you advertise on ChatGPT."
     },
     "Meta-WebIndexer": {
       "owner": "Meta",
@@ -122,6 +122,21 @@
       "owner": "Parallel Web Systems",
       "purpose": "live fetch",
       "impact": "Fetches a page on a user's behalf. Parallel says it is meant to make those requests visible rather than to be managed by robots.txt, so a block here may not stop it."
+    },
+    "Google-Agent": {
+      "owner": "Google",
+      "purpose": "live fetch",
+      "impact": "Agents hosted on Google infrastructure that browse the web and act for a user. Google lists it as a user-triggered fetcher, and these generally ignore robots.txt rules, so a block does not reliably stop it. Google says to allow it at your CDN or firewall by checking the user agent and the address ranges it publishes in user-triggered-agents.json."
+    },
+    "Google-GeminiNotebook": {
+      "owner": "Google",
+      "purpose": "live fetch",
+      "impact": "Fetches individual URLs that Gemini Notebook users give as sources for their projects. A user-triggered fetcher, so it generally ignores robots.txt rules. It replaces the former Google-NotebookLM token, which Google supported until August 2026."
+    },
+    "Claude-Agent": {
+      "owner": "Anthropic",
+      "purpose": "live fetch",
+      "impact": "Marks traffic from a browser Anthropic hosts to complete a task for a user, for example in Claude Duet. It is added to an ordinary browser user agent, so it is not a crawler and is not one of the three robots Anthropic documents for robots.txt. Anthropic does not say it follows robots.txt. Match the token and check the address against the ranges Anthropic publishes at claude.com/.well-known/sail, since anyone can send the same header."
     }
   },
   "web_vitals": {
@@ -185,7 +200,7 @@
     {
       "date": "2026-02-05",
       "title": "February 2026 Discover update",
-      "detail": "Rolled out over 21 days and 17 hours from 5 February 2026 — the longest rollout on the dashboard for either year."
+      "detail": "Rolled out over 21 days and 17 hours from 5 February 2026."
     },
     {
       "date": "2026-03-24",
@@ -248,14 +263,34 @@
       "detail": "Google says it intends to support the shared training preference signal (user-agent: __usage_ai-training) in early 2027: a robots.txt opt-out under that token, with Google-Extended not named, will be read as a Google-Extended disallow. Anthropic began honouring the signal the same day."
     },
     {
+      "date": "2026-11-04",
+      "title": "Anthropic documents Claude-Agent",
+      "detail": "Anthropic's help pages dated 4 November 2026 describe browsers it hosts for tasks such as Claude Duet. They send a normal browser user agent with the token Claude-Agent added. These are separate from ClaudeBot, Claude-User and Claude-SearchBot."
+    },
+    {
       "date": "2026-11-10",
       "title": "November 2026 core update",
       "detail": "Rolled out over 13 days and 20 hours from 10 November 2026."
     },
     {
-      "date": "2026-11-24",
-      "title": "December 2026 core update announced",
-      "detail": "Google preannounced a December 2026 core update on 24 November 2026. It had not started when the dashboard was read on 30 November 2026."
+      "date": "2026-12-02",
+      "title": "December 2026 core update",
+      "detail": "Preannounced on 24 November 2026. Google's dashboard says it was released on 2 December 2026 and the rollout was complete on 18 December 2026. The dashboard lists the incident as 23 days and 19 hours, counted from the 24 November announcement."
+    },
+    {
+      "date": "2026-12-08",
+      "title": "December 2026 spam update",
+      "detail": "Rolled out over 1 day and 4 hours from 8 December 2026."
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Search Console reports and API add generative-AI performance data",
+      "detail": "Google published new Search Console reporting on generative AI and property-group performance on 1 December 2026, and on 9 December 2026 added generative AI performance data and platform properties to the Search Console API. It also published guidance for site owners on succeeding in Search and its AI features on 1 December 2026."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "January 2027 core update announced",
+      "detail": "Google preannounced a January 2027 core update on 16 December 2026, scheduled for release in January 2027. It focuses on how its systems evaluate content, including freshness, especially when people ask longer, more complex questions. It had not started when the dashboard was read on 21 December 2026."
     }
   ],
   "superseded": [
@@ -301,8 +336,8 @@
     }
   ],
   "sources": {
-    "ai_crawlers": "Each operator's published crawler documentation, re-read 2026-11-30 (Anthropic, Google, OpenAI, Perplexity) and 2026-10-26 (Meta) and 2026-11-06 (Parallel Web Systems: parallel.ai/parallel-web-systems-bots; Anthropic's subprocessor list at trust.anthropic.com/subprocessors names Parallel for web search), cross-checked against robots.txt directives observed in the Scout Index.",
-    "web_vitals": "Google's published Core Web Vitals thresholds (web.dev), re-read 2026-11-30.",
-    "algorithm_notes": "Google Search Status Dashboard (developers.google.com/search/updates/ranking) and Search Central / blog.google announcements, each read on the date in the entry. Durations are Google's own. The ranking dashboard and the Search Central blog were re-read 2026-11-30; the newest dashboard entry is the December 2026 core update, announced and not started."
+    "ai_crawlers": "Each operator's published crawler documentation, re-read 2026-12-21 (Anthropic: support.claude.com articles 8896518 and 18234133; Google: common crawlers, user-triggered fetchers and Allow Google-Agent traffic; OpenAI: developers.openai.com/api/docs/bots; Perplexity), 2026-10-26 (Meta) and 2026-11-06 (Parallel Web Systems: parallel.ai/parallel-web-systems-bots; Anthropic's subprocessor list at trust.anthropic.com/subprocessors names Parallel for web search), cross-checked against robots.txt directives observed in the Scout Index.",
+    "web_vitals": "Google's published Core Web Vitals thresholds (web.dev), re-read 2026-12-21.",
+    "algorithm_notes": "Google Search Status Dashboard (status.search.google.com, Ranking history; the older developers.google.com/search/updates/ranking address now redirects) and Search Central blog announcements, each read on the date in the entry. Durations are Google's own. The ranking dashboard and the Search Central blog were re-read 2026-12-21; the newest dashboard entry is the January 2027 core update, announced 16 December 2026 and scheduled for January 2027."
   }
 }

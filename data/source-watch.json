@@ -1,44 +1,44 @@
 {
   "anthropic-crawlers": {
-    "length": 6509,
-    "seen": "2026-11-30",
-    "sha256": "edaa4eb1a526c2ef9484ae150b2d4ddaa5680afe4a1aa4d26f1a1822bb453dff",
+    "length": 6501,
+    "seen": "2026-12-21",
+    "sha256": "ad9ba168e6d123c1bfb50825d3b75837f89074f627000f58e7a82ab7c08891c1",
     "url": "https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
   },
   "google-crawlers": {
-    "length": 10986,
-    "seen": "2026-11-30",
-    "sha256": "532c78edabe9267e749cdebedeb3b5909640427be7c890e7c2f6775fab5c7d1e",
+    "length": 10280,
+    "seen": "2026-12-21",
+    "sha256": "36193fa4931924d93bb445c8da6c55a8059fc6b4a70798c0bf66465d3be1e0f5",
     "url": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
   },
   "google-ranking-updates": {
-    "length": 4259,
-    "seen": "2026-11-30",
-    "sha256": "b48ad2e18f27ce4dd98d141b7f8402e4decd3f243342338a5539c529bdbe0b1d",
+    "length": 4417,
+    "seen": "2026-12-21",
+    "sha256": "7624b737e08b54d6df077c5435977da35be7784fa50669ea62aa712c98a51f69",
     "url": "https://developers.google.com/search/updates/ranking"
   },
   "google-search-central-blog": {
-    "length": 84393,
-    "seen": "2026-11-30",
-    "sha256": "2d5a8b75a46c9e680de9055e0149e02adf8c1ab4a8c5947b3e4f74bf9b6dc8d8",
+    "length": 85063,
+    "seen": "2026-12-21",
+    "sha256": "69bbda0d5c381886bc5c1f60fbec25da5fcdce86088c92d28f21c7ecfa746977",
     "url": "https://developers.google.com/search/blog"
   },
   "openai-crawlers": {
-    "length": 17790,
-    "seen": "2026-11-30",
-    "sha256": "c64cd5915f7efc39026e7cea7e3966eb718b7affb2a3841cd193496636bb8a72",
+    "length": 18364,
+    "seen": "2026-12-21",
+    "sha256": "72c199a4793eb80aadfecac613188e3feba3eaf1693963c2e4fbd2e714c9b888",
     "url": "https://platform.openai.com/docs/bots"
   },
   "perplexity-crawlers": {
-    "length": 59845,
-    "seen": "2026-11-30",
-    "sha256": "53428ec38bf0f96b20bac8c094c8976acf838ac3ba377231946a79dc335632fc",
+    "length": 62230,
+    "seen": "2026-12-21",
+    "sha256": "7d04961f4bad8251ef894872994cf4368c772df8f93f1abb3d39121e270b871a",
     "url": "https://docs.perplexity.ai/guides/bots"
   },
   "web-vitals-thresholds": {
-    "length": 17033,
-    "seen": "2026-11-30",
-    "sha256": "f97c3edfeba531abf157e63cdc4978d5a646c0f722a9e25db9c53ed3541e133e",
+    "length": 17019,
+    "seen": "2026-12-21",
+    "sha256": "cd32e8758a0a693ca2f331020af4bf7d30d8b67a7a28d688ad4e2d9c53361a31",
     "url": "https://web.dev/articles/vitals"
   }
 }
