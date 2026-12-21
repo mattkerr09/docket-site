@@ -454,11 +454,9 @@ def body() -> str:
 }}
 /* The first sentence is longer than the old label, so on a phone it wraps instead of running off the screen. */
 @media(max-width:480px){{.hero-main .eyebrow{{display:flex;white-space:normal;line-height:1.4;font-size:.68rem}}}}
-/* On a small phone (375 by 667) the Buy button was cut by the bottom edge. */
+/* On a small phone the Buy button was cut by the bottom edge. */
 @media(max-width:480px){{.hero-main .hero-h1{{margin-bottom:.75rem}}.hero-main .hero-sub{{margin-bottom:.5rem}}.hero-main .hero-jobs{{margin-bottom:.75rem}}}}
-/* Buy belongs on the first screen of a laptop. At 1366 by 768 the button started at 763px, under the bottom edge, and a
-   browser's own bars take another 100px. Every wide screen loses the empty space above it; a short one also gets a
-   smaller headline and copy. */
+/* Buy belongs on the first screen of a laptop. It started below the bottom edge of a common Windows one. */
 @media(min-width:941px){{
   .hero-sec{{padding-top:2.2rem}}
   .hero-main .eyebrow{{letter-spacing:.01em;padding:.4rem .8rem;margin-bottom:1.1rem}}
