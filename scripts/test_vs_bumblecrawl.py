@@ -5,7 +5,7 @@ import re
 from xml.etree import ElementTree
 
 from render import BASE, DMG, N_CHECKS, PRICE_COMPACT, PRICE_TODAY, SITE, WIN_SETUP
-from test_buy_links_stay_on_our_domain import Anchors
+from test_buy_links_stay_on_our_domain import Anchors, SALE_BAR_TAG
 from test_real_questions_1120 import article_html, prose, shingles, similarity
 
 
@@ -72,7 +72,7 @@ def main():
     assert [tuple(a.get(key) for key in ("href", "data-ev", "data-ev-button", "class", "data-ev-price"))
             for a in anchors] == expected
     assert all("nofollow" in a.get("rel", "").split() for a in anchors)
-    assert '/checkout-offers.js" data-app="checkengine" defer' in raw
+    assert raw.count(SALE_BAR_TAG) == 1
 
     urls = [entry.text for entry in ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc")]
     assert urls.count(BASE + ROUTE) == 1

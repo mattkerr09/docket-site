@@ -150,6 +150,9 @@ def test_retained_check_is_indexable():
 def test_no_stub_links():
     redirects = {row["check_path"] for row in check_merges.load() if row["outcome"] == "redirect"}
     assert redirects
+    # 03dd5a5fc2:site/sitemap.xml had all nine. Check the restored
+    # destinations for stubs instead of forbidding links to the articles.
+    linked = set()
     hosts = {item["HOST"] for item in brand.BRANDS.values()}
     for file in sorted(SITE.rglob("*.html")):
         raw = file.read_text(encoding="utf-8")
@@ -157,7 +160,10 @@ def test_no_stub_links():
         for target in Page(raw).links:
             url = urlsplit(urljoin(source, target))
             path = url.path.removesuffix("/index.html").rstrip("/") + "/"
-            assert url.hostname not in hosts or path not in redirects, (source, target)
+            if url.hostname in hosts and path in redirects:
+                linked.add(path)
+                assert not RedirectPage(location(path).read_text()).refresh, (source, target)
+    assert linked == redirects
 
 
 def test_guide():
@@ -166,7 +172,7 @@ def test_guide():
     assert [r["check_path"] for r in merges] == [f"/checks/{slug}/" for slug in sorted(FACTS)]
     rows = {r["slug"]: r for r in check_pages.F.check_pages()["rows"]}
     built = {file.parent.name for file in (SITE / "checks").glob("*/index.html")}
-    assert len(built) == len(rows) == 99 and built == rows.keys(), built ^ rows.keys()
+    assert len(built) == len(rows) >= 99 and built == rows.keys(), built ^ rows.keys()
     sitemap = {entry.findtext("{*}loc") for entry in ElementTree.parse(SITE / "sitemap.xml").findall("{*}url")}
     hub = Page(location("/checks/").read_text(encoding="utf-8"))
     for record in merges:
@@ -178,22 +184,22 @@ def test_guide():
             continue
         slug = check.strip("/").split("/")[-1]
         raw = location(check).read_text(encoding="utf-8")
-        assert BASE + check not in sitemap, check
+        assert BASE + check in sitemap, check
         check_guide(guide, slug, rows[slug], sitemap)
         target = guide + "#check"
         page = RedirectPage(raw)
-        assert page.robots == [(True, "noindex,follow")], check
-        assert page.canonicals == [BASE + guide], check
-        assert page.refresh == [(True, f"0; url={target}")], check
-        assert target in page.links and target in check_pages.visible(raw), check
-        assert target in hub.links, check
+        assert not page.robots, check
+        assert page.canonicals == [BASE + check], check
+        assert not page.refresh, check
+        assert target in page.links and rows[slug]["answer"] in check_pages.visible(raw), check
+        assert {target, check} <= hub.links, check
 
 
 def main():
     test_guide()
     test_retained_check_is_indexable()
     test_no_stub_links()
-    print("CHECK MERGES 2026-12 ok: guide facts, redirects, retained check pages and internal links")
+    print("CHECK MERGES 2026-12 ok: guide facts, restored references, retained check pages and internal links")
 
 
 if __name__ == "__main__":

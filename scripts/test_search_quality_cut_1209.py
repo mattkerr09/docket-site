@@ -109,7 +109,9 @@ def test_lint_redirect_stubs(tmp_path, capsys, delay, canonical, noindex, is_stu
     assert (f"THIN   {page}" in output) is (not is_stub)
 
 
-def test_merged_urls_redirect():
+# 03dd5a5fc2:site/sitemap.xml lists all ten. The restore requires
+# the original pages AND the guide destinations to be reachable.
+def test_merged_urls_restored():
     rules_file = SITE.parent / "data" / "search-quality-redirects-2026-12-09.csv"
     assert rules_file.is_file()
     with rules_file.open(encoding="utf-8", newline="") as f:
@@ -121,19 +123,20 @@ def test_merged_urls_redirect():
     for source, target, _ in rules:
         old = urlsplit(source).path
         dest = urlsplit(target)
-        assert source not in sitemap
+        assert source in sitemap and target in sitemap
         stub = Page(page_file(old))
-        assert stub.refresh == {f"0; url={target}"}, old
-        assert stub.canonicals == {target}, old
+        assert not stub.refresh, old
+        assert stub.canonicals == {source}, old
         assert "noindex" not in stub.robots, old
-        assert target in stub.links, old
+        assert any(urlsplit(urljoin(source, link)).path == dest.path for link in stub.links), old
         assert not Page(page_file(dest.path)).refresh, target
         if dest.fragment:
             assert dest.fragment in Page(page_file(dest.path)).ids, target
 
 
-def test_no_links_to_merged_urls():
+def test_no_links_to_redirect_stubs():
     bad = []
+    linked = set()
     for file in SITE.rglob("*.html"):
         location = BASE + "/" + file.relative_to(SITE).as_posix().removesuffix("index.html")
         for href in Page(file).links:
@@ -141,7 +144,10 @@ def test_no_links_to_merged_urls():
             path = url.path.removesuffix("/index.html").rstrip("/") + "/"
             if url.hostname in {"checkengineseo.com", "www.checkengineseo.com",
                                 "docketseo.app", "www.docketseo.app"} and path in MERGES:
-                bad.append((file.relative_to(SITE).as_posix(), href))
+                linked.add(path)
+                if Page(page_file(path)).refresh:
+                    bad.append((file.relative_to(SITE).as_posix(), href))
+    assert linked == MERGES.keys()
     assert not bad, bad[:15]
 
 

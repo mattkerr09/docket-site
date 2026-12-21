@@ -30,8 +30,8 @@ BANNED = re.compile(
     r"|\bonly\s+(?:\d[\d,.]*|N)\s+left\b|</?(?:s|del)(?=[\s/>])|line-through|\.\s*\.",
     re.I,
 )
-LIST_PRICES = ("$29 once.", "$39 once.")
-BASE_CRISP_PRICE = ("4K on your own Mac or PC. $19 once. <a ", "4K on your own Mac or PC. $29 once. <a ")
+LIST_PRICES = ("$19 once.", "$39 once.")
+BASE_CRISP_PRICE = "4K on your own Mac or PC. $19 once. <a "
 
 
 def check_master():
@@ -63,27 +63,32 @@ def test_offer_calendar():
     labels = {sale["code"]: row for sale, row in zip(render.OFFER["sales"], render.OFFER["variants"][1:])}
     # Check the two sister prices independently of the renderer, including
     # the next whole hour, the old Pacific cutoff and a date months later.
-    december_prices = ("50% off, $14.50", "50% off, $19.50")
-    january_prices = ("33% off, $19.43", "33% off, $26.13")
+    december_prices = ("50% off, $9.50", "50% off, $19.50")
+    january_prices = ("33% off, $12.73", "33% off, $26.13")
+    # The sale rules require the percentage on all sale lines.
     checkout = {
-        "HOLIDAY": ("50% off, $19.50 until December 24", 1950, "2026-12-24", "for $53.50 once until December 24"),
-        None: ("$39 once.", 3900, None, "for $79 once"),
-        "NEWYEAR": ("33% off, $26.13 until January 31", 2613, "2027-01-31", "for $71.69 once until January 31"),
+        "HOLIDAY": ("50% off, $19.50 until December 24", 1950, "2026-12-24", "50% off, $48.50 until December 24"),
+        None: ("$39 once.", 3900, None, "for $69 once"),
+        "NEWYEAR": ("33% off, $26.13 until January 31", 2613, "2027-01-31", "33% off, $64.99 until January 31"),
     }
     cases = (
         (first - second, None, LIST_PRICES),
         (first, holiday, december_prices),
         (first.replace(minute=0, second=0) + timedelta(hours=1), holiday, december_prices),
-        (last, holiday, december_prices),
-        (last + ms, holiday, december_prices),
-        (last + second - ms, holiday, december_prices),
+        (last - second, holiday, december_prices),
+        (last - ms, holiday, december_prices),
+        (last, None, LIST_PRICES),
+        (last + ms, None, LIST_PRICES),
+        (last + second - ms, None, LIST_PRICES),
         (last + second, None, LIST_PRICES),
         (datetime(2026, 12, 31, 12, tzinfo=timezone.utc), None, LIST_PRICES),
         (start - ms, None, LIST_PRICES),
         (start, january, january_prices),
-        (end, january, january_prices),
-        (end + ms, january, january_prices),
-        (after - ms, january, january_prices),
+        (end - second, january, january_prices),
+        (end - ms, january, january_prices),
+        (end, None, LIST_PRICES),
+        (end + ms, None, LIST_PRICES),
+        (after - ms, None, LIST_PRICES),
         (after, None, LIST_PRICES),
         (after + timedelta(hours=3) - ms, None, LIST_PRICES),
         (after + timedelta(hours=3), None, LIST_PRICES),
@@ -141,8 +146,8 @@ def main():
     page = raw.decode("utf-8")
     block = OFFER_LIST.search(page)
     base_page = subprocess.check_output(["git", "show", f"{OFFER_BASE}:{PAGE}"], cwd=ROOT).decode("utf-8")
-    assert base_page.count(BASE_CRISP_PRICE[0]) == 1, "The base page no longer shows the 4 December Crisp price"
-    base_block = OFFER_LIST.search(base_page.replace(*BASE_CRISP_PRICE))
+    assert base_page.count(BASE_CRISP_PRICE) == 1, "The base page no longer shows the 4 December Crisp price"
+    base_block = OFFER_LIST.search(base_page)
     assert block and base_block, "Missing sister offers"
     # The checkout update moved the thank-you prices onto the shared sale script on purpose:
     # render.py stopped skipping thank-you, the inline SALES table went, and each price is a data-checkout-price
@@ -156,7 +161,7 @@ def main():
         copy = copy.replace(price, "")
     assert visible(block[1]) == expected, "The no-JavaScript offers changed"
     assert not BANNED.search(copy), "Banned copy or markup in the static offers"
-    assert re.search(r'<script src="/checkout-offers\.js" data-app="checkengine" defer>', page), \
+    assert re.search(r'<script src="/checkout-offers\.js\?v=[a-f0-9]{16}" data-app="checkengine" defer integrity="sha384-[A-Za-z0-9+/]{64}">', page), \
         "The thank-you page loads the shared sale script (11 Dec decision)"
     lines = OFFER_LINE.findall(block[1])
     assert len(lines) == len(OFFER_LINE.findall(base_block[1])) == 2, "Expected two sister offers"

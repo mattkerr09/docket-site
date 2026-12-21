@@ -64,7 +64,7 @@ def main():
             with pages(pw, SITE, size, sale["starts"]) as (opened, held, navs, server):
                 opened[0].wait_for_load_state("domcontentloaded")
                 keyboard_presses(opened[0])
-                held_middle_press(opened[0], sale["ends"] + 1000)
+                held_middle_press(opened[0], sale["ends"])
                 assert not navs, navs
             print("PASS keyboard after cancelled press", size)
 

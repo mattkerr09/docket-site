@@ -20,7 +20,6 @@ import datetime
 import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, urlunsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -1160,8 +1159,9 @@ def write_offer() -> None:
 
 
 def write_static() -> None:
-    from offer_clock import browser_script
+    from offer_clock import browser_script, legacy_script
     from render import OFFER
+    (SITE / "sale-bar.js").write_text(legacy_script(OFFER), encoding="utf-8")
     (SITE / "checkout-offers.js").write_text(browser_script(OFFER), encoding="utf-8")
     (SITE / "CNAME").write_text(brand.HOST + "\n")
     (ROOT / "workers/ai-crawler-check/src/site-brand.js").write_text(brand.worker_module(), encoding="utf-8")
@@ -1263,6 +1263,11 @@ def write_static() -> None:
     try:
         from PIL import Image
     except ImportError:
+        # Offline copies already carry the rendered multi-size icon. Do not
+        # replace it with a different single-size icon in a price-only build.
+        if os.environ.get("DOCKET_SKIP_BRAND_ASSETS") == "1" and (SITE / "favicon.ico").is_file():
+            (SITE / ".nojekyll").write_text("")
+            return
         import struct
         png = (SITE / "favicon-192.png").read_bytes()
         header = struct.pack("<HHH", 0, 1, 1)
@@ -1283,7 +1288,7 @@ def _thank_you_xsell() -> str:
 
     def item(name: str, key: str, slug: str, blurb: str) -> str:
         return (f'<li data-sister-offer><strong>{name}</strong>: {blurb} '
-                f'<span data-checkout-price="{slug}">{app_price(key)}</span>. '
+                f'<span class="offer-slot"><span data-checkout-price="{slug}">{app_price(key)}</span></span>. '
                 f'<a href="{HUB}/buy/{slug}?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" '
                 f'data-ev-button="ty-docket-xsell-{slug}">Buy {name.split()[0]}</a></li>')
     return f"""
@@ -1554,10 +1559,11 @@ def buy_redirect() -> Path:
     so a release never has to change when the checkout does. The site's Buy
     links use this same address. It is noindexed and outside the sitemap.
     """
+    from render import OFFER
     body = f"""
-<p class="lede" id="buy-lede">Taking you to the secure checkout&hellip;</p>
-<p>If nothing happens, <a id="buy-go" href="{BUY_ENDPOINT}?src=site-buy">continue to checkout</a>.</p>
-<noscript><p>JavaScript is off. <a href="{BUY_ENDPOINT}?src=site-buy">Continue to checkout</a>.</p></noscript>
+<p class="lede" id="buy-lede">Check the amount before you continue to secure checkout.</p>
+<p><a id="buy-go" href="{BUY_ENDPOINT}?src=site-buy">Confirm {OFFER["text"].rstrip(".")} and continue to checkout</a></p>
+<noscript><p>JavaScript is off. <a href="{BUY_ENDPOINT}?src=site-buy">Confirm {OFFER["text"].rstrip(".")} and continue to checkout</a></p></noscript>
 <script id="buy-forward">
 (function () {{
   var query = new URLSearchParams(location.search);
@@ -1586,6 +1592,17 @@ def buy_redirect() -> Path:
   var to = {json.dumps(BUY_ENDPOINT)} + '?' + params.toString();
   var a = document.getElementById('buy-go');
   if (a) a.href = to;
+  // The fragment is local to this handoff. Never send the displayed amount
+  // as an instruction to the payment provider.
+  var quoted = /^#quote=([0-9]+)$/.exec(location.hash || '');
+  if (quoted) {{
+    if (window.refreshCheckout) window.refreshCheckout();
+    if (Number(quoted[1]) !== window.checkoutCents) {{
+      document.getElementById('buy-lede').textContent =
+        'The price changed. Confirm the new amount to continue.';
+      return;
+    }}
+  }}
   location.replace(to);
 }})();
 </script>
@@ -1939,34 +1956,6 @@ def vs_flat_redirect_stubs(pages: list[Path]) -> list[Path]:
     return stubs
 
 
-def repoint_moved_links(redirects: dict[str, str]) -> None:
-    """Keep links in assembled pages one click from the moved explanation."""
-    if not redirects:
-        return
-    base_hosts = {item["HOST"] for item in brand.BRANDS.values()}
-    hosts = base_hosts | {"www." + host for host in base_hosts}
-    hrefs = re.compile(r"""(<(?:a|area)\b[^>]*?\s+href\s*=\s*)(["'])(.*?)\2""", re.I | re.S)
-
-    for page in SITE.rglob("*.html"):
-        location = BASE + "/" + page.relative_to(SITE).as_posix().removesuffix("index.html")
-
-        def repoint(match: re.Match) -> str:
-            url = urlsplit(urljoin(location, html.unescape(match[3])))
-            if url.hostname not in hosts:
-                return match[0]
-            path = url.path.removesuffix("/index.html").rstrip("/") + "/"
-            target = redirects.get(path)
-            if target is None:
-                return match[0]
-            dest = urlsplit(target)
-            new_href = urlunsplit(("", "", dest.path, url.query, dest.fragment or url.fragment))
-            return f"{match[1]}{match[2]}{html.escape(new_href, quote=True)}{match[2]}"
-
-        raw = page.read_text(encoding="utf-8")
-        updated = hrefs.sub(repoint, raw)
-        if updated != raw:
-            page.write_text(updated, encoding="utf-8")
-
 
 def stamp_build_id() -> str:
     """One id over the whole tree, so a stale deploy is detectable from outside.
@@ -2084,10 +2073,10 @@ def link_real_questions(pages: list[Path]) -> None:
 def main() -> int:
     DOWNLOAD_TARGETS.clear()
     merges = check_merges.load()
-    check_redirects = {row["check_path"]: row["guide_path"] + "#check"
+    related_guides = {row["check_path"]: row["guide_path"] + "#check"
                        for row in merges if row["outcome"] == "redirect"}
-    quality_redirects = search_quality_cut.redirects()
-    check_redirects.update({path: target for path, target in quality_redirects.items()
+    related_pages = search_quality_cut.related_pages()
+    related_guides.update({path: target for path, target in related_pages.items()
                             if path.startswith("/checks/")})
     pages: list[Path] = [home.build(), index_page.build(), checks_page()]
     # 20 November 2026 first screens: register the refreshed Ahrefs page here
@@ -2179,7 +2168,7 @@ def main() -> int:
     pages += priority_model.build_all()
     pages += ai_directives.build_all()
     pages += ai_crawler_blocking.build_all()
-    pages += ai_crawler_pages.build_all(skip_paths=quality_redirects.keys())
+    pages += ai_crawler_pages.build_all(related=related_pages)
     pages += ai_bot_host_pages.build_all()
     pages += llms_adoption.build_all()
     pages += noindex_ai_crawlers.build_all()
@@ -2216,7 +2205,7 @@ def main() -> int:
     pages += title_ii.build_all()
     pages += public_site_check.build_all()
     pages += help_pages.build_all()
-    pages += check_pages.build_all(redirects=check_redirects)
+    pages += check_pages.build_all(related=related_guides)
     pages += learn_seo_audit_report.build_all()
     pages += best_free_seo_audit_plugins.build_all()
     pages += learn_free_seo_audit_api.build_all()
@@ -2235,10 +2224,6 @@ def main() -> int:
     # Redirect stubs are not sitemap entries, just like the retired article addresses.
     legal_redirect_stubs()
     vs_flat_redirect_stubs(pages)
-    moved = check_redirects | quality_redirects
-    for path, target in moved.items():
-        moved_stub(SITE / path.lstrip("/") / "index.html", path, target,
-                   permanent=path in quality_redirects)
     download_redirect()
 
     # Redirects predate the assembler. Their source copy lets either brand be
@@ -2250,14 +2235,21 @@ def main() -> int:
             branded = branded.replace("</footer>", brand.formerly_note() + "</footer>", 1)
         (SITE / relative).write_text(branded, encoding="utf-8")
 
-    # Jump to the comparison for each merged name without changing redirects.
-    comparisons_by_name = {
-        old: target + ("#ai2" if target == "/ai-crawlers/" else "#names")
-        for old, target in quality_redirects.items()
-        if target in {"/ai-crawlers/", "/ai-crawlers/yandexadditionalbot/",
-                      "/ai-crawlers/google-notebooklm/"}
+    # Keep the direct comparison links from 7314eb262d in the surrounding
+    # articles. The crawler index lists each restored name and its comparison.
+    name_comparisons = {
+        path: target + ("#ai2" if target == "/ai-crawlers/" else "#names")
+        for path, target in related_pages.items() if path.startswith("/ai-crawlers/")
     }
-    repoint_moved_links(moved | comparisons_by_name)
+    for page in pages:
+        if page == SITE / "ai-crawlers/index.html":
+            continue
+        raw = updated = page.read_text(encoding="utf-8")
+        for path, comparison in name_comparisons.items():
+            updated = updated.replace(f'href="{path}"', f'href="{comparison}"')
+        if updated != raw:
+            page.write_text(updated, encoding="utf-8")
+
     # Keep internal editorial notes and literal HTML tags out of these CSS comments.
     for page in audit_pages + [SITE / path / "index.html" for path in (
             "for", "for/agencies", "for/local-business", "best/white-label-seo-audit-tools", "pricing")]:

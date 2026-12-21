@@ -19,6 +19,16 @@
   "date": "2026-11-11",
   "hash": "fbadb2f4f9c114ff"
  },
+ "ai-crawlers/ai2bot-deepresearcheval/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "17a37cc9b4613e15"
+ },
+ "ai-crawlers/ai2bot-dolma/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "c99dcef1a568b35b"
+ },
  "ai-crawlers/ai2bot/index.html": {
   "changed_in_build": false,
   "date": "2026-11-11",
@@ -501,8 +511,8 @@
  },
  "ai-crawlers/index.html": {
   "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "7a017fff66fed8b4"
+  "date": "2026-12-20",
+  "hash": "0847de3abe713e87"
  },
  "ai-crawlers/isscyberriskcrawler/index.html": {
   "changed_in_build": false,
@@ -638,6 +648,11 @@
   "changed_in_build": false,
   "date": "2026-11-11",
   "hash": "733fa5474038f61a"
+ },
+ "ai-crawlers/notebooklm/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "31a4acf7705d7576"
  },
  "ai-crawlers/novaact/index.html": {
   "changed_in_build": false,
@@ -874,6 +889,11 @@
   "date": "2026-12-03",
   "hash": "a82dab98ea140c46"
  },
+ "ai-crawlers/yandexadditional/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "fd169d6ba326a58b"
+ },
  "ai-crawlers/yandexadditionalbot/index.html": {
   "changed_in_build": false,
   "date": "2026-12-16",
@@ -954,6 +974,11 @@
   "date": "2026-11-11",
   "hash": "2ac336714bc6de41"
  },
+ "checks/ai-dead-crawler-directive/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "72f32e297a33bd70"
+ },
  "checks/ai-edge-access/index.html": {
   "changed_in_build": false,
   "date": "2026-11-11",
@@ -983,6 +1008,11 @@
   "changed_in_build": false,
   "date": "2026-11-30",
   "hash": "e3b805ccace9fe05"
+ },
+ "checks/ai-unmeasurable-optout/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "68a55154d79eefa3"
  },
  "checks/brand-logo/index.html": {
   "changed_in_build": false,
@@ -1059,6 +1089,11 @@
   "date": "2026-11-30",
   "hash": "60fbed42aa91dfac"
  },
+ "checks/content-thin/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "558cd39eac972386"
+ },
  "checks/content-topic-gaps/index.html": {
   "changed_in_build": false,
   "date": "2026-11-11",
@@ -1119,6 +1154,11 @@
   "date": "2026-11-11",
   "hash": "bb47183a526356d5"
  },
+ "checks/index-canonical-conflict/index.html": {
+  "changed_in_build": true,
+  "date": "2026-12-20",
+  "hash": "d84fa5a6f28ca8e8"
+ },
  "checks/index-canonical/index.html": {
   "changed_in_build": false,
   "date": "2026-11-30",
@@ -1138,6 +1178,11 @@
   "changed_in_build": false,
   "date": "2026-11-24",
   "hash": "d63776b7471c8e3f"
+ },
+ "checks/index-noindex/index.html": {
+  "changed_in_build": true,
+  "date": "2026-12-20",
+  "hash": "805c506b3c9c7209"
  },
  "checks/index-redirects/index.html": {
   "changed_in_build": false,
@@ -1176,8 +1221,33 @@
  },
  "checks/index.html": {
   "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "afc3713635d3a8ae"
+  "date": "2026-12-20",
+  "hash": "257a17b0dd36483a"
+ },
+ "checks/intl-hreflang-codes/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "6038753df525e09f"
+ },
+ "checks/intl-hreflang-return/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "aa42d4f68145bf5b"
+ },
+ "checks/intl-hreflang-self/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "792510fd1146863e"
+ },
+ "checks/intl-hreflang-targets/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "5e7217e8f7ee4d71"
+ },
+ "checks/links-broken-external/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "5fd184722fbd5588"
  },
  "checks/links-http-on-https/index.html": {
   "changed_in_build": false,
@@ -1208,6 +1278,11 @@
   "changed_in_build": false,
   "date": "2026-11-30",
   "hash": "18163f6ee6ff86a9"
+ },
+ "checks/local-applicable/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "295dadd6ced5ebaa"
  },
  "checks/local-contact-signals/index.html": {
   "changed_in_build": false,
@@ -1334,10 +1409,25 @@
   "date": "2026-11-11",
   "hash": "91a50ebef9627cde"
  },
+ "checks/schema-invalid/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "acc212840b7fd65e"
+ },
+ "checks/schema-mismatch/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "ca8bee1ca83aca20"
+ },
  "checks/schema-missing/index.html": {
   "changed_in_build": false,
   "date": "2026-11-30",
   "hash": "b36e9f2fbe691d4c"
+ },
+ "checks/schema-opportunity/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "b41404534a6d851c"
  },
  "checks/schema-price/index.html": {
   "changed_in_build": false,
@@ -1431,8 +1521,8 @@
  },
  "help/index.html": {
   "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "559cc4a994eb2540"
+  "date": "2026-12-20",
+  "hash": "56e817e3b90adcd1"
  },
  "how-to/analytics-findings-name-the-tag/index.html": {
   "changed_in_build": false,
@@ -1825,7 +1915,7 @@
   "hash": "965bfa120db7485f"
  },
  "learn/audit-tool-accuracy/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-20",
   "hash": "2dfaa9363653e540"
  },
@@ -1906,8 +1996,8 @@
  },
  "learn/internal-link-equity/index.html": {
   "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "0b8278b7b9719f65"
+  "date": "2026-12-20",
+  "hash": "c50eb136fb11a464"
  },
  "learn/internal-utm-links/index.html": {
   "changed_in_build": false,
@@ -1975,7 +2065,7 @@
   "hash": "b203ac52fdb4f142"
  },
  "learn/what-docket-got-wrong/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-20",
   "hash": "1d969481997c252e"
  },
@@ -2078,6 +2168,11 @@
   "changed_in_build": false,
   "date": "2026-12-16",
   "hash": "f08e9a7e1344bb6b"
+ },
+ "support/index.html": {
+  "changed_in_build": false,
+  "date": "2026-12-20",
+  "hash": "430fb268ee8951fa"
  },
  "tools/ai-crawler-checker/index.html": {
   "changed_in_build": false,

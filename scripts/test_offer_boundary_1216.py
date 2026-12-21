@@ -92,17 +92,24 @@ def main():
         first, second = snapshot()["sales"]
         assert instant(first["ends"] + 999).isoformat() == "2026-12-25T04:59:59.999000+00:00"
         assert instant(second["starts"]).isoformat() == "2027-01-01T05:00:00+00:00"
+        assert instant(first["ends"]).isoformat() == "2026-12-25T04:59:59+00:00"
+        assert instant(second["ends"]).isoformat() == "2027-02-01T04:59:59+00:00"
         # Test both sides of every transition against the scheduled sale,
         # independently of the state the browser and build agree on.
         edges = (
             (first["starts"] - 1, None, True),
             (first["starts"], first, False),
-            (first["ends"], first, False),
-            (first["ends"] + 999, first, True),
+            (first["ends"] - 1000, first, False),
+            (first["ends"] - 1, first, True),
+            (first["ends"], None, False),
+            (first["ends"] + 999, None, False),
             (first["ends"] + 1000, None, False),
             (second["starts"] - 1, None, True),
             (second["starts"], second, False),
-            (second["ends"] + 999, second, True),
+            (second["ends"] - 1000, second, False),
+            (second["ends"] - 1, second, True),
+            (second["ends"], None, False),
+            (second["ends"] + 999, None, False),
             (second["ends"] + 1000, None, False),
         )
         for ms, sale, crosses in edges:

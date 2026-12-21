@@ -2019,6 +2019,40 @@ HUB_TITLES = {
 
 
 WORKED_EXAMPLES = {
+    "index.canonical_conflict": """
+<h2>Which address did the header pick?</h2>
+<p>Suppose you open <code>https://example.org/shop/red/</code>. The product template
+points to <code>https://example.org/shop/red</code>. Your server sends this response header.</p>
+<pre><code>Link: &lt;../blue/&gt;; rel="canonical"</code></pre>
+<p>Start at the directory <code>/shop/red/</code>. The two dots take you up to
+<code>/shop/</code> and the next part takes you down to <code>/shop/blue/</code>.
+Dropping the final slash still leaves blue in one address and red in the other.
+Changing the slash in the template alone would leave the finding in place.</p>
+<p>Now try <code>Link: &lt;./&gt;; rel="canonical"</code> for that same request.
+It names the current directory. The two values now agree for this check.
+Before changing a shared rule, repeat the exercise for the blue product.
+A server rule that always names red might clear the first finding and create
+a second one on blue.</p>""",
+    "index.noindex": """
+<h2>Which pages count towards the share?</h2>
+<p>Imagine a crawl with twenty successful pages. Four linked product pages
+carry a noindex tag left over from a preview template. The order confirmation
+also has that tag, as does an old catalogue that appears only in the sitemap.
+Search engines can still index the homepage.</p>
+<p>Start with six tagged pages. In this example the order confirmation is a
+utility page, and the old catalogue has no link pointing to it in the crawl.
+That leaves the four product pages in the ordinary count. Four out of twenty
+is exactly one fifth. The finding stays medium at that point.</p>
+<p>Suppose a fifth linked product page gets the preview template and the
+number of successful pages stays the same. Five out of twenty is a quarter.
+That change takes the finding into the high group. You can trace it back
+to a single template by comparing the product addresses in both reports.</p>
+<p>Keep the confirmation page out of search. Ask the catalogue owner whether
+the old listing still belongs in the sitemap. For the products, compare the
+public response with the preview and look for a shared setting that escaped
+into the public version. Run the same crawl after the change and check which
+addresses left the report. A smaller count on its own could mean a page was
+missing from the second crawl.</p>""",
     "security.mixed_content": """
 <h2>Why did the image count go up after a fix?</h2>
 <p>We ran the catalogue check “Mixed content” on a local test site. Our three
@@ -2235,19 +2269,25 @@ def _check_description(answer: str) -> str:
     return answer if len(answer) >= _DESC_FLOOR else answer + _DESC_TAIL
 
 
-def check_page(row: dict) -> Path:
+def guide_link(path, related):
+    target = (related or {}).get(path)
+    return f' <a href="{escape(target)}">Fix guide</a>' if target else ""
+
+
+def check_page(row: dict, related=None) -> Path:
+    guide = guide_link(f'/checks/{row["slug"]}/', related)
     return render(
         cat="checks", slug=row["slug"], title=row["question"], h1=row["question"],
         desc=_check_description(row["answer"]),
         crumb='<a href="/">Check Engine</a> / <a href="/checks/">Checks</a> / Reference',
-        body=body(row), closer=next_step("check-" + row["slug"]),
+        body=body(row) + (f"<p>{guide}</p>" if guide else ""), closer=next_step("check-" + row["slug"]),
         faq=faq(row), published="2026-11-11",
-        modified="2026-12-09" if row["id"] in WORKED_EXAMPLES else None,
+        modified=("2026-12-20" if row["id"] in {"index.canonical_conflict", "index.noindex"}
+                  else "2026-12-09" if row["id"] in WORKED_EXAMPLES else None),
     )
 
 
-def index_page(rows: list[dict], redirects: dict[str, str] | None = None) -> Path:
-    redirects = redirects or {}
+def index_page(rows: list[dict], related: dict[str, str] | None = None) -> Path:
     grouped = defaultdict(list)
     for row in rows:
         grouped[row["lane_label"]].append(row)
@@ -2256,10 +2296,10 @@ def index_page(rows: list[dict], redirects: dict[str, str] | None = None) -> Pat
         links = []
         for row in items:
             path = f'/checks/{row["slug"]}/'
-            href = redirects.get(path, row["owner"] or path)
+            href = row["owner"] or path
             title = HUB_TITLES.get(row["title"], row["title"])
             links.append(f'<li><a href="{escape(href)}">{escape(title)}</a>: '
-                         f'{escape(row["answer"])}</li>')
+                         f'{escape(row["answer"])}{guide_link(path, related)}</li>')
         sections.append(f'<h2>{escape(label)}</h2><ul>{"".join(links)}</ul>')
     intro = ('<p class="lede">Find what each Check Engine test reads, what it reports '
              'and what to review before changing your site.</p>'
@@ -2278,14 +2318,12 @@ def index_page(rows: list[dict], redirects: dict[str, str] | None = None) -> Pat
     )
 
 
-def build_all(*, redirects: dict[str, str] | None = None) -> list[Path]:
+def build_all(*, related: dict[str, str] | None = None) -> list[Path]:
     rows = F.check_pages()["rows"]
-    redirects = redirects or {}
-    pages = [index_page(rows, redirects)]
+    pages = [index_page(rows, related)]
     for row in rows:
-        path = f'/checks/{row["slug"]}/'
-        if row["publish"] and path not in redirects:
-            pages.append(check_page(row))
+        if row["publish"]:
+            pages.append(check_page(row, related))
     return pages
 
 

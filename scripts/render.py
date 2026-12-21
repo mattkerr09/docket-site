@@ -29,7 +29,7 @@ def _json_text(value) -> str:
     return json.dumps(str(value), ensure_ascii=False)[1:-1].replace("</", "<\\/")
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from offer_clock import snapshot
+from offer_clock import checkout_runtime, checkout_tag, snapshot
 import facts as _facts  # noqa: E402
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -404,8 +404,14 @@ def checkout_cta(src: str, *, label: str = "Buy Docket", big: bool = True, detai
     clock = OFFER["deadline"]
     hidden = "" if clock else " hidden"
     time = f'<small data-checkout-time{hidden}>{clock}</small>' if details else ""
-    return (f'<div class="checkout-cta"><div class="checkout-price">'
-            f'<strong data-checkout-price="checkengine">{price_sentence() if FOUNDING_OPEN else OFFER["text"]}</strong>{time}</div>'
+    text = price_sentence() if FOUNDING_OPEN else OFFER["text"]
+    price = f'<strong data-checkout-price="checkengine">{text}</strong>'
+    if not details and not FOUNDING_OPEN:
+        # Here this row is the entire visible price sentence for the Pro offer.
+        # Full-price labels already end in a period. Show the extra period only during sales.
+        price = (f'<strong><span data-checkout-price="checkengine">{text}</span>'
+                 f'<span data-offer-once{hidden}>.</span></strong>')
+    return (f'<div class="checkout-cta"><div class="checkout-price">{price}{time}</div>'
             f'<a rel="nofollow" class="btn{size} buy-btn" href="{checkout_url(src)}" data-ev="Buy" '
             f'data-ev-price="{PRICE_TODAY}" data-ev-button="{src}">{label}<span data-confirm></span></a></div>')
 
@@ -2781,7 +2787,7 @@ BUY_ATTRIBUTION_JS = f"""<script id="buy-attribution">
     if (!link) return;
     var press = new URLSearchParams(link.search);
     press.set('ct', '1');
-    link.setAttribute('href', '/buy/?' + press.toString());
+    link.setAttribute('href', '/buy/?' + press.toString() + (link.hash || ''));
   }}, true);
   var sources = /{LANDING_SOURCE_PATTERN}/;
   var landing = (query.get('ref') || query.get('via') || query.get('utm_source') || '').toLowerCase();
@@ -3060,7 +3066,8 @@ a>.offer-slot{margin-inline-start:.35em}
 </style>
 """.replace("__APP__", _reserve("checkengine")).replace("__BUNDLE__", _reserve("bundle"))
 OFFER_GUARD = ('<div id="offer-change" role="status" aria-live="polite"></div>\n<script>\n'
-               + Path(__file__).with_name("offer_press.js").read_text() + '</script>\n')
+               + checkout_runtime(OFFER)
+               + '</script>\n')
 
 
 def offer_fragment(main: str) -> str:
@@ -3101,7 +3108,11 @@ def bare_css(html: str) -> str:
     That is for the source and not for a visitor, so none of it is published. The head is the only part touched.
     """
     head, mark, rest = html.partition("</head>")
-    head = _STYLE_BLOCK.sub(lambda m: m[1] + _CSS_COMMENT.sub("", m[2]) + m[3], head)
+    def clean(match):
+        css = _CSS_COMMENT.sub("", match[2])
+        return match[1] + re.sub(r"(?m)^[ \t]+$", "", css) + match[3]
+
+    head = _STYLE_BLOCK.sub(clean, head)
     return head + mark + rest
 
 
@@ -3342,7 +3353,7 @@ def render(
     if SITE_BRAND == "checkengine" and not {"thankyou", "thanks", "404"}.intersection(
         part.lower() for part in page_parts
     ):
-        sale_bar = '<script src="/checkout-offers.js" data-app="checkengine" defer></script>\n'
+        sale_bar = checkout_tag(OFFER)
     checkout_style = CHECKOUT_CTA_STYLE + "\n" if 'class="checkout-cta"' in body + closer else ""
     # The parser has seen every link at the foot of the page. Do not wait for
     # a deferred widget to finish before adding the visit source to downloads.
@@ -3398,13 +3409,13 @@ def render(
 <div class="mesh" aria-hidden="true"><b class="m1"></b><b class="m2"></b><b class="m3"></b></div>
 <div class="grid-ovl" aria-hidden="true"></div>
 {'<div class="home-sale-slot" aria-hidden="true"></div>' + chr(10) if home_sale else ''}{NAV_ARM if (cat, slug) in LINK_ARMS else NAV}
-<main id="main">
+{OFFER_GUARD if sale_bar else ""}<main id="main">
 {opening}
 {body}{tool_app_callout() if cat == "tools" and slug else ""}{faq_html}{closer}
 {closing}
 </main>
 {FOOTER_ARM if (cat, slug) in LINK_ARMS else FOOTER}{chr(10) + PHONE_DOWNLOAD_JS if phone_download else ""}
-{landing}{OFFER_GUARD if sale_bar else ""}{BUY_ATTRIBUTION_JS + chr(10) if 'href="/buy/?src=' in price_copy else ''}{"" if browser_only or (cat, slug) == ("", "thank-you") else FOUNDING_MOUNT}
+{landing}{BUY_ATTRIBUTION_JS + chr(10) if 'href="/buy/?src=' in price_copy else ''}{"" if browser_only or (cat, slug) == ("", "thank-you") else FOUNDING_MOUNT}
 <script>
 /* Scroll reveal. Every reference site animates content in; this one shipped no
    behavioral JavaScript at all, which is part of why it read as inert.

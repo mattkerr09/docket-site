@@ -13,9 +13,9 @@ MAIN = re.compile(r"<main\b[^>]*>(.*?)</main>", re.I | re.S)
 WORDS = re.compile(r"\b\w+\b")
 
 
-def redirects() -> dict[str, str]:
-    # This CSV can be imported as Cloudflare Bulk Redirects for the HTTP 301s.
-    # The same rules supply the instant redirects for GitHub Pages.
+def related_pages() -> dict[str, str]:
+    # Historical 9 December pairs only. Both sides are published again.
+    # Do not import the old CSV as redirect rules.
     with (DATA / "search-quality-redirects-2026-12-09.csv").open(encoding="utf-8", newline="") as stream:
         return {urlsplit(source).path: target.removeprefix("https://checkengineseo.com")
                 for source, target, _ in csv.reader(stream)}

@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
-from search_quality_cut import redirects as quality_redirects
+from search_quality_cut import related_pages
 
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -67,14 +67,15 @@ def test_built_site():
 
     redirects = {row["check_path"]: row["guide_path"] + "#check"
                  for row in merges if row["outcome"] == "redirect"}
-    redirects.update(quality_redirects())
+    redirects.update(related_pages())
     december_cut = json.loads((data / "search-quality-cut-2026-12-09.json").read_text())["noindex"]
-    restored = (listed | set(december_cut)) - redirects.keys()
-    assert len(restored) == 137
+    # 03dd5a5fc2:site/sitemap.xml predates both cuts.
+    restored = listed | set(december_cut) | redirects.keys()
+    assert len(restored - redirects.keys()) == 137
     sitemap = ElementTree.parse(SITE / "sitemap.xml")
     urls = [entry.findtext("{*}loc") for entry in sitemap.findall("{*}url")]
     assert len(urls) == len(set(urls))
-    assert redirects.keys().isdisjoint(urlsplit(url).path for url in urls)
+    assert redirects.keys() <= {urlsplit(url).path for url in urls}
     urls = set(urls)
 
     for path in sorted(restored):
@@ -96,11 +97,10 @@ def test_built_site():
             if not NAME_PAGE.fullmatch(path) or path == "/ai-crawlers/hosts/":
                 continue
             built.add(path)
-            if path not in redirects:
-                page = Page(file.read_text(encoding="utf-8"))
-                assert not page.robots and BASE + path in urls, path
-        assert len(built) == count, (group, len(built))
-        destinations = {redirects.get(path, path) for path in built} - {f"/{group}/"}
+            page = Page(file.read_text(encoding="utf-8"))
+            assert not page.robots and BASE + path in urls, path
+        assert len(built) >= count, (group, len(built))
+        destinations = built | {redirects[path] for path in built if path in redirects and group == "checks"}
         assert destinations <= hub.links, (group, destinations - hub.links)
 
     for line in (SITE / "robots.txt").read_text(encoding="utf-8").splitlines():

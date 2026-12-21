@@ -80,6 +80,12 @@ def sale_comparison(raw: str, name: str):
             section = brand.html(corrections._entry(entry))
             assert section in raw, (name, entry["release"])
             raw = raw.replace(section, "", 1)
+    # The sale rules require the exact
+    # percentage label on both bundle links. No other copy gets this exception.
+    if name in {"pricing/index.html", "download/index.html"}:
+        bundle = (f'<span data-checkout-price="bundle" data-list-cents="{render.OFFER["bundleCents"]}">'
+                  f'{render.OFFER["labels"]["bundle"]}</span>')
+        raw = raw.replace(bundle, "", 1)
     raw = raw.replace(OWNER_LINE, "")
     for key in ("checkengine", "crisp", "outlier"):
         label = render.OFFER["labels"][key]
@@ -130,6 +136,13 @@ class SitewideCopyTests(unittest.TestCase):
             name = path.relative_to(render.SITE).as_posix()
             with self.subTest(file=name):
                 self.assertIsNone(sale_comparison(path.read_text(), name))
+
+    def test_bundle_comparison_controls(self):
+        for name in ("pricing/index.html", "download/index.html"):
+            raw = (render.SITE / name).read_text()
+            for label in ("32% off", "50% off, $0.01 until December 24", "was $69"):
+                self.assertIsNotNone(sale_comparison(raw + f"<p>{label}</p>", name))
+                self.assertIsNotNone(sale_comparison(raw.replace(render.OFFER["labels"]["bundle"], label), name))
 
     def test_sale_comparison_controls_cover_all_copy_surfaces(self):
         for forbidden in ("32% off", "November price", "$29.50", "$107 bought apart",

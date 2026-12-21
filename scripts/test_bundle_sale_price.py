@@ -13,7 +13,7 @@ import subprocess
 import sys
 import tempfile
 
-from test_buy_links_stay_on_our_domain import Anchors
+from test_buy_links_stay_on_our_domain import Anchors, SALE_BAR_TAG
 from test_thank_you_review_ask import environment, run, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -95,7 +95,7 @@ def check_page(destination, route, src, lead, base_count):
     span = f'<span class="offer-slot bundle-slot"><span data-checkout-price="bundle" data-list-cents="{cents}">{render.OFFER["labels"]["bundle"]}</span></span>'
     assert raw.count(span) == 1, path
     assert f'>{lead} {span}</a>' in raw, path
-    assert 'src="/checkout-offers.js" data-app="checkengine"' in raw, path
+    assert raw.count(SALE_BAR_TAG) == 1, path
 
 
 def main():

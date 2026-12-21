@@ -6,6 +6,7 @@ import re
 import subprocess
 import unittest
 
+from test_sale_bar_tag import OFFER_URL
 from render import HAS_SAMPLE, INTEL, WINDOWS
 
 HOME_PAGE = Path(__file__).resolve().parent.parent / "site/index.html"
@@ -59,9 +60,10 @@ const site = path.dirname(homePath);
 const api = require(saleBarPath);
 const [first, second] = api.SALES;
 const offer = api.offer(first.starts, 'checkengine');
-const holidayCart = 'for $53.50 once until December 24';
-const januaryCart = 'for $71.69 once until January 31';
-const standardCart = 'for $79 once';
+// The discount applies to each of the three lines.
+const holidayCart = '50% off, $48.50 until December 24';
+const januaryCart = '33% off, $64.99 until January 31';
+const standardCart = 'for $69 once';
 const hub = 'https://kerr-affiliate-hub.kerrco.workers.dev';
 const routes = { '/': 'home-hero', '/pricing/': 'pricing-page', '/download/': 'download-steps' };
 
@@ -151,7 +153,7 @@ async function checkOtherPages(page) {
   await page.goto(origin + '/thank-you/?status=succeeded');
   assert.ok(!await page.locator('#ty-pro').isVisible());
   assert.ok(await page.locator('#ty-activate').isVisible());
-  assert.equal(await page.locator('[data-checkout-price="crisp"]').textContent(), '50% off, $14.50 until December 24');
+  assert.equal(await page.locator('[data-checkout-price="crisp"]').textContent(), api.offer(first.starts, 'crisp'));
   assert.equal(await page.locator('[data-checkout-price="outlier"]').textContent(), offer);
   await page.goto(origin + '/learn/seo-audit/');
   const inlineOffer = page.locator('main a[href^="/buy/?src="] ' + offerSelector).first();
@@ -169,18 +171,18 @@ async function checkDateChange(page, route) {
   assert.equal(await row.locator('[data-checkout-time]').textContent(),
     'Less than 1 minute left. Ends at midnight Eastern.');
   if (route !== '/') assert.equal(await bundle.textContent(), holidayCart);
-  await page.clock.runFor(1999);
+  await page.clock.runFor(999);
   assert.equal(await price.textContent(), offer);
   await page.clock.runFor(1);
   assert.equal(await price.textContent(), '$39 once.');
   if (route !== '/') assert.equal(await bundle.textContent(), standardCart);
   assert.ok(!await row.locator('[data-checkout-time]').isVisible());
-  await page.clock.fastForward(second.starts - first.ends - 1001);
+  await page.clock.fastForward(second.starts - first.ends - 1);
   assert.equal(await price.textContent(), '$39 once.');
   await page.clock.runFor(1);
   if (route !== '/') assert.equal(await bundle.textContent(), januaryCart);
   assert.equal(await price.textContent(), api.offer(second.starts, 'checkengine'));
-  const afterSale = second.ends + 1000;
+  const afterSale = second.ends;
   await page.clock.setFixedTime(new Date(afterSale));
   await page.reload();
   assert.equal(await price.textContent(), '$39 once.');
@@ -267,7 +269,7 @@ class HomePhoneTests(unittest.TestCase):
                     self.assertTrue(any(re.fullmatch(r"/buy/\?src=[a-z0-9_.-]{1,60}", attrs.get("href", ""))
                                         for attrs in tags))
                     self.assertEqual(sum(attrs.get("src") == hub_script for attrs in tags), 1)
-                    self.assertEqual(sum(attrs.get("src") == "/checkout-offers.js" for attrs in tags), 1)
+                    self.assertEqual(sum(attrs.get("src") == OFFER_URL for attrs in tags), 1)
 
     def test_hero_ids_and_events_are_kept(self):
         ids = {

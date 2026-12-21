@@ -19,10 +19,16 @@ def exercise(pw, site, ms, mode, built=None):
         with pages(pw, site, size, ms, mode) as (opened, held, navs, server):
             if mode in ("delay", "cached"):
                 assert len(held) == len(ROUTES)
-                initial = snapshot(instant(built)) if built is not None else expected
+                # Static bytes still carry the build quote. The inline clock
+                # must already show the visit quote before the deferred load.
+                if built is not None:
+                    from verify_offer_matches_clock import problems
+                    for route in ROUTES:
+                        raw = (site / route.lstrip("/") / "index.html").read_text()
+                        assert not problems(raw, snapshot(instant(built))), route
                 before = []
                 for page in opened:
-                    check(page, initial)
+                    check(page, expected)
                     before.append(boxes(page))
                 if mode == "delay":
                     opened[0].wait_for_timeout(3000)
@@ -35,7 +41,7 @@ def exercise(pw, site, ms, mode, built=None):
                 page.wait_for_load_state("domcontentloaded")
                 check(page, expected)
                 active = page.evaluate("typeof window.refreshCheckout === 'function'")
-                assert active == (mode not in ("blocked", "off")), (mode, page.url)
+                assert active == (mode != "off"), (mode, page.url)
                 if mode in ("delay", "cached"):
                     assert before[i] == boxes(page), (page.url, before[i], boxes(page))
             assert not navs, navs
@@ -50,11 +56,11 @@ def main():
             exercise(pw, SITE, round(now.timestamp() * 1000), mode)
         sales = snapshot()["sales"]
         start, end = sales[0]["starts"], sales[-1]["ends"]
-        full = sales[0]["ends"] + 1000
+        full = sales[0]["ends"]
         january = sales[1]["starts"]
         with tempfile.TemporaryDirectory() as temp:
             for built, visited in ((start - 1000, start), (end + 1000, start), (start, end + 1000),
-                                   (full - 1, full), (january - 1, january)):
+                                   (full - 1, full), (january - 1, january), (end - 1, end)):
                 cached = build(Path(temp) / str(built), built)
                 exercise(pw, cached, visited, "cached", built)
 

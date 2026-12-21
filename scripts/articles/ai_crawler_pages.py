@@ -1564,7 +1564,15 @@ to a separate crawler.</p>"""
             + _rank_split(compared) + '</section>')
 
 
-def _page(row: dict, rows: list[dict]) -> Path:
+def _comparison(row, related):
+    target = (related or {}).get(_url(row))
+    if not target:
+        return ""
+    anchor = "#ai2" if target == "/ai-crawlers/" else "#names"
+    return f' <a href="{escape(target + anchor)}">Compare names</a>'
+
+
+def _page(row: dict, rows: list[dict], related=None) -> Path:
     token, month = escape(row["token"]), row["method"]["month"]
     pointer = TRAFFIC_POINTERS.get(row["token"], "")
     source = F.ai_crawler_operator_sources().get(row["token"])
@@ -1577,6 +1585,9 @@ def _page(row: dict, rows: list[dict]) -> Path:
                 + _change(row) + _rules(row) + _context(row, rows))
         faq = _faq(row)
     names = _name_section(row, rows)
+    comparison = _comparison(row, related)
+    if comparison:
+        body += f"<p>{comparison}</p>"
     modified = "2026-12-09" if names else ("2026-12-03" if source else ("2026-11-21" if pointer else None))
     if token in {"ExaSearchBot", "KeenableBot"}:
         modified = "2026-12-16"
@@ -1629,11 +1640,11 @@ INDEX_STYLE = '''<style>
 </style>'''
 
 
-def _index(rows: list[dict], method: dict) -> Path:
+def _index(rows: list[dict], method: dict, related=None) -> Path:
     eligible = [r for r in rows if r["overall"]["named"] >= method["minimum_named"]]
     headers = [f'<button type="button" data-crawler-sort="{i}" aria-pressed="false">{label}</button>'
                for i, label in enumerate(["Token", "Operator", "Purpose", "Named by", "Blocked by"])]
-    table = _table(headers, [[f'<a href="{_url(r)}">{escape(r["token"])}</a>',
+    table = _table(headers, [[f'<a href="{_url(r)}">{escape(r["token"])}</a>{_comparison(r, related)}',
                              f'<span class="crawler-operator" title="{escape(r["operator"])}">{escape(r["operator"])}</span>'
                              f'<span class="crawler-counts">· named by {_n(r["overall"]["named"])} ({_p(r["overall"]["named_pct"])}) '
                              f'· blocked by {_n(r["overall"]["blocked"])} ({_p(r["overall"]["blocked_pct"])})</span>',
@@ -1653,12 +1664,12 @@ how many files we could read, and how the leading sites compare.
                   published="2026-11-11", modified="2026-12-09", closer=_next_step("ai-crawlers-index"))
 
 
-def build_all(*, skip_paths=()) -> list[Path]:
+def build_all(*, related=None) -> list[Path]:
     write_data()
     data = F.ai_crawler_pages()
-    pages = [_page(row, data["rows"]) for row in data["rows"]
-             if row["publish"] and _url(row) not in skip_paths]
-    return [_index(data["rows"], data["method"]), *pages]
+    pages = [_page(row, data["rows"], related) for row in data["rows"]
+             if row["publish"]]
+    return [_index(data["rows"], data["method"], related), *pages]
 
 
 if __name__ == "__main__":
