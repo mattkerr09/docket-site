@@ -1155,7 +1155,7 @@
   "hash": "bb47183a526356d5"
  },
  "checks/index-canonical-conflict/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-20",
   "hash": "d84fa5a6f28ca8e8"
  },
@@ -1180,7 +1180,7 @@
   "hash": "d63776b7471c8e3f"
  },
  "checks/index-noindex/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-20",
   "hash": "805c506b3c9c7209"
  },
