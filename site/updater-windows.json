@@ -1,0 +1,11 @@
+{
+  "version": "1.3.177",
+  "notes": "Check Engine SEO 1.3.177\n\n**50% off, only $19.50 until December 24.** [Buy Check Engine](https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=release-notes)\n\n**Check Engine is free to try: run a full audit of any site without a key and see your score, how many problems each area has, the name of every problem, and the most important problem in full with its fix. [Buy it once](https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=release-notes) to see the fix for every other problem, the ranked plan and the markup to paste. 30-day refund, no conditions.**\n\nBuying is easier, and the Windows app keeps itself tidier.\n\n- *Buy always gives you a way through.* If your browser does not open, the app shows the address with a button to copy it.\n- *Page titles on Windows.* A title with an & in it is now read exactly as people see it.\n- *A tidier Windows app.* Old temporary browser folders are cleared when the app starts.\n- Your licence key, settings and past reports carry over as before.\n\n202 checks across 13 areas.",
+  "pub_date": "2026-12-22T13:52:12Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS3ZMM21oQ2luaTBqMi9XWDIyOUN0cE10bTRaTFdjd0VZS0Y4dWwrcjRCNXhQL3oxVVM2MHk2VXRHMzVwRkRxNHZZYnE1K2dUVHoraWd5Sitxa2YyNzBTeU1TUE56dUFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTQ3MTY2CWZpbGU6Q2hlY2stRW5naW5lLVNFTy0xLjMuMTc3LXg2NC1zZXR1cC5leGUKNmNCdEE3L1pKM1NWWUxOL0E0OXJFbk5mMXpJS2hMVE54ZmcxY0t1R2dZTHVGMThoVzVadENyZW50NjA0TVBQWExLVGpHUnRwdjl4UGZSSGx4cWZaQ0E9PQo=",
+      "url": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.177/Check-Engine-SEO-1.3.177-x64-setup.exe"
+    }
+  }
+}

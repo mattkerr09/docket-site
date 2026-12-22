@@ -142,6 +142,10 @@ def main() -> None:
     published = {a["name"]: a for a in assets}
     if len(published) != len(assets):
         fail(f"{tag} has duplicate asset names")
+    # The Windows installer may belong to an earlier or later release than the Macs' (platform_feeds.py).
+    win, win_tag = data.get("win_setup_name", ""), "v" + (data.get("win_version") or data["version"])
+    if win and win_tag != tag:
+        published |= {a["name"]: a for a in (_release(REPO, win_tag) or {}).get("assets", []) if a["name"] == win}
     try:
         archive = names.select_name(published, names.apple_updater())
     except FileNotFoundError as exc:

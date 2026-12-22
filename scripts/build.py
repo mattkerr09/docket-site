@@ -29,6 +29,7 @@ import search_quality_cut
 sys.path.append(str(HERE / "articles"))
 
 import facts as F  # noqa: E402
+import platform_feeds  # noqa: E402
 from render import BASE, DATA, MAC_HW, MACOS, OFFER, PRICE, PROCESSOR, SITE, SUPPORT_EMAIL, WINDOWS, render, with_next_step  # noqa: E402
 from render import DOWNLOAD_TARGETS, LANDING_SOURCE_PATTERN  # noqa: E402
 from render import content_date as _content_date  # noqa: E402
@@ -2306,7 +2307,8 @@ def main() -> int:
     build_id = stamp_build_id()
     print(f"build id {build_id}. Stamped into every page and data/build-id.txt")
 
-    sale_line_in_update_notes()
+    for feed in (platform_feeds.SHARED, *platform_feeds.FEEDS.values()):
+        sale_line_in_update_notes(SITE / feed)
     print(f"built {len(pages)} pages")
     for p in sorted(pages):
         print("  " + p.relative_to(SITE.parent).as_posix())

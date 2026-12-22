@@ -19,6 +19,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import app_path  # noqa: E402
 import release_names as names  # noqa: E402
 import stage_updates_mirror as mirror  # noqa: E402
+import platform_feeds  # noqa: E402
 
 import base64
 import json
@@ -145,7 +146,7 @@ def _download_links_point_at_this_release() -> None:
 
     for key, candidates in (("dmg_name", names.arm64_dmg(version)),
                             ("intel_dmg_name", names.intel_dmg(version)),
-                            ("win_setup_name", names.windows_setup(version))):
+                            ("win_setup_name", names.windows_setup(data.get("win_version") or version))):
         if (name := data.get(key)) and name not in candidates:
             fail(f"download.json {key} is {name!r}. Expected one of: {', '.join(candidates)}")
 
@@ -243,7 +244,14 @@ def main() -> None:
         if key not in data:
             fail(f"updater.json has no {key!r}")
 
-    platforms = data["platforms"]
+    if wrong := platform_feeds.problems(SITE):
+        fail("; ".join(wrong))
+    # From here on, the Macs' own file: it is the newest one, and the shared file was just held against it.
+    offered = len(data["platforms"])
+    windows = json.loads((SITE / platform_feeds.FEEDS["windows"]).read_text())
+    shared, data = data, json.loads((SITE / platform_feeds.FEEDS["darwin"]).read_text())
+
+    platforms = data["platforms"] | windows["platforms"]
     if not platforms:
         fail("updater.json lists no platforms, so it offers nothing to anybody")
 
@@ -291,7 +299,8 @@ def main() -> None:
              f"the customer, so publishing it would show them a path.")
 
     try:
-        mirror.mirror_entries(data)
+        for feed in (shared, data, windows):
+            mirror.mirror_entries(feed)
         TGZ, SIG = names.signed_asset(APP / "dist", names.apple_updater())
     except (OSError, ValueError) as exc:
         fail(str(exc))
@@ -323,7 +332,9 @@ def main() -> None:
     crypto = ("signature verifies against the app's pubkey" if verified
               else f"SIGNATURE NOT CRYPTOGRAPHICALLY CHECKED — {detail}")
     print(f"UPDATER ok — {data['version']} (tarball agrees), {crypto} "
-          f"({size} KB tarball), {len(platforms)} platform(s)")
+          f"({size} KB tarball), {offered} platform(s)"
+          + (f"; Windows is on {windows['version']}, and older copies are offered {shared['version']}"
+             if shared["version"] != data["version"] else ""))
 
 
 if __name__ == "__main__":

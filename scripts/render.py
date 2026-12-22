@@ -750,7 +750,7 @@ MACS = "Macs with Apple silicon or Intel" if INTEL else "Apple Silicon Macs"
 #: 64-bit Windows and the signature. Not a Windows version floor, not ARM, not SmartScreen.
 WIN_SETUP_NAME = _facts.win_setup_name()
 WINDOWS = bool(WIN_SETUP_NAME)
-WIN_SETUP = f"{REPO}/releases/download/{RELEASE}/{WIN_SETUP_NAME}" if WINDOWS else ""
+WIN_SETUP = f"{REPO}/releases/download/v{_facts.win_version()}/{WIN_SETUP_NAME}" if WINDOWS else ""
 WIN_SETUP_SIZE = _facts.win_setup_size_str()
 WIN_PUBLISHER = "Kerr & Company LLC"
 #: What there is no build of.

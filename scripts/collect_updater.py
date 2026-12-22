@@ -22,6 +22,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import app_path  # noqa: E402
 import release_names as names  # noqa: E402
 import stage_updates_mirror as mirror  # noqa: E402
+import platform_feeds  # noqa: E402
 
 import argparse
 import datetime
@@ -116,6 +117,40 @@ def _notes_text(value: str) -> str:
     return text
 
 
+def windows_entry(win: pathlib.Path, win_sig: pathlib.Path, base_url: str) -> dict:
+    """The URL is the installer itself: Tauri 2 downloads it and runs it."""
+    signature = win_sig.read_text().strip()
+    if not signature:
+        sys.exit(f"{win_sig} is empty; refusing to publish a Windows entry that rejects every update")
+    if win.is_symlink() or not win.is_file() or win.stat().st_size == 0:
+        sys.exit(f"{win} is missing or empty; refusing a manifest that cites an update file that cannot be installed")
+    return {"signature": signature, "url": f"{base_url}/{win.name}"}
+
+
+def windows_download(win: pathlib.Path) -> dict:
+    return {"win_setup_name": win.name, "win_setup_bytes": win.stat().st_size,
+            "win_setup_mb": round(win.stat().st_size / 1_000_000, 1)}
+
+
+def collect_windows(args, notes: str, base_url: str, dist: pathlib.Path) -> None:
+    """A Windows release on its own: its update file and its download, and nothing of the Macs'."""
+    if args.source != "github":
+        sys.exit("--only windows works with --source github")
+    win, win_sig = names.signed_asset(dist, names.windows_setup(args.version))
+    data = {"version": args.version, "notes": notes,
+            "pub_date": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+            "platforms": {"windows-x86_64": windows_entry(win, win_sig, base_url)}}
+    path = OUT.parent.parent / "data" / "download.json"
+    sizes = json.loads(path.read_text())
+    sizes.update(windows_download(win), win_version=args.version)
+    if args.version == sizes["version"]:
+        del sizes["win_version"]
+    written = platform_feeds.write(data, OUT.parent)
+    path.write_text(json.dumps(sizes, indent=2) + "\n")
+    print(f"  windows   : {args.version}, {win.stat().st_size / 1_000_000:.1f} MB ({win.name})")
+    print(f"  written   : {', '.join(written)} in {OUT.parent}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", required=True,
@@ -156,6 +191,9 @@ def main() -> None:
                     help="updater download host. Default github: the manifest cites the release assets "
                          "and Pages carries no update binaries (the mirror's 157 MB artifacts timed out "
                          "the Pages deploy twice on 10 Nov 2026). Use mirror to host them on the site again")
+    ap.add_argument("--only", choices=("mac", "windows"),
+                    help="this release has builds for one system: write that system's update file and downloads, and "
+                         "leave the shared file and the other system's where they are")
     args = ap.parse_args()
     if not args.tag:
         args.tag = f"v{args.version}"
@@ -165,8 +203,11 @@ def main() -> None:
                 else f"{mirror.MIRROR}/{args.version}")
 
     dist = APP / "dist"
+    if args.only == "windows":
+        return collect_windows(args, notes, base_url, dist)
     TGZ, SIG = names.signed_asset(dist, names.apple_updater())
-    win, win_sig = names.signed_asset(dist, names.windows_setup(args.version))
+    if not args.only:
+        win, win_sig = names.signed_asset(dist, names.windows_setup(args.version))
     dmg = names.resolve(dist, names.arm64_dmg(args.version))
     # Intel is optional only when no archive or signature under either name exists.
     intel = not args.no_intel and any((dist / name).exists() for name in
@@ -206,15 +247,9 @@ def main() -> None:
             "signature": sig_x86,
             "url": f"{base_url}/{TGZ_X86.name}",
         }
-    # Windows is required and its update signature belongs to the selected installer.
-    # The URL is the installer itself: Tauri 2 downloads it and runs it.
-    sig_win = win_sig.read_text().strip()
-    if not sig_win:
-        sys.exit(f"{win_sig} is empty; refusing to publish a Windows entry that rejects every update")
-    data["platforms"]["windows-x86_64"] = {
-        "signature": sig_win,
-        "url": f"{base_url}/{win.name}",
-    }
+    # Windows is required unless --only mac, and its update signature belongs to the selected installer.
+    if not args.only:
+        data["platforms"]["windows-x86_64"] = windows_entry(win, win_sig, base_url)
     selected = tuple(entry["url"].rsplit("/", 1)[-1] for entry in data["platforms"].values())
     if args.source == "github":
         # The mirror's staging proves each file is a regular, nonempty file before a manifest can cite it. The release
@@ -231,7 +266,7 @@ def main() -> None:
             mirror.publish_plan(data, OUT.parent.parent / ".updates-cache")
         except (OSError, ValueError) as exc:
             sys.exit(f"UPDATES MIRROR FAIL - {exc}")
-    OUT.write_text(json.dumps(data, indent=2) + "\n")
+    written = platform_feeds.write(data, OUT.parent)
 
     # The download size, recorded so the site cannot claim one and ship
     # another. Decimal MB, because that is what a browser's download panel and
@@ -252,6 +287,7 @@ def main() -> None:
         # the right place: download.json went stale, so the ACTION gate refused
         # the deploy for pinning an old release.
         size_path = OUT.parent.parent / "data" / "download.json"
+        before = json.loads(size_path.read_text()) if args.only else {}
         size_path.write_text(json.dumps({
             "version": args.version,
             "tag": args.tag,
@@ -342,15 +378,15 @@ def main() -> None:
         # Windows copies, and the installer is only here when windows_release.py took it from a
         # SIGNED run that passed the customer path. Otherwise the keys go, as Linux's do above.
         if "windows-x86_64" in data["platforms"]:
-            sizes.update({
-                "win_setup_name": win.name,
-                "win_setup_bytes": win.stat().st_size,
-                "win_setup_mb": round(win.stat().st_size / 1_000_000, 1),
-            })
+            sizes.pop("win_version", None)
+            sizes.update(windows_download(win))
             print(f"  windows   : {win.stat().st_size / 1_000_000:.1f} MB ({win.name})")
+        elif before.get("win_setup_name"):
+            # A Mac release: Windows keeps the installer it had, under the release that carries it.
+            sizes.update({k: v for k, v in before.items() if k.startswith("win_")})
+            sizes.setdefault("win_version", before["version"])
+            print(f"  windows   : stays on {sizes['win_version']}")
         else:
-            for k in ("win_setup_name", "win_setup_bytes", "win_setup_mb"):
-                sizes.pop(k, None)
             print("  windows   : not offered")
         size_path.write_text(json.dumps(sizes, indent=2) + "\n")
 
@@ -358,7 +394,7 @@ def main() -> None:
     print(f"  version   : {args.version}")
     print(f"  tarball   : {TGZ.name} ({TGZ.stat().st_size // 1024} KB, sha {digest})")
     print(f"  signature : {len(signature)} chars, read from {SIG.name}")
-    print(f"  written   : {OUT}")
+    print(f"  written   : {', '.join(written)} in {OUT.parent}")
 
     # The GitHub Action installs a pinned tag, and that pin is a second place
     # the current version lives. It drifted the moment 0.1.47 was published:

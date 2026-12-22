@@ -163,6 +163,7 @@ echo "==> founding-offer gate"
 "$PY" scripts/test_closed_sale_gates_1203.py || exit 1
 "$PY" scripts/test_thank_you_sale_lines.py || exit 1
 "$PY" scripts/test_update_notes_sale_line.py || exit 1
+"$PY" scripts/test_platform_feeds.py || exit 1
 "$PY" scripts/test_node_guard.py || exit 1
 "$PY" scripts/test_sale_strip.py || exit 1
 
@@ -301,9 +302,6 @@ if [ -n "$(git status --porcelain site data/build-id.txt)" ]; then
   git commit -qm "${1:-site: rebuild}"
 fi
 
-echo "==> updater mirror cache gate"
-"$PY" scripts/verify_updates_mirror.py --offline || exit 1
-
 echo "==> phone Buy gate"
 # On an iPhone screen the price and Buy come first on /pricing/, the chat button never covers a price or a Buy link, and
 # no page tested slides sideways. One retry: it loads the live chat button.
@@ -312,6 +310,9 @@ echo "==> phone Buy gate"
 echo "==> top Buy gate"
 # Every crawler, check and survey guide has one line and a priced Buy straight after its answer, and keeps the one at the foot.
 "$PY" scripts/test_top_buy.py || exit 1
+
+echo "==> updater mirror cache gate"
+"$PY" scripts/verify_updates_mirror.py --offline || exit 1
 
 echo "==> push main"
 git push -q origin main

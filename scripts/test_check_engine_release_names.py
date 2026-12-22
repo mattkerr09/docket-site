@@ -17,6 +17,7 @@ import unittest
 
 sys.dont_write_bytecode = True
 import release_names as names
+import platform_feeds
 import stage_updates_mirror as mirror
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -57,7 +58,8 @@ class ReleaseNameTests(unittest.TestCase):
         (self.root / "site").mkdir()
         (self.root / "data").mkdir()
         (self.root / "data/checks.csv").write_text("id\nfixture\n")
-        for filename in (*[name + ".py" for name in FILES], "release_names.py", "app_path.py", "verify_download_path.py"):
+        for filename in (*[name + ".py" for name in FILES], "release_names.py", "app_path.py", "platform_feeds.py",
+                         "verify_download_path.py"):
             shutil.copyfile(SCRIPTS / filename, self.root / "scripts" / filename)
         shutil.copyfile(SCRIPTS.parent / "action.yml", self.root / "action.yml")
         self.app = self.base / "app"
@@ -102,11 +104,46 @@ class ReleaseNameTests(unittest.TestCase):
             (self.dist / f"{prefix}-{version}-x64-setup.exe.sig").write_text("sig-win")
         return version
 
-    def collect(self, version, **kwargs):
-        return self.run_script("collect_updater", args=("--version", version, "--notes", "Release notes"), **kwargs)
+    def collect(self, version, only="", **kwargs):
+        return self.run_script("collect_updater", args=("--version", version, "--notes", "Release notes",
+                                                        *(("--only", only) if only else ())), **kwargs)
 
     def manifest(self):
         return json.loads((self.root / "site/updater.json").read_text())
+
+    def publish(self, manifest):
+        platform_feeds.write(manifest, self.root / "site")
+
+    def feed_versions(self):
+        return [json.loads((self.root / "site" / name).read_text())["version"]
+                for name in ("updater.json", "updater-darwin.json", "updater-windows.json")]
+
+    def test_a_mac_release_leaves_windows_where_it_is_and_windows_follows_alone(self):
+        self.collect(self.fixture("old"))
+        for path in self.dist.iterdir():
+            path.unlink()
+        new = self.fixture("new")
+        setups = [p for p in self.dist.iterdir() if "x64-setup" in p.name]
+        kept = {p: p.read_bytes() for p in setups}
+        for path in setups:
+            path.unlink()
+        self.collect(new, ok=False)
+        self.collect(new, only="mac")
+        self.assertEqual(self.feed_versions(), ["1.3.166", new, "1.3.166"])
+        download = json.loads((self.root / "data/download.json").read_text())
+        self.assertEqual((download["version"], download["win_version"]), (new, "1.3.166"))
+        self.assertEqual(download["win_setup_name"], "Docket-1.3.166-x64-setup.exe")
+        self.run_script("verify_updater")
+        for path, data in kept.items():
+            path.write_bytes(data)
+        self.collect(new, only="windows")
+        self.assertEqual(self.feed_versions(), ["1.3.166", new, new])
+        self.collect(new)
+        self.assertEqual(self.feed_versions(), [new] * 3)
+        download = json.loads((self.root / "data/download.json").read_text())
+        self.assertNotIn("win_version", download)
+        self.assertEqual(download["win_setup_name"], f"Check-Engine-SEO-{new}-x64-setup.exe")
+        self.run_script("verify_updater")
 
     def candidates_in(self, result, candidates):
         output = result.stdout + result.stderr
@@ -288,10 +325,10 @@ class ReleaseNameTests(unittest.TestCase):
         for filename in names.apple_updater():
             data = json.loads(json.dumps(original))
             data["platforms"]["darwin-x86_64"]["url"] = f"{mirror.RELEASE}/v{version}/{filename}"
-            (self.root / "site/updater.json").write_text(json.dumps(data))
+            self.publish(data)
             result = self.run_script("verify_updater", ok=False)
             self.assertIn("points at the Apple silicon tarball", result.stdout)
-        (self.root / "site/updater.json").write_text(json.dumps(original))
+        self.publish(original)
         selected = self.dist / names.apple_updater()[0]
         self.archive(selected, "1.3.166", "Check Engine SEO.app")
         self.assertIn("tarball contains 1.3.166", self.run_script("verify_updater", ok=False).stdout)

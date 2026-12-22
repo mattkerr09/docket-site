@@ -1447,6 +1447,11 @@ def win_setup_name() -> str:
     return download().get("win_setup_name", "")
 
 
+def win_version() -> str:
+    """The release the Windows installer belongs to: the site's own unless only the Macs have that one yet."""
+    return download().get("win_version") or download()["version"]
+
+
 def win_setup_size_str() -> str:
     mb = download().get("win_setup_mb")
     return f"{mb:.1f} MB" if mb else ""

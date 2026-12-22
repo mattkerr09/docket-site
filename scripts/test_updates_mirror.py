@@ -123,7 +123,7 @@ class MirrorTests(unittest.TestCase):
         self.env["DOCKET_APP"] = str(self.app)
         (self.root / "scripts").mkdir()
         for name in ("stage_updates_mirror.py", "verify_updates_mirror.py",
-                     "collect_updater.py", "app_path.py", "release_names.py"):
+                     "collect_updater.py", "app_path.py", "release_names.py", "platform_feeds.py"):
             shutil.copyfile(SCRIPTS / name, self.root / "scripts" / name)
         (self.root / "site").mkdir()
         shutil.copyfile(SCRIPTS.parent / ".gitignore", self.root / ".gitignore")
