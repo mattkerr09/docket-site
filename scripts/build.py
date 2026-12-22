@@ -2293,10 +2293,9 @@ def sale_line_in_update_notes(path: Path = SITE / "updater.json") -> None:
     raw = path.read_text(encoding="utf-8")
     data = json.loads(raw)
     title, _, rest = data["notes"].partition("\n\n")
-    rest = re.sub(r"^\*\*Check Engine is (?:only )?\$[^\n]*\n\n", "", rest)
+    rest = re.sub(r"^\*\*(?:Check Engine is (?:only )?\$|\d+% off, )[^\n]*\n\n", "", rest)
     if OFFER["sale"]:
-        price = re.sub(r"^\d+% off, ", "", OFFER["text"].rstrip("."))
-        rest = (f"**Check Engine is {price}, paid once.** "
+        rest = (f"**{OFFER['text'].rstrip('.')}.** "
                 f"[Buy Check Engine](https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=release-notes)\n\n{rest}")
     data["notes"] = f"{title}\n\n{rest}"
     new = json.dumps(data, indent=2, ensure_ascii=raw.isascii()) + ("\n" if raw.endswith("\n") else "")
