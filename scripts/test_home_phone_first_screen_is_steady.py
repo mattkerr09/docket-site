@@ -6,6 +6,7 @@ import re
 import subprocess
 import unittest
 
+from node_guard import finishing
 from test_sale_bar_tag import OFFER_URL
 from render import HAS_SAMPLE, INTEL, WINDOWS
 
@@ -294,7 +295,7 @@ class HomePhoneTests(unittest.TestCase):
         self.assertTrue(buy.get("data-ev-price"))
 
     def test_in_browser(self):
-        result = subprocess.run(["node", "-e", BROWSER_CHECK, str(HOME_PAGE), HERO_BUY, HERO_SEND,
+        result = subprocess.run(["node", "-e", finishing(BROWSER_CHECK), str(HOME_PAGE), HERO_BUY, HERO_SEND,
                                  OFFER], capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         print(result.stdout.strip())

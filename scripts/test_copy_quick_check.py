@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 
+from node_guard import finishing
 from test_website_checker_page import Page, ROUTE, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -381,6 +382,8 @@ def main():
             url = urlsplit(attrs['href'])
             if url.path in {'/buy/', '/dl/'}:
                 assert not url.netloc and parse_qs(url.query)['src'] == [attrs['data-ev-button']]
+            elif url.path == '/download/':
+                assert attrs['data-ev'] == 'Send Mac Link' and 'data-phone-send' in attrs, attrs
             else:
                 assert attrs['data-ev'] == 'Sample report' and url.path.startswith('/assets/'), attrs
         script = current['script']
@@ -389,14 +392,14 @@ def main():
         assert 'window.plausible(' in script
         page = Page(raw)
         assert all('copy' not in attrs['src'] for tag, attrs in page.tags if tag == 'script' and 'src' in attrs)
-        run(destination, ['node', '-e', NODE_TEST], payload=json.dumps(current))
+        run(destination, ['node', '-e', finishing(NODE_TEST)], payload=json.dumps(current))
         # Plant a copy handler that reuses the preceding site's summary.
         mutant = dict(current, staleOnly=True)
         assert current['script'].count('const text = summary;') == 1
         mutant['script'] = current['script'].replace(
             'const text = summary;',
             'const text = window.oldSummary || summary; window.oldSummary = text;', 1)
-        control = run(destination, ['node', '-e', NODE_TEST], expected=1, payload=json.dumps(mutant))
+        control = run(destination, ['node', '-e', finishing(NODE_TEST)], expected=1, payload=json.dumps(mutant))
         assert 'stale summary leaked into the next copy' in control.stderr, control.stderr
         print('CONTROL ok: stale-summary mutation failed with exit 1', flush=True)
         for command in (

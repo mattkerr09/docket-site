@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "articles"))
 import ai_assistants  # noqa: E402
+from node_guard import finishing  # noqa: E402
 import pages  # noqa: E402
 from render import LANDING_SOURCE_JS  # noqa: E402
 
@@ -37,7 +38,7 @@ def page(module, builder):
 
 
 def node(script: str):
-    result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+    result = subprocess.run(["node", "-e", finishing(script)], capture_output=True, text=True)
     if result.returncode:
         raise AssertionError(f"Node exited {result.returncode}: {result.stdout}{result.stderr}")
 

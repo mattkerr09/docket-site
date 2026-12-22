@@ -14,6 +14,7 @@ import sys
 import tempfile
 from urllib.parse import parse_qs, urlsplit
 
+from node_guard import finishing
 import render
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -372,7 +373,7 @@ def main():
         run(destination, [sys.executable, 'scripts/build.py'])
         run(destination, [sys.executable, 'scripts/verify_link_graph.py'])
         script, ids = check_page(destination)
-        node = subprocess.run(['node', '-e', NODE_TEST], input=json.dumps({'script': script, 'ids': ids}),
+        node = subprocess.run(['node', '-e', finishing(NODE_TEST)], input=json.dumps({'script': script, 'ids': ids}),
                               text=True, capture_output=True)
         print(node.stdout + node.stderr, end='')
         assert node.returncode == 0, f'node exit {node.returncode}'

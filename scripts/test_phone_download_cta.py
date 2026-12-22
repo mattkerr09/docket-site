@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import brand
+from node_guard import finishing
 import build
 import render
 sys.path.insert(1, str(HERE / "articles"))
@@ -308,7 +309,7 @@ async function check(href, expected, mode) {
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
 '''.replace("__SOURCE__", json.dumps(source))
-        result = subprocess.run(["node", "-e", harness], capture_output=True, text=True)
+        result = subprocess.run(["node", "-e", finishing(harness)], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 

@@ -7,6 +7,7 @@ import subprocess
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
+from node_guard import finishing
 from test_sale_bar_tag import TAG as SALE_BAR_TAG
 
 
@@ -57,7 +58,8 @@ def check_tool():
     from render import PLAUSIBLE_LOADER
     assert scripts == ["https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js",
                        PLAUSIBLE_LOADER.split('"')[1]], "only the hub and the site event loader are expected"
-    assert not any(tag == "form" and ("action" in attrs or "method" in attrs)
+    # method="post" keeps what was typed out of the address bar if the page's script never starts.
+    assert not any(tag == "form" and ("action" in attrs or attrs.get("method") != "post")
                    for tag, attrs in page.tags), "the generator must stay in the browser"
     ids = {attrs["id"]: attrs for tag, attrs in page.tags if "id" in attrs}
     assert "readonly" in ids["llms-output"]
@@ -210,7 +212,7 @@ main().catch(error => { console.error(error); process.exitCode = 1; });
 
 def check_generator_script(page):
     script = next(script for script in page.scripts if "const form = document.getElementById('llms-form')" in script)
-    result = subprocess.run(["node", "-e", NODE_TEST], input=json.dumps(script),
+    result = subprocess.run(["node", "-e", finishing(NODE_TEST)], input=json.dumps(script),
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
     print(result.stdout.strip())
