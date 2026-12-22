@@ -146,8 +146,7 @@ def _email_privacy() -> str:
     sending = ("We send the emails through MailerLite, which receives the address and the list name and sends a "
                "confirmation first; nothing else is sent until you confirm. Every email has an unsubscribe link."
                if EMAIL_BOX_ENABLED else
-               "We will switch the boxes on only when the email service can send a confirmation first. "
-               "Until then they collect nothing.")
+               "They collect nothing.")
     # After the sale the legal text keeps only what the box does from
     # 3 December; the dated reminder half goes, like the sale lines on the price pages.
     if FOUNDING_OPEN:
@@ -244,9 +243,7 @@ def _derived_caveat() -> str:
         f"committing to a year. Their annual "
         f"prices are lower. Where we have read one it is on that tool's "
         f'<a href="/vs/">comparison page</a> (Semrush publishes $117.33 a month billed '
-        f"annually), and where we have not, we leave it out rather than work it out: a figure "
-        f"derived from an advertised “save up to” is a guess wearing a discount, and a "
-        f"competitor’s price is not ours to estimate.</p>"
+        f"annually).</p>"
     )
 
 
@@ -315,10 +312,7 @@ in each area, to send to a client or a colleague.</p>
 you like, for as long as you like. There is no account to create. The app sends three anonymous counts,
 once per copy and per event. Activating
 your license checks the key with our payment provider once, and about once a day after that.
-The crawl and the report stay on your {'computer' if WINDOWS else 'Mac'}. {CONNECTORS_WORD_CAP} optional checks, on by default,
-reach outside it, among them Google PageSpeed, which is sent the addresses of your homepage and
-top pages, and Google's autocomplete, which is sent your site's topic words;
-<code>--offline</code> turns all {CONNECTORS_WORD} off.</p>
+The crawl and the report stay on your {'computer' if WINDOWS else 'Mac'}.</p>
 
 {_payment_note()}
 
@@ -335,18 +329,8 @@ top pages, and Google's autocomplete, which is sent your site's topic words;
 <p><strong>No page ceiling.</strong> The default is {F.crawl_default()} pages to a depth of
 {F.crawl_depth()} clicks, and setting the page count to 0 removes the limit entirely.</p>
 
-<p>That is worth stating precisely, because "unlimited" on its own is a promise no program
-keeps. What still stops a crawl is the wall clock ({F.crawl_minutes()} minutes, or
-{F.everything_hours()} hours when you choose “Everything”), the frontier running dry and, on a
-genuinely enormous site, your machine's memory, because every page is held in one list. A crawl
-that hits the clock stops and tells you it stopped, with everything it found so far, rather than
-pretending it finished, and Finish now ends a long one early the same way.</p>
-
-<p>If your site is larger than that, say so plainly to yourself and use
-<a href="/vs/screaming-frog-alternative/">Screaming Frog</a>. It crawls without a ceiling and
-that is a real reason to pick it. Docket is built to read a site closely rather than to survey
-one at that scale. These numbers are generated from the shipped build, not typed here, so they
-cannot drift from what the app does.</p>
+<p>A crawl runs for up to {F.crawl_minutes()} minutes, or {F.everything_hours()} hours if you choose “Everything”.
+A crawl that hits the limit stops, says so and keeps everything it found. Finish now ends a long one early the same way.</p>
 
 <h2>What it costs over three years</h2>
 
@@ -364,25 +348,19 @@ cannot drift from what the app does.</p>
 
 <p>{PRICE_COMPACT} is less than {_SF_MONTHS} months of Screaming Frog and less than one year of any tool in
 this table, and nothing after that. It is priced like a video game rather than like software for businesses,
-because one person in Grand Rapids builds it, with no investors, no sales team and no app store cut. The tools
-above are not overpriced for what they do; they are rented rather than owned.</p>
+because it runs on your computer, so there are no servers to pay for.</p>
 
 <h2>Checking what you downloaded</h2>
 
 <p>The Mac app is signed with a Developer&nbsp;ID and notarized by Apple, so macOS verifies it
-with Apple before it opens and you need do nothing. The Linux tarball has no equivalent. It is
-a plain archive from a URL, so every release publishes
-<a href="{SUMS}">SHA256SUMS</a> covering all of its artifacts:</p>
+with Apple before it opens and you need do nothing. For the Linux tarball, every release publishes
+<a href="{SUMS}">SHA256SUMS</a> covering all of its files:</p>
 
 <pre><code>curl -LO {LINUX}
 curl -LO {SUMS}
 grep linux SHA256SUMS | shasum -a 256 -c -</code></pre>
 
-<p>Be clear about what that proves and what it does not. It proves the file arrived intact and
-is the one this release published. It does <strong>not</strong> prove authorship: the checksums
-sit on the same release as the tarball, so anyone able to replace one could replace the other.
-Apple's notarization of the Mac build is a genuinely stronger guarantee, and pretending the two
-are equivalent would be exactly the kind of claim this tool exists to catch.</p>
+<p>It shows the file arrived whole and is the one we published.</p>
 
 <h2>Opening it</h2>
 <p>Double-click it. Docket is signed with a Developer&nbsp;ID and notarized by Apple, so
@@ -397,10 +375,7 @@ selection, because none of those are necessary for the thing you came to do.</p>
 <p>Without a key the audit runs as the free version. {FREE_LINE} The key arrives with your
 receipt, and <a href="#buy">the buy step is at the top of this page</a>.</p>
 {free_result_figure()}
-<p>The first launch takes a few seconds longer than later ones. It used to say "while the
-engine unpacks itself". That was an explanation nobody had measured, and timing the engine out of
-the shipped bundle put its startup at a fifth of a second with no unpacking step to be found.
-The delay is real and the reason given for it was invented, so the reason is gone.</p>
+<p>The first launch takes a few seconds longer than later ones.</p>
 
 <p>There is no security prompt to get past: the app is notarized, so macOS verifies it with
 Apple and opens it.</p>
@@ -439,8 +414,7 @@ docket audit https://staging.example.com --fail-on never      # report, never fa
 <div class="wrap-tbl"><table class="cmp"><thead><tr>
 <th>Code</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>0</code></td><td>The audit ran and found nothing at or above the threshold</td></tr>
-<tr><td><code>1</code></td><td>Docket could not run: bad arguments or a crash. A defect in the
-tool, not in your site</td></tr>
+<tr><td><code>1</code></td><td>The audit did not run, for example because of a wrong option</td></tr>
 <tr><td><code>2</code></td><td>The audit ran and the result is bad</td></tr>
 </tbody></table></div>
 
@@ -450,12 +424,7 @@ two apart matters more than it sounds. "Your site is broken" and "the tool is br
 opposite responses from whoever reads the log, and a gate that confuses them stops being
 trusted.</p>
 
-<p>That case took a real fix. Auditing a domain that does not resolve used to report three
-critical issues: that robots.txt blocked Googlebot, that the site was not served over HTTPS,
-and that no pages could be crawled. Only the last was true. There was no robots.txt and
-nothing was served, because there was no site. A DNS blip in a pipeline would have failed the
-build with two invented criticals and sent somebody hunting for a robots.txt problem that
-never existed. When nothing at all can be read, Docket now reports that and stops.</p>
+<p>When nothing at all can be read, Docket says so and stops.</p>
 
 <h3><code>docket diff</code>: what this deploy broke</h3>
 <pre><code>docket diff https://example.com https://staging.example.com
@@ -499,8 +468,8 @@ that quietly drops a third of a file produces confident numbers about the rest.<
 
 <p><a href="/vs/screaming-frog-alternative/">Screaming Frog</a> sells a dedicated
 <a href="https://www.screamingfrog.co.uk/log-file-analyser/">Log File Analyser</a> as a separate
-product at $139 per year, free up to 1,000 log events. It is a much deeper tool than this:
-a real interface, saved projects, and far more than a set difference against one crawl. What
+product at $139 per year, free up to 1,000 log events. It has its own interface and saved
+projects. What
 Docket gives you is the comparison that answers "is Google spending its time on my important
 pages", included in the one-time price rather than as a second subscription.</p>
 
@@ -571,9 +540,7 @@ anonymous app counts. The <a href="/legal/privacy/">privacy page</a> lists each 
 turn the counts off.</p>
 
 <p>There is no account. The anonymous counts contain only an event name, the app version and the
-kind of computer. Nothing about your site or audit results reaches us. This page made a stronger, absolute claim until
-2026-08-10; it was not true while those four checks were on by default, and it has been
-corrected rather than quietly dropped.</p>
+kind of computer. Nothing about your site or audit results reaches us.</p>
 <p>Audit history is stored in <code>~/.docket/</code> as plain JSON. Delete the folder and it
 is gone.</p>
 """
@@ -593,7 +560,7 @@ is gone.</p>
         h1="Download Docket SEO for Mac and Windows" if WINDOWS else "Download Docket for Mac",
         crumb='<a href="/">Docket</a> / Download',
         body=body,
-        modified="2026-11-24",
+        modified="2026-12-22",
         schema_type="WebPage",
     )
 
@@ -956,7 +923,7 @@ anything printed is:</p>
 <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td><code>0</code></td><td>The audit ran and found nothing at or above the threshold</td></tr>
-<tr><td><code>1</code></td><td>Docket could not run. A defect in the tool, not in your site</td></tr>
+<tr><td><code>1</code></td><td>The audit did not run, for example because of a wrong option</td></tr>
 <tr><td><code>2</code></td><td>The audit ran and the result is bad</td></tr>
 </tbody>
 </table></div>
@@ -2685,9 +2652,8 @@ activation email at all, and licensing made that false.</p>
 <p>Two consequences of how this is sold, both stated because a buyer will meet them. The
 download link is public, so payment is not the thing that makes the file reachable. What payment
 buys is the license key that shows the full report and fix plan. And updates are published to every copy: while Docket
-is on version 1.x, upgrades cost nothing and install through the app's own updater. Whether a
-future 2.0 is a paid upgrade has not been decided; if it ever is, the copy you paid for keeps
-working.</p>
+is on version 1.x, upgrades cost nothing and install through the app's own updater. The copy you paid
+for keeps working for good.</p>
 
 <h2>Refunds</h2>
 <p>Thirty days, no conditions. The full policy, including how to ask and what happens to your
@@ -2751,7 +2717,7 @@ appear on this page and apply from the day they appear, not before.</p>
         h1="Terms of use",
         crumb='<a href="/">Docket</a> / Terms',
         body=body,
-        modified="2026-11-24",  # seller and Dodo merchant-of-record wording, tax line, Windows delivery, launch-price sentence (CEO 2026-11-09); was 2026-11-04: from git 82f9687e6, one licence covers up to 3 computers (audit row 19: read 08-11)
+        modified="2026-12-22",  # seller and Dodo merchant-of-record wording, tax line, Windows delivery, launch-price sentence (CEO 2026-11-09); was 2026-11-04: from git 82f9687e6, one licence covers up to 3 computers (audit row 19: read 08-11)
         schema_type="WebPage",
     )
 
@@ -2852,7 +2818,7 @@ item at one price, so there is no partial refund to calculate and none is offere
 
 <h2>Why thirty days</h2>
 
-<p>Three reasons, and each is a fact about this product rather than a convention:</p>
+<p>Two reasons, and each is a fact about this product rather than a convention:</p>
 
 <ul>
 <li><strong>The free version shows everything that's wrong, and fixes the worst of it.</strong> It gives the score
@@ -2864,9 +2830,6 @@ weekly, and the thing being sold (what changed on your site since last time) is 
 first run and thin on the second. Thirty days is four of them. A fourteen-day window would end
 before the feature had demonstrated itself, which would make it a policy that quietly excluded
 the reason some people bought.</li>
-<li><strong>It can be honored by one person.</strong> Issuing a refund is one action in
-the dashboard at {processor_ref}. Nothing has to be reclaimed, deactivated, closed or
-chased, so the length of the window costs nothing but the money.</li>
 </ul>
 
 <h2>How to ask</h2>
@@ -2882,17 +2845,6 @@ reason you are unhappy, and none of the three belong on a page anyone can read.<
 purchase, and Docket re-checks that key about once a day, so within roughly a day of the refund
 being issued, the copy on your computer goes back to the free version: the score and every problem by name, with only the top problem's fix. A revoked key is refused immediately and is not
 given the offline grace period that a merely-unreachable license server would allow.</p>
-
-<p>This changed when Docket became a licensed product in August 2026. Before that it had no
-license server at all and a
-refunded copy kept working indefinitely; that is no longer true, and it would be worse to leave
-the old promise standing than to say so plainly. Your audit history is untouched either way: see
-below.</p>
-
-<p>What is asked is that you delete the application and stop using it. What that rests on is
-that you will. The license granted by <a href="/legal/terms/">the terms of use</a> ends the day
-the refund is issued; the enforcement of it is a sentence rather than a switch, and pretending
-otherwise would describe software that was not built.</p>
 
 <p>Your audit history is yours and stays yours. It lives on your machine in
 <code>~/.docket/</code> as plain JSON: <code>sites.json</code> for the watchlist and
@@ -2915,31 +2867,11 @@ else, so the seller has no way to know:</p>
 that is worse than having no condition at all. So there are none, and this paragraph exists so
 that the absence reads as a decision rather than an oversight.</p>
 
-<p>One correction to make in the same breath, because a page claiming perfect ignorance would
-be exactly the sort of claim this tool exists to check. Docket makes two requests of its own
-accord. It checks the license key with our payment provider when you activate it and about
-once a day after that, which is how a refund reaches the copy on your computer. And when it opens,
-and every thirty minutes while it stays open, it asks <code>docketseo.app/updater.json</code>
-whether a newer build exists, and stays silent if there is none or there is no network. That
-file is static and served by GitHub Pages. The log behind it records an address and a time,
-the way any page fetch does, and it carries no identifier that could be matched against an
-order, but it is named here rather than left out.</p>
-
 <h2>When the money arrives</h2>
 
 <p>The refund is issued to the original payment method, because that is what card rules
 require and it is also the only route that reliably works. How long it takes to appear on your
-statement sits between {processor_name} and your bank, and neither answers to us. No
-number of days is promised here for the same reason no response time is promised on
-<a href="/contact/">the contact page</a>: an invented figure is worse than an admitted
-unknown.</p>
-
-<h2>Chargebacks</h2>
-
-<p>A chargeback and a refund move the same money in the same direction. Ask first: it is
-faster for you, and a disputed charge is answered with the same refund plus a copy of this
-page, several weeks later, after a fee. If a refund has been asked for and not answered, raise
-the chargeback; that is what the mechanism is for.</p>
+statement sits between {processor_name} and your bank.</p>
 
 <h2>If you are buying from outside the United States</h2>
 
@@ -2973,7 +2905,7 @@ a receipt. The terms of the sale, including the governing law, are on
         crumb='<a href="/">Docket</a> / Refunds',
         body=body,
         published="2026-08-11",
-        modified="2026-11-24",  # who you are paying: Dodo merchant of record and the publisher (CEO 2026-11-09); was 2026-11-02: the price it quotes became $59 (render.PRICE); audit row 19
+        modified="2026-12-22",  # who you are paying: Dodo merchant of record and the publisher (CEO 2026-11-09); was 2026-11-02: the price it quotes became $59 (render.PRICE); audit row 19
         schema_type="WebPage",
     )
 

@@ -145,8 +145,7 @@ These requests carry a name and order reference, so keep them out of the public 
 <a href="/contact/">More: reporting a security problem</a>.</p>
 
 <h2>What happens next</h2>
-<p>One person reads the inbox and tracker. A report with a URL and check ID gets a specific
-answer. If Docket is wrong, the correction is written down where the mistake was made.
+<p>I read every email myself. Send the page address and the check ID and you'll get a specific answer.
 <a href="/contact/">More: what to expect back</a>.</p>
 <p>For setup or help reading an audit, <a href="/help/">choose a help guide</a>.
 For purchase and setup questions, <a href="/faq/">read the FAQ</a>.</p>

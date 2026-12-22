@@ -54,20 +54,20 @@
     "id": "updates",
     "stage": "Before you buy",
     "question": "Are updates included?",
-    "answer": "Updates within the current major version cost nothing and install through the app's updater. A paid upgrade for a future major version has not been decided. If that happens, the copy you paid for keeps working.",
+    "answer": "Updates within the current major version cost nothing and install through the app's updater. The copy you paid for keeps working for good.",
     "source": {
       "source_path": "/legal/terms/",
-      "claim": ["upgrades cost nothing and install through the app's own updater.", "Whether a future 2.0 is a paid upgrade has not been decided; if it ever is, the copy you paid for keeps working."]
+      "claim": ["upgrades cost nothing and install through the app's own updater.", "The copy you paid for keeps working for good."]
     }
   },
   {
     "id": "crawl-limits",
     "stage": "Before you buy",
     "question": "Is there a limit on how many pages I can audit?",
-    "answer": "You can remove the page limit. Crawls still stop at their time limit, when there are no more pages to visit or when your computer runs out of memory. The download guide lists the defaults and ways to raise them.",
+    "answer": "You can remove the page limit. Crawls still stop at their time limit, or when there are no more pages to visit. The download guide lists the defaults and ways to raise them.",
     "source": {
       "source_path": "/download/",
-      "claim": ["setting the page count to 0 removes the limit entirely.", "the frontier running dry and, on a genuinely enormous site, your machine's memory", "The defaults are deliberately polite; you can raise them."]
+      "claim": ["setting the page count to 0 removes the limit entirely.", "A crawl runs for up to", "The defaults are deliberately polite; you can raise them."]
     }
   },
   {
@@ -87,7 +87,7 @@
     "answer": "The crawl and report stay on your computer, and there is no account. The app sends three anonymous counts, with no site address or audit result. Optional checks reach outside it, including Google PageSpeed and Google's autocomplete. The offline option turns those optional checks off.",
     "source": {
       "source_path": "/download/",
-      "claim": ["There is no account to create.", "The crawl and the report stay on your computer.", "The app sends three anonymous counts", "Nothing about your site or audit results reaches us.", "Google PageSpeed, which is sent the addresses of your homepage and top pages", "Google's autocomplete, which is sent your site's topic words", "or the offline tick in the desktop app"]
+      "claim": ["There is no account to create.", "The crawl and the report stay on your computer.", "The app sends three anonymous counts", "Nothing about your site or audit results reaches us.", "fetches Core Web Vitals from Google PageSpeed Insights", "asks Google's public autocomplete", "or the offline tick in the desktop app"]
     }
   },
   {

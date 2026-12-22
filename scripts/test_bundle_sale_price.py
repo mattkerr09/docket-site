@@ -76,6 +76,9 @@ def check_page(destination, route, src, lead, base_count):
         expected.update(PRICING_AUDIT_LINKS)
     if route == "download":
         expected.update(DOWNLOAD_FREE_LINKS)
+        # 22 Dec 2026: the crawl size section no longer sends a buyer to a rival.
+        expected.subtract({"/vs/screaming-frog-alternative/": 1})
+        expected = +expected
     expected.update(SUPPORT_LINKS)
     assert links == expected, (path, links - expected, expected - links)
     expected_ld = base.replace(render.OFFER["variants"][0]["checkengine"], render.price_sentence())

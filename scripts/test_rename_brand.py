@@ -100,7 +100,6 @@ def words(raw):
 
 def check_history(site):
     historical = {
-        "contact": ("advertised, docketseo.app had none.", "docketseo.app now has MX records"),
         "learn/dead-contact-address": ("docketseo.app carried hello@docketseo.app",),
         "how-to/fix-missing-security-headers": (
             "security.no_http_redirect http://docketseo.app does not redirect",

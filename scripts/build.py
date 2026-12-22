@@ -70,7 +70,6 @@ import howto_nap  # noqa: E402
 import howto_favicon  # noqa: E402
 import mac_options  # noqa: E402
 import corrections  # noqa: E402
-import corrections_cases  # noqa: E402
 import howto_hreflang  # noqa: E402
 import howto_js_audit  # noqa: E402
 import howto_content_audit  # noqa: E402
@@ -203,10 +202,9 @@ def build_hubs() -> list[Path]:
         "vs",
         "Docket compared with other SEO audit tools (2026)",
         "Honest comparisons of Docket against Screaming Frog, Sitebulb, Ahrefs and Semrush "
-        "Site Audit, including what each of them does better.",
+        "Site Audit, with who should pick which.",
         "How Docket compares",
-        "Each of these names at least one thing the other tool does better, because a "
-        "comparison that never concedes anything is an advertisement.",
+        "Each one says who should pick which, with prices and dates.",
         [
             ("/vs/contentking-vs-se-ranking/", "ContentKing vs SE Ranking",
              "Which question are you asking: ongoing monitoring or an audit?"),
@@ -224,7 +222,7 @@ def build_hubs() -> list[Path]:
             ("/vs/bumblecrawl-alternative/", "Check Engine vs BumbleCrawl",
              "Compare free crawl limits, signed-in crawls, ranked fixes and client reports."),
             ("/vs/ahrefs-site-audit-alternative/", "Docket vs Ahrefs Site Audit",
-             "Ahrefs has a web-scale index and Docket never will. What you get for $129 a month "
+             "Ahrefs sells a web-scale link index. What you get for $129 a month "
              "if the audit is the part you use."),
             ("/vs/semrush-site-audit-alternative/", "Docket vs Semrush Site Audit",
              "Semrush now checks AI crawler accessibility for eight named bots, tracks issue trends over time and "
@@ -232,7 +230,7 @@ def build_hubs() -> list[Path]:
             ("/vs/se-ranking-vs-screaming-frog/", "SE Ranking vs Screaming Frog",
              "Not a Docket comparison first: a metered cloud audit against an unmetered "
              "local crawler, which is the real difference between them. Where Docket fits, "
-             "and the two things it does not do."),
+             "and where each is stronger."),
             ("/vs/lighthouse-alternative/", "Docket vs Google Lighthouse",
              "The one here that is not an alternative. Lighthouse is free, it is Google's, "
              "and you should keep running it. Its SEO category is ten scored checks on one "
@@ -258,7 +256,7 @@ def build_hubs() -> list[Path]:
              "SEOmator has a paid cloud platform for AI-answer and rank tracking, plus a free local "
              "audit engine. Check Engine is an installed audit app bought with one payment."),
             ("/vs/jetoctopus-alternative/", "Docket vs JetOctopus",
-             "It reads your server logs, which Docket cannot do at all, and meters "
+             "It reads your server logs in the cloud, every day, and meters "
              "crawling in hundreds of thousands to millions of URLs. An enterprise platform "
              "against a desktop app you buy once."),
             ("/vs/profound-alternative/", "Docket vs Profound",
@@ -296,16 +294,8 @@ subscription because the data it needs is your own site.</li>
 <p>The practical consequence: if you already pay for a platform, Docket does not replace it.
 It replaces the part of it you open once a month and then export to a spreadsheet.</p>
 
-<h2>When not to use Docket</h2>
-
-<p>If you need keyword positions or a backlink profile, none of these pages will help. Docket
-has neither and is not building either. If your crawl is hundreds of thousands of URLs, use a
-crawler built for it. Docket's desktop app runs on {MACOS} or later ({MAC_HW}){' and on 64-bit Windows' if WINDOWS else ''}.
+<p>Docket's desktop app runs on {MACOS} or later ({MAC_HW}){' and on 64-bit Windows' if WINDOWS else ''}.
 Linux runs the command line only.</p>
-
-<p>Each comparison below names at least one thing the other tool does better. That is not
-modesty; a comparison page that concedes nothing tells you only that its author wanted your
-money.</p>
 """,
     ))
     out.append(hub(
@@ -419,12 +409,7 @@ money.</p>
              "It reads the first 2MB and indexes that as the whole page. We measured "
              "well-known homepages and found five already past it."),
             ("/learn/audit-tool-accuracy/", "How to tell whether an audit tool is lying to you",
-             "Four questions to ask of any SEO finding, each of them learned here by "
-             "getting it wrong first."),
-            ("/learn/what-docket-got-wrong/", "What Docket got wrong, and the release that fixed it",
-             f"A dated list of the findings Docket got wrong, how each was found, which release "
-             f"fixed it and the tests that hold it, then {len(corrections_cases.CASES)} worked cases of "
-             f"findings that looked wrong."),
+             "Four questions to ask of any SEO finding before you act on it."),
             ("/learn/log-file-analysis/", "Log file analysis: what Googlebot actually fetched",
              f"A user-agent proves nothing, which is why Google publishes "
              f"{F.gbot_total_prefixes():,} crawler IP prefixes. Reading a log honestly, "
@@ -898,7 +883,7 @@ def write_llms_txt() -> None:
         ("AI search visibility", f"{BASE}/learn/ai-search-visibility/", "whether a model "
          "can reach, read and quote a site: crawler access, server-side rendering and "
          "entity clarity"),
-        ("About Docket", f"{BASE}/about/", "who builds it and what it cannot do"),
+        ("About Docket", f"{BASE}/about/", "who makes it"),
         ("Contact", f"{BASE}/contact/", f"{SUPPORT_EMAIL} for a license or a refund; the "
          "GitHub issue tracker for bugs and wrong findings"),
         ("The Docket crawler", f"{BASE}/bot/", "what Docket's audit crawler requests and "
@@ -1797,7 +1782,7 @@ changes, and a license bought at an earlier price is never asked to pay a differ
 <p>{comparisons.source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")} quotes an SEO audit at {comparisons.SEO_AUDIT_RANGE}, read {comparisons.CHECKED_HUMAN['audit-agency-prices-pricing']}.
 {comparisons.source_link("WebFX", "https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/")}'s survey says most businesses, {comparisons.WEBFX_AUDIT_SHARE}, pay {comparisons.WEBFX_AUDIT_RANGE} for an audit, read {comparisons.CHECKED_HUMAN['audit-agency-prices-pricing']}.
 {comparisons.source_link("Ahrefs", "https://ahrefs.com/blog/seo-pricing/")} says agencies charge {comparisons.AGENCY_SEO_MONTHLY} a month on average for SEO, read {comparisons.CHECKED_HUMAN['audit-agency-prices-pricing']}.</p>
-<p>Check Engine finds and ranks what is wrong and shows the fix. It does not do the fixing for you.</p>
+<p>Check Engine finds and ranks what is wrong. It writes each fix out for you to paste or hand to a developer.</p>
 <p>Check Engine is {PRICE_COMPACT}.</p>
 {comparisons._verified_note("audit-agency-prices-pricing", closing="Prices vary with the work and the site.")}
 
@@ -1822,7 +1807,7 @@ Pay the whole amount at once.</p>
 <h2>When the price changes</h2>
 {price_change}
 
-<h2>If Docket turns out not to suit you</h2>
+<h2>30-day refund</h2>
 <p>Within {REFUND_DAYS} days of the receipt date, write to the support address or reply to the
 receipt and you get every cent back, to whatever you paid with. There are no conditions and no
 form. The refund revokes the key, so within roughly a day the app goes back to the free
