@@ -82,6 +82,8 @@ def check_page(destination, route, src, lead, base_count):
     expected.update(SUPPORT_LINKS)
     # 22 Dec 2026: the footer's Contact column gained the affiliate program's page.
     expected.update({"https://kerrandcompanyholdings.com/affiliates/": 1})
+    # 22 Dec 2026: every footer links the price and the facts page, and /pricing/ names the facts page in its text too.
+    expected.update({"/pricing/": 1, "/facts/": 2 if route == "pricing" else 1})
     assert links == expected, (path, links - expected, expected - links)
     expected_ld = base.replace(render.OFFER["variants"][0]["checkengine"], render.price_sentence())
     # The structured download URL must match the build's exact release.

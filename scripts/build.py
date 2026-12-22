@@ -46,6 +46,7 @@ import best_windows_crawlers  # noqa: E402
 import howto_find_broken_links  # noqa: E402
 import white_label  # noqa: E402
 import comparisons  # noqa: E402
+import facts_page  # noqa: E402
 import vs_bumblecrawl  # noqa: E402
 import ahrefs_first_screen  # noqa: E402
 import real_questions_comparisons  # noqa: E402
@@ -838,6 +839,7 @@ def write_llms_txt() -> None:
     out += links(
         ("Homepage", f"{BASE}/", "what Docket checks, how it ranks what it finds, and "
          "the price"),
+        ("Docket SEO facts", f"{BASE}/facts/", "what it runs on, the price, the license, the checks and what goes online"),
         ("Download Docket SEO for Mac and Windows", f"{BASE}/download/", "the current release, the "
          "requirements, the price, and the command line"),
         ("The Docket Index", f"{BASE}/index/", "who is blocking AI search crawlers, "
@@ -1834,7 +1836,7 @@ version.</p>
 you can see how much is wrong on your site, and the worst of it, before you pay for the rest.</p>
 
 <h2>Before you buy: what it runs on</h2>
-<p>A Mac with {MAC_HW}, on {MACOS} or later{', or a PC with 64-bit Windows' if WINDOWS else ''}. {NO_BUILDS} If
+<p>A Mac with {MAC_HW}, on {MACOS} or later{', or a PC with 64-bit Windows' if WINDOWS else ''}. {NO_BUILDS} <a href="/facts/">All the facts are on one page</a>. If
 you are unsure, open the full sample report first; it shows what an audit hands you.</p>
 {windows_waitlist("pricing")}
 
@@ -2234,6 +2236,7 @@ def main() -> int:
     buy_redirect()
     social_redirects()
     pages.append(pricing_page())
+    pages.append(facts_page.build())
     # Redirect stubs are not sitemap entries, just like the retired article addresses.
     legal_redirect_stubs()
     vs_flat_redirect_stubs(pages)

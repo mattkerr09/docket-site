@@ -137,7 +137,8 @@ def main():
     # Fix it under other words. Those are the only link changes besides Buy Pro.
     menu_removed = (b'<a href="/index/">The Index</a>', b'<a href="/best/">Best</a>', b'<a href="/how-to/">Fix it</a>')
     footer_added = (b'<a href="/best/">Best-of lists</a>', b'<a href="/how-to/">How-to fixes</a>',
-                    b'<a href="https://kerrandcompanyholdings.com/affiliates/" rel="nofollow noopener">Earn with us</a>')
+                    b'<a href="https://kerrandcompanyholdings.com/affiliates/" rel="nofollow noopener">Earn with us</a>',
+                    b'<a href="/pricing/">Price</a>', b'<a href="/facts/">Facts</a>')
     # The page's own Download button opens a new tab: the key is no longer in the address, so leaving the page loses it.
     same_tab = b'<a class="btn" href="/download/">Download Check Engine</a>'
     new_tab = b'<a class="btn" href="/download/" target="_blank" rel="noopener">Download Check Engine</a>'
