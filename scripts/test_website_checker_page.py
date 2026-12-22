@@ -307,7 +307,7 @@ async function main() {
   const retry = setup(() => ++attempt === 1 ? response() : Promise.reject(new Error('offline')));
   await retry.submit();
   await retry.submit();
-  finished(retry, false);
+  finished(retry, false, true);
   assert.equal(retry.events.length, 1);
   let checks = 0;
   const recheck = setup(() => response(++checks === 1 ? base : {...base, issues: [], fine: []}));
@@ -322,7 +322,7 @@ async function main() {
   await new Promise(resolve => setImmediate(resolve));
   slowBody.tick(45000);
   await readingBody;
-  finished(slowBody, false);
+  finished(slowBody, false, true);
   assert.match(slowBody.text('checker-status'), /longer than 45 seconds/);
 
   const cached = setup(() => response({...base, from_cache: true}));
