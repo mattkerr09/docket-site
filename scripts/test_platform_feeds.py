@@ -33,12 +33,28 @@ class PlatformFeeds(unittest.TestCase):
         self.assertEqual(list(json.loads((self.site / "updater-windows.json").read_text())["platforms"]), list(WINDOWS))
         self.assertEqual(list(json.loads((self.site / "updater-darwin.json").read_text())["platforms"]), list(MACS))
 
-    def test_one_system_moves_alone_and_the_shared_file_waits(self):
-        for platforms, after in ((MACS, ["1.3.177", "1.3.178", "1.3.177"]), (WINDOWS, ["1.3.177", "1.3.178", "1.3.178"])):
+    def test_one_system_moves_alone_and_the_shared_file_follows_when_both_have_it(self):
+        for platforms, after in ((MACS, ["1.3.177", "1.3.178", "1.3.177"]), (WINDOWS, ["1.3.178"] * 3)):
             feeds.write(manifest("1.3.178", *platforms), self.site)
             self.assertEqual(self.versions(), after)
             self.assertEqual(feeds.problems(self.site), [])
-        self.assertEqual(set(json.loads((self.site / feeds.SHARED).read_text())["platforms"]), {*MACS, *WINDOWS})
+        shared = json.loads((self.site / feeds.SHARED).read_text())
+        self.assertEqual(shared, dict(manifest("1.3.178", *WINDOWS, *MACS)))
+
+    def test_the_shared_file_moves_when_windows_catches_up_part_of_the_way(self):
+        for version, platforms in (("1.3.178", MACS), ("1.3.179", MACS), ("1.3.178", WINDOWS)):
+            feeds.write(manifest(version, *platforms), self.site)
+        self.assertEqual(self.versions(), ["1.3.178", "1.3.179", "1.3.178"])
+        self.assertEqual(feeds.problems(self.site), [])
+        shared = json.loads((self.site / feeds.SHARED).read_text())["platforms"]
+        self.assertIn("/1.3.179/", shared["darwin-aarch64"]["url"])
+        self.assertIn("/1.3.178/", shared["windows-x86_64"]["url"])
+
+    def test_a_shared_file_left_behind_both_systems_is_refused(self):
+        old = (self.site / feeds.SHARED).read_text()
+        feeds.write(manifest("1.3.178", *MACS, *WINDOWS), self.site)
+        (self.site / feeds.SHARED).write_text(old)
+        self.assertIn("both systems have 1.3.178", "; ".join(feeds.problems(self.site)))
 
     def test_each_way_to_strand_a_copy_is_named(self):
         for name, data, said in (

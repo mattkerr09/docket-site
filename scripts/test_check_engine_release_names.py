@@ -137,7 +137,9 @@ class ReleaseNameTests(unittest.TestCase):
         for path, data in kept.items():
             path.write_bytes(data)
         self.collect(new, only="windows")
-        self.assertEqual(self.feed_versions(), ["1.3.166", new, new])
+        self.assertEqual(self.feed_versions(), [new] * 3)
+        self.assertEqual(json.loads((self.root / "data/download.json").read_text()).get("win_version", new), new)
+        self.run_script("verify_updater")
         self.collect(new)
         self.assertEqual(self.feed_versions(), [new] * 3)
         download = json.loads((self.root / "data/download.json").read_text())

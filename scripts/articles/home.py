@@ -1057,7 +1057,7 @@ FAQ = [
      "and charge clients for the work. The license belongs to the person or company that "
      "paid; it may not be resold or sublicensed."),
     ("Does it run on Windows?",
-     (f"Yes. Docket {RELEASE} has an installer for 64-bit Windows, {WIN_SETUP_SIZE}, signed by "
+     (f"Yes. Docket v{F.win_version()} has an installer for 64-bit Windows, {WIN_SETUP_SIZE}, signed by "
       f"{WIN_PUBLISHER}. It is on the download page beside the Mac app and a command-line build "
       "for Linux x86_64.")
      if WINDOWS else

@@ -229,11 +229,12 @@ def _check_downloads(body: str) -> list:
     # file's mere existence. Hashing the artifacts themselves would mean pulling
     # ~31 MB on every deploy; publish_checksums.sh verifies them against dist/
     # at publish time, which is where a mismatch can still be fixed.
-    sums_url = next((u for u in links if u.endswith("/SHA256SUMS")), "")
-    if not sums_url:
+    # Each file is looked up in its own release's list: a Mac release can go out before the Windows one.
+    if not any(u.endswith("/SHA256SUMS") for u in links):
         problems.append("no SHA256SUMS is offered, but the page tells the "
                         "reader to check one")
-    else:
+    for folder in sorted({u.rsplit("/", 1)[0] for u in links}):
+        sums_url = folder + "/SHA256SUMS"
         try:
             with _open_with_retry(urllib.request.Request(
                     sums_url, headers={"User-Agent": "docketseo-live-gate/1.0"}),
@@ -241,8 +242,8 @@ def _check_downloads(body: str) -> list:
                 sums = response.read().decode("utf-8", "replace")
         except Exception as exc:                              # noqa: BLE001
             sums = ""
-            problems.append(f"SHA256SUMS could not be read: {exc}")
-        for url in links:
+            problems.append(f"{sums_url} could not be read: {exc}")
+        for url in (u for u in links if u.startswith(folder + "/")):
             name = url.rsplit("/", 1)[-1]
             if name != "SHA256SUMS" and sums and name not in sums:
                 problems.append(f"{name} is offered for download but is not in "
