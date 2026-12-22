@@ -45,9 +45,11 @@ from __future__ import annotations
 from brand import HOST, SHORT
 
 import argparse
+import hashlib
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -251,6 +253,9 @@ const jobs = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
       deviceScaleFactor: 1,
     });
     await page.goto('file://' + job.html);
+    // Asked for by name: `ready` alone can settle before the font is even wanted, and the card was twice drawn in another face.
+    await page.evaluate(() => Promise.all([...document.fonts].map((f) => f.load())))
+      .catch((e) => console.error('font not loaded for ' + job.html + ': ' + e.message));
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: job.out, omitBackground: !!job.transparent });
     await page.close();
@@ -260,8 +265,12 @@ const jobs = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 """
 
 
-def render(out_dir: pathlib.Path) -> None:
-    """Write every asset into `out_dir`."""
+def render(out_dir: pathlib.Path, *, fresh: bool = False) -> None:
+    """Write every asset into `out_dir`.
+
+    One deploy builds the site many times over, and drew these same pictures in a new browser each time. A drawing whose
+    pages, script, browser and fonts have not changed is copied from the last one instead. `--check` always draws.
+    """
     pal = palette()
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -309,6 +318,20 @@ def render(out_dir: pathlib.Path) -> None:
                          "width": w, "height": h,
                          "transparent": kind == "tile"})
 
+        key = hashlib.sha256(_NODE_SCRIPT.encode())
+        key.update((playwright / "package.json").read_bytes())
+        for job in jobs:
+            key.update(repr((job["width"], job["height"], job["transparent"])).encode())
+            key.update(pathlib.Path(job["html"]).read_bytes())
+        for font in sorted((SITE / "fonts").glob("*")):
+            key.update(font.read_bytes())
+        kept = pathlib.Path(tempfile.gettempdir()) / f"brand-assets-{key.hexdigest()[:24]}"
+        names = [pathlib.Path(job["out"]).name for job in jobs]
+        if not fresh and all((kept / n).is_file() for n in names):
+            for n in names:
+                shutil.copyfile(kept / n, out_dir / n)
+            return
+
         script = tmp / "shot.js"
         script.write_text(_NODE_SCRIPT, encoding="utf-8")
         manifest = tmp / "jobs.json"
@@ -316,6 +339,14 @@ def render(out_dir: pathlib.Path) -> None:
         subprocess.run(
             ["node", str(script), str(playwright), str(manifest)],
             check=True, cwd=str(app / "ui"))
+        # Whole or not at all: another build may be reading the same folder.
+        part = pathlib.Path(tempfile.mkdtemp(prefix="brand-assets-part-"))
+        for n in names:
+            shutil.copyfile(out_dir / n, part / n)
+        try:
+            part.rename(kept)
+        except OSError:
+            shutil.rmtree(part, ignore_errors=True)
 
 
 ORANGE_HINT = (
@@ -347,7 +378,7 @@ def check() -> int:
     problems = []
     with tempfile.TemporaryDirectory() as tmp:
         fresh = pathlib.Path(tmp)
-        render(fresh)
+        render(fresh, fresh=True)
         for name, *_ in TARGETS:
             live, new = SITE / name, fresh / name
             if not live.exists():
