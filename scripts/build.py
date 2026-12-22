@@ -1790,7 +1790,8 @@ changes, and a license bought at an earlier price is never asked to pay a differ
 {buy_block("pricing-page", try_app="pricing-page-try-free", phone=False, sale_first=True, free_line=True)}
 <p class="hero-note"{' data-founding-until="' + bundle["founding_ends_at"] + '"' if founding else ""}>{bundle_line}.</p>
 <p class="hero-note">Bought it already? {installer_link("pricing-page", f"Get the {DMG_SIZE} download")}{(f' or {installer_link("pricing-page-windows", "the " + WIN_SETUP_SIZE + " {system} installer", to=WIN_SETUP)}') if WINDOWS else ''} and paste the key from your receipt.</p>
-<p><a href="/vs/bumblecrawl-alternative/">Compare Check Engine and BumbleCrawl</a>.</p>
+<p><a href="/vs/bumblecrawl-alternative/">Compare Check Engine and BumbleCrawl</a>, or see
+<a href="/best/seo-audit-software-no-subscription/">all six SEO audit tools you pay for once</a>.</p>
 
 <h2>What an audit costs elsewhere</h2>
 <p>{comparisons.source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")} quotes an SEO audit at {comparisons.SEO_AUDIT_RANGE}, read {comparisons.CHECKED_HUMAN['audit-agency-prices-pricing']}.

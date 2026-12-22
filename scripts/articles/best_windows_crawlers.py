@@ -15,10 +15,11 @@ from comparisons import source_link
 from render import COMPETITORS, N_CHECKS, PRICE_COMPACT, REFUND_DAYS, buy_block, check_engine_answer, render
 
 READ_NEW = '22 November 2026'
+READ_AGAIN = '21 December 2026'
 READ_EARLIER = READ
 OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe every tool from its own pages, read on '
-             + READ_NEW + ' (Netpeak Spider and SEO PowerSuite WebSite Auditor on ' + READ_EARLIER
-             + '), and we earn money when you buy Check Engine.')
+             + READ_NEW + ' (SiteAuditLint, SEO Site Auditor and BumbleCrawl on ' + READ_AGAIN
+             + '; Netpeak Spider and SEO PowerSuite WebSite Auditor on ' + READ_EARLIER + '), and we earn money when you buy Check Engine.')
 
 _EARLIER = {t.name: t for t in CRAWLERS}
 
@@ -48,15 +49,15 @@ def _rows():
         ('SiteAuditLint', 'Windows', 'Pro $99 one-time with unlimited URLs; Agency $159 one-time.',
          '100 URLs per crawl, basic checks and CSV export.',
          'A Windows app that runs locally. Pro adds an action plan ranked by impact and effort, audit history and comparison, and PDF reports.',
-         (('SiteAuditLint', 'https://www.siteauditlint.com/'),), READ_NEW),
+         (('SiteAuditLint', 'https://www.siteauditlint.com/'),), READ_AGAIN),
         ('SEO Site Auditor (AppKatz)', 'Windows 10 and 11', '$9.99 one-time, with unlimited scans and reports.',
          'A 14-day free trial, no card.',
          'The page names broken-link detection, page-level analysis and a client-ready report; it does not say how a scan is limited.',
-         (('SEO Site Auditor', 'https://appkatz.com/seo-site-auditor-website-audit-tool'),), READ_NEW),
-        ('BumbleCrawl', 'Windows and macOS', '$69 to $499 one-time by tier, on an Earlybird lifetime-deal page.',
-         'Not stated on the page read.',
-         'The terms are the deal page\'s, with a 30-day money-back guarantee. The vendor\'s own price page was not read, so confirm it before you buy.',
-         (('Earlybird deal page', 'https://earlybird.so/products/bumblecrawl'),), READ_NEW),
+         (('SEO Site Auditor', 'https://appkatz.com/seo-site-auditor-website-audit-tool'),), READ_AGAIN),
+        ('BumbleCrawl', 'Windows, macOS and Linux', '$99 once for 1 computer, $199 for 3.',
+         'Every feature, up to 500 URLs a crawl.',
+         'The license includes all future updates, with a 14-day money-back guarantee.',
+         (('BumbleCrawl pricing', 'https://www.bumblecrawl.com/pricing'),), READ_AGAIN),
     ]
     # Our own app first, and the page says why; the others in alphabetical order.
     return sorted(rows, key=lambda r: (r[0] != 'Check Engine SEO', r[0].casefold()))

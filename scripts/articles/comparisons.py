@@ -101,7 +101,7 @@ CHECKED_ON_HUMAN = "10 August 2026"
 #:
 #: Found by fetching the deployed page and reading it, not from the source.
 CHECKED_HUMAN: dict[str, str] = {
-    "seomator": "16 December 2026",
+    "seomator": "21 December 2026",
     "bumblecrawl": "17 December 2026",
     # Host read the three market-price sources on 2026-11-12 and again on 2026-11-22 (SEOProfy: starts around $500, up to
     # $5,000, page last updated 26 Oct 2026; WebFX: $101 to $750 for 43% of 250 surveyed; Ahrefs: agencies $3,209 a month,
@@ -179,7 +179,7 @@ CHECKED_HUMAN: dict[str, str] = {
     "rq-noindex": "20 November 2026",
 }
 CHECKED_ISO: dict[str, str] = {
-    "seomator": "2026-12-16",
+    "seomator": "2026-12-21",
     "bumblecrawl": "2026-12-17",
     "audit-agency-prices-home": "2026-12-07",
     "audit-agency-prices-pricing": "2026-12-07",
@@ -3128,7 +3128,7 @@ SEOmator adds score gates and a Claude Code skill.</p>
 {note(("developer tools", repo), ("platform audience", home), ("tracking plans", pricing))}
 
 <h2>Sources and read date</h2>
-{_verified_note("seomator", closing="SEOmator sources read 16 December 2026. If a detail changes, <a href='/about/'>tell us</a>.")}
+{_verified_note("seomator", closing="SEOmator sources read 21 December 2026. If a detail changes, <a href='/about/'>tell us</a>.")}
 <section id="check-engine-price">
 <h2>Check Engine's current price</h2>
 {buy_block("vs-seomator", anchor=False, try_app="vs-seomator-try-free")}
@@ -3136,7 +3136,7 @@ SEOmator adds score gates and a Claude Code skill.</p>
 """
     return render(
         cat="vs", slug="seomator-alternative",
-        published="2026-11-24", modified="2026-12-16",
+        published="2026-11-24", modified="2026-12-21",
         title="Check Engine SEO vs SEOmator: price, limits, uses",
         h1="Check Engine SEO vs SEOmator: price, limits, uses",
         desc=("SEOmator's paid tracking platform and free local audit engine compared with "

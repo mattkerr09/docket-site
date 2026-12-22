@@ -1,47 +1,53 @@
 #!/usr/bin/env python3
-"""SEO audit software sold for a one-time price, from vendor pages read live on 22 November 2026.
+"""SEO audit software sold for a one-time price, from vendor pages read live on 21 December 2026, and one run of our own.
 
 Written for ChatGPT's E9 question, "SEO audit software without a monthly subscription" (ops research/ai-visibility,
 22 Nov 2026): it named four small one-time tools from vendor pages and no page of ours. Every figure below is data in a
 single-quoted string, dated by READ_ONE_TIME, so verify_numbers (which reads triple-quoted prose) sees only derived holes.
-Readings are in docket-competitors.md (22 Nov 2026 entry on the five one-time tools).
+Rewritten 21 December 2026: the pick by need and the price first, and what Check Engine found on a site we own
+(data/one-time-run-2026-12-22.json). BumbleCrawl's lifetime deal had sold out, so its row now carries its own price page.
 """
+import json
 from html import escape
 from pathlib import Path
 
 from comparisons import source_link
 from render import COMPETITORS, N_CHECKS, N_LANES, PRICE_COMPACT, REFUND_DAYS, buy_block, check_engine_answer, rival_monthly_range, render
 
-READ_ONE_TIME = '22 November 2026'
+DATA = Path(__file__).resolve().parents[2] / 'data'
+RUN = json.loads((DATA / 'one-time-run-2026-12-22.json').read_text(encoding='utf-8'))
+FREE = json.loads((DATA / 'free-run.json').read_text(encoding='utf-8'))
+
+READ_ONE_TIME = '21 December 2026'
 OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe every tool from its own pages, read on '
              + READ_ONE_TIME + ', and we earn money when you buy Check Engine.')
 
 #: name, where it runs, how it is sold, free version, refund, detail, sources. Alphabetical on purpose: no ranking.
 TOOLS = (
     ('Check Engine SEO', 'Mac (Apple silicon or Intel) and Windows', None,
-     'A full audit with no key: the score, every problem by name and the main problem with its fix. The full plan and report exports need a license.',
+     'Your score, every problem by name, and the main one with its fix.',
      None,
-     'It has no custom extraction and no team accounts. Scheduled re-audits run only while the app is open and the computer is awake.',
+     'It puts the repairs in order, with the change to make for each. It has no custom extraction and no team accounts, and scheduled audits run only while the app is open and the computer is awake.',
      (('Check Engine pricing', '/pricing/'),)),
-    ('BumbleCrawl', 'Windows and macOS', '$69 to $499 one-time by tier, on an Earlybird lifetime-deal page.',
-     'Not stated on the page read.', '30-day money-back guarantee, from the deal terms.',
-     'The terms here are the deal page\'s: lifetime access and all future updates, 200+ SEO and accessibility checks. The vendor\'s own price page was not read, so confirm it before you buy.',
-     (('Earlybird deal page', 'https://earlybird.so/products/bumblecrawl'),)),
+    ('BumbleCrawl', 'Windows, macOS and Linux', '$99 once for 1 computer, $199 for 3, $399 for 10, $999 for 30.',
+     'Every feature, up to 500 URLs a crawl.', '14-day money-back guarantee on Pro.',
+     'The most generous free version here: if your site has fewer than 500 URLs, you may never need to pay. The license includes all future updates. An earlier lifetime deal on Earlybird, from $69, has sold out.',
+     (('BumbleCrawl pricing', 'https://www.bumblecrawl.com/pricing'), ('Earlybird deal page', 'https://earlybird.so/products/bumblecrawl/'))),
     ('Scrutiny', 'macOS only', '$149 one-off license, per user.',
-     'Free use with exporting disabled.', 'Not stated on the page read.',
+     '30 days, with only exporting disabled.', 'Not stated on the page read.',
      'A native Mac crawler. The page says a license from version 7 upgrades to version 12 with no upgrade fee. The page also offers bulk and educational discounts.',
      (('Scrutiny for Mac', 'https://peacockmedia.software/mac/scrutiny/'),)),
     ('SEO Site Auditor (AppKatz)', 'Windows 10 and 11', '$9.99 one-time, with unlimited scans and reports.',
      'A 14-day free trial, no card.', 'Not stated on the page read.',
-     'The lowest sticker price here, for a Windows desktop app. The page names broken-link detection, page-level analysis and a client-ready report; it does not say how a scan is limited.',
+     'The lowest price here, for a Windows desktop app. It checks pages for common faults and writes a report you can hand to a client.',
      (('SEO Site Auditor', 'https://appkatz.com/seo-site-auditor-website-audit-tool'),)),
-    ('SEOPilot', 'In the browser, with a WordPress plugin', 'Basic $27 one-time for 1 website; Pro $37 one-time for up to 5 websites.',
+    ('SEOPilot', 'In the browser, with a WordPress plugin', '$27 once for 1 website, $37 for up to 5; agency plans $97 and $197 for up to 10 client sites.',
      'A free audit with no signup.', '30-day money-back guarantee.',
-     'It is a web service used in a browser, not a desktop app, and it has a WordPress plugin. Higher agency plans are also one-time and show struck-through earlier prices, so a plan price here can change.',
+     'A web service, not a desktop app. It can write fixes into a WordPress site through its plugin, which none of the desktop tools here offers on the pages we read. The agency plans show crossed-out higher prices, so they can change.',
      (('SEOPilot pricing', 'https://seopilot.online/'),)),
-    ('SiteAuditLint', 'Windows', 'Pro $99 one-time with unlimited URLs; Agency $159 one-time.',
+    ('SiteAuditLint', 'Windows', '$99 once for Pro, $159 for Agency.',
      '100 URLs per crawl, basic checks and CSV export.', 'Not stated on the page read.',
-     'A Windows desktop app that runs locally. Pro adds an action plan ranked by impact and effort, audit history and comparison, and PDF reports. The page says there is no subscription and no license key.',
+     'A Windows desktop app that runs locally. Pro reads any number of URLs and adds an action plan, audit history and PDF reports. Agency adds your logo on reports and Slack and Teams alerts.',
      (('SiteAuditLint', 'https://www.siteauditlint.com/'),)),
 )
 
@@ -61,18 +67,17 @@ def _checked(name, sources):
 def _table():
     rows = []
     for name, runs, sold, free, refund, _detail, sources in sorted(TOOLS, key=lambda t: t[0].casefold()):
-        price = sold if sold is not None else f'{PRICE_COMPACT}, one payment.'
+        price = sold if sold is not None else f'Paid once. {PRICE_COMPACT}.'
         refund_text = refund if refund is not None else f'{REFUND_DAYS} days, no conditions.'
         links = ', '.join(source_link(label, url) for label, url in sources)
-        rows.append(f'<tr data-tool="{escape(name)}"><th scope="row">{escape(name)}</th><td>{escape(runs)}</td>'
-                    f'<td>{escape(price)}</td><td>{escape(free)}</td><td>{escape(refund_text)}</td>'
+        rows.append(f'<tr data-tool="{escape(name)}"><th scope="row">{escape(name)}</th><td>{escape(price)}</td>'
+                    f'<td>{escape(runs)}</td><td>{escape(free)}</td><td>{escape(refund_text)}</td>'
                     f'<td>{links}. Read {READ_ONE_TIME}.</td></tr>')
-    names = ', '.join(t[0] for t in sorted(TOOLS, key=lambda t: t[0].casefold()))
     return ('<div class="wrap-tbl"><table class="cmp"><caption>SEO audit software sold for a one-time price</caption>\n'
-            '<thead><tr><th scope="col">Tool</th><th scope="col">Where it runs</th><th scope="col">How it is sold</th>'
+            '<thead><tr><th scope="col">Tool</th><th scope="col">Price</th><th scope="col">Where it runs</th>'
             '<th scope="col">Free version</th><th scope="col">Refund</th><th scope="col">Dated sources</th></tr></thead>\n'
             f'<tbody>{"".join(rows)}</tbody></table></div>\n'
-            f'<p class="verified-note">Checked on {escape(names)} own pages on {READ_ONE_TIME}. Each row links the pages used.</p>')
+            f'<p class="verified-note">In alphabetical order, not ranked. Each row links the pages we read on {READ_ONE_TIME}. "Not stated" means the page did not say.</p>')
 
 
 def _sections():
@@ -83,6 +88,28 @@ def _sections():
     return '\n'.join(parts)
 
 
+def _picks():
+    """One line per buyer, each to the tool that fits, a rival's included."""
+    return ('<ul>'
+            '<li><strong>A Mac or a PC, and you want the repairs in order:</strong> Check Engine.</li>'
+            '<li><strong>A site under 500 URLs, and you want every feature free:</strong> BumbleCrawl.</li>'
+            '<li><strong>The lowest price, on Windows:</strong> SEO Site Auditor, $9.99.</li>'
+            '<li><strong>A WordPress site you would rather fix from the browser:</strong> SEOPilot, from $27.</li>'
+            '<li><strong>Client reports on Windows:</strong> SiteAuditLint, $99, or $159 with your logo.</li>'
+            '<li><strong>A native Mac crawler with a long history:</strong> Scrutiny, $149.</li>'
+            '</ul>')
+
+
+def _found():
+    """The problems from our own run, worst first, in the words the app printed."""
+    order = ('critical', 'high', 'medium', 'low')
+    rows = sorted(RUN['titles'], key=lambda t: order.index(t['severity']))
+    return ('<div class="wrap-tbl"><table class="cmp"><caption>All ' + str(RUN['problems']) + ' problems Check Engine named on crispvideo.app</caption>'
+            '<thead><tr><th scope="col">How serious</th><th scope="col">Problem</th></tr></thead><tbody>'
+            + ''.join(f'<tr><td>{escape(r["severity"].capitalize())}</td><td>{escape(r["title"])}</td></tr>' for r in rows)
+            + '</tbody></table></div>')
+
+
 def build() -> Path:
     sf = COMPETITORS['screaming-frog']
     ah = COMPETITORS['ahrefs-site-audit']
@@ -91,31 +118,33 @@ def build() -> Path:
     body = f'''
 <p id="check-engine-answer">{check_engine_answer()}</p>
 <p class="ownership">{OWNERSHIP}</p>
-<p id="measured-answer">SEO audit software with no monthly subscription exists for Windows, for Mac and in the browser.
-Six are compared here, each sold once: Check Engine at {PRICE_COMPACT}, and five others read from their own pages.
-Three run on a Mac: Check Engine, Scrutiny and BumbleCrawl. Four run on Windows: Check Engine, BumbleCrawl, SEO Site Auditor and SiteAuditLint. One runs in the browser: SEOPilot.</p>
-{_checked('Check Engine', (('Check Engine pricing', '/pricing/'),))}
-<h2>How this comparison works</h2>
-<p>We compare how each tool is sold, where it runs, what the free version does, and the refund where a page states one.
-The sources are each vendor's own pages, read on {READ_ONE_TIME}. This is a comparison of stated facts, not a test score:
-we did not run the other five, and a one-time price does not tell you how many problems a tool finds on your site.</p>
-<p>The tools are listed alphabetically. Nothing here ranks them. A line that says "not stated on the page read" means the passage we read
-did not say; it does not mean the tool has no such thing.</p>
-<h2>Six tools sold for a one-time price</h2>
+<p id="measured-answer">Yes, you can buy an SEO audit tool once. We found six, for Mac, Windows or the browser. Pick by what you need:</p>
+{_picks()}
+<h2>Six tools you pay for once</h2>
 {_table()}
+<h2>What Check Engine found on one of our own sites</h2>
+<p>We audited <strong>crispvideo.app</strong>, a site we own, on {RUN['read_day']}. Check Engine {RUN['engine']} read {RUN['addresses']} page addresses in {RUN['seconds']} seconds
+and used about {RUN['peak_memory_mb']} MB of memory. The computer was a {RUN['computer']}, on {RUN['system']}; a smaller one may take longer.
+The site scored {RUN['score']} out of 100, with {RUN['problems']} problems.</p>
+{_found()}
+<p>The free version names every one of these and shows the main one with its fix. The license adds the fix for each and the order to do them in.</p>
+<figure><img src="/assets/free-result.webp" width="{FREE['image']['width']}" height="{FREE['image']['height']}" loading="lazy" decoding="async" style="width:100%;height:auto"
+     alt="Check Engine's free result for {FREE['target']}: {FREE['score']} out of 100 and {FREE['problems']} problems found, with the main one shown in full">
+<figcaption>What the free version looks like, here on our company site.</figcaption></figure>
+<p>What this run does not tell you: Core Web Vitals were not measured, because Google's speed test did not run. We have not run the other five tools on this site,
+so we can't say which finds more. The free versions above let you compare on your own site.</p>
+<h2>The six, one by one</h2>
 {_sections()}
-<h2>What a one-time price leaves out</h2>
-<p>A one-time price says nothing by itself about how long updates last. Of the passages we read, only Scrutiny and the BumbleCrawl deal page speak to updates.
-Ask each vendor before you buy, and keep the answer with your receipt. Check the refund line too: where a page states a refund, the table gives it, and
-where it does not, the table says so.</p>
-<p>Where a tool runs also changes what you pay. A Windows-only app is no use on a Mac. A web service usually crawls from its own servers rather than from your computer,
-which matters if the site is behind a login or on a private network.</p>
+<h2>Check two things before you pay once</h2>
+<p><strong>Updates.</strong> BumbleCrawl says its license includes all future updates. Scrutiny says a license from version 7 still works in version 12.
+Check Engine includes every 1.x update. For the other three, ask first and keep the answer.</p>
+<p><strong>Where it runs.</strong> A Windows app is no use on a Mac. A web service reads your site from its own servers, so it may not reach a page behind a login or on a private network.</p>
 <p>Does the license cover the report you promised? See <a href="/for/agencies/">how agency branding works in Check Engine</a>
 and <a href="/best/white-label-seo-audit-tools/">compare plans that put your logo on a client report</a>.</p>
-<h2>What the subscription tools cost, for contrast</h2>
+<h2>What a subscription costs instead</h2>
 <p>Screaming Frog's paid license is ${sf['annual_low']} a year, read {sf_day}. Ahrefs plans that include Site Audit run ${lo} to ${hi} a month, read {ah_day}.
-The entry price of each tool in the table above is below one year of Screaming Frog's license, but they are not the same products: Screaming Frog is a crawler with a free tier
-that has a URL cap, and Ahrefs is a cloud suite. See <a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives for Mac and Windows</a>
+The first paid step of every tool above costs less than one year of Screaming Frog. They are not the same products: Screaming Frog goes deeper for a specialist,
+and Ahrefs adds backlink and keyword data. See <a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives for Mac and Windows</a>
 and <a href="/vs/ahrefs-site-audit-alternative/">the cheaper Ahrefs Site Audit alternative comparison</a>.</p>
 <div class="callout" id="check-engine"><h2>Check Engine: sold once, on Mac and Windows</h2>
 <p>Check Engine runs {N_CHECKS} checks across {N_LANES} areas and orders repairs by impact and effort.
@@ -129,16 +158,16 @@ For free limits, see <a href="/best/free-seo-audit-tools/">free SEO audit tools 
         cat='best', slug='seo-audit-software-no-subscription',
         title='SEO audit software with no monthly subscription (2026)',
         h1='SEO audit software with no monthly subscription',
-        desc=f'Six SEO audit tools sold for a one-time price, for Mac, Windows or the browser: prices, free versions and refunds, read {READ_ONE_TIME}.',
+        desc=f'Six SEO audit tools you pay for once, for Mac, Windows or the browser. Prices, free versions and refunds, plus what ours found on a real site.',
         crumb='<a href="/best/">SEO tools compared</a> / SEO audit software with no monthly subscription',
         body=body, published="2026-11-22", modified="2026-12-21",
         faq=[
             ('Is there SEO audit software with no monthly subscription?',
              'Yes. Six are compared on this page, each sold for a one-time price: Check Engine, Scrutiny, SiteAuditLint, BumbleCrawl, SEO Site Auditor and SEOPilot. Prices and terms were read from each vendor\'s own pages on ' + READ_ONE_TIME + ' and can change.'),
             ('Which one-time SEO audit tool works on a Mac?',
-             'Check Engine runs on Mac and Windows, Scrutiny runs on macOS only, and BumbleCrawl lists Windows and macOS on its lifetime-deal page. SEOPilot runs in the browser. SiteAuditLint and SEO Site Auditor are Windows apps.'),
+             'Check Engine runs on Mac and Windows, Scrutiny runs on macOS only, and BumbleCrawl runs on Mac, Windows and Linux. SEOPilot runs in the browser. SiteAuditLint and SEO Site Auditor are Windows apps.'),
             ('Does a one-time price include future updates?',
-             'It depends on the vendor. Of the passages read, Scrutiny says a version 7 license upgrades to version 12 with no upgrade fee, and the BumbleCrawl deal page lists all future updates. Ask each vendor before you buy.'),
+             'It depends on the vendor. BumbleCrawl says its license includes all future updates, Scrutiny says a version 7 license upgrades to version 12 with no fee, and Check Engine includes every 1.x update. Ask the others before you buy.'),
         ])
 
 

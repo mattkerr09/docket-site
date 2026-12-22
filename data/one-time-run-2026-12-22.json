@@ -1,0 +1,84 @@
+{
+ "what": "One Check Engine SEO audit of a site we own, run from the command line on our own computer",
+ "site": "https://crispvideo.app/",
+ "started": "2026-12-22T01:27:17+00:00",
+ "finished": "2026-12-22T01:28:04+00:00",
+ "read_day": "21 December 2026",
+ "engine": "1.3.173",
+ "computer": "Mac Studio, Apple M1 Ultra, 64 GB",
+ "system": "macOS 26.3.1",
+ "addresses": 209,
+ "seconds": 47,
+ "peak_memory_mb": 140,
+ "score": 87.7,
+ "grade": "B",
+ "problems": 15,
+ "by_severity": {
+  "critical": 0,
+  "high": 1,
+  "medium": 6,
+  "low": 8
+ },
+ "titles": [
+  {
+   "severity": "medium",
+   "title": "2 pages are blocked from indexing"
+  },
+  {
+   "severity": "low",
+   "title": "3 pages canonicalise to a different URL"
+  },
+  {
+   "severity": "low",
+   "title": "12 groups of near-identical colours in your CSS"
+  },
+  {
+   "severity": "low",
+   "title": "6 section headings repeat the same words"
+  },
+  {
+   "severity": "medium",
+   "title": "8 pages across 4 groups target the same search as each other"
+  },
+  {
+   "severity": "medium",
+   "title": "No social proof on any conversion page"
+  },
+  {
+   "severity": "medium",
+   "title": "2 pages have hreflang tags but no self-reference"
+  },
+  {
+   "severity": "high",
+   "title": "10 hreflang links are not reciprocated"
+  },
+  {
+   "severity": "medium",
+   "title": "51 hreflang tags point at unusable URLs"
+  },
+  {
+   "severity": "medium",
+   "title": "2 titles are very short"
+  },
+  {
+   "severity": "low",
+   "title": "1 meta description exceeds 165 characters"
+  },
+  {
+   "severity": "low",
+   "title": "38 large images have no screen size hints"
+  },
+  {
+   "severity": "low",
+   "title": "21 image descriptions exceed 125 characters"
+  },
+  {
+   "severity": "low",
+   "title": "10 images use JPEG/PNG instead of a modern format"
+  },
+  {
+   "severity": "low",
+   "title": "2 pages have Q&A content with no FAQ markup"
+  }
+ ]
+}

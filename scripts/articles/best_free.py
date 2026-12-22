@@ -13,10 +13,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from best_compared_layout import disclosure, method
 from comparisons import source_link
 from real_questions_sources import READINGS
-from ahrefs_first_screen import FREE, FREE_CREDITS, READ, checked  # noqa: E402
+from ahrefs_first_screen import FREE, FREE_CREDITS  # noqa: E402
 from render import CHROME_ADDON, DATA, FREE_LINE, PRICE_COMPACT, _human_date, buy_block, render, with_next_step  # noqa: E402
 
 _RUN = json.loads((DATA / "free-run.json").read_text())
+
+#: Ahrefs, Semrush, Google and PageSpeed Insights read live again on 21 December: every free limit and price below unchanged.
+#: Screaming Frog's site answered our reader with a bot check that day, so its rows keep the last day a person read them.
+READ = '21 December 2026'
+READ_SPIDER = '22 November 2026'
+
+
+def checked(company: str, *sources: tuple[str, str], read: str = READ) -> str:
+    links = ', '.join(source_link(label, url) for label, url in sources)
+    owner = company + ("'" if company.endswith("s") else "'s")
+    return f'<p class="verified-note">Checked on {owner} own pages on {read}. Sources: {links}.</p>'
+
+
 _SF_YEAR = re.search(r"\$\d+", READINGS["rq-screaming-frog"][1][0]).group()
 
 
@@ -29,11 +42,11 @@ _MORE_FREE = (
      'A full-site audit is a Premium feature: a free 14-day trial, then $69.90 a month, or 59.90 euros plus VAT, depending on the currency you choose.',
      (('SEO Checker', 'https://www.seobility.net/en/seocheck/'), ('Seobility pricing', 'https://www.seobility.net/en/pricing/')), '21 December 2026'),
     ('SEOptimer', 'No ongoing free plan is listed on its pricing page; each plan offers a 7-day free trial.',
-     'Plans are $29, $39 and $59 a month. Its site refuses automated readers, so the plans were read by hand on 9 November 2026 and our reader was refused again on 22 November.',
+     'Plans are $29, $39 and $59 a month. Its site refuses automated readers, so the plans were read by hand on 9 November 2026 and our reader was refused again on 21 December.',
      (('SEOptimer pricing', 'https://www.seoptimer.com/pricing'),), '9 November 2026'),
     ('PageSpeed Insights', 'Free: one URL goes in a single field and a speed report comes back.',
      'It is a performance check for one page at a time, not an audit of every page on a site.',
-     (('PageSpeed Insights', 'https://pagespeed.web.dev/'),), '22 November 2026'),
+     (('PageSpeed Insights', 'https://pagespeed.web.dev/'),), '21 December 2026'),
 )
 
 
@@ -48,7 +61,7 @@ def _more_free_tools() -> str:
         '<div class="wrap-tbl"><table class="cmp"><caption>Seobility, SEOptimer and PageSpeed Insights: free use and its limit</caption>\n'
         '<thead><tr><th scope="col">Tool</th><th scope="col">Free use</th><th scope="col">Beyond free</th><th scope="col">Dated source</th></tr></thead>\n'
         f'<tbody>{rows}</tbody></table></div>\n'
-        '<p class="verified-note">Checked on Seobility\'s, SEOptimer\'s and Google\'s own pages: Seobility on 21 December 2026, PageSpeed Insights on 22 November 2026, '
+        '<p class="verified-note">Checked on Seobility\'s, SEOptimer\'s and Google\'s own pages: Seobility and PageSpeed Insights on 21 December 2026, '
         'SEOptimer on 9 November 2026 (read by hand). Each row links the page used.</p>\n'
         '<p>Check Engine\'s free app is a different kind of free: a full audit of your site with no key, showing the score, every problem by name '
         'and the main problem with its fix. The full plan and the report exports need a license.</p>')
@@ -71,7 +84,7 @@ def _free_summary() -> str:
     free = FREE_LINE.partition(". Pro:")[0].removeprefix("Free: ")
     tools = (
         (source_link("Screaming Frog", spider_url), "Desktop crawl",
-         spider.split("allows ")[1].rstrip("."), unstated, READ),
+         spider.split("allows ")[1].rstrip("."), unstated, READ_SPIDER),
         (source_link("Ahrefs Free", FREE), "Site Audit",
          f"{FREE_CREDITS:,} crawl credits per verified project per month", "Verify the site", READ),
         (source_link("Semrush free account", semrush_url), "Demo project and reports",
@@ -116,11 +129,12 @@ Check Engine's <a href="/vs/screaming-frog-alternative/">recorded free audit</a>
 {source_link("Semrush's free account", "https://www.semrush.com/prices/")} lists 1 demo project and 10 reports per day; the pages read do not state a per-audit page limit.</p>
 <p>A free SEO audit can flag problems and show you what to fix first. A Chrome add-on or SEO checker can check one page.
 Desktop software can crawl a site. If someone reviews your site, ask which pages they checked.</p>
-{checked("Screaming Frog, Ahrefs and Semrush", ("SEO Spider", "https://www.screamingfrog.co.uk/seo-spider/"), ("Ahrefs Free", FREE), ("Semrush free account", "https://www.semrush.com/prices/"))}
+{checked("Ahrefs and Semrush", ("Ahrefs Free", FREE), ("Semrush free account", "https://www.semrush.com/prices/"))}
+{checked("Screaming Frog", ("SEO Spider", "https://www.screamingfrog.co.uk/seo-spider/"), read=READ_SPIDER)}
 {CHECKER_POINTER}
 
 {method('the check each tool describes', 'For a paid upgrade we use Screaming Frog at $279 a year, then Ahrefs Lite at $1,290 a year, then Semrush SEO at $117.33 a month billed annually. The monthly figure multiplied by twelve gives $1,407.96. Google states no price in the pages read, so it follows the priced entries.')}
-{checked("Screaming Frog, Ahrefs and Semrush", ("SEO Spider", "https://www.screamingfrog.co.uk/seo-spider/"), ("Ahrefs plans", "https://ahrefs.com/pricing"), ("Semrush plans", "https://www.semrush.com/prices/"))}
+{checked("Ahrefs and Semrush", ("Ahrefs plans", "https://ahrefs.com/pricing"), ("Semrush plans", "https://www.semrush.com/prices/"))}
 <h2>Which free SEO audit tool fits the job?</h2>
 {_free_summary()}
 <p>New to audits? <a href="/learn/seo-audit/">What an SEO audit includes</a> gives you a checklist.
@@ -155,7 +169,7 @@ single crawl. If the pages you need fit that limit, try it before paying for a c
 If the crawl reaches the limit, do not treat the unread part of the site as checked.</p>
 <p>A license is {_SF_YEAR} a year in the USD view. That is a yearly charge. For more options, see
 <a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives for Mac and Windows</a>.</p>
-{checked("Screaming Frog", ("Free crawl and USD licence", "https://www.screamingfrog.co.uk/seo-spider/"))}
+{checked("Screaming Frog", ("Free crawl and USD licence", "https://www.screamingfrog.co.uk/seo-spider/"), read=READ_SPIDER)}
 
 <h2>Ahrefs Free: a monthly allowance for verified sites</h2>
 <p>Ahrefs Free, formerly Webmaster Tools, includes Site Audit for verified websites.
@@ -241,10 +255,10 @@ sets out what it checks and how a crawl is paid for.</p>
             ("Which free crawler fits a small site?",
              "Screaming Frog allows up to 500 URLs per crawl. Ahrefs Free offers 5,000 crawl credits "
              f"per verified project per month. {source_link('SEO Spider', 'https://www.screamingfrog.co.uk/seo-spider/')} "
-             f"and {source_link('Ahrefs Free', FREE)}. Checked 20 November 2026."),
+             f"and {source_link('Ahrefs Free', FREE)}. Checked {READ_SPIDER} and {READ}."),
             ("Does Semrush state a free per-audit page limit here?",
              "The pages read state 1 demo project and 10 reports per day, with no per-audit page limit. "
-             f"{source_link('Semrush free account', 'https://www.semrush.com/prices/')}. Checked 20 November 2026."),
+             f"{source_link('Semrush free account', 'https://www.semrush.com/prices/')}. Checked {READ}."),
             ("When is a paid SEO audit tool worth it?",
              "When a site is bigger than the free crawl tier, when the problems are "
              "relationships between pages rather than faults on one page, or when you need "
@@ -266,7 +280,7 @@ def best_hub() -> Path:
 <p id="measured-answer">Compare SEO tools by the work in front of you: a free crawl, a WordPress check or a report for a client.
 {source_link('Screaming Frog', 'https://www.screamingfrog.co.uk/seo-spider/')} allows 500 URLs per free crawl.
 Use the guides below to compare stated limits and costs before choosing what to try on your site.</p>
-{checked('Screaming Frog', ('Free crawl allowance', 'https://www.screamingfrog.co.uk/seo-spider/'))}
+{checked('Screaming Frog', ('Free crawl allowance', 'https://www.screamingfrog.co.uk/seo-spider/'), read=READ_SPIDER)}
 {method('the task each guide covers', 'The order applies to tool tables in each guide. This directory groups the guides by the work they answer; it gives no product a rank.')}
 <h2>Start with the free allowance</h2>
 <p>A small crawl may fit an ongoing free version. A trial ends, while a free tier can still have a cap.
