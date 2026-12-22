@@ -157,11 +157,14 @@ def main() -> int:
     failures: list = []
 
     # 1. every link points at the release this site is publishing
+    # Windows can stay on its last release after a Mac-only one (collect_updater.py --only mac). Only its files may.
+    windows_tag = "v" + (data.get("win_version") or tag.lstrip("v"))
     for url, pages in sorted(links.items()):
-        if f"/download/{tag}/" not in url:
+        windows = re.search(r"/[^/]*-(x64-setup\.exe|windows-x64\.mcpb)$", url)
+        if f"/download/{windows_tag if windows else tag}/" not in url:
             failures.append(
                 f"{url} is linked from {', '.join(sorted(set(pages))[:3])} and "
-                f"is not from {tag}. A visitor clicking it downloads a different "
+                f"is not from {windows_tag if windows else tag}. A visitor clicking it downloads a different "
                 f"release from the one this site describes.")
 
     # 2. and each one actually resolves

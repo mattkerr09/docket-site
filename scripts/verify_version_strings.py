@@ -139,6 +139,12 @@ def main() -> int:
     seen = 0
     past = past_releases()
     recorded = recorded_run_versions()
+    # Windows can stay on its last release after a Mac-only one. Its own file links may name that release, and the
+    # sentence that says which version has the Windows installer. Nothing else on a page may.
+    windows = re.escape(render._facts.win_version())
+    windows_own = re.compile(
+        rf"/releases/download/v{windows}/(?:Check-Engine-SEO-{windows}-x64-setup\.exe|Docket-{windows}-windows-x64\.mcpb)"
+        rf"|v{windows} has an installer for 64-bit Windows")
 
     for path in pages:
         raw = path.read_text(encoding="utf-8", errors="replace")
@@ -146,7 +152,7 @@ def main() -> int:
         # a JSON-LD softwareVersion is the worst kind and both are
         # stripped by `visible()`. The pattern is narrow enough that CSS
         # and script bodies do not trip it.
-        text = without_recorded_runs(raw, recorded)
+        text = without_recorded_runs(windows_own.sub(" ", raw), recorded)
         rel = path.relative_to(SITE)
         seen += len(set(_VERSION.findall(text)))
         for match in stale(str(rel), text, release, past):

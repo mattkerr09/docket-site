@@ -10,22 +10,28 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 try:
-    VERSION = json.loads((ROOT / "data" / "download.json").read_text(encoding="utf-8"))["version"]
+    _DATA = json.loads((ROOT / "data" / "download.json").read_text(encoding="utf-8"))
+    VERSION = _DATA["version"]
+    #: Windows can stay on its last release after a Mac-only one, and collect_updater.py records which.
+    WIN_VERSION = _DATA.get("win_version") or VERSION
 except (OSError, ValueError, KeyError, TypeError) as exc:
     raise SystemExit(f"Cannot read version from data/download.json: {exc}") from exc
-if not isinstance(VERSION, str) or not re.fullmatch(r"1\.3\.[0-9]+", VERSION):
+if not all(isinstance(v, str) and re.fullmatch(r"1\.3\.[0-9]+", v) for v in (VERSION, WIN_VERSION)):
     raise SystemExit("data/download.json version must match 1.3.<digits>")
 
 RELEASE = f"https://github.com/mattkerr09/docket-site/releases/download/v{VERSION}/"
 APP = RELEASE + f"Check-Engine-SEO-{VERSION}-"
 ARM = APP + "arm64.dmg"
 INTEL = APP + "x86_64.dmg"
-WIN = APP + "x64-setup.exe"
+WIN_RELEASE = RELEASE.replace(VERSION, WIN_VERSION)
+WIN = WIN_RELEASE + f"Check-Engine-SEO-{WIN_VERSION}-x64-setup.exe"
 SYSTEM = {ARM: "Mac (Apple silicon)", INTEL: "Mac (Intel)", WIN: "Windows"}
 # The extension is a different product format on the same forwarding route.
 # Pin each placement and file. A bundle is never valid on an installer button.
 EXTENSIONS = {
-    "ai-assistants-" + platform.split("-")[0]: (RELEASE + f"Docket-{VERSION}-{platform}.mcpb", label)
+    "ai-assistants-" + platform.split("-")[0]: (
+        (WIN_RELEASE + f"Docket-{WIN_VERSION}-{platform}.mcpb" if platform.startswith("windows")
+         else RELEASE + f"Docket-{VERSION}-{platform}.mcpb"), label)
     for platform, label in (("macos", "Mac"), ("windows-x64", "Windows"), ("linux-x86_64", "Linux"))
 }
 HUB = "https://kerr-affiliate-hub.kerrco.workers.dev/dl/docket?src=site-dl&to="
@@ -179,7 +185,7 @@ def live_errors(path, body):
 
 def self_test():
     if (not RELEASE.endswith(f"/v{VERSION}/") or not APP.endswith(f"Check-Engine-SEO-{VERSION}-")
-            or any(not url.startswith(RELEASE + f"Docket-{VERSION}-") for url, _ in EXTENSIONS.values())):
+            or any(not url.startswith((RELEASE + f"Docket-{VERSION}-", WIN_RELEASE + f"Docket-{WIN_VERSION}-")) for url, _ in EXTENSIONS.values())):
         raise SystemExit(f"download URLs must use version {VERSION} from data/download.json")
     patch = int(VERSION.rsplit(".", 1)[1])
     wrong_version = f"1.3.{patch - 1 if patch else 1}"
@@ -192,6 +198,7 @@ def self_test():
         "swapped Mac": good.replace(ARM, INTEL),
         "swapped Intel": intel.replace(INTEL, ARM),
         "wrong Windows": win.replace(WIN, ARM),
+        "wrong Windows version": win.replace(WIN_VERSION, "1.3.1"),
         "wrong version": good.replace(VERSION, wrong_version),
         "duplicate to": good.replace(ARM, ARM + "&to=" + ARM),
         "duplicate src": good.replace("&amp;", "&src=other&amp;"),
