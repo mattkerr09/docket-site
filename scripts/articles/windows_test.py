@@ -25,9 +25,10 @@ def count(n: int, one: str, many: str) -> str:
 
 
 def cost_table() -> str:
-    """Time and memory, one row for each tool."""
+    """Time and memory, one row for each tool. The versions are in the dated paragraph above the table, which keeps naming
+    the build that ran after the next release."""
     rows = ''.join(
-        f'<tr data-run="{escape(name)}"><th scope="row">{escape(name)} {t["version"]}</th><td>{seconds} seconds</td>'
+        f'<tr data-run="{escape(name)}"><th scope="row">{escape(name)}</th><td>{seconds} seconds</td>'
         f'<td>{t["peak_memory_mb"]:,} MB</td><td>{escape(read)}</td></tr>'
         for name, t, seconds, read in (
             ('Check Engine', CE, CE_SECONDS, f"{CE['addresses']} addresses, {CE['translated_pages']} of them translated pages"),

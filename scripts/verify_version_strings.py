@@ -71,8 +71,8 @@ def past_releases() -> set:
 
 #: A dated run summary ("Check Engine 1.3.161 audited checkengineseo.com on 11 November 2026") records which build
 #: made a real run on a real day, so it keeps naming that build after the next release. It is exempt only while its
-#: version is the one the run's own audit.json recorded (data/real-questions-*/audit.json, the same file the page
-#: derives it from). A typed version, or any other old version in that paragraph or elsewhere on the page, still fails.
+#: version is the one the run's own file recorded (data/real-questions-*/audit.json, or the timed crawl in
+#: data/windows-crawl-test-*.json; the same file the page derives it from). A typed version, or any other old version in that paragraph or elsewhere on the page, still fails.
 RUN_SUMMARY = re.compile(r'(?is)<p\b[^>]*data-run-summary="true"[^>]*>.*?</p>')
 
 
@@ -81,6 +81,11 @@ def recorded_run_versions() -> set:
     for path in (SITE.parent / "data").glob("real-questions-*/audit.json"):
         try:
             found.add(str(json.loads(path.read_text(encoding="utf-8"))["version"]))
+        except (OSError, ValueError, KeyError):
+            continue
+    for path in (SITE.parent / "data").glob("windows-crawl-test-*.json"):
+        try:
+            found.add(str(json.loads(path.read_text(encoding="utf-8"))["check_engine"]["version"]))
         except (OSError, ValueError, KeyError):
             continue
     return found
