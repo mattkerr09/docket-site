@@ -125,8 +125,7 @@ Michigan, United States.
   Windows. Activating Check Engine on a computer uses one; deactivate it to move the license
   to another. On a Mac: Apple silicon or Intel, macOS 12 or later.
 - Are updates included? Yes. While Check Engine is on version 1.x, every update is free and
-  installs through the app's own updater. Whether a future 2.0 is a paid upgrade has
-  not been decided; if it ever is, the copy you paid for keeps working.
+  installs through the app's own updater. The copy you paid for keeps working.
 - Can I use it for client work? Yes. Audit any number of sites (yours, a client's, a
   prospect's or a competitor's) and charge clients for the work. The license belongs
   to the person or company that paid; it may not be resold or sublicensed.
@@ -136,23 +135,14 @@ Michigan, United States.
 - How do I get help? Email support@checkengineseo.com. Questions whose answers would
   help the next person can go on the public issue tracker instead.
 - Does Check Engine send my site data anywhere? The crawl and the report stay on your
-  computer, and there is no account. The app sends three anonymous counts, with no
-  site address or audit result. Five optional checks, on by default, reach outside it:
-  Core Web Vitals from Google PageSpeed, which is sent the addresses of your homepage
-  and top pages; a deliverability test on the addresses your site publishes, which
-  looks up their mail domains in DNS; what your server tells AI crawlers; a knowledge
-  refresh; and Google's public autocomplete for topic suggestions, which is sent your
-  site's topic words. The knowledge refresh fetches docketseo.app/data/knowledge.json.
-  Offline mode turns all five off, and every report names the ones that ran. Checking
-  your links to other sites, and rendering a few pages as a browser would, also reach
-  the sites and services those pages link to or load. The license key is checked with
-  our payment provider when you activate it and about once a day after that.
+  computer, and there is no account. Page speed and topic ideas come from Google,
+  which is sent your main page addresses and topic words; tick “Keep it private” to
+  skip them. The full list is on the privacy page.
 - How is Check Engine different from Screaming Frog? Screaming Frog gives you raw crawl data
   and leaves the interpretation to you. Check Engine ranks every finding by impact against
-  effort and gives you an ordered plan with the exact markup to paste. Screaming Frog
-  supports custom XPath extraction, which Check Engine does not. Both run JavaScript: Check Engine
-  renders a sample of every audit automatically, in the WebKit engine macOS already
-  ships.
+  effort and gives you an ordered plan with the exact markup to paste. Both run
+  JavaScript: Check Engine renders a sample of every audit automatically, in the WebKit
+  engine macOS already ships.
 - Can Check Engine tell me if ChatGPT can see my website? Yes. Check Engine checks each AI crawler
   separately (OAI-SearchBot for ChatGPT Search, PerplexityBot and Claude-SearchBot)
   and distinguishes them from training crawlers like GPTBot, which many sites block
@@ -182,7 +172,7 @@ Michigan, United States.
 - [Free JSON-LD checker](https://checkengineseo.com/tools/json-ld-checker/): invalid JSON by line and column, and the properties each structured data item needs for a rich result
 - [Free SEO checkers](https://checkengineseo.com/tools/): every free checker, each answering one question about one page
 - [AI search visibility](https://checkengineseo.com/learn/ai-search-visibility/): whether a model can reach, read and quote a site: crawler access, server-side rendering and entity clarity
-- [About Check Engine](https://checkengineseo.com/about/): who builds it and what it cannot do
+- [About Check Engine](https://checkengineseo.com/about/): who makes it
 - [Contact](https://checkengineseo.com/contact/): support@checkengineseo.com for a license or a refund; the GitHub issue tracker for bugs and wrong findings
 - [The Check Engine crawler](https://checkengineseo.com/bot/): what Check Engine's audit crawler requests and the robots.txt rule that asks it to stay out
 
