@@ -5,9 +5,9 @@
   "hash": "91ea3b3874607875"
  },
  "ai-assistants/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "51bf699df0d23dfe"
+  "hash": "ecfc7754053f527a"
  },
  "ai-crawlers/addsearchbot/index.html": {
   "changed_in_build": false,
@@ -920,9 +920,9 @@
   "hash": "6184ddd4979480b4"
  },
  "audit-any-website/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "ad86654d14831fa1"
+  "hash": "b2f75f9e7b610d0c"
  },
  "best/free-seo-audit-plugins-wordpress/index.html": {
   "changed_in_build": false,
@@ -945,7 +945,7 @@
   "hash": "5882fa6ff5bcae73"
  },
  "best/seo-audit-software-no-subscription/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "29c45ee2ccac1f9e"
  },
@@ -1475,7 +1475,7 @@
   "hash": "1d2bcc5c3393c016"
  },
  "facts/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "f0a17ba99b1e2448"
  },
@@ -1860,9 +1860,9 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "c2f6afe2cb3edc91"
+  "hash": "c4e0dca7d3085251"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -2005,7 +2005,7 @@
   "hash": "9f0f61f1bdde50fa"
  },
  "learn/internal-link-equity/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "7095913ddf86ac8e"
  },
@@ -2150,12 +2150,12 @@
   "hash": "73237ba5749f1cc4"
  },
  "legal/refunds/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "621e8d83e0f61963"
  },
  "legal/terms/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "ae714602945aba66"
  },
@@ -2165,7 +2165,7 @@
   "hash": "effaea1507e1a144"
  },
  "pricing/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "ae3b39f487e801ec"
  },
@@ -2300,9 +2300,9 @@
   "hash": "59c441eae1a3f6d9"
  },
  "vs/scrutiny-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "c6a3a6aa45b65fc7"
+  "hash": "2db13614e4dd4bb1"
  },
  "vs/se-ranking-vs-screaming-frog/index.html": {
   "changed_in_build": false,
