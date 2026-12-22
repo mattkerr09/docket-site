@@ -14,7 +14,7 @@ from render import APP_CRAWLERS, SITE  # noqa: E402
 
 KINDS = ["ai-crawlers/gptbot", "ai-crawlers/cloudflarebrowserrenderingcrawler", "ai-crawlers", "ai-crawlers/hosts",
          "ai-crawlers/hosts/cloudflare", "checks/perf-page-weight", "checks", "index/ai-crawler-blocking-2026-10",
-         "index/ai-directives", "index/llms-txt-adoption-2026-10", "tools/title-ii-date"]
+         "index/ai-directives", "index/llms-txt-adoption-2026-10", "tools/title-ii-date", "tools"]
 
 CHECK = r"""
 const fs = require('node:fs'), path = require('node:path');
@@ -65,7 +65,7 @@ const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 
 def built() -> list[Path]:
     pages = [p for part in ("ai-crawlers", "checks") for p in sorted((SITE / part).rglob("index.html"))]
-    pages += [SITE / kind / "index.html" for kind in KINDS if kind.startswith(("index/", "tools/"))]
+    pages += [SITE / kind / "index.html" for kind in KINDS if kind.startswith(("index/", "tools"))]
     return [p for p in pages if 'http-equiv="refresh"' not in p.read_text()]
 
 

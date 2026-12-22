@@ -563,6 +563,7 @@ def top_buy_line(cat: str, slug: str, h1: str) -> str:
         "index/ai-crawler-blocking-2026-10": "Docket reads your site\u2019s robots.txt and shows which AI crawlers it blocks.",
         "index/ai-directives": "Docket reads your site\u2019s robots.txt and shows any AI rule in it that does nothing.",
         "index/llms-txt-adoption-2026-10": f"Docket checks your site for an llms.txt file, along with {N_CHECKS - 1} other checks.",
+        "tools/": "Need more than 25 pages? Docket checks your whole site and gives you the fix for each problem, worst first.",
         "tools/title-ii-date": f"Docket shows how your website does in search: {N_CHECKS} checks, then the fix for each problem, "
                                "worst first.",
     }.get(cat if cat in ("checks", "ai-crawlers/hosts") else f"{cat}/{slug}", "")
@@ -3244,6 +3245,8 @@ SALE_STRIP_SKIP = {"", "pricing", "download", "buy", "dl", "thank-you", "public-
 #: A page whose own sale line has fewer visible characters than this ahead of it already shows the line on a phone's
 #: first screen (390 wide), where a second copy above it would look doubled.
 SALE_STRIP_TEXT_AHEAD = 680
+#: Its opening is short in characters and tall on a phone: Buy starts 786 px down, so the strip stays.
+SALE_STRIP_KEEP = {"index/ai-directives"}
 
 
 def sale_line_is_near_the_top(main: str) -> bool:
@@ -3267,7 +3270,7 @@ def add_sale_strip(html: str, cat: str, slug: str, filename: str) -> str:
     if "/".join(p for p in (cat, slug) if p) in SALE_STRIP_SKIP or cat == "legal" or filename == "404.html":
         return html
     head, mark, rest = html.partition('<main id="main">')
-    if sale_line_is_near_the_top(rest.partition("</main>")[0]):
+    if f"{cat}/{slug}" not in SALE_STRIP_KEEP and sale_line_is_near_the_top(rest.partition("</main>")[0]):
         return html
     guard = head.rindex("<script>")
     return head[:guard] + sale_strip() + head[guard:] + mark + rest
