@@ -930,27 +930,27 @@
   "hash": "0d781699a11a8d3c"
  },
  "best/free-seo-audit-tools/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "4ae7835ba6728dfc"
  },
  "best/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "312f6c153b2de75c"
  },
  "best/screaming-frog-alternatives/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "5882fa6ff5bcae73"
  },
  "best/seo-audit-software-no-subscription/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "1b7febe3f19b3efd"
  },
  "best/seo-crawler-for-windows/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "dc14f772e2c429f2"
  },
@@ -1855,7 +1855,7 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "33efbe98b9da4be6"
  },
@@ -2000,7 +2000,7 @@
   "hash": "9f0f61f1bdde50fa"
  },
  "learn/internal-link-equity/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "40eabb86fe7d0fb6"
  },
@@ -2300,9 +2300,9 @@
   "hash": "efbbfdfe576ccdef"
  },
  "vs/se-ranking-vs-screaming-frog/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "cb6bab55aba0371e"
+  "hash": "6fb91c3b31b59f31"
  },
  "vs/semrush-site-audit-alternative/index.html": {
   "changed_in_build": false,
@@ -2315,9 +2315,9 @@
   "hash": "0e8bc89a43a99a0a"
  },
  "vs/seoptimer-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "f5a768bdd0139752"
+  "hash": "6e9e3e4eef189396"
  },
  "vs/sitebulb-alternative/index.html": {
   "changed_in_build": false,
