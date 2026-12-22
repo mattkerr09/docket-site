@@ -1027,7 +1027,7 @@ purchase, for people who want to be told what to fix first rather than handed th
 {PRICE_COMPACT}, where Screaming Frog is ${sf_year} a
 year for each user, and when we pointed the free version at this site it read {run["pages"]} pages in
 {run["seconds"]} seconds and put the most important of its {run["problems"]} problems first, with the fix.
-Screaming Frog is still the better tool for raw crawl data, custom extraction and very large sites.</p>
+Screaming Frog's extras are raw crawl data, custom extraction and very large crawls.</p>
 {top_box}
 
 <h2>What each costs, from their own price</h2>
@@ -1041,22 +1041,6 @@ Screaming Frog is still the better tool for raw crawl data, custom extraction an
 <p>Screaming Frog's figure is its own, for one to four licences, read from its pricing page on
 {_human_date(sf["price_checked"])}; it is free up to 500 URLs a crawl. Docket's free version runs the full
 audit and shows the score, the count in each area and the top problem in full.</p>
-
-<h2>Where Screaming Frog is stronger</h2>
-<p>Three things:</p>
-<ul>
-<li><strong>Rendering at scale, in the right engine.</strong> Screaming Frog renders with an
-integrated Chromium engine across an entire crawl. Their page calls it the "integrated
-Chromium WRS". Docket renders a small sample by default, with more on request through
-<code>--render</code>, enough to answer whether the site is client-rendered and what that costs.
-On a large React or Vue site, or for a bug that only appears in Chrome's renderer, Screaming
-Frog is the tool.</li>
-<li><strong>Custom extraction.</strong> XPath, CSS and regex extraction pulls arbitrary fields
-out of a crawl: product prices, author names, whatever you define. Docket has no equivalent.</li>
-<li><strong>Scale.</strong> Screaming Frog's paid licence lists no crawl limit; their page says
-the maximum "is dependent on allocated memory and storage", with a hybrid engine that spills to
-disk for large sites.</li>
-</ul>
 
 <h2>What Docket does that Screaming Frog does not</h2>
 <p>Screaming Frog tells you that 412 pages have a short title. It does not tell you whether
@@ -1100,7 +1084,7 @@ and UTM parameters on internal links.</li>
 <tr><td>Scheduled re-audits</td><td class="yes">Yes, while the app is open</td><td>Scheduling in the paid tier, and it runs headless</td></tr>
 </tbody></table></div>
 
-<h2>Where the technical depth is genuinely equal</h2>
+<h2>Where the technical depth is equal</h2>
 <p>Docket implements the checks Screaming Frog is specifically praised for, including the two
 that fail silently and that most tools miss:</p>
 <ul>
@@ -1116,13 +1100,28 @@ nobody on the team chose, and the page source looks fine.</li>
 <code>Disallow: /wp-admin/</code> plus <code>Allow: /wp-admin/admin-ajax.php</code> pair is
 judged wrongly by any parser that resolves rules in order.</p>
 
+<h2>What Screaming Frog adds</h2>
+<p>Three things:</p>
+<ul>
+<li><strong>Chrome rendering on every page.</strong> Screaming Frog renders with an
+integrated Chromium engine across an entire crawl. Their page calls it the "integrated
+Chromium WRS". Docket renders a small sample by default, with more on request through
+<code>--render</code>, enough to answer whether the site is client-rendered and what that costs.
+Rendering the whole crawl suits a large React or Vue site, or a bug that only appears in Chrome.</li>
+<li><strong>Custom extraction.</strong> XPath, CSS and regex extraction pulls arbitrary fields
+out of a crawl: product prices, author names, whatever you define.</li>
+<li><strong>Scale.</strong> Screaming Frog's paid licence lists no crawl limit; their page says
+the maximum "is dependent on allocated memory and storage", with a hybrid engine that spills to
+disk for large sites.</li>
+</ul>
+
 <h2>Which one to pick</h2>
-<p><strong>Choose Screaming Frog</strong> if you are a technical SEO, your sites are
-JavaScript-heavy, you need custom extraction, or you are crawling hundreds of thousands of
-URLs.</p>
 <p><strong>Choose Docket</strong> if you need to hand someone a plan rather than a dataset, if
 you care about AI search visibility or whether your landing pages convert, or if you want a
 client-ready PDF without building one.</p>
+<p><strong>Choose Screaming Frog</strong> if you are a technical SEO, your sites are
+JavaScript-heavy, you need custom extraction, or you are crawling hundreds of thousands of
+URLs.</p>
 <p>They are not mutually exclusive, and plenty of people will want both. If the other name on your list
 is a cloud platform that meters its audit, <a href="/vs/se-ranking-vs-screaming-frog/">SE Ranking against
 Screaming Frog</a> sets out that trade with both prices read from their own pages, and if that platform is
@@ -1152,14 +1151,13 @@ Googlebot actually fetched rather than what your site would serve if asked.</p>
         body=body,
         faq=[
             ("Is Docket a Screaming Frog alternative?",
-             "For prioritisation, reporting and non-technical users, yes. For JavaScript "
-             "custom XPath extraction, rendering at scale and very large crawls, no. "
-             "Those are Screaming Frog's strengths."),
+             "Yes. Docket runs on Mac and Windows, is paid for once, tells you what to fix first and "
+             "builds the client report for you. Screaming Frog adds custom XPath extraction, "
+             "Chrome rendering of every page and very large crawls."),
             ("Does Docket render JavaScript like Screaming Frog?",
              "Yes, through a WebKit helper, but only a small automatic sample of each "
-             "crawl rather than every page. Screaming Frog renders across the whole crawl "
-             "in its integrated Chromium engine, which is the better tool for a large "
-             "single-page application."),
+             "crawl, with more pages on request. Screaming Frog renders the whole crawl "
+             "in its integrated Chromium engine, which suits a large single-page application."),
         ],
     )
 
@@ -1325,45 +1323,14 @@ def semrush() -> Path:
     argument and table rows are its own.
     """
     body = f"""
-<p class="lede">Semrush sells an index of the web with an audit tool attached. Docket sells the
-audit tool and nothing else. If Site Audit is the part of Semrush you actually open, you are
-renting the index to get at it, and the question on this page is whether that trade is worth
-${_SEM_LO} a month or more to you. For a lot of people it is.</p>
+<p class="lede">Docket gives you the site audit without the subscription: {PRICE_COMPACT}, on your own
+Mac or Windows PC, with {N_CHECKS} checks, no monthly page allowance and a list of fixes in order. Semrush
+sells an index of the web with an audit tool attached, from ${_SEM_LO} a month. If Site Audit is the part of
+Semrush you actually open, you are renting the index to get at it.</p>
 
-<h2>What the subscription buys that a download cannot</h2>
-<p>What the Semrush subscription adds:</p>
-<ul>
-<li><strong>Backlinks.</strong> Referring domains, anchor text, who links to a competitor and
-not to you. That comes from crawling the web continuously and keeping the result. Docket holds
-none of it.</li>
-<li><strong>Keyword research.</strong> Volume, difficulty, the gap between your coverage and
-someone else's. Same index, same reason. A tool without one that prints a monthly search volume
-is showing you a guess with a number on it.</li>
-<li><strong>Rank tracking.</strong> Their pricing page puts "500 keywords to track daily" on the
-entry plan. Docket never looks at a search result page, so it has no idea where you sit on
-one.</li>
-<li><strong>Trend lines for the whole site.</strong> Their technical SEO page describes tracking
-"how each issue category trends over time". That is the chart that shows a client the retainer
-bought something. Docket has no equivalent view.</li>
-<li><strong>Crawling somewhere other than your desk.</strong> Recurring audits can be scheduled
-and run on their machines whether your laptop is open or shut, at 20,000 pages an audit on
-Pro and Guru and 100,000 on Business.</li>
-<li><strong>More than one person.</strong> Seats, shared projects, dashboards, alerts.</li>
-</ul>
-
-<p>Their knowledge base also says Site Audit can "check over 140+ website issues", against
-Docket's {N_CHECKS}. A count is a weak measure of an audit. What decides its worth is
-the order the findings arrive in and what each one tells you to do. It is still a larger
-number, and writing around that would be its own kind of tell.</p>
-
-<p>Semrush's
-Site Audit page now checks AI crawler accessibility for eight named bots: ChatGPT-User, OAI-SearchBot,
-Googlebot, Google-Extended, Perplexity-User, PerplexityBot, Claude-User and Claude-SearchBot.
-Docket checks the same crawlers. What it adds is the sorting: search crawlers on one side,
-training crawlers on the other, which is the distinction that decides whether a block in your
-robots.txt costs you citations or only costs a model some training data.</p>
-
-<h2>Severity is not a plan</h2>
+<h2>A plan, not a severity list</h2>
+<p>Docket runs {N_CHECKS} checks. Semrush's knowledge base says Site Audit can "check over 140+ website issues".
+What decides the worth of either is the order the findings arrive in and what each one tells you to do.</p>
 <p>Semrush groups findings into three tiers and its knowledge base gives the order as "Errors
 (most harmful to a website) - Warnings (harmful) - Notices (least harmful)". That says how bad
 each thing is. It does not say what to do on Tuesday morning.</p>
@@ -1374,6 +1341,14 @@ scores each finding on impact against effort and drops it into one of four phase
 bleeding, quick wins, build, polish. Reach is compressed as well, so a trivial issue that
 happens to appear on 4,000 pages does not outrank a serious one on the homepage. The report
 opens as a sequence instead of a filter you have to operate.</p>
+
+<h2>AI crawlers, sorted by what a block costs you</h2>
+<p>Docket checks each AI crawler and sorts them: search crawlers on one side,
+training crawlers on the other, which is the distinction that decides whether a block in your
+robots.txt costs you citations or only costs a model some training data. Semrush's
+Site Audit page checks AI crawler accessibility too, for eight named bots: ChatGPT-User, OAI-SearchBot,
+Googlebot, Google-Extended, Perplexity-User, PerplexityBot, Claude-User and Claude-SearchBot.
+Docket checks the same crawlers.</p>
 
 <h2>The audit stays on your computer</h2>
 <p>Docket has no account or sign-in. The app sends three anonymous counts, with no site address or audit result.
@@ -1394,7 +1369,7 @@ Business, and their knowledge base notes those reset on the 1st rather than roll
 <tr><td>Billing</td><td>Paid once</td><td>{price("semrush-site-audit")}</td></tr>
 <tr><td>Where the crawl runs</td><td>Your computer</td><td>Their cloud</td></tr>
 <tr><td>Crawl allowance</td><td class="yes">Whatever your machine will do</td><td>20,000–100,000 per audit, metered monthly</td></tr>
-<tr><td>Checks</td><td>{N_CHECKS}</td><td class="yes">140+</td></tr>
+<tr><td>Checks</td><td class="yes">{N_CHECKS}</td><td>140+</td></tr>
 <tr><td>Output</td><td class="yes">Four phases, impact against effort</td><td>Errors, warnings, notices</td></tr>
 <tr><td>Backlink data</td><td class="no">None</td><td class="yes">Yes</td></tr>
 <tr><td>Keyword volume &amp; difficulty</td><td class="no">None</td><td class="yes">Yes</td></tr>
@@ -1411,11 +1386,8 @@ Business, and their knowledge base notes those reset on the 1st rather than roll
 <p>Semrush's pricing page lists the entry plan at $139 a month, or $117.33 a month billed
 annually. Paid monthly that is $1,668 in the first year and the same again in the second. Docket is {PRICE_COMPACT} ({FREE_CLAUSE}), which works out at roughly {_SEM_WEEKS}
 {"week" if _SEM_WEEKS == 1 else "weeks"} of the cheapest Semrush plan.</p>
-<p>That $139 is not the price of a site audit. It is the price
-of keyword research, rank tracking and a backlink index, with an audit included. If you use
-those three, cancelling to save on the audit saves nothing, because the rest of the platform
-still costs $139. The comparison only runs one way: when Site Audit is the tool you open and
-the remainder is shelfware.</p>
+<p>The $139 also pays for keyword research, rank tracking and a backlink index. Docket saves you that
+bill when Site Audit is the part you open and the rest goes unused.</p>
 <p>Their pricing page currently sells SEO, Starter,
 Pro+ and Advanced, and shows a price for each. Their
 knowledge base documents crawl limits under Pro, Guru and Business, and says that Semrush One
@@ -1423,8 +1395,29 @@ Starter includes the Pro toolkit, Pro+ the Guru one and Advanced the Business on
 name the $139 SEO plan. Read the limits on
 the plan in front of you rather than trusting the row above.</p>
 
-<h2>Reasons to buy Semrush instead</h2>
-<p>Pick Semrush if your week is:</p>
+<h2>What the Semrush subscription adds</h2>
+<p>These come with the platform and its index of the web. Docket is the audit only.</p>
+<ul>
+<li><strong>Backlinks.</strong> Referring domains, anchor text, who links to a competitor and
+not to you. That comes from crawling the web continuously and keeping the result.</li>
+<li><strong>Keyword research.</strong> Volume, difficulty, the gap between your coverage and
+someone else's.</li>
+<li><strong>Rank tracking.</strong> Their pricing page puts "500 keywords to track daily" on the
+entry plan.</li>
+<li><strong>Trend lines for the whole site.</strong> Their technical SEO page describes tracking
+"how each issue category trends over time".</li>
+<li><strong>Crawling somewhere other than your desk.</strong> Recurring audits can be scheduled
+and run on their machines whether your laptop is open or shut, at 20,000 pages an audit on
+Pro and Guru and 100,000 on Business.</li>
+<li><strong>More than one person.</strong> Seats, shared projects, dashboards, alerts.</li>
+</ul>
+
+<h2>Which one to pick</h2>
+<p><strong>Choose Docket</strong> if you need the audit itself, in order, on hardware you
+control, at a price that stops. It suits freelancers, marketers who own the website alongside four other
+responsibilities, and agencies auditing prospects who have not signed anything yet.</p>
+<p><strong>Choose Semrush</strong> if search is the whole job: agencies pitching on keyword opportunity,
+in-house SEO teams reporting upward, anyone whose work needs the index behind it. That usually means:</p>
 <ul>
 <li>You need to know who links to a competitor.</li>
 <li>You need search volume, keyword difficulty or a content gap analysis.</li>
@@ -1435,14 +1428,7 @@ the plan in front of you rather than trusting the row above.</p>
 <li>You are on {WONT_START}.</li>
 <li>Your crawls run to hundreds of thousands of URLs.</li>
 </ul>
-<h2>Who each one is for</h2>
-<p><strong>Semrush</strong> suits people for whom search is the job rather than a Thursday
-afternoon: agencies pitching on keyword opportunity, in-house SEO teams reporting upward, anyone
-whose work needs the index behind it.</p>
-<p><strong>Docket</strong> suits people who need the audit itself, in order, on hardware they
-control, at a price that stops. Freelancers, marketers who own the website alongside four other
-responsibilities, and agencies auditing prospects who have not signed anything yet.</p>
-<p>Running both is a normal answer rather than a fence-sit. The platform answers where you
+<p>Plenty of people run both. The platform answers where you
 stand; the local tool answers what to change next.</p>
 {_verified_note("semrush")}
 {CTA}"""
@@ -1466,22 +1452,21 @@ stand; the local tool answers what to change next.</p>
     return render(
         cat="vs", slug="semrush-site-audit-alternative",
         title="Docket vs Semrush Site Audit: a one-time alternative",
-        desc=("Semrush Site Audit is 140+ checks inside a platform from $139/mo. Docket is a "
-              "one-time audit for Mac and Windows with a ranked fix plan."),
+        desc=("Docket is a one-time site audit for Mac and Windows with a ranked fix plan. "
+              "Semrush Site Audit comes inside a platform from $139/mo. Prices compared."),
         h1="Docket vs Semrush Site Audit",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / Semrush',
         published="2026-08-10",
         body=body,
         faq=[
             ("Is Docket a Semrush alternative?",
-             "For the site audit, yes. For the rest of Semrush, no. Keyword volumes, backlink "
-             "data and rank tracking come from an index of the web that Docket has no "
-             "equivalent of. Keep Semrush if you use those; Docket "
-             "covers the audit for a one-time price."),
+             "Yes, for the site audit. Docket covers it for a one-time price, on your own Mac or "
+             "Windows PC, with the fixes in order. Semrush adds keyword volumes, backlink data and "
+             "rank tracking from its own index of the web, so keep it if you use those."),
             ("How much cheaper is Docket than Semrush?",
              "Semrush's pricing page lists its entry plan at $139 a month, or $117.33 a month "
              "billed annually, which is $1,668 in a year paid monthly. Docket is " + PRICE_COMPACT
-             + f", about {_SEM_WEEKS} {'week' if _SEM_WEEKS == 1 else 'weeks'} of that plan. The saving is only real if the "
+             + f", about {_SEM_WEEKS} {'week' if _SEM_WEEKS == 1 else 'weeks'} of that plan. You save that when the "
              "site audit is the part of Semrush you use."),
             ("Does Docket have crawl limits like Semrush?",
              "Not monthly ones. Semrush's knowledge base lists 20,000 pages per audit on Pro "
@@ -1490,7 +1475,7 @@ stand; the local tool answers what to change next.</p>
              "the bounds are the page and depth caps you set, and re-running an audit costs "
              "nothing."),
             ("Does Docket check AI crawler access like Semrush?",
-             "Both do, so this is not a reason to switch either way. Semrush's Site Audit page "
+             "Yes. Semrush's Site Audit page "
              "names ChatGPT-User, OAI-SearchBot, Google-Extended, Perplexity-User, "
              "PerplexityBot, Claude-User and Claude-SearchBot among the bots it checks. Docket "
              "checks the same crawlers and separates search crawlers from training crawlers "
@@ -1506,34 +1491,38 @@ def lighthouse() -> Path:
     Not the same shape as the other three, on purpose. Screaming Frog, Sitebulb
     and Ahrefs are alternatives — you buy one instead of Docket. Lighthouse is
     not: it is free, it is Google's, and the correct recommendation is to keep
-    running it. A page laid out as "what they do / what we do / pick one" would
-    misdescribe the relationship before the reader got to the first table.
+    running it beside Docket. Since 22 Dec 2026 the page opens with what Docket
+    does for a whole site; what Lighthouse adds comes after the table.
 
-    The Core Web Vitals section is the one that matters. Docket does not measure
-    LCP, INP or CLS, and this page says so under its own heading rather than in
-    a parenthesis, because the reader arriving here is arriving from a speed
-    tool and that is the first thing they will assume.
+    The speed section says which numbers come from where: Docket checks causes
+    and can fetch Google's field values; the lab reading is Lighthouse's.
     """
     body = f"""
-<p class="lede">Lighthouse is free, open source, built into a browser you already have, and
-made by the company whose search engine you are trying to rank in. On page speed it is the
-instrument, and nothing here argues for turning it off. What it is not is a site audit:
-Lighthouse scores one URL at a time, and its SEO category is ten scored checks that Google's
-own description of it calls basic.</p>
+<p class="lede">Docket audits your whole site and hands you the fixes in order: {N_CHECKS} checks on your own
+Mac or Windows PC, {PRICE_COMPACT}. Lighthouse scores one URL at a time, and its SEO category is ten scored checks
+that Google's own description of it calls basic. It is free, open source and built into a browser you already have,
+and it is the instrument for page speed, so the two work well together.</p>
 
-<h2>What Lighthouse does better, said first</h2>
+<h2>What a crawl sees that one page cannot</h2>
 
-<p>Performance, and it is not close. Lighthouse drives a real Chrome, records a trace, and
-reports Largest Contentful Paint, Cumulative Layout Shift and Total Blocking Time from that
-run, with a filmstrip of the load and a treemap of where the bytes went.</p>
+<p>You give Lighthouse a URL and it reports on that page. Run it against your homepage and you
+have audited your homepage.</p>
 
-<p>Three more, briefly. It scores accessibility and best practices, two entire categories
-Docket does not attempt. It costs nothing at any volume, from Chrome DevTools, the command
-line, a Node module for continuous integration, or PageSpeed Insights in a browser tab with no
-install at all. And it is Google's, which settles arguments: when a client asks whether Google
-cares about a thing, the tool and the search engine came from the same building.</p>
+<p>Most of what quietly breaks a site is not a property of a page. It is a relationship
+between pages, and a single-page run cannot see a relationship by construction:</p>
+<ul>
+<li><strong>hreflang return tags.</strong> Lighthouse checks that the hreflang on this page is
+valid. Whether the page it names points back is a two-page question, and Google discards the
+whole cluster when the answer is no.</li>
+<li><strong>Canonical clusters.</strong> A well-formed <code>rel=canonical</code> passes.
+Forty pages all canonicalising to the same URL also passes, forty separate times.</li>
+<li><strong><a href="/how-to/fix-duplicate-title-tags/">Duplicate and templated titles</a>.</strong> <code>document-title</code> asks whether
+a title exists, not whether it is the same title as three hundred other pages.</li>
+<li><strong>Click depth and internal link equity.</strong> Both are properties of the link
+graph, and there is no graph in one page load.</li>
+</ul>
 
-<h2>The SEO category, in full</h2>
+<h2>Lighthouse's SEO category, in full</h2>
 
 <p>Here is the entire list, read from the config file that ships in the Lighthouse repository
 rather than from anybody's summary of it: <code>is-crawlable</code>,
@@ -1560,46 +1549,6 @@ score out of 100, and its audits cover WebMCP tools and forms, an accessibility 
 whether a particular AI crawler is allowed in by your robots.txt or by your server, which is the
 question Docket's AI crawler check answers.</p>
 
-<h2>One URL is the unit</h2>
-
-<p>You give Lighthouse a URL and it reports on that page. Run it against your homepage and you
-have audited your homepage.</p>
-
-<p>Most of what quietly breaks a site is not a property of a page. It is a relationship
-between pages, and a single-page run cannot see a relationship by construction:</p>
-<ul>
-<li><strong>hreflang return tags.</strong> Lighthouse checks that the hreflang on this page is
-valid. Whether the page it names points back is a two-page question, and Google discards the
-whole cluster when the answer is no.</li>
-<li><strong>Canonical clusters.</strong> A well-formed <code>rel=canonical</code> passes.
-Forty pages all canonicalising to the same URL also passes, forty separate times.</li>
-<li><strong><a href="/how-to/fix-duplicate-title-tags/">Duplicate and templated titles</a>.</strong> <code>document-title</code> asks whether
-a title exists, not whether it is the same title as three hundred other pages.</li>
-<li><strong>Click depth and internal link equity.</strong> Both are properties of the link
-graph, and there is no graph in one page load.</li>
-</ul>
-
-<h2>What Docket cannot tell you about speed</h2>
-
-<p>Read this before buying, because you are arriving from a speed tool and the assumption is
-natural. <strong>Docket does not measure Core Web Vitals.</strong> It has seven speed checks
-and every one of them is a cause rather than a vital: time to first byte, compression and
-caching headers, page weight, render-blocking resources, image formats, redirect latency, and
-layout-shift risk inferred from the markup.</p>
-
-<p>Those are the things you change to fix a bad LCP or CLS. They are not the LCP or the CLS.
-Those are field metrics, measured on real users on real connections, which is why Search
-Console's Core Web Vitals report is built from the Chrome UX Report rather than from a lab run, and why PageSpeed Insights shows two panels, Lighthouse in a simulated environment on
-one side and CrUX field data on the other.</p>
-
-<p>Docket has one optional check that fetches those field values from the PageSpeed Insights
-API, which is the same CrUX data Search Console shows. It is one of {CONNECTORS_WORD} optional checks that reach off
-your machine; <code>--offline</code> turns them off. The report's scope page says whether
-Core Web Vitals field values were read, Google had no field data, or they were not asked for. If you are trying to
-move LCP: change what Docket points at, measure it in Lighthouse, confirm it in Search
-Console. Docket will tell you which markup is costing you. It will not tell you whether the
-fix landed.</p>
-
 <h2>What each one hands you</h2>
 <div class="wrap-tbl"><table class="cmp">
 <thead><tr><th></th><th>Docket</th><th>Lighthouse</th></tr></thead>
@@ -1619,6 +1568,31 @@ fix landed.</p>
 <tr><td>Runs on</td><td>Your Mac or PC, no account</td><td class="yes">Chrome, CLI, Node, or the web</td></tr>
 </tbody></table></div>
 
+<h2>What Docket tells you about speed</h2>
+
+<p>Docket has seven speed checks, and each one is a cause you can change: time to first byte, compression and
+caching headers, page weight, render-blocking resources, image formats, redirect latency, and
+layout-shift risk inferred from the markup. Those are the things you change to fix a bad LCP or CLS.</p>
+
+<p>The LCP and the CLS themselves are measured on real users on real connections, which is why Search
+Console's Core Web Vitals report is built from the Chrome UX Report rather than from a lab run, and why PageSpeed Insights shows two panels, Lighthouse in a simulated environment on
+one side and CrUX field data on the other. Docket has one optional check that fetches those field values from the PageSpeed Insights
+API, which is the same CrUX data Search Console shows. It is one of {CONNECTORS_WORD} optional checks that reach off
+your machine; <code>--offline</code> turns them off. The report's scope page says whether
+Core Web Vitals field values were read, Google had no field data, or they were not asked for.</p>
+
+<p>To move LCP, change what Docket points at, measure it in Lighthouse, and confirm it in Search Console.</p>
+
+<h2>What Lighthouse adds</h2>
+
+<p>A lab reading of page speed. Lighthouse drives a real Chrome, records a trace, and
+reports Largest Contentful Paint, Cumulative Layout Shift and Total Blocking Time from that
+run, with a filmstrip of the load and a treemap of where the bytes went.</p>
+
+<p>It also scores accessibility and best practices. It costs nothing at any volume, from Chrome DevTools, the command
+line, a Node module for continuous integration, or PageSpeed Insights in a browser tab with no
+install at all. And it is Google's own, which helps when a client asks whether Google cares about a thing.</p>
+
 <h2>The order that wastes least time</h2>
 <ol>
 <li><strong>Lighthouse first, on the page that matters most.</strong> It is free and it takes
@@ -1633,19 +1607,16 @@ window, so the answer to whether it worked is there and nowhere else.</li>
 <p>These are complementary rather than competing, and the difference fits in a sentence:
 Lighthouse grades a page, Docket sequences the work on a site.</p>
 
-<h2>When Lighthouse on its own is enough</h2>
-<p>If you run a single landing page, Lighthouse plus a careful read of your own title tags
-gets you most of the way. Lighthouse is enough for one page at a time. If your problem is
-speed, Lighthouse is the better tool and this is the wrong page. Use Lighthouse to gate a
-performance score in continuous integration. Docket's command line can fail a build on findings
-of a chosen severity with <code>--fail-on</code>. The desktop app runs on {MACOS} or later ({MAC_HW}){' and on 64-bit Windows' if WINDOWS else ''}.
+<h2>Which one to pick</h2>
+<p><strong>Choose Docket</strong> when the question is which of forty things to do first. It costs {PRICE_COMPACT}, runs {N_CHECKS} checks on your own machine with no account, and
+its command line can fail a build on findings of a chosen severity with <code>--fail-on</code>.
+The desktop app runs on {MACOS} or later ({MAC_HW}){' and on 64-bit Windows' if WINDOWS else ''}.
 Linux runs the command line only.</p>
-<p>Docket costs {PRICE_COMPACT}, runs {N_CHECKS} checks on your own machine with no account.
-The app sends three anonymous counts, with no site address or audit result. The crawl and report stay on your computer. Some optional checks send page
+<p>The app sends three anonymous counts, with no site address or audit result. The crawl and report stay on your computer. Some optional checks send page
 addresses or topic words to outside services; <code>--offline</code> turns those checks off.
-The privacy page lists each request. It earns that money against a free tool from Google in
-one situation only: when the question has stopped being how fast is this page and become which
-of forty things do I do first. If you are not at that point yet, the honest answer is to stay free:
+The privacy page lists each request.</p>
+<p><strong>Choose Lighthouse</strong> on its own if you run a single landing page, if page speed is the whole problem, or if you want to gate a
+performance score in continuous integration. More free options are in
 <a href="/best/free-seo-audit-tools/">the best free SEO audit tools, and when to stop</a>.</p>
 {_verified_note("lighthouse")}
 {CTA}"""
@@ -1668,20 +1639,23 @@ of forty things do I do first. If you are not at that point yet, the honest answ
     return render(
         cat="vs", slug="lighthouse-alternative",
         title="Docket vs Google Lighthouse: what its SEO score covers",
-        desc=("Lighthouse is free, from Google, and the authority on lab Core Web Vitals. "
-              "Its SEO category is ten scored checks on one URL. What a site audit sees "
-              "outside it."),
+        desc=("Docket audits your whole site and puts the fixes in order. Lighthouse is free and "
+              "scores one URL, with ten SEO checks. What each covers, and how to use both."),
         h1="Docket vs Google Lighthouse",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / Lighthouse',
         body=body,
         faq=[
+            ("Is Docket a Lighthouse alternative?",
+             f"Yes, for auditing a whole site. Lighthouse reports on one URL at a time. Docket crawls the site, "
+             f"runs {N_CHECKS} checks and puts the fixes in order. For a lab speed score on one page, "
+             "Lighthouse is free and works well beside it."),
             ("Does Docket measure Core Web Vitals?",
-             "Not itself. Docket measures the causes (server response time, compression and "
+             "It measures the causes (server response time, compression and "
              "caching headers, page weight, render-blocking resources, image formats, redirect "
              "latency and layout-shift risk in the markup), and one optional check fetches the "
              "field values from Google's PageSpeed Insights API, the same Chrome UX Report data "
              "Search Console shows. LCP, INP and CLS come from real users, so confirm them in "
-             "Search Console rather than in any lab tool, Docket included."),
+             "Search Console rather than in any lab tool."),
             ("How many SEO checks does Lighthouse run?",
              "Ten scored audits, plus a manual eleventh that reminds you to validate structured "
              "data somewhere else and counts for zero. Lighthouse's own category description "
@@ -1693,10 +1667,9 @@ of forty things do I do first. If you are not at that point yet, the honest answ
              "canonical clusters, duplicate titles, click depth), and a single-page run cannot "
              "see a relationship by construction."),
             ("Should I stop running Lighthouse if I buy Docket?",
-             "No. Lighthouse is free, it "
-             "is the authority on lab performance metrics, and it scores accessibility and best "
-             "practices, which Docket does not. Run Lighthouse on the page you care about, "
-             "Docket across the site, and Search Console after you ship."),
+             "No, use both. Run Docket across the site, Lighthouse on the page you care about, and "
+             "Search Console after you ship. Lighthouse is free, and it adds lab speed numbers and "
+             "accessibility and best practice scores."),
         ],
     )
 
@@ -2194,44 +2167,11 @@ def sitechecker() -> Path:
     has not been measured.
     """
     body = f"""
-<p>Sitechecker is a cloud SEO platform from {price('sitechecker')}. It overlaps with Docket on
-crawling and very little else: it tracks rankings, while Docket finds what is wrong with your
-site and tells you what to fix first.</p>
+<p>Docket finds what is wrong with your site and tells you what to fix first. It is {PRICE_COMPACT}, and it runs on
+your own Mac or Windows PC with no account. Sitechecker is a cloud SEO platform from {price('sitechecker')}: it
+crawls too, and adds rank tracking.</p>
 
-<h2>Where Sitechecker is stronger</h2>
-
-<ul>
-<li><strong>Rank tracking.</strong> Its rank tracker keeps SERP history for the keywords you
-track. Docket does not track rankings.</li>
-<li><strong>AI brand visibility.</strong> Its plan cards list three AI models (ChatGPT, Gemini and Google AI Mode) for brand visibility and track brand
-mentions and citations in ChatGPT and Gemini. <strong>This is the one worth reading twice</strong>, because it looks
-like something Docket does and is not.</li>
-<li><strong>Search Console and Analytics dashboards</strong>, and website monitoring that
-tracks changes over time from the cloud. Docket re-audits saved sites on a schedule while the
-app is open. It does not track rankings.</li>
-</ul>
-
-<h2>Can AI crawlers reach you, or do AI answers name you?</h2>
-
-<p>Docket checks AI <strong>access</strong>: robots.txt rules for {F.ai_agents()} named AI crawlers.
-A separate check requests your homepage as {len(F.probes()['ai'])} AI crawlers plus {F.probes()['search']}
-from your own computer. A firewall can treat the real, verified crawler differently, so your
-server's own logs settle whether it was allowed through.</p>
-
-<p>Sitechecker is answering a different question: whether an assistant currently mentions you.
-That is a measurement of an outcome, and Docket does not make it. Every AI figure this site
-publishes is about access rather than about being quoted. <strong>If you want to know whether
-ChatGPT names your brand today, that is Sitechecker's job.</strong></p>
-
-<p>The two are complements more than alternatives. Access is a precondition: a crawler that
-cannot read your pages will not cite them. Docket checks the rules and homepage access from
-your computer; your server's logs show what happened to the real crawler. Whether
-citation then happens is a question about the model, and needs a tool that watches the model.
-<a href="/vs/profound-alternative/">Profound</a> does only that half, at enterprise pricing, if
-tracking mentions is the whole of what you need. What Docket checks on the access side is
-<a href="/learn/ai-crawler-directives/">written out crawler by crawler</a>.</p>
-
-<h2>What Docket adds</h2>
+<h2>What Docket gives you</h2>
 
 <p>{N_CHECKS} checks across thirteen areas, including conversion and brand consistency, which
 do not appear in Sitechecker's listed core tools. Findings arrive as a ranked plan with the fix
@@ -2240,17 +2180,45 @@ with no account, and the crawl and the report stay there. And it is {PRICE_COMPA
 a monthly bill.</p>
 
 <p>That last one is the plainest difference. A year on Sitechecker's entry plan costs several
-times what Docket costs in total, and the second year costs the same again. Set against that:
-Sitechecker monitors from its cloud and tracks rankings. Docket re-audits saved sites on a
-schedule while the app is open, but does not track rankings.</p>
+times what Docket costs in total, and the second year costs the same again. Docket re-audits saved sites on a
+schedule while the app is open.</p>
+
+<h2>Can AI crawlers reach you, or do AI answers name you?</h2>
+
+<p>Docket checks AI <strong>access</strong>: robots.txt rules for {F.ai_agents()} named AI crawlers.
+A separate check requests your homepage as {len(F.probes()['ai'])} AI crawlers plus {F.probes()['search']}
+from your own computer. A firewall can treat the real, verified crawler differently, so your
+server's own logs settle whether it was allowed through.</p>
+
+<p>Sitechecker answers the question after that one: whether an assistant currently mentions you.
+Every AI figure this site publishes is about access rather than about being quoted.</p>
+
+<p>Access comes first: a crawler that
+cannot read your pages will not cite them. Docket checks the rules and homepage access from
+your computer; your server's logs show what happened to the real crawler. Whether
+citation then happens is a question about the model, and needs a tool that watches the model.
+<a href="/vs/profound-alternative/">Profound</a> does only that half, at enterprise pricing, if
+tracking mentions is the whole of what you need. What Docket checks on the access side is
+<a href="/learn/ai-crawler-directives/">written out crawler by crawler</a>.</p>
+
+<h2>What Sitechecker adds</h2>
+
+<ul>
+<li><strong>Rank tracking.</strong> Its rank tracker keeps SERP history for the keywords you
+track. Docket does not track rankings.</li>
+<li><strong>AI brand visibility.</strong> Its plan cards list three AI models (ChatGPT, Gemini and Google AI Mode) for brand visibility and track brand
+mentions and citations in ChatGPT and Gemini.</li>
+<li><strong>Search Console and Analytics dashboards</strong>, and website monitoring that
+tracks changes over time from the cloud.</li>
+</ul>
 
 <h2>Which to buy</h2>
 
 <ul>
+<li><strong>Buy Docket</strong> if you want a deep audit of what is wrong and in what
+order, including conversion and brand, without an account or a recurring bill.</li>
 <li><strong>Buy Sitechecker</strong> if you need rank tracking, ongoing monitoring, or to know
 whether AI assistants are mentioning your brand.</li>
-<li><strong>Buy Docket</strong> if you want a deep one-off audit of what is wrong and in what
-order, including conversion and brand, without an account or a recurring bill.</li>
 </ul>
 
 <p>One contrast worth carrying away: Sitechecker does not count how often you crawl, and much of this
@@ -2267,24 +2235,22 @@ This page is built from both vendors' published feature lists.</p>
         cat="vs", slug="sitechecker-alternative",
         title="Docket vs Sitechecker: access or mentions?",
         desc=(
-            ("Sitechecker tracks rankings and whether AI assistants mention you. Docket checks "
-             "whether those crawlers can reach you. Different questions, said plainly.")
+            ("Docket finds what to fix first and checks whether AI crawlers can reach you, paid once. "
+             "Sitechecker is a monthly platform that tracks rankings and AI mentions.")
             if SITE_BRAND == "checkengine"
-            else ("Sitechecker tracks rankings and whether AI assistants mention you; Docket "
-                  "checks whether those crawlers can reach you at all. Different questions, "
-                  "said plainly.")
+            else ("Docket finds what to fix first and checks whether AI crawlers can reach you, paid once. "
+                  "Sitechecker is a monthly platform that tracks rankings and AI mentions.")
         ),
         h1="Docket vs Sitechecker",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / Sitechecker',
         body=body,
         faq=[
             ("Is Docket a Sitechecker alternative?",
-             "Only partly, and the gap matters. Sitechecker tracks keyword rankings and "
-             "whether three AI models mention your brand. Docket does neither. Docket audits "
-             "what is wrong with your site and ranks the fixes, and checks whether AI "
-             "crawlers are allowed to reach you in the first place."),
+             "Yes, for finding and fixing what is wrong with your site. Docket audits it, ranks the "
+             "fixes and checks whether AI crawlers are allowed to reach you, for one payment. "
+             "Sitechecker adds keyword rankings and whether three AI models mention your brand."),
             ("Does Docket track AI visibility like Sitechecker?",
-             "No, and the difference is worth being precise about. Sitechecker measures "
+             "It checks the step before. Sitechecker measures "
              "whether assistants mention you, which is an outcome. Docket checks robots.txt "
              f"rules for {F.ai_agents()} AI crawlers. A separate check requests your homepage as "
              f"{len(F.probes()['ai'])} AI crawlers plus {F.probes()['search']}. Access is a "
@@ -2293,7 +2259,7 @@ This page is built from both vendors' published feature lists.</p>
              f"Docket costs less even for a month at the listed prices: {PRICE_COMPACT}; "
              f"Sitechecker runs {price('sitechecker')} and keeps billing. Choose Sitechecker "
              "for its cloud platform tools, including monitoring and rank history. Docket "
-             "re-audits saved sites on a schedule while the app is open, but does not track rankings."),
+             "re-audits saved sites on a schedule while the app is open."),
             ("Does Sitechecker limit how much you can crawl?",
              "Not how often. Its plans advertise unlimited recrawls, unlike SEOptimer, which "
              "sells four, ten or fifty crawls a month. They do cap the total pages crawled "
@@ -2331,34 +2297,9 @@ def profound() -> Path:
     is a statement about the list.
     """
     body = f"""
-<p>Profound tracks whether AI assistants mention your brand. Docket audits whether those
-assistants' crawlers can read your site in the first place. Those sound adjacent and they are
-not the same purchase at all. The clearest way to see it is that
-<strong>Profound does not publish a price for its brand plans</strong>.</p>
-
-<h2>One plan, and no price on the page</h2>
-
-<p>Its pricing page, read on {CHECKED_HUMAN['profound']}, lists one plan for brands: <strong>Enterprise</strong>, at custom
-pricing, reached by booking a demo. Enterprise tracks up to ten answer engines and lists
-SSO/SAML and SOC 2 compliance beside dedicated support. The page's FAQ says Profound retired its
-Starter and Growth plans in September 2026 and that the $399 and $499 prices of those plans are no
-longer available for new subscriptions.</p>
-
-<p>Switch the same page to its agencies view and it lists one plan there too, <strong>Agency
-Enterprise</strong>, at custom pricing, with tailored client workspaces. Neither view shows a plan
-price, so there is no plan price to set against anything.</p>
-
-<p>That is an enterprise sales motion, and the compliance line tells you who it is for. It is
-not a criticism: tracking ten answer engines across languages and regions is genuinely
-expensive to operate, and companies that need it have procurement departments. But it means the
-comparison with Docket is not really about features. One is a platform you are onboarded onto.
-The other is a {PRICE_COMPACT} download with the price on the page.</p>
-
-<h2>Where Profound is stronger</h2>
-
-<p>Its pricing page names AI Marketer, Agents, Context Manager, Suggestions, Projects, Profound
-Sheets, Answer Engine Insights, Agent Analytics and Prompt Volumes. Answer Engine Insights analyses how your
-brand and your competitors appear in AI platforms.</p>
+<p>Docket checks whether AI assistants' crawlers can read your site, finds what else is wrong with it and tells you
+what to fix first. It is a download for Mac and Windows, {PRICE_COMPACT}. Profound tracks whether those assistants mention your
+brand, and <strong>it does not publish a price for its brand plans</strong>.</p>
 
 <h2>What Docket does that Profound's platform list does not name</h2>
 
@@ -2376,16 +2317,38 @@ robots.txt half of the question, for one address and without installing anything
 <a href="/tools/ai-crawler-checker/">AI crawler checker</a>; it cannot see a server refusing a crawler,
 which is the part Docket adds.</p>
 
+<h2>Profound's price is by demo</h2>
+
+<p>Its pricing page, read on {CHECKED_HUMAN['profound']}, lists one plan for brands: <strong>Enterprise</strong>, at custom
+pricing, reached by booking a demo. Enterprise tracks up to ten answer engines and lists
+SSO/SAML and SOC 2 compliance beside dedicated support. The page's FAQ says Profound retired its
+Starter and Growth plans in September 2026 and that the $399 and $499 prices of those plans are no
+longer available for new subscriptions.</p>
+
+<p>Switch the same page to its agencies view and it lists one plan there too, <strong>Agency
+Enterprise</strong>, at custom pricing, with tailored client workspaces. Neither view shows a plan
+price, so there is no plan price to set against anything.</p>
+
+<p>That is an enterprise sales motion, and the compliance line tells you who it is for: companies with procurement
+departments that need ten answer engines tracked across languages and regions. One is a platform you are onboarded onto.
+The other is a download with the price on the page: {PRICE_COMPACT}.</p>
+
+<h2>What Profound adds</h2>
+
+<p>Its pricing page names AI Marketer, Agents, Context Manager, Suggestions, Projects, Profound
+Sheets, Answer Engine Insights, Agent Analytics and Prompt Volumes. Answer Engine Insights analyses how your
+brand and your competitors appear in AI platforms.</p>
+
 <h2>Which to buy</h2>
 
 <ul>
-<li><strong>Book the Profound demo</strong> if measuring your presence in AI answers is a reporting obligation: you need it across engines, languages and regions, and someone is asking
-for the numbers.</li>
 <li><strong>Buy Docket</strong> if you want to know what is wrong with your site and in what
 order, including whether AI crawlers can reach it, without an account or a sales call.</li>
+<li><strong>Book the Profound demo</strong> if measuring your presence in AI answers is a reporting obligation: you need it across engines, languages and regions, and someone is asking
+for the numbers.</li>
 </ul>
 
-<p>Plenty of companies would sensibly do both, and they are not substitutes in either direction.
+<p>Plenty of companies would sensibly do both.
 If mention-tracking is what you want but an enterprise contract is not,
 <a href="/vs/sitechecker-alternative/">Sitechecker</a> does it across three AI models inside an
 ordinary SEO subscription. The access question Docket answers instead is
@@ -2401,17 +2364,16 @@ ordinary SEO subscription. The access question Docket answers instead is
             if SITE_BRAND == "checkengine"
             else ("Profound alternative? Docket checks AI access, not mentions")
         ),
-        desc=(f"{price_sentence()} Profound tracks brand mentions in AI answers. "
-              "Docket checks whether AI crawlers can read your site."),
+        desc=(f"{price_sentence()} Docket checks whether AI crawlers can read your site. "
+              "Profound tracks brand mentions in AI answers."),
         h1="Docket vs Profound",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / Profound',
         body=body,
         faq=[
             ("Is Docket a Profound alternative?",
-             "They do different jobs. Profound reports whether AI "
-             "assistants mention your brand across answer engines. Docket audits your site "
-             "and checks whether those crawlers are permitted to read it. Neither replaces "
-             "the other."),
+             "Yes, if you want to fix what stops AI assistants reading your site. Docket audits the site "
+             "and checks whether those crawlers are permitted to read it. Profound reports whether AI "
+             "assistants mention your brand across answer engines, which is a different job."),
             ("How much does Profound cost?",
              "Its pricing page shows no price. It lists one plan for brands, Enterprise, at "
              "custom pricing reached through a demo, and one for agencies, Agency "
@@ -2419,10 +2381,9 @@ ordinary SEO subscription. The access question Docket answers instead is
              "retired in September 2026. Docket is a one-time purchase with the price on "
              "the page, which is the starkest difference between them."),
             ("Can Docket tell me if ChatGPT mentions my brand?",
-             "No. Docket measures access, not mentions: whether each AI crawler is allowed "
+             "No. Docket checks the step before a mention: whether each AI crawler is allowed "
              "in, and whether your server agrees with your robots.txt. If a tracker says you "
-             "are not being cited, Docket can tell you whether a blocked crawler is one "
-             "reason. It cannot tell you whether citation happens."),
+             "are not being cited, Docket can tell you whether a blocked crawler is one reason."),
         ],
     )
 
@@ -2569,43 +2530,26 @@ def crawlraven() -> Path:
     week of 10-11, and a comparison whose central claim the vendor's page no longer makes
     is a plausible reason.
 
-    What stays: the overlap in pitch is conceded first, and nothing is claimed about the
+    What stays: the overlap in pitch is named in the first paragraph, and nothing is claimed about the
     quality of either audit, because neither was measured.
     """
     r = _RUN
     first = r["top"][0]
     body = f"""
-<p class="lede">CrawlRaven is the closest tool to Docket's pitch among the cheaper ones: it joins Search
-Console and GA4 to a technical audit and hands back prioritised action items. You pay by the month, or once for a
-fixed number of sites, and its audit runs within a monthly page allowance. Docket is an app for Mac and
-64-bit Windows, bought once, with no allowance. The overlap is real, so it is said first.</p>
+<p class="lede">Docket is a technical audit you buy once: {PRICE_COMPACT}, for any site, with no page allowance, on
+your own Mac or 64-bit Windows PC, and it puts the fixes in order. CrawlRaven is the closest tool to it among the
+cheaper ones: it joins Search Console and GA4 to a technical audit and hands back prioritised action items. You pay by
+the month, or once for a fixed number of sites, and its audit runs within a monthly page allowance.</p>
 
-<h2>Where CrawlRaven is stronger</h2>
+<h2>An audit with no page allowance</h2>
 
-<ul>
-<li><strong>Search Console and GA4, joined up.</strong> It connects both and reports keyword and
-page performance against what visitors actually did. Docket audits your pages; it does not pull
-your Search Console history or your analytics.</li>
-<li><strong>Keyword work.</strong> Keyword maps, clusters, cannibalization flags, content gaps,
-runner-up keywords and decay tracking, and on Pro an import of your Ahrefs or Semrush keyword lists.
-Docket does not track rankings or research keywords.</li>
-<li><strong>A trial and a free tool.</strong> A {_CR_TRIAL_DAYS} day free trial of everything in Pro on one site,
-with no card, and a free audit tool for up to {_CR_FREE_PAGES} pages with no account. Docket's free version covers
-any site and names every problem, worst first, but gives the fix only for the worst one.</li>
-</ul>
-
-<p>It also lists MCP access to up to {_CR_MCP_TOOLS} tools across approved scopes, and its FAQ says MCP can read
-stored audits but cannot start them. Docket ships an MCP server so an assistant can run an audit.</p>
-
-<h2>The technical audit comes within an allowance</h2>
+<p>Docket runs {N_CHECKS} checks across thirteen areas, four of them not technical SEO at all: conversion, brand
+consistency, AI search visibility and campaign tracking. It has no page allowance, and the crawl and the report stay
+on your computer.</p>
 
 <p>The technical audit is listed among CrawlRaven's Starter features, read on
 {CHECKED_HUMAN["crawlraven"]}. The FAQ says it is included on eligible paid or trial websites within a monthly page allowance, with
 a CSV export of findings. The pricing page gives no count of checks.</p>
-
-<p>Docket runs {N_CHECKS} checks across thirteen areas, four of them not technical SEO at all: conversion, brand
-consistency, AI search visibility and campaign tracking. It has no page allowance, and the crawl and the report stay
-on your computer. A count of checks is a weak measure.</p>
 
 <h2>What one Docket run looks like</h2>
 
@@ -2638,18 +2582,35 @@ ${_CR_STARTER * 12} for one site, against {PRICE_COMPACT} for any site; its one-
 Starter plan is ${_CR_LIFETIME_STARTER} for one site. They are not the same purchase: one is a content-insights platform with a
 metered audit, the other is the audit, running locally on your own computer with no account and no site limit.</p>
 
+<h2>What CrawlRaven adds</h2>
+
+<ul>
+<li><strong>Search Console and GA4, joined up.</strong> It connects both and reports keyword and
+page performance against what visitors actually did.</li>
+<li><strong>Keyword work.</strong> Keyword maps, clusters, cannibalization flags, content gaps,
+runner-up keywords and decay tracking, and on Pro an import of your Ahrefs or Semrush keyword lists.</li>
+<li><strong>A trial and a free tool.</strong> A {_CR_TRIAL_DAYS} day free trial of everything in Pro on one site,
+with no card, and a free audit tool for up to {_CR_FREE_PAGES} pages with no account. Docket's free version covers
+any site, names every problem, worst first, and gives the worst one's fix in full.</li>
+</ul>
+
+<p>Docket is the audit: it does not pull your Search Console history or your analytics, track rankings or research keywords.</p>
+
+<p>It also lists MCP access to up to {_CR_MCP_TOOLS} tools across approved scopes, and its FAQ says MCP can read
+stored audits but cannot start them. Docket ships an MCP server so an assistant can run an audit.</p>
+
 <h2>Which to buy</h2>
 
 <ul>
-<li><strong>Buy CrawlRaven</strong> if your question is which content to write and update, you
-want Search Console and GA4 in one view, and you audit the same few sites every month.</li>
 <li><strong>Buy Docket</strong> if your question is what is technically wrong with the site and
 in what order to fix it, with a price that stops and no allowance to watch.</li>
+<li><strong>Buy CrawlRaven</strong> if your question is which content to write and update, you
+want Search Console and GA4 in one view, and you audit the same few sites every month.</li>
 </ul>
 
 <p>They are close enough in spirit that owning both is not absurd. If a one-time price is what drew you here,
 the other one worth knowing about is <a href="/vs/scrutiny-alternative/">Scrutiny</a>, a Mac app bought once
-for {price('scrutiny')}, and stronger than either of us at link checking.</p>
+for {price('scrutiny')}.</p>
 
 {_verified_note("crawlraven")}
 {CTA}"""
@@ -2658,17 +2619,16 @@ for {price('scrutiny')}, and stronger than either of us at link checking.</p>
         cat="vs", slug="crawlraven-alternative",
         modified="2026-12-22",  # Mac and 64-bit Windows, not Mac only (CEO QC),
         title="CrawlRaven vs Docket: price, technical audit, MCP",
-        desc=(f"{price_sentence()} CrawlRaven pairs a technical audit with Search Console and GA4. "
-              "Docket audits your site on Mac and Windows."),
+        desc=(f"{price_sentence()} Docket audits any site on Mac and Windows, with no page allowance. "
+              "CrawlRaven's audit is metered."),
         h1="Docket vs CrawlRaven",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / CrawlRaven',
         body=body,
         faq=[
             ("Is Docket a CrawlRaven alternative?",
-             "For the audit, yes. CrawlRaven joins Search Console and GA4 to a technical audit, for a set number "
-             "of sites; Docket is the technical audit, bought once, with conversion, brand and AI-visibility "
-             "checks alongside it. It is not an alternative if you need Search Console and GA4 data or "
-             "keyword work, which Docket does not do."),
+             "Yes, for the audit. Docket is the technical audit, bought once for any site, with conversion, brand "
+             "and AI-visibility checks alongside it. CrawlRaven joins Search Console and GA4 data and keyword "
+             "work to its audit, for a set number of sites."),
             ("Which is cheaper, Docket or CrawlRaven?",
              f"Docket is {PRICE_COMPACT} for any site and CrawlRaven's Starter plan is ${_CR_STARTER} a month for one site. "
              f"{_starter_comparison(_CR_STARTER)} Twelve months of Starter come to ${_CR_STARTER * 12}, and its "

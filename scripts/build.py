@@ -215,8 +215,8 @@ def build_hubs() -> list[Path]:
             ("/vs/sitebulb-vs-jetoctopus/", "Sitebulb vs JetOctopus",
              "Decide whether you need a crawl, request records or both."),
             ("/vs/screaming-frog-alternative/", "Docket vs Screaming Frog",
-             "Raw crawl data versus a ranked plan. Screaming Frog supports custom "
-             "extraction and crawls at far greater scale; Docket does not."),
+             "A ranked plan versus raw crawl data. Docket is paid once and tells you what to fix "
+             "first; Screaming Frog adds custom extraction and very large crawls."),
             ("/vs/sitebulb-alternative/", "Docket vs Sitebulb",
              "Both draw your site architecture: Sitebulb interactively, Docket as rings by "
              "depth sized by link equity. Docket covers "
@@ -227,33 +227,30 @@ def build_hubs() -> list[Path]:
              "Ahrefs sells a web-scale link index. What you get for $129 a month "
              "if the audit is the part you use."),
             ("/vs/semrush-site-audit-alternative/", "Docket vs Semrush Site Audit",
-             "Semrush now checks AI crawler accessibility for eight named bots, tracks issue trends over time and "
-             "runs 140+ checks. Where a one-time local auditor still makes sense."),
+             "A one-time audit on your own computer against one inside a monthly platform, which adds "
+             "backlinks, keyword research and rank tracking."),
             ("/vs/se-ranking-vs-screaming-frog/", "SE Ranking vs Screaming Frog",
              "Not a Docket comparison first: a metered cloud audit against an unmetered "
              "local crawler, which is the real difference between them. Where Docket fits, "
              "and where each is stronger."),
             ("/vs/lighthouse-alternative/", "Docket vs Google Lighthouse",
-             "The one here that is not an alternative. Lighthouse is free, it is Google's, "
-             "and you should keep running it. Its SEO category is ten scored checks on one "
-             "URL, and a crawl is what sits outside that."),
+             "Docket crawls the whole site and puts the fixes in order. Lighthouse is free, from Google, "
+             "and scores one URL with ten SEO checks, so the two work well together."),
             ("/vs/google-search-console/", "Docket vs Google Search Console",
              "A division of labour rather than a comparison. Search Console holds your real "
              "queries, index status and field Core Web Vitals, and nothing replaces it. What "
              "it cannot answer is what is wrong with a page today."),
             ("/vs/scrutiny-alternative/", "Docket vs Scrutiny",
-             "Both are apps you buy once and run on a Mac rather than subscribe to. Scrutiny is the "
-             "stronger link checker and has been shipping far longer; Docket ranks what "
-             "it finds and covers conversion, brand and AI visibility, which Scrutiny "
-             "does not."),
+             "Both are apps you buy once and run on a Mac rather than subscribe to. Docket ranks what "
+             "it finds and covers conversion, brand and AI visibility; Scrutiny adds spell checking, "
+             "HTML validation and site search."),
             ("/vs/crawler-sh-alternative/", "Docket vs crawler.sh",
              "Both run locally with no account, and they agree about almost everything "
              "except purpose: crawler.sh turns sites into Markdown for AI training, and "
              "caps pages per session."),
             ("/vs/crawlraven-alternative/", "Docket vs CrawlRaven",
-             "Close to Docket's pitch, and cheaper only in its first months. It joins Search Console "
-             "and GA4 to a technical audit sold by the month, with a lifetime plan beside "
-             "it; Docket's audit is bought once and has no page allowance."),
+             "Docket's audit is bought once and has no page allowance. CrawlRaven joins Search Console "
+             "and GA4 to a technical audit sold by the month, with a lifetime plan beside it."),
             ("/vs/seomator-alternative/", "Check Engine SEO vs SEOmator",
              "SEOmator has a paid cloud platform for AI-answer and rank tracking, plus a free local "
              "audit engine. Check Engine is an installed audit app bought with one payment."),
@@ -262,13 +259,11 @@ def build_hubs() -> list[Path]:
              "crawling in hundreds of thousands to millions of URLs. An enterprise platform "
              "against a desktop app you buy once."),
             ("/vs/profound-alternative/", "Docket vs Profound",
-             "An answer-engine tracker sold by demo, with no crawler in its published "
-             "platform list. It reports whether AI assistants mention you; Docket checks "
-             "whether their crawlers can reach you."),
+             "Docket checks whether AI assistants' crawlers can reach you, with the price on the page. "
+             "Profound reports whether they mention you, and is sold by demo."),
             ("/vs/sitechecker-alternative/", "Docket vs Sitechecker",
-             "It tracks rankings and whether three AI models mention your brand; Docket "
-             "does neither. What Docket checks is whether those crawlers can reach you "
-             "at all: a precondition rather than the same question."),
+             "Docket finds what to fix first and checks whether AI crawlers can reach you. Sitechecker "
+             "is a monthly platform that tracks rankings and whether three AI models mention your brand."),
             ("/vs/seoptimer-alternative/", "Docket vs SEOptimer",
              "The cheapest way in, and built for selling audits: reports on a custom "
              "domain and an embeddable lead-capture audit. The real difference is the "
