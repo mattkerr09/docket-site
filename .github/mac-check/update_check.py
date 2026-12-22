@@ -148,6 +148,9 @@ print("feed requests:\n" + (WORK / "requests.log").read_text())
 run("osascript", "-e", 'tell application id "app.docket.desktop" to quit', check=False)
 time.sleep(5)
 if GIVEN.get("speed"):
+    # The reading is of the real site, so our two names stop pointing at the test feed. Google stays out of reach.
+    run("sudo", "sh", "-c", "sed -i '' -e '/docketseo.app/d' -e '/checkengineseo.com/d' /etc/hosts; dscacheutil -flushcache; killall -HUP mDNSResponder")
+    print("hosts:", " | ".join(l for l in pathlib.Path("/etc/hosts").read_text().splitlines() if l and not l.startswith("#")))
     code = subprocess.run([sys.executable, str(HERE / "speed_check.py"), str(APP), GIVEN["to_version"]]).returncode
     if code:
         sys.exit(code)

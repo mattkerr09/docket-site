@@ -67,8 +67,11 @@ def main(app, version, *rest):
                 time.sleep(0.5)
             found = LINE.search(text)
             print(f"speed, {name} -> {found.group(0) if found else 'NO READING, ' + json.loads(text)['status']}")
-            if not found or not re.search(r"largest paint (at least )?\d", found.group(0)):
-                problems.append(f"{name}: no largest paint")
+            if not found:
+                print("  why:", re.findall(r"could not be measured on this computer[^\"\\\\]*", text)[:1] or text[:1500])
+            # Only macOS 26 gives largest paint. An older Mac gives first paint, under that name.
+            if not found or not re.search(r"(largest|first) paint \d", found.group(0)):
+                problems.append(f"{name}: no paint time")
     finally:
         engine.terminate()
         engine.wait(20)
