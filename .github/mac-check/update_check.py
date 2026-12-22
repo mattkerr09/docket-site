@@ -64,12 +64,17 @@ print("offered archive", len(archive), "bytes, sha256", hashlib.sha256(archive).
     "platforms": {"darwin-aarch64" if ARM else "darwin-x86_64": {"signature": signature, "url": GIVEN["archive"]}}}))
 
 os.chdir(WORK)
-run("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-keyout", "ca.key", "-out", "ca.pem",
-    "-subj", "/CN=Throwaway test CA", "-addext", "basicConstraints=critical,CA:TRUE")
-run("openssl", "req", "-newkey", "rsa:2048", "-nodes", "-keyout", "server.key", "-out", "server.csr", "-subj", "/CN=docketseo.app")
-(WORK / "ext").write_text("subjectAltName=DNS:docketseo.app,DNS:checkengineseo.com\nextendedKeyUsage=serverAuth\nbasicConstraints=CA:FALSE\n")
-run("openssl", "x509", "-req", "-in", "server.csr", "-CA", "ca.pem", "-CAkey", "ca.key", "-CAcreateserial", "-days", "2",
-    "-extfile", "ext", "-out", "server.pem")
+(WORK / "ca.cnf").write_text("[req]\ndistinguished_name=dn\nx509_extensions=ca\nprompt=no\n[dn]\nCN=Throwaway test CA\n[ca]\n"
+    "basicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,cRLSign\nsubjectKeyIdentifier=hash\n")
+(WORK / "server.cnf").write_text("[req]\ndistinguished_name=dn\nprompt=no\n[dn]\nCN=docketseo.app\n[ext]\nbasicConstraints=CA:FALSE\n"
+    "keyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\nsubjectKeyIdentifier=hash\n"
+    "authorityKeyIdentifier=keyid\nsubjectAltName=DNS:docketseo.app,DNS:checkengineseo.com\n")
+run("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-sha256", "-days", "2", "-keyout", "ca.key", "-out", "ca.pem", "-config", "ca.cnf")
+run("openssl", "req", "-newkey", "rsa:2048", "-nodes", "-keyout", "server.key", "-out", "server.csr", "-config", "server.cnf")
+run("openssl", "x509", "-req", "-sha256", "-in", "server.csr", "-CA", "ca.pem", "-CAkey", "ca.key", "-CAcreateserial", "-days", "2",
+    "-extfile", "server.cnf", "-extensions", "ext", "-out", "server.pem")
+print("openssl", run("openssl", "version").strip(), "| curl", run("curl", "--version").split("\n")[0], "|",
+      run("openssl", "verify", "-CAfile", "ca.pem", "server.pem", check=False).strip())
 for trust in (["sudo", "security", "add-trusted-cert", "-d", "-r", "trustRoot", "-k", "/Library/Keychains/System.keychain", "ca.pem"],
               ["sudo", "launchctl", "asuser", "0", "security", "add-trusted-cert", "-d", "-r", "trustRoot", "-k", "/Library/Keychains/System.keychain", "ca.pem"]):
     done = subprocess.run(trust, capture_output=True, text=True, timeout=60)
@@ -81,8 +86,12 @@ else:
 run("sudo", "sh", "-c", "printf '127.0.0.1 docketseo.app\\n127.0.0.1 checkengineseo.com\\n0.0.0.0 www.googleapis.com\\n' >> /etc/hosts; "
     "dscacheutil -flushcache; killall -HUP mDNSResponder")
 server = subprocess.Popen(["sudo", sys.executable, str(HERE / "feed_server.py"), str(WORK)])
-wait("the test feed", lambda: subprocess.run(["curl", "-fsS", "--cacert", "ca.pem", "https://docketseo.app/updater.json"],
-                                             capture_output=True).returncode == 0, 30)
+time.sleep(2)
+feed = subprocess.run(["/usr/bin/curl", "-sS", "--retry", "5", "--retry-all-errors", "--retry-delay", "2", "--cacert", "ca.pem",
+                       "https://docketseo.app/updater.json"], capture_output=True, text=True)
+print("the test feed:", feed.returncode, feed.stderr.strip()[-400:])
+if feed.returncode:
+    sys.exit(run("curl", "-v", "--cacert", "ca.pem", "https://docketseo.app/updater.json", check=False)[-2500:])
 print("this Mac trusts the test feed:", run("security", "verify-cert", "-c", "server.pem", "-c", "ca.pem", "-p", "ssl",
                                             "-n", "docketseo.app", check=False).strip())
 
