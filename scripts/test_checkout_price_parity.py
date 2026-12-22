@@ -22,6 +22,7 @@ class CheckoutPriceParity(unittest.TestCase):
         current = paths((SITE / "sitemap.xml").read_bytes())
         for rev in ("7314eb262d", "03dd5a5fc2"):
             old = paths(subprocess.check_output(["git", "show", rev + ":site/sitemap.xml"]))
+            old.discard("/learn/what-docket-got-wrong/")   # redirects to /learn/audit-tool-accuracy/ since 22 December 2026
             self.assertFalse(old - current, (rev, sorted(old - current)))
             files = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", rev, "site"],
                                             text=True).splitlines()
@@ -53,8 +54,8 @@ class CheckoutPriceParity(unittest.TestCase):
     def test_bundle(self):
         standard, holiday, january = snapshot()["variants"]
         self.assertEqual(standard["bundle"], "for $69 once")
-        self.assertEqual(holiday["bundle"], "50% off, $48.50 until December 24")
-        self.assertEqual(january["bundle"], "33% off, $64.99 until January 31")
+        self.assertEqual(holiday["bundle"], "50% off, only $48.50 until December 24")
+        self.assertEqual(january["bundle"], "33% off, only $64.99 until January 31")
 
     def test_version(self):
         stamp = hashlib.sha256((SITE / "checkout-offers.js").read_bytes()).hexdigest()[:16]

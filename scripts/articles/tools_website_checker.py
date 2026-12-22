@@ -129,6 +129,7 @@ CHECKER_JS = r"""
       const data = reply.data;
       if (!reply.ok || data.error) {
         status.textContent = data.message || 'That website could not be checked. Try again in a minute.';
+        showApp();
         return;
       }
       if (data.refused) {
@@ -196,6 +197,7 @@ CHECKER_JS = r"""
       status.textContent = timedOut
         ? 'The check took longer than 45 seconds, so we stopped waiting. Try again in a minute.'
         : 'The checker could not be reached. Check your connection and try again in a minute.';
+      showApp();
     } finally {
       clearInterval(counter);
       clearTimeout(timeout);
@@ -203,6 +205,12 @@ CHECKER_JS = r"""
       result.setAttribute('aria-busy', 'false');
     }
   });
+
+  // A check that could not run still leaves the visitor a way to audit the site: the app.
+  function showApp() {
+    el('checker-own').textContent = '__APP__ goes through your site with __CHECKS__ checks across __AREAS__ areas, as often as you like.';
+    next.hidden = false;
+  }
 
   // Sent here by the form on the home page, with the address after the hash: run the check that was asked for.
   const asked = window.location && /^#site=(.+)$/.exec(window.location.hash || '');

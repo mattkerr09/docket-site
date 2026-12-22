@@ -7,7 +7,7 @@ function formatOffer(row) {
   function label(cents) {
     if (!sale) { return whole(cents) + " once."; }
     var pct = Math.round(sale.bp / 100) + "%";
-    return pct + " off, " + money(cents) + " until " + sale.endsShort;
+    return pct + " off, only " + money(cents) + " until " + sale.endsShort;
   }
   var labels = {
     checkengine: label(row.cents), crisp: label(row.crisp), outlier: label(row.outlier),

@@ -63,13 +63,13 @@
     return {
       name: s.name, code: s.code, app: a[0], pct: pct, price: price, ends: s.ends,
       endsText: s.endsText, endsShort: s.endsShort, soon: soon,
-      lead: s.name + ": " + pct + " off " + a[0] + ", " + price + " until " + s.endsText + ", with code",
+      lead: s.name + ": " + pct + " off " + a[0] + ", only " + price + " until " + s.endsText + ", with code",
       tail: (soon ? "when it comes out " + o[1] : "applied for you when you press Buy") + ".",
       left: leftText(endEdge(s) - now)
     };
   }
 
-  function offerText(st) { return st ? st.pct + " off, " + st.price + " until " + st.endsShort : ""; }
+  function offerText(st) { return st ? st.pct + " off, only " + st.price + " until " + st.endsShort : ""; }
 
   function offer(now, app) { return offerText(state(now, app)); }
 
@@ -229,7 +229,7 @@
       });
 
       if (compact && compact.matches) {
-        lead.textContent = st.pct + " off " + st.app + ", " + st.price + " until " + (st.endsShort || st.endsText) + ". ";
+        lead.textContent = st.pct + " off " + st.app + ", only " + st.price + " until " + (st.endsShort || st.endsText) + ". ";
         tail.textContent = st.soon ? " " + st.tail : "";
         left.style.display = "none";
         css(bar, { padding: "5px 38px 5px 8px", fontSize: "13px" });

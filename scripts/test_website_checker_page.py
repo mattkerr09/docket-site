@@ -136,7 +136,7 @@ def check_page(destination):
         assert phrase not in script.lower(), phrase
     with (destination / 'data/checks.csv').open() as file:
         checks = list(csv.DictReader(file))
-    assert f'runs {len(checks)} checks across {len({row["lane"] for row in checks})} areas.' in script
+    assert f'goes through your site with {len(checks)} checks across {len({row["lane"] for row in checks})} areas' in script
     return script, ids
 
 
@@ -210,12 +210,13 @@ function setup(fetcher) {
 function response(data = base, status = 200) {
   return Promise.resolve({ok: status < 400, json: async () => structuredClone(data)});
 }
-function finished(state, visible) {
+function finished(state, visible, app = visible) {   // a failed check still offers the app
+  if (app && !visible) assert.match(state.text('checker-own'), /as often as you like\./);
   assert.equal(state.button.disabled, false);
   assert.equal(state.timers.size, 0);
   assert.equal(state.elements['website-result'].attrs['aria-busy'], 'false');
   assert.equal(state.elements['website-result'].hidden, !visible);
-  assert.equal(state.elements['checker-next'].hidden, !visible);
+  assert.equal(state.elements['checker-next'].hidden, !app);
 }
 async function main() {
   const success = setup(() => response());
@@ -274,14 +275,14 @@ async function main() {
     const message = `Server message for ${status}. <b>Keep this text.</b>`;
     const error = setup(() => response({error: 'machine_code', message}, status));
     await error.submit();
-    finished(error, false);
+    finished(error, false, true);
     assert.equal(error.text('checker-status'), message);
     assert.equal(error.events.length, 0);
     assert.equal(error.text('checker-status').includes('machine_code'), false);
   }
   const network = setup(() => Promise.reject(new Error('secret stack trace')));
   await network.submit();
-  finished(network, false);
+  finished(network, false, true);
   assert.equal(network.text('checker-status'), 'The checker could not be reached. Check your connection and try again in a minute.');
 
   let resolveFetch;
@@ -295,12 +296,12 @@ async function main() {
   assert.equal(timeout.requests.length, 1);
   timeout.tick(45000);
   await pending;
-  finished(timeout, false);
+  finished(timeout, false, true);
   assert.equal(timeout.requests[0][1].signal.aborted, true);
   assert.equal(timeout.text('checker-status'), 'The check took longer than 45 seconds, so we stopped waiting. Try again in a minute.');
   resolveFetch(await response());
   await new Promise(resolve => setImmediate(resolve));
-  finished(timeout, false);
+  finished(timeout, false, true);
 
   let attempt = 0;
   const retry = setup(() => ++attempt === 1 ? response() : Promise.reject(new Error('offline')));

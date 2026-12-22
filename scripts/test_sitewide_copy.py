@@ -130,7 +130,7 @@ class SitewideCopyTests(unittest.TestCase):
     def test_bundle_comparison_controls(self):
         for name in ("pricing/index.html", "download/index.html"):
             raw = (render.SITE / name).read_text()
-            for label in ("32% off", "50% off, $0.01 until December 24", "was $69"):
+            for label in ("32% off", "50% off, only $0.01 until December 24", "was $69"):
                 self.assertIsNotNone(sale_comparison(raw + f"<p>{label}</p>", name))
                 self.assertIsNotNone(sale_comparison(raw.replace(render.OFFER["labels"]["bundle"], label), name))
 

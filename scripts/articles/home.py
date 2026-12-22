@@ -412,7 +412,7 @@ def hero_card(src: str, *, try_app: str) -> str:
     # The sale sentence ends "paid once" while a sale runs. At the full price the sentence already says "once", so the
     # words hide with the sale, by the same switch the price itself uses.
     hidden = "" if OFFER["deadline"] else " hidden"
-    price = checkout_cta(src).replace("</strong><small", f'</strong><span data-offer-once{hidden}>, paid once.</span><small', 1)
+    price = checkout_cta(src).replace("</strong><small", f'</strong><span data-offer-once{hidden}>, <span style="white-space:nowrap">paid once.</span></span><small', 1)
     out += [price, buy_after(), PHONE_DOWNLOAD_BLOCK]
     pills = ['<span class="pill">Notarized by Apple</span>']
     if WINDOWS:
@@ -573,13 +573,14 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   .hero-sec .checkout-price{{margin-bottom:.55rem}}
   .hero-sec .checkout-price strong,.hero-sec .checkout-price span{{font-size:max(14px,min(var(--t-md),3.65vw));line-height:1.5rem}}
   /* The price changes by itself when a sale ends: the room it needs is kept, so Buy never moves under a thumb. */
-  .hero-sec .checkout-price{{min-height:4.2rem}}
+  .hero-sec .checkout-price{{min-height:4.65rem}}
+  .hero-sec .checkout-price small{{font-size:.82rem}}
   .hero-sec .price-card .buy-btn{{grid-column:1;padding:.6rem .5rem;font-size:var(--t-md);text-align:center}}
   .hero-sec .price-card>.phone-download,.hero-sec .phone-download>.hero-cta{{display:contents}}
   .hero-sec .phone-download [data-phone-send]{{order:4;grid-column:2;margin:0;padding:.6rem .2rem;font-size:min(var(--t-md),3.75vw);align-content:center;text-align:center}}
   .hero-sec .phone-download p{{grid-column:1/-1;order:5;margin:.6rem 0 0}}
   @media(max-width:389px){{.hero-sec .checkout-price strong,.hero-sec .checkout-price span{{font-size:13px}}}}
-  @media(max-width:350px){{.hero-sec .checkout-price{{min-height:5.7rem}}}}
+  @media(max-width:374px){{.hero-sec .checkout-price{{min-height:5.8rem}}}}
   .hero-pills{{gap:.35rem}}
 }}
 </style>

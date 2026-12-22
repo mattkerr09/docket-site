@@ -63,13 +63,13 @@ def test_offer_calendar():
     labels = {sale["code"]: row for sale, row in zip(render.OFFER["sales"], render.OFFER["variants"][1:])}
     # Check the two sister prices independently of the renderer, including
     # the next whole hour, the old Pacific cutoff and a date months later.
-    december_prices = ("50% off, $9.50", "50% off, $19.50")
-    january_prices = ("33% off, $12.73", "33% off, $26.13")
+    december_prices = ("50% off, only $9.50", "50% off, only $19.50")
+    january_prices = ("33% off, only $12.73", "33% off, only $26.13")
     # The sale rules require the percentage on all sale lines.
     checkout = {
-        "HOLIDAY": ("50% off, $19.50 until December 24", 1950, "2026-12-24", "50% off, $48.50 until December 24"),
+        "HOLIDAY": ("50% off, only $19.50 until December 24", 1950, "2026-12-24", "50% off, only $48.50 until December 24"),
         None: ("$39 once.", 3900, None, "for $69 once"),
-        "NEWYEAR": ("33% off, $26.13 until January 31", 2613, "2027-01-31", "33% off, $64.99 until January 31"),
+        "NEWYEAR": ("33% off, only $26.13 until January 31", 2613, "2027-01-31", "33% off, only $64.99 until January 31"),
     }
     cases = (
         (first - second, None, LIST_PRICES),

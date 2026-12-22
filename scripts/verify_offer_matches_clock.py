@@ -11,7 +11,7 @@ from offer_clock import snapshot
 SITE = Path(__file__).resolve().parents[1] / "site"
 SCHEMA = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.I | re.S)
 NODE = re.compile(r'<(span|strong)\b[^>]*data-checkout-price=["\'](\w+)["\'][^>]*>(.*?)</\1>', re.S)
-PROMO = re.compile(r'\d+% off, \$[\d.]+ until \w+ \d+')
+PROMO = re.compile(r'\d+% off, (?:only )?\$[\d.]+ until \w+ \d+')
 # Competitor plans are recurring or explicitly named rows, never our one-time offer.
 PLAN = re.compile(r'\$\d+, \$\d+ and \$\d+ a month|SEOptimer Pro\s*\$\d+(?=\s*10 crawls)|\$\d+ a month\b')
 

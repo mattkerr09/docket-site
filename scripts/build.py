@@ -995,7 +995,7 @@ _MONEY = r"\$[\d,]+(?:\.\d+)?"
 _LASTMOD_SHARED_TEXT = re.compile(
     r"Black Friday sale: " + _MONEY + r" once(?:, \d+% off our November price of "
     + _MONEY + r",)? through [A-Za-z]+ \d{1,2}\. Then " + _MONEY + r"\."
-    r"|\d+% off, " + _MONEY + r" until [A-Za-z]+ \d{1,2}"
+    r"|\d+% off, (?:only )?" + _MONEY + r" until [A-Za-z]+ \d{1,2}"
     r"|" + _MONEY + r" once(?:,? through [A-Za-z]+ \d{1,2}(?:,? then " + _MONEY + r")?)?"
     r"|" + _MONEY + r", paid once"
     r"|" + _MONEY + r" applies from v1\.0"
@@ -2281,7 +2281,7 @@ def sale_line_in_update_notes(path: Path = SITE / "updater.json") -> None:
     raw = path.read_text(encoding="utf-8")
     data = json.loads(raw)
     title, _, rest = data["notes"].partition("\n\n")
-    rest = re.sub(r"^\*\*Check Engine is \$[^\n]*\n\n", "", rest)
+    rest = re.sub(r"^\*\*Check Engine is (?:only )?\$[^\n]*\n\n", "", rest)
     if OFFER["sale"]:
         price = re.sub(r"^\d+% off, ", "", OFFER["text"].rstrip("."))
         rest = (f"**Check Engine is {price}, paid once.** "
