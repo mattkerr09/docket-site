@@ -264,7 +264,7 @@ def _check_downloads(body: str) -> list:
 
 def main() -> None:
     from verify_download_links import live_errors
-    from verify_offer_matches_clock import problems, snapshot
+    from verify_offer_matches_clock import problems, snapshot, without_dated_line
     expected = snapshot()
     renderer = _renderer()
     failures: list[str] = []
@@ -361,7 +361,9 @@ def main() -> None:
         time.sleep(0.15)                  # be a good guest, even to our own CDN
         if status == 200:
             if path == "/llms.txt":
-                body = re.sub(r"(?m)^> ?", "", body)
+                body, dated = without_dated_line(re.sub(r"(?m)^> ?", "", body), expected)
+                if not dated:
+                    failures.append("/llms.txt: the price line does not give the sale prices with their dates")
             else:
                 failures.extend(live_errors(path, body))
             failures.extend(f"{path}: {error}" for error in problems(body, expected))
