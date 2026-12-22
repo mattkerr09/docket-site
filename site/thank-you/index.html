@@ -25,7 +25,7 @@
 <meta name="description" content="Your Check Engine purchase is complete. Where to download the app and how to reach us.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="168f202c019a">
+<meta name="build-id" content="bd30b77a4259">
 <meta name="robots" content="noindex">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -683,7 +683,7 @@ a>.offer-slot{margin-inline-start:.35em}
 .checkout-price small[hidden]{display:block!important;visibility:hidden}
 .checkout-cta .buy-btn{min-height:44px;align-content:center;position:relative}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine crawls a website, runs 202 checks across SEO, copy, speed, structured data, local visibility, AI search visibility and marketing conversion, and returns a ranked list of what to fix. The crawl and the report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg", "featureList": "202 checks, ranked action plan, PDF report, scheduled monitoring, competitor comparison, AI crawler access audit", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine crawls a website, runs 202 checks across SEO, copy, speed, structured data, local visibility, AI search visibility and marketing conversion, and returns a ranked list of what to fix. The crawl and the report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.175/Check-Engine-SEO-1.3.175-arm64.dmg", "featureList": "202 checks, ranked action plan, PDF report, scheduled monitoring, competitor comparison, AI crawler access audit", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
 <script src="/checkout-offers.js?v=222a010f74bdfe14" data-app="checkengine" defer integrity="sha384-5bumcNsK5W0nvr8IpWfd7cozXI/P8qVrhUXPRNUWMKNWGn+vUAzvahmjYz0rd3wq"></script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script src="https://kerr-lead-agent.kerrco.workers.dev/embed.js" defer></script>
@@ -997,7 +997,11 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
      it is attacker-controllable and this URL is the kind of thing people forward. -->
 <p id="ty-key-wrap" hidden><strong>Your license key:</strong>
   <code id="ty-key" style="user-select:all"></code>
-  <br><small>Also in your email. Paste it into <strong>Enter license key</strong>.</small></p>
+  <br><small>Also in your email.</small></p>
+<!-- A button, never a link: the click listeners read a link's address, and this one would hold the key. -->
+<p id="ty-open-wrap" hidden><button type="button" class="btn" id="ty-open">Open Check Engine with this key</button>
+  <br><small>Then press <strong>Activate</strong> in the app. Nothing opened? Download the app below, then press this
+  again, or paste the key into <strong>Enter license key</strong>.</small></p>
 
 <h2 id="ty-key-head">Find your license key</h2>
 <p>Check Engine needs it to show the full report and fix plan. Open the app, click
@@ -1005,7 +1009,8 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
 terminal, <code>docket license --key YOUR-KEY</code> does the same thing.</p>
 <p>One license covers up to 3 computers at a time, Mac or Windows. The key is stored on your own computer.</p>
 </section>
-<p><a class="btn" href="/download/">Download Check Engine</a></p>
+<!-- A new tab: the key was taken out of this page's address, so leaving the page would lose it. -->
+<p><a class="btn" href="/download/" target="_blank" rel="noopener">Download Check Engine</a></p>
 <section id="ty-pro">
 <h2>Using the free version?</h2>
 <p>Free shows your score and names every problem. Pro shows how to fix every problem, gives you code to paste, and lets you export a PDF report.</p>
@@ -1080,6 +1085,13 @@ document.getElementById('ty-found-done').textContent='Thank you.';});})();</scri
     $('ty-key').textContent = key;          // textContent, never innerHTML
     $('ty-key-wrap').hidden = false;
     if ($('ty-key-head')) $('ty-key-head').textContent = 'Your license key';
+    // The app fills the key in and waits for Activate. Only for a key in the exact shape the app accepts, and not on a
+    // phone, where there is no app to open.
+    if (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(key) && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+        && $('ty-open') && $('ty-open-wrap')) {
+      $('ty-open-wrap').hidden = false;
+      $('ty-open').addEventListener('click', function () { window.location.href = 'checkengine://activate?key=' + key; });
+    }
   }
 
   // Plausible "Purchase" with revenue, once per payment_id. The amount is the
