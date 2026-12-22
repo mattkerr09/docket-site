@@ -201,6 +201,9 @@ echo "==> third-party gate"
 # a build.
 "$PY" scripts/verify_no_named_third_parties.py
 
+echo "==> monthly-form gate"
+"$PY" scripts/test_monthly_box.py || exit 1
+
 echo "==> monitoring-caveat gate"
 "$PY" scripts/verify_monitoring_caveat.py
 

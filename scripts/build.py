@@ -1766,7 +1766,7 @@ def pricing_page() -> Path:
     """/pricing/: the address people and AI assistants guess first."""
     from render import (_bundle, DMG_SIZE, FOUNDING_AFTER_DAY, FREE_LINE, MAC_HW, MACOS, MACS, NO_BUILDS, price_sentence, REFUND_DAYS,
                         FOUNDING_END_DAY, FOUNDING_END_DAY_US, PRICE_COMPACT, SALE_NAME, WINDOWS, WIN_SETUP, WIN_SETUP_SIZE,
-                        bundle_link, buy_block, installer_link, windows_waitlist)
+                        bundle_link, buy_block, installer_link, windows_waitlist, monthly_box)
     # The prose below is this page's own. The quality gate's duplicate check
     # judged the first version (the buy block alone) a copy of 18 pages,
     # rightly: a page that is only the shared block says nothing of its own.
@@ -1838,6 +1838,8 @@ you can see how much is wrong on your site, and the worst of it, before you pay 
 <p>A Mac with {MAC_HW}, on {MACOS} or later{', or a PC with 64-bit Windows' if WINDOWS else ''}. {NO_BUILDS} If
 you are unsure, open the full sample report first; it shows what an audit hands you.</p>
 {windows_waitlist("pricing")}
+
+{monthly_box("pricing")}
 
 <h2>Writing or making videos about Docket?</h2>
 <p>Kerr &amp; Company, the company that sells Docket, runs an affiliate program that pays a

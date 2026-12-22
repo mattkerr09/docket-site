@@ -848,6 +848,58 @@ def interest_form(source: str, placement: str, ask: str, button: str, done: str)
 <script>{_INTEREST_JS}</script>"""
 
 
+#: The monthly update list: its own consent, kept apart from every older list. The server reads the site from the Origin
+#: header, so the page sends the address and an empty trap field, nothing else. Wording approved with the list itself.
+MONTHLY_ENDPOINT = f"{WIN_WAIT_ENDPOINT}/monthly"
+
+_MONTHLY_JS = """(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-monthly]'), function (f) {
+    var input = f.querySelector('input[type="email"]'), go = f.querySelector('button'),
+        msg = f.querySelector('.win-wait-msg');
+    function say(t, bad) { msg.textContent = t; msg.className = 'win-wait-msg' + (bad ? ' is-bad' : ' is-ok'); }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!input.checkValidity()) { say('That address looks incomplete.', true); input.focus(); return; }
+      go.disabled = true; say('Saving\u2026', false);
+      fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)) }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (r.ok && d && d.ok === true) {
+            f.querySelector('.win-wait-row').hidden = true;
+            say(f.getAttribute('data-done'), false);
+            return;
+          }
+          say(r.status === 429 && d && typeof d.error === 'string' ? d.error
+              : 'That did not save. Please try again in a moment.', true);
+          go.disabled = false;
+        });
+      }).catch(function () {
+        say('Could not reach us just now. Check your connection and try again.', true);
+        go.disabled = false;
+      });
+    });
+  });
+})();"""
+
+
+def monthly_box(placement: str) -> str:
+    """One email a month. Posts only when the button is pressed; without a script the plain form post still works."""
+    return f"""<form class="win-wait" data-monthly method="post" action="{MONTHLY_ENDPOINT}" novalidate
+  data-done="Thanks. Before the first update we\u2019ll email you once to confirm. Nothing else comes until you click it.">
+  <label class="win-wait-ask" for="monthly-{placement}"><strong>Get one short update a month.</strong> What changed in Docket
+  that month, and what\u2019s next. One email a month, nothing else.</label>
+  <div class="win-wait-row">
+    <input id="monthly-{placement}" name="email" type="email" inputmode="email" autocomplete="email"
+      autocapitalize="off" spellcheck="false" placeholder="you@example.com" required>
+    <button type="submit" class="btn btn-ghost btn-sm">Sign me up</button>
+  </div>
+  <div class="win-wait-hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <p class="win-wait-msg" role="status" aria-live="polite"></p>
+  <p class="sub-fine">We email you once to confirm first. Every update has a one-click unsubscribe.
+  <a href="/legal/privacy/">Privacy</a>.</p>
+</form>
+<script>{_MONTHLY_JS}</script>"""
+
+
 #: The Linux CLI. Empty when the release carries none, so a page can ask
 #: rather than promise — the download page described a Linux tarball in
 #: detail for seven releases during which none was published.

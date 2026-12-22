@@ -23,7 +23,9 @@ JSON_LD = re.compile(r'<script type="application/ld\+json">.*?</script>', re.S)
 DATE_MODIFIED = re.compile(r'"dateModified": "[0-9-]+"')
 PRICING_AUDIT_LINKS = ["/for/agencies/", "/best/white-label-seo-audit-tools/", "/vs/bumblecrawl-alternative/",
                        # 2026-12-21: the page that lists every tool sold once.
-                       "/best/seo-audit-software-no-subscription/"]
+                       "/best/seo-audit-software-no-subscription/",
+                       # 2026-12-22: the monthly email form links the privacy page.
+                       "/legal/privacy/"]
 # 2026-12-18: the download page opens with a free Download row, one link for the Mac and one for Windows.
 DOWNLOAD_FREE_LINKS = [
     "/dl/?src=download-top-free&to=https://github.com/mattkerr09/docket-site/releases/download/v{release}/Check-Engine-SEO-{release}-arm64.dmg",

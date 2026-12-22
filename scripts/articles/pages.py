@@ -2466,6 +2466,11 @@ country, and whether the click looked like a person; it stores no IP address and
 content blocker stops the script, the links still work.</p>
 <!-- pixel-history -->
 <!-- windows-form-privacy -->
+<p>A form for one email a month is written into the front page and the pricing page. It sends nothing until you
+type an address and press the button; then it sends that address to <code>kerr-subscribe.kerrco.workers.dev</code>,
+a server we run, which keeps the address, this site's name and the date. It stores nothing in your browser. Before the first update
+we email you once to confirm, and nothing else comes until you click that link. An address nobody confirms is
+deleted after three months. Every update has a one-click unsubscribe, which deletes your address.</p>
 <p>One more thing runs here, written into this site's own pages rather than loaded from
 anywhere. If you arrive from a link that says where it was shared, such as
 <code>?ref=producthunt</code>, <code>via</code> or <code>utm_source</code>, from a fixed list of names, such as
@@ -2577,7 +2582,7 @@ it; we hold nothing separately.</p>
         body=body,
         # From git: 884a2caee, 2026-11-04 (the crawler names the edge-access check sends). Before this the page showed
         # only "Published 6 August 2026" over changes dated 2 November (Matthew's full audit, 2026-11-04, row 19).
-        modified="2026-12-16",  # the agency-list paragraph came off with the agencies form; was 2026-11-10 (the dated "No advertising pixel" paragraph)
+        modified="2026-12-22",  # the monthly-update form; was 2026-12-16: the agency-list paragraph came off with the agencies form; was 2026-11-10 (the dated "No advertising pixel" paragraph)
         schema_type="WebPage",
     )
 
