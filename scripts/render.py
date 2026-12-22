@@ -3168,6 +3168,52 @@ def bare_css(html: str) -> str:
     return head + mark + rest
 
 
+#: One slim sale line under the header of a guide or inner page, so the sale is seen without scrolling (22 Dec 2026).
+#: The words sit in the same span as every other inline sale line, so the offer script rewrites them at each sale change;
+#: data-offer-once makes it hide the whole strip when no sale runs. The height is fixed, so neither change moves the page.
+SALE_STRIP_STYLE = ('<style>.sale-strip{display:flex;align-items:center;justify-content:center;gap:.6rem;height:2.25rem;'
+                    'padding:0 .5rem;overflow:hidden;white-space:nowrap;font-size:.8125rem;line-height:1.2;'
+                    'background:var(--surface-2);border-bottom:1px solid var(--border);color:var(--text)}'
+                    '.sale-strip[hidden]{display:none}'
+                    '.sale-strip a{display:inline-flex;align-items:center;height:1.75rem;font-weight:700;'
+                    'color:var(--brand);text-decoration:underline}'
+                    '.sale-strip .ss-short{display:none}'
+                    '@media(max-width:430px){.sale-strip .ss-long{display:none}.sale-strip .ss-short{display:inline}}'
+                    '</style>')
+#: Pages that sell or take the order themselves, and pages a buyer is only passing through.
+SALE_STRIP_SKIP = {"", "pricing", "download", "buy", "dl", "thank-you", "public-site-check"}
+#: A page whose own sale line has fewer visible characters than this ahead of it already shows the line on a phone's
+#: first screen (390 wide), where a second copy above it would look doubled.
+SALE_STRIP_TEXT_AHEAD = 680
+
+
+def sale_line_is_near_the_top(main: str) -> bool:
+    line = re.search(r'<span data-(?:checkout-price="checkengine"|offer-copy=)', main)
+    if not line:
+        return False
+    ahead = re.sub(r"<(script|style)\b[^>]*>.*?</\1>|<[^>]+>", " ", main[:line.start()], flags=re.S)
+    return len(" ".join(ahead.split())) < SALE_STRIP_TEXT_AHEAD
+
+
+def sale_strip() -> str:
+    hidden = "" if OFFER["sale"] else " hidden"
+    return (f'{SALE_STRIP_STYLE}\n<aside class="sale-strip" aria-label="Sale" data-offer-once{hidden}>'
+            f'<span data-checkout-price="checkengine">{OFFER["text"]}</span>'
+            '<a href="/pricing/"><span>Get <span class="ss-long">Check Engine</span><span class="ss-short">it</span></span></a>'
+            '</aside>\n')
+
+
+def add_sale_strip(html: str, cat: str, slug: str, filename: str) -> str:
+    """Put the strip between the header and the offer script, which then writes it before the first paint."""
+    if "/".join(p for p in (cat, slug) if p) in SALE_STRIP_SKIP or cat == "legal" or filename == "404.html":
+        return html
+    head, mark, rest = html.partition('<main id="main">')
+    if sale_line_is_near_the_top(rest.partition("</main>")[0]):
+        return html
+    guard = head.rindex("<script>")
+    return head[:guard] + sale_strip() + head[guard:] + mark + rest
+
+
 def _write_page(path_parts: list[str], filename: str, html: str) -> Path:
     out_dir = SITE.joinpath(*path_parts)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -3572,6 +3618,6 @@ def render(
 
     html = nofollow_hub_links(html)
     if sale_bar and not FOUNDING_OPEN:
-        html = offer_markup(html)
+        html = add_sale_strip(offer_markup(html), cat, slug, filename)
 
     return _write_page(path_parts, filename, html)

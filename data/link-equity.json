@@ -1,21 +1,21 @@
 {
   "site": "checkengineseo.com",
   "pages": 470,
-  "edges": 15643,
+  "edges": 15992,
   "average_share_pct": 0.21,
-  "below_half": 435,
+  "below_half": 434,
   "nodes": [
     {
       "path": "/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/about/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/ai-assistants/",
@@ -26,8 +26,8 @@
     {
       "path": "/ai-crawlers/",
       "inlinks": 185,
-      "share_pct": 1.18,
-      "index": 5.62
+      "share_pct": 1.16,
+      "index": 5.52
     },
     {
       "path": "/ai-crawlers/addsearchbot/",
@@ -1124,8 +1124,8 @@
     {
       "path": "/best/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/best/free-seo-audit-plugins-wordpress/",
@@ -1166,20 +1166,20 @@
     {
       "path": "/bot/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/buy/",
       "inlinks": 462,
-      "share_pct": 2.95,
-      "index": 14.05
+      "share_pct": 2.89,
+      "index": 13.76
     },
     {
       "path": "/checks/",
       "inlinks": 102,
-      "share_pct": 0.65,
-      "index": 3.1
+      "share_pct": 0.64,
+      "index": 3.05
     },
     {
       "path": "/checks/ai-citable-facts/",
@@ -1778,32 +1778,32 @@
     {
       "path": "/contact/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/dl/",
       "inlinks": 460,
-      "share_pct": 2.94,
-      "index": 14.0
+      "share_pct": 2.88,
+      "index": 13.71
     },
     {
       "path": "/download/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/faq/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/for/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/for/agencies/",
@@ -1850,14 +1850,14 @@
     {
       "path": "/help/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/how-to/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/how-to/analytics-findings-name-the-tag/",
@@ -2252,8 +2252,8 @@
     {
       "path": "/index/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/index/ai-crawler-blocking-2026-10/",
@@ -2276,8 +2276,8 @@
     {
       "path": "/learn/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/learn/ada-title-ii-website-dates/",
@@ -2288,8 +2288,8 @@
     {
       "path": "/learn/ai-crawler-directives/",
       "inlinks": 182,
-      "share_pct": 1.16,
-      "index": 5.52
+      "share_pct": 1.14,
+      "index": 5.43
     },
     {
       "path": "/learn/ai-crawlers-and-sitemaps/",
@@ -2300,8 +2300,8 @@
     {
       "path": "/learn/ai-search-visibility/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/learn/ai-sounding-copy/",
@@ -2324,8 +2324,8 @@
     {
       "path": "/learn/audit-tool-accuracy/",
       "inlinks": 115,
-      "share_pct": 0.74,
-      "index": 3.52
+      "share_pct": 0.72,
+      "index": 3.43
     },
     {
       "path": "/learn/brand-consistency/",
@@ -2474,8 +2474,8 @@
     {
       "path": "/learn/seo-audit/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/learn/site-monitoring/",
@@ -2498,8 +2498,8 @@
     {
       "path": "/learn/what-docket-checks/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/learn/what-is-a-404-error/",
@@ -2588,32 +2588,32 @@
     {
       "path": "/legal/privacy/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/legal/refunds/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/legal/terms/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/mac-seo-audit-tool/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/pricing/",
-      "inlinks": 9,
-      "share_pct": 0.06,
-      "index": 0.29
+      "inlinks": 358,
+      "share_pct": 2.24,
+      "index": 10.67
     },
     {
       "path": "/score-card/",
@@ -2636,14 +2636,14 @@
     {
       "path": "/tools/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/tools/ai-crawler-checker/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/tools/http-header-checker/",
@@ -2708,14 +2708,14 @@
     {
       "path": "/vs/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/vs/ahrefs-site-audit-alternative/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/vs/bumblecrawl-alternative/",
@@ -2768,8 +2768,8 @@
     {
       "path": "/vs/screaming-frog-alternative/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/vs/screaming-frog-vs-semrush/",
@@ -2786,14 +2786,14 @@
     {
       "path": "/vs/se-ranking-vs-screaming-frog/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/vs/semrush-site-audit-alternative/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/vs/seomator-alternative/",
@@ -2810,8 +2810,8 @@
     {
       "path": "/vs/sitebulb-alternative/",
       "inlinks": 469,
-      "share_pct": 3.0,
-      "index": 14.29
+      "share_pct": 2.93,
+      "index": 13.95
     },
     {
       "path": "/vs/sitebulb-vs-jetoctopus/",

@@ -128,7 +128,7 @@ _TAG = re.compile(r"<(script|style)[^>]*>.*?</\1>", re.S | re.I)
 # any well-templated site look like a duplicate farm — the first run of this linter flagged
 # two pages at 30% whose only overlap was the footer and a shared comparison table. Shared
 # chrome is fine; shared PHRASING is the actual spam signal, so measure only the body.
-_CHROME = re.compile(r"<(nav|footer)[^>]*>.*?</\1>", re.S | re.I)
+_CHROME = re.compile(r'<(nav|footer)[^>]*>.*?</\1>|<aside class="sale-strip".*?</aside>', re.S | re.I)
 _HTML = re.compile(r"<[^>]+>")
 
 
