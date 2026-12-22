@@ -7,7 +7,7 @@
  "ai-assistants/index.html": {
   "changed_in_build": false,
   "date": "2026-12-22",
-  "hash": "ecfc7754053f527a"
+  "hash": "e4416fd67496fb89"
  },
  "ai-crawlers/addsearchbot/index.html": {
   "changed_in_build": false,
@@ -1487,7 +1487,7 @@
  "for/agencies/index.html": {
   "changed_in_build": false,
   "date": "2026-12-22",
-  "hash": "62881b26e8741ddc"
+  "hash": "4be3c453c3a4de42"
  },
  "for/developers/index.html": {
   "changed_in_build": false,
@@ -1522,7 +1522,7 @@
  "for/saas/index.html": {
   "changed_in_build": false,
   "date": "2026-12-22",
-  "hash": "3da69765d8aab9e2"
+  "hash": "603ecc5160dd7bd7"
  },
  "help/index.html": {
   "changed_in_build": false,
@@ -1862,7 +1862,7 @@
  "index.html": {
   "changed_in_build": false,
   "date": "2026-12-22",
-  "hash": "0f3ff2415a19ca15"
+  "hash": "c409326ddb1996bb"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -2260,17 +2260,17 @@
   "hash": "6759e1dd913c94e3"
  },
  "vs/crawlraven-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "da3f056ecf9d1ae0"
  },
  "vs/google-search-console/index.html": {
   "changed_in_build": false,
   "date": "2026-12-22",
-  "hash": "e01d4f68772029be"
+  "hash": "15b8531055fc33d0"
  },
  "vs/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "eba3bce6ae09b076"
  },
@@ -2280,17 +2280,17 @@
   "hash": "a0e0cceab66a1f5b"
  },
  "vs/lighthouse-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
-  "hash": "36d4732739833934"
+  "hash": "60ede630ad2ebc23"
  },
  "vs/profound-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "dd2bd9fe413428e3"
  },
  "vs/screaming-frog-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "365a57222f6e5c01"
  },
@@ -2310,7 +2310,7 @@
   "hash": "6fb91c3b31b59f31"
  },
  "vs/semrush-site-audit-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "ce0c866e44930acb"
  },
@@ -2335,7 +2335,7 @@
   "hash": "9a629dc5fa31f220"
  },
  "vs/sitechecker-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "f8502df3a5a2dd82"
  }
