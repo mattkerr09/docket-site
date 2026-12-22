@@ -16,7 +16,7 @@
 <meta name="description" content="What makes an hreflang value invalid, how Check Engine reports it, and what the audit can test.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="2952bce18888">
+<meta name="build-id" content="5ec23e3201fb">
 <link rel="canonical" href="https://checkengineseo.com/how-to/fix-invalid-hreflang-codes/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -656,8 +656,8 @@ nav{background:rgba(7,12,13,.72);
 <style>
 .offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.offer-slot::before{content:"                                 ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.bundle-slot::before{content:"                                 "}
+.offer-slot::before{content:"                                      ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.bundle-slot::before{content:"                                      "}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
@@ -677,7 +677,7 @@ plausible.init()
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
-<script src="/checkout-offers.js?v=df41af91fa5bc678" data-app="checkengine" defer integrity="sha384-bdqptYTSOnScwZMzy70W1YlooimcdYetDMJVYEAhvSdIMmIHCgJegRNBPY0zTKKM"></script>
+<script src="/checkout-offers.js?v=222a010f74bdfe14" data-app="checkengine" defer integrity="sha384-5bumcNsK5W0nvr8IpWfd7cozXI/P8qVrhUXPRNUWMKNWGn+vUAzvahmjYz0rd3wq"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -713,7 +713,7 @@ function formatOffer(row) {
   function label(cents) {
     if (!sale) { return whole(cents) + " once."; }
     var pct = Math.round(sale.bp / 100) + "%";
-    return pct + " off, " + money(cents) + " until " + sale.endsShort;
+    return pct + " off, only " + money(cents) + " until " + sale.endsShort;
   }
   var labels = {
     checkengine: label(row.cents), crisp: label(row.crisp), outlier: label(row.outlier),
@@ -976,7 +976,7 @@ are looking at a tag you suspect is wrong and want to know before you edit a tem
 on every page. The question splits in two, and the useful half is the second: what makes a value
 invalid, and how much of that can a crawler actually tell you.</p>
 
-<aside class="callout compact answer-box"><div class="hero-cta"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=how-to-fix-invalid-hreflang-codes-answer-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="how-to-fix-invalid-hreflang-codes-answer-try-free">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=how-to-fix-invalid-hreflang-codes-answer-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="how-to-fix-invalid-hreflang-codes-answer-try-free-win">Download for Windows</a><a rel="nofollow" class="btn buy-btn" href="/buy/?src=how-to-fix-invalid-hreflang-codes-answer" data-ev="Buy" data-ev-price="19.5" data-ev-button="how-to-fix-invalid-hreflang-codes-answer">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 24</span></span></a></div><p><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 24.</span></span> 30-day refund.</p></aside><h2>The shape a value has to take</h2>
+<aside class="callout compact answer-box"><div class="hero-cta"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=how-to-fix-invalid-hreflang-codes-answer-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="how-to-fix-invalid-hreflang-codes-answer-try-free">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=how-to-fix-invalid-hreflang-codes-answer-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="how-to-fix-invalid-hreflang-codes-answer-try-free-win">Download for Windows</a><a rel="nofollow" class="btn buy-btn" href="/buy/?src=how-to-fix-invalid-hreflang-codes-answer" data-ev="Buy" data-ev-price="19.5" data-ev-button="how-to-fix-invalid-hreflang-codes-answer">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, only $19.50 until December 24</span></span></a></div><p><span class="offer-slot"><span data-offer-copy="sentence">50% off, only $19.50 until December 24.</span></span> 30-day refund.</p></aside><h2>The shape a value has to take</h2>
 
 <p>An hreflang value is a language subtag, then optionally a script, then optionally a region,
 joined by hyphens. Check Engine's <code>intl.hreflang_codes</code> check matches exactly that and
@@ -1124,7 +1124,7 @@ prose. <a href="/how-to/fix-lang-attribute-mismatch/">hreflang and html lang mis
 separates those. <a href="/learn/what-docket-checks/">What Check Engine checks</a> lists the rest of
 the indexing area these findings sit in.</p>
 
-<aside class="buy-strip"><p><a rel="nofollow" class="dl-mac" href="/dl/?src=how-to-fix-invalid-hreflang-codes-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="how-to-fix-invalid-hreflang-codes-try-free"><strong>Download for Mac (Apple silicon)</strong></a><span class="dl-mac"> &middot; <a rel="nofollow" href="/dl/?src=how-to-fix-invalid-hreflang-codes-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-x86_64.dmg" aria-label="Download for Mac (Intel)" data-ev="Download" data-ev-button="how-to-fix-invalid-hreflang-codes-try-free-intel">Download for Mac (Intel)</a></span><span class="dl-win"><span class="dl-mac"> &middot; </span><a rel="nofollow" class="dl-win" href="/dl/?src=how-to-fix-invalid-hreflang-codes-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="how-to-fix-invalid-hreflang-codes-try-free-win"><strong>Download for Windows</strong></a></span>: your score and every problem by name, worst first, with the worst one in full &middot; <a rel="nofollow" href="/buy/?src=how-to-fix-invalid-hreflang-codes" data-ev="Buy" data-ev-price="19.5" data-ev-button="how-to-fix-invalid-hreflang-codes">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 24</span></span></a>, 30-day refund &middot; <a href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="how-to-fix-invalid-hreflang-codes">See a sample report</a> &middot; <span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 24.</span></span></p></aside>
+<aside class="buy-strip"><p><a rel="nofollow" class="dl-mac" href="/dl/?src=how-to-fix-invalid-hreflang-codes-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="how-to-fix-invalid-hreflang-codes-try-free"><strong>Download for Mac (Apple silicon)</strong></a><span class="dl-mac"> &middot; <a rel="nofollow" href="/dl/?src=how-to-fix-invalid-hreflang-codes-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-x86_64.dmg" aria-label="Download for Mac (Intel)" data-ev="Download" data-ev-button="how-to-fix-invalid-hreflang-codes-try-free-intel">Download for Mac (Intel)</a></span><span class="dl-win"><span class="dl-mac"> &middot; </span><a rel="nofollow" class="dl-win" href="/dl/?src=how-to-fix-invalid-hreflang-codes-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="how-to-fix-invalid-hreflang-codes-try-free-win"><strong>Download for Windows</strong></a></span>: your score and every problem by name, worst first, with the worst one in full &middot; <a rel="nofollow" href="/buy/?src=how-to-fix-invalid-hreflang-codes" data-ev="Buy" data-ev-price="19.5" data-ev-button="how-to-fix-invalid-hreflang-codes">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, only $19.50 until December 24</span></span></a>, 30-day refund &middot; <a href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="how-to-fix-invalid-hreflang-codes">See a sample report</a> &middot; <span class="offer-slot"><span data-offer-copy="sentence">50% off, only $19.50 until December 24.</span></span></p></aside>
 <section id="check">
 <h2>What Check Engine reads from the crawl</h2>
 <p>The sample uses successful pages with hreflang. Empty values, x-default and repeated values are skipped. The format allows 2 language letters or 3 language letters, an optional 4-letter script and an optional region of 2 letters or 3 digits.</p>

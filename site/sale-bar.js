@@ -11,7 +11,7 @@ function formatOffer(row) {
   function label(cents) {
     if (!sale) { return whole(cents) + " once."; }
     var pct = Math.round(sale.bp / 100) + "%";
-    return pct + " off, " + money(cents) + " until " + sale.endsShort;
+    return pct + " off, only " + money(cents) + " until " + sale.endsShort;
   }
   var labels = {
     checkengine: label(row.cents), crisp: label(row.crisp), outlier: label(row.outlier),
@@ -331,13 +331,13 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
     return {
       name: s.name, code: s.code, app: a[0], pct: pct, price: price, ends: s.ends,
       endsText: s.endsText, endsShort: s.endsShort, soon: soon,
-      lead: s.name + ": " + pct + " off " + a[0] + ", " + price + " until " + s.endsText + ", with code",
+      lead: s.name + ": " + pct + " off " + a[0] + ", only " + price + " until " + s.endsText + ", with code",
       tail: (soon ? "when it comes out " + o[1] : "applied for you when you press Buy") + ".",
       left: leftText(endEdge(s) - now)
     };
   }
 
-  function offerText(st) { return st ? st.pct + " off, " + st.price + " until " + st.endsShort : ""; }
+  function offerText(st) { return st ? st.pct + " off, only " + st.price + " until " + st.endsShort : ""; }
 
   function offer(now, app) { return offerText(state(now, app)); }
 
@@ -497,7 +497,7 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
       });
 
       if (compact && compact.matches) {
-        lead.textContent = st.pct + " off " + st.app + ", " + st.price + " until " + (st.endsShort || st.endsText) + ". ";
+        lead.textContent = st.pct + " off " + st.app + ", only " + st.price + " until " + (st.endsShort || st.endsText) + ". ";
         tail.textContent = st.soon ? " " + st.tail : "";
         left.style.display = "none";
         css(bar, { padding: "5px 38px 5px 8px", fontSize: "13px" });

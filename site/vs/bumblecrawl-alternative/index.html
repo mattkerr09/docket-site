@@ -16,7 +16,7 @@
 <meta name="description" content="Compare BumbleCrawl and Check Engine SEO on price, free crawls, JavaScript, ranked fixes and client reports. See which desktop crawler fits your work.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="2952bce18888">
+<meta name="build-id" content="5ec23e3201fb">
 <link rel="canonical" href="https://checkengineseo.com/vs/bumblecrawl-alternative/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -655,8 +655,8 @@ nav{background:rgba(7,12,13,.72);
 <style>
 .offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.offer-slot::before{content:"                                 ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.bundle-slot::before{content:"                                 "}
+.offer-slot::before{content:"                                      ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.bundle-slot::before{content:"                                      "}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
@@ -674,7 +674,7 @@ plausible.init()
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
-<script src="/checkout-offers.js?v=df41af91fa5bc678" data-app="checkengine" defer integrity="sha384-bdqptYTSOnScwZMzy70W1YlooimcdYetDMJVYEAhvSdIMmIHCgJegRNBPY0zTKKM"></script>
+<script src="/checkout-offers.js?v=222a010f74bdfe14" data-app="checkengine" defer integrity="sha384-5bumcNsK5W0nvr8IpWfd7cozXI/P8qVrhUXPRNUWMKNWGn+vUAzvahmjYz0rd3wq"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -710,7 +710,7 @@ function formatOffer(row) {
   function label(cents) {
     if (!sale) { return whole(cents) + " once."; }
     var pct = Math.round(sale.bp / 100) + "%";
-    return pct + " off, " + money(cents) + " until " + sale.endsShort;
+    return pct + " off, only " + money(cents) + " until " + sale.endsShort;
   }
   var labels = {
     checkengine: label(row.cents), crisp: label(row.crisp), outlier: label(row.outlier),
@@ -971,11 +971,11 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
 <p class="ownership">We make Check Engine. We earn money if you buy it.</p>
 <p id="measured-answer">BumbleCrawl is the better pick for crawling pages behind a login, running a desktop crawler on Linux,
 or reading Search Console data next to crawl results. Its free version runs every feature on up to 500 URLs per crawl.
-Choose Check Engine when you want a ranked fix plan and a finished PDF to share. Check Engine is <span class="offer-slot"><span data-offer-copy="compact">50% off, $19.50 until December 24</span></span>, and BumbleCrawl Pro costs $99 once for one computer.</p>
+Choose Check Engine when you want a ranked fix plan and a finished PDF to share. Check Engine is <span class="offer-slot"><span data-offer-copy="compact">50% off, only $19.50 until December 24</span></span>, and BumbleCrawl Pro costs $99 once for one computer.</p>
 <aside class="buy-block callout compact answer-box" id="buy"><div class="hero-cta">
 <a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=vs-bumblecrawl-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="vs-bumblecrawl-mac">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=vs-bumblecrawl-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="vs-bumblecrawl-win">Download for Windows</a>
-<a rel="nofollow" class="btn buy-btn" href="/buy/?src=vs-bumblecrawl" data-ev="Buy" data-ev-price="19.5" data-ev-button="vs-bumblecrawl">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 24</span></span></a></div>
-<p><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 24.</span></span> 30-day refund.</p></aside>
+<a rel="nofollow" class="btn buy-btn" href="/buy/?src=vs-bumblecrawl" data-ev="Buy" data-ev-price="19.5" data-ev-button="vs-bumblecrawl">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, only $19.50 until December 24</span></span></a></div>
+<p><span class="offer-slot"><span data-offer-copy="sentence">50% off, only $19.50 until December 24.</span></span> 30-day refund.</p></aside>
 <p class="claims-note byline"><strong>Checked and updated</strong><span class="sep">·</span>Facts about BumbleCrawl read <time datetime="2026-12-17">17 December 2026</time> from its <a href="https://www.bumblecrawl.com/" rel="nofollow noopener">home</a>, <a href="https://www.bumblecrawl.com/pricing" rel="nofollow noopener">pricing</a>, <a href="https://www.bumblecrawl.com/docs" rel="nofollow noopener">docs</a> and <a href="https://www.bumblecrawl.com/roadmap" rel="nofollow noopener">roadmap</a> pages.</p>
 
 <h2>BumbleCrawl and Check Engine side by side</h2>
@@ -983,7 +983,7 @@ Choose Check Engine when you want a ranked fix plan and a finished PDF to share.
 <div class="wrap-tbl"><table class="cmp">
 <thead><tr><th scope="col">What matters</th><th scope="col">BumbleCrawl</th><th scope="col">Check Engine</th><th scope="col">Edge</th></tr></thead>
 <tbody>
-<tr><th scope="row">Price</th><td>$99 once for Pro on one computer, $199 for three</td><td><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 24.</span></span> Paid once, for up to three computers at a time, with free 1.x updates. <a href="/pricing/">See pricing</a>.</td><td>Check Engine</td></tr>
+<tr><th scope="row">Price</th><td>$99 once for Pro on one computer, $199 for three</td><td><span class="offer-slot"><span data-offer-copy="sentence">50% off, only $19.50 until December 24.</span></span> Paid once, for up to three computers at a time, with free 1.x updates. <a href="/pricing/">See pricing</a>.</td><td>Check Engine</td></tr>
 <tr><th scope="row">Free tier</th><td>Every feature, up to 500 URLs per crawl</td><td>Shows the score and names every problem. Shows the top problem and its fix in full.</td><td>BumbleCrawl</td></tr>
 <tr><th scope="row">Check count</th><td>200+ checks</td><td>202 checks</td><td>Even</td></tr>
 <tr><th scope="row">JavaScript rendering</th><td>Renders pages in Chromium</td><td>Renders a sample of pages by default, in the WebKit engine macOS ships</td><td>BumbleCrawl</td></tr>
