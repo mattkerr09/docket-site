@@ -326,11 +326,14 @@ The crawl and the report stay on your {'computer' if WINDOWS else 'Mac'}.</p>
 
 <h2>What it will crawl</h2>
 
-<p><strong>No page ceiling.</strong> The default is {F.crawl_default()} pages to a depth of
-{F.crawl_depth()} clicks, and setting the page count to 0 removes the limit entirely.</p>
+<p><strong>The whole site.</strong> Unless you choose a quick look, the app reads every page it can reach, however many
+there are and however deep they sit. You see the count as it goes, and <strong>Stop and show results</strong> gives you
+the report on what it has read so far.</p>
 
-<p>A crawl runs for up to {F.crawl_minutes()} minutes, or {F.everything_hours()} hours if you choose “Everything”.
-A crawl that hits the limit stops, says so and keeps everything it found. Finish now ends a long one early the same way.</p>
+<p>Two things can still end a very large audit: your computer's memory, because the pages are kept while the audit runs,
+and a clock of {F.limits()['ui_whole_site_days']} days for sites that make new addresses for ever. When the clock ends an
+audit, the report says so. From a terminal, <code>docket audit</code> starts at
+{F.crawl_default()} pages and {F.crawl_minutes()} minutes, and <code>-n 0</code> with <code>--max-seconds</code> lifts both.</p>
 
 <h2>What it costs over three years</h2>
 

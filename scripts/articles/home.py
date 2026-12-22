@@ -389,7 +389,7 @@ def home_check(place: str) -> str:
       <input id="{place}-url" type="text" inputmode="url" placeholder="yoursite.com" spellcheck="false" autocapitalize="none">
       <button class="btn" type="submit">Check it free</button>
     </div>
-    <p>Up to 25 pages in about 30 seconds. No account.</p>
+    <p>Up to 25 pages in about 30 seconds. No account. The app checks the whole site.</p>
   </form>"""
 
 

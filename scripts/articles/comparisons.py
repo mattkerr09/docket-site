@@ -108,8 +108,10 @@ CHECKED_HUMAN: dict[str, str] = {
     # ("$500 and can go up to $5,000", Last Updated 26 Oct 2026), WebFX ($101-$750 for 43% of 250) and Ahrefs ($3,209 a
     # month, Updated August 15, 2024) by direct fetch. All three unchanged, so only the home and pricing keys move; the
     # checker page keeps its 22 November read.
+    # Re-read 2026-12-22 for /pricing/: SEOProfy in a browser ("$500 and can go up to $5,000", Last Updated 26 Oct 2026),
+    # WebFX ($101-$750 for 43% of 250) and Ahrefs ($3,209 a month) by direct fetch. All three unchanged; only the pricing key moves.
     "audit-agency-prices-home": "7 December 2026",
-    "audit-agency-prices-pricing": "7 December 2026",
+    "audit-agency-prices-pricing": "22 December 2026",
     "audit-agency-prices-checker": "22 November 2026",
     # Host read both pricing pages on 2026-11-11 for the MCP access claim.
     "ai-assistants-mcp": "24 November 2026",
@@ -180,7 +182,7 @@ CHECKED_ISO: dict[str, str] = {
     "seomator": "2026-12-21",
     "bumblecrawl": "2026-12-17",
     "audit-agency-prices-home": "2026-12-07",
-    "audit-agency-prices-pricing": "2026-12-07",
+    "audit-agency-prices-pricing": "2026-12-22",
     "audit-agency-prices-checker": "2026-11-22",
     "ai-assistants-mcp": "2026-11-24",
     "scrutiny": "2026-11-21",
@@ -2083,9 +2085,8 @@ on {CHECKED_HUMAN["seoptimer"]}. Each plan offers a {_SEOPT_TRIAL_DAYS} day free
 <h2>What the monthly bill adds up to</h2>
 <p>A year of SEOptimer's Starter plan comes to ${F.rival_annual_low('seoptimer'):,} at its listed monthly price, with
 {_SEOPT_CRAWLS_LO} crawls a month for one site. That is more than Check Engine's one price.</p>
-<p>Check Engine runs on your computer, so there is no crawl count and no project limit. A crawl still stops at its time limit of
-{F.limits()['wall_clock_minutes']} minutes by default, or {F.limits()['everything_hours']} hours with Everything,
-at its depth limit of {F.crawl_depth()} by default, or when it runs out of links.
+<p>Check Engine runs on your computer, so there is no crawl count and no project limit.
+{F.crawl_stops()}
 To compare a metered tool, <a href="/vs/ahrefs-site-audit-alternative/">work out monthly crawl credits for Ahrefs Site Audit</a>.</p>
 
 <h2>What Check Engine found on a site of ours</h2>
@@ -2166,10 +2167,7 @@ If clients need your logo on the PDF, <a href="/best/white-label-seo-audit-tools
             ("How many crawls does SEOptimer allow?",
              "Its published plans buy four crawls a month for one website on Starter, ten on Pro "
              "and fifty on Max. Docket does not meter crawls at all: the audit "
-             "runs on your own computer and -n 0 removes the page-count limit. A crawl still stops at "
-             f"its time limit of {F.limits()['wall_clock_minutes']} minutes by default or "
-             f"{F.limits()['everything_hours']} hours with Everything, its depth limit of "
-             f"{F.crawl_depth()} by default, or when it runs out of links. Re-running after each fix costs nothing."),
+             f"runs on your own computer. {F.crawl_stops()} Re-running after each fix costs nothing."),
         ],
     )
 
@@ -2485,10 +2483,8 @@ line item, JetOctopus is in your price range. JetOctopus is built for sites with
 
 <h2>What Docket does</h2>
 
-<p>{N_CHECKS} checks across thirteen areas, on your own computer, with no account. <code>-n 0</code>
-removes the page-count limit. A crawl still stops at its time limit of {F.limits()['wall_clock_minutes']}
-minutes by default or {F.limits()['everything_hours']} hours with Everything, its depth limit of
-{F.crawl_depth()} by default, or when it runs out of links. Re-running after each fix costs nothing because
+<p>{N_CHECKS} checks across thirteen areas, on your own computer, with no account.
+{F.crawl_stops()} Re-running after each fix costs nothing because
 nothing is metered. Four of those areas are not technical SEO at all: conversion, brand
 consistency, AI search visibility and campaign tracking. Findings arrive as a ranked plan with
 the fix written out, and <a href="/learn/priority-model/">the ordering formula is published</a>.</p>
@@ -2744,10 +2740,8 @@ their list are ones Docket also runs, and most of what Docket runs is not on the
 <h2>The page cap</h2>
 
 <p>This is the one measurable difference between two tools that both run locally. crawler.sh's
-free tier is capped at 50 pages a session and its paid CLI tier at 10,000. In Docket,
-<code>-n 0</code> removes the page-count limit. A crawl still stops at its time limit of
-{F.limits()['wall_clock_minutes']} minutes by default or {F.limits()['everything_hours']} hours
-with Everything, its depth limit of {F.crawl_depth()} by default, or when it runs out of links.</p>
+free tier is capped at 50 pages a session and its paid CLI tier at 10,000. Docket
+has no page cap. {F.crawl_stops()}</p>
 
 <p>On price they are not close. crawler.sh is {price('crawler-sh')}, renewed yearly. Docket is
 {PRICE_COMPACT}. At these list prices, Docket costs less from the first year.
@@ -2793,10 +2787,7 @@ own published descriptions.</p>
              "Docket does considerably more."),
             ("Does crawler.sh limit how many pages you can crawl?",
              "Yes. Its free tier is capped at 50 pages a session and its paid CLI tier at "
-             "10,000. In Docket, -n 0 removes the page-count limit. A crawl still stops at "
-             f"its time limit of {F.limits()['wall_clock_minutes']} minutes by default or "
-             f"{F.limits()['everything_hours']} hours with Everything, its depth limit of "
-             f"{F.crawl_depth()} by default, or when it runs out of links."),
+             f"10,000. Docket has no page cap. {F.crawl_stops()}"),
             ("Which is cheaper?",
              f"Docket, at {PRICE_COMPACT} against crawler.sh's {price('crawler-sh')}, which "
              "renews every year. Both have a free version that needs no account; Docket's "
@@ -2982,7 +2973,7 @@ tracked prompts, keywords and project diagnoses rather than a crawl page count.<
 <tr><td>SEOmator Starter</td><td>$490.00 billed yearly; or $49.00 a month</td><td>SEOmator's cloud</td><td>40 AI prompts, 100 Google keywords daily; monthly diagnosis for 1 project</td><td>Tracking, playbook and agent; 10,000 monthly credits</td></tr>
 <tr><td>SEOmator Growth</td><td>$990.00 billed yearly; or $99.00 a month</td><td>SEOmator's cloud</td><td>120 AI prompts, 600 Google keywords daily; monthly diagnosis for 3 projects</td><td>Tracking, playbook and agent; 20,000 monthly credits</td></tr>
 <tr><td>SEOmator Scale</td><td>$2,490.00 billed yearly; or $249.00 a month</td><td>SEOmator's cloud</td><td>320 AI prompts, 1,200 Google keywords daily; monthly diagnosis for 10 projects</td><td>Tracking, playbook and agent; 30,000 monthly credits</td></tr>
-<tr><td>Check Engine</td><td>One payment: <a href="#check-engine-price">see the price box</a></td><td>Your Mac or Windows PC</td><td>Default 200 pages, a setting</td><td>{N_CHECKS} checks, ranked fix plan, markup to paste and PDF with your logo</td></tr>
+<tr><td>Check Engine</td><td>One payment: <a href="#check-engine-price">see the price box</a></td><td>Your Mac or Windows PC</td><td>Every page of the site; no page cap</td><td>{N_CHECKS} checks, ranked fix plan, markup to paste and PDF with your logo</td></tr>
 </tbody></table></div>
 {note(("yearly and monthly billing", pricing), ("free page audit", web), ("engine limits and formats", repo))}
 

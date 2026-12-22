@@ -35,13 +35,16 @@ def _ui_clamp() -> tuple[int, int]:
     return int(m.group(1)), int(m.group(2))
 
 
-def _everything_seconds() -> int:
-    """The time limit the app's "Everything" scope sends (EVERYTHING_SECONDS in ui/src/app.js, 1.3.130)."""
+def _whole_site() -> tuple[int, int, int]:
+    """What the app sends for "The whole site", its default (1.3.175): pages, depth, and the clock in seconds."""
     src = (APP / "ui" / "src" / "app.js").read_text()
-    m = re.search(r"const EVERYTHING_SECONDS = (\d+);", src)
-    if not m:
-        raise SystemExit("could not read EVERYTHING_SECONDS from app.js")
-    return int(m.group(1))
+    scope = re.search(r"\bnormal:\s*\{ pages: (\d+),\s*depth: (\d+) \}", src)
+    clock = re.search(r"const WHOLE_SITE_SECONDS = (\d+);", src)
+    if not (scope and clock):
+        raise SystemExit("could not read the whole-site audit's limits from app.js")
+    if scope.groups() != ("0", "0"):
+        raise SystemExit("the app's whole-site audit has a page or depth limit again: rewrite facts.crawl_stops first")
+    return int(scope.group(1)), int(scope.group(2)), int(clock.group(1))
 
 
 def main() -> None:
@@ -50,20 +53,21 @@ def main() -> None:
 
     cfg = CrawlConfig(start_url="https://example.com")
     ui_lo, ui_hi = _ui_clamp()
+    whole_pages, whole_depth, whole_seconds = _whole_site()
 
     # 0 is the sentinel for "this dimension does not stop the crawl". It is
     # only meaningful alongside what DOES stop it, so both travel together.
     data = {
         "page_cap_removed": ui_lo == 0,
-        "ui_default_pages": cfg.max_pages,
+        "ui_default_pages": whole_pages,
+        "ui_default_depth": whole_depth,
+        "ui_whole_site_days": round(whole_seconds / 86400),
         "cli_default_pages": cfg.max_pages,
         "ui_min_pages": ui_lo,
         "ui_max_pages": ui_hi,
         "max_depth_default": cfg.max_depth,
         "wall_clock_seconds": int(cfg.max_seconds),
         "wall_clock_minutes": round(cfg.max_seconds / 60),
-        "everything_seconds": _everything_seconds(),
-        "everything_hours": round(_everything_seconds() / 3600),
         "delay_seconds": cfg.delay,
         "concurrency": cfg.concurrency,
         # For /bot/: the name a robots.txt group can address, the full string
@@ -83,7 +87,7 @@ def main() -> None:
     }
     OUT.write_text(json.dumps(data, indent=2) + "\n")
     print(f"page cap removed: {data['page_cap_removed']} | default "
-          f"{data['ui_default_pages']} | wall clock "
+          f"{data['cli_default_pages']} | wall clock "
           f"{data['wall_clock_minutes']}m | depth {data['max_depth_default']}")
 
 

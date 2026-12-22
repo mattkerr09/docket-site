@@ -25,7 +25,7 @@ import comparisons
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = {
     "audit-agency-prices-home": ("index.html", "2026-12-07", "7 December 2026"),
-    "audit-agency-prices-pricing": ("pricing/index.html", "2026-12-07", "7 December 2026"),
+    "audit-agency-prices-pricing": ("pricing/index.html", "2026-12-22", "22 December 2026"),
     "audit-agency-prices-checker": ("tools/ai-crawler-checker/index.html", "2026-11-22", "22 November 2026"),
 }
 SOURCES = (
@@ -38,9 +38,9 @@ HOME = (f"Agencies average {comparisons.AGENCY_SEO_MONTHLY} a month for SEO (Ahr
 CHECKER = ("Save thousands by doing it yourself: an audit is quoted at $500 to $5,000 "
            "(SEOProfy, read 22 November 2026).")
 PRICING = (
-    "SEOProfy quotes an SEO audit at $500 to $5,000, read 7 December 2026.",
-    "WebFX's survey says most businesses, 43%, pay $101 to $750 for an audit, read 7 December 2026.",
-    "Ahrefs says agencies charge $3,209 a month on average for SEO, read 7 December 2026.",
+    "SEOProfy quotes an SEO audit at $500 to $5,000, read 22 December 2026.",
+    "WebFX's survey says most businesses, 43%, pay $101 to $750 for an audit, read 22 December 2026.",
+    "Ahrefs says agencies charge $3,209 a month on average for SEO, read 22 December 2026.",
     "Check Engine finds and ranks what is wrong and shows the fix. It does not do the fixing for you.",
 )
 AUDIT_NOTE = (

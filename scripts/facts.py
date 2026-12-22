@@ -815,9 +815,11 @@ def crawl_minutes() -> int:
     return limits()["wall_clock_minutes"]
 
 
-def everything_hours() -> int:
-    """How long an audit may run when "Everything" is chosen (the app's EVERYTHING_SECONDS)."""
-    return limits()["everything_hours"]
+def crawl_stops() -> str:
+    """One sentence for the comparison pages: how much of a site an audit reads, in the app and from a terminal."""
+    return ("In the app, an audit of the whole site reads every page it can reach, and you can stop it at any time and "
+            f"keep the report. From a terminal it starts at {crawl_default()} pages and {crawl_minutes()} minutes, "
+            "and you can lift both.")
 
 
 def crawl_depth() -> int:

@@ -79,8 +79,8 @@ seconds between requests to your site from each of them.</li>
 {lim["robots_delay_cap_seconds"]} seconds between requests.</li>
 <li>If your server answers 429 or 503, it slows down, and honors a <code>Retry-After</code>
 header. If refusals keep coming, it stops and says so in the report.</li>
-<li>An audit reads {lim["ui_default_pages"]} pages by default, and stops crawling new pages after
-{lim["wall_clock_minutes"]} minutes whatever it has reached.</li>
+<li>An audit of a whole site reads every page your robots.txt allows, at the pace above. The person running it can
+stop it at any time.</li>
 </ul>
 
 <h2>How robots.txt applies to it</h2>
