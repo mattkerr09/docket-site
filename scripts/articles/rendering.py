@@ -43,7 +43,7 @@ rendering is not an optimization, it is the entry fee. We measured
 and nothing is fetched at install time. The audit engine stays what it was: Python on its own
 standard library, which never needed a browser to do most of its job.</p>
 
-<p>Rendering is <strong>not off by default, and this page used to say it was</strong>.
+<p>Rendering is <strong>on for a small sample by default</strong>.
 A small sample of every audit is rendered whenever the WebKit helper is present, because a
 finding whose remedy is &ldquo;re-run with rendering on&rdquo; is a bug rather than advice.
 The whole crawl is still a plain HTTP fetch; only the sample goes through a browser.</p>

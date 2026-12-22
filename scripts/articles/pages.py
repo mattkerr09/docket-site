@@ -2230,9 +2230,7 @@ website and, on a copy with no license, a question to an offer server we run. Wh
 provider receives on our behalf is your license key and a name for each Mac you activate it on.
 There is no account or crash reporting. The license key is checked with our
 payment provider when you activate it and about once a day after that.</p>
-<p>An earlier version of this policy said the only network requests the app makes are to the
-website you ask it to audit, and the next one named three kinds of destination. Neither was
-accurate, and a privacy policy is the last document that should be approximately true. This is
+<p>This is
 every request the shipped app makes, read from its code, starting with the ones it makes
 unless you switch them off.</p>
 
@@ -2393,17 +2391,8 @@ newsletter and the like. The page keeps that one word in your browser's session 
 adds it to its Download and Buy links, so we can count how many downloads came from a launch. It is
 never an affiliate id, nothing else is stored, and it is gone when you close the tab. Arrive any
 other way and it does nothing at all.</p>
-<p>These paragraphs have been rewritten three times as the answer changed. They once said the
-site &ldquo;sets no cookies&rdquo; and runs &ldquo;one third-party script&rdquo;; both were true
-until Sled was added. The line calling Sled the only thing here that can set a cookie was true
-until Meta's advertising tracker was added. The count said three until the chat assistant was added, and the description on this page still said three after the body said four. Our own audit caught that, and it was corrected to five, which is when the Windows form on the front page was counted too. It said five while the front page loaded six: the sale bar was missed until a count of every script on every built page was checked against this list, and that count now runs before every deploy. It said six
-until the click-counting script was added on every page. It went back to five on 2 November 2026,
-when Sled was retired; affiliate credit is kept by the click-counting script, without a cookie. It
-went to four four days later, when Meta's advertising tracker was removed: it sent every visit
-here to Meta and set a cookie to do it. This
-paragraph is the reason that was noticed: each correction is made above rather than quietly
-deleted. A privacy page that enumerates what a site does not do is only worth reading if the
-enumeration stays complete.</p>
+<p>Until 6 November 2026 this site also ran Meta's advertising tracker, which sent each visit here to Meta and set a
+cookie. It has been removed.</p>
 <p><strong>Changed 7 November 2026.</strong> From late August 2026 until 7 November 2026, when someone bought Docket,
 our sales system sent Meta (Facebook) the price, the currency and a one-way coded copy of the buyer&rsquo;s email address
 (a SHA-256 hash), so that Meta could count the sale for advertising. We switched it off on 7 November, and the code that
@@ -2647,8 +2636,7 @@ rebrand the CSV and JSON exports, bill for them.</p>
 <p>Delivery is a download. Docket ships as a notarized macOS disk image of {DMG_SIZE} from
 <a href="https://github.com/mattkerr09/docket-site/releases">the releases page</a>{(f", a Windows installer of {WIN_SETUP_SIZE}" if WINDOWS else "")}{linux_clause}.
 There is nothing to post. The license key arrives by email with your receipt,
-which is the one thing worth waiting for. This sentence used to say there was no
-activation email at all, and licensing made that false.</p>
+which is the one thing worth waiting for.</p>
 <p>Two consequences of how this is sold, both stated because a buyer will meet them. The
 download link is public, so payment is not the thing that makes the file reachable. What payment
 buys is the license key that shows the full report and fix plan. And updates are published to every copy: while Docket

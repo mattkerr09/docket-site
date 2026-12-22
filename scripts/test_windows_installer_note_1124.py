@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the Windows installer's old name in the home FAQ and on the download page."""
+"""Check the Windows installer's old name beside the installer on the download page, and nowhere on the home page."""
 from __future__ import annotations
 
 import re
@@ -23,19 +23,19 @@ def main() -> int:
     # shown under the Windows download paragraph (home, /download/, /pricing/), for the Check Engine brand only
     if brand.SITE_BRAND == "checkengine" and R.WINDOWS:
         assert NOTE in R.windows_download("t")
-    # The home FAQ carries the note once. The download page still has it beside the installer.
+    # A buyer needs the note beside the installer, not on the front page.
     src = (ROOT / "scripts" / "articles" / "home.py").read_text(encoding="utf-8")
-    assert 'answer = f"Yes. Same product, new name. {WIN_INSTALLER_NOTE}"' in src
+    assert 'answer = "Yes. Same product, new name."' in src
     raw = (ROOT / "site/index.html").read_text(encoding="utf-8")
     hero = re.search(r'<section class="hero-sec">.*?</section>', raw, re.S)
     faq = re.search(r'<section class="faq" id="faq">.*?</section>', raw, re.S)
-    assert faq and faq[0].count(NOTE) == raw.count(NOTE) == 1
+    assert faq and raw.count(NOTE) == 0
     assert hero and NOTE not in hero[0]
     download = (ROOT / "site/download/index.html").read_text(encoding="utf-8")
     assert download.count(NOTE) >= 1, "the download page lacks the Windows installer note"
     learn = (ROOT / "site/learn/index.html").read_text(encoding="utf-8")
-    assert NOTE not in learn, "the note belongs on the home FAQ and Windows download places only"
-    print("WINDOWS INSTALLER NOTE ok: helper, rename-pass protection, home FAQ, /download/")
+    assert NOTE not in learn, "the note belongs beside the Windows download only"
+    print("WINDOWS INSTALLER NOTE ok: helper, rename-pass protection, /download/, not on the home page")
     return 0
 
 
