@@ -22,6 +22,7 @@ _RUN = json.loads((DATA / "free-run.json").read_text())
 #: Screaming Frog's site answered our reader with a bot check that day, so its rows keep the last day a person read them.
 READ = '21 December 2026'
 READ_SPIDER = '22 November 2026'
+_READ_BOTH = f'{READ} (Screaming Frog on {READ_SPIDER})'
 
 
 def checked(company: str, *sources: tuple[str, str], read: str = READ) -> str:
@@ -77,7 +78,7 @@ def _free_summary() -> str:
     semrush, semrush_url = READINGS["rq-semrush"][1]
     google, google_url = READINGS["rq-google-live"][0]
     seobility, pagespeed = _MORE_FREE
-    unstated = "The reading does not say"
+    unstated = "Not stated"
     own = "Our tool. No separate dated reading"
     free = FREE_LINE.partition(". Pro:")[0].removeprefix("Free: ")
     tools = (
@@ -117,7 +118,7 @@ def _free_summary() -> str:
 
 def free_seo_audit_tools() -> Path:
     body = f"""
-{disclosure()}
+{disclosure(read=_READ_BOTH)}
 <p id="measured-answer">A free SEO audit can find problems, but its crawl limit or locked report can leave work unseen.
 Check Engine's <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_RUN["pages"]} pages and found {_RUN["problems"]} problems; the free download shows the score, every problem by name and the main fix, while the full plan is paid.
 {source_link("Screaming Frog", "https://www.screamingfrog.co.uk/seo-spider/")} allows up to 500 URLs per free crawl, and {source_link("Ahrefs Free", FREE)} gives {FREE_CREDITS:,} crawl credits per verified project per month.
@@ -128,7 +129,7 @@ Desktop software can crawl a site. If someone reviews your site, ask which pages
 {checked("Screaming Frog", ("SEO Spider", "https://www.screamingfrog.co.uk/seo-spider/"), read=READ_SPIDER)}
 {CHECKER_POINTER}
 
-{method('the check each tool describes', 'For a paid upgrade we use Screaming Frog at $279 a year, then Ahrefs Lite at $1,290 a year, then Semrush SEO at $117.33 a month billed annually. The monthly figure multiplied by twelve gives $1,407.96. Google states no price in the pages read, so it follows the priced entries.')}
+{method('the check each tool describes', 'For a paid upgrade we use Screaming Frog at $279 a year, then Ahrefs Lite at $1,290 a year, then Semrush SEO at $117.33 a month billed annually. The monthly figure multiplied by twelve gives $1,407.96. Google states no price in the pages read, so it follows the priced entries.', read=_READ_BOTH)}
 {checked("Ahrefs and Semrush", ("Ahrefs plans", "https://ahrefs.com/pricing"), ("Semrush plans", "https://www.semrush.com/prices/"))}
 <h2>Which free SEO audit tool fits the job?</h2>
 {_free_summary()}
@@ -271,12 +272,12 @@ sets out what it checks and how a crawl is paid for.</p>
 
 def best_hub() -> Path:
     body = f"""
-{disclosure()}
+{disclosure(read=_READ_BOTH)}
 <p id="measured-answer">Compare SEO tools by the work in front of you: a free crawl, a WordPress check or a report for a client.
 {source_link('Screaming Frog', 'https://www.screamingfrog.co.uk/seo-spider/')} allows 500 URLs per free crawl.
 Use the guides below to compare stated limits and costs before choosing what to try on your site.</p>
 {checked('Screaming Frog', ('Free crawl allowance', 'https://www.screamingfrog.co.uk/seo-spider/'), read=READ_SPIDER)}
-{method('the task each guide covers', 'The order applies to tool tables in each guide. This directory groups the guides by the work they answer; it gives no product a rank.')}
+{method('the task each guide covers', 'The order applies to tool tables in each guide. This directory groups the guides by the work they answer; it gives no product a rank.', read=_READ_BOTH)}
 <h2>Start with the free allowance</h2>
 <p>A small crawl may fit an ongoing free version. A trial ends, while a free tier can still have a cap.
 The free-tools guide separates those limits from a single-page access check.
