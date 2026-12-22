@@ -1,0 +1,138 @@
+"""An installed copy updates itself to the next signed build on a clean Mac, then the new copy takes a page speed reading."""
+import hashlib, json, os, pathlib, platform, plistlib, subprocess, sys, time, urllib.request
+
+HERE = pathlib.Path(__file__).resolve().parent
+WORK = pathlib.Path(os.environ["RUNNER_TEMP"]) / "mac-check"
+WORK.mkdir(parents=True, exist_ok=True)
+GIVEN = json.loads((HERE / "inputs.json").read_text())
+APP = pathlib.Path("/Applications/Check Engine SEO.app")
+LOG = WORK / "app.log"
+
+
+def run(*args, check=True, **kw):
+    done = subprocess.run([str(a) for a in args], capture_output=True, text=True, **kw)
+    if check and done.returncode:
+        sys.exit(f"FAIL {args[:3]}: {done.returncode}\n{done.stdout[-1500:]}\n{done.stderr[-1500:]}")
+    return done.stdout + done.stderr
+
+
+def version():
+    return plistlib.loads((APP / "Contents/Info.plist").read_bytes())["CFBundleShortVersionString"]
+
+
+def pids():
+    main = plistlib.loads((APP / "Contents/Info.plist").read_bytes())["CFBundleExecutable"]
+    return set(run("pgrep", "-f", f"{APP}/Contents/MacOS/{main}", check=False).split())
+
+
+def picture(name):
+    run("screencapture", "-x", WORK / f"{name}.png", check=False)
+
+
+def wait(what, test, seconds):
+    end = time.time() + seconds
+    while time.time() < end:
+        found = test()
+        if found:
+            return found
+        time.sleep(1)
+    picture("failed")
+    print(LOG.read_text() if LOG.exists() else "no app log")
+    print("requests:", (WORK / "requests.log").read_text() if (WORK / "requests.log").exists() else "none")
+    print(run("osascript", "-e", 'tell application "System Events" to get name of every window of every process whose visible is true', check=False))
+    sys.exit(f"FAIL waited {seconds}s for {what}")
+
+
+print("macOS", platform.mac_ver()[0], platform.machine())
+dmg = WORK / "from.dmg"
+urllib.request.urlretrieve(GIVEN["from_dmg"], dmg)
+mount = WORK / "mount"
+run("hdiutil", "attach", "-nobrowse", "-readonly", "-mountpoint", mount, dmg)
+run("ditto", mount / APP.name, APP)
+run("hdiutil", "detach", mount)
+dmg.unlink()
+assert version() == GIVEN["from_version"], version()
+print("installed", version(), run("spctl", "-a", "-vv", APP).strip().replace("\n", " | "))
+
+signature = urllib.request.urlopen(GIVEN["archive"] + ".sig").read().decode().strip()
+archive = urllib.request.urlopen(GIVEN["archive"]).read()
+print("offered archive", len(archive), "bytes, sha256", hashlib.sha256(archive).hexdigest())
+(WORK / "feed.json").write_text(json.dumps({"version": GIVEN["to_version"], "notes": "Test feed on this machine.",
+    "pub_date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    "platforms": {"darwin-aarch64": {"signature": signature, "url": GIVEN["archive"]}}}))
+
+os.chdir(WORK)
+run("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-keyout", "ca.key", "-out", "ca.pem",
+    "-subj", "/CN=Throwaway test CA", "-addext", "basicConstraints=critical,CA:TRUE")
+run("openssl", "req", "-newkey", "rsa:2048", "-nodes", "-keyout", "server.key", "-out", "server.csr", "-subj", "/CN=docketseo.app")
+(WORK / "ext").write_text("subjectAltName=DNS:docketseo.app,DNS:checkengineseo.com\nextendedKeyUsage=serverAuth\nbasicConstraints=CA:FALSE\n")
+run("openssl", "x509", "-req", "-in", "server.csr", "-CA", "ca.pem", "-CAkey", "ca.key", "-CAcreateserial", "-days", "2",
+    "-extfile", "ext", "-out", "server.pem")
+run("sudo", "security", "authorizationdb", "write", "com.apple.trust-settings.admin", "allow")
+run("sudo", "security", "add-trusted-cert", "-d", "-r", "trustRoot", "-k", "/Library/Keychains/System.keychain", "ca.pem")
+run("sudo", "sh", "-c", "printf '127.0.0.1 docketseo.app\\n127.0.0.1 checkengineseo.com\\n0.0.0.0 www.googleapis.com\\n' >> /etc/hosts; "
+    "dscacheutil -flushcache; killall -HUP mDNSResponder")
+server = subprocess.Popen(["sudo", sys.executable, str(HERE / "feed_server.py"), str(WORK)])
+wait("the test feed", lambda: subprocess.run(
+    ["curl", "-fsS", "https://docketseo.app/updater.json"], capture_output=True).returncode == 0, 30)
+
+run("launchctl", "setenv", "DOCKET_NO_COUNTS", "1")
+run("open", "--stderr", LOG, "--stdout", LOG, APP)
+before = wait("the app to start", pids, 60)
+print("running", version(), "as process", sorted(before))
+said = lambda words: LOG.exists() and words in LOG.read_text()
+wait("the update to be found", lambda: said(f"update found: {GIVEN['to_version']}"), 120)
+time.sleep(3)
+picture("offer")
+PRESS = '''tell application "System Events"
+  repeat with p in (every process whose background only is false)
+    repeat with w in windows of p
+      try
+        click button "Update" of w
+        return "pressed in " & name of p
+      end try
+      repeat with s in sheets of w
+        try
+          click button "Update" of s
+          return "pressed in a sheet of " & name of p
+        end try
+      end repeat
+    end repeat
+  end repeat
+end tell
+return "no button"'''
+tries = []
+
+
+def press():
+    if said("user accepted: true"):
+        return True
+    tries.append(run("osascript", "-e", PRESS, check=False).strip())
+    time.sleep(2)
+    return said("user accepted: true")
+
+
+wait("the Update button", press, 90)
+print("Update:", tries[-1:])
+wait("the install", lambda: said("installed, restarting"), 180)
+after = wait("a new process", lambda: pids() - before, 90)
+print("[app log]", "\n".join(l for l in LOG.read_text().splitlines() if l.startswith("[update]")))
+assert version() == GIVEN["to_version"], version()
+assert not (before & pids()), "the old process is still running"
+print("now", version(), "as process", sorted(after), "| was", sorted(before))
+print("signature", run("codesign", "--verify", "--deep", "--strict", "--verbose=2", APP).strip().replace("\n", " | "))
+print("Gatekeeper", run("spctl", "-a", "-vv", APP).strip().replace("\n", " | "))
+time.sleep(25)
+picture("after")
+print("feed requests:\n" + (WORK / "requests.log").read_text())
+
+home = WORK / "home"
+home.mkdir()
+engine = APP / "Contents/Resources/docket/docket"
+clean = dict(os.environ, HOME=str(home), CFFIXED_USER_HOME=str(home), DOCKET_HOME=str(home / "docket"))
+for name, extra in (("Google out of reach", []), ("Keep it private", ["--offline"])):
+    done = subprocess.run([str(engine), "audit", "https://example.com/", "-n", "1", "-q", "-f", "json", "-o", str(WORK / "speed.json"), *extra],
+                          capture_output=True, text=True, env=clean, timeout=400)
+    rows = [r for r in json.loads((WORK / "speed.json").read_text()).get("external", []) if r.get("key") == "local_speed"]
+    print("speed,", name, "->", rows[0].get("speed") if rows else f"no local reading (exit {done.returncode})")
+print("PASS", GIVEN["from_version"], "->", GIVEN["to_version"])
