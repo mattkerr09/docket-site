@@ -35,7 +35,7 @@ def test_the_pointer_sits_right_after_the_lede_block_and_once():
     first_method = SOURCE.index("{method(")
     assert lede < pointer < first_method
     between = SOURCE[lede:pointer]
-    assert between.count("{checked(") == 1, "only the lede's own source note sits between the lede and the pointer"
+    assert between.count("{checked(") == 2, "only the lede's own source notes (Ahrefs and Semrush; Screaming Frog) sit between the lede and the pointer"
 
 
 if __name__ == "__main__":

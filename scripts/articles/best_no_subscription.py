@@ -5,7 +5,7 @@ Written for ChatGPT's E9 question, "SEO audit software without a monthly subscri
 22 Nov 2026): it named four small one-time tools from vendor pages and no page of ours. Every figure below is data in a
 single-quoted string, dated by READ_ONE_TIME, so verify_numbers (which reads triple-quoted prose) sees only derived holes.
 Rewritten 21 December 2026: the pick by need and the price first, and what Check Engine found on a site we own
-(data/one-time-run-2026-12-22.json). BumbleCrawl's lifetime deal had sold out, so its row now carries its own price page.
+(data/real-questions-2026-12-22-one-time/audit.json). BumbleCrawl's lifetime deal had sold out, so its row now carries its own price page.
 """
 import json
 from html import escape
@@ -15,7 +15,7 @@ from comparisons import source_link
 from render import COMPETITORS, N_CHECKS, N_LANES, PRICE_COMPACT, REFUND_DAYS, buy_block, check_engine_answer, rival_monthly_range, render
 
 DATA = Path(__file__).resolve().parents[2] / 'data'
-RUN = json.loads((DATA / 'one-time-run-2026-12-22.json').read_text(encoding='utf-8'))
+RUN = json.loads((DATA / 'real-questions-2026-12-22-one-time' / 'audit.json').read_text(encoding='utf-8'))
 FREE = json.loads((DATA / 'free-run.json').read_text(encoding='utf-8'))
 
 READ_ONE_TIME = '21 December 2026'
@@ -123,7 +123,7 @@ def build() -> Path:
 <h2>Six tools you pay for once</h2>
 {_table()}
 <h2>What Check Engine found on one of our own sites</h2>
-<p>We audited <strong>crispvideo.app</strong>, a site we own, on {RUN['read_day']}. Check Engine {RUN['engine']} read {RUN['addresses']} page addresses in {RUN['seconds']} seconds
+<p data-run-summary="true">We audited <strong>crispvideo.app</strong>, a site we own, on {RUN['read_day']}. Check Engine {RUN['version']} read {RUN['addresses']} page addresses in {RUN['seconds']} seconds
 and used about {RUN['peak_memory_mb']} MB of memory. The computer was a {RUN['computer']}, on {RUN['system']}; a smaller one may take longer.
 The site scored {RUN['score']} out of 100, with {RUN['problems']} problems.</p>
 {_found()}

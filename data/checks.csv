@@ -16,7 +16,7 @@ brand.social_consistency,brand,Brand consistency,Social profile consistency
 brand.visual_consistency,brand,Brand consistency,Typography and colour consistency
 brand.voice_consistency,brand,Brand consistency,Writing voice consistency
 content.affiliate_disclosure,content,Content quality,Affiliate link disclosures
-content.ai_slop,content,Content quality,Generic AI-sounding copy
+content.ai_slop,content,Content quality,Generic marketing phrases
 content.competing_pages,content,Content quality,Pages competing with each other
 content.dates,content,Content quality,Freshness signals
 content.eeat,content,Content quality,Trust and authorship signals
