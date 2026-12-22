@@ -110,7 +110,9 @@ def check_page(destination):
     sibling = ('crispvideo.app', 'outlier.host', 'counttwice.app', 'mindtheminutes.com',
                'scoutseo.app', 'docketseo.app', 'builtbykerr.com')
     assert not any(urlsplit(link.get('href', '')).hostname in sibling for link in links)
-    assert sum(urlsplit(link.get('href', '')).hostname == 'kerrandcompanyholdings.com' for link in links) == 1
+    company = [link for link in links if urlsplit(link.get('href', '')).hostname == 'kerrandcompanyholdings.com']
+    assert [urlsplit(link['href']).path for link in company] == ['/affiliates/', '/']
+    assert company[0]['rel'] == 'nofollow noopener'
     assert raw.index('href="https://kerrandcompanyholdings.com') > raw.index('<footer')
     downloads = [link for link in links if urlsplit(link.get('href', '')).path == '/dl/'
                  and parse_qs(urlsplit(link['href']).query).get('src', [''])[0].startswith('tools-website-checker')]

@@ -2420,6 +2420,11 @@ KERR_MORE = """<p>Made by <a href="https://kerrandcompanyholdings.com/">Kerr &am
 #: are now the same one line.
 KERR_MORE_ARM = KERR_MORE
 
+#: The affiliate program's page, in the Contact column of every page but the home page.
+#: nofollow: it is an invitation to people who make videos and articles, not a vote.
+EARN_LINK = ('<a href="https://kerrandcompanyholdings.com/affiliates/" rel="nofollow noopener">'
+             'Earn with us</a>')
+
 FOOTER = f"""<footer><div class="wrap-wide">
 <div class="foot-grid">
 <div><h2 class="foot-h">Docket SEO</h2>
@@ -2446,7 +2451,7 @@ FOOTER = f"""<footer><div class="wrap-wide">
 <a href="/bot/">Our crawler</a>
 <a href="{REPO}/issues">Issue tracker</a>
 <a href="/legal/privacy/">Privacy</a><a href="/legal/terms/">Terms</a>
-<a href="/legal/refunds/">Refunds</a></div>
+<a href="/legal/refunds/">Refunds</a>{EARN_LINK}</div>
 </div>
 <div class="foot-more">
 {KERR_MORE}
@@ -3461,7 +3466,7 @@ def render(
 {body}{tool_app_callout() if cat == "tools" and slug else ""}{faq_html}{closer}
 {closing}
 </main>
-{FOOTER_ARM if (cat, slug) in LINK_ARMS else FOOTER}{chr(10) + PHONE_DOWNLOAD_JS if phone_download else ""}
+{(FOOTER_ARM if (cat, slug) in LINK_ARMS else FOOTER).replace(EARN_LINK, EARN_LINK if (cat or slug) else "")}{chr(10) + PHONE_DOWNLOAD_JS if phone_download else ""}
 {landing}{BUY_ATTRIBUTION_JS + chr(10) if 'href="/buy/?src=' in price_copy else ''}{"" if browser_only or (cat, slug) == ("", "thank-you") else FOUNDING_MOUNT}
 <script>
 /* Scroll reveal. Every reference site animates content in; this one shipped no
