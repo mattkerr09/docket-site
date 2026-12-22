@@ -1922,28 +1922,17 @@ def scrutiny() -> Path:
     body = f"""
 <p>Scrutiny is a macOS desktop SEO tool sold for a one-time fee, which makes it
 the closest thing to Docket on the market: no account, no subscription, runs on
-your own computer. If you are choosing between the two, the honest summary is that
-<strong>Docket costs less, and Scrutiny adds spell checking, HTML validation and site
-search</strong>.</p>
-
-<h2>Where Scrutiny is stronger</h2>
-<p>Its published feature list names <strong>link checking, HTML validation, XML
-sitemap generation, SEO, spell checking and site search</strong>. Three of those
-are Scrutiny's own:</p>
-<ul>
-<li><strong>Spell checking.</strong> Docket does not check spelling, in any
-language.</li>
-<li><strong>HTML validation.</strong> Docket checks specific structural things (headings, canonicals, structured data) and does not validate markup against the
-specification.</li>
-<li><strong>Site search.</strong> Docket has no equivalent of searching your own
-crawled content.</li>
-</ul>
+your own computer. If you are choosing between the two, the short answer is that
+<strong>Docket costs less, runs on Windows as well as Mac, and gives you a ranked
+fix plan</strong>. Scrutiny's extras are spell checking, HTML validation and site
+search.</p>
 <p>On price, Docket is the cheaper of the two: {PRICE_COMPACT} against Scrutiny's
 {price('scrutiny')}, both paid once.</p>
 
 <h2>What Docket does that Scrutiny's feature list does not name</h2>
-<p>The list above names SEO as a single item. What Docket adds is not "more SEO
-checks" but categories that list does not cover: whether your landing pages give
+<p>Scrutiny's published feature list names link checking, HTML validation, XML
+sitemap generation, SEO, spell checking and site search. Docket adds categories
+that list does not cover: whether your landing pages give
 a visitor a reason and a route to act, whether your brand is presented
 consistently, whether a local business has the markup local results need, and whether AI crawlers can reach you at all.</p>
 <p>That last one is the axis Docket is actually built on, and it is worth being
@@ -1954,13 +1943,22 @@ often than anyone expects: a CDN or WAF rule refuses a crawler your
 <code>robots.txt</code> explicitly allows, and nothing in the file will ever tell
 you.</p>
 
+<h2>What Scrutiny adds</h2>
+<p>Three items on that list are Scrutiny's own:</p>
+<ul>
+<li><strong>Spell checking</strong> for the text on your pages.</li>
+<li><strong>HTML validation</strong> of your markup against the specification.
+Docket checks headings, canonicals and structured data instead.</li>
+<li><strong>Site search</strong> across the content it has crawled.</li>
+</ul>
+
 <h2>Which one to pick</h2>
-<p><strong>Choose Scrutiny</strong> if spell checking a Mac site is the main job, or if
-validation and site search are what you actually need. It has been developed for years and it is
-macOS-native.</p>
 <p><strong>Choose Docket</strong> if you want a ranked fix plan rather than a
 dataset, a client-ready report, and the AI-visibility and conversion checks that
 Scrutiny's feature list does not name.</p>
+<p><strong>Choose Scrutiny</strong> if spell checking a Mac site is the main job, or if
+validation and site search are what you actually need. It has been developed for years and it is
+macOS-native.</p>
 <p>Both run on your own machine and neither wants a subscription, which is more
 than most of this market can say. If buying once is the part that matters,
 <a href="/vs/crawlraven-alternative/">CrawlRaven</a> is the other name worth knowing about. It sells mainly by
@@ -1973,22 +1971,21 @@ page allowance.</p>
         cat="vs", slug="scrutiny-alternative",
         title="Docket vs Scrutiny: two paid Mac SEO tools compared",
         desc=(
-            ("Scrutiny does spell checking, HTML validation and site search, which Docket does not. "
-             "Docket costs less and runs on Mac and Windows.")
+            ("Docket costs less than Scrutiny, runs on Mac and Windows, and gives you a ranked fix plan. "
+             "Prices and features compared, both paid once.")
             if SITE_BRAND == "checkengine"
-            else ("Scrutiny does spell checking, HTML validation and site search, which "
-                  "Docket does not; Docket costs less. What Docket adds, and when to buy "
-                  "theirs instead.")
+            else ("Docket costs less than Scrutiny and gives you a ranked fix plan. "
+                  "Prices and features compared, both paid once.")
         ),
         h1="Docket vs Scrutiny",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / Scrutiny',
         body=body,
         faq=[
             ("Is Docket a Scrutiny alternative?",
-             "Partly. Both are one-time purchases that run locally on a Mac (Docket also runs on Windows). "
-             "Scrutiny does spell checking, HTML validation and site search, none of "
-             "which Docket does. Docket adds AI-crawler access, conversion and "
-             "local-business checks, and produces a ranked fix plan."),
+             "Yes. Both are one-time purchases that run on your own computer, and Docket runs on "
+             "Windows as well as Mac. Docket adds AI-crawler access, conversion and "
+             "local-business checks and a ranked fix plan. Scrutiny adds spell checking, HTML "
+             "validation and site search."),
             ("Which is cheaper?",
              f"Docket, at {PRICE_COMPACT} against Scrutiny's {price('scrutiny')}. Both "
              "are one-time purchases rather than subscriptions."),
