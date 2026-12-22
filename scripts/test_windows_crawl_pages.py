@@ -51,7 +51,7 @@ def check_run(raw):
 def check_alternatives(raw):
     assert '<title>Screaming Frog alternatives for Mac and Windows (2026)</title>' in raw, 'title'
     assert set(rows(raw)) == {t.name for t in ALTERNATIVES} | {'Check Engine SEO'}, 'tool list'
-    order = [raw.index(mark) for mark in ('id="one-time-price"', 'class="ownership"', 'id="measured-answer"', '<h2')]
+    order = [raw.index(mark) for mark in ('id="measured-answer"', 'class="ownership"', 'id="one-time-price"', '<h2')]
     assert order == sorted(order), 'answer placement'
     assert 'Who should stay with Screaming Frog' in raw, 'who should stay'
     check_rows(raw, ALTERNATIVES)

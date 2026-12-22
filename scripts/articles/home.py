@@ -296,7 +296,7 @@ COMPARE_LINKS = (
     ("/vs/sitebulb-alternative/", "Sitebulb alternative"),
     ("/vs/ahrefs-site-audit-alternative/", "Cheaper Ahrefs Site Audit alternative"),
     ("/best/seo-audit-software-no-subscription/", "SEO audit software with no monthly subscription"),
-    ("/best/seo-crawler-for-windows/", "Best desktop SEO crawler for Windows"),
+    ("/best/seo-crawler-for-windows/", "Desktop SEO crawlers for Windows"),
     ("/how-to/find-broken-links-and-seo-problems/", "How to find broken links and SEO problems on your site"),
     ("/best/free-seo-audit-tools/", "Free SEO audit tools and their limits"),
     ("/mac-seo-audit-tool/", "SEO audit tools for Mac"),

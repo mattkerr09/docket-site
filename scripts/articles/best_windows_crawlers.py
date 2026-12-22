@@ -14,8 +14,7 @@ from windows_test import CE, CE_SECONDS, DAY, SITE_TESTED, SO, SO_SECONDS, cost_
 
 READ_NEW = '22 November 2026'
 READ_AGAIN = '21 December 2026'
-OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe every tool from its own pages, on the dates in the table '
-             'below, and we earn money when you buy Check Engine.')
+OWNERSHIP = 'We make Check Engine and earn money when you buy it.'
 
 _ROW = {t.name: t for t in ALTERNATIVES + CRAWLERS}
 
@@ -78,10 +77,10 @@ def _areas():
 
 def build() -> Path:
     body = f'''
-<p id="check-engine-answer">{check_engine_answer("Windows and Mac")}</p>
-<p class="ownership">{OWNERSHIP}</p>
 <p id="measured-answer">On Windows, use Check Engine if you want to be told what to fix first, and SiteOne Crawler if you want a free tool and can read a technical report.
 Use Screaming Frog if crawling sites is your job. On the same Windows machine, Check Engine finished one of our sites in {CE_SECONDS} seconds and SiteOne in {SO_SECONDS}.</p>
+<p class="ownership">{OWNERSHIP}</p>
+<p id="check-engine-answer">{check_engine_answer("Windows and Mac")}</p>
 <h2>Which crawler to pick on Windows</h2>
 <ul>
 <li><strong>A list of repairs in order, for one payment:</strong> Check Engine.</li>

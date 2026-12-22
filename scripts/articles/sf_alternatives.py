@@ -22,8 +22,7 @@ _SF_DAY = date.fromisoformat(_SF_PRICE['price_checked'])
 assert f"${_SF_PRICE['annual_low']} a year" in _SF.price and _SF.read == f'{_SF_DAY.day} {_SF_DAY:%B %Y}', 'Screaming Frog row differs'
 _FREE_CAP = '500'
 assert f'{_FREE_CAP} URLs a crawl' in _SF.free
-OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe every tool from its own pages, read on '
-             f'{READ_ALT} (Screaming Frog on {_SF.read}), and we earn money when you buy Check Engine.')
+OWNERSHIP = 'We make Check Engine and earn money when you buy it.'
 
 
 def _table():
@@ -40,7 +39,8 @@ def _table():
     return ('<div class="wrap-tbl"><table class="cmp"><caption>Screaming Frog and five alternatives</caption>'
             '<thead><tr><th scope="col">Tool</th><th scope="col">Price</th><th scope="col">Where it runs</th>'
             '<th scope="col">Free version</th><th scope="col">Good for</th><th scope="col">Dated sources</th></tr></thead>'
-            f'<tbody>{cells}</tbody></table></div>\n<p class="verified-note">In alphabetical order, not ranked.</p>')
+            f'<tbody>{cells}</tbody></table></div>\n<p class="verified-note">In alphabetical order, not ranked. '
+            f"We describe every tool from its own pages, read on {READ_ALT} (Screaming Frog on {_SF.read}).</p>")
 
 
 def _sections():
@@ -66,12 +66,11 @@ def _found():
 
 def sf_alternatives() -> Path:
     body = f'''
-<p id="one-time-price">{check_engine_answer()}</p>
-<p class="ownership">{OWNERSHIP}</p>
 <p id="measured-answer">Instead of Screaming Frog, use Check Engine for a list of repairs in order, SiteOne Crawler for a free technical report,
 or BumbleCrawl for a full crawler bought once. If your site has fewer than {_FREE_CAP} URLs and you like reading crawl data,
 stay with Screaming Frog, because its free version may be all you need.</p>
-<p id="rival-price">Screaming Frog SEO Spider lists {_SF.price.rstrip('.')} (read {_SF.read}).</p>
+<p class="ownership">{OWNERSHIP}</p>
+<p id="one-time-price">{check_engine_answer()}</p>
 <h2>Which one fits you</h2>
 <ul>
 <li><strong>You want to know what to fix first, on a Mac or a PC:</strong> Check Engine.</li>
