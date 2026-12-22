@@ -1974,7 +1974,7 @@ page allowance.</p>
         title="Docket vs Scrutiny: two paid Mac SEO tools compared",
         desc=(
             ("Scrutiny does spell checking, HTML validation and site search, which Docket does not. "
-             "Docket costs less. What it adds, and when to buy theirs.")
+             "Docket costs less and runs on Mac and Windows.")
             if SITE_BRAND == "checkengine"
             else ("Scrutiny does spell checking, HTML validation and site search, which "
                   "Docket does not; Docket costs less. What Docket adds, and when to buy "
