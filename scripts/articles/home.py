@@ -65,7 +65,8 @@ HERO = json.loads((DATA.parent / "hero-recording.json").read_text())
 #: (site/assets/free-result.webp), so a re-shoot re-captions itself.
 FREE = json.loads((DATA.parent / "free-run.json").read_text())
 #: The first screen's own picture: one free audit in 1.3.174 on 22 December 2026. A computer sees the worst problem with its
-#: fix, a phone that fix at a size it can read. Neither has a price in it, so no sale can make it wrong.
+#: fix. A phone sees the score and that same problem and fix, cut from the saved report of a 1.3.177 audit of the same site on
+#: the same day (same score, same 15 problems), at a size it can read. Neither has a price in it, so no sale can make it wrong.
 SHOWN = json.loads((DATA.parent / "home-result.json").read_text())
 
 #: The "This is the actual report" image is page 1 of the sample PDF, and these are the figures that page prints:
@@ -403,7 +404,8 @@ def hero_jobs() -> str:
 def hero_card(src: str, *, try_app: str) -> str:
     # Both filled: the free download is the first thing to press.
     downloads = download_buttons(try_app, src + "-win", size=" btn-lg").replace("btn-ghost btn-lg", "btn btn-lg")
-    out = ['<div class="buy-block price-card">',
+    # data-kc-cta: the round chat button hides itself while it would cover this card or the picture above it.
+    out = ['<div class="buy-block price-card" data-kc-cta>',
            '<h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2>',
            # The free download first, Buy second (21 December 2026). Phones hide the download row in CSS.
            f'<div class="hero-cta">{downloads}</div>']
@@ -512,7 +514,7 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   .hero-main .hero-sub{{font-size:var(--t-md);line-height:1.45;margin-bottom:.35rem}}
   .hero-main .hero-get{{color:var(--text);margin-bottom:.8rem}}
   /* The order on a phone: headline, form, what you get, the score from the real result, the price and Buy, the rest.
-     The picture is one fix from the app, at a size a phone can show. */
+     The picture is the score and the worst problem with its fix, at a size a phone can show. */
   .hero-sec .hero-grid{{display:flex;flex-direction:column;align-items:stretch;gap:0}}
   .hero-sec .hero-main{{display:contents}}
   .hero-main>*{{order:6}}
@@ -525,7 +527,8 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   .hero-sec .hero-free{{order:4;margin:0 0 .8rem;width:100%;align-self:stretch}}
   .hero-main>.price-card{{order:5;margin-bottom:.9rem}}
   .hero-sec .hero-notes{{order:7;margin-top:1.2rem}}
-  .hero-free img{{border-radius:var(--radius-md)}}
+  /* The picture has its own two frames, so it gets none here. */
+  .hero-sec .hero-free img{{border:0;border-radius:15px;box-shadow:none}}
   .hero-free figcaption{{display:none}}
   .hero-sec .price-card{{padding-top:.8rem}}
   .hero-sec .price-card>.price-card-h{{order:5;margin:.8rem 0 0}}
@@ -598,7 +601,7 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   {hero_card("home-hero", try_app="home-try-free")}
 </div>
 <figure class="hero-free">
-  <picture>
+  <picture data-kc-cta>
     <source media="(max-width:700px)" srcset="{SHOWN['phone']['file']}" width="{SHOWN['phone']['width']}" height="{SHOWN['phone']['height']}">
     <img src="{SHOWN['fix']['file']}" width="{SHOWN['fix']['width']}" height="{SHOWN['fix']['height']}"
        alt="Check Engine's free result for {SHOWN['target']}, scored {SHOWN['score']} out of 100: the most important of its {SHOWN['problems']} problems, “{SHOWN['shown']}”, with the fix written out."

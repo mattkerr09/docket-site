@@ -42,7 +42,7 @@ class HomeTrustFreeRecordingsTests(unittest.TestCase):
             self.page)
 
     def test_built_trust_pills_and_links_in_order(self):
-        card = self.page.split('<div class="buy-block price-card">', 1)[1]
+        card = self.page.split('<div class="buy-block price-card" data-kc-cta>', 1)[1]
         card = card.split('<figure class="hero-free">', 1)[0]
         self.assertEqual(trust_pills(card), [
             ("span", {"class": "pill"}, "Notarized by Apple"),

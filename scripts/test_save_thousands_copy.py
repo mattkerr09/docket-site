@@ -80,7 +80,7 @@ def check_pages(site, price):
             assert '<h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client\'s.</em></h1>' in hero
             assert added not in hero and note[0] not in hero
             assert '<h2>Can ChatGPT, Claude and Perplexity <em>read your site?</em></h2>' in raw
-            price_card = re.search(r'<div class="buy-block price-card">.*?<strong data-checkout-price="checkengine">(.*?)</strong>', hero, re.S)
+            price_card = re.search(r'<div class="buy-block price-card" data-kc-cta>.*?<strong data-checkout-price="checkengine">(.*?)</strong>', hero, re.S)
             expected_label = next(row["checkengine"] for row in R.OFFER["variants"]
                                   if row["checkengine"].rstrip(".") == price)
             assert price_card and visible(price_card[1]) == expected_label, relative

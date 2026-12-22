@@ -32,7 +32,7 @@ class HomeLevers(unittest.TestCase):
     def test_the_greeting_is_gone_and_the_sale_price_is_on_the_first_screen(self):
         self.assertNotIn("Product Hunt", text(self.hero))
         self.assertNotIn("product-hunt", self.page)
-        card = re.search(r'<div class="buy-block price-card">(.*?)<p class="buy-after">', self.hero, re.S)
+        card = re.search(r'<div class="buy-block price-card" data-kc-cta>(.*?)<p class="buy-after">', self.hero, re.S)
         self.assertIsNotNone(card)
         self.assertIn(OFFER["text"], text(card[1]))
 

@@ -15,7 +15,8 @@
   },
   "phone": {
     "file": "/assets/home-result-phone.webp",
-    "width": 748,
-    "height": 200
+    "width": 1074,
+    "height": 1314,
+    "engine": "1.3.177"
   }
 }
