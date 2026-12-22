@@ -21,6 +21,7 @@ import re
 import json
 import pathlib
 import sys
+import zlib
 
 
 def _json_text(value) -> str:
@@ -541,12 +542,20 @@ TOP_BUY_STYLE = ("<style>.top-buy{margin:1.1rem 0 1.6rem}.top-buy p{margin:0 0 .
                  "@media(max-width:640px){.top-buy .btn{width:100%;box-sizing:border-box;justify-content:center;text-align:center}}</style>")
 
 
+def two_app_crawlers(slug: str) -> tuple[str, str]:
+    """Two crawlers the app does report, for a page about one it does not: the line must not promise a result for that
+    one. They differ from page to page, so 151 pages do not carry one sentence."""
+    known = ("GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "Amazonbot", "Bytespider", "CCBot", "OAI-SearchBot")
+    assert APP_CRAWLERS.issuperset(known)
+    first, step = divmod(zlib.crc32(slug.encode()) % (len(known) * (len(known) - 1)), len(known) - 1)
+    return known[first], known[(first + step + 1) % len(known)]
+
+
 def top_buy_line(cat: str, slug: str, h1: str) -> str:
     """What the app does about the page's own question, or "" for a page that already has Buy near its top."""
     if cat == "ai-crawlers":
         return (f"Docket reads your site\u2019s robots.txt and shows whether it blocks {h1}." if h1 in APP_CRAWLERS else
-                f"Blocking {'this crawler' if slug in ('awario', 'diffbot') else h1}? "  # those two already say the name 7 times
-                "Docket shows which AI crawlers your site blocks.")
+                f"Docket shows whether your site blocks {' or '.join(two_app_crawlers(slug))}.")
     return {
         "ai-crawlers/hosts": "Docket asks your site for its homepage the way AI crawlers do and shows any your host turns away.",
         "checks": f"Docket runs {'this and ' + str(N_CHECKS - 1) + ' other' if slug else 'all ' + str(N_CHECKS)} checks on your "
