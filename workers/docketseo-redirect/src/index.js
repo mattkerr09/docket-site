@@ -94,9 +94,14 @@ function oldAddressFile(request, url) {
   })
 }
 
+// IndexNow reads the key file on the host whose addresses are sent, and refuses one that answers with a redirect.
+// So the apex hands over the new site's own key file (a public file named after its 32-character key).
+const KEY_FILE = /^\/[0-9a-f]{32}\.txt$/
+
 function redirect(request, url) {
   const oldFile = oldAddressFile(request, url)
   if (oldFile) return oldFile
+  if (url.hostname === 'docketseo.app' && KEY_FILE.test(url.pathname)) return proxy(request, `https://${DESTINATION_HOST}${url.pathname}`)
   // Use the original suffix to retain escapes, query order and an empty query.
   const destination = request.url.replace(/^https?:\/\/[^/]+/, `https://${DESTINATION_HOST}`)
   if (!isAppPath(url.pathname)) return new Response(null, { status: 301, headers: { Location: destination } })
