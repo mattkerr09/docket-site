@@ -126,8 +126,8 @@ Check robots.txt and the server response separately to see what a public crawler
 
 <h3>Can an audit see every AI visibility control?</h3>
 <p>No. In our <a href="{pdf['src']}#page=11">sample report on page eleven</a>,
-the notice reads “One AI visibility control cannot be checked from outside, including
-by this audit”. It concerns a choice in Google Search Console. Reading more pages
+one notice reads “Check one Google setting yourself: AI answers on or off”. It
+concerns a choice in Google Search Console that no outside audit can see. Reading more pages
 or making an article longer cannot reveal that choice.</p>
 <p>Keep separate entries in your audit notes for these questions.</p>
 <ul>
