@@ -16,7 +16,7 @@
 <meta name="description" content="50% off, $19.50 until December 24 · SEO audits for Mac and Windows. Try it free. Pro gives you a list of fixes in order.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="32db1f5c754d">
+<meta name="build-id" content="ea07ec09fb7d">
 <link rel="canonical" href="https://checkengineseo.com/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1085,31 +1085,70 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
   .hero-pills{gap:.35rem}
 }
 </style>
+<style>
+.home-check{margin:1.1rem 0 0;padding:1rem 1.1rem;border:1px solid var(--border-strong);border-radius:var(--radius-lg);
+  background:var(--surface)}
+.home-check label{display:block;font-weight:600;margin:0 0 .55rem;color:var(--text);font-size:var(--t-md)}
+.home-check p{margin:.6rem 0 0;font-size:var(--t-base);color:var(--text-mid);line-height:1.5}
+.home-check .btn{min-height:44px}
+#home-check-phone{display:none}
+@media(max-width:700px){
+  #home-check{display:none}
+  #home-check-phone{display:block;margin:0 0 1rem;padding:.8rem .9rem}
+}
+</style>
 <section class="hero-sec"><div class="wrap-wide hero-grid">
 <div class="hero-main">
   <span class="eyebrow">SEO audit app for Mac and Windows: 202 checks, free to try, pay once</span>
   <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
+  <form class="home-check" id="home-check-phone" action="/tools/website-checker/" autocomplete="off" novalidate>
+    <label for="home-check-phone-url">Check your site free, right here</label>
+    <div class="checker-row">
+      <input id="home-check-phone-url" type="text" inputmode="url" placeholder="yoursite.com" spellcheck="false" autocapitalize="none">
+      <button class="btn" type="submit">Check it free</button>
+    </div>
+    <p>Up to 25 pages in about 30 seconds. No account.</p>
+  </form>
   <!-- The approved line under the headline (CEO order, Conversion Desk, sales red). The check count is the catalogue's:
        the check list and the engine's registered checks agree, so the line follows the site. -->
   <p class="hero-sub hero-sub-line">Full site audit on your Mac or PC. 202 checks, paid once, no subscription.</p>
   <p class="hero-sub">Check Engine SEO names every problem and puts the fixes in order.</p>
   <p class="hero-jobs" aria-label="What are you auditing?"><a class="btn-ghost" href="#ai-check" data-ev="Job" data-ev-button="hero-own-site">My own site</a><a class="btn-ghost" href="#client-reports" data-ev="Job" data-ev-button="hero-client-site">A client's site</a></p>
-  <div class="buy-block price-card"><h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2><div class="checkout-cta"><div class="checkout-price"><strong data-checkout-price="checkengine">50% off, $19.50 until December 24</strong><small data-checkout-time>Ends at midnight Eastern.</small></div><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-hero" data-ev="Buy" data-ev-price="19.5" data-ev-button="home-hero">Buy Check Engine</a></div><p class="buy-after">After you pay, your key arrives by email in about a minute. <strong>30 days, no conditions, no questions asked</strong>: <a href="/legal/refunds/">refund policy</a>.</p><div class="phone-download">
+  <div class="buy-block price-card"><h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2><div class="hero-cta"><a rel="nofollow" class="btn btn-lg dl-mac" href="/dl/?src=home-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.173/Check-Engine-SEO-1.3.173-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-try-free">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn btn-lg dl-win" href="/dl/?src=home-hero-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.173/Check-Engine-SEO-1.3.173-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-hero-win">Download for Windows</a></div><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="/dl/?src=home-hero-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.173/Check-Engine-SEO-1.3.173-arm64.dmg" aria-label="Get the app for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-hero-mac">Get the app for Mac (Apple silicon)</a>.</p><div class="checkout-cta"><div class="checkout-price"><strong data-checkout-price="checkengine">50% off, $19.50 until December 24</strong><small data-checkout-time>Ends at midnight Eastern.</small></div><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-hero" data-ev="Buy" data-ev-price="19.5" data-ev-button="home-hero">Buy Check Engine</a></div><p class="buy-after">After you pay, your key arrives by email in about a minute. <strong>30 days, no conditions, no questions asked</strong>: <a href="/legal/refunds/">refund policy</a>.</p><div class="phone-download">
 <p>Check Engine runs on a Mac or a Windows PC. Send yourself the link and open it there.</p>
 <div class="hero-cta">
 <a class="btn" href="/download/" data-ev="Send Mac Link" data-ev-button="phone-card" data-phone-send>Send myself the link</a>
 <button class="btn-ghost" type="button" data-phone-copy aria-live="polite">Copy the link</button>
 </div>
 <noscript><p>https://checkengineseo.com/download/</p></noscript>
-</div><div class="hero-cta"><a rel="nofollow" class="btn-ghost btn-lg dl-mac" href="/dl/?src=home-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.173/Check-Engine-SEO-1.3.173-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-try-free">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn btn-lg dl-win" href="/dl/?src=home-hero-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.173/Check-Engine-SEO-1.3.173-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-hero-win">Download for Windows</a></div><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="/dl/?src=home-hero-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.173/Check-Engine-SEO-1.3.173-arm64.dmg" aria-label="Get the app for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-hero-mac">Get the app for Mac (Apple silicon)</a>.</p><p class="hero-pills"><span class="pill">Notarized by Apple</span> <span class="pill">Signed by Kerr &amp; Company LLC</span> <a class="pill" href="https://apps.microsoft.com/detail/xpdf21r6w95n99?cid=docketseo-home-trust" rel="noopener">On the Microsoft Store</a> <a class="pill" href="/legal/refunds/">30-day refund</a> <span class="pill">One license, all your sites</span></p></div>
+</div><p class="hero-pills"><span class="pill">Notarized by Apple</span> <span class="pill">Signed by Kerr &amp; Company LLC</span> <a class="pill" href="https://apps.microsoft.com/detail/xpdf21r6w95n99?cid=docketseo-home-trust" rel="noopener">On the Microsoft Store</a> <a class="pill" href="/legal/refunds/">30-day refund</a> <span class="pill">One license, all your sites</span></p></div>
 </div>
 <figure class="hero-free">
   <img src="/assets/free-result.webp" width="1600" height="1112"
        alt="Check Engine's free result for kerrandcompanyholdings.com: a score of 89 out of 100, grade B, 16 problems found, the most important one shown in full with its fix, and 15 more whose fixes come with Buy."
        decoding="async" fetchpriority="high">
   <figcaption>The free audit of our own company site, in the app. <strong>89/100, 16 problems, every one named, the worst in full.</strong></figcaption>
-  <div class="hero-dl"><div class="free-dl"><div class="hero-cta"><a rel="nofollow" class="btn btn-lg dl-mac" href="/dl/?src=home-top-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.173/Check-Engine-SEO-1.3.173-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-top-free">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn btn-lg dl-win" href="/dl/?src=home-top-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.173/Check-Engine-SEO-1.3.173-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-top-free-win">Download for Windows</a></div><style id="free-dl-style">.free-dl-line{margin:.45rem 0 .9rem;color:var(--text-mid);line-height:1.5;font-size:var(--t-md);max-width:44rem}.free-dl-line strong{color:var(--text)}.free-dl .hero-cta{margin-bottom:.3rem}.hero-dl{margin-top:1.1rem}</style><p class="free-dl-line"><strong>Free, with no account and no time limit.</strong> You get your score and every problem by name, and the worst one in full with its fix.</p></div></div>
+  <form class="home-check" id="home-check" action="/tools/website-checker/" autocomplete="off" novalidate>
+    <label for="home-check-url">Check your site free, right here</label>
+    <div class="checker-row">
+      <input id="home-check-url" type="text" inputmode="url" placeholder="yoursite.com" spellcheck="false" autocapitalize="none">
+      <button class="btn" type="submit">Check it free</button>
+    </div>
+    <p>Up to 25 pages in about 30 seconds. No account.</p>
+  </form>
 </figure>
+<script>
+document.querySelectorAll('.home-check').forEach(function (form) {
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var box = form.querySelector('input');
+    var site = box.value.trim();
+    if (!site) { box.focus(); return; }
+    if (window.plausible) window.plausible('Checker', { props: { tool: form.id } });
+    location.href = form.action + '#site=' + encodeURIComponent(site);
+  });
+});
+</script>
 <div class="hero-notes">
   <div class="price-facts"><p class="hero-free-line"><strong>Free, with no account, no key and no time limit.</strong> You get your score and every problem by name, worst first, each with how serious it is and the area it's in. The worst one comes in full with its fix and markup. Buying opens the fix for every other problem, in the order to fix them, with the markup to paste and the PDF report.</p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p><p class="hero-note owner-note">Already own one of our apps? 25% off your second: its thank-you page shows your code, good for 60 days. During a sale you pay whichever price is lower.</p></div>
   <p class="hero-maker">I'm Matthew Kerr, and I build Check Engine in Grand Rapids. Our screen recording shows it auditing this site in 146 seconds.</p>
