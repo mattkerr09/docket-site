@@ -1790,9 +1790,9 @@
   "hash": "f8de8f073552db4e"
  },
  "how-to/see-ai-assistant-traffic-in-analytics/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "f76048c7291285c9"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "fe441f2a35c55433"
  },
  "how-to/serve-images-in-modern-formats/index.html": {
   "changed_in_build": false,
@@ -1855,9 +1855,9 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "a6ce3720be060ee4"
+  "hash": "1156975f88170fa0"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -1979,6 +1979,11 @@
   "date": "2026-11-30",
   "hash": "de2cc36358db1602"
  },
+ "learn/google-ai-answer-clicks/index.html": {
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "83d2dcc756b52387"
+ },
  "learn/googlebot-2mb-limit/index.html": {
   "changed_in_build": false,
   "date": "2026-11-10",
@@ -1990,14 +1995,14 @@
   "hash": "d2f835d58f3cdb25"
  },
  "learn/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "2525e96ef8ea41ca"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "cb660a2990f7089e"
  },
  "learn/internal-link-equity/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "51433c2a5c1e5e37"
+  "hash": "4ad2b94ede0b4c33"
  },
  "learn/internal-utm-links/index.html": {
   "changed_in_build": false,
@@ -2255,9 +2260,9 @@
   "hash": "dff34575435292b9"
  },
  "vs/crawlraven-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "97e931827bc5056b"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "5c62fa7af20b3a4a"
  },
  "vs/google-search-console/index.html": {
   "changed_in_build": false,
