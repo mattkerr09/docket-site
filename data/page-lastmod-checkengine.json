@@ -2260,9 +2260,9 @@
   "hash": "6759e1dd913c94e3"
  },
  "vs/crawlraven-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "78ff86d7d1436469"
+  "hash": "da3f056ecf9d1ae0"
  },
  "vs/google-search-console/index.html": {
   "changed_in_build": false,
@@ -2270,9 +2270,9 @@
   "hash": "e01d4f68772029be"
  },
  "vs/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "97f7e2be7536ed22"
+  "hash": "eba3bce6ae09b076"
  },
  "vs/jetoctopus-alternative/index.html": {
   "changed_in_build": false,
@@ -2280,19 +2280,19 @@
   "hash": "a0e0cceab66a1f5b"
  },
  "vs/lighthouse-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "f9bf360ac2faac1c"
+  "hash": "36d4732739833934"
  },
  "vs/profound-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "2d5ee89e169bbbc1"
+  "hash": "dd2bd9fe413428e3"
  },
  "vs/screaming-frog-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "40285bda9786261d"
+  "hash": "365a57222f6e5c01"
  },
  "vs/screaming-frog-vs-semrush/index.html": {
   "changed_in_build": false,
@@ -2300,7 +2300,7 @@
   "hash": "59c441eae1a3f6d9"
  },
  "vs/scrutiny-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "b62afcb6459c7c66"
  },
@@ -2310,9 +2310,9 @@
   "hash": "6fb91c3b31b59f31"
  },
  "vs/semrush-site-audit-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "400a4293dd575b56"
+  "hash": "ce0c866e44930acb"
  },
  "vs/seomator-alternative/index.html": {
   "changed_in_build": false,
@@ -2335,8 +2335,8 @@
   "hash": "9a629dc5fa31f220"
  },
  "vs/sitechecker-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "df3ccab21227601f"
+  "hash": "f8502df3a5a2dd82"
  }
 }
