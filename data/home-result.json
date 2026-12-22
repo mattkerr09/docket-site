@@ -13,9 +13,9 @@
     "width": 1144,
     "height": 724
   },
-  "score_card": {
-    "file": "/assets/home-result-score.webp",
-    "width": 1080,
-    "height": 303
+  "phone": {
+    "file": "/assets/home-result-phone.webp",
+    "width": 748,
+    "height": 200
   }
 }

@@ -63,8 +63,7 @@ reports the difference as a measurement rather than a suspicion: 0 characters ve
 is a fact you can take to whoever owns the front end.</p>
 
 <h3>What your tag manager actually loaded</h3>
-<p>GTM injects tags at runtime, so a static fetch sees the container and nothing else. Docket
-used to say "GTM is present, so your analytics may be configured inside it" and stop. Rendering
+<p>GTM injects tags at runtime, so a static fetch sees the container and nothing else. Rendering
 the same homepage surfaced <strong>54 scripts that were not in the served HTML</strong>, among them
 Marketo, the LinkedIn Insight Tag and the X advertising pixel.</p>
 <p>That matters beyond curiosity. Tags you cannot enumerate are tags nobody is auditing, and

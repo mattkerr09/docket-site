@@ -2391,7 +2391,7 @@ newsletter and the like. The page keeps that one word in your browser's session 
 adds it to its Download and Buy links, so we can count how many downloads came from a launch. It is
 never an affiliate id, nothing else is stored, and it is gone when you close the tab. Arrive any
 other way and it does nothing at all.</p>
-<p>Until 6 November 2026 this site also ran Meta's advertising tracker, which sent each visit here to Meta and set a
+<p>Until early November 2026 this site also ran Meta's advertising tracker, which sent each visit here to Meta and set a
 cookie. It has been removed.</p>
 <p><strong>Changed 7 November 2026.</strong> From late August 2026 until 7 November 2026, when someone bought Docket,
 our sales system sent Meta (Facebook) the price, the currency and a one-way coded copy of the buyer&rsquo;s email address

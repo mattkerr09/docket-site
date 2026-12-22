@@ -65,7 +65,7 @@ HERO = json.loads((DATA.parent / "hero-recording.json").read_text())
 #: (site/assets/free-result.webp), so a re-shoot re-captions itself.
 FREE = json.loads((DATA.parent / "free-run.json").read_text())
 #: The first screen's own picture: one free audit in 1.3.174 on 22 December 2026. A computer sees the worst problem with its
-#: fix, a phone the score. Neither has a price in it, so no sale can make it wrong.
+#: fix, a phone that fix at a size it can read. Neither has a price in it, so no sale can make it wrong.
 SHOWN = json.loads((DATA.parent / "home-result.json").read_text())
 
 #: The "This is the actual report" image is page 1 of the sample PDF, and these are the figures that page prints:
@@ -486,7 +486,7 @@ def body() -> str:
 <style>
 .hero-pills .pill{{padding-inline:.35rem}}
 .hero-pills a.pill{{text-decoration:underline;text-underline-offset:.15em}}
-/* One row: the free download and Buy, side by side, under the price (22 December 2026). The card is a grid, and the
+/* One row: the free download and Buy, side by side, under the price. The card is a grid, and the
    download row and the price row give their children to it. */
 .hero-sec .price-card{{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);column-gap:.8rem}}
 .hero-sec .price-card>*{{grid-column:1/-1;order:6;min-width:0}}
@@ -512,7 +512,7 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   .hero-main .hero-sub{{font-size:var(--t-md);line-height:1.45;margin-bottom:.35rem}}
   .hero-main .hero-get{{color:var(--text);margin-bottom:.8rem}}
   /* The order on a phone: headline, form, what you get, the score from the real result, the price and Buy, the rest.
-     The picture is the score card, which a phone's width can show at a readable size. */
+     The picture is one fix from the app, at a size a phone can show. */
   .hero-sec .hero-grid{{display:flex;flex-direction:column;align-items:stretch;gap:0}}
   .hero-sec .hero-main{{display:contents}}
   .hero-main>*{{order:6}}
@@ -598,7 +598,7 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
 </div>
 <figure class="hero-free">
   <picture>
-    <source media="(max-width:700px)" srcset="{SHOWN['score_card']['file']}" width="{SHOWN['score_card']['width']}" height="{SHOWN['score_card']['height']}">
+    <source media="(max-width:700px)" srcset="{SHOWN['phone']['file']}" width="{SHOWN['phone']['width']}" height="{SHOWN['phone']['height']}">
     <img src="{SHOWN['fix']['file']}" width="{SHOWN['fix']['width']}" height="{SHOWN['fix']['height']}"
        alt="Check Engine's free result for {SHOWN['target']}, scored {SHOWN['score']} out of 100: the most important of its {SHOWN['problems']} problems, “{SHOWN['shown']}”, with the fix written out."
        decoding="async" fetchpriority="high">
