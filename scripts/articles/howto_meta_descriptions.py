@@ -133,7 +133,7 @@ is on their own page, at {al["ribbons"]} and {al["ink"]} characters:</p>
 
 <p>Docket reported none of the four findings on the second audit.</p>
 
-<h2>What Docket cannot tell you</h2>
+<h2>What to check by hand</h2>
 
 <ul>
 <li><strong>Whether Google will show it.</strong> Google decides per search. Your description can be

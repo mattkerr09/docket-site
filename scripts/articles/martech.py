@@ -141,7 +141,6 @@ guess at the rest.</p>
 <h2>Further reading</h2>
 <ul>
 <li><a href="/how-to/analytics-findings-name-the-tag/">'You have no analytics' is a claim about a list</a></li>
-<li><a href="/learn/what-docket-got-wrong/#case-pixel-zero-pages">A pixel on part of the site, and on no pages</a></li>
 </ul>
 """
     return render(

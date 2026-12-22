@@ -70,7 +70,7 @@ URL.</li>
 <p>That ordering is the answer. If you only have time for one, it is the first, and the third
 is housekeeping you can schedule.</p>
 
-<h2>What this cannot tell you</h2>
+<h2>What to check by hand</h2>
 
 <p>Said first, because it changes how much weight the list deserves.</p>
 
@@ -151,8 +151,7 @@ on your site links to is reported by none of these three findings, which is corr
 redirect working as intended, catching an old inbound link, and there is nothing to fix.</p>
 
 <p>Reported at LOW, with the fix <em>"Update these internal links to their destination
-URL."</em> The URLs it lists are the redirecting ones, not the destinations (the same
-distinction the chain finding got wrong) because the redirecting URL is the string you have
+URL."</em> The URLs it lists are the redirecting ones, not the destinations, because the redirecting URL is the string you have
 to find in your templates.</p>
 
 <h2>The claim this page will not make</h2>
@@ -273,7 +272,7 @@ is the one part of this no crawl report will do for you.</p>
 """
     return render(
         cat="how-to", slug="fix-redirect-problems",
-        modified="2026-12-03",
+        modified="2026-12-22",
         title="How to fix redirect problems: loops, chains, links",
         desc=("Redirect loops, chains and internal links pointing at redirects. What Docket's "
               "index.redirects check reports, what it cannot see, and which ones cost you."),

@@ -82,7 +82,7 @@ Anything genuinely doing a different job is allowed to sound different, and shou
 guide nobody reads. An actual page somebody already wrote, which is the only kind of standard
 that survives contact with a deadline.</p>
 
-<h2>What an audit cannot tell you</h2>
+<h2>What to check by hand</h2>
 
 <p>Whether your writing is any good. Whether the difference it found is deliberate. Whether the
 voice you settled on is the right one for the people you are selling to. Those are judgments,

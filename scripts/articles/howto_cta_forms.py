@@ -156,8 +156,6 @@ missing-contact-route finding. Both live in the conversion and landing pages are
 <a href="/learn/conversion-audit/">what that area checks and what it deliberately does
 not &rarr;</a>.</p>
 
-<p>For the related habit of reading the number attached to a finding before acting on it, see
-<a href="/learn/what-docket-got-wrong/#case-count-badge">a finding's count is not decoration &rarr;</a>.</p>
 """
     return render(
         cat="how-to", slug="cta-findings-that-miss-the-form",

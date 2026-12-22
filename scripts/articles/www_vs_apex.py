@@ -70,7 +70,6 @@ def www_vs_apex() -> Path:
     #: typed here precisely so this page can cite the error without becoming
     #: the only place it lives — and the dataset's `erroneous_first_run_note`
     #: records that it is not a measurement of anything real.
-    first_run_pct = F.www_erroneous_first_run_pct()
 
     #: Derived, not typed: the share of reachable origins that had already
     #: resolved the question by redirecting one spelling onto the other.
@@ -78,7 +77,6 @@ def www_vs_apex() -> Path:
     #: How far the first, broken run overstated the answer. Derived from the two
     #: dataset figures above, so the multiplication is one a reader can do on the
     #: two numbers printed beside it — and neither input is typed here.
-    inflation = round(first_run_pct / pct_sample, 1)
 
     #: The separate robots.txt survey, quoted ONLY to show that a fifth of hosts
     #: refusing an identified bot is a property of the method rather than a fluke
@@ -157,35 +155,21 @@ This is the resolved state the advice asks for.</td></tr>
 </tbody>
 </table>
 
-<p>The second row is the one that separates a real check from a naive one, and Docket learned it the
-expensive way. An independent-bookshop marketplace answers 403 to everything automated. Both spellings
-returned 403, neither redirected to the other, and the tool reported a duplicate-content finding at
-high severity. There was no duplicate. There were two bot-block pages. A search engine sees no second
-copy of that site, because there is no second copy. There is a door that is shut on both names.</p>
+<p>The second row is the one that separates a real check from a naive one. Picture a site that answers
+403 to everything automated. Both spellings return 403 and neither redirects to the other. That is not a
+duplicate. It is two bot-block pages, and a door that is shut on both names.</p>
 
 <p>So a non-2xx on the other spelling is scored as fine here, not as a failure and not as a pass we
 are quietly proud of. Those {non_2xx} hosts are still counted among the {reachable} reachable ones;
 they are simply outside the {answered}-host denominator, because you cannot serve a second copy of a
 page you did not serve.</p>
 
-<h2>The first run was wrong by a factor of {inflation}, and the reason is the useful part</h2>
+<h2>Why the final origin comes first</h2>
 
-<p>The first version of this probe reported <strong>{first_run_pct}% of sites serving both
-spellings</strong>: roughly half the web, which should have been unbelievable on its face. The
-shipped figure is {pct_sample}% of the sample. <strong>One missing fetch, {inflation} times the
-answer.</strong></p>
-
-<p>The bug: it compared the <code>www</code> spelling against <strong>the apex it started from</strong>
-instead of resolving the site's final origin first. Consider a site correctly canonicalised on
-<code>www</code>. The probe requested the apex, got redirected to <code>www</code>, then requested
-<code>www</code>, got a 200, observed that this 200 was not the apex it had started at, and scored a
-perfectly configured site as a duplicate. Every site that chose <code>www</code> failed. That is a
-large fraction of the web, which is exactly why the wrong number looked like half of it.</p>
-
-<p>This is written out at length because <strong>it is the mistake a reader running their own check
-will make.</strong> The instinctive test is "curl both, compare". The instinctive test is wrong, and it
-is wrong in the direction that manufactures work for you. Resolve the final origin first. Everything
-after that is easy.</p>
+<p>Compare the <code>www</code> spelling against the apex you started from and a correctly set up site
+looks like a duplicate. Ask the apex of a site that uses <code>www</code> and it redirects to
+<code>www</code>. Then ask <code>www</code> and it answers 200. That 200 is not the address you started
+at, but nothing is wrong. Resolve the final origin first. Then ask for the other spelling.</p>
 
 <h2>What this measurement does not say</h2>
 
@@ -310,14 +294,11 @@ the <a href="/index/ai-directives/">AI directives index</a>.</p>
              f"final origin. That is your canonical hostname, whichever spelling it turned out to be. "
              f"Then fetch the opposite spelling of that origin and see where it lands. A 2xx that ends "
              f"up back on your canonical host is fine. A 2xx that ends up anywhere else, including a "
-             f"third hostname, means two copies. Skipping the first fetch is the mistake that made our "
-             f"own first run report {first_run_pct}% instead of {pct_sample}%."),
+             f"third hostname, means two copies."),
             ("My other spelling returns a 403 or a 404. Is that a problem?",
              f"No, and treating it as one is a common false positive. A 404 on the spelling you are "
              f"not using is the correct configuration, and a 403 is usually a bot block rather than a "
-             f"page. Two bot-block responses are not duplicate content. Docket learned this from an "
-             f"independent-bookshop marketplace that answers 403 to everything automated: both "
-             f"spellings returned 403 and the tool wrongly reported a duplicate. In the sample, "
+             f"page. Two bot-block responses are not duplicate content. In the sample, "
              f"{non_2xx} of {reachable} reachable origins answered non-2xx on the other spelling and "
              f"are scored as fine."),
             ("Should I use a canonical tag or a redirect?",

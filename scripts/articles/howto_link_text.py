@@ -134,7 +134,7 @@ home page after I followed them:</p>
 <p>Docket reported neither finding on the second audit. Nothing about the layout changed: the
 cards look the same, and the icons are the same icons.</p>
 
-<h2>What Docket cannot tell you</h2>
+<h2>What to check by hand</h2>
 
 <ul>
 <li><strong>It checks the words, not whether they are true.</strong> A link called &ldquo;Our

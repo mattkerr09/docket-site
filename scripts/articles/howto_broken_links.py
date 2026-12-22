@@ -187,7 +187,7 @@ that had never moved. It reports as a typo now, with the address the href meant.
 added to it still lands in your broken list. The exclusions cover the cases that have been
 measured, not the case nobody has met yet.</p>
 
-<h2>What the check cannot tell you</h2>
+<h2>What to check by hand</h2>
 
 <ul>
 <li><strong>It is a sample, and not a random one.</strong> It is the outbound links the crawler
@@ -257,7 +257,7 @@ unhelpful: the ones that say only "click here" or "read more" are at
     )
     return render(
         cat="how-to", slug="fix-broken-outbound-links",
-        modified="2026-12-03",
+        modified="2026-12-22",
         title="How to fix broken outbound links (and which are not)",
         desc=(
             ("A dead outbound link and a host that refuses a crawler are not the same audit row. "

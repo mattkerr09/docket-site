@@ -157,9 +157,7 @@ already have the outcome of deleting it, and you are paying to generate it.</str
 <p>The registered check is <code>schema.invalid</code>, which covers JSON-LD that does not parse.
 For the other structured-data faults (markup contradicting the visible page, required properties
 genuinely missing, coverage as a judgement rather than an error) see
-<a href="/how-to/fix-structured-data-errors/">how to fix structured data errors &rarr;</a>. For
-the case where the block parses perfectly and still resolves to nothing, see
-<a href="/learn/what-docket-got-wrong/#case-id-pointer">an @id is a pointer, not a definition &rarr;</a>.</p>
+<a href="/how-to/fix-structured-data-errors/">how to fix structured data errors &rarr;</a>.</p>
 """
     return render(
         cat="how-to", slug="json-ld-parser-errors",

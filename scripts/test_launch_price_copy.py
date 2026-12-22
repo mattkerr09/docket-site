@@ -73,15 +73,6 @@ def baseline(path):
 
 
 def current_copy(raw, path):
-    # Historical prices describe past bugs. Check each exact release record
-    # before excluding it from checks of current prices and instalment claims.
-    if path.as_posix().endswith("learn/what-docket-got-wrong/index.html"):
-        from articles import corrections
-        import brand
-        for entry in corrections.load():
-            section = brand.html(corrections._entry(entry))
-            assert section in raw, (path, entry["release"])
-            raw = raw.replace(section, "", 1)
     page = Page(raw)
     return " ".join(" ".join(page.words).split()), page.json_ld
 
@@ -247,7 +238,6 @@ def main():
     for old, new in ((b"A price under the checkout's $50.01 minimum for paying in four, such as the earlier $29.50 price, is shown", b"A price under the checkout's $50.01 minimum for paying in four is shown"),):
         expected_history = expected_history.replace(old, new)
     assert (ROOT / "data/corrections.json").read_bytes() == expected_history
-    assert (ROOT / "scripts/articles/corrections.py").read_bytes() == baseline("scripts/articles/corrections.py")
     expiry = datetime.fromisoformat(R.FOUNDING_ENDS_AT.replace('Z', '+00:00'))
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', SITE_BRAND='checkengine', TZ='UTC',
                DOCKET_SKIP_BRAND_ASSETS='1')

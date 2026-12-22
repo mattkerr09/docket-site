@@ -56,8 +56,7 @@ it, and quote it when someone asks a question your business could answer. It is 
 as ranking in Google, it is measured differently, and the first requirement is the one most
 sites get wrong by accident: letting the right crawlers in.</p>
 
-<p>Docket can't tell you whether AI answers mention you. It tells you whether AI search can reach and read you.
-That means crawler access in your robots.txt, what your server answers AI crawlers, whether the content is readable
+<p>Docket tells you whether AI crawlers can reach you, and whether they can read you. That means crawler access in your robots.txt, what your server answers AI crawlers, whether the content is readable
 without JavaScript, and the entity and extractability checks below. Tools that track what AI answers say about a
 brand are a different purchase; <a href="/vs/profound-alternative/">Docket against Profound</a> sets the two side by
 side.</p>
@@ -173,7 +172,7 @@ blocking and what it costs you. It runs on your computer, and the crawl and the 
 """
     return render(
         cat="learn", slug="ai-search-visibility",
-        modified="2026-12-09",
+        modified="2026-12-22",
         title="AI search visibility: how to get cited by ChatGPT and Claude",
         desc=("Whether a model can reach, read and quote your site. The three gates ("
               "crawler access, server-side rendering, entity clarity) with measured "
@@ -191,12 +190,6 @@ blocking and what it costs you. It runs on your computer, and the crawl and the 
              "No. GPTBot collects training data. OAI-SearchBot builds the index ChatGPT searches "
              "when answering a question. Blocking GPTBot keeps you out of training; blocking "
              "OAI-SearchBot keeps you out of the answers."),
-            ("Can Docket tell me whether ChatGPT mentions my site?",
-             "No. Docket can't tell you whether AI answers mention you. It tells you whether AI search can "
-             "reach and read you. That means crawler access in robots.txt, what your server answers AI crawlers, "
-             "whether your content is readable without JavaScript, and the entity and extractability checks this "
-             "page lists. It cannot see what ChatGPT or any other AI answer says, so it cannot tell you whether "
-             "they mention or cite your site."),
             ("Does llms.txt improve AI visibility?",
              "Nobody has published evidence that it does. Google's documentation says you "
              "don't need AI text files to appear in AI Overviews or AI Mode. Crawler access, "

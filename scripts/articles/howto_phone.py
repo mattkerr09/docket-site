@@ -49,7 +49,7 @@ digit at full number length, and a national number with neither a country code n
 <code>phone-context</code> parameter. Each is reported as its own finding, at its own
 severity, because the repairs have nothing in common.</p>
 
-<h2>What this cannot tell you</h2>
+<h2>What to check by hand</h2>
 
 <p>Said first, because it decides whether the finding is worth anything to you.
 <strong>Docket does not ring the number.</strong> No call is placed, nothing is looked
@@ -224,7 +224,7 @@ different numbers rather than a dead one, that is at
               'phone links that will not dial',
         body=body,
         schema_type="Article",
-        modified="2026-10-19",
+        modified="2026-12-22",
         faq=[
             ("Why does a tel: link work on my desktop but not on a phone?",
              "It does not work on either. Nobody taps a phone number on a desktop, so "

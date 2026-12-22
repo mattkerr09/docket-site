@@ -102,7 +102,7 @@ above where Google's guidance asks for more.</li>
 <p>The tag I used was <code>{esc(_RUN["link"])}</code>. Its fix, for the first two cases, was:
 <em>{esc(none["fix"])}</em></p>
 
-<h2>What Docket cannot tell you</h2>
+<h2>What to check by hand</h2>
 
 <ul>
 <li><strong>Whether the file meets the size and shape rules.</strong> It checks that a file loads, not that it is

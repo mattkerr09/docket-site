@@ -89,7 +89,7 @@ related to each other; a legal notice does not need to.</p>
 <p><strong>Check it when you add pages, not once.</strong> This decays by addition, so the only
 time it can be caught cheaply is as each page goes up.</p>
 
-<h2>What this cannot tell you</h2>
+<h2>What to check by hand</h2>
 
 <p>Whether the sentence you settled on is <em>correct</em>. An audit can see that your pages
 share vocabulary, or that they do not. It cannot tell you that you have positioned the business

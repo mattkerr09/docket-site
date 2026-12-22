@@ -141,14 +141,14 @@ for completeness, with that same limit.</p>
 macOS app and default crawl settings. Scores use Check Engine's own scale. Speed and
 layout-shift risk are static estimates only; PageSpeed Insights did not run.</p>
 
-<h2>What Check Engine cannot tell you</h2>
-<p>Check Engine cannot tell you why Google ranked you lower. No tool can establish the
-reason for one site's drop. Finding a broken link during a rollout does not prove the
-rollout caused the drop, and repairing it does not promise recovery.</p>
+<h2>What to check by hand</h2>
 <p>Once you have ruled out technical faults, read the affected pages as a visitor would.
 Does each page answer the question it promises to answer? Is the explanation reliable?
 What would a reader still need to find elsewhere? A word count or an author name cannot
 answer those questions for you.</p>
+<p>Check Engine cannot tell you why Google ranked you lower. No tool can establish the
+reason for one site's drop. Finding a broken link during a rollout does not prove the
+rollout caused the drop, and repairing it does not promise recovery.</p>
 <p>Google's {source_link("core updates guide", GUIDANCE)}, read on {READ}, says
 it can take several months for its systems to confirm lasting improvements in helpful,
 reliable, people-first content. It gives no recovery date for your site.</p>
@@ -166,7 +166,7 @@ to Search Console after the rollout ends.</p>
         desc="Check dates and technical faults before judging a core-update traffic drop. A dated Google source and a real audit show what a checker can and cannot tell you.",
         h1="Traffic dropped after the November 2026 core update: what to check first",
         crumb='<a href="/">Check Engine</a> / <a href="/how-to/">Fix it</a> / Core update traffic drop',
-        body=body, published="2026-11-20", modified="2026-12-03",
+        body=body, published="2026-11-20", modified="2026-12-22",
         faq=[
             ("Has Google posted an end date for the November 2026 core update?", faq_source(
                 "As of 20 November 2026, no end date was posted. The dashboard says the rollout began on 10 November 2026 and may take up to 2 weeks. Rankings can keep moving until Google posts the end.", dashboard=True)),

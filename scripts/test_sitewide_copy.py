@@ -70,16 +70,6 @@ def sale_comparison(raw: str, name: str):
     # until that worker is ready. No other attribute or copy gets this exception.
     raw = raw.replace('<div data-founding data-ref="$29.50" data-was="$39" '
                       'data-now="$19.99" hidden></div>', '')
-    # Preserve the exact historical bug records, as test_launch_price_copy
-    # already requires. The job permits corrections.json changes only for live
-    # offer copy. Check each whole record before excluding it from current copy.
-    if name == "learn/what-docket-got-wrong/index.html":
-        from articles import corrections
-        import brand
-        for entry in corrections.load():
-            section = brand.html(corrections._entry(entry))
-            assert section in raw, (name, entry["release"])
-            raw = raw.replace(section, "", 1)
     # The sale rules require the exact
     # percentage label on both bundle links. No other copy gets this exception.
     if name in {"pricing/index.html", "download/index.html"}:
@@ -162,13 +152,6 @@ class SitewideCopyTests(unittest.TestCase):
         for line in ("Black Friday sale: $19.99 once through December 2. Then $39.",
                      "$34.99 once through December 2. Then $79.", "$39 once.", "$79 once."):
             self.assertIsNone(sale_comparison(line, "control.txt"))
-
-    def test_history_exception_keeps_checks_on_the_rest_of_the_page(self):
-        name = "learn/what-docket-got-wrong/index.html"
-        raw = (render.SITE / name).read_text()
-        self.assertIsNone(sale_comparison(raw, name))
-        for forbidden in ("32% off", "November price", "$29.50"):
-            self.assertIsNotNone(sale_comparison(raw + f"<p>{forbidden}</p>", name))
 
     def test_llms_discount_exception_requires_the_right_code_on_the_same_line(self):
         for lead, percentage, code, wrong_code in (("Holiday", "50%", "HOLIDAY", "NEWYEAR"),

@@ -74,8 +74,7 @@ for a spreadsheet or task tracker, the paid app also exports CSV.</p>
 For a client login or a custom domain, <a href="/best/white-label-seo-audit-tools/">compare reporting tools by delivery format</a>.</p>
 
 <h2>What the audit covers</h2>
-<p>Docket audits the website. It does not check or edit a Google Business Profile, build
-citations, or do rank tracking.</p>
+<p>This is an audit of your website, not of your Google listing.</p>
 <p>If you look after one site, use the <a href="/for/local-businesses/">business website checklist</a>
 to pick a repair you can make this week. If the work is for a client, read
 <a href="/for/freelancers/">how to prepare an audit for a first call</a>.</p>
@@ -168,8 +167,7 @@ people to find uses its live address and that rules for draft pages stay in plac
 <p>Publish the change and run the same audit again. Check the page address and the finding you
 worked on. If a web designer handles your site, send the page address and the relevant finding
 from the report. Agree which page you will both check after the work is live.</p>
-<p>This is a website audit. Docket does not check or edit a Google Business Profile,
-build citations, or provide rank tracking.</p>
+<p>This is an audit of your website, not of your Google listing.</p>
 <p>For help getting that first result, follow the
 <a href="/audit-any-website/">steps for running a website audit</a>.</p>
 """
@@ -249,8 +247,7 @@ findings still need a decision.</p>
 If the client has a web editor, ask them to pass along the finding with the page address. Give
 the person doing the work enough detail to open the page and see the problem without having to
 read the whole report first.</p>
-<p>Docket audits the client's website. It does not check or edit their Google Business
-Profile, build citations, or offer rank tracking.</p>
+<p>This is an audit of the client's website, not of their Google listing.</p>
 <p>If you want to see the full process before a call, follow the
 <a href="/audit-any-website/">website audit walkthrough</a>.</p>
 """

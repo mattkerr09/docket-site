@@ -78,8 +78,7 @@ useful and is not measurement.</p>
 <h2>Where this stops, and where another tool is better</h2>
 
 <p>Rendering in WebKit is not rendering in Chrome. Google evaluates your site in a Chromium
-renderer, and while the two agree on nearly everything, a bug that only appears in Blink is a
-bug Docket will not see.</p>
+renderer. The two agree on nearly everything.</p>
 
 <p>Rendering also says nothing about how much of the page Google read in the first
 place. It fetches at most 2MB of any URL and indexes that as though it were the whole file, so
@@ -121,7 +120,6 @@ to a static crawl and letting you believe otherwise.</p>
 <li><a href="/how-to/cta-findings-that-miss-the-form/">A form is a call to action</a></li>
 <li><a href="/how-to/check-mobile-seo-from-a-crawl/">Mobile SEO: what a crawl can and cannot check</a></li>
 <li><a href="/learn/page-weight/">Page weight: how heavy is too heavy?</a></li>
-<li><a href="/learn/what-docket-got-wrong/#case-furniture-content">Telling your site's furniture from its content</a></li>
 </ul>
 """
     return render(
@@ -132,7 +130,7 @@ to a static crawl and letting you believe otherwise.</p>
         h1="Auditing what a browser actually sees",
         crumb='<a href="/">Docket</a> / <a href="/learn/">Learn</a> / JavaScript rendering',
         body=body,
-        modified="2026-11-05",  # the helper is 142 KB (142,112 bytes), not 112
+        modified="2026-12-22",  # the helper is 142 KB (142,112 bytes), not 112
         faq=[
             ("Do search engines run JavaScript?",
              "Google does, on a second pass that can lag the first crawl by days. Most AI "

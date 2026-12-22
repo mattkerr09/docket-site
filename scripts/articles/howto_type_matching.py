@@ -99,8 +99,7 @@ designed.</p>
 
 <p><strong>Two checks overlapping is fine. Two checks disagreeing is the bug.</strong> If a report
 describes the same page two different ways, one of them is reading something the other is not, and
-that is the thing to chase. See <a href="/learn/what-docket-got-wrong/#case-double-count">when the numbers add
-up to more than your site &rarr;</a> for the arithmetic version of the same problem.</p>
+that is the thing to chase.</p>
 
 <h2>This is not the same as declaring the wrong type</h2>
 
@@ -174,7 +173,7 @@ what you are &rarr;</a>.</p>
 """
     return render(
         cat="how-to", slug="when-a-check-cannot-see-your-markup",
-        modified="2026-12-03",
+        modified="2026-12-22",
         title="When a check cannot see the markup you wrote",
         desc=("An audit told a consultancy its schema linked to no profiles while seven sat in "
               "the file. The check matched a type name literally and missed the site's "

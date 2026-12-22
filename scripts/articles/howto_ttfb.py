@@ -116,7 +116,7 @@ is a cache in front of a slow server. Docket reported: <em>{esc(cached["title"])
 <p>For the first, its fix was: <em>{esc(slow["fix"])}</em> For the cache case it was:
 <em>{esc(cached["fix"])}</em></p>
 
-<h2>What Docket cannot tell you</h2>
+<h2>What to check by hand</h2>
 
 <ul>
 <li><strong>Why the server is slow.</strong> It measures the wait and not what the server was doing. The

@@ -117,9 +117,6 @@ redirect, and it has nothing to do with rankings.</p>
     body += """
 <h2>Further reading</h2>
 <ul>
-<li><a href="/learn/what-docket-got-wrong/#case-which-host">Which host is that finding about?</a></li>
-<li><a href="/learn/what-docket-got-wrong/#case-fix-false-negative">A fix that hid a real problem somewhere else</a></li>
-<li><a href="/learn/what-docket-got-wrong/#case-phrase-matching">Why an audit finds reviews you do not have</a></li>
 <li><a href="/how-to/placeholder-text-findings/">Mentioning filler is not shipping filler</a></li>
 </ul>
 """

@@ -107,7 +107,7 @@ the same block, printed from one place:</p>
 
 <p>Docket reported neither finding on the second audit.</p>
 
-<h2>What Docket cannot tell you</h2>
+<h2>What to check by hand</h2>
 
 <ul>
 <li><strong>Anything outside your site.</strong> It reads your pages. Your listings on directories and
@@ -136,7 +136,7 @@ adds is the same check across every page, ranked with the rest; see how that com
 """
     return render(
         cat="how-to", slug="fix-inconsistent-name-address-phone",
-        modified="2026-12-03",
+        modified="2026-12-22",
         title="How to fix NAP inconsistencies (name, address, phone)",
         desc=("Choose one exact form of your business name, address and phone, print it from one place, "
               "and match your Google Business Profile. What Docket flags."),

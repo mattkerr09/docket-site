@@ -56,7 +56,7 @@ you were reading jumping off the screen, or the button moving under your thumb a
 mobile visitor has to select, copy and paste. One wrapped in <code>tel:</code> is one tap. For a
 business that takes calls, this is the mobile fault with the shortest line to lost revenue.</p>
 
-<h2>What a crawl cannot tell you, and nobody should pretend otherwise</h2>
+<h2>What to check by hand</h2>
 
 <p>Everything above is a fact about the document. The things people usually mean by
 "mobile-friendly" are facts about the <em>experience</em>, and no crawler has one:</p>

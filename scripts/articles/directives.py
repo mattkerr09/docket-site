@@ -484,8 +484,7 @@ read from the dead line alone. A crawler matching no group falls back to
 fallback group does not already carry that rule, and a retired name sharing a group with its
 live replacement costs nothing at all. Where a rule really is lost, that is reported at medium;
 where the fallback covers it, or nothing but <code>Allow</code> sits under the dead name, it is
-a note. <a href="/learn/what-docket-got-wrong/#case-dead-crawler-rule">What a dead rule actually costs
-&rarr;</a></p>
+a note.</p>
 
 <p>The same survey answers a question people ask far more often about a crawler that is not an AI
 at all: <a href="/learn/who-blocks-googlebot/">how many sites disallow Googlebot</a>, where page one
@@ -520,7 +519,7 @@ prints the replacement rules to paste.</p>
         crumb='<a href="/">Docket</a> / <a href="/index/">The Index</a> / Dead AI directives',
         body=body,
         published="2026-08-07",
-        modified="2026-10-19",
+        modified="2026-12-22",
         faq=[
             ("What is a dead robots.txt directive?",
              "A User-agent rule naming a token that no crawler identifies itself with: "

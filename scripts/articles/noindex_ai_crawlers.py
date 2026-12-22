@@ -195,7 +195,6 @@ assistant</a>.</li>
 <ul>
 <li><a href="/learn/ai-crawler-directives/">AI crawler directives: which to block, which to keep</a></li>
 <li><a href="/how-to/fix-ai-crawler-access/">How to fix AI crawler access</a></li>
-<li><a href="/learn/what-docket-got-wrong/#case-dead-crawler-rule">What a dead robots.txt rule actually costs</a></li>
 <li><a href="/how-to/stop-indexing-site-search-and-cart-pages/">Site search and cart pages that ended up in Google</a></li>
 <li><a href="/learn/index-coverage/">Checking whether your pages are actually indexed</a></li>
 </ul>
@@ -210,7 +209,7 @@ assistant</a>.</li>
         body=body + crawler_links("/learn/does-noindex-stop-ai-crawlers/",
                                   "Which listed crawler names did we count in robots.txt files?"),
         published="2026-09-15",
-        modified="2026-12-03",
+        modified="2026-12-22",
         faq=[
             ("Does noindex stop AI crawlers?",
              "No. A noindex directive is carried inside the response (either as a robots meta "

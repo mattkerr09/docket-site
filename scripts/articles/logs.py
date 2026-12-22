@@ -62,8 +62,7 @@ Docket does both, and there is a test that fails if the forward lookup is ever r
 <p>Docket's verification was spot-checked against {F.gbot_spot_size()} addresses taken from
 Google's published Googlebot ranges. Addresses that are Googlebot by Google's own definition,
 and accepted {F.gbot_spot_verified()} of {F.gbot_spot_size()}. That is a smoke test against
-real DNS rather than a rate; six addresses cannot be turned into a percentage and this page is
-not going to pretend otherwise.</p>
+real DNS rather than a rate.</p>
 
 <h2>Verifying Googlebot, step by step</h2>
 
@@ -123,17 +122,16 @@ trend. If what you want is "did this change after Tuesday's deploy", that is
 
 <p>Screaming Frog sells a
 <a href="https://www.screamingfrog.co.uk/log-file-analyser/">Log File Analyser</a> as a separate
-product: $139 per year in the dollar view of its own page on {SF_READ_HUMAN}, with a free tier capped at 1,000 log events. It is a much deeper tool
-than what Docket does: a real interface for exploring the data, saved projects, imports that
-handle far more formats, and analysis over time rather than a single comparison. If log
-analysis is a regular part of your work, buy it. It is built for that and Docket is not.</p>
+product: $139 per year in the dollar view of its own page on {SF_READ_HUMAN}, with a free tier capped at 1,000 log events. It has
+a real interface for exploring the data, saved projects, imports that handle far more formats, and
+analysis over time rather than a single comparison. If log files are your daily work, it is the deeper
+tool.</p>
 
 <p>What Docket gives you is the one comparison that answers "is Google spending its time on my
 important pages", included in the {PRICE_COMPACT} one-time price rather than as a second annual
-subscription. That is the whole claim, and it is
-deliberately narrow.</p>
+subscription.</p>
 
-<h2>What Docket deliberately does not do here</h2>
+<h2>Which log files it reads</h2>
 
 <p>It reads Common and Combined format, and gzip. Anything else is counted as unparsed and
 reported as a number, because a parser that quietly skips a third of a file produces
@@ -156,7 +154,7 @@ you turn it on.</p>
         crumb='<a href="/">Docket</a> / <a href="/learn/">Learn</a> / Log file analysis',
         body=body,
         published="2026-08-08",
-        modified="2026-10-19",
+        modified="2026-12-22",
         faq=[
             ("How do I know if it was really Googlebot in my logs?",
              "Not from the user-agent, which is a header anybody can send. Either check the "
@@ -181,8 +179,8 @@ you turn it on.</p>
              f"No. Screaming Frog's Log File Analyser is a separate product at $139 per year "
              f"(dollar view of its own page, {SF_READ_HUMAN}) and is much deeper: a real interface, saved projects, more formats, analysis "
              "over time. Docket does one comparison, log against crawl, included in its "
-             "one-time price. If log analysis is a regular part of your work, the dedicated "
-             "tool is the right purchase."),
+             "one-time price. If log files are your daily work, the dedicated tool is the "
+             "deeper one."),
         ],
     )
 

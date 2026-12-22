@@ -131,9 +131,7 @@ visitor. The cases that matter:</p>
 <li><strong><a href="/how-to/check-a-page-for-noindex/">Noindex on a product, service or article page</a></strong>: usually left over from a
 staging environment.</li>
 <li><strong>Noindex on a whole section</strong>, which is a template-level mistake and therefore
-one edit. For why the count in that finding is not the number of fixes, see
-<a href="/learn/what-docket-got-wrong/#case-one-template">when a finding blames the whole
-site &rarr;</a>.</li>
+one edit.</li>
 </ul>
 
 <p>And the opposite problem is real too: utility pages that are <em>missing</em> their noindex and
@@ -163,7 +161,7 @@ the exception their own advice describes.</p>
 """
     return render(
         cat="how-to", slug="findings-that-flag-correct-pages",
-        modified="2026-12-03",
+        modified="2026-12-22",
         title="A caveat is not a gate: findings that flag correct pages",
         desc=("When an audit's own advice says your case is fine, the finding should not have "
               "fired. Two cases where a site was flagged for being right."),

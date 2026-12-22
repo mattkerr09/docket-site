@@ -118,7 +118,7 @@ reported this, in its own words:</p>
 a <code>&lt;picture&gt;</code> with a WebP source and the JPEG kept as the fallback, as above. In the
 other, every <code>&lt;img&gt;</code> pointed at the WebP file. Docket reported nothing on either.</p>
 
-<h2>What Docket cannot tell you</h2>
+<h2>What to check by hand</h2>
 
 <ul>
 <li><strong>It reads names, not files.</strong> It never opens an image, so it does not know how big

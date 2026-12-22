@@ -221,7 +221,8 @@ class BuyLinks(unittest.TestCase):
 
         self.assertCountEqual(fallbacks, [("buy-go", False), (None, True)])
         self.assertGreaterEqual(count, 50)
-        missing = BEFORE_TAGS - redirected_tags - tags
+        # corrections-page went with /learn/what-docket-got-wrong/, which now redirects.
+        missing = BEFORE_TAGS - redirected_tags - tags - {"corrections-page"}
         self.assertFalse(missing, f"lost existing Buy tags: {sorted(missing)}")
         from test_answer_box_1205 import main as check_answer_boxes
 

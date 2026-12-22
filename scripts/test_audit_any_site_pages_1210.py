@@ -75,7 +75,7 @@ def main():
         assert PRICE_COMPACT in copy and set(re.findall(r'\$\s?\d+(?:[,.]\d+)*', copy)) == {PRICE_STR}, route
         assert all(char not in title + desc + copy for char in '\u2014\u2013!'), route
         assert any(all(phrase in paragraph for phrase in (
-            'does not check or edit', 'google business profile', 'citations', 'rank tracking',
+            'this is an audit of', 'website, not of', 'google listing',
         )) for fragment in re.findall(r'<p\b[^>]*>(.*?)</p>', body, re.S)
             if (paragraph := prose(fragment).lower())), route
 

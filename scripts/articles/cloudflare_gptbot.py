@@ -180,7 +180,6 @@ audit</a>.</p>
 <ul>
 <li><a href="/how-to/tell-a-rate-limit-from-a-block/">A rate limit is not a block</a></li>
 <li><a href="/how-to/pages-an-audit-could-not-reach/">'Could not be reached' is not a diagnosis</a></li>
-<li><a href="/learn/what-docket-got-wrong/#case-policy-or-defect">When a report calls your decision a defect</a></li>
 </ul>
 """
     return render_free_guide(
@@ -192,7 +191,7 @@ audit</a>.</p>
         crumb='<a href="/">Docket</a> / <a href="/learn/">Learn</a> / Cloudflare and GPTBot',
         body=body,
         published="2026-09-15",
-        modified="2026-11-12",
+        modified="2026-12-22",
         faq=[
             ("Does Cloudflare block GPTBot by default?",
              f"On a new domain onboarding from {DEFAULTS_CHANGED_HUMAN}, bots classified Training or Agent "

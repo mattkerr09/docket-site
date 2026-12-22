@@ -105,7 +105,7 @@ grades its own workload, and grades neither as an afternoon: the compression fix
 <code>trivial</code>, which the engine defines as "edit one tag / one line of config, minutes",
 and the caching fix as <code>small</code>, "a template change, under an hour".</p>
 
-<h2>What this cannot tell you, first</h2>
+<h2>What to check by hand</h2>
 
 <p><strong>Docket reads the headers on the responses it was given. It does not measure how fast
 anything felt.</strong> There is no browser, no paint, no device and no network but ours. A
@@ -303,7 +303,7 @@ urgent. Spend the rest of the afternoon on
         h1="How to fix compression and caching headers",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / compression and caching',
         body=body,
-        modified="2026-11-05",  # the Brotli re-ask (since 2026-09-23); audit row 15
+        modified="2026-12-22",  # the Brotli re-ask (since 2026-09-23); audit row 15
         faq=[
             ("Does Docket check for Brotli?",
              "With one request. Page fetches advertise only gzip and deflate, because there "

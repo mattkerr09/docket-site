@@ -141,7 +141,7 @@ it lists the pages beneath it. And the words I added to the three expanded pages
 fixture, so that the counts would move. They are not the advice. On a real site, what takes a page out of
 the thin band is what it tells the reader, and Docket cannot judge that.</p>
 
-<h2>What Docket cannot tell you</h2>
+<h2>What to check by hand</h2>
 
 <ul>
 <li><strong>Whether a page is useful.</strong> It counts words. A contact page, a definition or a
@@ -183,7 +183,7 @@ page, ranked with the rest; see how that compares with <a href="/vs/">other audi
         h1="How to fix thin content pages",
         crumb='<a href="/">Docket</a> / <a href="/how-to/">Fix it</a> / thin content',
         body=body,
-        modified="2026-12-03",
+        modified="2026-12-22",
         faq=[
             ("What is thin content?",
              "A page with too little on it to answer what the reader came for. Docket flags short pages as "
