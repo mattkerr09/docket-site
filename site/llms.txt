@@ -136,8 +136,9 @@ Michigan, United States.
   help the next person can go on the public issue tracker instead.
 - Does Check Engine send my site data anywhere? The crawl and the report stay on your
   computer, and there is no account. Page speed and topic ideas come from Google,
-  which is sent your main page addresses and topic words; tick “Keep it private” to
-  skip them. The full list is on the privacy page.
+  which is sent your main page addresses and topic words. Tick “Keep it private” to
+  skip Google, and a Mac measures page speed itself. The full list is on the privacy
+  page.
 - How is Check Engine different from Screaming Frog? Screaming Frog gives you raw crawl data
   and leaves the interpretation to you. Check Engine ranks every finding by impact against
   effort and gives you an ordered plan with the exact markup to paste. Both run
