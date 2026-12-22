@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from brand import FORMER_ADDRESS_SENTENCE  # noqa: E402
 import facts as F  # noqa: E402
-from render import SITE_BRAND, recorded_with
+from render import SITE_BRAND, check_engine_answer, recorded_with
 from render import (_human_date, speed_words, BETA_NOTE, FREE_CLAUSE, FOUNDING_OPEN, MAC_HW, MACOS, N_CHECKS, LATER_PRICE, PRICE_COMPACT, PRICE_TODAY, RELEASE,  # noqa: E402
                     price, price_note_html, render, buy_block, rival_monthly_range, COMPETITORS,
                     INTEL, INTEL_DMG, installer_link, DATA, REFUND_DAYS, WINDOWS, N_LANES, founding_price_sentence, price_sentence)
@@ -1171,6 +1171,7 @@ def sitebulb() -> Path:
     n = len(audits)
     crawl_hit = sum(1 for a in audits if a["by_area"].get("Crawlability & indexing", 0) > 0)
     body = f"""
+<p id="check-engine-answer">{check_engine_answer()} We make Check Engine SEO.</p>
 <p id="measured-answer">Check Engine is a Sitebulb alternative for a desktop audit with fixes in order.
 In our <a href="/learn/seo-audit/">small-business audit results</a>, crawlability and indexing
 had problems on {crawl_hit} of the {n} sites checked with network checks off.</p>
@@ -1255,7 +1256,7 @@ check".</p>
         h1="Sitebulb alternative: Docket vs Sitebulb",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / Sitebulb',
         body=body,
-        modified="2026-11-22",
+        modified="2026-12-21",
         faq=[
             ("Does Docket have site architecture visualisation like Sitebulb?",
              "Both draw maps. Docket draws a static picture in its HTML report: pages in rings by click depth, sized "

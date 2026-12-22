@@ -50,7 +50,7 @@ def _more_free_tools() -> str:
         f'<tbody>{rows}</tbody></table></div>\n'
         '<p class="verified-note">Checked on Seobility\'s, SEOptimer\'s and Google\'s own pages: Seobility and PageSpeed Insights on 22 November 2026, '
         'SEOptimer on 9 November 2026 (read by hand). Each row links the page used.</p>\n'
-        '<p>Check Engine\'s free app is a different kind of free: a full audit of your site with no key, showing the score, the problem count for each area '
+        '<p>Check Engine\'s free app is a different kind of free: a full audit of your site with no key, showing the score, every problem by name '
         'and the main problem with its fix. The full plan and the report exports need a license.</p>')
 
 

@@ -23,8 +23,10 @@ from build import home  # noqa: E402,F401  (importing build puts the article mod
 import ahrefs_first_screen  # noqa: E402
 import best_no_subscription  # noqa: E402
 import best_windows_crawlers  # noqa: E402
+import comparisons  # noqa: E402
 import render  # noqa: E402
 import sf_alternatives  # noqa: E402
+import tools_free  # noqa: E402
 
 QUESTION = "Ahrefs Site Audit alternative that's cheaper"
 PAGES = (
@@ -77,6 +79,17 @@ class AnswerLines(unittest.TestCase):
                 opening = re.findall(r'<p (?:id|class)="([^"]+)">', self.article(path))
                 self.assertLess(opening.index(element), opening.index("ownership"))
                 self.assertEqual(opening.index("ownership"), opening.index(element) + 1)
+
+    def test_the_sitebulb_page_opens_with_our_price_and_the_checker_names_the_app(self):
+        with tempfile.TemporaryDirectory(prefix="test-answer-lines-") as scratch, patch.object(render, "SITE", Path(scratch)):
+            sitebulb = Path(comparisons.sitebulb()).read_text(encoding="utf-8")
+            checker = Path(tools_free.seo_checker()).read_text(encoding="utf-8")
+        opening = re.findall(r'<p id="([^"]+)">(.*?)</p>', sitebulb, re.S)
+        self.assertEqual([opening[0][0], opening[1][0]], ["check-engine-answer", "measured-answer"])
+        self.assertIn(text(render.price_sentence()), text(opening[0][1]))
+        self.assertIn("We make Check Engine SEO.", text(opening[0][1]))
+        lede = text(re.search(r'<p class="lede">(.*?)</p>', checker, re.S)[1])
+        self.assertTrue(lede.startswith("This free checker is made by Check Engine SEO, the site audit app for Mac and Windows."), lede)
 
     def test_our_row_is_first_on_the_windows_page_and_the_page_says_why(self):
         article = self.article("best/seo-crawler-for-windows")

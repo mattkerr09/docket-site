@@ -32,7 +32,7 @@ def _rows():
     sf = COMPETITORS['screaming-frog']
     rows = [
         ('Check Engine SEO', 'Windows (64-bit) and Mac', None,
-         'A full audit with no key: the score, the problem count for each area and the main problem with its fix. The full plan and report exports need a license.',
+         'A full audit with no key: the score, every problem by name and the main problem with its fix. The full plan and report exports need a license.',
          'It has no custom extraction and no team accounts. Scheduled re-audits run only while the app is open and the computer is awake.',
          (('Check Engine pricing', '/pricing/'),), READ_NEW),
         ('Screaming Frog SEO Spider', 'Windows, macOS and Linux', f'${sf["annual_low"]} a year per user.',

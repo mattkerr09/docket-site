@@ -1282,7 +1282,7 @@ def seo_checker() -> Path:
         ("Sharing", "The Open Graph and X card tags that decide what a shared link shows"),
     ])
     body = rf"""
-<p class="lede">Paste the address of any page for a free SEO audit of that page: a score, the problems
+<p class="lede">This free checker is made by Check Engine SEO, the site audit app for Mac and Windows. Paste the address of any page for a free SEO audit of that page: a score, the problems
 in each area, and the first thing to fix with the change to make. It reads the page the way a search engine does and checks its
 robots.txt for Googlebot and the AI search crawlers. It takes a few seconds.</p>
 {_form("Check this page", "yourbusiness.com/services/")}

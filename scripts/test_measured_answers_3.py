@@ -51,6 +51,8 @@ def check_answer(raw, spec, site, published):
         'answer must follow h1 and precede first h2'
     preceding = raw[h1.end():match.start()]
     preceding = re.sub(r'<p class="byline">.*?</p>', '', preceding, flags=re.S)
+    # What the app is and its live price open the page (21 December); the measured answer is next.
+    preceding = re.sub(r'<p id="check-engine-answer">.*?</p>', '', preceding, count=1, flags=re.S)
     assert not Visible(preceding).text(), 'answer must come before other body prose'
     answer = Visible(match.group(1))
     text = answer.text()

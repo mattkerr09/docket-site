@@ -19,7 +19,7 @@ OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe ev
 #: name, where it runs, how it is sold, free version, refund, detail, sources. Alphabetical on purpose: no ranking.
 TOOLS = (
     ('Check Engine SEO', 'Mac (Apple silicon or Intel) and Windows', None,
-     'A full audit with no key: the score, the problem count for each area and the main problem with its fix. The full plan and report exports need a license.',
+     'A full audit with no key: the score, every problem by name and the main problem with its fix. The full plan and report exports need a license.',
      None,
      'It has no custom extraction and no team accounts. Scheduled re-audits run only while the app is open and the computer is awake.',
      (('Check Engine pricing', '/pricing/'),)),
