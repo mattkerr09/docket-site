@@ -91,7 +91,8 @@ class LaunchCopyContract(unittest.TestCase):
 
     def test_price_contract(self):
         llms = " ".join((self.site / "llms.txt").read_text(encoding="utf-8").split())
-        self.assertIn(f"Price: {render.price_sentence()}", llms, "llms.txt")
+        self.assertIn(f"Price: {render.prices_ahead()}", llms, "llms.txt")
+        self.assertIn(render.price_sentence().rstrip("."), llms, "llms.txt")
         self.assertIn("offer.json whether a sale is open", llms, "llms.txt")
         self.assertNotIn("offer.json for the current price", llms, "llms.txt")
 

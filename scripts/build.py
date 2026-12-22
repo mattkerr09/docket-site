@@ -673,7 +673,7 @@ def write_llms_txt() -> None:
 
     from render import (DMG_SIZE, FREE_LINE, MAC_HW, NO_BUILDS, size_article,
                         WINDOWS, WIN_PUBLISHER, WIN_SETUP_SIZE, HAS_SAMPLE, LINUX, MACOS,
-                        N_CHECKS, N_LANES, price_sentence, CHECKOUT_HELP, REPO, SAMPLE_REPORT_URL, SELLER,
+                        N_CHECKS, N_LANES, price_sentence, prices_ahead, CHECKOUT_HELP, REPO, SAMPLE_REPORT_URL, SELLER,
                         seller_address)
 
     # Same order as /learn/what-docket-checks/, which lists them from the same file.
@@ -713,7 +713,7 @@ def write_llms_txt() -> None:
         f"checks across {N_LANES} areas, then one ranked plan of what to fix, in order, "
         f"with the markup to paste and a client-ready PDF report. {price_sentence()} "
         f"There is no subscription.", "> ", "> "))
-    out += ["", f"Price: {price_sentence()}"]
+    out += ["", f"Price: {prices_ahead()}"]
     from render import OFFER
     sale = OFFER["sale"]
     if brand.SITE_BRAND == "checkengine" and sale:

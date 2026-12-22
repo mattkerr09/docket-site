@@ -1046,6 +1046,14 @@ def price_sentence() -> str:
     return founding_price_sentence() if FOUNDING_OPEN else PRICE_COMPACT + "."
 
 
+def prices_ahead() -> str:
+    """Today's price and the next dated one, each with its year, for a file that is read long after it was fetched."""
+    if not OFFER["sale"]:
+        return price_sentence()
+    dated = [o for o in OFFER["offers"] if o["sale"] and o["sale"]["ends"] >= OFFER["sale"]["ends"]]
+    return " Then ".join(f'{o["text"]}, {o["valid"][:4]}.' for o in sorted(dated, key=lambda o: o["sale"]["ends"])[:2])
+
+
 def check_engine_answer(platforms: str = "Mac and Windows") -> str:
     """One quotable sentence about the app, then the live price, in the same words on every page that answers a buyer question.
 
