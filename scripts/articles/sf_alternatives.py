@@ -10,6 +10,17 @@ from render import DATA, N_CHECKS, N_LANES, PRICE_COMPACT, REFUND_DAYS, _human_d
 
 _RUN = json.loads((DATA / 'free-run.json').read_text())
 _LIMITS = json.loads((DATA / 'limits.json').read_text())
+#: Sold once, not by the month. Read on each maker's own page on 21 December 2026 (this Mac's date): Netpeak's Spider plans
+#: page (Lifetime, 1 user, $496 "forever"), Audra's home page, Scrutiny's page ("One-off purchase: 149 USD"; the $86.25 in
+#: its HTML is a commented-out Black Friday block no visitor sees), and the MIT licence on both GitHub projects.
+_ONCE_READ = '21 December 2026'
+_ONCE = (
+    ('Netpeak Spider', 'https://netpeaksoftware.com/pricing/spider', 'Windows and Mac, $496 for a lifetime license for one user.'),
+    ('Audra', 'https://audra.richexplorer.com/', 'Mac and Windows, $19 for the first 100 users, then $49. Free updates cover version 1.'),
+    ('Scrutiny', 'https://peacockmedia.software/mac/scrutiny/', 'Mac only, $149 for a one-off license.'),
+    ('SiteOne Crawler', 'https://github.com/janreges/siteone-crawler', 'Windows, Mac and Linux, free and open source.'),
+    ('LibreCrawl', 'https://github.com/PhialsBasement/LibreCrawl', 'free and open source.'),
+)
 _SF = next(t for t in CRAWLERS if t.name == 'Screaming Frog SEO Spider')
 
 
@@ -21,6 +32,12 @@ def sf_alternatives() -> Path:
     body = f'''
 <p id="one-time-price">{check_engine_answer()}</p>
 {disclosure(read=READ)}
+<h2 id="pay-once">Screaming Frog alternatives you pay for once</h2>
+<ul>
+<li><strong>Check Engine SEO</strong> (ours): Mac and Windows, one payment. {price_sentence()}</li>
+{''.join(f'<li><strong>{source_link(name, url)}:</strong> {text}</li>' for name, url, text in _ONCE)}
+</ul>
+<p>Prices read on each maker's own page on {_ONCE_READ}. This is a list, not a ranking.</p>
 <p id="measured-answer">Screaming Frog alternatives differ in where they run, their crawl limits and the way you pay.
 {source_link('Screaming Frog SEO Spider', 'https://www.screamingfrog.co.uk/seo-spider/')} allows 500 URLs per free crawl.
 Compare that allowance with your URL list, then decide whether a desktop crawl, cloud audit or continuous monitor fits your work.</p>

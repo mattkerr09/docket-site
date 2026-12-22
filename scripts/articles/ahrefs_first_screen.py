@@ -66,14 +66,14 @@ def build() -> Path:
     )
     (lite_seats, lite_seat_price), (standard_seats, standard_seat_price), (advanced_seats, advanced_seat_price) = EXTRA_SEATS
     body = f"""
+<p id="check-engine-answer">{check_engine_answer()} We make Check Engine SEO. Ahrefs Lite is ${lite_price:.2f} a month, so one payment here is less than one month of it.
+The two are different tools: Ahrefs is a cloud suite with Site Audit as one part of it, and Check Engine runs on your computer and audits the site you point it at.</p>
 <p id="measured-answer">Ahrefs Site Audit is the crawler: its {source_link("Site Audit page", AUDIT)} lists {ISSUES}+ SEO and AEO issues.
 {source_link("Ahrefs Free, formerly Webmaster Tools", FREE)}, gives {FREE_CREDITS:,} crawl credits per verified project per month.
 {source_link("Ahrefs pricing", PLANS)} lists Lite at ${lite_price:.2f} a month on monthly billing, with {lite_credits:,} crawl credits a month and at most {lite_pages:,} pages per project.
 Ahrefs does not list a separate Content Audit tool on the pages read; its {source_link("content-audit blog", CONTENT)} describes a process.</p>
 <p>The Ahrefs Site Audit tool crawls your site to find technical and on-page SEO issues. Redirects and error pages use no crawl credits. For a content audit, you can export URLs from Site Audit, then review each page to decide whether to keep, improve, merge or remove it.</p>
 {checked("Ahrefs", ("Site Audit", AUDIT), ("Ahrefs Free", FREE), ("pricing", PLANS), ("content audit", CONTENT))}
-<p id="check-engine-answer">{check_engine_answer()} We make Check Engine SEO. Ahrefs Lite is ${lite_price:.2f} a month, so one payment here is less than one month of it.
-The two are different tools: Ahrefs is a cloud suite with Site Audit as one part of it, and Check Engine runs on your computer and audits the site you point it at.</p>
 <ul id="price-row">
 <li><strong>Ahrefs Lite:</strong> ${lite_price:.2f} a month, billed monthly. {source_link("Ahrefs pricing", PLANS)}, read {READ}.</li>
 <li><strong>Check Engine SEO:</strong> one payment, no subscription. {price_sentence()} {source_link("Check Engine pricing", "/pricing/")}, the live price.</li>

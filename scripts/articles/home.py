@@ -27,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from brand import FORMER_ADDRESS_NOTE, FORMERLY, WIN_INSTALLER_NOTE, formerly_note  # noqa: E402
 import facts as F  # noqa: E402
-from comparisons import AGENCY_SEO_MONTHLY, HOME_CLAIM_CHECKED_HUMAN, SEO_AUDIT_RANGE, _verified_note, source_link  # noqa: E402
+from comparisons import AGENCY_SEO_MONTHLY, CHECKED_HUMAN, HOME_CLAIM_CHECKED_HUMAN, SEO_AUDIT_RANGE, _verified_note, source_link  # noqa: E402
 from hero_check import hero_check_block  # noqa: E402
 from render import SITE_BRAND, TAGLINE, proof_row, recorded_with
 from render import (_human_date, SAMPLE_REPORT, speed_words, windows_waitlist, WINDOWS, WIN_SETUP_SIZE, WIN_PUBLISHER, RELEASE, installer_link, FREE_LINE, INTEL, INTEL_DMG, MAC_HW, MACS, NO_BUILDS, PHONE_LINK, PHONE_LINK_JS, BNPL_NOTE_HTML, AGENCIES as AG, BETA_NOTE, BNPL_NOTE, CHECKOUT, DMG, DMG_SIZE, MACOS,
@@ -655,7 +655,7 @@ def body() -> str:
   &ldquo;based on severity&rdquo;. Docket ranks every finding by impact against the effort of
   fixing it and says how long each fix takes, so the plan answers <em>what first</em> and
   <em>how long</em> together. <a href="/vs/sitebulb-alternative/">Sitebulb</a> prioritises
-  too. <span class="qual">Their pages read 24 September 2026.</span></p>
+  too. <span class="qual">Semrush and Ahrefs pages read {CHECKED_HUMAN['semrush']}, Sitebulb&rsquo;s {CHECKED_HUMAN['sitebulb']}.</span></p>
 </div>
 <div class="split">
   <div class="split-col">

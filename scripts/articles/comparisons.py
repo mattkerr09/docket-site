@@ -157,10 +157,10 @@ CHECKED_HUMAN: dict[str, str] = {
     # Sitebulb: the features page (crawl maps, Prioritized Hints). The prices were read on the rendered pricing
     # page: Lite $18 a month or $180 a year, Pro $42 a month or $425 a year.
     "sitebulb": "21 November 2026",
-    # Semrush: the pricing page (the Advanced plan is now sold by demo, so the top published plan is Pro+ at $299),
+    # Semrush: the pricing page (re-read 2026-12-21: Advanced shows a price again, $549 a month),
     # the Site Audit issues list, the Site Audit knowledge base article (its old address now redirects), the Site
     # Audit feature page and the technical SEO page.
-    "semrush": "21 November 2026",
+    "semrush": "21 December 2026",
     # Lighthouse: the repository's default config (the SEO category is unchanged; there is now also an agentic
     # browsing category), the Lighthouse overview, the PageSpeed Insights page and the Core Web Vitals report page.
     "lighthouse": "21 November 2026",
@@ -196,7 +196,7 @@ CHECKED_ISO: dict[str, str] = {
     "crawler-sh": "2026-11-21",
     "screaming-frog": "2026-11-24",
     "sitebulb": "2026-11-21",
-    "semrush": "2026-11-21",
+    "semrush": "2026-12-21",
     "lighthouse": "2026-11-21",
     "search-console": "2026-11-21",
     "first-free": "2026-11-20",
@@ -605,21 +605,20 @@ VERIFIED: dict[str, list[tuple[str, str]]] = {
     # product in order to finish a sentence.
     "semrush": [
         ('the entry plan is listed at $139/mo, or $117.33/mo billed annually; '
-         'Starter is $199/mo and Pro+ is $299/mo, and the Advanced plan above '
-         'them is custom, reached through a "Talk to sales" button; the entry plan lists '
+         'Starter is $199/mo, Pro+ is $299/mo and Advanced is $549/mo; the entry plan lists '
          '"500 keywords to track daily"',
          "https://www.semrush.com/pricing/"),
         ('Site Audit can "check over 140+ website issues", ordered '
          '"Errors (most harmful to a website) - Warnings (harmful) - '
          'Notices (least harmful)"',
-         "https://www.semrush.com/kb/542-site-audit-issues-list"),
+         "https://www.semrush.com/knowledge-base/en/articles/18179422-what-issues-can-site-audit-identify"),
         ("the crawl allowance is 20,000 pages per audit on Pro and Guru and "
          "100,000 on Business, against 100,000 / 300,000 / 1,000,000 pages a "
          "month, resetting on the 1st rather than rolling over; the same article "
          "says Semrush One Starter includes the Pro SEO Toolkit, Pro+ the Guru "
          "one and Advanced the Business one (the address this claim was first "
          "read at, kb/338, now redirects here)",
-         "https://www.semrush.com/kb/31-site-audit"),
+         "https://www.semrush.com/knowledge-base/en/articles/18623983-site-audit"),
         ("AI crawler accessibility is checked for eight named bots: ChatGPT-User, "
          "OAI-SearchBot, Googlebot, Google-Extended, Perplexity-User, "
          "PerplexityBot, Claude-User and Claude-SearchBot",
@@ -1143,12 +1142,14 @@ Googlebot actually fetched rather than what your site would serve if asked.</p>
         # /best/screaming-frog-alternatives/: two pages answering one search split it
         # (the 8 Nov traffic diagnosis, Cause 5). No year, so it never needs re-dating.
         title=(
-            ("Docket vs Screaming Frog: price, limits and uses")
+            ("Screaming Frog alternative for Mac and Windows, paid once")
             if SITE_BRAND == "checkengine"
             else ("Docket vs Screaming Frog: price, limits, what it does better")
         ),
-        modified="2026-11-24",  # the title no longer targets the "alternatives" search
-        desc=(f"{price_sentence()} Screaming Frog is ${sf_year} a year per user. Compare audit tools."),
+        # 21 Dec 2026 (CEO order, AI answers): the title and description say name, computers, price and "paid once", because an
+        # old search copy still told Claude "Mac-only, $349". This is one tool against one; the list stays on /best/.
+        modified="2026-12-21",
+        desc=(f"Check Engine SEO is a Screaming Frog alternative for Mac and Windows, paid once. {price_sentence()} Screaming Frog is ${sf_year} a year per user."),
         h1="Docket vs Screaming Frog",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / Screaming Frog',
         body=body,
@@ -1420,7 +1421,7 @@ those three, cancelling to save on the audit saves nothing, because the rest of 
 still costs $139. The comparison only runs one way: when Site Audit is the tool you open and
 the remainder is shelfware.</p>
 <p>One caveat we are not going to paper over. Their pricing page currently sells SEO, Starter,
-Pro+ and Advanced, and Advanced is custom: you press a "Talk to sales" button rather than see a price. Their
+Pro+ and Advanced, and shows a price for each. Their
 knowledge base documents crawl limits under Pro, Guru and Business, and says that Semrush One
 Starter includes the Pro toolkit, Pro+ the Guru one and Advanced the Business one. It does not
 name the $139 SEO plan, so we have not guessed which allowance that one carries. Read the limits on

@@ -136,7 +136,7 @@ The free version shows a score, every problem by name, worst first, and the main
             ('What is a free desktop SEO crawler for Windows?',
              'Screaming Frog, Netpeak Spider and SEO PowerSuite WebSite Auditor each state a free crawl of up to 500 URLs, and SiteAuditLint states 100 URLs per crawl. Check Engine\'s free audit needs no key and shows the score, every problem by name and the main problem in full with its fix.'),
             ('Which of these Windows crawlers are sold for a one-time price?',
-             'SiteAuditLint, SEO Site Auditor, BumbleCrawl and Check Engine are sold once. Screaming Frog, Sitebulb, Netpeak Spider and SEO PowerSuite are yearly or monthly. Prices were read from each vendor\'s pages and can change.'),
+             'SiteAuditLint, SEO Site Auditor, BumbleCrawl and Check Engine are sold once. Netpeak Spider sells a lifetime license for $496 (read 21 December 2026) beside its monthly and yearly plans. Screaming Frog, Sitebulb and SEO PowerSuite are yearly or monthly. Prices were read from each vendor\'s pages and can change.'),
             ('Which of these also run on a Mac?',
              'Check Engine, Screaming Frog, Sitebulb, Netpeak Spider, SEO PowerSuite WebSite Auditor and BumbleCrawl list a Mac or Apple build. SiteAuditLint and SEO Site Auditor are Windows apps.'),
         ])
