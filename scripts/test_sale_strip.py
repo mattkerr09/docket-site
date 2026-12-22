@@ -14,7 +14,7 @@ STRIP = re.compile(r'<aside class="sale-strip"[^>]*>.*?</aside>', re.S)
 EXCLUDED = ["", "pricing", "download", "buy", "dl", "thank-you", "legal/terms", "legal/privacy",
             "legal/refunds", "legal/chrome-extension",
             "checks/security-https", "ai-crawlers/gptbot"]  # the Buy button after their answer has the sale line
-INCLUDED = ["learn/seo-audit", "learn/what-is-a-url", "learn/what-is-a-404-error", "tools/website-checker"]
+INCLUDED = ["learn/seo-audit", "learn/what-is-a-url", "learn/what-is-a-404-error", "tools/website-checker", "index/ai-directives"]
 
 # Four clock times: the holiday sale, the first second of the next one, its last day, and after it.
 TIMES = [("2026-12-22T12:00:00+00:00", "50% off, only $19.50 until December 24"),
@@ -37,7 +37,7 @@ def test_which_pages_have_the_strip():
         main = raw.partition('<main id="main">')[2].partition("</main>")[0]
         name = "" if str(path) == "index.html" else str(path).removesuffix("/index.html")
         left_out = (name in render.SALE_STRIP_SKIP or name.startswith("legal") or name == "404.html"
-                    or render.sale_line_is_near_the_top(main))
+                    or (name not in render.SALE_STRIP_KEEP and render.sale_line_is_near_the_top(main)))
         assert len(found) == (0 if left_out else 1), (path, len(found))
         seen += len(found)
         guides += not found and 'class="top-buy"' in main  # their Buy button after the answer says it instead
