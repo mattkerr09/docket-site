@@ -999,6 +999,8 @@
   "/tools/website-checker/index.html",
   "/tt/",
   "/tt/index.html",
+  "/updater-darwin.json",
+  "/updater-windows.json",
   "/updater.json",
   "/vs-ahrefs-site-audit-alternative/",
   "/vs-ahrefs-site-audit-alternative/index.html",
