@@ -40,6 +40,8 @@ class Visible(HTMLParser):
         attributes = dict(attrs)
         hidden = (tag in {'head', 'nav', 'header', 'footer', 'script', 'style'}
                   or attributes.get('class') in {'byline', 'crumb', 'skip-link'}
+                  # The button after the answer is chrome, like the foot's; the sentence above it is read.
+                  or attributes.get('data-ev-button', '').endswith('-top-buy')
                   or self.prose_only and tag in {'table', 'pre'})
         if tag not in {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}:
             self.stack.append((tag, hidden or bool(self.stack and self.stack[-1][1])))

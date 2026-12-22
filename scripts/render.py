@@ -533,6 +533,47 @@ def answer_box(src: str) -> str:
             f'<p>{price_sentence()} {REFUND_DAYS}-day refund.</p></aside>')
 
 
+#: The AI crawlers whose robots.txt access the app reports by name. test_top_buy.py holds this to the app's own list.
+APP_CRAWLERS = frozenset("""GPTBot OAI-SearchBot ChatGPT-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot
+    Perplexity-User Google-Extended Applebot-Extended Amazonbot Bytespider meta-externalagent CCBot Meta-ExternalFetcher
+    Meta-WebIndexer MistralAI-Index MistralAI-Training GoogleOther Google-CloudVertexBot ShapBot Shap-User""".split())
+TOP_BUY_STYLE = ("<style>.top-buy{margin:1.1rem 0 1.6rem}.top-buy p{margin:0 0 .7rem}"
+                 "@media(max-width:640px){.top-buy .btn{width:100%;box-sizing:border-box;justify-content:center;text-align:center}}</style>")
+
+
+def top_buy_line(cat: str, slug: str, h1: str) -> str:
+    """What the app does about the page's own question, or "" for a page that already has Buy near its top."""
+    if cat == "ai-crawlers":
+        return (f"Docket reads your site\u2019s robots.txt and shows whether it blocks {h1}." if h1 in APP_CRAWLERS else
+                f"Blocking {'this crawler' if slug in ('awario', 'diffbot') else h1}? "  # those two already say the name 7 times
+                "Docket shows which AI crawlers your site blocks.")
+    return {
+        "ai-crawlers/hosts": "Docket asks your site for its homepage the way AI crawlers do and shows any your host turns away.",
+        "checks": f"Docket runs {'this and ' + str(N_CHECKS - 1) + ' other' if slug else 'all ' + str(N_CHECKS)} checks on your "
+                  "site, then gives you the fix for each problem, worst first.",
+        "index/ai-crawler-blocking-2026-10": "Docket reads your site\u2019s robots.txt and shows which AI crawlers it blocks.",
+        "index/ai-directives": "Docket reads your site\u2019s robots.txt and shows any AI rule in it that does nothing.",
+        "index/llms-txt-adoption-2026-10": f"Docket checks your site for an llms.txt file, along with {N_CHECKS - 1} other checks.",
+        "tools/title-ii-date": f"Docket shows how your website does in search: {N_CHECKS} checks, then the fix for each problem, "
+                               "worst first.",
+    }.get(cat if cat in ("checks", "ai-crawlers/hosts") else f"{cat}/{slug}", "")
+
+
+def with_top_buy(body: str, cat: str, slug: str, h1: str) -> str:
+    """`body` with one line and a priced Buy button straight after its opening answer (22 December 2026)."""
+    line = top_buy_line(cat, slug, h1)
+    if not line:
+        return body
+    src = tag("-".join(p for p in (cat.replace("/", "-"), slug) if p), "-top-buy")
+    block = (f'{TOP_BUY_STYLE}<div class="top-buy" data-kc-cta><p>{line}</p>'
+             f'<a class="btn buy-btn" href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" '
+             f'data-ev-button="{src}">Buy Docket</a></div>')
+    end = body.find("</p>", max(body.find('<p class="lede"'), 0))
+    if end < 0:
+        raise SystemExit(f"/{cat}/{slug}/ has no opening paragraph to put Buy after")
+    return body[:end + 4] + block + body[end + 4:]
+
+
 def next_step_block(src: str, *, short: bool = False) -> str:
     """The next step for a page that has none: Download, Buy beside it, and the
     price, the pay-in-four line, the refund and the Macs it runs on at the button.
@@ -3435,6 +3476,8 @@ def render(
             if h2 and 'class="buy-block' not in lead:
                 free = (FREE_DL_STYLE + FREE_SHORT_LINE) if (cat, slug) in FREE_LINE_PAGES else ""
                 body = lead + free + answer_box(_src) + h2 + rest
+    if not noindex:
+        body = with_top_buy(body, cat, slug, h1)
 
     wrap_class = "wrap-wide" if wide else "wrap"
 

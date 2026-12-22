@@ -946,6 +946,7 @@ _LASTMOD_SHARED_CLASSES = {
     "price-pay4", "price-req", "price-anchor", "founding-note", "founding-end",
     "founder-note", "next-step", "tool-step-up", "related", "related-pages",
     "answer-box",  # render.answer_box(): the try and buy box after an article's answer (2026-12-05)
+    "top-buy",  # render.with_top_buy(): one line and Buy after a guide's answer (2026-12-22)
 }
 _LASTMOD_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
                  "link", "meta", "param", "source", "track", "wbr"}

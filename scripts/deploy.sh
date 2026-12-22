@@ -309,6 +309,10 @@ echo "==> phone Buy gate"
 # no page tested slides sideways. One retry: it loads the live chat button.
 "$PY" scripts/test_phone_buy_and_chat.py || "$PY" scripts/test_phone_buy_and_chat.py || exit 1
 
+echo "==> top Buy gate"
+# Every crawler, check and survey guide has one line and a priced Buy straight after its answer, and keeps the one at the foot.
+"$PY" scripts/test_top_buy.py || exit 1
+
 echo "==> push main"
 git push -q origin main
 

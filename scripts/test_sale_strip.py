@@ -12,8 +12,9 @@ from offer_clock import CHECKOUT, snapshot
 SITE = Path(__file__).resolve().parent.parent / "site"
 STRIP = re.compile(r'<aside class="sale-strip"[^>]*>.*?</aside>', re.S)
 EXCLUDED = ["", "pricing", "download", "buy", "dl", "thank-you", "legal/terms", "legal/privacy",
-            "legal/refunds", "legal/chrome-extension"]
-INCLUDED = ["learn/seo-audit", "learn/what-is-a-url", "learn/what-is-a-404-error", "tools/website-checker", "checks/security-https"]
+            "legal/refunds", "legal/chrome-extension",
+            "checks/security-https", "ai-crawlers/gptbot"]  # the Buy button after their answer has the sale line
+INCLUDED = ["learn/seo-audit", "learn/what-is-a-url", "learn/what-is-a-404-error", "tools/website-checker"]
 
 # Four clock times: the holiday sale, the first second of the next one, its last day, and after it.
 TIMES = [("2026-12-22T12:00:00+00:00", "50% off, only $19.50 until December 24"),
@@ -30,7 +31,7 @@ def pages():
 
 
 def test_which_pages_have_the_strip():
-    seen = 0
+    seen = guides = 0
     for path, raw in pages():
         found = STRIP.findall(raw)
         main = raw.partition('<main id="main">')[2].partition("</main>")[0]
@@ -39,12 +40,13 @@ def test_which_pages_have_the_strip():
                     or render.sale_line_is_near_the_top(main))
         assert len(found) == (0 if left_out else 1), (path, len(found))
         seen += len(found)
+        guides += not found and 'class="top-buy"' in main  # their Buy button after the answer says it instead
     for name in EXCLUDED:
         assert not STRIP.search((SITE / name / "index.html").read_text()), name
     assert not STRIP.search((SITE / "404.html").read_text())
     for name in INCLUDED:
         assert STRIP.search((SITE / name / "index.html").read_text()), name
-    assert seen > 300, seen
+    assert seen > 50 and seen + guides > 300, (seen, guides)
 
 
 def test_the_line_is_printed_once_between_header_and_content():

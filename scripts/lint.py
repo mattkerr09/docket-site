@@ -128,7 +128,9 @@ _TAG = re.compile(r"<(script|style)[^>]*>.*?</\1>", re.S | re.I)
 # any well-templated site look like a duplicate farm — the first run of this linter flagged
 # two pages at 30% whose only overlap was the footer and a shared comparison table. Shared
 # chrome is fine; shared PHRASING is the actual spam signal, so measure only the body.
-_CHROME = re.compile(r'<(nav|footer)[^>]*>.*?</\1>|<aside class="sale-strip".*?</aside>', re.S | re.I)
+# The Buy button after a guide's answer is chrome too, like the sale strip. The sentence above it is prose and is counted.
+_CHROME = re.compile(r'<(nav|footer)[^>]*>.*?</\1>|<aside class="sale-strip".*?</aside>'
+                     r'|(?<=</p>)<a [^>]*-top-buy"[^>]*>.*?</a>(?=</div>)', re.S | re.I)
 _HTML = re.compile(r"<[^>]+>")
 
 
