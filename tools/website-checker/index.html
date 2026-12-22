@@ -16,7 +16,7 @@
 <meta name="description" content="Check up to 25 pages of your website for free. See the top issues with your own page counts and example paths. No account. Allow about 30 seconds.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="b01736b712d7">
+<meta name="build-id" content="2952bce18888">
 <link rel="canonical" href="https://checkengineseo.com/tools/website-checker/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -652,6 +652,39 @@ nav{background:rgba(7,12,13,.72);
   .btn,.btn:hover,.btn-ghost:hover,.split-col:hover{transform:none}}
 </style>
 
+<style id="phone-download-style">
+.phone-download{display:none}
+@media (max-width:700px){
+  .phone-download{display:block;margin:.75rem 0 1rem}
+
+  .price-card{display:flex;flex-direction:column}
+  .price-card>*{order:5}
+  .price-card>.price-card-h{order:1}
+  .price-card>.price-line{order:2}
+  .price-card>.hero-cta{order:3}
+  .price-card>.phone-download{order:4;margin:.6rem 0 .6rem}
+  .price-card .phone-download p{margin:0 0 .6rem;font-size:var(--t-base)}
+  .price-card .phone-download [data-phone-copy]{display:none}
+  .price-card .phone-download .btn{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}
+  .hero-sec [data-ev-button="home-try-free"],
+  .hero-sec [data-ev-button="home-hero-win"],
+  .hero-sec .phone-link,.hero-sec .mac-alt{display:none}
+  .hero-sec .hero-dl{display:none}
+}
+@media (max-width:700px) and (pointer:coarse){
+  .phone-download .btn,.phone-download .btn-ghost{min-height:44px}
+}
+
+@media (max-width:480px){
+  .hero-sub{margin-bottom:1rem}
+  .hero-main>.hero-note{margin:0 0 .55rem}
+  .price-card{padding:.95rem 1rem .8rem}
+  .price-card-h{font-size:1.05rem;margin-bottom:.4rem}
+  .price-card .price-line{margin-bottom:.6rem}
+  .price-card .phone-download p{font-size:var(--t-sm);margin:0 0 .5rem}
+  .price-card .hero-pills{margin-bottom:.4rem}
+}
+</style>
 <style>
 .offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
@@ -665,7 +698,7 @@ a>.offer-slot{margin-inline-start:.35em}
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine crawls a website, runs 202 checks across SEO, copy, speed, structured data, local visibility, AI search visibility and marketing conversion, and returns a ranked list of what to fix. The crawl and the report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg", "offers": [{"@type": "Offer", "name": "Pro", "price": "19.50", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "The rest of the problems, the ranked fix plan and the markup to paste.", "priceValidUntil": "2026-12-24"}], "featureList": "202 checks, ranked action plan, PDF report, scheduled monitoring, competitor comparison, AI crawler access audit", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Check Engine", "item": "https://checkengineseo.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://checkengineseo.com/tools/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "headline": "Free website checker: check up to 25 pages of your site", "description": "Check up to 25 pages of your website for free. See the top issues with your own page counts and example paths. No account. Allow about 30 seconds.", "datePublished": "2026-11-10", "dateModified": "2026-12-17", "author": {"@type": "Person", "name": "Matthew Kerr", "description": "Builds Check Engine. Every number on this site comes from running it."}, "publisher": {"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "url": "https://checkengineseo.com/"}, "mainEntityOfPage": "https://checkengineseo.com/tools/website-checker/", "inLanguage": "en"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does this website checker check?", "acceptedAnswer": {"@type": "Answer", "text": "It checks page basics such as meta descriptions across up to 25 linked pages on the same host. It reports the top issues found, with counts and example paths. It also says whether it found robots.txt and a sitemap."}}, {"@type": "Question", "name": "What does the quick check leave out?", "acceptedAnswer": {"@type": "Answer", "text": "It can miss pages beyond the limit, pages that need JavaScript to show their content, and pages that refuse access. It does not tell you your search rank or give a whole-site score."}}, {"@type": "Question", "name": "How many pages will it read?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 25 pages on the same host. It may read fewer if time runs out, fewer pages can be reached, or robots.txt blocks them. The result says how many pages were read."}}, {"@type": "Question", "name": "Is the check private?", "acceptedAnswer": {"@type": "Answer", "text": "The address you type goes to our checker. Nothing is kept beyond a one-hour cached summary. Page bodies are not stored. You do not need an account."}}, {"@type": "Question", "name": "Does it respect robots.txt?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If the site asks our checker to stay out, it stops. If only some pages are blocked, it leaves those pages out and tells you. It identifies itself as CheckEngineBot."}}, {"@type": "Question", "name": "Why stop at 25 pages?", "acceptedAnswer": {"@type": "Answer", "text": "The limit keeps this free check short and limits requests to your server. It gives you a place to start while leaving the full crawl to the app."}}, {"@type": "Question", "name": "How is this different from the Check Engine app?", "acceptedAnswer": {"@type": "Answer", "text": "This is a quick check of up to 25 pages. Check Engine reads every page and runs 202 checks across 13 areas. It ranks the fixes and shows the page and the change to make."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does this website checker check?", "acceptedAnswer": {"@type": "Answer", "text": "It checks page basics such as meta descriptions across up to 25 linked pages on the same host. It reports the top issues found, with counts and example paths. It also says whether it found robots.txt and a sitemap."}}, {"@type": "Question", "name": "What does the quick check leave out?", "acceptedAnswer": {"@type": "Answer", "text": "It can miss pages beyond the limit, pages that need JavaScript to show their content, and pages that refuse access. It does not tell you your search rank or give a whole-site score."}}, {"@type": "Question", "name": "How many pages will it read?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 25 pages on the same host. It may read fewer if time runs out, fewer pages can be reached, or robots.txt blocks them. The result says how many pages were read."}}, {"@type": "Question", "name": "Is the check private?", "acceptedAnswer": {"@type": "Answer", "text": "The address you type goes to our checker. Nothing is kept beyond a one-hour cached summary. Page bodies are not stored. You do not need an account."}}, {"@type": "Question", "name": "Does it respect robots.txt?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If the site asks our checker to stay out, it stops. If only some pages are blocked, it leaves those pages out and tells you. It identifies itself as CheckEngineBot."}}, {"@type": "Question", "name": "Why stop at 25 pages?", "acceptedAnswer": {"@type": "Answer", "text": "The limit keeps this free check short and limits requests to your server. It gives you a place to start while leaving the full crawl to the app."}}, {"@type": "Question", "name": "How is this different from the Check Engine app?", "acceptedAnswer": {"@type": "Answer", "text": "This is a quick check of up to 25 pages. Check Engine goes through your site with 202 checks across 13 areas. It ranks the fixes and shows the page and the change to make."}}]}</script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script src="https://kerr-lead-agent.kerrco.workers.dev/embed.js" defer></script>
 <script src="https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js" defer></script>
@@ -975,6 +1008,19 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
 #website-issues p{margin:.4rem 0 0}
 #website-issues code{display:inline-block;margin-right:.6rem;overflow-wrap:anywhere}
 #website-copy[hidden]{display:none}
+#checker-next{border-color:var(--brand);padding:1.2rem 1.3rem}
+#checker-next h2{margin:0 0 .5rem;font-size:var(--t-xl)}
+#checker-next .buy-block .hero-cta{align-items:stretch;gap:.7rem}
+#checker-next .buy-block .hero-cta>*{margin:0}
+#checker-next .price-line{font-weight:600;color:var(--text)}
+/* Every button on this block is one line: the price is said once, above them. */
+#checker-next .buy-btn .offer-slot{display:none}
+#checker-next .phone-download .hero-cta{margin-top:.6rem}
+/* A phone cannot install the app, so the link to it takes the download's place, under Buy. */
+@media(max-width:700px){
+  #checker-next .buy-block>.hero-cta .dl-mac,#checker-next .buy-block>.hero-cta .dl-win,#checker-next .intel-dl{display:none!important}
+  #checker-next .buy-block .hero-cta>.btn,#checker-next .buy-block .hero-cta>.btn-ghost{width:100%;text-align:center}
+}
 #website-copy-text{display:block;width:100%;box-sizing:border-box;padding:.7rem .85rem;
   border-radius:var(--radius-md);border:1px solid var(--border-strong);background:var(--surface-2);
   color:var(--text);font:inherit;resize:vertical}
@@ -1017,19 +1063,26 @@ look at first. Free, with no account.</p>
 </section>
 
 <div class="checker-next" id="checker-next" hidden>
+  <h2>Get every fix in the app</h2>
   <p class="checker-own" id="checker-own"></p>
-  <p><strong>That was a quick check.</strong> Get the fixes in order, with the page and the change to make. The free download shows your site score and the top problem in full.</p>
+  <p>The free app gives you your score, every problem by name and the worst one fixed in full. Buy once and every other fix opens, written out in the order to do them.</p>
   <div class="buy-block compact">
+    <p class="price-line"><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 24.</span></span></p>
     <div class="hero-cta">
       <a rel="nofollow" class="btn dl-mac" href="/dl/?src=tools-website-checker-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="tools-website-checker-try-free">Download for Mac (Apple silicon)</a><noscript><style>.dl-win.article-download{display:inline-block}</style> &middot; </noscript><a rel="nofollow" class="btn dl-win article-download" href="/dl/?src=tools-website-checker-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="tools-website-checker-try-free-win">Download for Windows</a>
-      <a rel="nofollow" class="btn-ghost" href="/buy/?src=tools-website-checker" data-ev="Buy" data-ev-price="19.5"
+      <a rel="nofollow" class="btn buy-btn" href="/buy/?src=tools-website-checker" data-ev="Buy" data-ev-price="19.5"
          data-ev-button="tools-website-checker">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 24</span></span></a>
-      <a class="btn-ghost" href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="tools-website-checker">See a sample report</a>
-    </div>
-    <p class="price-line"><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 24.</span></span></p>
+    </div><div class="phone-download">
+<p>Check Engine runs on a Mac or a Windows PC. Send yourself the link and open it there.</p>
+<div class="hero-cta">
+<a class="btn" href="/download/" data-ev="Send Mac Link" data-ev-button="phone-card" data-phone-send>Send myself the link</a>
+<button class="btn-ghost" type="button" data-phone-copy aria-live="polite">Copy the link</button>
+</div>
+<noscript><p>https://checkengineseo.com/download/</p></noscript>
+</div>
     <p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p>
     <p class="hero-note">30-day refund, no conditions.</p>
-    <p class="intel-dl dl-mac">Intel Mac? <a rel="nofollow" href="/dl/?src=tools-website-checker-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-x86_64.dmg" aria-label="Get the app for Mac (Intel)" data-ev="Download" data-ev-button="tools-website-checker-try-free-intel">Get the app for Mac (Intel)</a></p>
+    <p class="intel-dl dl-mac">Intel Mac? <a rel="nofollow" href="/dl/?src=tools-website-checker-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-x86_64.dmg" aria-label="Get the app for Mac (Intel)" data-ev="Download" data-ev-button="tools-website-checker-try-free-intel">Get the app for Mac (Intel)</a></p><p class="hero-note"><a href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="tools-website-checker">See a sample report</a></p>
   </div>
 </div>
 
@@ -1229,7 +1282,7 @@ A short check can miss pages and issues that a full crawl finds.</p>
         (data.robots.sitemap_found ? 'We found a sitemap.' : 'We did not find a sitemap.') +
         (data.blocked_by_robots ? ' Some pages asked not to be checked, so we left them out.' : '');
       el('checker-own').textContent = 'This quick check read ' + count +
-        ' pages. Check Engine reads every page and runs 202 checks across 13 areas.';
+        ' pages. Check Engine goes through your site with 202 checks across 13 areas.';
       result.hidden = false;
       next.hidden = false;
       status.textContent = data.from_cache
@@ -1266,7 +1319,7 @@ A short check can miss pages and issues that a full crawl finds.</p>
   }
 })();
 </script>
-<p class="tool-step-up" data-tool-app><a href="/download/">Check the whole site in the free Check Engine SEO app</a>.</p><section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>What does this website checker check?</h3><p>It checks page basics such as meta descriptions across up to 25 linked pages on the same host. It reports the top issues found, with counts and example paths. It also says whether it found robots.txt and a sitemap.</p></div><div class="faq-item"><h3>What does the quick check leave out?</h3><p>It can miss pages beyond the limit, pages that need JavaScript to show their content, and pages that refuse access. It does not tell you your search rank or give a whole-site score.</p></div><div class="faq-item"><h3>How many pages will it read?</h3><p>Up to 25 pages on the same host. It may read fewer if time runs out, fewer pages can be reached, or robots.txt blocks them. The result says how many pages were read.</p></div><div class="faq-item"><h3>Is the check private?</h3><p>The address you type goes to our checker. Nothing is kept beyond a one-hour cached summary. Page bodies are not stored. You do not need an account.</p></div><div class="faq-item"><h3>Does it respect robots.txt?</h3><p>Yes. If the site asks our checker to stay out, it stops. If only some pages are blocked, it leaves those pages out and tells you. It identifies itself as CheckEngineBot.</p></div><div class="faq-item"><h3>Why stop at 25 pages?</h3><p>The limit keeps this free check short and limits requests to your server. It gives you a place to start while leaving the full crawl to the app.</p></div><div class="faq-item"><h3>How is this different from the Check Engine app?</h3><p>This is a quick check of up to 25 pages. Check Engine reads every page and runs 202 checks across 13 areas. It ranks the fixes and shows the page and the change to make.</p></div></div></section><div class="buy-block"><p class="price-line"><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 24.</span></span></p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><div class="hero-cta"><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=tools-website-checker" data-ev="Buy" data-ev-price="19.5" data-ev-button="tools-website-checker">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 24</span></span></a><a rel="nofollow" class="btn-ghost btn-lg dl-mac" href="/dl/?src=tools-website-checker-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="tools-website-checker-try-free">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn btn-lg dl-win" href="/dl/?src=tools-website-checker-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="tools-website-checker-win">Download for Windows</a><a class="btn-ghost btn-lg" href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="tools-website-checker">See a full sample report</a></div><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="/dl/?src=tools-website-checker-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg" aria-label="Get the app for Mac (Apple silicon)" data-ev="Download" data-ev-button="tools-website-checker-mac">Get the app for Mac (Apple silicon)</a>.</p><p class="phone-link">On your phone? <button type="button" data-send-mac-link>Send the Mac link to yourself</button></p><p class="hero-note price-anchor"><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 24.</span></span> Screaming Frog is $279 a year. Ahrefs plans with Site Audit run $129&ndash;$449 a month. <span class="qual">Their prices read 22 November 2026.</span></p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p></div>
+<p class="tool-step-up" data-tool-app><a href="/download/">Check the whole site in the free Check Engine SEO app</a>.</p><section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>What does this website checker check?</h3><p>It checks page basics such as meta descriptions across up to 25 linked pages on the same host. It reports the top issues found, with counts and example paths. It also says whether it found robots.txt and a sitemap.</p></div><div class="faq-item"><h3>What does the quick check leave out?</h3><p>It can miss pages beyond the limit, pages that need JavaScript to show their content, and pages that refuse access. It does not tell you your search rank or give a whole-site score.</p></div><div class="faq-item"><h3>How many pages will it read?</h3><p>Up to 25 pages on the same host. It may read fewer if time runs out, fewer pages can be reached, or robots.txt blocks them. The result says how many pages were read.</p></div><div class="faq-item"><h3>Is the check private?</h3><p>The address you type goes to our checker. Nothing is kept beyond a one-hour cached summary. Page bodies are not stored. You do not need an account.</p></div><div class="faq-item"><h3>Does it respect robots.txt?</h3><p>Yes. If the site asks our checker to stay out, it stops. If only some pages are blocked, it leaves those pages out and tells you. It identifies itself as CheckEngineBot.</p></div><div class="faq-item"><h3>Why stop at 25 pages?</h3><p>The limit keeps this free check short and limits requests to your server. It gives you a place to start while leaving the full crawl to the app.</p></div><div class="faq-item"><h3>How is this different from the Check Engine app?</h3><p>This is a quick check of up to 25 pages. Check Engine goes through your site with 202 checks across 13 areas. It ranks the fixes and shows the page and the change to make.</p></div></div></section><div class="buy-block"><p class="price-line"><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 24.</span></span></p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><div class="hero-cta"><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=tools-website-checker" data-ev="Buy" data-ev-price="19.5" data-ev-button="tools-website-checker">Buy Check Engine<span class="offer-slot"><span data-checkout-price="checkengine">50% off, $19.50 until December 24</span></span></a><a rel="nofollow" class="btn-ghost btn-lg dl-mac" href="/dl/?src=tools-website-checker-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="tools-website-checker-try-free">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn btn-lg dl-win" href="/dl/?src=tools-website-checker-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="tools-website-checker-win">Download for Windows</a><a class="btn-ghost btn-lg" href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="tools-website-checker">See a full sample report</a></div><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="/dl/?src=tools-website-checker-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg" aria-label="Get the app for Mac (Apple silicon)" data-ev="Download" data-ev-button="tools-website-checker-mac">Get the app for Mac (Apple silicon)</a>.</p><p class="phone-link">On your phone? <button type="button" data-send-mac-link>Send the Mac link to yourself</button></p><p class="hero-note price-anchor"><span class="offer-slot"><span data-offer-copy="sentence">50% off, $19.50 until December 24.</span></span> Screaming Frog is $279 a year. Ahrefs plans with Site Audit run $129&ndash;$449 a month. <span class="qual">Screaming Frog&rsquo;s price read 22 November 2026, Ahrefs&rsquo; 22 December 2026.</span></p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p></div>
 </div></article>
 </main>
 <footer><div class="wrap-wide">
@@ -1304,6 +1357,41 @@ A short check can miss pages and issues that a full crawl finds.</p>
 <span>© 2026 Check Engine SEO · Audits run on your computer, and the reports stay there.</span>
 <span><svg viewBox="0 0 1024 1024" width="15" height="15" aria-hidden="true"><path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 C310 838 158 706 158 522 L158 242 Z" fill="var(--text-dim)"/><g fill="none" stroke="var(--bg)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"><path d="M348 636 L676 396"/><path d="M540 388 L688 388 L688 536"/></g></svg></span>
 </div></div></footer>
+<script id="phone-download-script">
+(function () {
+  var page = new URL(window.location.href);
+  var url = new URL('/download/', page);
+  var ref = page.searchParams.get('ref');
+  if (ref !== null) url.searchParams.set('ref', ref);
+  var link = url.href;
+  var mail = 'mailto:?subject=' + encodeURIComponent('Check Engine: download link')
+    + '&body=' + encodeURIComponent('Open this on your Mac or Windows PC to download Check Engine:\n\n' + link);
+  document.querySelectorAll('[data-phone-send]').forEach(function (button) {
+    button.href = mail;
+  });
+  document.querySelectorAll('[data-phone-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      function done() { button.textContent = 'Link copied'; }
+      function fallback() {
+        var focus = document.activeElement;
+        var text = document.createElement('textarea');
+        text.value = link;
+        text.readOnly = true;
+        text.style.position = 'fixed';
+        text.style.opacity = '0';
+        document.body.appendChild(text);
+        text.select();
+        try { if (document.execCommand('copy')) done(); } catch (e) {}
+        text.remove();
+        if (focus && focus.focus) focus.focus();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(done, fallback);
+      } else fallback();
+    });
+  });
+})();
+</script>
 <script>
 (function(){var L=/^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/,K='dk_ls',H='https://kerr-affiliate-hub.kerrco.workers.dev/',s='';try{var q=new URLSearchParams(location.search),v=(q.get('ref')||q.get('via')||q.get('utm_source')||'').toLowerCase();if(v==='chatgpt.com')v='chatgpt';else if(v==='claude.ai')v='claude';if(L.test(v)){s=v;sessionStorage.setItem(K,v)}else{s=sessionStorage.getItem(K)||''}}catch(e){}function t(a,trusted){var h=a.getAttribute('href')||'';if(h.indexOf('/dl/?src=')===0){var tags=(L.test(s)&&!/[?&]ls=/.test(h)?'ls='+s+'&':'')+(trusted&&!/[?&]ct=/.test(h)?'ct=1&':'');if(tags)a.setAttribute('href',h.replace('&to=','&'+tags+'to='));return}if(!L.test(s)||h.indexOf(H)!==0)return;var p=h.slice(H.length);if(p.indexOf('dl/')===0&&!/[?&]ls=/.test(h)){a.setAttribute('href',/[?&]to=/.test(h)?h.replace(/([?&])to=/,'$1ls='+s+'&to='):h+(h.indexOf('?')<0?'?':'&')+'ls='+s)}else if(p.indexOf('buy/')===0&&!/[?&]metadata_landing_source=/.test(h)){a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'metadata_landing_source='+s)}}function all(){var a=document.querySelectorAll('a[href^="'+H+'"],a[href^="/dl/?src="]');for(var i=0;i<a.length;i++)t(a[i],false)}all();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);document.addEventListener('click',function(e){var p=e.composedPath?e.composedPath():[e.target];for(var i=0;i<p.length;i++){if(p[i]&&p[i].tagName==='A'){t(p[i],e.isTrusted);break}}},true)})();
 </script><script id="buy-attribution">
