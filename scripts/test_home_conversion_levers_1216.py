@@ -32,7 +32,7 @@ class HomeLevers(unittest.TestCase):
     def test_the_greeting_is_gone_and_the_sale_price_is_on_the_first_screen(self):
         self.assertNotIn("Product Hunt", text(self.hero))
         self.assertNotIn("product-hunt", self.page)
-        card = re.search(r'<div class="buy-block price-card">(.*?)</div>\s*<div class="hero-cta">', self.hero, re.S)
+        card = re.search(r'<div class="buy-block price-card">(.*?)<p class="buy-after">', self.hero, re.S)
         self.assertIsNotNone(card)
         self.assertIn(OFFER["text"], text(card[1]))
 
@@ -43,9 +43,9 @@ class HomeLevers(unittest.TestCase):
         self.assertIn("After you pay, your key arrives by email in about a minute.", words)
         self.assertIn("30 days, no conditions, no questions asked", words)
         self.assertIn('href="/legal/refunds/"', line[1])
-        # Directly after the Buy button's block, before the downloads.
+        # Directly after the Buy button's block; the free download comes first (21 December 2026).
         self.assertLess(self.hero.index('class="checkout-cta"'), self.hero.index('class="buy-after"'))
-        self.assertLess(self.hero.index('class="buy-after"'), self.hero.index('class="hero-cta"'))
+        self.assertLess(self.hero.index('class="hero-cta"'), self.hero.index('class="checkout-cta"'))
 
     def test_owner_line_is_plain_and_never_crossed_out(self):
         line = re.search(r'<p class="hero-note owner-note">(.*?)</p>', self.hero, re.S)

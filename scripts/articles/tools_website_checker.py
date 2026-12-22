@@ -203,6 +203,14 @@ CHECKER_JS = r"""
       result.setAttribute('aria-busy', 'false');
     }
   });
+
+  // Sent here by the form on the home page, with the address after the hash: run the check that was asked for.
+  const asked = window.location && /^#site=(.+)$/.exec(window.location.hash || '');
+  if (asked) {
+    try { input.value = decodeURIComponent(asked[1]).slice(0, 300); } catch (error) { return; }
+    if (window.history && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname);
+    form.requestSubmit ? form.requestSubmit() : button.click();
+  }
 })();
 """
 

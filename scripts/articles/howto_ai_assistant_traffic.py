@@ -131,7 +131,9 @@ a visitor or a ranking.</p>
 <h2>Choose the next check</h2>
 <p>Try the <a href="/tools/seo-checker/">free SEO checker</a> on the page you expect
 visitors to reach. Use the full app below if you need to check across your site.
-Return to the source rows to see whether people actually arrived.</p>
+Return to the source rows to see whether people actually arrived.
+For clicks from Google's own AI answers, see
+<a href="/learn/google-ai-answer-clicks/">how to work out your share in Search Console</a>.</p>
 """
     return render(
         cat="how-to", slug=SLUG,
@@ -140,7 +142,7 @@ Return to the source rows to see whether people actually arrived.</p>
         h1="How to see ChatGPT and Perplexity visitors in Google Analytics",
         crumb='<a href="/">Check Engine</a> / <a href="/how-to/">Fix it</a> / AI assistant traffic',
         body=body + crawler_links(f"/how-to/{SLUG}/", "Which assistant names can I look up?"),
-        published=PUBLISHED, modified="2026-12-03",
+        published=PUBLISHED, modified="2026-12-21",
         faq=[
             ("Does Google Analytics count Google's AI Overviews as AI Assistant traffic?", faq_source(
                 "No. Google's default channel guide excludes AI Overviews and AI Mode from the AI Assistant channel.",

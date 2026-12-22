@@ -31,7 +31,7 @@ from comparisons import AGENCY_SEO_MONTHLY, CHECKED_HUMAN, HOME_CLAIM_CHECKED_HU
 from hero_check import hero_check_block  # noqa: E402
 from render import SITE_BRAND, TAGLINE, proof_row, recorded_with
 from render import (_human_date, SAMPLE_REPORT, speed_words, windows_waitlist, WINDOWS, WIN_SETUP_SIZE, WIN_PUBLISHER, RELEASE, installer_link, FREE_LINE, INTEL, INTEL_DMG, MAC_HW, MACS, NO_BUILDS, PHONE_LINK, PHONE_LINK_JS, BNPL_NOTE_HTML, AGENCIES as AG, BETA_NOTE, BNPL_NOTE, CHECKOUT, DMG, DMG_SIZE, MACOS,
-                    buy_block, download_buttons, free_download_row, PHONE_DOWNLOAD_BLOCK, founding_price_sentence, SUPPORT_EMAIL, REPO,
+                    buy_block, download_buttons, PHONE_DOWNLOAD_BLOCK, founding_price_sentence, SUPPORT_EMAIL, REPO,
                     FOUNDING_NOW, FOUNDING_OPEN, FOUNDING_END_DAY, agency_amount, agency_multiple, agency_note_html,
                     FOUNDING_WAS, N_AI_CHECKS, N_CHECKS,
                     N_LANES, PRICE_COMPACT, PRICE_STR,
@@ -354,6 +354,47 @@ def buy_after() -> str:
             f'<a href="/legal/refunds/">refund policy</a>.</p>')
 
 
+#: The free 25-page website check, on the first screen: under the free result on a computer, and straight under the
+#: headline on a phone, which cannot install the app. The form hands the address to /tools/website-checker/, which runs it.
+#: After the hash, so the address typed is never sent to our own server or its logs.
+HOME_CHECK_STYLE = """<style>
+.home-check{margin:1.1rem 0 0;padding:1rem 1.1rem;border:1px solid var(--border-strong);border-radius:var(--radius-lg);
+  background:var(--surface)}
+.home-check label{display:block;font-weight:600;margin:0 0 .55rem;color:var(--text);font-size:var(--t-md)}
+.home-check p{margin:.6rem 0 0;font-size:var(--t-base);color:var(--text-mid);line-height:1.5}
+.home-check .btn{min-height:44px}
+#home-check-phone{display:none}
+@media(max-width:700px){
+  #home-check{display:none}
+  #home-check-phone{display:block;margin:0 0 1rem;padding:.8rem .9rem}
+}
+</style>"""
+
+HOME_CHECK_SCRIPT = """<script>
+document.querySelectorAll('.home-check').forEach(function (form) {
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var box = form.querySelector('input');
+    var site = box.value.trim();
+    if (!site) { box.focus(); return; }
+    if (window.plausible) window.plausible('Checker', { props: { tool: form.id } });
+    location.href = form.action + '#site=' + encodeURIComponent(site);
+  });
+});
+</script>"""
+
+
+def home_check(place: str) -> str:
+    return f"""<form class="home-check" id="{place}" action="/tools/website-checker/" autocomplete="off" novalidate>
+    <label for="{place}-url">Check your site free, right here</label>
+    <div class="checker-row">
+      <input id="{place}-url" type="text" inputmode="url" placeholder="yoursite.com" spellcheck="false" autocapitalize="none">
+      <button class="btn" type="submit">Check it free</button>
+    </div>
+    <p>Up to 25 pages in about 30 seconds. No account.</p>
+  </form>"""
+
+
 def hero_jobs() -> str:
     """L16: one tap to the part of the page for the visitor's job. Both anchors are sections on this page."""
     return ('<p class="hero-jobs" aria-label="What are you auditing?">'
@@ -362,15 +403,15 @@ def hero_jobs() -> str:
 
 
 def hero_card(src: str, *, try_app: str) -> str:
-    downloads = download_buttons(try_app, src + "-win", size=" btn-lg")
+    # Both filled: the free download is the first thing to press.
+    downloads = download_buttons(try_app, src + "-win", size=" btn-lg").replace("btn-ghost btn-lg", "btn btn-lg")
     out = ['<div class="buy-block price-card">',
            '<h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2>',
-           checkout_cta(src),
-           buy_after(),
-           PHONE_DOWNLOAD_BLOCK,
+           # The free download first, Buy second (21 December 2026). Phones hide the download row in CSS.
            f'<div class="hero-cta">{downloads}</div>']
     if WINDOWS:
         out.append(f'<p class="mac-alt hero-note">On a Mac? {installer_link(src + "-mac", "Get the app")}.</p>')
+    out += [checkout_cta(src), buy_after(), PHONE_DOWNLOAD_BLOCK]
     pills = ['<span class="pill">Notarized by Apple</span>']
     if WINDOWS:
         pills.append(f'<span class="pill">Signed by {escape(WIN_PUBLISHER)}</span>')
@@ -497,10 +538,12 @@ def body() -> str:
   .hero-pills{{gap:.35rem}}
 }}
 </style>
+{HOME_CHECK_STYLE}
 <section class="hero-sec"><div class="wrap-wide hero-grid">
 <div class="hero-main">
   <span class="eyebrow">SEO audit app for Mac and Windows: {N_CHECKS} checks, free to try, pay once</span>
   <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
+  {home_check("home-check-phone")}
   <!-- The approved line under the headline (CEO order, Conversion Desk, sales red). The check count is the catalogue's:
        the check list and the engine's registered checks agree, so the line follows the site. -->
   <p class="hero-sub hero-sub-line">Full site audit on your Mac or PC. {N_CHECKS} checks, paid once, no subscription.</p>
@@ -513,8 +556,9 @@ def body() -> str:
        alt="Check Engine's free result for {FREE['target']}: a score of {FREE['score']} out of 100, grade {FREE['grade']}, {FREE['problems']} problems found, the most important one shown in full with its fix, and {FREE['more']} more whose fixes come with Buy."
        decoding="async" fetchpriority="high">
   <figcaption>The free audit of our own company site, in the app. <strong>{FREE['score']}/100, {FREE['problems']} problems, every one named, the worst in full.</strong></figcaption>
-  <div class="hero-dl">{free_download_row("home-top")}</div>
+  {home_check("home-check")}
 </figure>
+{HOME_CHECK_SCRIPT}
 <div class="hero-notes">
   {hero_facts()}
   <p class="hero-maker">I'm Matthew Kerr, and I build Check Engine in Grand Rapids. Our screen recording shows it auditing this site in {speed_words(HERO['seconds'])}.</p>

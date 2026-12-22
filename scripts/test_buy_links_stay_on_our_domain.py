@@ -134,6 +134,7 @@ learn-audit-tool-accuracy learn-brand-consistency learn-canonical-tags learn-cla
 learn-click-depth-and-orphan-pages learn-conversion-audit learn-crawler-directives learn-dead-contact-address
 learn-does-cloudflare-block-gptbot learn-does-noindex-stop-ai-crawlers
 learn-domain-authority-without-a-subscription learn-email-capture-audit learn-free-seo-audit-api
+learn-google-ai-answer-clicks
 learn-googlebot-2mb-limit learn-index-coverage learn-internal-link-equity learn-internal-utm-links
 learn-javascript-rendering learn-log-file-analysis learn-marketing-tag-audit learn-page-weight
 learn-priority-model learn-sameas-entity-signals learn-seo-audit learn-seo-audit-report learn-site-monitoring

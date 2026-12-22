@@ -165,6 +165,7 @@ import check_merges  # noqa: E402
 import check_pages  # noqa: E402
 import learn_seo_audit_report  # noqa: E402
 import best_free_seo_audit_plugins  # noqa: E402
+import learn_ai_answer_clicks  # noqa: E402
 import learn_free_seo_audit_api  # noqa: E402
 
 
@@ -319,6 +320,8 @@ money.</p>
              "The score, ranked fixes and limits from a capped crawl of our own site."),
             ("/best/white-label-seo-audit-tools/", "White-label SEO audit tools compared",
              "Which tools put your own name on the report, on which plan, and what a year costs."),
+            ("/learn/google-ai-answer-clicks/", "How many Google clicks come from AI answers?",
+             "The share on two sites we measured, and how to work out your own in Search Console."),
             ("/learn/free-seo-audit-api/", "Free SEO audit API options",
              "Google's key rules, a saved quota error and the local command options."),
             ("/best/free-seo-audit-plugins-wordpress/", "WordPress audit plugin claims",
@@ -2201,6 +2204,7 @@ def main() -> int:
     pages += check_pages.build_all(related=related_guides)
     pages += learn_seo_audit_report.build_all()
     pages += best_free_seo_audit_plugins.build_all()
+    pages += learn_ai_answer_clicks.build_all()
     pages += learn_free_seo_audit_api.build_all()
     pages += build_hubs()
     link_real_questions(pages)

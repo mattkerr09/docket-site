@@ -1,0 +1,10 @@
+{
+ "read_utc": "2026-12-22T02:31Z",
+ "window_start": "2026-11-22",
+ "window_end": "2026-12-19",
+ "source": "Google Search Console API, searchAnalytics.query, type web; scope generativeAi divided by the default scope",
+ "ai_share_of_google_clicks_percent": {
+  "Outlier": 22,
+  "Crisp Video": 19
+ }
+}

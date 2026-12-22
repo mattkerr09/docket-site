@@ -143,7 +143,7 @@ CHECKED_HUMAN: dict[str, str] = {
     # Growth, Pro and Ultra plus Unlimited, at different prices and allowances from the two tiers read on 16 September.
     # Every claim below was rewritten from that read.
     "jetoctopus": "21 November 2026",
-    "crawlraven": "21 November 2026",
+    "crawlraven": "21 December 2026",
     # Re-read 2026-10-19: the home page's own text (the free and Pro tiers, the 50 and 10,000 page caps, the $99 a
     # year price for the CLI and for the desktop app, the 16-category and 24-check wording, the JavaScript engine and
     # robots.txt paragraphs). The paid cap is stated against the CLI tier only, which is all the page states.
@@ -192,7 +192,7 @@ CHECKED_ISO: dict[str, str] = {
     "sitechecker": "2026-12-16",
     "profound": "2026-11-20",
     "jetoctopus": "2026-11-21",
-    "crawlraven": "2026-11-21",
+    "crawlraven": "2026-12-21",
     "crawler-sh": "2026-11-21",
     "screaming-frog": "2026-11-24",
     "sitebulb": "2026-11-21",
@@ -356,23 +356,20 @@ VERIFIED: dict[str, list[tuple[str, str]]] = {
          "with 10 a month for each extra site, Agency Lite 99 for ten sites, Agency from 199 for twenty sites, "
          "and Enterprise by quote; a 7-day free trial on one site asks for no credit card",
          "https://crawlraven.com/pricing"),
-        ("its cost comparison lists a Pro lifetime plan for 3 websites at 390 US dollars one-time, and "
-         "its FAQ says lifetime is a single payment for a fixed number of sites",
-         "https://crawlraven.com/pricing"),
-        ("a Black Friday banner offers 50 percent off the lifetime plans with a code until Cyber Monday, 30 "
-         "November 2026, showing the 390 dollar Pro lifetime plan as the list price beside 195 with the code",
+        ("its lifetime plans are paid once with no renewals: Starter 190 US dollars for one website, Pro 390 for "
+         "three, Agency Lite 990 for ten and Agency 1,990 for twenty, and the sites on them can't be switched or replaced",
          "https://crawlraven.com/pricing"),
         ("a technical SEO audit is listed among the Starter features, which Pro, Agency Lite and Agency include, "
          "and its FAQ says it is included on eligible paid or trial websites within a monthly page allowance, "
          "with a CSV findings export; the pricing page gives no check count",
          "https://crawlraven.com/pricing"),
-        ("MCP access to up to 30 tools across approved scopes is listed, and its FAQ says MCP can read "
+        ("MCP access to up to 32 tools across approved scopes is listed, and its FAQ says MCP can read "
          "stored audits but cannot start them",
          "https://crawlraven.com/pricing"),
         ("the other features it lists are Search Console insights, linked GA4 reporting, keyword and "
          "page performance, keyword maps and cannibalization flags, content gaps and decay tracking, "
          "prioritised action items and, on Pro, import of Ahrefs and Semrush keyword lists and scoped "
-         "writes with optional annotation proposals, with CSV exports for your own reports on Agency",
+         "writes with optional annotation proposals, with agency-branded client reports and CSV exports on Agency",
          "https://crawlraven.com/pricing"),
         ("its FAQ says CrawlRaven offers a free audit tool for up to 100 pages with no account required",
          "https://crawlraven.com/pricing"),
@@ -2586,18 +2583,17 @@ publishes about its own product.</p>
     )
 
 
-#: CrawlRaven's plans as its pricing page lists them, read 2026-11-21 and recorded in
+#: CrawlRaven's plans as its pricing page lists them, read 2026-12-21 and recorded in
 #: VERIFIED["crawlraven"] and data/competitors.csv. Kept as named values so the prose
 #: interpolates them rather than typing them.
 _CR_STARTER, _CR_PRO, _CR_AGENCY = 29, 39, 199
 _CR_PRO_SITES, _CR_AGENCY_SITES, _CR_EXTRA_SITE = 3, 20, 10
+#: Paid once, for a fixed number of sites that cannot be switched. The Black Friday price ended on 30 November.
 _CR_LIFETIME = 390
+_CR_LIFETIME_STARTER, _CR_LIFETIME_LITE, _CR_LIFETIME_AGENCY = 190, 990, 1990
 _CR_AGENCY_LITE, _CR_AGENCY_LITE_SITES = 99, 10
-#: Its Black Friday banner: 50 percent off the lifetime plans with a code until Cyber Monday. The Pro lifetime plan is shown at its
-#: list price beside the code price, so the page says "lists at" and never calls 390 the price paid in the window.
-_CR_LIFETIME_PROMO, _CR_PROMO_END = 195, "30 November 2026"
 _CR_TRIAL_DAYS, _CR_FREE_PAGES = 7, 100
-_CR_MCP_TOOLS = 30
+_CR_MCP_TOOLS = 32
 
 
 def crawlraven() -> Path:
@@ -2621,8 +2617,8 @@ def crawlraven() -> Path:
     first = r["top"][0]
     body = f"""
 <p class="lede">CrawlRaven is the closest tool to Docket's pitch among the cheaper ones: it joins Search
-Console and GA4 to a technical audit and hands back prioritised action items. It is sold by the month, with a
-fixed-site lifetime plan beside it, and its audit runs within a monthly page allowance. Docket is an app for Mac and
+Console and GA4 to a technical audit and hands back prioritised action items. You pay by the month, or once for a
+fixed number of sites, and its audit runs within a monthly page allowance. Docket is an app for Mac and
 64-bit Windows, bought once, with no allowance. The overlap is real, so it is said first.</p>
 
 <h2>What CrawlRaven does that Docket does not</h2>
@@ -2664,8 +2660,8 @@ finding Docket ranked first among those that name nobody else was &ldquo;{html.e
 
 <h2>On the price</h2>
 
-<p class="table-note">Read from CrawlRaven's pricing page on {CHECKED_HUMAN["crawlraven"]}. Its cost comparison
-lists the lifetime plan; the monthly plans are the ones it leads with.</p>
+<p class="table-note">Read from CrawlRaven's pricing page on {CHECKED_HUMAN["crawlraven"]}. The sites on a
+lifetime plan can't be switched or replaced later.</p>
 <div class="wrap-tbl"><table class="cmp">
 <thead><tr><th>Plan</th><th>Price</th><th>Sites included</th></tr></thead>
 <tbody>
@@ -2673,20 +2669,23 @@ lists the lifetime plan; the monthly plans are the ones it leads with.</p>
 <tr><td>CrawlRaven Pro</td><td>${_CR_PRO} a month, plus ${_CR_EXTRA_SITE} a month for each extra site</td><td>{_CR_PRO_SITES}</td></tr>
 <tr><td>CrawlRaven Agency Lite</td><td>${_CR_AGENCY_LITE} a month, plus ${_CR_EXTRA_SITE} a month for each extra site</td><td>{_CR_AGENCY_LITE_SITES}</td></tr>
 <tr><td>CrawlRaven Agency</td><td>From ${_CR_AGENCY} a month</td><td>{_CR_AGENCY_SITES}</td></tr>
-<tr><td>CrawlRaven Pro lifetime, list price</td><td>${_CR_LIFETIME} as a single payment; the page shows ${_CR_LIFETIME_PROMO} with a Black Friday code until {_CR_PROMO_END}</td><td>{_CR_PRO_SITES}, fixed</td></tr>
+<tr><td>CrawlRaven Starter lifetime</td><td>${_CR_LIFETIME_STARTER} once</td><td>1, fixed</td></tr>
+<tr><td>CrawlRaven Pro lifetime</td><td>${_CR_LIFETIME} once</td><td>{_CR_PRO_SITES}, fixed</td></tr>
+<tr><td>CrawlRaven Agency Lite lifetime</td><td>${_CR_LIFETIME_LITE} once</td><td>{_CR_AGENCY_LITE_SITES}, fixed</td></tr>
+<tr><td>CrawlRaven Agency lifetime</td><td>${_CR_LIFETIME_AGENCY:,} once</td><td>{_CR_AGENCY_SITES}, fixed</td></tr>
 <tr><td class="yes">Docket</td><td class="yes">{PRICE_COMPACT}</td><td class="yes">Any site</td></tr>
 </tbody></table></div>
 
 <p>CrawlRaven's Starter plan is ${_CR_STARTER} a month and Docket is {PRICE_COMPACT}. {_starter_comparison(_CR_STARTER)} Twelve months of Starter come to
-${_CR_STARTER * 12} for one site, against {PRICE_COMPACT} for any site; the lifetime plan lists at
-${_CR_LIFETIME} for {_CR_PRO_SITES}. They are not the same purchase: one is a content-insights platform with a
+${_CR_STARTER * 12} for one site, against {PRICE_COMPACT} for any site; its one-time
+Starter plan is ${_CR_LIFETIME_STARTER} for one site. They are not the same purchase: one is a content-insights platform with a
 metered audit, the other is the audit, running locally on your own computer with no account and no site limit.</p>
 
 <h2>Which to buy</h2>
 
 <ul>
 <li><strong>Buy CrawlRaven</strong> if your question is which content to write and update, you
-want Search Console and GA4 in one view, and you are happy to pay by the month for it.</li>
+want Search Console and GA4 in one view, and you audit the same few sites every month.</li>
 <li><strong>Buy Docket</strong> if your question is what is technically wrong with the site and
 in what order to fix it, with a price that stops and no allowance to watch.</li>
 </ul>
@@ -2700,7 +2699,7 @@ for {price('scrutiny')}, and stronger than either of us at link checking.</p>
 
     return render(
         cat="vs", slug="crawlraven-alternative",
-        modified="2026-11-24",  # Mac and 64-bit Windows, not Mac only (CEO QC),
+        modified="2026-12-21",  # Mac and 64-bit Windows, not Mac only (CEO QC),
         title="CrawlRaven vs Docket: price, technical audit, MCP",
         desc=(f"{price_sentence()} CrawlRaven pairs a technical audit with Search Console and GA4. "
               "Docket audits your site on Mac and Windows."),
@@ -2709,14 +2708,14 @@ for {price('scrutiny')}, and stronger than either of us at link checking.</p>
         body=body,
         faq=[
             ("Is Docket a CrawlRaven alternative?",
-             "For the audit, yes. CrawlRaven joins Search Console and GA4 to a technical audit sold by the "
-             "month; Docket is the technical audit, bought once, with conversion, brand and AI-visibility "
+             "For the audit, yes. CrawlRaven joins Search Console and GA4 to a technical audit, for a set number "
+             "of sites; Docket is the technical audit, bought once, with conversion, brand and AI-visibility "
              "checks alongside it. It is not an alternative if you need Search Console and GA4 data or "
              "keyword work, which Docket does not do."),
             ("Which is cheaper, Docket or CrawlRaven?",
              f"Docket is {PRICE_COMPACT} for any site and CrawlRaven's Starter plan is ${_CR_STARTER} a month for one site. "
              f"{_starter_comparison(_CR_STARTER)} Twelve months of Starter come to ${_CR_STARTER * 12}, and its "
-             f"lifetime plan for {_CR_PRO_SITES} sites lists at ${_CR_LIFETIME} (${_CR_LIFETIME_PROMO} with its Black Friday code until {_CR_PROMO_END}), as read on {CHECKED_HUMAN['crawlraven']}."),
+             f"one-time Starter plan is ${_CR_LIFETIME_STARTER} for one fixed site, as read on {CHECKED_HUMAN['crawlraven']}."),
             ("Does CrawlRaven have a technical SEO audit?",
              f"Yes. On {CHECKED_HUMAN['crawlraven']} its pricing page listed it among the Starter features, and "
              "its FAQ said it is included on eligible paid or trial websites within a monthly page allowance. "
