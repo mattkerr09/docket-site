@@ -19,7 +19,7 @@ def test_agency_enquiry_next_to_limit():
         assert article.count('href="/contact/"') == 1
         # A plain anchor keeps the visible name, native tab order and normal wrapping.
         after_limit = article.split("audits one site at a time", 1)[1].split("</p>", 1)[1]
-        before_buttons = after_limit.split('<div class="buy-block compact">', 1)[0]
+        before_buttons = after_limit.split('<div class="buy-block compact"', 1)[0]
         assert before_buttons.strip() == f'<p><a href="/contact/">{NAME}</a></p>'
         assert "<form" not in article and "data-interest" not in article
 

@@ -306,7 +306,7 @@ def bundle_link(src: str, button: str, *, lead: str = f"All three apps, {NAME}, 
     price = (f"for {_usd(b['founding_price'])} once through {FOUNDING_END_DAY_US}. Then {_usd(b['standard_price'])}"
              if opened else OFFER["labels"]["bundle"])
     if sale_price and not opened:
-        price = ('<span class="offer-slot bundle-slot"><span data-checkout-price="bundle" '
+        price = ('<span class="offer-slot bundle-slot" data-kc-cta><span data-checkout-price="bundle" '
                  f'data-list-cents="{round(b["standard_price"] * 100)}">{price}</span></span>')
     return (f'<a href="{b["url"]}?src={src}" rel="nofollow" data-ev="Buy" data-ev-button="{button}">'
             f'{lead} {price}</a>')
@@ -377,7 +377,7 @@ def free_download_row(src: str) -> str:
     # download_buttons uses, so a Windows visitor sees the Windows button first and an unknown system sees both.
     mac = installer_link(mac_src, css="btn btn-lg" + (" dl-mac" if WINDOWS else ""))
     win = installer_link(win_src, to=WIN_SETUP, css="btn btn-lg dl-win") if WINDOWS else ""
-    return f'<div class="free-dl"><div class="hero-cta">{mac}{win}</div>{free_dl_line()}</div>'
+    return f'<div class="free-dl" data-kc-cta><div class="hero-cta">{mac}{win}</div>{free_dl_line()}</div>'
 
 
 PRO_VALUE = "Pro shows how to fix every problem, gives you code to paste, and lets you export a PDF report."
@@ -408,7 +408,7 @@ def checkout_cta(src: str, *, label: str = "Buy Docket", big: bool = True, detai
         # Full-price labels already end in a period. Show the extra period only during sales.
         price = (f'<strong><span data-checkout-price="checkengine">{text}</span>'
                  f'<span data-offer-once{hidden}>.</span></strong>')
-    return (f'<div class="checkout-cta"><div class="checkout-price">{price}{time}</div>'
+    return (f'<div class="checkout-cta" data-kc-cta><div class="checkout-price">{price}{time}</div>'
             f'<a rel="nofollow" class="btn{size} buy-btn" href="{checkout_url(src)}" data-ev="Buy" '
             f'data-ev-price="{PRICE_TODAY}" data-ev-button="{src}">{label}</a></div>')
 
@@ -427,7 +427,8 @@ def buy_block(src: str, *, sample: bool = True, big: bool = True,
     size = " btn-lg" if big else ""
     requirements = (price_req_html() +
                     '<p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p>')
-    out = [f'<div class="buy-block{"" if big else " compact"}">']
+    # data-kc-cta: the round chat button hides itself while it would cover any part of this box.
+    out = [f'<div class="buy-block{"" if big else " compact"}" data-kc-cta>']
     if sale_first:
         out.append(checkout_cta(src, big=big))
     else:
@@ -1614,6 +1615,8 @@ article{padding:2.8rem 0 4.5rem}
    checker both see. The homepage accents are safe because they are an <em>
    INSIDE a heading that keeps its own color; a title has no such half, so the
    choice there is all-or-nothing, and all is wrong. */
+/* A long web address or crawler name breaks inside itself instead of making a phone page slide sideways. */
+article{overflow-wrap:break-word}article p a,article li a,article td a{overflow-wrap:anywhere}
 .byline{font-size:.86rem;color:var(--text-dim);margin:-.4rem 0 1.6rem;line-height:1.5}
 .byline .sep{opacity:.5;padding:0 .35em}
 h1{font-size:2.3rem;font-weight:600;line-height:1.14;letter-spacing:-.03em;margin-bottom:1rem;
@@ -3132,20 +3135,20 @@ def offer_fragment(main: str) -> str:
     """Mark prose and inline Buy prices. Preserve existing checkout rows and non-text content."""
     def mark(match):
         if match["link"]:
-            return match["link"] + f'<span class="offer-slot"><span data-checkout-price="checkengine">{OFFER["text"]}</span></span></a>'
+            return match["link"] + f'<span class="offer-slot" data-kc-cta><span data-checkout-price="checkengine">{OFFER["text"]}</span></span></a>'
         if match["copy"]:
             kind = "sentence" if match["copy"].endswith(".") else "compact"
-            return f'<span class="offer-slot"><span data-offer-copy="{kind}">{match["copy"]}</span></span>'
+            return f'<span class="offer-slot" data-kc-cta><span data-offer-copy="{kind}">{match["copy"]}</span></span>'
         return match[0]
 
     main = re.sub(
-        r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<div class="checkout-cta">.*?</a></div>'
+        r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<div class="checkout-cta"[^>]*>.*?</a></div>|<p class="hero-buy-line".*?</p>'
         r'|<span data-(?:checkout-price|offer-copy)=[^>]+>.*?</span>'
         r'|(?P<link><a\b[^>]* href="/buy/\?src=[^>]+>(?:(?!</a>|<span class="offer-slot").)*)</a>'
         r'|<[^>]+>|(?P<copy>' + re.escape(PRICE_COMPACT) + r'\.?)', mark, main, flags=re.S)
     # A comparison cell must specify the payment frequency even during a promotion.
     hidden = "" if OFFER["sale"] else " hidden"
-    return re.sub(r'(<td[^>]*>(?:<strong>)?<span class="offer-slot"><span data-offer-copy="compact">[^<]+</span></span>)(?=(?:</strong>)?</td>)',
+    return re.sub(r'(<td[^>]*>(?:<strong>)?<span class="offer-slot"[^>]*><span data-offer-copy="compact">[^<]+</span></span>)(?=(?:</strong>)?</td>)',
                   rf'\1<small data-offer-once{hidden}> Pay once.</small>', main)
 
 

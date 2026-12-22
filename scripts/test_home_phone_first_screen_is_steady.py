@@ -247,7 +247,7 @@ class HomePhoneTests(unittest.TestCase):
                              (HOME_PAGE.parent / "download/index.html", "download-steps")):
             with self.subTest(path=path):
                 html = path.read_text(encoding="utf-8")
-                row = re.search(r'<div class="checkout-cta">.*?</a></div>', html, re.S)
+                row = re.search(r'<div class="checkout-cta" data-kc-cta>.*?</a></div>', html, re.S)
                 self.assertIsNotNone(row)
                 self.assertIn(OFFER[1:-1], row[0])
                 self.assertIn(f'href="/buy/?src={button}"', row[0])

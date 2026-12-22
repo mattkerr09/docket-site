@@ -233,7 +233,7 @@ def page(raw, path, q, targets, stats):
             if key == "bundle":
                 assert f'data-list-cents="{q["standard"]}"' in row[0]
             else:
-                assert '<span class="offer-slot">' in row[0]
+                assert '<span class="offer-slot" data-kc-cta>' in row[0]
     if 'src="/checkout-offers.js' in raw:
         assert raw.count(q["src"]) == 1, path
         assert q["integrity"] in raw and raw.count(q["inline"]) == 1, path

@@ -280,8 +280,18 @@ def _payment_note() -> str:
 def download() -> Path:
     # Show Pro and its offer early. Keep the install steps in order for free users.
     body = f"""
+<style>
+/* On a phone the byline waits until after the price and Buy, and the price comes before the line about Pro. */
+@media (max-width:640px){{
+  article>.wrap{{display:flex;flex-direction:column}}
+  article>.wrap>*{{min-width:0;max-width:100%;order:1}}
+  article>.wrap>.crumb,article>.wrap>h1,article>.wrap>.free-dl,article>.wrap>#buy{{order:0}}
+  #buy{{display:flex;flex-direction:column}}
+  #buy>p{{order:1}}
+}}
+</style>
 {_R.free_download_row("download-top")}
-<div id="buy">
+<div id="buy" data-kc-cta>
 <p>{_R.PRO_VALUE}</p>
 {buy_block("download-steps", sample=True, big=True, sale_first=True)}
 </div>

@@ -194,8 +194,8 @@ class PhoneDownloadTests(unittest.TestCase):
         raw = ('<main id="main"><a href="/buy/?src=phone-test" data-ev="Buy">Buy</a>'
                '<p>Pro costs $39 once.</p></main>')
         expected = ('<main id="main"><a href="/buy/?src=phone-test" data-ev="Buy">Buy'
-                    '<span class="offer-slot"><span data-checkout-price="checkengine">$39 once.</span></span></a>'
-                    '<p>Pro costs <span class="offer-slot"><span data-offer-copy="sentence">$39 once.</span></span></p></main>')
+                    '<span class="offer-slot" data-kc-cta><span data-checkout-price="checkengine">$39 once.</span></span></a>'
+                    '<p>Pro costs <span class="offer-slot" data-kc-cta><span data-offer-copy="sentence">$39 once.</span></span></p></main>')
         with patch.multiple(render, PRICE_COMPACT="$39 once", OFFER={"text": "$39 once.", "sale": None}):
             self.assertEqual(render.offer_markup(raw), expected)
             self.assertEqual(render.offer_markup(expected), expected)

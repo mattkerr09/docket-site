@@ -159,7 +159,7 @@ def check_built(root):
             builder, "render", side_effect=lambda **kwargs: kwargs):
         closed_pricing = builder.pricing_page()["body"]
     cents = round(bundle["standard_price"] * 100)
-    assert f'<span class="offer-slot bundle-slot"><span data-checkout-price="bundle" data-list-cents="{cents}">{R.OFFER["labels"]["bundle"]}</span></span></a>.' in closed_pricing
+    assert f'<span class="offer-slot bundle-slot" data-kc-cta><span data-checkout-price="bundle" data-list-cents="{cents}">{R.OFFER["labels"]["bundle"]}</span></span></a>.' in closed_pricing
     assert "data-founding-until" not in closed_pricing
     assert "bought apart" not in closed_pricing and "$107" not in closed_pricing
     # The Microsoft Store listing keeps the name Docket SEO: wherever the site says the app is in the Store,

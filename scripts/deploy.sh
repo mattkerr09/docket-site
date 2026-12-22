@@ -304,6 +304,11 @@ fi
 echo "==> updater mirror cache gate"
 "$PY" scripts/verify_updates_mirror.py --offline || exit 1
 
+echo "==> phone Buy gate"
+# On an iPhone screen the price and Buy come first on /pricing/, the chat button never covers a price or a Buy link, and
+# no page tested slides sideways. One retry: it loads the live chat button.
+"$PY" scripts/test_phone_buy_and_chat.py || "$PY" scripts/test_phone_buy_and_chat.py || exit 1
+
 echo "==> push main"
 git push -q origin main
 

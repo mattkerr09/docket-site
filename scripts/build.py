@@ -1785,6 +1785,15 @@ and a license bought in the sale is never asked to pay the difference later.</p>
         """<p>You pay once, at the price shown on the day you buy. Nothing renews, nothing is taken when the price
 changes, and a license bought at an earlier price is never asked to pay a difference later.</p>""")
     body = f"""
+<style>
+/* On a phone the price and Buy come right after the headline, before the byline and the opening paragraphs. */
+@media (max-width:640px){{
+  article>.wrap{{display:flex;flex-direction:column}}
+  article>.wrap>*{{min-width:0;max-width:100%}}
+  article>.wrap>.crumb,article>.wrap>h1{{order:-2}}
+  article>.wrap>.buy-block{{order:-1}}
+}}
+</style>
 <p class="lede">Pay once for the full fix plan and PDF report. No subscription.</p>
 <p>Check Engine SEO is an SEO audit app for Mac and Windows, sold as a one-time purchase: no subscription, one license for
 {F.licence_covers()}, and a {REFUND_DAYS}-day refund.</p>

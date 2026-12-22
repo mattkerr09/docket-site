@@ -401,6 +401,13 @@ def hero_jobs() -> str:
             '<a class="btn-ghost" href="#client-reports" data-ev="Job" data-ev-button="hero-client-site">A client\'s site</a></p>')
 
 
+def hero_buy_line() -> str:
+    """Phones only: the way to buy and today's price in one line above the free check. The Buy card starts below the picture."""
+    return (f'<p class="hero-buy-line" data-kc-cta><a rel="nofollow" href="{checkout_url("home-phone-line")}" data-ev="Buy" '
+            f'data-ev-price="{PRICE_TODAY}" data-ev-button="home-phone-line">Buy Docket</a>, '
+            f'<span data-checkout-price="checkengine">{OFFER["text"]}</span></p>')
+
+
 def hero_card(src: str, *, try_app: str) -> str:
     # Both filled: the free download is the first thing to press.
     downloads = download_buttons(try_app, src + "-win", size=" btn-lg").replace("btn-ghost btn-lg", "btn btn-lg")
@@ -519,6 +526,8 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   .hero-sec .hero-main{{display:contents}}
   .hero-main>*{{order:6}}
   .hero-main>.hero-h1{{order:1}}
+  .hero-main>.hero-buy-line{{display:block;order:1;margin:-.3rem 0 .35rem;font-size:min(var(--t-sm),3.5vw);line-height:1.4;color:var(--text)}}
+  .hero-buy-line a{{display:inline-block;padding:.7rem 0;margin:-.35rem 0;font-weight:700}}
   .hero-main>#home-check-phone{{order:2;margin-bottom:.65rem}}
   /* The box and its button say what they do, so the label is kept for screen readers only. */
   #home-check-phone label{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
@@ -557,6 +566,7 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
 .hero-jobs{{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}}
 .hero-jobs a{{padding:.45rem .9rem}}
 .buy-after{{margin:.5rem 0 0;font-size:var(--t-base);color:var(--text-mid)}}
+.hero-buy-line{{display:none}}
 .next-step{{margin:1.2rem 0 0}}
 .next-step>a{{min-height:48px;max-width:100%;align-content:center;overflow-wrap:anywhere}}
 .hero-cta.next-step .buy-btn{{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}}
@@ -592,6 +602,7 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
 <div class="hero-main">
   <span class="eyebrow">SEO audit app for Mac and Windows: {N_CHECKS} checks, free to try, pay once</span>
   <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
+  {hero_buy_line()}
   {home_check("home-check-phone")}
   <!-- The approved line under the headline (CEO order, Conversion Desk, sales red). The check count is the catalogue's:
        the check list and the engine's registered checks agree, so the line follows the site. -->

@@ -112,7 +112,7 @@ def check_page(destination, route, src, lead, base_count):
 
     assert raw.count(f'href="{BUNDLE}{src}"') == 1, path
     cents = round(render._bundle()["standard_price"] * 100)
-    span = f'<span class="offer-slot bundle-slot"><span data-checkout-price="bundle" data-list-cents="{cents}">{render.OFFER["labels"]["bundle"]}</span></span>'
+    span = f'<span class="offer-slot bundle-slot" data-kc-cta><span data-checkout-price="bundle" data-list-cents="{cents}">{render.OFFER["labels"]["bundle"]}</span></span>'
     assert raw.count(span) == 1, path
     assert f'>{lead} {span}</a>' in raw, path
     assert raw.count(SALE_BAR_TAG) == 1, path
