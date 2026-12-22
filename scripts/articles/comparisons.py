@@ -117,7 +117,7 @@ CHECKED_HUMAN: dict[str, str] = {
     "ai-assistants-mcp": "24 November 2026",
     # Re-read 2026-10-19: the product page's own SoftwareApplication schema again (operatingSystem "MacOS", the
     # "There are no plans" answer for Windows, the 149 USD offer, the featureList). Unchanged.
-    "scrutiny": "21 November 2026",
+    "scrutiny": "22 December 2026",
     "se-ranking-vs-screaming-frog": "24 November 2026",
     # Supplied browser readings, 2026-11-09: Lite is the Site Audit entry plan,
     # both crawl limits are listed, and bulk ZIP/CSV export supersedes the older help wording.
@@ -185,7 +185,7 @@ CHECKED_ISO: dict[str, str] = {
     "audit-agency-prices-pricing": "2026-12-22",
     "audit-agency-prices-checker": "2026-11-22",
     "ai-assistants-mcp": "2026-11-24",
-    "scrutiny": "2026-11-21",
+    "scrutiny": "2026-12-22",
     "se-ranking-vs-screaming-frog": "2026-11-24",
     "ahrefs": "2026-11-20",
     "seoptimer": "2026-11-24",
