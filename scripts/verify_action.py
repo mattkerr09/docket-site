@@ -111,6 +111,7 @@ def main() -> int:
     try:
         out = subprocess.run(
             ["gh", "release", "list", "--repo", REPO, "--limit", "1",
+             "--exclude-pre-releases", "--exclude-drafts",  # files for our own update checks are pre-releases
              "--json", "tagName"],
             capture_output=True, text=True, timeout=25)
         latest = json.loads(out.stdout)[0]["tagName"] if out.returncode == 0 else None

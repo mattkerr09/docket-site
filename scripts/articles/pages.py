@@ -1517,10 +1517,11 @@ place per host, which is enough to see the collisions in a few minutes, and the 
 
 <ul>
 <li><strong>No search volumes, no backlinks, no rank tracking.</strong></li>
-<li><strong>It does not measure Core Web Vitals.</strong> LCP, INP and CLS are field metrics
-from real users on real connections, and one machine on a fast desk cannot produce them.
-Docket flags the patterns that cause them (render-blocking resources, layout-shift risk, page weight, slow server response), and you confirm the numbers in Search Console. With your own
-Google API key it will read Chrome UX Report data, which is Google measuring, not us.</li>
+<li><strong>It does not stand in for your real visitors' speed numbers.</strong> Docket asks Google's
+PageSpeed Insights for them. On a Mac, when Google gives no number or you keep the audit private, it loads
+your first page three times on your own computer and reports the paint time, labeled as measured
+there. It also flags what makes a page slow: render-blocking resources, layout-shift risk, page
+weight and slow server response. Confirm a fix in Search Console.</li>
 <li><strong>It does not see behind your login.</strong> The product is not audited. The
 marketing site, docs, blog and pricing page are.</li>
 <li><strong>It does not run prompts against models,</strong> so it cannot tell you whether
@@ -1583,13 +1584,11 @@ The <a href="/legal/privacy/">privacy page</a> lists them and how to turn them o
              "than across two. That comparison takes a few minutes by hand, and describing it "
              "as automatic would mean describing a feature that does not exist."),
             ("Does Docket measure Core Web Vitals?",
-             "No. LCP, INP and CLS are field metrics that come from real users on real "
-             "connections, and nothing running on one machine can produce them. Docket flags "
-             "the markup and server patterns that cause bad vitals - render-blocking "
-             "resources, layout-shift risk, page weight, slow server response - and you "
-             "confirm the actual numbers in Search Console. It will read Chrome UX Report "
-             "field data if you add your own Google API key, which is Google measuring rather "
-             "than Docket measuring."),
+             "It asks Google's PageSpeed Insights for them. On a Mac, when Google gives no number "
+             "or you keep the audit private, Docket loads your first page three times on your own "
+             "computer and reports the paint time, labeled as measured there. It also flags what "
+             "causes bad numbers: render-blocking resources, layout-shift risk, page weight and "
+             "slow server response. The numbers from your real visitors are in Search Console."),
             ("Is Docket really a one-time purchase?",
              "Yes. " + (founding_price_sentence() if FOUNDING_OPEN else f"{PRICE_COMPACT}.")
              + f" Every 1.x update is included. One license covers {F.licence_covers()}, and there is no "

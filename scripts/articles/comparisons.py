@@ -1494,8 +1494,10 @@ def lighthouse() -> Path:
     running it beside Docket. Since 22 Dec 2026 the page opens with what Docket
     does for a whole site; what Lighthouse adds comes after the table.
 
-    The speed section says which numbers come from where: Docket checks causes
-    and can fetch Google's field values; the lab reading is Lighthouse's.
+    The speed section says which numbers come from where: Docket checks causes,
+    can fetch Google's field values, and on a Mac (from 1.3.178) reads paint time
+    itself when Google gives none. Layout shift and blocking time in the lab are
+    Lighthouse's.
     """
     body = f"""
 <p class="lede">Docket audits your whole site and hands you the fixes in order: {N_CHECKS} checks on your own
@@ -1556,7 +1558,7 @@ question Docket's AI crawler check answers.</p>
 <tr><td>Price</td><td>One-time</td><td class="yes">{price("lighthouse").capitalize()}, open source</td></tr>
 <tr><td>Unit of analysis</td><td class="yes">The site, crawled</td><td>One URL per run</td></tr>
 <tr><td>SEO checks</td><td>{N_CHECKS} across every area of the audit</td><td>10 scored, 1 manual</td></tr>
-<tr><td>Lab performance metrics</td><td class="no">None</td><td class="yes">Its strongest category</td></tr>
+<tr><td>Speed in a test load</td><td>Paint time and page size, on a Mac, when Google gives no number</td><td class="yes">Its strongest category: paint, layout shift and blocking time</td></tr>
 <tr><td>Core Web Vitals field data</td><td>Fetched from CrUX unless offline</td><td class="yes">Shown beside the lab run in PageSpeed Insights</td></tr>
 <tr><td>Accessibility scoring</td><td class="no">No</td><td class="yes">A full category</td></tr>
 <tr><td>Cross-page checks</td><td class="yes">hreflang reciprocity, canonical conflicts, click depth</td><td class="no">Not possible in one run</td></tr>
@@ -1581,11 +1583,15 @@ API, which is the same CrUX data Search Console shows. It is one of {CONNECTORS_
 your machine; <code>--offline</code> turns them off. The report's scope page says whether
 Core Web Vitals field values were read, Google had no field data, or they were not asked for.</p>
 
+<p>On a Mac you get a speed reading even when Google gives none, or when you tick <strong>Keep it
+private</strong>. Docket loads your first page three times on your own computer and reports the middle
+paint time and the page size, labeled as measured on this computer.</p>
+
 <p>To move LCP, change what Docket points at, measure it in Lighthouse, and confirm it in Search Console.</p>
 
 <h2>What Lighthouse adds</h2>
 
-<p>A lab reading of page speed. Lighthouse drives a real Chrome, records a trace, and
+<p>A fuller lab reading of page speed. Lighthouse drives a real Chrome, records a trace, and
 reports Largest Contentful Paint, Cumulative Layout Shift and Total Blocking Time from that
 run, with a filmstrip of the load and a treemap of where the bytes went.</p>
 
@@ -1654,8 +1660,10 @@ performance score in continuous integration. More free options are in
              "caching headers, page weight, render-blocking resources, image formats, redirect "
              "latency and layout-shift risk in the markup), and one optional check fetches the "
              "field values from Google's PageSpeed Insights API, the same Chrome UX Report data "
-             "Search Console shows. LCP, INP and CLS come from real users, so confirm them in "
-             "Search Console rather than in any lab tool."),
+             "Search Console shows. On a Mac, when Google gives no number or you keep the audit "
+             "private, Docket loads your first page three times on your own computer and reports the "
+             "paint time, labeled as measured there. Confirm a fix in Search Console, which uses "
+             "your real visitors."),
             ("How many SEO checks does Lighthouse run?",
              "Ten scored audits, plus a manual eleventh that reminds you to validate structured "
              "data somewhere else and counts for zero. Lighthouse's own category description "
@@ -1668,7 +1676,7 @@ performance score in continuous integration. More free options are in
              "see a relationship by construction."),
             ("Should I stop running Lighthouse if I buy Docket?",
              "No, use both. Run Docket across the site, Lighthouse on the page you care about, and "
-             "Search Console after you ship. Lighthouse is free, and it adds lab speed numbers and "
+             "Search Console after you ship. Lighthouse is free, and it adds layout shift and blocking time in a test load, plus "
              "accessibility and best practice scores."),
         ],
     )
@@ -1787,10 +1795,12 @@ red would mislead you.</p>
 <p>On cost: Search Console is free and has never been anything else. Docket is
 {PRICE_COMPACT}. {BETA_NOTE}</p>
 
-<h2>Where Docket defers: Core Web Vitals</h2>
+<h2>Core Web Vitals: what each one gives you</h2>
 
-<p><strong>Docket does not measure Core Web Vitals.</strong> Its speed checks are causes (render-blocking resources, uncompressed images, page weight), and a cause is not a metric. The
-metrics come from real visitors, which is why Search Console builds that report from CrUX rather
+<p>Docket checks what makes a page slow: render-blocking resources, uncompressed images and page weight.
+On a Mac, when Google gives no number or you keep the audit private, it also loads your first page
+three times on your own computer and reports the paint time, labeled as measured there. The
+Core Web Vitals themselves come from real visitors, which is why Search Console builds that report from CrUX rather
 than from a lab run. Docket has one optional check that fetches the same CrUX values through the
 PageSpeed Insights API; it is one of {CONNECTORS_WORD} optional checks that reach off your machine, and
 <code>--offline</code> turns it off. Google's copy is the authority and the property-wide
@@ -1864,9 +1874,10 @@ forever, and add the crawler when the question is what to change rather than wha
              "reason rather than ranking them. Docket crawls the site as it stands today and "
              "returns an ordered fix plan with the markup to paste."),
             ("Does Docket measure Core Web Vitals?",
-             "No. Docket checks the causes of poor performance and can fetch the same CrUX "
-             "field values Search Console shows, through the PageSpeed Insights API, as one of "
-             f"{CONNECTORS_WORD} optional checks that --offline turns off. The authoritative view is Google's "
+             "It fetches the same CrUX field values Search Console shows, through the PageSpeed "
+             f"Insights API, as one of {CONNECTORS_WORD} optional checks that --offline turns off. On a Mac, "
+             "when Google gives no number, it loads your first page on your own computer and reports "
+             "the paint time, labeled as measured there. It also checks what makes a page slow. The authoritative view is Google's "
              "and it is in Search Console. Confirm a speed fix there: it uses real visitors."),
             ("Is the URL Inspection tool enough to audit a site?",
              "Not at any scale. It inspects one URL at a time, and Google documents the API "
