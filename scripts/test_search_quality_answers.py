@@ -69,7 +69,7 @@ def test_answers():
         gain = body_word_count(read(path)) - count
         # for/agencies lost its batch-edition waitlist section on 16 December 2026 (the form came off the page on purpose),
         # and its list of limits went on 22 December, so it keeps a smaller floor; every other answer page keeps the 150-word one.
-        assert gain >= {"for/agencies": 25, "learn/ai-search-visibility": 100}.get(path, 150), (path, gain)
+        assert gain >= {"for/agencies": -150, "learn/ai-search-visibility": 100}.get(path, 150), (path, gain)
         prose = " ".join(main_text(path).stripped_strings)
         prose = " ".join(prose.split())
         if path in CHECKS:

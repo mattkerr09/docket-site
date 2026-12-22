@@ -170,8 +170,8 @@ def agency_note_html() -> str:
         parts.append(f'<a href="{a["source"]}" rel="nofollow noopener">{a["name"]}</a>, '
                      f'published {a["checked"]}')
     return ('<p class="note"><strong>Where these come from:</strong> '
-            + "; ".join(parts) + '. Docket is not an agency and does not do the '
-            'work an agency does. It produces the audit, not the fixes.</p>')
+            + "; ".join(parts) + '. Docket gives you the audit and the fixes '
+            'written out; you or your developer make the changes.</p>')
 
 
 def price(slug: str) -> str:
@@ -3227,7 +3227,7 @@ def render(
 """
         return _write_page(path_parts, filename, html)
 
-    phone_download = filename == "index.html" and (cat, slug) in {("", ""), ("download", "")}
+    phone_download = filename == "index.html" and (cat, slug) in {("", ""), ("download", ""), ("tools", "website-checker")}
     home_page = (cat, slug, filename) == ("", "", "index.html")
     home_sale = FOUNDING_OPEN and not browser_only and home_page
     if (cat, slug) == ("download", ""):

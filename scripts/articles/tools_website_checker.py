@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from brand import SHORT
-from render import DATA, N_CHECKS, N_LANES, SAMPLE_REPORT, buy_block, render
+from render import DATA, N_CHECKS, N_LANES, PHONE_DOWNLOAD_BLOCK, SAMPLE_REPORT, buy_block, render
 from tools_free import _form, audit_next, field_audits, how_it_works
 
 
@@ -176,7 +176,7 @@ CHECKER_JS = r"""
         (data.robots.sitemap_found ? 'We found a sitemap.' : 'We did not find a sitemap.') +
         (data.blocked_by_robots ? ' Some pages asked not to be checked, so we left them out.' : '');
       el('checker-own').textContent = 'This quick check read ' + count +
-        ' pages. __APP__ reads every page and runs __CHECKS__ checks across __AREAS__ areas.';
+        ' pages. __APP__ goes through your site with __CHECKS__ checks across __AREAS__ areas.';
       result.hidden = false;
       next.hidden = false;
       status.textContent = data.from_cache
@@ -231,6 +231,19 @@ def website_checker() -> Path:
 #website-issues p{{margin:.4rem 0 0}}
 #website-issues code{{display:inline-block;margin-right:.6rem;overflow-wrap:anywhere}}
 #website-copy[hidden]{{display:none}}
+#checker-next{{border-color:var(--brand);padding:1.2rem 1.3rem}}
+#checker-next h2{{margin:0 0 .5rem;font-size:var(--t-xl)}}
+#checker-next .buy-block .hero-cta{{align-items:stretch;gap:.7rem}}
+#checker-next .buy-block .hero-cta>*{{margin:0}}
+#checker-next .price-line{{font-weight:600;color:var(--text)}}
+/* Every button on this block is one line: the price is said once, above them. */
+#checker-next .buy-btn .offer-slot{{display:none}}
+#checker-next .phone-download .hero-cta{{margin-top:.6rem}}
+/* A phone cannot install the app, so the link to it takes the download's place, under Buy. */
+@media(max-width:700px){{
+  #checker-next .buy-block>.hero-cta .dl-mac,#checker-next .buy-block>.hero-cta .dl-win,#checker-next .intel-dl{{display:none!important}}
+  #checker-next .buy-block .hero-cta>.btn,#checker-next .buy-block .hero-cta>.btn-ghost{{width:100%;text-align:center}}
+}}
 #website-copy-text{{display:block;width:100%;box-sizing:border-box;padding:.7rem .85rem;
   border-radius:var(--radius-md);border:1px solid var(--border-strong);background:var(--surface-2);
   color:var(--text);font:inherit;resize:vertical}}
@@ -263,8 +276,9 @@ look at first. Free, with no account.</p>
   </div>
 </section>
 {audit_next('tools-website-checker', what='a quick check', own=True,
-            summary='Get the fixes in order, with the page and the change to make. '
-                    'The free download shows your site score and the top problem in full.')}
+            heading='Get every fix in the app', phone=PHONE_DOWNLOAD_BLOCK,
+            summary='The free app gives you your score, every problem by name and the worst one fixed in full. '
+                    'Buy once and every other fix opens, written out in the order to do them.')}
 
 <figure class="shot">
   <a href="{SAMPLE_REPORT}" data-ev="Sample report" data-ev-button="tools-website-checker-sample">
@@ -334,7 +348,7 @@ A short check can miss pages and issues that a full crawl finds.</p>
              'The limit keeps this free check short and limits requests to your server. '
              'It gives you a place to start while leaving the full crawl to the app.'),
             (f'How is this different from the {SHORT} app?',
-             f'This is a quick check of up to 25 pages. {SHORT} reads every page and runs {N_CHECKS} checks '
+             f'This is a quick check of up to 25 pages. {SHORT} goes through your site with {N_CHECKS} checks '
              f'across {N_LANES} areas. It ranks the fixes and shows the page and the change to make.'),
         ],
         closer=buy_block('tools-website-checker', try_app='tools-website-checker-try-free'),

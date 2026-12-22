@@ -230,7 +230,7 @@ async function main() {
   assert.match(worker.text('website-issues'), /14 of the 25 pages read have no meta description/);
   assert.match(success.text('website-issues'), /\/services\//);
   assert.match(success.text('website-fine'), /All checked pages use HTTPS/);
-  assert.match(success.text('checker-own'), /This quick check read 25 pages\. Check Engine reads every page and runs """ + f"{render.N_CHECKS} checks across {render.N_LANES}" + r""" areas\./);
+  assert.match(success.text('checker-own'), /This quick check read 25 pages\. Check Engine goes through your site with """ + f"{render.N_CHECKS} checks across {render.N_LANES}" + r""" areas\./);
   assert.match(success.requests[0][0], /^https:\/\/site-check\.kerrco\.workers\.dev\/site-check\?url=https%3A%2F%2Fexample\.com%2F$/);
   assert.equal(success.requests[0][1].credentials, 'omit');
   assert.equal(success.events[0][0], 'Checker');

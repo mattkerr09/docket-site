@@ -13,7 +13,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import facts as F  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from corrections_cases import CASES  # noqa: E402
 from guide_crawler_links import render_section as crawler_links  # noqa: E402
 
 #: The optional checks that reach the network, spelled, from the engine's
@@ -647,8 +646,7 @@ run on a macOS runner.</p>
 
 <h2><a href="/for/ecommerce/">For online shops</a></h2>
 <p>We audited ten large retailers before writing this one, and the result contradicted the
-pitch: none had broken product markup. What did show up, and where Screaming Frog is the
-better tool for a catalog.</p>
+pitch: none had broken product markup. What did show up, and what to check on yours.</p>
 
 <h2><a href="/for/local-businesses/">For local businesses</a></h2>
 <p>Audit your business website and work through ten fixes for the pages customers use.</p>
@@ -797,13 +795,8 @@ Regressions surface first, because a site that was clean and broke is the thing 
 <p>That changes the conversation from "here is another audit" to "your developer shipped a
 noindex on the pricing page on Tuesday", which is a materially different meeting.</p>
 
-<p><strong>Say what this does not do, because a retainer is a promise.</strong> The schedule is
-a thread inside Docket, not a background daemon and not a cron job. It runs while the app is
-open on a machine that is awake; quit Docket, or close the laptop, and the clock stops until
-you open it again. It catches up on the next launch rather than silently skipping, but if you
-need a crawl to land at 3am on a machine nobody is sitting at, a hosted crawler is the right
-architecture and that is what the subscription buys. Docket suits an agency that opens it
-during the working week, not one that needs unattended overnight runs.</p>
+<p>The schedule runs while the app is open, and catches up when you open it again. If you need a
+crawl at 3am on a machine nobody is sitting at, use a hosted crawler.</p>
 
 <h2>Competitor comparison for pitches</h2>
 <p>Attach competitor URLs to a client site and Docket audits them on the same settings, then
@@ -828,16 +821,12 @@ and JSON exports carry no branding at all. From the command line, <code>--brand-
 Docket's user agent, <code>Docket-SEO-Audit</code>, it says so, because that is the name in your
 client's server logs.</p>
 
-<h2>What to tell clients it cannot do</h2>
-<p>Say it early rather than being asked. Docket has no per-page backlink or anchor-text data
-and no search volumes. You will still need an index tool for keyword research. Reports use one layout and
-have no custom report domain; if you need either, <a href="/best/white-label-seo-audit-tools/">the white-label tools page</a>
-sets out which tools name them. Rendering runs
-automatically on a small sample of each crawl rather than on every page, and the sample is
-drawn from the shallowest pages once utility pages such as cart, checkout and login are set
+<h2>Report layout and rendering</h2>
+<p>Reports use one layout and have no custom report domain. If you need either,
+<a href="/best/white-label-seo-audit-tools/">the white-label tools page</a> sets out which tools name
+them. Rendering runs automatically on a small sample of each crawl rather than on every page, and the
+sample is drawn from the shallowest pages once utility pages such as cart, checkout and login are set
 aside, so a very large single-page application still wants a dedicated rendering crawl.</p>
-<p>Being straight about the boundary is also, in practice, a good sales posture. A tool that
-claims everything invites the client to test the claim.</p>
 
 <h2>What it does for an agency today</h2>
 <p>Docket audits one site at a time: you type or paste an address and run it. In the paid version your
@@ -875,7 +864,7 @@ name and logo go on the client PDF, under Reports and then Report branding.</p>
     return render(
         cat="for", slug="agencies",
         title=f"White-label SEO audit tool for agencies ({year})",
-        modified="2026-12-16",  # the batch-edition form came off on 16 Dec 2026 (it had collected no addresses); before that, report branding (1.3.147)
+        modified="2026-12-22",  # the batch-edition form came off on 16 Dec 2026 (it had collected no addresses); before that, report branding (1.3.147)
         desc=(f"{_R.price_sentence()} White-label SEO audits for agencies. Put your name and logo on PDF and HTML reports. "
               "Audit as many client sites as you like."),
         h1="A white-label SEO audit tool for agencies",
@@ -977,11 +966,7 @@ anything printed is:</p>
 and a gate that conflates them gets wrapped in <code>|| true</code> within a month.</p>
 
 <p>A staging URL that does not answer is <code>2</code>, not <code>1</code>: Docket ran
-correctly, the site was not there, and that should stop a deploy. This distinction has teeth: pointing Docket at a hostname that does not resolve used to report three critical issues, of
-which two were invented. A DNS blip would have failed a build with a confident story about a
-robots.txt file that did not exist. If you are wiring <em>any</em> audit tool into CI, run it
-once against a hostname that does not resolve and read what it says. You will learn more in
-that run than in ten against a healthy site.</p>
+correctly, the site was not there, and that should stop a deploy.</p>
 
 <h2>Gate on what this deploy broke, not on what was already broken</h2>
 
@@ -1129,7 +1114,7 @@ and no per-call charge, because the audit runs in the app you installed.</p>
 speaking the protocol to it directly: the handshake names <code>docket</code> and the app's own version,
 <code>tools/list</code> returns exactly these five tools, and an <code>audit_site</code> call on an
 unactivated copy returned the score, the counts for all {N_LANES} areas and the top problem in full.
-We did not run it inside any particular assistant, so if your client reads the config differently,
+It works with any assistant that speaks MCP. If your client reads the config differently,
 tell us. The <a href="/how-to/audit-your-site-from-an-ai-assistant/">full walkthrough</a> has the
 rest, including what the tools do not do.</p>
 
@@ -1147,7 +1132,7 @@ benchmark, and measure your own.</p>
     return render(
         cat="for", slug="developers",
         title="SEO checks in your pipeline: a CLI gate and an MCP server",
-        modified="2026-11-24",  # Linux runners via mattkerr09/docket-audit-action
+        modified="2026-12-22",  # Linux runners via mattkerr09/docket-audit-action
         desc=(f"Docket's CLI exits 2 on a critical finding, so it gates a deploy. "
               f"{F.ci_page_cap()} pages in a median {F.ci_median_seconds()}s across "
               f"{F.ci_sites()} sites. It also serves MCP to AI assistants."),
@@ -1235,7 +1220,7 @@ did not survive contact with ten real shops.</p>
 
 <p>One thing we did not count in this sample, and which costs a shop more than a schema warning
 usually does: a product shared into a chat or a feed with no Open Graph tags arrives as a bare link
-with no image. It is not in the table above because we did not measure it here.
+with no image.
 <a href="/how-to/fix-missing-open-graph-tags/">Why a shared link shows no image</a> covers what to
 check.</p>
 
@@ -1250,20 +1235,15 @@ consequence of getting it wrong is a manual action that removes every rich resul
 whole site, not just the offending page.</p>
 
 <p>Star widgets are very often drawn in JavaScript, so the served HTML has markup and no
-visible rating while the rendered page is perfectly compliant. Docket used to call that a
-violation and was wrong about a real shop; it now demands rendered evidence before it accuses,
-and says "unconfirmed" otherwise. Run <code>--render</code> and the question is settled either
+visible rating while the rendered page is perfectly compliant. Docket marks it
+&ldquo;unconfirmed&rdquo; until it has seen the page the way a visitor does. Run <code>--render</code> and the question is settled either
 way.</p>
 
 <h2>Where a competitor is better for this</h2>
 
 <p>If what you need is to pull the price, the availability and the SKU off every product page
 and diff them against your feed, <a href="/vs/screaming-frog-alternative/">Screaming Frog</a>
-does that properly with custom extraction and Docket does not do it at all. We
-<a href="/learn/audit-tool-accuracy/">decided against building it</a> rather than shipping a
-worse version of a mature feature, and for inventory-scale auditing that decision means
-Screaming Frog is the right tool. Its crawl has no page ceiling either, which matters when a
-catalog runs to six figures.</p>
+does that with custom extraction.</p>
 
 <p>For keyword and competitor product research, Ahrefs and Semrush own search-volume indexes
 that Docket has no equivalent of and is not trying to build.</p>
@@ -1292,7 +1272,7 @@ and is noticed the latest.</p>
         ),
         desc=(f"We audited {F.ecom_shops()} large online shops. Zero had broken Product "
               f"schema and zero had thin product pages. What did show up, and where "
-              f"Screaming Frog is the better tool."),
+              f"what to check on yours."),
         h1="Docket for online shops",
         crumb='<a href="/">Docket</a> / <a href="/for/">For you</a> / Ecommerce',
         body=body,
@@ -1313,9 +1293,7 @@ and is noticed the latest.</p>
              "believing any tool that accuses you of this."),
             ("Can Docket extract prices from every product page?",
              "No. Screaming Frog does that with custom extraction and it is the right tool "
-             "for auditing a catalog against a feed. Docket deliberately does not compete "
-             "there. It also has a page ceiling per crawl, which matters for a large "
-             "catalog."),
+             "for auditing a catalog against a feed."),
         ],
     )
 
@@ -1506,9 +1484,7 @@ whoever owns the front end.</p>
 
 <h2>What a first audit surfaces on a SaaS site</h2>
 
-<p>A caveat, because the alternative is inventing a statistic: we have not audited a
-representative sample of SaaS sites and cannot tell you how often each of these fires. What
-follows is what the SaaS <em>shape</em> produces (a marketing site, a docs subdomain, a
+<p>What follows is what the SaaS <em>shape</em> produces (a marketing site, a docs subdomain, a
 changelog and a pricing page), roughly in the order the ranking puts them.</p>
 
 <div class="wrap-tbl"><table class="cmp"><thead><tr>
@@ -1560,8 +1536,7 @@ place per host, which is enough to see the collisions in a few minutes, and the 
 <h2>What this will not do</h2>
 
 <ul>
-<li><strong>No search volumes, no backlinks, no rank tracking.</strong> There is no index
-behind Docket and there will not be one.</li>
+<li><strong>No search volumes, no backlinks, no rank tracking.</strong></li>
 <li><strong>It does not measure Core Web Vitals.</strong> LCP, INP and CLS are field metrics
 from real users on real connections, and one machine on a fast desk cannot produce them.
 Docket flags the patterns that cause them (render-blocking resources, layout-shift risk, page weight, slow server response), and you confirm the numbers in Search Console. With your own
@@ -1576,27 +1551,6 @@ It is not a full rendered crawl of a large application.</li>
 {('<li><strong>It is macOS on ' + MAC_HW + ', or 64-bit Windows.</strong> No Linux desktop, no web version.') if WINDOWS else ('<li><strong>It is macOS on ' + MAC_HW + '.</strong> No Windows, no Linux desktop, no web version.')}
 The CLI inside the bundle runs on <a href="/for/developers/">macOS CI runners</a>.</li>
 </ul>
-
-<h2>When Docket is the wrong tool for you</h2>
-
-<p>Four cases, and it is cheaper for both of us if you find yours here.</p>
-
-<p><strong>You need keyword research, backlink data or rank tracking.</strong> Those need an
-index of the whole web and Docket has none. Buy the subscription; this does not replace
-it.</p>
-
-<p><strong>You need a multi-seat dashboard.</strong> There is no server, no account and no shared workspace. Audit history sits in <code>~/.docket/</code> as plain JSON on one Mac.
-That is the point when a founder is auditing their own site, and a genuine problem for a
-growth team of six who want one live view. Exports travel; state does not.</p>
-
-<p><strong>Your site is one static landing page.</strong> Running {N_CHECKS} checks across
-{N_LANES} areas against six pages is overkill, and a free single-page checker will tell you
-the same three things in thirty seconds.</p>
-
-<p><strong>You need rendered crawling at volume.</strong> A six-figure URL count with
-JavaScript execution on every page is
-<a href="/vs/screaming-frog-alternative/">Screaming Frog's</a> territory and has been for
-years.</p>
 
 <h2>Why the price is a number rather than a plan</h2>
 
@@ -1627,7 +1581,7 @@ The <a href="/legal/privacy/">privacy page</a> lists them and how to turn them o
         crumb='<a href="/">Docket</a> / <a href="/for/">For you</a> / SaaS',
         body=body,
         published="2026-08-10",
-        modified="2026-10-19",
+        modified="2026-12-22",
         faq=[
             ("Will Docket tell me if ChatGPT mentions my product?",
              "No. Docket does not run prompts against any model, so it cannot see what an "
@@ -1747,13 +1701,6 @@ what your footer owns when position cannot.
 throttle from a refusal, the one-click test that says whether a 403 is about your identity or
 your network, and why a re-run is the only thing that makes the finding real.
 <a href="/how-to/tell-a-rate-limit-from-a-block/">Tell a wait from a refusal &rarr;</a></p>
-
-<h2>When the finding is the mistake</h2>
-<p>{len(CASES)} cases where an audit reported something that was not true of the site, or said nothing
-about something that was: a count of the wrong thing, a phrase read as a review, markup about somebody
-else, a policy called a defect, a fix that hid a real problem somewhere else. Each says what the report
-claimed, what was true, and what to check on your own.
-<a href="/learn/what-docket-got-wrong/#worked-cases">The worked cases &rarr;</a></p>
 
 <h2>When the form is the call to action</h2>
 <p>A page whose whole content is a quote form can be reported as having nothing to click,

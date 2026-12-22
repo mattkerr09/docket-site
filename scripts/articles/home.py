@@ -12,9 +12,8 @@ density, weighs nothing, follows the page theme, and cannot go stale the way a
 PNG of last month's UI does. It is a faithful replica of the real results view,
 including the numbers, which come from an actual audit.
 
-Two things are kept from the first version because they are the differentiator,
-not decoration: the section on what Docket cannot do, and the Index numbers. A
-homepage that concedes nothing reads as marketing.
+The Index numbers are kept from the first version because they are the differentiator.
+The section on what Docket cannot do left on 22 December 2026.
 """
 from __future__ import annotations
 
@@ -37,7 +36,7 @@ from render import (_human_date, monthly_box, SAMPLE_REPORT, speed_words, window
                     N_LANES, PRICE_COMPACT, PRICE_STR,
                     price, price_note_html, render)  # noqa: E402
 from render import (HAS_SAMPLE, PRICE_TODAY, REFUND_DAYS, FOUNDING_LINE, FOUNDING_UNTIL, PLATFORMS, MS_STORE,  # noqa: E402
-                    checkout_cta, checkout_url, price_anchor_html, price_req_html)
+                    OFFER, checkout_cta, checkout_url, price_anchor_html, price_req_html)
 
 #: The instalment note as it appears under a buy button. Empty when BNPL_LIVE is
 #: False, so the markup collapses to nothing — a blank line where a payment
@@ -83,9 +82,6 @@ def _sample_section() -> str:
     pl = lambda n, one, many: one if n == 1 else many  # noqa: E731
     fix = (f", and says fixing {s['actionable']} of them would take it to {s['ceiling']}/100"
            if s.get("ceiling") and s["ceiling"] > s["score"] and s.get("actionable") else "")
-    excluded = (f" It leaves {s['excluded']} {pl(s['excluded'], 'finding', 'findings')} out of that sum, because "
-                f"{pl(s['excluded'], 'it describes', 'they describe')} something Docket could not measure rather than "
-                "anything we did wrong." if fix and s["excluded"] else "")
     host = _html.escape(s["url"].split("//", 1)[-1].strip("/"))
     alt = (f"Page one of a Docket SEO audit of {host}, made by Docket{recorded_with(s['engine'])}: a score of {s['score']} out "
            f"of 100, grade {s['grade']}" + (f", with {chip_words}" if chip_words else "") +
@@ -95,9 +91,8 @@ def _sample_section() -> str:
 <div class="sec-head">
   <h2>This is the actual report.<br><em>Run against our own site.</em></h2>
   <p class="sec-sub">Not a mockup or a marketing render. It is page one of the PDF Docket writes, from an audit
-  of our own agency site made by Docket{recorded_with(s['engine'])} on {_human_date(s['recorded'])}. We pointed it at our own site
-  rather than a competitor's, because publishing someone else's audit without asking is not ours to do, and
-  because this is the one report we cannot quietly curate. <a href="{SAMPLE_REPORT}" data-ev="Sample report"
+  of our own agency site made by Docket{recorded_with(s['engine'])} on {_human_date(s['recorded'])}. It is our own site, so
+  you can check every line of it. <a href="{SAMPLE_REPORT}" data-ev="Sample report"
   data-ev-button="home-actual-report">Read the whole report</a>.</p>
 </div>
 <figure class="shot shot-stage">
@@ -105,7 +100,7 @@ def _sample_section() -> str:
        loading="lazy" decoding="async"
        alt="{alt}">
   <figcaption>One run on {_human_date(s['recorded'])}: {s['pages']} pages crawled in {s['seconds']} seconds (the time depends on the computer and the connection). It grades our own site
-  <strong>{s['score']}/{s['grade']}</strong> and still lists {s['issues']} {pl(s['issues'], 'issue', 'issues')}{fix}.{excluded}</figcaption>
+  <strong>{s['score']}/{s['grade']}</strong> and still lists {s['issues']} {pl(s['issues'], 'issue', 'issues')}{fix}.</figcaption>
 </figure>
 </div></section>"""
 
@@ -222,8 +217,8 @@ def _ico(path: str) -> str:
 
 #: The optional checks that reach the network, spelled, from the engine's own
 #: registry rather than from a sentence nobody re-reads.
-CONNECTORS_WORD = F.optional_connectors_word()
-CONNECTORS_WORD_CAP = CONNECTORS_WORD.capitalize()
+#: sitebulb.com read again for the one Sitebulb line on this page: prioritised recommendations across its checks.
+SITEBULB_HOME_READ = "22 December 2026"
 
 ICONS = {
     "order": _ico('<path d="M3 6h13M3 12h9M3 18h5"/><path d="M17 14l3 3 4-5"/>'),
@@ -364,7 +359,7 @@ HOME_CHECK_STYLE = """<style>
 .home-check p{margin:.6rem 0 0;font-size:var(--t-base);color:var(--text-mid);line-height:1.5}
 .home-check .btn{min-height:44px}
 #home-check-phone{display:none}
-@media(max-width:700px){
+@media(max-width:940px){
   #home-check{display:none}
   #home-check-phone{display:block;margin:0 0 1rem;padding:.8rem .9rem}
 }
@@ -411,7 +406,11 @@ def hero_card(src: str, *, try_app: str) -> str:
            f'<div class="hero-cta">{downloads}</div>']
     if WINDOWS:
         out.append(f'<p class="mac-alt hero-note">On a Mac? {installer_link(src + "-mac", "Get the app")}.</p>')
-    out += [checkout_cta(src), buy_after(), PHONE_DOWNLOAD_BLOCK]
+    # The sale sentence ends "paid once" while a sale runs. At the full price the sentence already says "once", so the
+    # words hide with the sale, by the same switch the price itself uses.
+    hidden = "" if OFFER["deadline"] else " hidden"
+    price = checkout_cta(src).replace("</strong><small", f'</strong><span data-offer-once{hidden}>, paid once.</span><small', 1)
+    out += [price, buy_after(), PHONE_DOWNLOAD_BLOCK]
     pills = ['<span class="pill">Notarized by Apple</span>']
     if WINDOWS:
         pills.append(f'<span class="pill">Signed by {escape(WIN_PUBLISHER)}</span>')
@@ -484,25 +483,56 @@ def body() -> str:
 <style>
 .hero-pills .pill{{padding-inline:.35rem}}
 .hero-pills a.pill{{text-decoration:underline;text-underline-offset:.15em}}
-@media(min-width:701px){{
-  .hero-sec .price-card>.hero-cta{{display:grid;grid-template-columns:repeat(2,max-content);justify-content:start}}
-  .hero-sec .price-card>.hero-cta>a{{padding-inline:1rem}}
-  html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win{{
-    display:block;grid-column:1/-1;justify-self:start;order:1;padding:0;border:0;background:none;
-    box-shadow:none;color:var(--text-dim);font-size:var(--t-base);font-weight:400;text-decoration:underline;
-  }}
-  html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);transform:none}}
+/* One row: the free download and Buy, side by side, under the price (22 December 2026). The card is a grid, and the
+   download row and the price row give their children to it. */
+.hero-sec .price-card{{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);column-gap:.8rem}}
+.hero-sec .price-card>*{{grid-column:1/-1;order:6;min-width:0}}
+.hero-sec .price-card>.price-card-h{{order:1}}
+.hero-sec .price-card>.checkout-cta,.hero-sec .price-card>.hero-cta{{display:contents}}
+.hero-sec .checkout-price{{grid-column:1/-1;order:2;width:auto;container-type:normal;min-height:3.4rem;margin-bottom:.7rem}}
+.hero-sec .checkout-price strong{{display:inline;font-size:var(--t-lg)}}
+.hero-sec .checkout-price span{{font-weight:600;font-size:var(--t-lg)}}
+.hero-sec .checkout-price small{{min-height:1.3em}}
+.hero-sec .price-card>.hero-cta>a{{order:3;grid-column:1;margin:0;padding-inline:1rem}}
+.hero-sec .price-card .buy-btn{{order:4;grid-column:2;margin:0;padding-inline:1.4rem}}
+html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win{{
+  display:block;grid-column:1/-1;justify-self:start;order:5;margin:.6rem 0 0;padding:0;border:0;background:none;
+  box-shadow:none;color:var(--text-dim);font-size:var(--t-base);font-weight:400;text-decoration:underline;min-height:0;width:auto;text-align:left;
 }}
-/* The first sentence is longer than the old label, so on a phone it wraps instead of running off the screen. */
-@media(max-width:480px){{.hero-main .eyebrow{{display:flex;white-space:normal;line-height:1.4;font-size:.68rem}}}}
-/* On a small phone the Buy button was cut by the bottom edge. */
-@media(max-width:480px){{.hero-main .hero-h1{{margin-bottom:.75rem}}.hero-main .hero-sub{{margin-bottom:.5rem}}.hero-main .hero-jobs{{margin-bottom:.75rem}}}}
+html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);transform:none}}
+/* A phone's first screen: the headline, the free check, what you get, the price, Buy beside the link to the app, and the
+   top of a real result. The label above the headline and the two job links repeat what is there, so they wait for a
+   wider screen. */
+@media(max-width:700px){{
+  .hero-main .eyebrow,.hero-main .hero-jobs{{display:none}}
+  .hero-main .hero-h1{{font-size:clamp(1.75rem,8.4vw,2.6rem);line-height:1.1;margin-bottom:.75rem}}
+  .hero-main .hero-sub{{font-size:var(--t-md);line-height:1.45;margin-bottom:.35rem}}
+  .hero-main .hero-get{{color:var(--text);margin-bottom:.8rem}}
+  /* The order on a phone: headline, form, what you get, the score from the real result, the price and Buy, the rest.
+     The picture is zoomed to its score card, which a phone's width can show at a readable size. */
+  .hero-sec .hero-grid{{display:flex;flex-direction:column;align-items:stretch;gap:0}}
+  .hero-sec .hero-main{{display:contents}}
+  .hero-main>*{{order:6}}
+  .hero-main>.hero-h1{{order:1}}
+  .hero-main>#home-check-phone{{order:2;margin-bottom:.75rem}}
+  .hero-main>.hero-get{{order:3}}
+  .hero-sec .hero-free{{order:4;margin:0 0 .8rem;width:100%;align-self:stretch}}
+  .hero-main>.price-card{{order:5;margin-bottom:.9rem}}
+  .hero-sec .hero-notes{{order:7;margin-top:1.2rem}}
+  .hero-free-view{{overflow:hidden;aspect-ratio:3.45;border:1px solid var(--border-strong);border-radius:var(--radius-md)}}
+  .hero-free .hero-free-view img{{width:149%;max-width:none;margin:-13.5% 0 0 -24.5%;border:0;border-radius:0;box-shadow:none}}
+  .hero-free figcaption{{margin-top:.35rem;line-height:1.4}}
+  #home-check-phone .checker-row{{flex-wrap:nowrap}}
+  #home-check-phone input{{flex:1 1 0;width:0}}
+  #home-check-phone .btn{{flex:none;padding-inline:.9rem}}
+}}
 /* Buy belongs on the first screen of a laptop. It started below the bottom edge of a common Windows one. */
 @media(min-width:941px){{
   .hero-sec{{padding-top:2.2rem}}
   .hero-main .eyebrow{{letter-spacing:.01em;padding:.4rem .8rem;margin-bottom:1.1rem}}
   .hero-main .hero-h1{{margin-bottom:1rem}}
-  .hero-main .hero-sub{{font-size:var(--t-lg);line-height:1.5;max-width:none;margin-bottom:.5rem}}
+  .hero-main .hero-sub{{font-size:var(--t-lg);line-height:1.5;max-width:none;margin-bottom:.25rem}}
+  .hero-main .hero-get{{color:var(--text)}}
   .hero-main .hero-jobs{{margin-top:1rem}}
 }}
 @media(min-width:941px) and (max-height:860px){{
@@ -517,7 +547,6 @@ def body() -> str:
 .hero-jobs{{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}}
 .hero-jobs a{{padding:.45rem .9rem}}
 .buy-after{{margin:.5rem 0 0;font-size:var(--t-base);color:var(--text-mid)}}
-@media(max-width:700px){{.hero-sec .price-card>.buy-after{{order:2}}}}
 .next-step{{margin:1.2rem 0 0}}
 .next-step>a{{min-height:48px;max-width:100%;align-content:center;overflow-wrap:anywhere}}
 .hero-cta.next-step .buy-btn{{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}}
@@ -532,9 +561,18 @@ def body() -> str:
 @media(max-width:700px){{
   .hero-sec{{padding-top:1.3rem}}
   .hero-sec .price-card-h{{font-size:var(--t-md);line-height:1.2}}
-  .hero-sec .price-card>.checkout-cta{{order:2}}
-  .hero-sec .price-card>.hero-cta{{display:none}}
-  .hero-sec .phone-download{{padding-right:4.5rem}}
+  .hero-sec .price-card{{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.6rem;justify-content:stretch}}
+  .hero-sec .price-card>.hero-cta>a,html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win{{display:none}}
+  .hero-sec .checkout-price{{margin-bottom:.55rem}}
+  .hero-sec .checkout-price strong,.hero-sec .checkout-price span{{font-size:max(14px,min(var(--t-md),3.65vw));line-height:1.5rem}}
+  /* The price changes by itself when a sale ends: the room it needs is kept, so Buy never moves under a thumb. */
+  .hero-sec .checkout-price{{min-height:4.2rem}}
+  .hero-sec .price-card .buy-btn{{grid-column:1;padding:.6rem .5rem;font-size:var(--t-md);text-align:center}}
+  .hero-sec .price-card>.phone-download,.hero-sec .phone-download>.hero-cta{{display:contents}}
+  .hero-sec .phone-download [data-phone-send]{{order:4;grid-column:2;margin:0;padding:.6rem .5rem;align-content:center;text-align:center}}
+  .hero-sec .phone-download p{{grid-column:1/-1;order:5;margin:.6rem 0 0}}
+  @media(max-width:389px){{.hero-sec .checkout-price strong,.hero-sec .checkout-price span{{font-size:13px}}}}
+  @media(max-width:350px){{.hero-sec .checkout-price{{min-height:5.7rem}}}}
   .hero-pills{{gap:.35rem}}
 }}
 </style>
@@ -547,14 +585,14 @@ def body() -> str:
   <!-- The approved line under the headline (CEO order, Conversion Desk, sales red). The check count is the catalogue's:
        the check list and the engine's registered checks agree, so the line follows the site. -->
   <p class="hero-sub hero-sub-line">Full site audit on your Mac or PC. {N_CHECKS} checks, paid once, no subscription.</p>
-  <p class="hero-sub">Check Engine SEO names every problem and puts the fixes in order.</p>
+  <p class="hero-sub hero-get">You get the fix for every problem, written out in order. Not just a score.</p>
   {hero_jobs()}
   {hero_card("home-hero", try_app="home-try-free")}
 </div>
 <figure class="hero-free">
-  <img src="/assets/free-result.webp" width="{FREE['image']['width']}" height="{FREE['image']['height']}"
+  <div class="hero-free-view"><img src="/assets/free-result.webp" width="{FREE['image']['width']}" height="{FREE['image']['height']}"
        alt="Check Engine's free result for {FREE['target']}: a score of {FREE['score']} out of 100, grade {FREE['grade']}, {FREE['problems']} problems found, the most important one shown in full with its fix, and {FREE['more']} more whose fixes come with Buy."
-       decoding="async" fetchpriority="high">
+       decoding="async" fetchpriority="high"></div>
   <figcaption>The free audit of our own company site, in the app. <strong>{FREE['score']}/100, {FREE['problems']} problems, every one named, the worst in full.</strong></figcaption>
   {home_check("home-check")}
 </figure>
@@ -626,7 +664,7 @@ def body() -> str:
      PageSpeed, the license check and the counts do leave the computer, and the privacy page says so. -->
 <section class="sec" id="does-and-does-not"><div class="wrap-wide">
 <div class="sec-head">
-  <h2>What it does and does not do</h2>
+  <h2>How it treats your site</h2>
 </div>
 <div class="grid-3">
   <div class="card"><div class="card-ico">{ICONS['eye']}</div>
@@ -640,9 +678,8 @@ def body() -> str:
   <div class="card"><div class="card-ico">{ICONS['lock']}</div>
     <h3>Your audit stays on your computer</h3>
     <p>No account, and nothing about the site you audit is sent to us. The report leaves your computer
-    only when you export it. {CONNECTORS_WORD_CAP} optional checks do contact others, and page speed sends up to five of
-    your page addresses to Google; tick &ldquo;Keep it private&rdquo; to skip them. The app also sends three anonymous
-    counts and checks your license about once a day. <a href="/legal/privacy/">Every request, listed</a>.</p></div>
+    only when you export it. Page speed and topic ideas come from Google; tick &ldquo;Keep it private&rdquo; to skip
+    them. <a href="/legal/privacy/">The privacy page</a> has the full list.</p></div>
 </div>
 </div></section>
 <!-- ================= FREE AI CRAWLER CHECK ================= -->
@@ -699,7 +736,7 @@ def body() -> str:
   &ldquo;based on severity&rdquo;. Docket ranks every finding by impact against the effort of
   fixing it and says how long each fix takes, so the plan answers <em>what first</em> and
   <em>how long</em> together. <a href="/vs/sitebulb-alternative/">Sitebulb</a> prioritises
-  too. <span class="qual">Semrush and Ahrefs pages read {CHECKED_HUMAN['semrush']}, Sitebulb&rsquo;s {CHECKED_HUMAN['sitebulb']}.</span></p>
+  too. <span class="qual">Semrush and Ahrefs pages read {CHECKED_HUMAN['semrush']}, Sitebulb&rsquo;s {SITEBULB_HOME_READ}.</span></p>
 </div>
 <div class="split">
   <div class="split-col">
@@ -808,9 +845,7 @@ def body() -> str:
   <div class="card"><div class="card-ico">{ICONS['doc']}</div>
     <h3>{N_AI_CHECKS} checks, not one</h3>
     <p>Whether your content survives without JavaScript, whether your claims are specific
-    enough to quote, whether your entity is defined, whether your dates are machine-readable,
-    and one control that <em>cannot</em> be measured from outside, which Docket says
-    plainly rather than guessing.</p></div>
+    enough to quote, whether your entity is defined, and whether your dates are machine-readable.</p></div>
 </div>
 </div></section>
 
@@ -871,8 +906,8 @@ def body() -> str:
   <div class="card"><div class="card-ico">{ICONS['clock']}</div>
     <h3>Scheduled monitoring</h3>
     <p>Re-audits on a cadence and tells you what changed. Regressions come first, because a site that was
-    clean and broke is the thing you need to know. It runs while Docket is open: the schedule is
-    a thread inside the app, not a background daemon, so quitting it stops the clock.</p></div>
+    clean and broke is the thing you need to know. It checks while the app is
+    open, and catches up on anything it missed when you open it again.</p></div>
   <div class="card"><div class="card-ico">{ICONS['eye']}</div>
     <h3>Go on the offensive</h3>
     <p>Against a rival with years and links you cannot match, Docket finds where none of that
@@ -881,12 +916,9 @@ def body() -> str:
     number, not a guess. <a href="/how-to/outrank-a-bigger-competitor/">See what it finds</a>.</p></div>
   <div class="card"><div class="card-ico">{ICONS['lock']}</div>
     <h3>The report stays on your computer</h3>
-    <p>No account. The crawl and the report stay on your computer. The app sends three anonymous counts,
-    with no site address or audit result. <a href="/legal/privacy/">What is sent and how to turn it off</a>.
-    {CONNECTORS_WORD_CAP} optional checks fetch data Docket cannot produce alone and are on by
-    default, so Google PageSpeed is sent the addresses of your homepage and top pages, and
-    Google's autocomplete your site's topic words; <code>--offline</code> turns all
-    {CONNECTORS_WORD} off. The license is checked with our payment provider about once a day.</p></div>
+    <p>No account, and we never see the site you audit or its results. Page speed and topic ideas come from
+    Google: tick &ldquo;Keep it private&rdquo; to skip them. <a href="/legal/privacy/">How it handles your
+    data</a>.</p></div>
   <div class="card"><div class="card-ico">{ICONS['order']}</div>
     <h3>A CLI, and an MCP server for your AI assistant</h3>
     <p><code>docket audit</code> exits non-zero on a critical issue, such as a noindexed homepage or a
@@ -925,8 +957,7 @@ def body() -> str:
 {price_note_html()}
 
 <div class="sec-head" style="margin-top:3rem"><h3>Or you could pay someone to do it.</h3>
-<p>That table is the wrong comparison for most people. They are not choosing between two
-crawlers. They are choosing between buying a tool and hiring somebody, and those are
+<p>Most people are choosing between a tool and hiring someone, and those are
 different orders of magnitude.</p></div>
 <div style="max-width:44rem;margin-inline:auto">
 <p class="hero-note">Agencies average {AGENCY_SEO_MONTHLY} a month for SEO ({source_link("Ahrefs", "https://ahrefs.com/blog/seo-pricing/")})
@@ -958,41 +989,6 @@ you act on one report, instead of the fifth month of a retainer.</p>
 
 <p style="text-align:center;margin-top:1.4rem"><a class="btn-ghost" href="/vs/">See the honest
 comparisons →</a></p>
-</div></section>
-
-<!-- ================= LIMITS ================= -->
-<section class="sec"><div class="wrap-wide" style="max-width:44rem">
-<div class="sec-head"><h2>What Docket cannot do</h2>
-<p>Because finding out later is worse, and a tool that claims everything is worth less than
-one that draws a line.</p></div>
-<div class="grid-3">
-  <div class="card"><h3>Per-page backlinks and anchor text</h3><p>Docket reads Common Crawl's
-  hyperlink graph ({F.graph_domains_m()}&nbsp;million domains in the {F.graph_release_human()} release), so it
-  gives you a domain's authority rank: in seconds for a large site, longer for a small one, which sits further
-  down the ranks and may be reported as outside the part Docket reads. It also lists the domains linking to a
-  site, which takes minutes. Which individual <em>page</em>
-  links to you, and with what anchor text, lives in archive files far too large to stream from a
-  laptop. Ahrefs and
-  Semrush sell that, and it is worth paying for if you need it.</p></div>
-  <div class="card"><h3>Search volumes</h3><p>Docket finds the queries people actually type,
-  from Google's own autocomplete, ordered by how common they are. It will not print a monthly
-  volume, because it does not have one. Anyone showing you a volume bought a clickstream
-  panel.</p></div>
-  <div class="card"><h3>Non-English copy checks</h3><p>Copy-quality checks are English-only, and
-  address detection reads English and French word order only. On other languages both stand down
-  and the report says which ones did, rather than telling a business it publishes no address when
-  the truth is that Docket cannot read the page. Everything technical works in any language.</p></div>
-  {"" if WINDOWS else f'<div class="card"><h3>{"Windows" if INTEL else "Windows and Intel"}</h3><p>{MAC_HW}, {MACOS} or later. {NO_BUILDS}</p></div>'}
-  <div class="card"><h3>Five things we chose not to build</h3><p>Rank tracking, a cloud
-  version, team accounts, server-side scheduling and uptime monitoring. Each one needs a
-  machine of ours running every day on your behalf, which means a monthly bill. Docket exists
-  so you do not get one. They are absent on purpose, not yet to come.</p></div>
-</div>
-<p style="text-align:center;margin-top:1.5rem;font-size:var(--t-md);color:var(--text-dim)">
-This list keeps getting shorter. <a href="/learn/javascript-rendering/">JavaScript rendering,
-tag manager contents and browser-measured timings</a> came off it; so did Core Web Vitals,
-read from the Chrome UX Report; and so did keyword research and domain authority, both
-computed from free public data rather than a bought index.</p>
 </div></section>
 
 <!-- ================= NOT READY YET ================= -->
@@ -1030,8 +1026,7 @@ FAQ = [
      f"deactivate it to move the license to another. On a Mac: {MAC_HW}, {MACOS} or later."),
     ("Are updates included?",
      "Yes. While Docket is on version 1.x, every update is free and installs through the "
-     "app's own updater. Whether a future 2.0 is a paid upgrade has not been decided; if it "
-     "ever is, the copy you paid for keeps working."),
+     "app's own updater. The copy you paid for keeps working."),
     ("Can I use it for client work?",
      "Yes. Audit any number of sites (yours, a client's, a prospect's or a competitor's) "
      "and charge clients for the work. The license belongs to the person or company that "
@@ -1047,27 +1042,16 @@ FAQ = [
      f"Email {SUPPORT_EMAIL}. Questions whose answers would help the next person can go on "
      "the public issue tracker instead."),
     ("Does Docket send my site data anywhere?",
-     "The crawl and the report stay on your computer, and there is no account. "
-     "The app sends three anonymous counts, with no site address or audit result. "
-     f"{CONNECTORS_WORD_CAP} optional checks, on by default, reach outside it: "
-     "Core Web Vitals from Google PageSpeed, which is sent the addresses of your homepage "
-     "and top pages; a deliverability test on the addresses your site publishes, which "
-     "looks up their mail domains in DNS; what your server tells AI crawlers; a knowledge "
-     "refresh; and Google's public autocomplete for topic suggestions, "
-     "which is sent your site's topic words. The knowledge refresh fetches "
-     "docketseo.app/data/knowledge.json. Offline mode turns all "
-     f"{CONNECTORS_WORD} off, and every report names the ones that ran. Checking your "
-     "links to other sites, and rendering a few pages as a browser would, also reach the "
-     "sites and services those pages link to or load. The license key is checked with our "
-     "payment provider when you activate it and about once a day after that."),
+     "The crawl and the report stay on your computer, and there is no account. Page speed and topic "
+     "ideas come from Google, which is sent your main page addresses and topic words; tick “Keep it "
+     "private” to skip them. The full list is on the privacy page."),
     ("How is Docket different from Screaming Frog?",
      # ⚠️ Kept from the earlier answer, whose history matters: it used to say
      # "Screaming Frog renders JavaScript … Docket does not", which was false —
      # Docket renders a sample of every audit in WebKit. See git history.
      "Screaming Frog gives you raw crawl data and leaves the interpretation to you. Docket "
      "ranks every finding by impact against effort and gives you an ordered plan with the "
-     "exact markup to paste. Screaming Frog supports custom XPath extraction, which Docket "
-     "does not. Both run JavaScript: Docket renders a sample of every audit automatically, "
+     "exact markup to paste. Both run JavaScript: Docket renders a sample of every audit automatically, "
      "in the WebKit engine macOS already ships."),
     ("Can Docket tell me if ChatGPT can see my website?",
      "Yes. Docket checks each AI crawler separately (OAI-SearchBot for ChatGPT Search, "
@@ -1102,8 +1086,8 @@ needed, and the crawl and the report stay on your computer.</p>
 </figure>
 {buy_block("home-closer")}
 {BNPL_BLOCK}
-<p class="founder-note">I'm Matthew Kerr. I build Docket on my own in Grand Rapids, Michigan, and I read the
-support inbox and the issue tracker myself. <a href="/about/">About me, and what Docket cannot do</a>.</p>
+<p class="founder-note">I'm Matthew Kerr. I build Docket in Grand Rapids, Michigan, and I read the
+support inbox myself. <a href="/about/">About me</a>.</p>
 </div>
 <!-- Windows: the waiting list (first-party, shown only to a visitor on Windows) until the installer ships, then its download line (render.windows_waitlist). -->
 <div class="wrap">{windows}</div>
@@ -1146,7 +1130,7 @@ def build() -> Path:
         # The shared renderer prints the old name twice. Put the explanation in
         # the visible FAQ only, so the existing FAQPage data stays the same.
         question = "Is Check Engine the same product as Docket SEO?"
-        answer = f"Yes. Same product, new name. {WIN_INSTALLER_NOTE}"
+        answer = "Yes. Same product, new name."
         item = f'<div class="faq-item"><h3>{question}</h3><p>{answer}</p></div>'
         html = html.replace("</h1>" + formerly_note(), "</h1>", 1)
         html = html.replace(f'<p>{FORMERLY}</p><div class="foot-bottom">', '<div class="foot-bottom">', 1)

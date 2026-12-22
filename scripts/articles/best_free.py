@@ -37,13 +37,11 @@ _SF_YEAR = re.search(r"\$\d+", READINGS["rq-screaming-frog"][1][0]).group()
 #: technical SEO issues for free") named Seobility, SEOptimer and PageSpeed Insights beside Screaming Frog, Ahrefs and Search Console,
 #: and this page covered only the last three. Every figure is single-quoted data with its own reading date (verify_numbers reads
 #: triple-quoted prose). Readings: docket-competitors.md, 22 Nov 2026 entry on the free-tool checks; Seobility's own pages again on 21 December.
+#: SEOptimer left on 22 December: its price was 43 days old and its site refuses our reader.
 _MORE_FREE = (
     ('Seobility SEO Checker', 'Analyzes any single web page for free, with no account named on the page read.',
      'A full-site audit is a Premium feature: a free 14-day trial, then $69.90 a month, or 59.90 euros plus VAT, depending on the currency you choose.',
      (('SEO Checker', 'https://www.seobility.net/en/seocheck/'), ('Seobility pricing', 'https://www.seobility.net/en/pricing/')), '21 December 2026'),
-    ('SEOptimer', 'No ongoing free plan is listed on its pricing page; each plan offers a 7-day free trial.',
-     'Plans are $29, $39 and $59 a month. Its site refuses automated readers, so the plans were read by hand on 9 November 2026 and our reader was refused again on 21 December.',
-     (('SEOptimer pricing', 'https://www.seoptimer.com/pricing'),), '9 November 2026'),
     ('PageSpeed Insights', 'Free: one URL goes in a single field and a speed report comes back.',
      'It is a performance check for one page at a time, not an audit of every page on a site.',
      (('PageSpeed Insights', 'https://pagespeed.web.dev/'),), '21 December 2026'),
@@ -56,13 +54,13 @@ def _more_free_tools() -> str:
         f'<td>{", ".join(source_link(label, url) for label, url in sources)}. Read {read}.</td></tr>'
         for name, free, beyond, sources, read in _MORE_FREE)
     return (
-        '<h2>Three more free checks, and what each leaves out</h2>\n'
-        '<p>Seobility and PageSpeed Insights each check a single page. SEOptimer offers a trial of its plans.</p>\n'
-        '<div class="wrap-tbl"><table class="cmp"><caption>Seobility, SEOptimer and PageSpeed Insights: free use and its limit</caption>\n'
+        '<h2>Two more free checks, and what each leaves out</h2>\n'
+        '<p>Seobility and PageSpeed Insights each check a single page.</p>\n'
+        '<div class="wrap-tbl"><table class="cmp"><caption>Seobility and PageSpeed Insights: free use and its limit</caption>\n'
         '<thead><tr><th scope="col">Tool</th><th scope="col">Free use</th><th scope="col">Beyond free</th><th scope="col">Dated source</th></tr></thead>\n'
         f'<tbody>{rows}</tbody></table></div>\n'
-        '<p class="verified-note">Checked on Seobility\'s, SEOptimer\'s and Google\'s own pages: Seobility and PageSpeed Insights on 21 December 2026, '
-        'SEOptimer on 9 November 2026 (read by hand). Each row links the page used.</p>\n'
+        '<p class="verified-note">Checked on Seobility\'s and Google\'s own pages on 21 December 2026. '
+        'Each row links the page used.</p>\n'
         '<p>Check Engine\'s free app is a different kind of free: a full audit of your site with no key, showing the score, every problem by name '
         'and the main problem with its fix. The full plan and the report exports need a license.</p>')
 
@@ -78,7 +76,7 @@ def _free_summary() -> str:
     spider, spider_url = READINGS["rq-screaming-frog"][0]
     semrush, semrush_url = READINGS["rq-semrush"][1]
     google, google_url = READINGS["rq-google-live"][0]
-    seobility, seoptimer, pagespeed = _MORE_FREE
+    seobility, pagespeed = _MORE_FREE
     unstated = "The reading does not say"
     own = "Our tool. No separate dated reading"
     free = FREE_LINE.partition(". Pro:")[0].removeprefix("Free: ")
@@ -102,9 +100,6 @@ def _free_summary() -> str:
          "The open page", "No account", own),
         (source_link(seobility[0], seobility[3][0][1]), "Checks any single web page",
          "One page. A full site audit is a Premium feature.", "The page read names no account", seobility[4]),
-        (source_link(seoptimer[0], seoptimer[3][0][1]), "Trial of a paid plan",
-         re.search(r"\d+-day free trial", seoptimer[1]).group() + ". The reading lists no ongoing free plan.",
-         unstated, seoptimer[4]),
         (source_link(pagespeed[0], pagespeed[3][0][1]), "Speed report",
          "One page at a time", unstated, pagespeed[4]),
     )

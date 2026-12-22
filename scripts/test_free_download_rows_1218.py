@@ -85,7 +85,7 @@ class FreeDownloadRows(unittest.TestCase):
             self.assertIn("Check it free", form)
             self.assertIn("Up to 25 pages in about 30 seconds. No account.", form)
         # A phone shows only its own form; a computer only the one under the picture.
-        self.assertIn("#home-check-phone{display:none}\n@media(max-width:700px){\n  #home-check{display:none}\n"
+        self.assertIn("#home-check-phone{display:none}\n@media(max-width:940px){\n  #home-check{display:none}\n"
                       "  #home-check-phone{display:block", self.home)
 
     def test_the_price_card_puts_the_free_download_before_buy(self):

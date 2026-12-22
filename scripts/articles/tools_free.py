@@ -86,7 +86,8 @@ TOOLS = [
 ]
 
 
-def audit_next(src: str, *, what: str, own: bool = False, summary: str | None = None) -> str:
+def audit_next(src: str, *, what: str, own: bool = False, summary: str | None = None,
+               heading: str = "", phone: str = "") -> str:
     """Shown after a result: what one free check was, and what the Mac audit adds.
 
     The free download comes first (content standard: one clear next step, Buy
@@ -100,8 +101,29 @@ def audit_next(src: str, *, what: str, own: bool = False, summary: str | None = 
     summary = summary or (f"Docket runs {N_CHECKS} checks across your whole site, ranked by "
                          "what to fix first, each with where it is and the change to make. "
                          "The free download shows your score and the top problem in full.")
+    # With a heading, the next step is said first and the line about the short check is dropped.
+    top = f"\n  <h2>{heading}</h2>" if heading else ""
+    if heading:
+        # The fuller next step: the price, then the free download and Buy as two equal buttons, then the small facts.
+        sample = (f'<p class="hero-note"><a href="{SAMPLE_REPORT}" data-ev="Sample report" '
+                  f'data-ev-button="{src}">See a sample report</a></p>' if HAS_SAMPLE else "")
+        return f"""
+<div class="checker-next" id="checker-next" hidden>{top}{own_line}
+  <p>{summary}</p>
+  <div class="buy-block compact">
+    <p class="price-line">{price_sentence()}</p>
+    <div class="hero-cta">
+      {download_links(try_src, "Download", button=True)}
+      <a class="btn buy-btn" href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}"
+         data-ev-button="{src}">Buy Docket</a>
+    </div>{phone}
+    {price_req_html()}
+    <p class="hero-note">{REFUND_DAYS}-day refund, no conditions.</p>
+    {intel}{sample}
+  </div>
+</div>"""
     return f"""
-<div class="checker-next" id="checker-next" hidden>{own_line}
+<div class="checker-next" id="checker-next" hidden>{top}{own_line}
   <p><strong>That was {what}.</strong> {summary}</p>
   <div class="buy-block compact">
     <div class="hero-cta">

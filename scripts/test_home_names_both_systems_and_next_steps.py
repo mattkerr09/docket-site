@@ -79,10 +79,10 @@ class HomeNextStepsTests(unittest.TestCase):
             self.skipTest("No Windows build")
         hero = re.search(r'<section class="hero-sec">(.*?)</section>', self.page, re.S)
         self.assertIsNotNone(hero, "Hero is missing")
-        subtitle = re.search(r'<p class="hero-sub">(.*?)</p>', hero[1], re.S)
+        subtitle = re.search(r'<p class="hero-sub hero-get">(.*?)</p>', hero[1], re.S)
         self.assertIsNotNone(subtitle, "Hero subtitle is missing")
         self.assertEqual(unescape(subtitle[1]),
-                         "Check Engine SEO names every problem and puts the fixes in order.")
+                         "You get the fix for every problem, written out in order. Not just a score.")
         # The first sentence of the first screen (CEO, 2026-12-16): what it is, which systems, how many checks, the price model.
         eyebrow = re.search(r'<span class="eyebrow">(.*?)</span>', hero[1], re.S)
         self.assertIsNotNone(eyebrow, "Hero eyebrow is missing")
