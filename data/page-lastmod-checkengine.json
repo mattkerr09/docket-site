@@ -1,8 +1,8 @@
 {
  "about/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "e6ff5c6410332187"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "91ea3b3874607875"
  },
  "ai-assistants/index.html": {
   "changed_in_build": false,
@@ -920,9 +920,9 @@
   "hash": "6184ddd4979480b4"
  },
  "audit-any-website/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "9678a778ba86c6ab"
+  "hash": "ad86654d14831fa1"
  },
  "best/free-seo-audit-plugins-wordpress/index.html": {
   "changed_in_build": false,
@@ -930,9 +930,9 @@
   "hash": "0d781699a11a8d3c"
  },
  "best/free-seo-audit-tools/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "bca863da306339d6"
+  "hash": "3d1bc3deda5521aa"
  },
  "best/index.html": {
   "changed_in_build": false,
@@ -940,14 +940,14 @@
   "hash": "209d9bacc914cfd8"
  },
  "best/screaming-frog-alternatives/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "243760f8cb96a676"
+  "hash": "a657bbdc864b99ae"
  },
  "best/seo-audit-software-no-subscription/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "b7a1412fd1e56dcf"
+  "hash": "306b4f857a60eb26"
  },
  "best/seo-crawler-for-windows/index.html": {
   "changed_in_build": false,
@@ -1465,44 +1465,44 @@
   "hash": "df91859c0c1f6e3a"
  },
  "contact/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "23dbae6618c70068"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "e511c3d3e1591782"
  },
  "download/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "020c6213102efceb"
+  "hash": "68d31c70ce06e7f9"
  },
  "faq/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "8dfefd72bce15541"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "a5649aae891f12d0"
  },
  "for/agencies/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "f5ca4ce27f9fe7ae"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "03a15f5e4ab58891"
  },
  "for/developers/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "564cf629f93771f7"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "b44b779c610e3d06"
  },
  "for/ecommerce/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "f58ad621ec03e8d8"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "bddb7b2a44f5d1d1"
  },
  "for/freelancers/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-10",
-  "hash": "15d819a7979f1aa3"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "26504094ff37a7ea"
  },
  "for/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "05c353d688b7e760"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "4da3c1315ad9c630"
  },
  "for/local-business/index.html": {
   "changed_in_build": false,
@@ -1510,14 +1510,14 @@
   "hash": "15e89be599b4692b"
  },
  "for/local-businesses/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-10",
-  "hash": "4d7273c8ac910d65"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "0727eba30699c6a5"
  },
  "for/saas/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "942c54f681752c8e"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "3da69765d8aab9e2"
  },
  "help/index.html": {
   "changed_in_build": false,
@@ -1525,9 +1525,9 @@
   "hash": "56e817e3b90adcd1"
  },
  "how-to/analytics-findings-name-the-tag/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "0a39e1006ca174a6"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "c1e32e47fea03ff6"
  },
  "how-to/audit-your-site-from-an-ai-assistant/index.html": {
   "changed_in_build": false,
@@ -1545,9 +1545,9 @@
   "hash": "2f211c4d235c3270"
  },
  "how-to/check-mobile-seo-from-a-crawl/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "0375e7f5de69d7ee"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "93dc301075d7d838"
  },
  "how-to/content-audit/index.html": {
   "changed_in_build": false,
@@ -1555,9 +1555,9 @@
   "hash": "3ba929e0ac604da8"
  },
  "how-to/cta-findings-that-miss-the-form/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "5f0d9ae42ee91938"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "75d88e8386166bff"
  },
  "how-to/find-broken-links-and-seo-problems/index.html": {
   "changed_in_build": false,
@@ -1565,19 +1565,19 @@
   "hash": "b23dd46d842ff82a"
  },
  "how-to/findings-that-flag-correct-pages/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "141dfd77146a9db8"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "51e2bdb36d09efee"
  },
  "how-to/fix-a-site-that-says-something-different-every-page/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "a6615ccabb8cc552"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "975f68fe3404eeff"
  },
  "how-to/fix-a-site-that-sounds-like-several-companies/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "6060b4954d36d030"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "74591a334238d0c0"
  },
  "how-to/fix-ai-crawler-access/index.html": {
   "changed_in_build": false,
@@ -1590,14 +1590,14 @@
   "hash": "37800333aff1343a"
  },
  "how-to/fix-broken-outbound-links/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "b2627a57480a85d5"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "ad045169f6b01509"
  },
  "how-to/fix-compression-and-caching/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "ba33bf70b5ac22e8"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "829ebdf76f09c844"
  },
  "how-to/fix-conflicting-canonicals/index.html": {
   "changed_in_build": false,
@@ -1610,14 +1610,14 @@
   "hash": "7483b696dbcb4301"
  },
  "how-to/fix-favicon-not-showing-in-search/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "64b6d3036d5d5a8d"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "bb7ea57b4dc1a472"
  },
  "how-to/fix-heading-structure/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "490eb82b4326275f"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "9b2a96c9a86b6727"
  },
  "how-to/fix-hreflang-return-tags/index.html": {
   "changed_in_build": false,
@@ -1630,9 +1630,9 @@
   "hash": "1ff175649cad4fb3"
  },
  "how-to/fix-inconsistent-name-address-phone/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "5ca504f43952bd4a"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "e142dffde3c37f62"
  },
  "how-to/fix-invalid-hreflang-codes/index.html": {
   "changed_in_build": false,
@@ -1660,9 +1660,9 @@
   "hash": "9e84e1f8cba88b4b"
  },
  "how-to/fix-missing-security-headers/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "a9baa72c4f72ff3b"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "17c9b05451638c48"
  },
  "how-to/fix-navigation-that-needs-javascript/index.html": {
   "changed_in_build": false,
@@ -1680,14 +1680,14 @@
   "hash": "b4eef1152a553a46"
  },
  "how-to/fix-phone-links-that-will-not-dial/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "b66995abcb49a4ab"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "d9094b5053d59520"
  },
  "how-to/fix-redirect-problems/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "f3a07a5edf7d10c5"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "e4cba45d76aa3aa0"
  },
  "how-to/fix-render-blocking-resources/index.html": {
   "changed_in_build": false,
@@ -1715,14 +1715,14 @@
   "hash": "7c0324a4f99079d5"
  },
  "how-to/fix-thin-content-pages/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "aceb943c71ad9bd6"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "190acf977fc7030f"
  },
  "how-to/fix-vague-and-empty-link-text/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "b261203d24733068"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "9f1cd3b276294ac2"
  },
  "how-to/fix-your-money-pages-first/index.html": {
   "changed_in_build": false,
@@ -1745,9 +1745,9 @@
   "hash": "e032c277623af0d2"
  },
  "how-to/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "327bd41d7f858387"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "36d85e78f859dc3c"
  },
  "how-to/javascript-seo-audit/index.html": {
   "changed_in_build": false,
@@ -1755,9 +1755,9 @@
   "hash": "dfb476300d02fcfb"
  },
  "how-to/json-ld-parser-errors/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "8b10e8cc938d9c0c"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "63b729e06761b636"
  },
  "how-to/outrank-a-bigger-competitor/index.html": {
   "changed_in_build": false,
@@ -1770,9 +1770,9 @@
   "hash": "75da2b07c3e40428"
  },
  "how-to/placeholder-text-findings/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "1bb01883b139a0de"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "1ef2109ce5411c9c"
  },
  "how-to/redirect-http-to-https/index.html": {
   "changed_in_build": false,
@@ -1780,14 +1780,14 @@
   "hash": "4fdfd411a17e0af4"
  },
  "how-to/reduce-server-response-time/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "55a995b9c2d4b041"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "0e7c3ceeabdeb351"
  },
  "how-to/schema-type-is-a-claim/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "f8de8f073552db4e"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "4fbffa5207ce4b4a"
  },
  "how-to/see-ai-assistant-traffic-in-analytics/index.html": {
   "changed_in_build": false,
@@ -1795,9 +1795,9 @@
   "hash": "fe441f2a35c55433"
  },
  "how-to/serve-images-in-modern-formats/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "e3a3d0649ef53e5a"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "a5fe515e904e021a"
  },
  "how-to/sitemap-urls-that-are-not-stale/index.html": {
   "changed_in_build": false,
@@ -1820,24 +1820,24 @@
   "hash": "0f81dc4cdbe19959"
  },
  "how-to/traffic-drop-after-november-2026-core-update/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-20",
-  "hash": "ed25fc3976985bda"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "7cb88927951aac62"
  },
  "how-to/what-your-site-says-you-are-called/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "0344c502501bd60e"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "df0f392fc3b143ed"
  },
  "how-to/when-a-check-cannot-see-your-markup/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "65ad621d5cbd1605"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "ce1dc9b6a3727c23"
  },
  "how-to/when-a-field-is-there-and-still-missing/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "2427b15ffe220c37"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "24666582722f31c0"
  },
  "how-to/where-an-audit-looks-for-your-address/index.html": {
   "changed_in_build": false,
@@ -1845,9 +1845,9 @@
   "hash": "8c4eb9879f9ccfe5"
  },
  "how-to/write-meta-descriptions/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "f5eccd03439a1d3d"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "d01bff439485449b"
  },
  "how-to/write-title-tags-that-fit/index.html": {
   "changed_in_build": false,
@@ -1855,9 +1855,9 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "9ba1bf991a8959b6"
+  "hash": "325c2005dd2e5122"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -1865,9 +1865,9 @@
   "hash": "73e2e9aa836df324"
  },
  "index/ai-directives/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "9b82f719b6980430"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "171f0dee0fea5b29"
  },
  "index/index.html": {
   "changed_in_build": false,
@@ -1895,9 +1895,9 @@
   "hash": "be0a0184181196e3"
  },
  "learn/ai-search-visibility/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "4ba2c6501c1e043e"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "9915e511dcf6598c"
  },
  "learn/ai-sounding-copy/index.html": {
   "changed_in_build": false,
@@ -1910,14 +1910,14 @@
   "hash": "53f06f82202f2d1d"
  },
  "learn/answer-extractability/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "965bfa120db7485f"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "fb52904bc13a42b5"
  },
  "learn/audit-tool-accuracy/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "39f7981e027748f4"
+  "hash": "1f52a607ad0d1145"
  },
  "learn/brand-consistency/index.html": {
   "changed_in_build": false,
@@ -1955,19 +1955,19 @@
   "hash": "3d3c27fa316d7082"
  },
  "learn/does-cloudflare-block-gptbot/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-11",
-  "hash": "574a82452bea9ea3"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "1ab21fcc658c881b"
  },
  "learn/does-noindex-stop-ai-crawlers/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "536bad051680d570"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "fc24b80569bcc8d2"
  },
  "learn/domain-authority-without-a-subscription/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "1d3901782a8a8c8c"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "f5831784e6e54514"
  },
  "learn/email-capture-audit/index.html": {
   "changed_in_build": false,
@@ -1995,14 +1995,14 @@
   "hash": "d2f835d58f3cdb25"
  },
  "learn/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "cb660a2990f7089e"
+  "hash": "9f0f61f1bdde50fa"
  },
  "learn/internal-link-equity/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "666eb3dc1d09045e"
+  "hash": "3b238f939d36a5db"
  },
  "learn/internal-utm-links/index.html": {
   "changed_in_build": false,
@@ -2010,19 +2010,19 @@
   "hash": "e6229fe745385512"
  },
  "learn/javascript-rendering/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "4cb29a21c51fadee"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "150b2e772535b90a"
  },
  "learn/log-file-analysis/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-13",
-  "hash": "92faa4629c745229"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "90154df1022d2320"
  },
  "learn/marketing-tag-audit/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "035d75ad6437cb46"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "01878eb2d0c2d741"
  },
  "learn/page-weight/index.html": {
   "changed_in_build": false,
@@ -2050,9 +2050,9 @@
   "hash": "3ddbad7a10b42ba0"
  },
  "learn/site-monitoring/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "9dc37b322fd0804c"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "9772462ea2aa127e"
  },
  "learn/trust-and-authorship-signals/index.html": {
   "changed_in_build": false,
@@ -2068,11 +2068,6 @@
   "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "30aebaccaadfe878"
- },
- "learn/what-docket-got-wrong/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-22",
-  "hash": "cedc6248854b2ffc"
  },
  "learn/what-is-a-404-error/index.html": {
   "changed_in_build": false,
@@ -2135,9 +2130,9 @@
   "hash": "ec96819a22fdc17a"
  },
  "learn/www-vs-non-www/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-10",
-  "hash": "bb1d0decd9dbceaf"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "5eec0750f1c2d247"
  },
  "legal/chrome-extension/index.html": {
   "changed_in_build": false,
@@ -2145,29 +2140,29 @@
   "hash": "bea04a4d019b5249"
  },
  "legal/privacy/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "fa1e81822bf12e82"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "73237ba5749f1cc4"
  },
  "legal/refunds/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "54130c87d8acc366"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "cd2798a605318abb"
  },
  "legal/terms/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-03",
-  "hash": "0ce00331afcd4ea1"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "d301d4d4842143f4"
  },
  "mac-seo-audit-tool/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "7592ab5161e2d4c4"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "effaea1507e1a144"
  },
  "pricing/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "8f907d4c13f2d60a"
+  "hash": "13696df18cefd29d"
  },
  "score-card/index.html": {
   "changed_in_build": false,
@@ -2175,9 +2170,9 @@
   "hash": "f08e9a7e1344bb6b"
  },
  "support/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "c274bda3e01e221f"
+  "hash": "4ceb47d7447301d4"
  },
  "tools/ai-crawler-checker/index.html": {
   "changed_in_build": false,
@@ -2235,14 +2230,14 @@
   "hash": "3fc8319e463e4056"
  },
  "tools/website-checker/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "a16967b7b8c91e64"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "3d523d6421bf0598"
  },
  "vs/ahrefs-site-audit-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "a1928fe4fdaa4617"
+  "hash": "078de9e485111529"
  },
  "vs/bumblecrawl-alternative/index.html": {
   "changed_in_build": false,
@@ -2255,44 +2250,44 @@
   "hash": "d4dc5da67156253e"
  },
  "vs/crawler-sh-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "dff34575435292b9"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "82ecae5bca569e23"
  },
  "vs/crawlraven-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "5c62fa7af20b3a4a"
+  "hash": "78ff86d7d1436469"
  },
  "vs/google-search-console/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "68450a2f11bcbb14"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "e01d4f68772029be"
  },
  "vs/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "9c02866c23cbf903"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "97f7e2be7536ed22"
  },
  "vs/jetoctopus-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "aaaa22179efb3918"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "70c8f2f8552537d1"
  },
  "vs/lighthouse-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "014f7e4c2793c7e3"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "f9bf360ac2faac1c"
  },
  "vs/profound-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "022e6991c1867253"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "2d5ee89e169bbbc1"
  },
  "vs/screaming-frog-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "302112e3635feaa9"
+  "hash": "40285bda9786261d"
  },
  "vs/screaming-frog-vs-semrush/index.html": {
   "changed_in_build": false,
@@ -2300,43 +2295,43 @@
   "hash": "59c441eae1a3f6d9"
  },
  "vs/scrutiny-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "33665b41a5bb13e9"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "efbbfdfe576ccdef"
  },
  "vs/se-ranking-vs-screaming-frog/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "dfe81da78aa864e9"
+  "hash": "cb6bab55aba0371e"
  },
  "vs/semrush-site-audit-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "9ae5f7bd6a253ce5"
+  "hash": "400a4293dd575b56"
  },
  "vs/seomator-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "27ad338cebb442bb"
+  "hash": "0e8bc89a43a99a0a"
  },
  "vs/seoptimer-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "f8430561e3de65ef"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "f5a768bdd0139752"
  },
  "vs/sitebulb-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "e8efb11de4d1752f"
+  "hash": "4be13b25b6ef6886"
  },
  "vs/sitebulb-vs-jetoctopus/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-20",
-  "hash": "d8316b0283fa8934"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "9a629dc5fa31f220"
  },
  "vs/sitechecker-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "1118ce7c98ec5588"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "df3ccab21227601f"
  }
 }
