@@ -68,8 +68,14 @@ run("openssl", "req", "-newkey", "rsa:2048", "-nodes", "-keyout", "server.key", 
 (WORK / "ext").write_text("subjectAltName=DNS:docketseo.app,DNS:checkengineseo.com\nextendedKeyUsage=serverAuth\nbasicConstraints=CA:FALSE\n")
 run("openssl", "x509", "-req", "-in", "server.csr", "-CA", "ca.pem", "-CAkey", "ca.key", "-CAcreateserial", "-days", "2",
     "-extfile", "ext", "-out", "server.pem")
-run("sudo", "security", "authorizationdb", "write", "com.apple.trust-settings.admin", "allow")
-run("sudo", "security", "add-trusted-cert", "-d", "-r", "trustRoot", "-k", "/Library/Keychains/System.keychain", "ca.pem")
+for trust in (["sudo", "security", "add-trusted-cert", "-d", "-r", "trustRoot", "-k", "/Library/Keychains/System.keychain", "ca.pem"],
+              ["sudo", "launchctl", "asuser", "0", "security", "add-trusted-cert", "-d", "-r", "trustRoot", "-k", "/Library/Keychains/System.keychain", "ca.pem"]):
+    done = subprocess.run(trust, capture_output=True, text=True, timeout=60)
+    print("trust the test CA:", done.returncode, (done.stdout + done.stderr).strip()[-300:])
+    if not done.returncode:
+        break
+else:
+    sys.exit("FAIL this machine would not trust the test CA")
 run("sudo", "sh", "-c", "printf '127.0.0.1 docketseo.app\\n127.0.0.1 checkengineseo.com\\n0.0.0.0 www.googleapis.com\\n' >> /etc/hosts; "
     "dscacheutil -flushcache; killall -HUP mDNSResponder")
 server = subprocess.Popen(["sudo", sys.executable, str(HERE / "feed_server.py"), str(WORK)])
