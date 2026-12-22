@@ -41,7 +41,7 @@ PRICING = (
     "SEOProfy quotes an SEO audit at $500 to $5,000, read 22 December 2026.",
     "WebFX's survey says most businesses, 43%, pay $101 to $750 for an audit, read 22 December 2026.",
     "Ahrefs says agencies charge $3,209 a month on average for SEO, read 22 December 2026.",
-    "Check Engine finds and ranks what is wrong and shows the fix. It does not do the fixing for you.",
+    "Check Engine finds and ranks what is wrong. It writes each fix out for you to paste or hand to a developer.",
 )
 AUDIT_NOTE = (
     "SEOProfy quotes an SEO audit at $500 to $5,000 (source); "
