@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 30
     env:
       DOCKET_NO_COUNTS: "1"
