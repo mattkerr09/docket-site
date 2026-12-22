@@ -1387,7 +1387,11 @@ def thank_you() -> Path:
      it is attacker-controllable and this URL is the kind of thing people forward. -->
 <p id="ty-key-wrap" hidden><strong>Your license key:</strong>
   <code id="ty-key" style="user-select:all"></code>
-  <br><small>Also in your email. Paste it into <strong>Enter license key</strong>.</small></p>
+  <br><small>Also in your email.</small></p>
+<!-- A button, never a link: the click listeners read a link's address, and this one would hold the key. -->
+<p id="ty-open-wrap" hidden><button type="button" class="btn" id="ty-open">Open Docket with this key</button>
+  <br><small>Then press <strong>Activate</strong> in the app. Nothing opened? Download the app below, then press this
+  again, or paste the key into <strong>Enter license key</strong>.</small></p>
 
 <h2 id="ty-key-head">Find your license key</h2>
 <p>Docket needs it to show the full report and fix plan. Open the app, click
@@ -1395,7 +1399,8 @@ def thank_you() -> Path:
 terminal, <code>docket license --key YOUR-KEY</code> does the same thing.</p>
 <p>One license covers __COVERS__. The key is stored on your own computer.</p>
 </section>
-<p><a class="btn" href="/download/">Download Docket</a></p>
+<!-- A new tab: the key was taken out of this page's address, so leaving the page would lose it. -->
+<p><a class="btn" href="/download/" target="_blank" rel="noopener">Download Docket</a></p>
 <section id="ty-pro">
 <h2>Using the free version?</h2>
 <p>Free shows your score and names every problem. __PRO_VALUE__</p>
@@ -1478,6 +1483,13 @@ _THANK_YOU_JS = """
     $('ty-key').textContent = key;          // textContent, never innerHTML
     $('ty-key-wrap').hidden = false;
     if ($('ty-key-head')) $('ty-key-head').textContent = 'Your license key';
+    // The app fills the key in and waits for Activate. Only for a key in the exact shape the app accepts, and not on a
+    // phone, where there is no app to open.
+    if (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(key) && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+        && $('ty-open') && $('ty-open-wrap')) {
+      $('ty-open-wrap').hidden = false;
+      $('ty-open').addEventListener('click', function () { window.location.href = 'checkengine://activate?key=' + key; });
+    }
   }
 
   // Plausible "Purchase" with revenue, once per payment_id. The amount is the

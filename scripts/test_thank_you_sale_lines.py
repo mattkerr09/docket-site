@@ -138,8 +138,12 @@ def main():
     menu_removed = (b'<a href="/index/">The Index</a>', b'<a href="/best/">Best</a>', b'<a href="/how-to/">Fix it</a>')
     footer_added = (b'<a href="/best/">Best-of lists</a>', b'<a href="/how-to/">How-to fixes</a>',
                     b'<a href="https://kerrandcompanyholdings.com/affiliates/" rel="nofollow noopener">Earn with us</a>')
+    # The page's own Download button opens a new tab: the key is no longer in the address, so leaving the page loses it.
+    same_tab = b'<a class="btn" href="/download/">Download Docket</a>'
+    new_tab = b'<a class="btn" href="/download/" target="_blank" rel="noopener">Download Docket</a>'
+    assert raw.count(new_tab) == 1 and same_tab in base, "Expected one Download button that keeps this page open"
     assert [link for link in LINK.findall(raw) if link not in pro and link not in footer_added] == \
-        [link for link in LINK.findall(base) if link not in menu_removed], \
+        [link.replace(same_tab, new_tab) for link in LINK.findall(base) if link not in menu_removed], \
         "A thank-you link changed from the base page"
 
     page = raw.decode("utf-8")
