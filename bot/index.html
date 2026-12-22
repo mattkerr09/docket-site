@@ -16,7 +16,7 @@
 <meta name="description" content="What Check Engine's audit crawler does on your site, how fast it goes, and the robots.txt rule that asks it to stay out.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="168f202c019a">
+<meta name="build-id" content="bd30b77a4259">
 <link rel="canonical" href="https://checkengineseo.com/bot/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -662,7 +662,7 @@ a>.offer-slot{margin-inline-start:.35em}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine crawls a website, runs 202 checks across SEO, copy, speed, structured data, local visibility, AI search visibility and marketing conversion, and returns a ranked list of what to fix. The crawl and the report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.174/Check-Engine-SEO-1.3.174-arm64.dmg", "featureList": "202 checks, ranked action plan, PDF report, scheduled monitoring, competitor comparison, AI crawler access audit", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine crawls a website, runs 202 checks across SEO, copy, speed, structured data, local visibility, AI search visibility and marketing conversion, and returns a ranked list of what to fix. The crawl and the report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.175/Check-Engine-SEO-1.3.175-arm64.dmg", "featureList": "202 checks, ranked action plan, PDF report, scheduled monitoring, competitor comparison, AI crawler access audit", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Check Engine crawler", "description": "What Check Engine's audit crawler does on your site, how fast it goes, and the robots.txt rule that asks it to stay out.", "datePublished": "2026-09-23", "dateModified": "2026-11-10", "author": {"@type": "Person", "name": "Matthew Kerr", "description": "Builds Check Engine. Every number on this site comes from running it."}, "publisher": {"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "url": "https://checkengineseo.com/"}, "mainEntityOfPage": "https://checkengineseo.com/bot/", "inLanguage": "en"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Check Engine a search engine?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nothing it reads is indexed or published. Each request belongs to an audit somebody ran from their own computer, and the results stay on it."}}, {"@type": "Question", "name": "How do I stop Check Engine crawling my site?", "acceptedAnswer": {"@type": "Answer", "text": "Add a group for Docket-SEO-Audit with Disallow: / to your robots.txt. The person running an audit can switch robots.txt off for their own sites, so refusing the user agent at your server is the rule that always holds."}}, {"@type": "Question", "name": "Why does Check Engine follow Googlebot's rules rather than only its own?", "acceptedAnswer": {"@type": "Answer", "text": "Because an audit reports what search engines can reach. A group written for Check Engine by name is followed as well."}}]}</script>
 <!-- Privacy-friendly analytics by Plausible -->
@@ -700,6 +700,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </div></details>
 <a class="btn" href="/download/#buy" data-ev="Buy" data-ev-button="nav">Get Check Engine</a>
 </div></nav>
+<style>.sale-strip{display:flex;align-items:center;justify-content:center;gap:.6rem;height:2.25rem;padding:0 .5rem;overflow:hidden;white-space:nowrap;font-size:.8125rem;line-height:1.2;background:var(--surface-2);border-bottom:1px solid var(--border);color:var(--text)}.sale-strip[hidden]{display:none}.sale-strip a{display:inline-flex;align-items:center;height:1.75rem;font-weight:700;color:var(--brand);text-decoration:underline}.sale-strip .ss-short{display:none}@media(max-width:430px){.sale-strip .ss-long{display:none}.sale-strip .ss-short{display:inline}}</style>
+<aside class="sale-strip" aria-label="Sale" data-offer-once><span data-checkout-price="checkengine">50% off, only $19.50 until December 24</span><a href="/pricing/"><span>Get <span class="ss-long">Check Engine</span><span class="ss-short">it</span></span></a></aside>
 <script>
 (function () {
 // One formatter for the static generator and the browser. Keep inactive
@@ -1009,8 +1011,8 @@ seconds between requests to your site from each of them.</li>
 30 seconds between requests.</li>
 <li>If your server answers 429 or 503, it slows down, and honors a <code>Retry-After</code>
 header. If refusals keep coming, it stops and says so in the report.</li>
-<li>An audit reads 200 pages by default, and stops crawling new pages after
-15 minutes whatever it has reached.</li>
+<li>An audit of a whole site reads every page your robots.txt allows, at the pace above. The person running it can
+stop it at any time.</li>
 </ul>
 
 <h2>How robots.txt applies to it</h2>
