@@ -145,13 +145,10 @@ time.sleep(25)
 picture("after")
 print("feed requests:\n" + (WORK / "requests.log").read_text())
 
-home = WORK / "home"
-home.mkdir()
-engine = APP / "Contents/Resources/docket/docket"
-clean = dict(os.environ, HOME=str(home), CFFIXED_USER_HOME=str(home), DOCKET_HOME=str(home / "docket"))
-for name, extra in (("Google out of reach", []), ("Keep it private", ["--offline"])):
-    done = subprocess.run([str(engine), "audit", "https://example.com/", "-n", "1", "-q", "-f", "json", "-o", str(WORK / "speed.json"), *extra],
-                          capture_output=True, text=True, env=clean, timeout=400)
-    rows = [r for r in json.loads((WORK / "speed.json").read_text()).get("external", []) if r.get("key") == "local_speed"]
-    print("speed,", name, "->", rows[0].get("speed") if rows else f"no local reading (exit {done.returncode})")
+run("osascript", "-e", 'tell application id "app.docket.desktop" to quit', check=False)
+time.sleep(5)
+if GIVEN.get("speed"):
+    code = subprocess.run([sys.executable, str(HERE / "speed_check.py"), str(APP), GIVEN["to_version"]]).returncode
+    if code:
+        sys.exit(code)
 print("PASS", GIVEN["from_version"], "->", GIVEN["to_version"])
