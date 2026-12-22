@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """The update notes open with the sale line exactly as every page says it, once, and drop it when the sale ends."""
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 import build
+from offer_clock import snapshot
 
 FREE = "**Check Engine is free to try: run a full audit.**\n\nWhat changed."
 LINE = "50% off, only $19.50 until December 24"
@@ -29,6 +31,22 @@ class UpdateNotesSaleLine(unittest.TestCase):
             self.assertEqual(said.count("$19.50"), 1)
             self.assertTrue(said.endswith(FREE))
             self.assertEqual(self.notes(said, {"sale": False}), "Check Engine SEO 1.3.175\n\n" + FREE)
+
+    def test_each_sale_date_changes_only_the_notes_of_the_live_feed(self):
+        live = json.loads((build.SITE / "updater.json").read_text(encoding="utf-8"))
+        title, _, rest = live["notes"].partition("\n\n")
+        for moment, line in ((datetime(2026, 12, 25, 5, 0, 1, tzinfo=timezone.utc), "33% off, only $26.13 until January 31"),
+                             (datetime(2027, 2, 1, 5, 0, 1, tzinfo=timezone.utc), "")):
+            with TemporaryDirectory() as tmp, patch.dict(build.OFFER, snapshot(moment)):
+                path = Path(tmp) / "updater.json"
+                path.write_bytes((build.SITE / "updater.json").read_bytes())
+                build.sale_line_in_update_notes(path)
+                after = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual({k: v for k, v in after.items() if k != "notes"}, {k: v for k, v in live.items() if k != "notes"})
+            self.assertEqual(after["notes"].count("% off, only $"), 1 if line else 0)
+            self.assertNotIn("$19.50", after["notes"])
+            if line:
+                self.assertTrue(after["notes"].startswith(f"{title}\n\n**{line}.** [Buy Check Engine]("))
 
 
 if __name__ == "__main__":
