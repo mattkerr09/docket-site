@@ -1452,6 +1452,13 @@ def win_version() -> str:
     return download().get("win_version") or download()["version"]
 
 
+def speed_reader() -> str:
+    """Who measures page speed when Google doesn't. A Mac did first (1.3.178); the words widen by themselves once the
+    Windows installer is on that release too."""
+    lagging = tuple(int(n) for n in win_version().split(".")) < (1, 3, 178)
+    return "a Mac" if lagging else "the app"
+
+
 def win_setup_size_str() -> str:
     mb = download().get("win_setup_mb")
     return f"{mb:.1f} MB" if mb else ""

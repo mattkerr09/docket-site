@@ -24,6 +24,7 @@ def answer_values() -> dict:
         "N_LANES": R.N_LANES,
         "FREE_LINE": R.FREE_LINE,
         "KEY_REPORT_INSTRUCTION": R.KEY_REPORT_INSTRUCTION,
+        "SPEED_READER": F.speed_reader(),
     }
 
 

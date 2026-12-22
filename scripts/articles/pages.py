@@ -542,10 +542,10 @@ Docket asks your own server what it tells AI crawlers, refreshes its crawler kno
 {LEGACY_HOST + "/data/knowledge.json" if SITE_BRAND == "checkengine" else HOST}, checks whether the email addresses you publish can actually receive mail,
 fetches Core Web Vitals from Google PageSpeed Insights, and asks Google's public autocomplete
 for topic suggestions. <code>--offline</code>, or the offline
-tick in the desktop app, turns all {CONNECTORS_WORD} off and the audit still completes. The report then
-says which checks did not run rather than quietly scoring them.</p>
+tick in the desktop app, turns all {CONNECTORS_WORD} off and the audit still completes. {F.speed_reader().capitalize()} then measures page speed itself.
+The report says which checks did not run rather than quietly scoring them.</p>
 
-<p>Docket also asks {LEGACY_HOST + "/updater.json" if SITE_BRAND == "checkengine" else HOST} when it opens, and every thirty minutes while it stays open,
+<p>Docket also asks {HOST} when it opens, and every thirty minutes while it stays open,
 whether a newer version exists, and tells you if there is one. It sends nothing but the request
 itself, it never installs anything without you saying yes, and <code>Check for Updates…</code>
 in the Docket menu does the same thing on demand. It also makes a license check and sends three
@@ -2255,8 +2255,10 @@ macOS usually builds from the computer's name; on Windows, the computer name. Af
 id about once a day, when the app opens or an audit starts, and again if you deactivate. None
 of these requests carries anything about your audits, and no switch turns them off.</li>
 <li><strong>The update check, to this website.</strong> When the app opens, and every thirty
-minutes while it stays open, it asks <code>docketseo.app/updater.json</code> whether a newer
-version exists; <code>Check for Updates…</code> in the Docket menu asks on demand. It sends
+minutes while it stays open, it asks for our update file, to see whether a newer version exists:
+<code>checkengineseo.com/updater-darwin.json</code> on a Mac, <code>checkengineseo.com/updater-windows.json</code>
+on Windows. If it can't reach that, and on every version before 1.3.178, it asks
+<code>docketseo.app/updater.json</code>. <code>Check for Updates…</code> in the Docket menu asks on demand. It sends
 nothing but the request for that file. If you accept an update, the new build is downloaded
 from this site's releases on GitHub, and nothing installs without you saying yes. No switch
 turns the check off.</li>
@@ -2269,7 +2271,9 @@ Nothing else is sent. With &ldquo;Keep it private&rdquo; ticked in the crawl set
 neither, and shows the list price alone. Buy opens our buy page in your browser.</li>
 <li><strong>Google PageSpeed Insights, for Core Web Vitals.</strong> The addresses of up to five
 of your shallowest pages, homepage first, each sent to Google's PageSpeed Insights API, which
-then measures that page. It works without an API key, and the desktop app never sends one.</li>
+then measures that page. It works without an API key, and the desktop app never sends one.
+When Google gives no reading, or the check is off, {SPEED_APP} loads the first page three times
+on your own computer to measure it, and the reading stays in your report.</li>
 <li><strong>DNS, for email deliverability.</strong> The mail domains of the addresses your pages
 publish, leaving out free providers such as Gmail. Docket looks up their mail-server (MX) and
 address records, asking your computer's own DNS servers first and Cloudflare's and Google's public
@@ -2469,6 +2473,7 @@ it; we hold nothing separately.</p>
 <h2>Contact</h2>
 <p>Questions about privacy or anything else: <a href="/contact/">get in touch</a>.</p>
 """
+    body = body.replace("{SPEED_APP}", "the Mac app" if F.speed_reader() == "a Mac" else "the app")
     # The app's three retained addresses (updater, offer, knowledge) are NAMED here as plain text, not linked: this page is read by
     # people, and a link from this site to the old host fails the Quality Desk's sibling-link gate (21 Nov 2026). The addresses stay
     # in llms.txt and offer.json, where the installed apps and assistants read them.

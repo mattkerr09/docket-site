@@ -703,8 +703,8 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   <div class="card"><div class="card-ico">{ICONS['lock']}</div>
     <h3>Your audit stays on your computer</h3>
     <p>No account, and nothing about the site you audit is sent to us. The report leaves your computer
-    only when you export it. Page speed and topic ideas come from Google; tick &ldquo;Keep it private&rdquo; to skip
-    them. <a href="/legal/privacy/">The privacy page</a> has the full list.</p></div>
+    only when you export it. Page speed and topic ideas come from Google. Tick &ldquo;Keep it private&rdquo; to skip
+    Google, and {F.speed_reader()} measures page speed itself. <a href="/legal/privacy/">The privacy page</a> has the full list.</p></div>
 </div>
 </div></section>
 <!-- ================= FREE AI CRAWLER CHECK ================= -->
@@ -941,8 +941,8 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
     number, not a guess. <a href="/how-to/outrank-a-bigger-competitor/">See what it finds</a>.</p></div>
   <div class="card"><div class="card-ico">{ICONS['lock']}</div>
     <h3>The report stays on your computer</h3>
-    <p>No account, and we never see the site you audit or its results. Page speed and topic ideas come from
-    Google: tick &ldquo;Keep it private&rdquo; to skip them. <a href="/legal/privacy/">How it handles your
+    <p>No account, and we never see the site you audit or its results. {"On a Mac you get" if F.speed_reader() == "a Mac" else "You get"} a page
+    speed reading even with &ldquo;Keep it private&rdquo; ticked, measured on your own computer. <a href="/legal/privacy/">How it handles your
     data</a>.</p></div>
   <div class="card"><div class="card-ico">{ICONS['order']}</div>
     <h3>A CLI, and an MCP server for your AI assistant</h3>
@@ -1068,8 +1068,8 @@ FAQ = [
      "the public issue tracker instead."),
     ("Does Docket send my site data anywhere?",
      "The crawl and the report stay on your computer, and there is no account. Page speed and topic "
-     "ideas come from Google, which is sent your main page addresses and topic words; tick “Keep it "
-     "private” to skip them. The full list is on the privacy page."),
+     "ideas come from Google, which is sent your main page addresses and topic words. Tick “Keep it "
+     f"private” to skip Google, and {F.speed_reader()} measures page speed itself. The full list is on the privacy page."),
     ("How is Docket different from Screaming Frog?",
      # ⚠️ Kept from the earlier answer, whose history matters: it used to say
      # "Screaming Frog renders JavaScript … Docket does not", which was false —

@@ -84,7 +84,7 @@
     "id": "data",
     "stage": "Before you buy",
     "question": "Where do my crawl and report go?",
-    "answer": "The crawl and report stay on your computer, and there is no account. The app sends three anonymous counts, with no site address or audit result. Optional checks reach outside it, including Google PageSpeed and Google's autocomplete. The offline option turns those optional checks off.",
+    "answer": "The crawl and report stay on your computer, and there is no account. The app sends three anonymous counts, with no site address or audit result. Optional checks reach outside it, including Google PageSpeed and Google's autocomplete. The offline option turns those optional checks off, and {SPEED_READER} then measures page speed itself.",
     "source": {
       "source_path": "/download/",
       "claim": ["There is no account to create.", "The crawl and the report stay on your computer.", "The app sends three anonymous counts", "Nothing about your site or audit results reaches us.", "fetches Core Web Vitals from Google PageSpeed Insights", "asks Google's public autocomplete", "or the offline tick in the desktop app"]

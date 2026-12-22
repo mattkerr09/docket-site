@@ -73,7 +73,7 @@ can <a href="/how-to/audit-your-site-from-an-ai-assistant/">run an audit through
 <p>Audits run on your computer, and the reports stay there. The app goes online to read the site you audit and the links on it,
 to check your license and to look for updates. It also sends us three anonymous counts, with no site address or audit result.
 Some checks ask Google or DNS about the site: page speed, search suggestions and
-mail setup. You can turn those off with one box. <a href="/legal/privacy/">The privacy page lists every request</a>.</p>
+mail setup. You can turn those off with one box, and {F.speed_reader()} then measures page speed itself. <a href="/legal/privacy/">The privacy page lists every request</a>.</p>
 
 <h2>Who makes it</h2>
 <p>Matthew Kerr writes it, and Kerr &amp; Company LLC sells it. <a href="/about/">More about us</a>.</p>
