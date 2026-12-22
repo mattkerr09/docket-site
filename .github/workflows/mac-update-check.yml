@@ -12,7 +12,11 @@ permissions:
 
 jobs:
   check:
-    runs-on: macos-15-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [macos-15-intel, macos-15]
+    runs-on: ${{ matrix.machine }}
     timeout-minutes: 30
     env:
       DOCKET_NO_COUNTS: "1"
@@ -25,7 +29,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mac-update-check
+          name: mac-update-check-${{ matrix.machine }}
           path: |
             ${{ runner.temp }}/mac-check/*.png
             ${{ runner.temp }}/mac-check/*.log
