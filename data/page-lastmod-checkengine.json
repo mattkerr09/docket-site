@@ -5,7 +5,7 @@
   "hash": "91ea3b3874607875"
  },
  "ai-assistants/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "ecfc7754053f527a"
  },
@@ -920,7 +920,7 @@
   "hash": "6184ddd4979480b4"
  },
  "audit-any-website/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "b2f75f9e7b610d0c"
  },
@@ -1862,7 +1862,7 @@
  "index.html": {
   "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "c4e0dca7d3085251"
+  "hash": "0f3ff2415a19ca15"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -2300,7 +2300,7 @@
   "hash": "59c441eae1a3f6d9"
  },
  "vs/scrutiny-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "2db13614e4dd4bb1"
  },
