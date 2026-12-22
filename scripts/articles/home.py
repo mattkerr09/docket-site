@@ -64,6 +64,9 @@ HERO = json.loads((DATA.parent / "hero-recording.json").read_text())
 #: run: `docket-app/scripts/shot_free.mjs` writes this file in the same pass as the picture
 #: (site/assets/free-result.webp), so a re-shoot re-captions itself.
 FREE = json.loads((DATA.parent / "free-run.json").read_text())
+#: The first screen's own picture: one free audit in 1.3.174 on 22 December 2026. A computer sees the worst problem with its
+#: fix, a phone the score. Neither has a price in it, so no sale can make it wrong.
+SHOWN = json.loads((DATA.parent / "home-result.json").read_text())
 
 #: The "This is the actual report" image is page 1 of the sample PDF, and these are the figures that page prints:
 #: scripts/make_sample_report.py writes both in the same run, on every ship, so a new report re-captions itself.
@@ -505,23 +508,27 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
    wider screen. */
 @media(max-width:700px){{
   .hero-main .eyebrow,.hero-main .hero-jobs{{display:none}}
-  .hero-main .hero-h1{{font-size:clamp(1.75rem,8.4vw,2.6rem);line-height:1.1;margin-bottom:.75rem}}
+  .hero-main .hero-h1{{font-size:clamp(1.35rem,7vw,2.6rem);line-height:1.12;margin-bottom:.7rem}}
   .hero-main .hero-sub{{font-size:var(--t-md);line-height:1.45;margin-bottom:.35rem}}
   .hero-main .hero-get{{color:var(--text);margin-bottom:.8rem}}
   /* The order on a phone: headline, form, what you get, the score from the real result, the price and Buy, the rest.
-     The picture is zoomed to its score card, which a phone's width can show at a readable size. */
+     The picture is the score card, which a phone's width can show at a readable size. */
   .hero-sec .hero-grid{{display:flex;flex-direction:column;align-items:stretch;gap:0}}
   .hero-sec .hero-main{{display:contents}}
   .hero-main>*{{order:6}}
   .hero-main>.hero-h1{{order:1}}
-  .hero-main>#home-check-phone{{order:2;margin-bottom:.75rem}}
+  .hero-main>#home-check-phone{{order:2;margin-bottom:.65rem}}
+  /* The box and its button say what they do, so the label is kept for screen readers only. */
+  #home-check-phone label{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+  #home-check-phone p{{margin-top:.45rem;font-size:.82rem}}
   .hero-main>.hero-get{{order:3}}
   .hero-sec .hero-free{{order:4;margin:0 0 .8rem;width:100%;align-self:stretch}}
   .hero-main>.price-card{{order:5;margin-bottom:.9rem}}
   .hero-sec .hero-notes{{order:7;margin-top:1.2rem}}
-  .hero-free-view{{overflow:hidden;aspect-ratio:3.45;border:1px solid var(--border-strong);border-radius:var(--radius-md)}}
-  .hero-free .hero-free-view img{{width:149%;max-width:none;margin:-13.5% 0 0 -24.5%;border:0;border-radius:0;box-shadow:none}}
-  .hero-free figcaption{{margin-top:.35rem;line-height:1.4}}
+  .hero-free img{{border-radius:var(--radius-md)}}
+  .hero-free figcaption{{display:none}}
+  .hero-sec .price-card{{padding-top:.8rem}}
+  .hero-sec .price-card>.price-card-h{{order:5;margin:.8rem 0 0}}
   #home-check-phone .checker-row{{flex-wrap:nowrap}}
   #home-check-phone input{{flex:1 1 0;width:0}}
   #home-check-phone .btn{{flex:none;padding-inline:.9rem}}
@@ -569,7 +576,7 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   .hero-sec .checkout-price{{min-height:4.2rem}}
   .hero-sec .price-card .buy-btn{{grid-column:1;padding:.6rem .5rem;font-size:var(--t-md);text-align:center}}
   .hero-sec .price-card>.phone-download,.hero-sec .phone-download>.hero-cta{{display:contents}}
-  .hero-sec .phone-download [data-phone-send]{{order:4;grid-column:2;margin:0;padding:.6rem .5rem;align-content:center;text-align:center}}
+  .hero-sec .phone-download [data-phone-send]{{order:4;grid-column:2;margin:0;padding:.6rem .2rem;font-size:min(var(--t-md),3.75vw);align-content:center;text-align:center}}
   .hero-sec .phone-download p{{grid-column:1/-1;order:5;margin:.6rem 0 0}}
   @media(max-width:389px){{.hero-sec .checkout-price strong,.hero-sec .checkout-price span{{font-size:13px}}}}
   @media(max-width:350px){{.hero-sec .checkout-price{{min-height:5.7rem}}}}
@@ -590,10 +597,13 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   {hero_card("home-hero", try_app="home-try-free")}
 </div>
 <figure class="hero-free">
-  <div class="hero-free-view"><img src="/assets/free-result.webp" width="{FREE['image']['width']}" height="{FREE['image']['height']}"
-       alt="Check Engine's free result for {FREE['target']}: a score of {FREE['score']} out of 100, grade {FREE['grade']}, {FREE['problems']} problems found, the most important one shown in full with its fix, and {FREE['more']} more whose fixes come with Buy."
-       decoding="async" fetchpriority="high"></div>
-  <figcaption>The free audit of our own company site, in the app. <strong>{FREE['score']}/100, {FREE['problems']} problems, every one named, the worst in full.</strong></figcaption>
+  <picture>
+    <source media="(max-width:700px)" srcset="{SHOWN['score_card']['file']}" width="{SHOWN['score_card']['width']}" height="{SHOWN['score_card']['height']}">
+    <img src="{SHOWN['fix']['file']}" width="{SHOWN['fix']['width']}" height="{SHOWN['fix']['height']}"
+       alt="Check Engine's free result for {SHOWN['target']}, scored {SHOWN['score']} out of 100: the most important of its {SHOWN['problems']} problems, “{SHOWN['shown']}”, with the fix written out."
+       decoding="async" fetchpriority="high">
+  </picture>
+  <figcaption>The free audit of our own company site, in the app. <strong>{SHOWN['score']}/100, {SHOWN['problems']} problems, every one named, the worst in full.</strong></figcaption>
   {home_check("home-check")}
 </figure>
 {HOME_CHECK_SCRIPT}

@@ -304,7 +304,17 @@ git push -q origin main
 
 echo "==> publish site/ to gh-pages"
 git branch -D gh-pages-tmp >/dev/null 2>&1 || true
-git subtree split --prefix site -b gh-pages-tmp >/dev/null
+# One new commit holding the built site/ folder, on top of what is published now. `git subtree split` did the same by
+# replaying every commit on main (2,316 on 22 Dec 2026), which took over 20 minutes of every publish on a busy Mac.
+PUBLISHED=""
+if git fetch -q origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages 2>/dev/null; then
+  PUBLISHED="$(git rev-parse --verify -q refs/remotes/origin/gh-pages)"
+  # A publish that carried updater files has them in its last commit only; building on the one before keeps them out of history.
+  if git cat-file -e "$PUBLISHED:updates" 2>/dev/null; then PUBLISHED="$(git rev-parse --verify -q "$PUBLISHED^" || true)"; fi
+fi
+PAGES="$(git commit-tree "HEAD:site" ${PUBLISHED:+-p "$PUBLISHED"} -m "${1:-site: rebuild}")"
+[ -n "$PAGES" ] || { echo "FAIL  could not make the commit to publish" >&2; exit 1; }
+git branch gh-pages-tmp "$PAGES"
 "$PY" scripts/stage_updates_mirror.py --publish gh-pages-tmp
 git push -qf origin gh-pages-tmp:gh-pages
 git branch -D gh-pages-tmp >/dev/null

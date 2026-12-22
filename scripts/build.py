@@ -29,7 +29,7 @@ import search_quality_cut
 sys.path.append(str(HERE / "articles"))
 
 import facts as F  # noqa: E402
-from render import BASE, DATA, MAC_HW, MACOS, PRICE, PROCESSOR, SITE, SUPPORT_EMAIL, WINDOWS, render, with_next_step  # noqa: E402
+from render import BASE, DATA, MAC_HW, MACOS, OFFER, PRICE, PROCESSOR, SITE, SUPPORT_EMAIL, WINDOWS, render, with_next_step  # noqa: E402
 from render import DOWNLOAD_TARGETS, LANDING_SOURCE_PATTERN  # noqa: E402
 from render import content_date as _content_date  # noqa: E402
 
@@ -2280,11 +2280,31 @@ def main() -> int:
     build_id = stamp_build_id()
     print(f"build id {build_id}. Stamped into every page and data/build-id.txt")
 
+    sale_line_in_update_notes()
     print(f"built {len(pages)} pages")
     for p in sorted(pages):
         print("  " + p.relative_to(SITE.parent).as_posix())
     return 0
 
+
+
+def sale_line_in_update_notes(path: Path = SITE / "updater.json") -> None:
+    """The sale, first thing under the title of the update notes while it runs, and gone once it ends. The version, the
+    signatures and the links are left exactly as the release wrote them."""
+    if not path.is_file():
+        return
+    raw = path.read_text(encoding="utf-8")
+    data = json.loads(raw)
+    title, _, rest = data["notes"].partition("\n\n")
+    rest = re.sub(r"^\*\*Check Engine is \$[^\n]*\n\n", "", rest)
+    if OFFER["sale"]:
+        price = re.sub(r"^\d+% off, ", "", OFFER["text"].rstrip("."))
+        rest = (f"**Check Engine is {price}, paid once.** "
+                f"[Buy Check Engine](https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=release-notes)\n\n{rest}")
+    data["notes"] = f"{title}\n\n{rest}"
+    new = json.dumps(data, indent=2, ensure_ascii=raw.isascii()) + ("\n" if raw.endswith("\n") else "")
+    if new != raw:
+        path.write_text(new, encoding="utf-8")
 
 
 #: Pages that discuss another product must let the reader age the claim.
