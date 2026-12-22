@@ -5,6 +5,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 WORK = pathlib.Path(os.environ["RUNNER_TEMP"]) / "mac-check"
 WORK.mkdir(parents=True, exist_ok=True)
 GIVEN = json.loads((HERE / "inputs.json").read_text())
+ARM = platform.machine() == "arm64"
+GIVEN.update(GIVEN["arm64" if ARM else "x86_64"])
 APP = pathlib.Path("/Applications/Check Engine SEO.app")
 LOG = WORK / "app.log"
 
@@ -59,7 +61,7 @@ archive = urllib.request.urlopen(GIVEN["archive"]).read()
 print("offered archive", len(archive), "bytes, sha256", hashlib.sha256(archive).hexdigest())
 (WORK / "feed.json").write_text(json.dumps({"version": GIVEN["to_version"], "notes": "Test feed on this machine.",
     "pub_date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-    "platforms": {"darwin-aarch64": {"signature": signature, "url": GIVEN["archive"]}}}))
+    "platforms": {"darwin-aarch64" if ARM else "darwin-x86_64": {"signature": signature, "url": GIVEN["archive"]}}}))
 
 os.chdir(WORK)
 run("openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-keyout", "ca.key", "-out", "ca.pem",
