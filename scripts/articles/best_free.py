@@ -23,11 +23,11 @@ _SF_YEAR = re.search(r"\$\d+", READINGS["rq-screaming-frog"][1][0]).group()
 #: 22 Nov 2026 (AI visibility, CEO go, fix 3): ChatGPT's E6 and E10 ("free website SEO audit tool", "how to check my website for
 #: technical SEO issues for free") named Seobility, SEOptimer and PageSpeed Insights beside Screaming Frog, Ahrefs and Search Console,
 #: and this page covered only the last three. Every figure is single-quoted data with its own reading date (verify_numbers reads
-#: triple-quoted prose). Readings: docket-competitors.md, 22 Nov 2026 entry on the free-tool checks.
+#: triple-quoted prose). Readings: docket-competitors.md, 22 Nov 2026 entry on the free-tool checks; Seobility's own pages again on 21 December.
 _MORE_FREE = (
     ('Seobility SEO Checker', 'Analyzes any single web page for free, with no account named on the page read.',
-     'A full-site audit is a Premium feature: a free 14-day trial, then $69 a month.',
-     (('SEO Checker', 'https://www.seobility.net/en/seocheck/'),), '22 November 2026'),
+     'A full-site audit is a Premium feature: a free 14-day trial, then $69.90 a month, or 59.90 euros plus VAT, depending on the currency you choose.',
+     (('SEO Checker', 'https://www.seobility.net/en/seocheck/'), ('Seobility pricing', 'https://www.seobility.net/en/pricing/')), '21 December 2026'),
     ('SEOptimer', 'No ongoing free plan is listed on its pricing page; each plan offers a 7-day free trial.',
      'Plans are $29, $39 and $59 a month. Its site refuses automated readers, so the plans were read by hand on 9 November 2026 and our reader was refused again on 22 November.',
      (('SEOptimer pricing', 'https://www.seoptimer.com/pricing'),), '9 November 2026'),
@@ -48,7 +48,7 @@ def _more_free_tools() -> str:
         '<div class="wrap-tbl"><table class="cmp"><caption>Seobility, SEOptimer and PageSpeed Insights: free use and its limit</caption>\n'
         '<thead><tr><th scope="col">Tool</th><th scope="col">Free use</th><th scope="col">Beyond free</th><th scope="col">Dated source</th></tr></thead>\n'
         f'<tbody>{rows}</tbody></table></div>\n'
-        '<p class="verified-note">Checked on Seobility\'s, SEOptimer\'s and Google\'s own pages: Seobility and PageSpeed Insights on 22 November 2026, '
+        '<p class="verified-note">Checked on Seobility\'s, SEOptimer\'s and Google\'s own pages: Seobility on 21 December 2026, PageSpeed Insights on 22 November 2026, '
         'SEOptimer on 9 November 2026 (read by hand). Each row links the page used.</p>\n'
         '<p>Check Engine\'s free app is a different kind of free: a full audit of your site with no key, showing the score, every problem by name '
         'and the main problem with its fix. The full plan and the report exports need a license.</p>')
