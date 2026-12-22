@@ -38,6 +38,13 @@ def main() -> int:
             assert run(hold, wrong).returncode == 1, f"only exactly 1 may pass the brake, not {wrong!r}"
         forward = run(hold, "1")
         assert forward.returncode == 0 and "on purpose" in forward.stdout, forward
+        for app in ("docket-mac", "docket-windows"):
+            hold.unlink(missing_ok=True)
+            own = Path(tmp) / f"{app}.json"
+            own.write_text("{}")
+            held = run(hold, None)
+            assert held.returncode == 1 and f"release {app} --clear" in held.stdout, held
+            own.unlink()
     deploy = (GUARD.parent / "deploy.sh").read_text()
     first_gate = deploy.index('echo "==> build"')
     assert deploy.index("docket_brake_guard") < first_gate, "the guard must run before anything is built or pushed"

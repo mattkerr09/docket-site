@@ -28,10 +28,13 @@ answers the question "would an installed copy actually update".
     python3 scripts/verify_updater_live.py
     python3 scripts/verify_updater_live.py --from 1.1.20   # would this build update?
     python3 scripts/verify_updater_live.py --expect 1.1.34 # is the release live?
+    python3 scripts/verify_updater_live.py --system mac    # what a Mac on 1.3.178 or later reads (or windows)
 """
 from __future__ import annotations
 
-from brand import LEGACY_BASE
+import app_path
+from brand import BASE, LEGACY_BASE
+from platform_feeds import FEEDS
 
 import argparse
 import base64
@@ -46,7 +49,7 @@ import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-MANIFEST_URL = LEGACY_BASE + "/updater.json"
+MANIFESTS = {"shared": LEGACY_BASE + "/updater.json", "mac": f"{BASE}/{FEEDS['darwin']}", "windows": f"{BASE}/{FEEDS['windows']}"}
 UA = {"User-Agent": "docketseo-updater-live/1.0"}
 
 
@@ -78,7 +81,10 @@ def main() -> int:
                              "manifest never catches up to it")
     parser.add_argument("--settle", type=int, default=90, metavar="SECONDS",
                         help="how long to allow the CDN to catch up (default 90)")
+    parser.add_argument("--system", choices=sorted(MANIFESTS), default="shared",
+                        help="whose update file: a Mac's, a Windows PC's, or the shared one copies before 1.3.178 read")
     args = parser.parse_args()
+    MANIFEST_URL = MANIFESTS[args.system]
 
     # 1. the manifest, as served
     try:
@@ -136,7 +142,7 @@ def main() -> int:
                 f"else about that manifest may be perfectly valid — a stale "
                 f"manifest is coherent, downloads and verifies — and every "
                 f"installed copy will go on believing it is current. Check that "
-                f"the deploy published site/updater.json.")
+                f"the deploy published site/{MANIFEST_URL.rsplit('/', 1)[-1]}.")
 
     # 2. would an installed build take it?
     installed = args.installed
@@ -156,8 +162,7 @@ def main() -> int:
 
     try:
         pubkey = json.loads(
-            (ROOT.parent / "docket-app" / "ui" / "src-tauri"
-             / "tauri.conf.json").read_text())["plugins"]["updater"]["pubkey"]
+            (app_path.find() / "ui" / "src-tauri" / "tauri.conf.json").read_text())["plugins"]["updater"]["pubkey"]
     except Exception as exc:                                  # noqa: BLE001
         return fail(f"could not read the updater pubkey: {type(exc).__name__}")
 
