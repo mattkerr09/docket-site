@@ -127,6 +127,10 @@ if it supports your case.</li>
 For a Mac or Windows report, include your macOS or Windows version.
 <a href="/contact/">More: reporting a crash or bug</a>.</p>
 
+<h2 id="lost-key">I can't find my license key</h2>
+<p>The key came by email from Dodo Payments, with your receipt. Search your inbox and spam folder for "Dodo Payments".
+If it isn't there, email <a href="mailto:{R.SUPPORT_EMAIL}">{R.SUPPORT_EMAIL}</a> from the address you used at checkout and we'll find it.</p>
+
 <h2>A license or payment problem</h2>
 <p>Email <a href="mailto:{R.SUPPORT_EMAIL}">{R.SUPPORT_EMAIL}</a> or reply to your receipt.
 These requests carry a name and order reference, so keep them out of the public tracker.

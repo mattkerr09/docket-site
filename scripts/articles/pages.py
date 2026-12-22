@@ -406,6 +406,8 @@ The delay is real and the reason given for it was invented, so the reason is gon
 <p>There is no security prompt to get past: the app is notarized, so macOS verifies it with
 Apple and opens it.</p>
 
+<p>Questions, or a key you can't find? Email <a href="mailto:{BILLING_EMAIL}">{BILLING_EMAIL}</a> or see <a href="/support/">support</a>.</p>
+
 <h2>The command line</h2>
 <p>The same engine ships as a CLI, {CLI_LABEL}, inside the app bundle. It is the whole product, not a
 cut-down version, and it has ten subcommands.</p>

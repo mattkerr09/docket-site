@@ -1824,6 +1824,8 @@ receipt and you get every cent back, to whatever you paid with. There are no con
 form. The refund revokes the key, so within roughly a day the app goes back to the free
 version.</p>
 
+<p>Questions, or a key you can't find? Email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a> or see <a href="/support/">support</a>.</p>
+
 <h2>What is free</h2>
 <p>{FREE_LINE} The free version needs no key and no account and runs the same full audit, so
 you can see how much is wrong on your site, and the worst of it, before you pay for the rest.</p>
