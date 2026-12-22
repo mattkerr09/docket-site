@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import ast
 import csv
-import datetime
 import hashlib
 import html
 from html.parser import HTMLParser
@@ -28,11 +27,6 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def vs_run_phrase():
-    # The SE Ranking page's recorded audit of our own (old) host. Derived from the run's data, so a re-recording moves it.
-    run = json.loads((ROOT / "data/vs-run.json").read_text())
-    day = datetime.date.fromisoformat(run["date"])
-    return f"real audit of docketseo.app on {day.day} {day.strftime('%B %Y')}: {run['pages']} pages"
 SAMPLES = ("index.html", "download/index.html", "vs/screaming-frog-alternative/index.html",
            "learn/seo-audit/index.html", "ai-assistants/index.html",
            "how-to/write-title-tags-that-fit/index.html", "legal/privacy/index.html",
@@ -108,8 +102,6 @@ def check_history(site):
         "how-to/outrank-a-bigger-competitor": (
             "$ docket attack https://docketseo.app https://www.screamingfrog.co.uk/seo-spider/",
             "you: docketseo.app was not found"),
-        "vs/se-ranking-vs-screaming-frog": (
-            vs_run_phrase(),),
         "learn/ai-substitution": ("Run against docketseo.app it assessed",),
         "learn/internal-link-equity": ("crawled docketseo.app, built the internal link graph",),
         "how-to/sitemap-urls-that-are-not-stale": ("Auditing docketseo.app, the host answered",),
@@ -131,7 +123,7 @@ def check_history(site):
     assert f"On {NEW_HOST} it is the defense holding most of the site up." in substitution
     assistants = words((site / "ai-assistants/index.html").read_text())
     assert f"Check {NEW_HOST}/pricing/ for SEO problems" in assistants
-    for route in ("vs/ahrefs-site-audit-alternative", "vs/seoptimer-alternative"):
+    for route in ("vs/ahrefs-site-audit-alternative",):
         assert "after auditing docketseo.app:" in words((site / route / "index.html").read_text())
     home = Page((site / "index.html").read_text())
     assert "auditing this site, recorded" not in " ".join(home.words)

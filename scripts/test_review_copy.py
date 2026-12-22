@@ -123,7 +123,7 @@ class ReviewCopyTests(unittest.TestCase):
                   "how-to/outrank-a-bigger-competitor", "how-to/redirect-http-to-https",
                   "how-to/sitemap-urls-that-are-not-stale", "", "learn/ai-substitution",
                   "learn/dead-contact-address", "learn/internal-link-equity",
-                  "vs/se-ranking-vs-screaming-frog", "ai-assistants")
+                  "ai-assistants")
         for route in routes:
             with self.subTest(page=route, brand=brand.SITE_BRAND):
                 text = visible(self.raw(route).split('<main id="main">', 1)[1])

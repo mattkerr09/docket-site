@@ -16,7 +16,6 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-import brand
 from articles import comparisons as C
 from test_measured_answers import Visible
 from test_real_questions_1120 import check_article_date, article_html, prose, schemas, shingles, similarity
@@ -27,7 +26,7 @@ GENERATOR = 'scripts/articles/comparisons.py'
 PAGE = 'vs/seoptimer-alternative/index.html'
 URL = '/vs/seoptimer-alternative/'
 QUESTION = 'What is better than SEOptimer?'
-MODIFIED = '2026-11-21'
+MODIFIED = '2026-12-22'
 KEPT_HREFS = {
     '/vs/',
     '/best/free-seo-audit-tools/',
@@ -55,10 +54,10 @@ def check_page(raw):
     description = unescape(re.search(r'<meta name="description" content="([^"]*)"', raw).group(1))
     assert len(description) < 155, 'description too long'
     body = article_html(raw)
-    lede = Visible(body.split('<h2>', 1)[0]).text()
+    lede = Visible(body.split('<h2', 1)[0]).text()
     assert f'from ${C._SEOPT_LO} a month' in lede, 'starting price missing'
     assert C.CHECKED_HUMAN['seoptimer'] in lede, 'read date missing'
-    assert 'stay with SEOptimer' in lede and brand.html('pick Docket') in lede, 'choice missing'
+    assert 'Stay with SEOptimer' in lede and 'use Check Engine' in lede, 'choice missing'
     alternatives = body.split('<h2>Other SEOptimer alternatives, by what you need</h2>', 1)[1]
     table = re.search(r'<div class="wrap-tbl"><table\b[^>]*>(.*?)</table></div>', alternatives, re.S)
     assert table, 'alternatives table wrapper missing'

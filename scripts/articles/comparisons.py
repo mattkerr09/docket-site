@@ -2000,6 +2000,31 @@ page allowance.</p>
     )
 
 
+OWNERSHIP = 'We make Check Engine and earn money when you buy it.'
+
+
+def _our_run() -> str:
+    """The one run of ours these pages use: Check Engine on a site we own (data/windows-crawl-test-2026-12-22.json),
+    and the picture of a free result on our company site (data/home-result.json). No rival tool was run."""
+    try:
+        from windows_test import CE, CE_SECONDS, DAY, SITE_TESTED, machine_words
+    except ModuleNotFoundError:
+        from articles.windows_test import CE, CE_SECONDS, DAY, SITE_TESTED, machine_words
+    shown = json.loads((DATA / "home-result.json").read_text(encoding="utf-8"))
+    titles = [t["title"] for t in CE["titles"]]
+    named = [t for t in titles if "same search" in t or "only one internal link" in t]
+    assert len(named) == 2, "the findings quoted here are not in the test file"
+    items = "".join(f"<li>{html.escape(t)}.</li>" for t in named)
+    return f"""
+<p data-run-summary="true">On {DAY} we ran the free version of Check Engine {CE['version']} on <strong>{SITE_TESTED}</strong>, a site we own,
+on {machine_words()}. It read {CE['addresses']} addresses in {CE_SECONDS} seconds, scored the site {CE['score']} out of 100 and named {CE['problems']} problems.
+Two of them:</p>
+<ul>{items}</ul>
+<figure class="shot"><img src="{shown['fix']['file']}" width="{shown['fix']['width']}" height="{shown['fix']['height']}" loading="lazy" decoding="async"
+     alt="Check Engine showing the most important problem in full: {shown['shown']}, with why it matters, the fix and the code to paste">
+<figcaption>What a fix looks like in the free version, here on our own company site, {shown['target']}.</figcaption></figure>"""
+
+
 def seoptimer() -> Path:
     """The cheapest subscription a buyer comparing Docket will find, and it wins on one thing.
 
@@ -2022,111 +2047,83 @@ def seoptimer() -> Path:
     confined to what each vendor publishes about its own product.
     """
     body = f"""
-<p class="lede"><strong>The short answer:</strong> the SEOptimer alternative that fits depends on what you use SEOptimer
-for. It is a cloud audit tool from ${_SEOPT_LO} a month, with white-label PDF reports, a lead generation
-tool on its top plan, and a fixed number of crawls on every plan. Its prices were last read on
-{CHECKED_HUMAN["seoptimer"]}. Docket is an audit you run on your own
-computer, bought once for {PRICE_COMPACT}, with no crawl meter, a free version, and reports that can carry your name and logo.
-If you want a lead generation tool or a monthly cloud service built for selling audits, stay with SEOptimer. If you want
-to hand clients a report under your own name, or re-run audits as often as you like, pick Docket.</p>
+<p id="measured-answer">To replace SEOptimer without a monthly bill, use Check Engine on a Mac or Windows PC: you pay once, and nothing counts your crawls.
+SEOptimer starts from ${_SEOPT_LO} a month (read {CHECKED_HUMAN["seoptimer"]}). Stay with SEOptimer if you want its lead generation tool,
+and pick SiteOne Crawler if you want a free technical report.</p>
+<p class="ownership">{OWNERSHIP}</p>
+<p id="one-time-price">{check_engine_answer()}</p>
 
-<h2>At a glance</h2>
-<p class="table-note">Read from SEOptimer's pricing page on {CHECKED_HUMAN["seoptimer"]}. Each plan
-offers a {_SEOPT_TRIAL_DAYS} day free trial.</p>
+<h2>Which one fits you</h2>
+<ul>
+<li><strong>A list of repairs in order, paid once:</strong> Check Engine.</li>
+<li><strong>Free and open source, on Windows, macOS or Linux:</strong> SiteOne Crawler.</li>
+<li><strong>A lead generation tool, to win audit clients:</strong> SEOptimer.</li>
+<li><strong>Raw crawl data that you read yourself:</strong> Screaming Frog.</li>
+</ul>
+
+<h2>SEOptimer's monthly plans against one payment</h2>
+<p class="table-note">Plans read from <a href="https://www.seoptimer.com/pricing" rel="nofollow noopener">SEOptimer's pricing page</a>
+on {CHECKED_HUMAN["seoptimer"]}. Each plan offers a {_SEOPT_TRIAL_DAYS} day free trial.</p>
 <div class="wrap-tbl"><table class="cmp">
-<thead><tr><th>Plan</th><th>Monthly price</th><th>Crawls a month</th><th>What the plan names</th></tr></thead>
+<thead><tr><th>Plan</th><th>Price</th><th>Crawls</th><th>What the plan names</th></tr></thead>
 <tbody>
-{"".join(f"<tr><td>SEOptimer {n}</td><td>${p}</td><td>{c}</td><td>{f}</td></tr>" for n, p, c, f in _SEOPT_PLANS)}
-<tr><td class="yes">Docket</td><td class="yes">{PRICE_COMPACT}</td><td class="yes">Unmetered</td>
+{"".join(f"<tr><td>SEOptimer {n}</td><td>${p} a month</td><td>{c} a month</td><td>{f}</td></tr>" for n, p, c, f in _SEOPT_PLANS)}
+<tr><td class="yes">Check Engine</td><td class="yes">{PRICE_COMPACT}</td><td class="yes">No crawl count</td>
     <td>Reports with your name and logo. No lead generation tool</td></tr>
 </tbody></table></div>
 {_top_cta("vs-seoptimer-top")}
 
-<h2>Where SEOptimer is stronger</h2>
-
+<h2>Who should stay with SEOptimer</h2>
 <ul>
-<li><strong>Lead generation.</strong> Its top plan, Max, names a lead generation tool. That is a
-marketing product. Docket is a tool you run, and has nothing like it.</li>
-</ul>
-
-<p>Selling audits is a real business and SEOptimer is built for it;
-Docket is a tool you run on your own computer.</p>
-
-<h2>The difference that actually decides it: the meter</h2>
-
-<p>Every SEOptimer plan buys a fixed number of crawls per month. Starter is four crawls for one
-website. Pro is ten. Max is fifty. That is the shape of every subscription audit tool, and it
-changes how you work: a crawl becomes something you spend rather than something you run.</p>
-
-<p>Docket does not meter anything. There is no page allowance, no crawl count and no project
-limit, because there is no server keeping score. The audit runs on your computer, and
-<code>-n 0</code> removes the page-count limit. A crawl still stops at its time limit of
-{F.limits()['wall_clock_minutes']} minutes by default or {F.limits()['everything_hours']} hours
-with Everything, its depth limit of {F.crawl_depth()} by default, or when it runs out of links.
-Re-running after every fix costs you nothing but
-the time, which matters more than it sounds: the natural way to use an audit is to fix
-something and immediately check whether you fixed it.</p>
-<p>To budget for another run after each repair, <a href="/vs/ahrefs-site-audit-alternative/">work out monthly crawl credits for Ahrefs Site Audit</a>.</p>
-
-<p>The pricing follows from that. SEOptimer bills monthly and keeps billing.
-Docket is {PRICE_COMPACT}. A year on SEOptimer's entry plan costs
-${F.rival_annual_low('seoptimer'):,} at its listed monthly rate, more than Docket's one price.</p>
-
-<h2>What Docket adds</h2>
-
-<p>Docket runs {N_CHECKS} checks across thirteen areas, and four of those areas are not technical
-SEO at all: conversion, brand consistency, AI search visibility and campaign tracking. The AI
-area checks robots.txt rules for {F.ai_agents()} AI crawlers. A separate check requests your
-homepage as {len(F.probes()['ai'])} AI crawlers plus {F.probes()['search']} to find server refusals
-the file cannot show. And every finding lands in a ranked plan rather than a categorised list. <a href="/learn/priority-model/">The formula is written out</a> if you want to check the
-ordering yourself.</p>
-
-{_measured("<p>SEOptimer's Starter plan buys four crawls a month for one site. This is a single Docket run, on a real site, with the figures the engine reported.</p>", "areas")}
-
-<h2>When to pick SEOptimer instead of Docket</h2>
-
-<ul>
-<li><strong>You want a lead generation tool.</strong> SEOptimer's Max plan names one. Docket has
-nothing like it.</li>
+<li><strong>You want a lead generation tool.</strong> SEOptimer's Max plan names one. Check Engine has nothing like it.</li>
+<li><strong>You sell audits and the monthly plan pays for itself.</strong> Its Pro and Max plans name white label PDF reporting.</li>
 {WRONG_COMPUTER}
-<li><strong>You audit your own sites and want unlimited re-runs while you fix things.</strong> That is
-Docket, for {PRICE_COMPACT}.</li>
 </ul>
 
-<p>They are not really the same product. One is a reporting and lead product sold to agencies;
-the other is an instrument you point at a site. If the metering is what puts you off,
-<a href="/vs/crawler-sh-alternative/">crawler.sh</a> is worth a look for the same reason and
-against the same limit: it caps pages per session rather than crawls per month.</p>
-<p>If clients need your logo on the PDF, <a href="/best/white-label-seo-audit-tools/">compare report branding by plan</a>.</p>
+<h2>What the monthly bill adds up to</h2>
+<p>A year of SEOptimer's Starter plan comes to ${F.rival_annual_low('seoptimer'):,} at its listed monthly price, with
+{_SEOPT_CRAWLS_LO} crawls a month for one site. That is more than Check Engine's one price.</p>
+<p>Check Engine runs on your computer, so there is no crawl count and no project limit. A crawl still stops at its time limit of
+{F.limits()['wall_clock_minutes']} minutes by default, or {F.limits()['everything_hours']} hours with Everything,
+at its depth limit of {F.crawl_depth()} by default, or when it runs out of links.
+To compare a metered tool, <a href="/vs/ahrefs-site-audit-alternative/">work out monthly crawl credits for Ahrefs Site Audit</a>.</p>
+
+<h2>What Check Engine found on a site of ours</h2>
+<p>We have not run SEOptimer, so we show none of its results.</p>
+{_our_run()}
+<p>Check Engine runs {N_CHECKS} checks across thirteen areas, including conversion, brand consistency, AI search visibility and campaign tracking.
+<a href="/learn/priority-model/">The ranking formula is written out</a> if you want to check the order yourself.</p>
 
 <h2>Other SEOptimer alternatives, by what you need</h2>
 <div class="wrap-tbl"><table class="cmp">
 <thead><tr><th>Need</th><th>Alternative</th><th>What it gives you</th><th>Our comparison</th></tr></thead>
 <tbody>
-<tr><td>A free tool</td><td>Docket's free version and other free tools</td>
-<td>Docket shows your score and every problem by name, worst first, with the worst one in full, on any site, with no key.</td>
+<tr><td>A free tool</td><td>Check Engine's free version and other free tools</td>
+<td>Check Engine shows your score and every problem by name, worst first, with the worst one in full, on any site, with no key.</td>
 <td><a href="/best/free-seo-audit-tools/">Free SEO audit tools</a></td></tr>
-<tr><td>A team</td><td>Semrush</td><td>A platform subscription with seats. Docket has no team accounts, though its reports can carry your name and logo.</td>
+<tr><td>A team</td><td>Semrush</td><td>A platform subscription with seats. Check Engine has no team accounts, though its reports can carry your name and logo.</td>
 <td><a href="/vs/semrush-site-audit-alternative/">Semrush comparison</a></td></tr>
 <tr><td>Visual reports an agency can present</td><td>Sitebulb</td><td>Crawl data turned into reports of that kind.</td>
 <td><a href="/vs/sitebulb-alternative/">Sitebulb comparison</a></td></tr>
-<tr><td>A desktop crawler for raw data</td><td>Screaming Frog</td><td>Crawl data that leaves the reading to you.</td>
+<tr><td>A desktop crawler for raw data</td><td>Screaming Frog</td><td>Crawl data that you read yourself.</td>
 <td><a href="/vs/screaming-frog-alternative/">Screaming Frog comparison</a></td></tr>
 <tr><td>Another monthly cloud tool</td><td>Sitechecker</td><td>Its plans advertise unlimited recrawls, as our comparison explains.</td>
 <td><a href="/vs/sitechecker-alternative/">Sitechecker comparison</a></td></tr>
-<tr><td>Unmetered re-runs on your own computer</td><td>Docket</td><td>No crawl meter and reports that can carry your name and logo.</td>
-<td><a href="/">Docket</a></td></tr>
+<tr><td>Unmetered re-runs on your own computer</td><td>Check Engine</td><td>No crawl meter and reports that can carry your name and logo.</td>
+<td><a href="/">Check Engine</a></td></tr>
 </tbody></table></div>
+<p>If a cap on pages bothers you less than a count of crawls, <a href="/vs/crawler-sh-alternative/">compare crawler.sh</a>.
+If clients need your logo on the PDF, <a href="/best/white-label-seo-audit-tools/">compare report branding by plan</a>.</p>
 
 {_verified_note("seoptimer")}
 {CTA}"""
 
     return render(
         cat="vs", slug="seoptimer-alternative",
-        modified="2026-12-22",  # alternatives by need, dated starting price and FAQ
-        title="SEOptimer alternatives: what to use instead, by need",
-        desc="Pick SEOptimer for lead generation, Docket for unmetered re-runs, or another tool for your team, reports or crawl data.",
-        h1="SEOptimer alternatives, and how Docket compares",
+        modified="2026-12-22",  # answer first, pick list, our own run, who should stay
+        title="SEOptimer alternative with no monthly bill (Mac, Windows)",
+        desc="Check Engine replaces SEOptimer with one payment on Mac or Windows. Dated plan prices, free options and who should stay with SEOptimer.",
+        h1="What replaces SEOptimer without a monthly bill?",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / SEOptimer',
         body=body,
         faq=[
@@ -2144,7 +2141,7 @@ against the same limit: it caps pages per session rather than crawls per month.<
                  for name, monthly, _, _ in _SEOPT_PLANS) +
              f". These prices were read {CHECKED_HUMAN['seoptimer']}. Docket is {PRICE_COMPACT}."),
             ("What is better than SEOptimer?",
-             "It depends on what you need. The table above points to free SEO audit tools for a free option, "
+             "It depends on what you need. The table of alternatives points to free SEO audit tools for a free option, "
              "Semrush for a team, Sitebulb for visual reports, Screaming Frog for raw crawl data, "
              "Sitechecker for another monthly cloud tool, and Docket for unmetered re-runs on your own computer. "
              "SEOptimer stays the better pick if you need a lead generation tool. Docket has none."),
@@ -2831,128 +2828,68 @@ def se_ranking_vs_screaming_frog() -> Path:
     sr = "https://seranking.com/subscription.html"
     sf = "https://www.screamingfrog.co.uk/seo-spider/"
     key = "se-ranking-vs-screaming-frog"
+    sf_year = COMPETITORS["screaming-frog"]["annual_low"]
     body = f"""
-<p>SE Ranking combines a cloud site audit with rank tracking. Screaming Frog is a desktop crawler.
-You can use SE Ranking to track daily rankings across major search engines and Screaming Frog
-to run large crawls and examine the raw data on your own machine.</p>
-<p class="lede"><strong>SE Ranking vs Screaming Frog:</strong> choose SE Ranking if you need
-rank tracking and keyword research alongside a site audit. Choose Screaming Frog if you need
-a desktop crawler and want to work with the crawl data yourself. SE Ranking's cloud audit is
-<strong>metered by pages per month</strong>. Screaming Frog's paid licence has
-<strong>no page meter</strong>; its free tier has a URL cap.</p>
+<p id="measured-answer"><strong>Pick SE Ranking</strong> to track your search rankings in a browser, from ${_SR_LO} a month.<br>
+<strong>Pick Screaming Frog</strong> to crawl sites yourself on Windows, macOS or Ubuntu, at ${sf_year} a year per user.<br>
+<strong>Pay neither yet</strong> if your site has under 500 URLs: Screaming Frog's free version covers it.</p>
+<p class="ownership">{OWNERSHIP}</p>
+<p id="one-time-price">{check_engine_answer()}</p>
 
-<ul class="short-answer">
-<li><strong>SE Ranking suits</strong> a marketer who wants rank tracking, keyword research and an
-audit in one place, and is happy to pay monthly for it.</li>
-<li><strong>Screaming Frog suits</strong> an SEO who wants raw crawl data from a desktop tool, on
-very large sites, with no page meter.</li>
-<li><strong>Docket suits</strong> someone on a Mac or Windows PC who wants a ranked list of what to fix, bought
-once, with no meter.</li>
+<h2>Which one do you need?</h2>
+<ul>
+<li><strong>Daily rank tracking and keyword research with a site audit:</strong> SE Ranking.</li>
+<li><strong>Raw crawl data and very large sites:</strong> Screaming Frog.</li>
+<li><strong>Both jobs:</strong> use both. One does not stop you running the other.</li>
 </ul>
 
 <h2>SE Ranking vs Screaming Frog: prices and audit limits</h2>
-<p class="table-note">Vendor figures were read from each vendor's own pages;
-the evidence list below gives the pages and the dates read.</p>
+<p class="table-note">Vendor figures were read from each vendor's own pages; the list at the end gives the pages and the dates read.</p>
 <div class="wrap-tbl"><table class="cmp">
-<thead><tr><th>&nbsp;</th><th>SE Ranking</th><th>Screaming Frog</th><th>Docket</th></tr></thead>
+<thead><tr><th>&nbsp;</th><th>SE Ranking</th><th>Screaming Frog</th></tr></thead>
 <tbody>
-<tr><td>How you pay</td><td>Monthly subscription</td><td>Annual licence</td>
-    <td class="yes">Once</td></tr>
-<tr><td>Published price</td><td>{price("seranking")}</td><td>{price("screaming-frog")}</td>
-    <td class="yes">{PRICE_COMPACT}</td></tr>
-<tr><td>Plans</td><td>Core and Growth, then an Enterprise tier that says &ldquo;Talk to sales&rdquo;</td>
-    <td>One tier. Licences are per user</td>
-    <td class="yes">One licence, {F.licence_covers()}</td></tr>
-<tr><td>Audit volume</td><td>Metered: Core states &ldquo;250k pages per month in audit&rdquo;, Growth
-    &ldquo;2M pages per month in audit&rdquo;</td>
-    <td class="yes">Unmetered; the free tier stops at 500 URLs</td>
-    <td class="yes">Unmetered</td></tr>
-<tr><td>Where the crawl runs</td><td>Their cloud</td><td class="yes">Your machine</td>
-    <td class="yes">Your Mac or PC</td></tr>
-<tr><td>Try before buying</td><td>&ldquo;Start free 14-day trial&rdquo;, &ldquo;No credit card
-    required&rdquo;</td><td>Free tier, 500 URLs</td>
-    <td>Free: your score and every problem by name, worst first, with the worst one in full. Then a {REFUND_DAYS}-day refund</td></tr>
+<tr><td>What it is</td><td>Cloud platform: rank tracking, keywords and a site audit</td><td>Desktop crawler</td></tr>
+<tr><td>How you pay</td><td>Monthly or yearly subscription</td><td>Annual license, per user</td></tr>
+<tr><td>Published price</td><td>{price("seranking")}</td><td>{price("screaming-frog")}</td></tr>
+<tr><td>Plans</td><td>Core and Growth, then an Enterprise tier that says &ldquo;Talk to sales&rdquo;</td><td>One paid tier</td></tr>
+<tr><td>Audit volume</td><td>Core states &ldquo;250k pages per month in audit&rdquo;, Growth &ldquo;2M pages per month in audit&rdquo;</td>
+    <td>No monthly page count; the free version stops at 500 URLs</td></tr>
+<tr><td>Where the crawl runs</td><td>Their cloud</td><td>Your computer</td></tr>
+<tr><td>Try before buying</td><td>&ldquo;Start free 14-day trial&rdquo;, &ldquo;No credit card required&rdquo;</td><td>Free version, 500 URLs</td></tr>
 </tbody></table></div>
 {_top_cta("vs-sr-sf")}
 {price_note_html()}
 
-<h2>When should you choose SE Ranking?</h2>
+<h2>Who should pick SE Ranking</h2>
+<p>Pick <a href="{sr}" rel="nofollow noopener">SE Ranking</a> if you want to watch where you rank. SE Ranking is a cloud platform used in a browser,
+and its audit is one module beside rank tracking and keyword research. The Core plan states &ldquo;250k pages per month in audit&rdquo; and
+&ldquo;25K API credits &amp; MCP access&rdquo;. The Growth plan states &ldquo;2M pages per month in audit&rdquo;.
+Check the page count before you buy if you audit many sites, or the same large site often.</p>
 
-<p>Not a crawler. The audit is one module inside a rank-tracking and keyword platform, and the
-Core plan states &ldquo;250k pages per month in audit&rdquo; and &ldquo;25K API credits &amp; MCP access&rdquo;.
-The Growth plan states &ldquo;2M pages per month in audit&rdquo;. If you want daily rank tracking
-across major search engines, that is the product, and neither of the other two here does it at
-all.</p>
+<h2>Who should pick Screaming Frog</h2>
+<p>Pick <a href="{sf}" rel="nofollow noopener">Screaming Frog</a> if you know what you are looking for and want to read the crawl yourself.
+It audits &ldquo;over 300 SEO issues&rdquo;. Screaming Frog runs on Windows, macOS and Ubuntu. Its page says you can
+&ldquo;Download &amp; crawl 500 URLs for free&rdquo;, and that &ldquo;For just &pound;199 per year you can purchase a licence, which
+removes the 500 URL crawl limit&rdquo;. In US dollars the pricing page lists {price("screaming-frog")}, and licences are per user.</p>
+<p>Its Free vs Paid table puts Scheduling, Crawl Configuration, Save &amp; Open Crawls, &ldquo;JavaScript Rendering&rdquo;, Crawl
+Comparison and Near Duplicate Content on the paid side only. So the free version cannot save a crawl or render JavaScript.
+For more free options, see the <a href="/best/free-seo-audit-tools/">free SEO audit tools and their limits</a>.</p>
+<p>If the platform you pay for is Ahrefs, not SE Ranking, read <a href="/vs/ahrefs-site-audit-alternative/">Ahrefs Site Audit set out the same way</a>.</p>
 
-<p>The page meter is the thing to check before you buy. 250k pages a month is generous for one
-site and starts to matter when you are auditing many, or re-auditing the same large site often.</p>
-
-<h2>When should you choose Screaming Frog?</h2>
-
-<p>The opposite trade. It audits &ldquo;over 300 SEO issues&rdquo;, it runs on your machine,
-and nothing counts your pages. Their page says you can &ldquo;Download &amp; crawl 500 URLs for
-free&rdquo;, and that &ldquo;For just &pound;199 per year you can purchase a licence, which
-removes the 500 URL crawl limit&rdquo;. In US dollars the pricing page lists {price("screaming-frog")}
-per licence, and says licences are per user, so two people need two. The free tier is genuinely
-useful and genuinely limited: their Free vs Paid table puts Scheduling, Crawl Configuration,
-Save &amp; Open Crawls, JavaScript Rendering, Crawl Comparison and Near Duplicate Content on the
-paid side only, so the free version cannot save a crawl or render JavaScript.</p>
-<p>If you only need a free audit, the <a href="/best/free-seo-audit-tools/">free SEO audit tools
-list</a> puts the page checkers and site crawler beside their limits.</p>
-
-<p>What you get back is data. Screaming Frog is the better tool if you know what you are looking for: very large crawls, a specific hypothesis to test. It does not
-rank what to fix first, and it does not try to.</p>
-
-<h2>Where Docket sits, and where it does not</h2>
-
-<p>Docket is the third shape: bought once, run locally, unmetered, and the output is a ranked
-plan rather than a table. Every finding carries how bad it is, how long the fix takes and the
-change to make. That is the whole pitch, and it is worth being clear about what it costs you.</p>
-
-<p><strong>Docket does not track rankings.</strong> No keyword positions, no daily rank
-checks, no competitor position history.</p>
-
-<p>Screaming Frog's Free vs Paid table lists &ldquo;JavaScript Rendering&rdquo; on the paid side.
-Docket renders a sample by default.</p>
-
-<p>SE Ranking is a cloud platform used in a browser. Screaming Frog runs on Windows, macOS
-and Ubuntu. Docket runs on Macs with Apple silicon or Intel{' and on 64-bit Windows' if WINDOWS else ''}.</p>
-
-{_measured("<p>Most of this page is about what the other two do. This is what Docket does: a real audit of our own site, with the figures the engine reported.</p>", former_address=True)}
-
-<h2>Can you use both?</h2>
-
-<p>Yes, because they do different jobs. SE Ranking tracks rankings and keywords and meters its audit by pages per
-month. Screaming Frog crawls on your own machine and returns raw data, with no page meter. Nothing about one stops you
-running the other. The price table above lists their published prices, with sources and dates below. If you
-add a third tool for the part neither does, a ranked list of what to fix first, that is where Docket sits.</p>
-
-<p>If the platform you already pay for is Ahrefs rather than SE Ranking, <a href="/vs/ahrefs-site-audit-alternative/">Ahrefs Site Audit</a> is set out the same way,
-with what it checks and how a crawl is paid for.</p>
-
-<h2>When to pick SE Ranking or Screaming Frog instead of Docket</h2>
-
-<ul>
-<li><strong>You need daily rank tracking and keyword research.</strong> Pick <a href="{sr}"
-    rel="nofollow noopener">SE Ranking</a>, and the audit comes along with it. Docket does not
-    track rankings.</li>
-<li><strong>You crawl very large sites, or you want raw data to interrogate yourself.</strong>
-    Pick <a href="{sf}" rel="nofollow noopener">Screaming Frog</a>. It handles far larger crawls
-    than Docket.</li>
-{WRONG_COMPUTER}
-<li><strong>You want to know what is wrong with your site and what to do about it, on a Mac or Windows PC, with
-    no subscription or page meter.</strong> That is what Docket is for.</li>
-</ul>
-{_verified_note(key, closing="If a figure here has gone stale, <a href='/about/'>tell us</a>.")}
+<h2>If you only want to know what to fix first</h2>
+<p>That is what Check Engine does, on a Mac or Windows PC. It does not track rankings, and Screaming Frog handles far larger crawls.
+We have not run SE Ranking or Screaming Frog, so we show no results from them.</p>
+{_our_run()}
 {CTA}
+{_verified_note(key, closing="If a figure here has gone stale, <a href='/about/'>tell us</a>.")}
 """
     return render(
         cat="vs", slug="se-ranking-vs-screaming-frog",
         modified="2026-12-22",  # the Screaming Frog and Ahrefs prices in its caveat were re-read on 22 November (rows in data/competitors.csv)
-        title="SE Ranking vs Screaming Frog: prices, limits | Docket",
-        desc=("SE Ranking combines a cloud site audit with rank tracking. Screaming Frog is a "
-              "desktop crawler. Compare prices, audit limits and when to use each."),
-        h1="SE Ranking vs Screaming Frog",
+        title="SE Ranking or Screaming Frog: which do I need?",
+        desc=(f"Pick SE Ranking to track rankings, from ${_SR_LO} a month, or Screaming Frog to crawl sites yourself, "
+              f"at ${sf_year} a year. Prices, limits and the free version."),
+        h1="SE Ranking or Screaming Frog: which do I need?",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / SE Ranking vs Screaming Frog',
         body=body,
         faq=[
