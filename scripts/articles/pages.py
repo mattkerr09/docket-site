@@ -2257,7 +2257,7 @@ of these requests carries anything about your audits, and no switch turns them o
 <li><strong>The update check, to this website.</strong> When the app opens, and every thirty
 minutes while it stays open, it asks for our update file, to see whether a newer version exists:
 <code>checkengineseo.com/updater-darwin.json</code> on a Mac, <code>checkengineseo.com/updater-windows.json</code>
-on Windows. If it can't reach that, and on every version before 1.3.178, it asks
+on Windows. If it can't reach that, and on older versions, it asks
 <code>docketseo.app/updater.json</code>. <code>Check for Updates…</code> in the Docket menu asks on demand. It sends
 nothing but the request for that file. If you accept an update, the new build is downloaded
 from this site's releases on GitHub, and nothing installs without you saying yes. No switch
