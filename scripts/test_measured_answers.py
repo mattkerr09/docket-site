@@ -146,10 +146,8 @@ def check_pages(site, pages=PAGES):
                 assert all(fact in Visible(match[1]).text() and fact in article(evidence) for fact in current_facts)
             continue
         if name == 'best/screaming-frog-alternatives/index.html':
-            from test_best_compared_3 import check_page
-            check_page(name, raw)
-            assert all(fact in article(raw) and fact in article(evidence) for fact in current_facts)
-            assert f'href="{SOURCE}"' in article_html(raw)
+            from test_windows_crawl_pages import check_alternatives
+            check_alternatives(raw)
             continue
         source = spec[0]
         facts = ((current_facts[0], f"{run['seconds']} seconds")

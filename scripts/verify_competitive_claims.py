@@ -677,7 +677,7 @@ def main() -> int:
 
 
 if __name__ == "__main__" and len(sys.argv) == 3 and sys.argv[1] == "--write-baseline":
-    _write_baseline(sys.argv[2], ("sf-alternatives", "wl-tools", "wordpress-compared"))
+    _write_baseline(sys.argv[2], ("sf-alternatives", "windows-crawlers", "wl-tools", "wordpress-compared"))
     print(f"baseline written for {sys.argv[2]}")
     sys.exit(0)
 

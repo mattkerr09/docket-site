@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline checks for the five comparisons, supplied facts and protected output."""
+"""Offline checks for the four long comparisons, supplied facts and protected output."""
 from __future__ import annotations
 
 import json
@@ -18,7 +18,7 @@ from test_thank_you_review_ask import environment, protected_state, run, scratch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(ROOT / 'scripts/articles'))
-from best_compared_sources import CRAWLERS, PLUGINS, WHITE_LABEL, READ as CURRENT_READ, READ_ISO, READ_WL, READ_WL_ISO
+from best_compared_sources import PLUGINS, WHITE_LABEL, READ as CURRENT_READ, READ_ISO, READ_WL, READ_WL_ISO
 
 READ = '20 November 2026'
 FREE_RUN = json.loads((ROOT / 'data/free-run.json').read_text())
@@ -34,14 +34,11 @@ PAGES = {
     'best/free-seo-audit-tools/index.html': ('Free SEO audit: tools and limits', {str(FREE_RUN['pages']), str(FREE_RUN['problems']), '500', '5,000', '1', '10'},
                         ('/vs/screaming-frog-alternative/', 'https://www.screamingfrog.co.uk/seo-spider/',
                          'https://ahrefs.com/webmaster-tools', 'https://www.semrush.com/prices/')),
-    'best/screaming-frog-alternatives/index.html': ('Screaming Frog alternatives for Mac and Windows (2026)', {'500'},
-                        ('https://www.screamingfrog.co.uk/seo-spider/',)),
     'best/white-label-seo-audit-tools/index.html': ('White-label SEO audit tools compared', {'599.00'},
                         ('https://www.link-assistant.com/pricing.html',)),
 }
 LISTS = {
     'best/free-seo-audit-plugins-wordpress/index.html': PLUGINS,
-    'best/screaming-frog-alternatives/index.html': CRAWLERS,
     'best/white-label-seo-audit-tools/index.html': WHITE_LABEL,
 }
 MONEY = re.compile(r'[$£€]\d[\d,]*(?:\.\d+)?')
@@ -127,9 +124,6 @@ def check_page(name, raw):
             for _, source in tool.sources:
                 assert all(f'href="{source}"' in fragment and read in fragment
                            and 'rel="nofollow noopener"' in fragment for fragment in (row, detail)), 'rival section date or source missing'
-    if 'screaming-frog-alternatives' in name:
-        assert '9 November 2026' in text and f"{FREE_RUN['pages']} pages" in text and f"{FREE_RUN['problems']} problems" in text
-        assert not MONEY.search(sections['JetOctopus'])
     if 'white-label' in name:
         from render import _human_date
         assert not lead.find('p'), 'answer must be the first paragraph after the byline'
@@ -217,8 +211,7 @@ def main():
 
         import comparisons
         assert sum(map(len, comparisons.VERIFIED.values())) >= 162, 'sourced claims dropped'
-        for key, name in {'sf-alternatives': 'best/screaming-frog-alternatives/index.html',
-                          'wl-tools': 'best/white-label-seo-audit-tools/index.html',
+        for key, name in {'wl-tools': 'best/white-label-seo-audit-tools/index.html',
                           'wordpress-compared': 'best/free-seo-audit-plugins-wordpress/index.html'}.items():
             assert comparisons.CHECKED_ISO[key] == (READ_WL_ISO if key == 'wl-tools' else READ_ISO)
             claims = comparisons.VERIFIED[key]
@@ -227,7 +220,7 @@ def main():
             assert {tool.name for tool in LISTS[name]} <= {claim.split(':', 1)[0] for claim, _ in claims}
         run(destination, [sys.executable, '-B', 'scripts/verify_competitive_claims.py'], env)
     assert protected_state() == before, 'protected source tree changed'
-    print('BEST COMPARED 3 ok: five comparisons, dated facts, ordering, controls, similarity and protected output')
+    print('BEST COMPARED 3 ok: four comparisons, dated facts, ordering, controls, similarity and protected output')
 
 
 if __name__ == '__main__':

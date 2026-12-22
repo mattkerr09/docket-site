@@ -11,11 +11,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / 'articles'))
 
 import best_free_seo_audit_plugins
-import best_windows_crawlers
 import comparisons
-import sf_alternatives
 import white_label
-from best_compared_sources import CRAWLERS, OWNERSHIP, PLUGINS, READ, READ_ISO, READ_WL, READ_WL_ISO, WHITE_LABEL
+from best_compared_sources import OWNERSHIP, PLUGINS, READ, READ_ISO, READ_WL, READ_WL_ISO, WHITE_LABEL
 from render import SITE
 
 # Roll back to the first reading, ten days before the reread.
@@ -64,8 +62,6 @@ def check_modified(raw, label):
 
 def main():
     pages = (
-        ('sf-alternatives', sf_alternatives, sf_alternatives.sf_alternatives, CRAWLERS,
-         'WebSite Auditor Professional $149.00 a year; the Professional suite is $349.00 a year. Year comparison: $149.00.'),
         ('wl-tools', white_label, white_label.white_label_tools, WHITE_LABEL,
          '$20.00 a month per client, billed annually.'),
         ('wordpress-compared', best_free_seo_audit_plugins, best_free_seo_audit_plugins.build, PLUGINS,
@@ -73,7 +69,7 @@ def main():
     )
     for key, module, build, tools, price in pages:
         raw = read_page(module, build)
-        # The white-label rows were read again on 16 December; the other two lists keep the 30 November reading.
+        # The white-label rows were read again on 16 December; the plugin list keeps the 30 November reading.
         read, read_iso = (READ_WL, READ_WL_ISO) if key == 'wl-tools' else (READ, READ_ISO)
         old_day = date.fromisoformat(read_iso) - timedelta(days=10)
         old_read, old_iso = f'{old_day.day} {old_day:%B %Y}', old_day.isoformat()
@@ -93,13 +89,7 @@ def main():
         for outdated in ('$7.00 a month', 'Black Friday price shown'):
             check_control(lambda page: outdated not in page, raw, raw + outdated, f'{key}: outdated price')
 
-    raw = read_page(best_windows_crawlers, best_windows_crawlers.build)
-    stale = raw.replace(READ, OLD_READ).replace(READ_ISO, OLD_ISO)
-    dates = dict.fromkeys(('Netpeak Spider', 'SEO PowerSuite WebSite Auditor'), READ)
-    check_dates(raw, stale, 'section', 'data-rival', dates)
-    check_dates(raw, stale, 'tr', 'data-tool', dates)
-    check_modified(raw, 'Windows crawlers')
-    print('BEST COMPARED DATES ok: four pages, vendor dates, ownership, registry dates, prices and negative controls')
+    print('BEST COMPARED DATES ok: two pages, vendor dates, ownership, registry dates, prices and negative controls')
 
 
 if __name__ == '__main__':

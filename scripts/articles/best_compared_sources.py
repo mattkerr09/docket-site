@@ -28,11 +28,12 @@ class Tool:
     has_free: bool
     sources: tuple[tuple[str, str], ...]
     detail: str
+    read: str = READ
 
 
-def tool(name, kind, free, feature, price, annual, has_free, url, detail, *extra):
+def tool(name, kind, free, feature, price, annual, has_free, url, detail, *extra, read=READ):
     return Tool(name, kind, free, feature, price, Decimal(str(annual)) if annual is not None else None,
-                has_free, ((name, url),) + extra, detail)
+                has_free, ((name, url),) + extra, detail, read)
 
 
 PLUGINS = (
@@ -94,74 +95,51 @@ PLUGINS = (
          'Lighthouse checks a page rather than following links across the site. Use it to inspect a page you are changing. The overview does not state a price, so we do not label it a free crawl.'),
 )
 
+# The tools on /best/screaming-frog-alternatives/, read on the makers' own pages. Each row carries its own read date: Screaming
+# Frog's pages refused our reader on 22 December, so that row keeps its reading of 22 November 2026.
+READ_ALT = '22 December 2026'
+READ_ALT_ISO = '2026-12-22'
+ALTERNATIVES = (
+    tool('Ahrefs Free', 'In the browser, on any computer', '5,000 crawl credits a month for each verified site.',
+         'A site you own, checked online, with its backlinks beside it.', 'Free. The Starter plan is $29 a month.', None, True,
+         'https://ahrefs.com/webmaster-tools',
+         'Nothing to install, and it shows who links to your site. It looks for more than 170 SEO issues. It only audits sites you can prove are yours, and each project has its own monthly crawl allowance.',
+         read=READ_ALT),
+    tool('BumbleCrawl', 'Windows, macOS and Linux', 'Every feature, up to 500 URLs a crawl.',
+         'The closest swap: a full crawler, bought once.', '$99 once for 1 computer, $199 for 3.', None, True,
+         'https://www.bumblecrawl.com/pricing',
+         'It has JavaScript rendering, custom search and extraction, scheduled crawls and PDF reports, and the free version has them all. The license includes all future updates. Images, CSS, script files and redirects count toward the 500 URLs, so a small site can reach the limit sooner than its page count suggests.',
+         read=READ_ALT),
+    tool('Screaming Frog SEO Spider', 'Windows, macOS and Linux', 'Up to 500 URLs a crawl, no sign up.',
+         'Raw crawl data and very large sites.', '$279 a year per user.', 279, True,
+         'https://www.screamingfrog.co.uk/seo-spider/',
+         'The page says it finds over 300 SEO issues. A license removes the 500 URL limit.',
+         ('License prices', 'https://www.screamingfrog.co.uk/seo-spider/pricing/'), read='22 November 2026'),
+    tool('Sitebulb', 'Desktop app for Windows and Mac', 'A 14-day free trial, no lasting free version.',
+         'Client audits, with issues explained in plain visuals.', 'Lite $18 a month or $180 a year (price read 30 November 2026).', 180, False,
+         'https://sitebulb.com/pricing/',
+         'It explains each issue it raises and draws crawl maps of the site. Lite covers 10,000 URLs an audit. Pro covers 500,000 and adds scheduled audits, comparisons between audits and customized PDF reports.',
+         read=READ_ALT),
+    tool('SiteOne Crawler', 'Windows, macOS and Linux', 'All of it.',
+         'A free technical report, security and accessibility included.', 'Free and open source.', 0, True,
+         'https://crawler.siteone.io/',
+         'It comes as a desktop app and as a command-line tool. Beside SEO it checks security headers, certificates and accessibility, and it can save a copy of the whole site to read offline.',
+         read=READ_ALT),
+)
+
+# Two rows of /best/seo-crawler-for-windows/.
 CRAWLERS = (
-    tool('Ahrefs Site Audit', 'Cloud', 'Ahrefs Free: 5,000 crawl credits per verified project per month.',
-         'Site Audit page lists 180+ SEO and AEO issues.', 'Lite $1,290 a year; $129.00 a month on monthly billing.', 1290, True,
-         'https://ahrefs.com/pricing',
-         'Lite includes Site Audit and Always-on audit. It has 100,000 monthly crawl credits and a 25,000-page project cap. Ahrefs Free credits are used for HTML pages returning status code 200.',
-         ('Free allowance', 'https://ahrefs.com/webmaster-tools'), ('Site Audit', 'https://ahrefs.com/site-audit')),
     tool('Netpeak Spider', 'Desktop, Windows and macOS', 'Free: 500 URLs and five threads.',
          'Website crawler; Pro has unlimited URLs and white-label PDF reports.',
-         'Regular $193.00 a year; $20.00 a month on monthly billing.', 193, True,
+         '$193 a year, $20 a month, or $496 once for a lifetime license.', 193, True,
          'https://netpeaksoftware.com/pricing/spider',
          'The free crawl stops at 500 URLs. Pro lists 200 threads and unlimited URLs. Use a known set of pages to check the report before planning a larger crawl.',
-         ('Crawler', 'https://netpeaksoftware.com/spider')),
-    tool('Screaming Frog SEO Spider', 'Desktop', 'Free: 500 URLs per crawl.',
-         'Crawler for over 300 SEO issues.', '$279 a year in the USD view, per user.', 279, True,
-         'https://www.screamingfrog.co.uk/seo-spider/',
-         'This is the reference tool, included so its limits sit beside the alternatives. A license lasts one year and each user needs a license. A crawl that reaches the free limit has not checked every URL.',
-         ('License prices', 'https://www.screamingfrog.co.uk/seo-spider/pricing/')),
+         read=READ_ALT),
     tool('SEO PowerSuite WebSite Auditor', 'Desktop, Windows, Apple and Linux', 'Free: 500 URLs; the free suite works on one project without saving.',
          'Website audit report with issues and repair tips.', 'WebSite Auditor Professional $149.00 a year; the Professional suite is $349.00 a year.', 149, True,
          'https://www.link-assistant.com/pricing.html',
          'WebSite Auditor is sold on its own or inside SEO PowerSuite. The stand-alone Professional license lists unlimited site crawling and auditing. The suite price also covers its other tools, so compare the one you would buy.',
          ('Auditor', 'https://www.link-assistant.com/website-auditor/')),
-    tool('SEOmator', 'Cloud', 'Free: one project and first diagnosis; 10 AI prompts and 25 Google keywords a day.',
-         'Technical audit followed by content review.', 'Starter $490.00 a year; $49.00 a month on monthly billing.', 490, True,
-         'https://seomator.com/pricing',
-         'The pricing text is dated 25 October 2026 and was read on 30 November 2026. Keep the first diagnosis separate from ongoing paid work. White-label reports are marked after launch, so they are not a live feature here.',
-         ('Product', 'https://seomator.com/')),
-    tool('Semrush Site Audit', 'Cloud', 'Free account: one demo project and 10 reports a day; no per-audit URL cap stated.',
-         'Technical issues ranked by severity.', 'SEO $117.33 a month billed annually; $139.00 a month on monthly billing.', '1407.96', True,
-         'https://www.semrush.com/prices/',
-         'The SEO plan includes Site Audit, five websites to monitor and 500 keywords to track daily. The pages read do not state Site Audit page limits by plan. Ask about that limit before moving a large crawl.',
-         ('Site Audit', 'https://www.semrush.com/features/site-audit/')),
-    tool('Sitebulb', 'Desktop and cloud', '14-day trial; no ongoing free version stated.',
-         'Desktop Lite: 10,000 URLs per audit; Pro: 500,000.',
-         'Desktop Lite $180 a year; $18.00 a month on monthly billing.', 180, False,
-         'https://sitebulb.com/pricing/',
-         'Sitebulb Pro runs on Windows or Mac. Pro costs $425 a year or $42.00 a month. Cloud starts at $1,500 a year. Decide whether you need a desktop crawl or a shared cloud setup before comparing the price.',
-         ('Desktop and cloud', 'https://sitebulb.com/')),
-    tool('Raven Tools', 'Cloud', 'Trial offered; no ongoing free tier stated.',
-         'Site Auditor and white-label reports.', 'Small Business $468 a year prepaid; $49.00 a month on monthly billing.', 468, False,
-         'https://raventools.com/marketing-platform/pricing/',
-         'Small Business lists two campaigns or domains. Higher plans add more. A reporting platform can suit work that combines an audit with client updates, but compare the audit itself before buying for the reports.',
-         ('Product', 'https://raventools.com/')),
-    tool('SE Ranking', 'Cloud', '14-day trial; no ongoing free version stated.',
-         'Website Audit with JavaScript rendering; up to 2,000,000 pages per project.',
-         'Core regular $103.20 a month on annual billing; $129.00 a month on monthly billing.', '1238.40', False,
-         'https://seranking.com/subscription.html',
-         'Core lists 250,000 monthly audit pages. The audit feature page describes a larger per-project ceiling, which is not Core\'s monthly allowance. Compare both limits for the plan you would buy.',
-         ('Website Audit', 'https://seranking.com/website-audit.html')),
-    tool('Conductor Monitoring', 'Cloud', 'Three-week trial; no ongoing free tier stated.',
-         'Continuous monitoring and 60 months of history.', 'No dollar price published on the pricing page read.', None, False,
-         'https://www.conductor.com/pricing/',
-         'Essentials lists 100,000 pages monitored across three websites. The Monitoring page describes continuous checks. ContentKing\'s address redirects to that page; the text read does not state an acquisition.',
-         ('Monitoring', 'https://www.conductor.com/platform/monitoring/')),
-    tool('JetOctopus', 'Cloud', 'Trial account after a demo; no ongoing free version stated.',
-         'Crawler, log analysis, Search Console and GA4 data.', 'Billing periods could not be matched to the displayed prices; no price quoted.', None, False,
-         'https://jetoctopus.com/pricing',
-         'Growth lists 500,000 crawled URLs and two million log lines a month. The scraped pricing text shows several price pairs without a clear billing-period match. Ask for a dated quote rather than relying on one of those numbers.',
-         ('Product', 'https://jetoctopus.com/')),
-    tool('Lumar', 'Cloud', 'No free version found on the pages read.',
-         'AI visibility, technical SEO, site speed, accessibility and web analytics.', 'Quote required; no published price read.', None, False,
-         'https://www.lumar.io/pricing/',
-         'The product describes a cloud website intelligence platform. Its pricing page asks for a quote. Include the scope and size of your crawl in that request so the quote answers the same task as the desktop plans.',
-         ('Product', 'https://www.lumar.io/')),
-    tool('Oncrawl', 'Cloud', 'Free version not stated on the pages read.',
-         'Crawl, log and performance data analysis.', 'Price not read; the pricing address returned no page.', None, False,
-         'https://www.oncrawl.com/',
-         'Oncrawl describes collecting and joining crawl, log and performance data without sampling. A demo link is present. No price or white-label claim was confirmed in the supplied reading.'),
 )
 
 WHITE_LABEL = (

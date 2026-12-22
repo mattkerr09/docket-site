@@ -1,0 +1,143 @@
+{
+ "what": "One timed crawl of a site we own by Check Engine SEO and by SiteOne Crawler, one after the other on the same Windows machine. First run of each only.",
+ "site": "crispvideo.app",
+ "day": "22 December 2026",
+ "machine": {
+  "host": "GitHub-hosted",
+  "system": "Windows Server 2025",
+  "cpu": "AMD EPYC 7763",
+  "cores": 2,
+  "memory_gb": 9
+ },
+ "check_engine": {
+  "version": "1.3.174",
+  "seconds": 103.7,
+  "peak_memory_mb": 428,
+  "addresses": 207,
+  "score": 95,
+  "grade": "A",
+  "problems": 11,
+  "titles": [
+   {
+    "severity": "medium",
+    "title": "1 page that sells has only one internal link pointing to it"
+   },
+   {
+    "severity": "medium",
+    "title": "8 pages across 4 groups target the same search as each other"
+   },
+   {
+    "severity": "medium",
+    "title": "No social proof on any conversion page"
+   },
+   {
+    "severity": "low",
+    "title": "38 large images have no screen size hints"
+   },
+   {
+    "severity": "low",
+    "title": "21 image descriptions exceed 125 characters"
+   },
+   {
+    "severity": "low",
+    "title": "12 groups of near-identical colours in your CSS"
+   },
+   {
+    "severity": "low",
+    "title": "10 images use JPEG/PNG instead of a modern format"
+   },
+   {
+    "severity": "low",
+    "title": "3 pages canonicalise to a different URL"
+   },
+   {
+    "severity": "low",
+    "title": "6 section headings repeat the same words"
+   },
+   {
+    "severity": "low",
+    "title": "2 pages have Q&A content with no FAQ markup"
+   },
+   {
+    "severity": "low",
+    "title": "1 meta description exceeds 165 characters"
+   }
+  ],
+  "areas": [
+   [
+    "Crawlability & indexing",
+    "1 problem"
+   ],
+   [
+    "On-page SEO",
+    "3 problems"
+   ],
+   [
+    "Content quality",
+    "2 problems"
+   ],
+   [
+    "Speed & Core Web Vitals",
+    "1 problem"
+   ],
+   [
+    "Structured data",
+    "1 problem"
+   ],
+   [
+    "Links",
+    "1 problem"
+   ],
+   [
+    "Security & trust",
+    "no problems found"
+   ],
+   [
+    "Social & sharing",
+    "no problems found"
+   ],
+   [
+    "Local business SEO",
+    "not applicable"
+   ],
+   [
+    "AI search visibility",
+    "no problems found"
+   ],
+   [
+    "Conversion & landing pages",
+    "1 problem"
+   ],
+   [
+    "Tracking & campaign readiness",
+    "no problems found"
+   ],
+   [
+    "Brand consistency",
+    "1 problem"
+   ]
+  ],
+  "translated_pages": 43,
+  "max_pages_setting": "no page limit (-n 0)"
+ },
+ "siteone": {
+  "version": "2.5.1",
+  "seconds": 170.0,
+  "peak_memory_mb": 1193,
+  "pages": 162,
+  "visited": 1587,
+  "redirects": 1324,
+  "download_link_redirects": 1316,
+  "total_mb": 414,
+  "score": 7.9,
+  "pages_without_hsts_and_csp": 162,
+  "old_tls": [
+   "1.0",
+   "1.1"
+  ],
+  "pages_without_form_labels": 1,
+  "pages_with_skipped_heading_levels": 1,
+  "descriptions_outside_length": 16,
+  "missing_pages": 0
+ }
+}

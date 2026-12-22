@@ -1,145 +1,140 @@
 #!/usr/bin/env python3
-"""Desktop SEO crawlers and audit apps that run on Windows, from dated vendor readings.
+"""Which SEO crawler to use on Windows: a pick by need, one timed crawl, and nine tools with dated prices.
 
-Written for ChatGPT's E8 question, "best desktop SEO crawler app for Windows" (ops research/ai-visibility, 22 Nov 2026): it named
-Screaming Frog, Sitebulb, Netpeak Spider and SEO PowerSuite WebSite Auditor, and cited roundups, not a page of ours.
-Every figure is data in a single-quoted string (verify_numbers reads triple-quoted prose). Netpeak Spider and WebSite Auditor
-use the read date from best_compared_sources.READ. The other rows keep the 22 November 2026 read date.
-Readings: docket-competitors.md.
+Every rival fact is data in a single-quoted string with its own read date (verify_numbers reads triple-quoted prose). The time
+and memory come from data/windows-crawl-test-2026-12-22.json, a run of Check Engine and SiteOne Crawler only.
 """
 from html import escape
 from pathlib import Path
 
-from best_compared_sources import CRAWLERS, READ
+from best_compared_sources import ALTERNATIVES, CRAWLERS, READ_ALT
 from comparisons import source_link
-from render import COMPETITORS, N_CHECKS, PRICE_COMPACT, REFUND_DAYS, buy_block, check_engine_answer, render
+from render import COMPETITORS, N_CHECKS, N_LANES, PRICE_COMPACT, REFUND_DAYS, buy_block, check_engine_answer, render
+from windows_test import CE, CE_SECONDS, DAY, SITE_TESTED, SO, SO_SECONDS, cost_table, count, machine_words
 
 READ_NEW = '22 November 2026'
 READ_AGAIN = '21 December 2026'
-READ_EARLIER = READ
-OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe every tool from its own pages, read on '
-             + READ_NEW + ' (SiteAuditLint, SEO Site Auditor and BumbleCrawl on ' + READ_AGAIN
-             + '; Netpeak Spider and SEO PowerSuite WebSite Auditor on ' + READ_EARLIER + '), and we earn money when you buy Check Engine.')
+OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe every tool from its own pages, on the dates in the table '
+             'below, and we earn money when you buy Check Engine.')
 
-_EARLIER = {t.name: t for t in CRAWLERS}
+_ROW = {t.name: t for t in ALTERNATIVES + CRAWLERS}
 
 
-def _from_earlier(name, runs):
-    t = _EARLIER[name]
-    return (name, runs, t.price, t.free, t.detail, t.sources, READ_EARLIER)
+def _shared(name, runs, free=None):
+    """A row whose price, sources and read date are kept in best_compared_sources."""
+    t = _ROW[name]
+    return (name, runs, t.price, free or t.free, t.sources, t.read)
 
 
 def _rows():
     sf = COMPETITORS['screaming-frog']
     rows = [
         ('Check Engine SEO', 'Windows (64-bit) and Mac', None,
-         'A full audit with no key: the score, every problem by name and the main problem with its fix. The full plan and report exports need a license.',
-         'It has no custom extraction and no team accounts. Scheduled re-audits run only while the app is open and the computer is awake.',
-         (('Check Engine pricing', '/pricing/'),), READ_NEW),
+         'A full audit with no key: your score, every problem by name, and the main one with its fix.',
+         (('Check Engine pricing', '/pricing/'),), DAY),
         ('Screaming Frog SEO Spider', 'Windows, macOS and Linux', f'${sf["annual_low"]} a year per user.',
-         'Free to download with no sign up; crawls up to 500 URLs in one crawl. A license removes that limit.',
-         'The page says it identifies over 300 SEO issues. It is the reference crawler for raw crawl data.',
+         'Up to 500 URLs in one crawl, no sign up. A license removes that limit.',
          (('SEO Spider', 'https://www.screamingfrog.co.uk/seo-spider/'),), READ_NEW),
-        ('Sitebulb', 'Windows 10 or 11 and macOS Sonoma or later', 'Lite $18 a month with 10,000 URLs per audit; Pro $42 a month with 500,000 URLs per audit.',
-         'No ongoing free plan; a 14-day free trial.',
-         'The machine needs 4GB of free RAM, with 8GB recommended. Sitebulb is also sold as a cloud version, which is a different product from the Windows app.',
+        ('Sitebulb', 'Windows 10 or 11, and Mac', 'Lite $18 a month with 10,000 URLs per audit; Pro $42 a month with 500,000.',
+         'A 14-day free trial, no lasting free version.',
          (('Sitebulb pricing', 'https://sitebulb.com/subscriptions/pricing/index/'), ('System requirements', 'https://sitebulb.com/download/')), READ_NEW),
-        _from_earlier('Netpeak Spider', 'Windows and macOS'),
-        _from_earlier('SEO PowerSuite WebSite Auditor', 'Windows, Apple and Linux'),
-        ('SiteAuditLint', 'Windows', 'Pro $99 one-time with unlimited URLs; Agency $159 one-time.',
+        _shared('SiteOne Crawler', 'Windows, macOS and Linux', 'All of it, as a desktop app or a command-line tool.'),
+        _shared('BumbleCrawl', 'Windows, macOS and Linux'),
+        _shared('Netpeak Spider', 'Windows and macOS', 'Up to 500 URLs a crawl.'),
+        _shared('SEO PowerSuite WebSite Auditor', 'Windows, Apple and Linux'),
+        ('SiteAuditLint', 'Windows', '$99 once for Pro with unlimited URLs; $159 once for Agency.',
          '100 URLs per crawl, basic checks and CSV export.',
-         'A Windows app that runs locally. Pro adds an action plan ranked by impact and effort, audit history and comparison, and PDF reports.',
          (('SiteAuditLint', 'https://www.siteauditlint.com/'),), READ_AGAIN),
-        ('SEO Site Auditor (AppKatz)', 'Windows 10 and 11', '$9.99 one-time, with unlimited scans and reports.',
+        ('SEO Site Auditor (AppKatz)', 'Windows 10 and 11', '$9.99 once, with unlimited scans and reports.',
          'A 14-day free trial, no card.',
-         'The page names broken-link detection, page-level analysis and a client-ready report; it does not say how a scan is limited.',
          (('SEO Site Auditor', 'https://appkatz.com/seo-site-auditor-website-audit-tool'),), READ_AGAIN),
-        ('BumbleCrawl', 'Windows, macOS and Linux', '$99 once for 1 computer, $199 for 3.',
-         'Every feature, up to 500 URLs a crawl.',
-         'The license includes all future updates, with a 14-day money-back guarantee.',
-         (('BumbleCrawl pricing', 'https://www.bumblecrawl.com/pricing'),), READ_AGAIN),
     ]
     # Our own app first, and the page says why; the others in alphabetical order.
     return sorted(rows, key=lambda r: (r[0] != 'Check Engine SEO', r[0].casefold()))
 
 
-def _checked(name, sources, read):
-    links = ', '.join(source_link(label, url) for label, url in sources)
-    owner = name + ("'" if name.endswith("s") else "'s")
-    return f'<p class="verified-note">Checked on {owner} own pages on {read}. Sources: {links}.</p>'
-
-
 def _table(rows):
     body = []
-    for name, runs, sold, free, _detail, sources, read in rows:
-        price = sold if sold is not None else f'{PRICE_COMPACT}, one payment.'
+    for name, runs, sold, free, sources, read in rows:
+        price = sold if sold is not None else f'Paid once. {PRICE_COMPACT}.'
         links = ', '.join(source_link(label, url) for label, url in sources)
-        body.append(f'<tr data-tool="{escape(name)}"><th scope="row">{escape(name)}</th><td>{escape(runs)}</td><td>{escape(price)}</td>'
+        body.append(f'<tr data-tool="{escape(name)}"><th scope="row">{escape(name)}</th><td>{escape(price)}</td><td>{escape(runs)}</td>'
                     f'<td>{escape(free)}</td><td>{links}. Read {read}.</td></tr>')
-    names = ', '.join(r[0] for r in rows)
-    return ('<div class="wrap-tbl"><table class="cmp"><caption>Desktop SEO crawlers and audit apps for Windows</caption>\n'
-            '<thead><tr><th scope="col">Tool</th><th scope="col">Where it runs</th><th scope="col">How it is sold</th>'
+    names = ', '.join(r[0] for r in rows[1:-1]) + ' and ' + rows[-1][0]
+    return ('<div class="wrap-tbl"><table class="cmp"><caption>SEO crawlers and audit apps for Windows</caption>\n'
+            '<thead><tr><th scope="col">Tool</th><th scope="col">Price</th><th scope="col">Where it runs</th>'
             '<th scope="col">Free version or trial</th><th scope="col">Dated sources</th></tr></thead>\n'
             f'<tbody>{"".join(body)}</tbody></table></div>\n'
-            f'<p class="verified-note">Checked on {escape(names)} own pages, on the dates in the last column. Each row links the pages used.</p>')
+            f'<p class="verified-note">Prices and limits for {escape(names)} come from their own pages, read on the dates in the last column. '
+            'Check Engine is first because we make it; the rest are in alphabetical order, not ranked.</p>')
 
 
-#: Sold once, and described in full on /best/seo-audit-software-no-subscription/: repeating those paragraphs here made the two pages
-#: share 31% of their text (lint's duplicate check), so this page keeps their table rows and links there.
-_ONE_TIME_ELSEWHERE = ('SiteAuditLint', 'SEO Site Auditor (AppKatz)', 'BumbleCrawl')
-
-
-def _sections(rows):
-    return '\n'.join(f'<section data-rival="{escape(r[0])}"><h2>{escape(r[0])}</h2>\n<p>{escape(r[4])}</p>\n{_checked(r[0], r[5], r[6])}</section>'
-                     for r in rows if r[0] not in _ONE_TIME_ELSEWHERE)
+def _areas():
+    """The area list Check Engine printed on the Windows machine, word for word."""
+    rows = ''.join(f'<tr><th scope="row">{escape(area)}</th><td>{escape(result[:1].upper() + result[1:])}</td></tr>' for area, result in CE['areas'])
+    return ('<div class="wrap-tbl"><table class="cmp"><caption>What Check Engine reported on the Windows machine, area by area</caption>'
+            f'<thead><tr><th scope="col">Area</th><th scope="col">Result</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
 
 def build() -> Path:
-    rows = _rows()
     body = f'''
 <p id="check-engine-answer">{check_engine_answer("Windows and Mac")}</p>
 <p class="ownership">{OWNERSHIP}</p>
-<p id="measured-answer">Eight desktop SEO crawlers and audit apps run on Windows, from a free crawler to apps sold once or by the year.
-Check Engine is one of them, at {PRICE_COMPACT}. The others are read from their own pages, so each row says how it is sold, what its free version or trial does and where it runs.</p>
-{_checked('Check Engine', (('Check Engine pricing', '/pricing/'),), READ_NEW)}
-<h2>What the table covers</h2>
-<p>Each row gives the platforms an app supports, its price and how it is sold, and what its free version or trial allows. Sources are the vendors' own pages, dated in the last column.
-These are stated facts from those pages; we ran none of the other seven apps, so the table says nothing about how many real problems each one finds on a site.</p>
-<p>Check Engine is first because we make it; the other seven are in alphabetical order. The order is not a ranking. Where a cell says a detail was not stated, the passage we read was silent on it.</p>
-<h2>Eight Windows crawlers and audit apps</h2>
-{_table(rows)}
-{_sections(rows)}
-<h2>Three apps sold once</h2>
-<p>SiteAuditLint, SEO Site Auditor and BumbleCrawl are paid once rather than yearly. Their terms, refunds and what each page says about updates are set out on
-<a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a>.</p>
-<h2>Choosing for a Windows machine</h2>
-<p>For client work, <a href="/best/white-label-seo-audit-tools/">compare the PDF options in desktop and cloud tools</a>.
-If you plan to deliver a file, <a href="/for/agencies/">review the agency sample from cover to action plan</a>.</p>
-<p>Start with what the free version lets you finish. A crawl cap that stops before the end of your site leaves pages unchecked, so write down the size of the site first.
-Then check how the app is sold: a yearly license or a monthly plan renews, while a one-time price does not, but says nothing about how long updates last.</p>
-<p>If the same team also uses a Mac, look at the Where it runs column: several of these apps run on both. Sitebulb publishes a memory minimum and a recommendation in its system requirements;
-read them before you start a large audit. For crawl-limit and price comparisons across Mac, Windows and cloud tools, see
-<a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives for Mac and Windows</a>, and for tools sold once,
-<a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a>.</p>
-<div class="callout" id="check-engine"><h2>Check Engine: Windows and Mac, sold once</h2>
-<p>Check Engine runs {N_CHECKS} checks and orders repairs by impact and effort. It is {PRICE_COMPACT}, one payment and no subscription, with a {REFUND_DAYS}-day refund and no conditions.
-The free version shows a score, every problem by name, worst first, and the main problem in full with its fix; the full plan and report exports need a license.</p>
+<p id="measured-answer">On Windows, use Check Engine if you want to be told what to fix first, and SiteOne Crawler if you want a free tool and can read a technical report.
+Use Screaming Frog if crawling sites is your job. On the same Windows machine, Check Engine finished one of our sites in {CE_SECONDS} seconds and SiteOne in {SO_SECONDS}.</p>
+<h2>Which crawler to pick on Windows</h2>
+<ul>
+<li><strong>A list of repairs in order, for one payment:</strong> Check Engine.</li>
+<li><strong>Free, with security headers and accessibility checked too:</strong> SiteOne Crawler.</li>
+<li><strong>Raw crawl data, custom extraction or a very large site:</strong> Screaming Frog.</li>
+<li><strong>A crawler you buy once, on Windows, Mac or Linux:</strong> BumbleCrawl.</li>
+<li><strong>The lowest one-time price, on Windows only:</strong> SEO Site Auditor.</li>
+<li><strong>Visual audits for clients:</strong> Sitebulb.</li>
+</ul>
+<h2>Crawl time and memory on one Windows machine</h2>
+<p data-run-summary="true">On {DAY} we crawled <strong>{SITE_TESTED}</strong>, a site we own, with Check Engine {CE['version']} and then SiteOne Crawler {SO['version']}.
+The computer was {machine_words()}.</p>
+{cost_table()}
+<p>The two did different work, so this is not a straight race. SiteOne followed the site's download links and fetched the app installers too, {SO['total_mb']} MB in all.
+Check Engine read {CE['translated_pages']} translated pages that SiteOne's report did not include. It is one run of each, on a cloud server. Your computer, your connection and the size of your site will change the time.</p>
+<p>We did not run the other seven tools, so we give no speed or memory for them.</p>
+<h2>What Check Engine shows you on Windows</h2>
+<p>The free version gave the site {CE['score']} out of 100, grade {CE['grade']}, and named {CE['problems']} problems across these areas.</p>
+{_areas()}
+<p>SiteOne caught things Check Engine did not name: missing security headers, old TLS versions still switched on, {count(SO['pages_without_form_labels'], 'page', 'pages')} with an unlabeled form field and
+{count(SO['pages_with_skipped_heading_levels'], 'page', 'pages')} that skipped a heading level. Check Engine caught pages competing for the same search and a sales page with only one link to it, which SiteOne did not.
+Read <a href="/best/screaming-frog-alternatives/">what each tool found on that site</a>.</p>
+<figure class="shot"><img src="/assets/app-plan.webp" width="1768" height="1104" loading="lazy" decoding="async"
+     alt="Check Engine's repair plan: numbered items, each with how serious it is, how long it takes, how many pages it affects and the fix">
+<figcaption>The full version puts every repair in order, with the time it takes and the fix written out.</figcaption></figure>
+<h2>Nine SEO crawlers and audit apps for Windows</h2>
+{_table(_rows())}
+<h2>Two things to check before you install one</h2>
+<p><strong>The page limit.</strong> A free version that stops partway leaves pages unread. Count your pages first, and remember that some tools count images and script files as well.</p>
+<p><strong>Memory.</strong> A crawl shares your computer with everything else you have open. Sitebulb asks for 4GB of free memory and recommends 8GB (read {READ_NEW} on {source_link('its download page', 'https://sitebulb.com/download/')}).
+In our run Check Engine never used more than {CE['peak_memory_mb']} MB.</p>
+<div class="callout" id="check-engine"><h2>Try Check Engine on your own PC</h2>
+<p>Check Engine runs {N_CHECKS} checks across {N_LANES} areas on Windows and Mac. You pay once, with no subscription and a {REFUND_DAYS}-day refund with no conditions.
+Start with the free version. The license adds the fix for every problem, the order to do them in and the reports.</p>
 {buy_block('best-windows-crawlers', try_app='best-windows-crawlers-try-free', anchor=False)}</div>
+<p>To pay once and never renew, compare <a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a>.
+For client work, see <a href="/best/white-label-seo-audit-tools/">tools that put your logo on the report</a> and
+<a href="/for/agencies/">a sample agency report from Check Engine</a>.</p>
 '''
     return render(
         cat='best', slug='seo-crawler-for-windows',
-        title='Best desktop SEO crawler for Windows, compared (2026)',
-        h1='Best desktop SEO crawler for Windows, compared',
-        desc="Eight desktop SEO crawlers and audit apps for Windows compared: where each runs, how it is sold and what its free version does, from vendor pages.",
+        title='Desktop SEO crawlers for Windows: prices and a timed test',
+        h1='Which desktop SEO crawler should you use on Windows?',
+        desc='Nine SEO crawlers for Windows with prices and free limits, plus the time and memory two of them used on the same site and the same machine.',
         crumb='<a href="/best/">SEO tools compared</a> / Desktop SEO crawlers for Windows',
-        body=body, published="2026-11-22", modified="2026-12-21",
+        body=body, published="2026-11-22", modified="2026-12-22",
         faq=[
             ('What is a free desktop SEO crawler for Windows?',
-             'Screaming Frog, Netpeak Spider and SEO PowerSuite WebSite Auditor each state a free crawl of up to 500 URLs, and SiteAuditLint states 100 URLs per crawl. Check Engine\'s free audit needs no key and shows the score, every problem by name and the main problem in full with its fix.'),
+             'SiteOne Crawler is free and open source. Screaming Frog, Netpeak Spider, SEO PowerSuite WebSite Auditor and BumbleCrawl each have a free version that stops at 500 URLs, and SiteAuditLint stops at 100. Check Engine\'s free audit needs no key and shows your score, every problem by name and the main one with its fix.'),
             ('Which of these Windows crawlers are sold for a one-time price?',
-             'SiteAuditLint, SEO Site Auditor, BumbleCrawl and Check Engine are sold once. Netpeak Spider sells a lifetime license for $496 (read 21 December 2026) beside its monthly and yearly plans. Screaming Frog, Sitebulb and SEO PowerSuite are yearly or monthly. Prices were read from each vendor\'s pages and can change.'),
+             'Check Engine, BumbleCrawl, SiteAuditLint and SEO Site Auditor are sold once. Netpeak Spider sells a lifetime license for $496 (read ' + READ_ALT + ') beside its monthly and yearly plans. Screaming Frog, Sitebulb and SEO PowerSuite are sold by the month or the year.'),
             ('Which of these also run on a Mac?',
-             'Check Engine, Screaming Frog, Sitebulb, Netpeak Spider, SEO PowerSuite WebSite Auditor and BumbleCrawl list a Mac or Apple build. SiteAuditLint and SEO Site Auditor are Windows apps.'),
+             'Check Engine, Screaming Frog, Sitebulb, SiteOne Crawler, Netpeak Spider, SEO PowerSuite WebSite Auditor and BumbleCrawl all have a Mac version. SiteAuditLint and SEO Site Auditor are Windows apps.'),
         ])
 
 
