@@ -2592,9 +2592,7 @@ Activating Docket on a computer uses one of them; deactivate one to move it to a
 limit is enforced by the payment provider, so an activation past it is refused.
 If a Mac or PC is lost or dies before you deactivate it, email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>
 and we release the seat.
-This page said &ldquo;no seat count&rdquo; until 2026-08-23, which was wrong from the moment the
-product was configured with a limit of three: the terms promised something the software
-did not do. If you need more than three, ask and it will be sorted out.</p>"""
+If you need more than three, ask and it will be sorted out.</p>"""
 
     # Same escape as on the refunds page, and the same reason.
     seller = SELLER.replace("&", "&amp;")
@@ -2845,7 +2843,7 @@ deleted from our side, because there is no our side. Removing that folder remove
 <h2>Conditions that are deliberately absent</h2>
 
 <p>None of these will be asked, because none of them could be checked. Docket has no account.
-Its anonymous counts identify no copy and contain no audit result. The license key ties a payment to the Macs it is activated on and to nothing
+Its anonymous counts identify no copy and contain no audit result. The license key ties a payment to the computers it is activated on and to nothing
 else, so the seller has no way to know:</p>
 
 <ul>

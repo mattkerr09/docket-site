@@ -98,8 +98,14 @@ def check_page(destination, route, src, lead, base_count):
         update_check_count(block, base_count, render.N_CHECKS)
         for block in JSON_LD.findall(expected_ld)
     ]
+    blocks = JSON_LD.findall(raw)
+    if route == "pricing":
+        # 22 Dec 2026: the page gained five short questions, which the visible page and this block both carry.
+        questions = [json.loads(b.split(">", 1)[1].rsplit("<", 1)[0]) for b in blocks if '"FAQPage"' in b]
+        assert len(questions) == 1 and len(questions[0]["mainEntity"]) == 5, path
+        blocks = [b for b in blocks if '"FAQPage"' not in b]
     # A vendor price re-read moves dateModified (the date is the page's, not this test's subject); everything else must match.
-    assert [DATE_MODIFIED.sub('"dateModified": "-"', block) for block in JSON_LD.findall(raw)] == [
+    assert [DATE_MODIFIED.sub('"dateModified": "-"', block) for block in blocks] == [
         DATE_MODIFIED.sub('"dateModified": "-"', block) for block in expected_blocks], f"{path}: JSON-LD changed"
 
     assert raw.count(f'href="{BUNDLE}{src}"') == 1, path

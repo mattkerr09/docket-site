@@ -1761,7 +1761,7 @@ def social_redirects() -> None:
 
 def pricing_page() -> Path:
     """/pricing/: the address people and AI assistants guess first."""
-    from render import (_bundle, DMG_SIZE, FOUNDING_AFTER_DAY, FREE_LINE, MAC_HW, MACOS, MACS, NO_BUILDS, price_sentence, REFUND_DAYS,
+    from render import (_bundle, DMG_SIZE, FOUNDING_AFTER_DAY, FREE_LINE, MAC_HW, MACOS, NO_BUILDS, price_sentence, REFUND_DAYS,
                         FOUNDING_END_DAY, FOUNDING_END_DAY_US, PRICE_COMPACT, SALE_NAME, WINDOWS, WIN_SETUP, WIN_SETUP_SIZE,
                         bundle_link, buy_block, installer_link, windows_waitlist, monthly_box)
     # The prose below is this page's own. The quality gate's duplicate check
@@ -1784,11 +1784,13 @@ and a license bought in the sale is never asked to pay the difference later.</p>
 changes, and a license bought at an earlier price is never asked to pay a difference later.</p>""")
     body = f"""
 <p class="lede">Pay once for the full fix plan and PDF report. No subscription.</p>
+<p>Check Engine SEO is an SEO audit app for Mac and Windows, sold as a one-time purchase: no subscription, one license for
+{F.licence_covers()}, and a {REFUND_DAYS}-day refund.</p>
 {buy_block("pricing-page", try_app="pricing-page-try-free", phone=False, sale_first=True, free_line=True)}
 <p class="hero-note"{' data-founding-until="' + bundle["founding_ends_at"] + '"' if founding else ""}>{bundle_line}.</p>
 <p class="hero-note">Bought it already? {installer_link("pricing-page", f"Get the {DMG_SIZE} download")}{(f' or {installer_link("pricing-page-windows", "the " + WIN_SETUP_SIZE + " {system} installer", to=WIN_SETUP)}') if WINDOWS else ''} and paste the key from your receipt.</p>
 <p><a href="/vs/bumblecrawl-alternative/">Compare Check Engine and BumbleCrawl</a>, or see
-<a href="/best/seo-audit-software-no-subscription/">all six SEO audit tools you pay for once</a>.</p>
+<a href="/best/seo-audit-software-no-subscription/">all seven SEO audit tools you pay for once</a>.</p>
 
 <h2>What an audit costs elsewhere</h2>
 <p>{comparisons.source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")} quotes an SEO audit at {comparisons.SEO_AUDIT_RANGE}, read {comparisons.CHECKED_HUMAN['audit-agency-prices-pricing']}.
@@ -1846,12 +1848,26 @@ of the Kerr &amp; Company site (kerrandcompanyholdings.com/affiliates), linked f
 """
     return render(
         cat="", slug="pricing",
-        title="Docket pricing and license",
-        desc=f"{price_sentence()} For {MACS}. No subscription.",
-        h1="Docket pricing",
+        title="Check Engine SEO price: SEO audit app, one-time purchase",
+        desc=(f"An SEO audit app for Mac and Windows. Pay once, with no subscription and a {REFUND_DAYS}-day refund. "
+              "The free version scores your site and names every problem."),
+        h1="Check Engine SEO pricing: pay once, no subscription",
         crumb='<a href="/">Docket</a> / Pricing',
         body=body,
         schema_type="",
+        faq=[
+            ("Is Check Engine a subscription?",
+             "No. You pay once and the license has no renewal date."),
+            ("How many computers can I use it on?",
+             f"One license covers {F.licence_covers()}. To move it, deactivate it on one computer and activate it on another."),
+            ("Do I pay for updates?",
+             "No. Every 1.x update is included, delivered inside the app. If a 2.0 ever costs money, the version you bought keeps running."),
+            ("Does it work offline?",
+             "The app runs on your computer and needs no cloud account. It uses your internet connection to read the site you audit, "
+             "and to check your license. After that first check it keeps working for up to 14 days without a connection."),
+            ("What if it doesn't work for me?",
+             f"Reply to your receipt within {REFUND_DAYS} days and you get all your money back. There are no conditions."),
+        ],
     )
 
 
