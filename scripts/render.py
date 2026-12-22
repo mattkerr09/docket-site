@@ -29,7 +29,7 @@ def _json_text(value) -> str:
     return json.dumps(str(value), ensure_ascii=False)[1:-1].replace("</", "<\\/")
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from offer_clock import checkout_runtime, checkout_tag, snapshot
+from offer_clock import checkout_runtime, checkout_tag, dated_prices, snapshot
 import facts as _facts  # noqa: E402
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -1047,11 +1047,8 @@ def price_sentence() -> str:
 
 
 def prices_ahead() -> str:
-    """Today's price and the next dated one, each with its year, for a file that is read long after it was fetched."""
-    if not OFFER["sale"]:
-        return price_sentence()
-    dated = [o for o in OFFER["offers"] if o["sale"] and o["sale"]["ends"] >= OFFER["sale"]["ends"]]
-    return " Then ".join(f'{o["text"]}, {o["valid"][:4]}.' for o in sorted(dated, key=lambda o: o["sale"]["ends"])[:2])
+    """llms.txt's price line: today's price, then the next dated one, each with its year."""
+    return dated_prices(OFFER) or price_sentence()
 
 
 def check_engine_answer(platforms: str = "Mac and Windows") -> str:

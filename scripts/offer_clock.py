@@ -64,6 +64,14 @@ def snapshot(moment=None):
     ], text=True))
 
 
+def dated_prices(offer):
+    """The sale running now and the one after it, each with its year; empty when no sale is on."""
+    if not offer["sale"]:
+        return ""
+    ahead = [o for o in offer["offers"] if o["sale"] and o["sale"]["ends"] >= offer["sale"]["ends"]]
+    return " Then ".join(f'{o["text"]}, {o["valid"][:4]}.' for o in sorted(ahead, key=lambda o: o["sale"]["ends"])[:2])
+
+
 def checkout_runtime(offer):
     checkout = CHECKOUT.read_text(encoding="utf-8")
     rows = json.dumps(offer["rows"], separators=(",", ":")).replace("<", r"\u003c")

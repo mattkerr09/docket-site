@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from offer_clock import snapshot
+from offer_clock import dated_prices, snapshot
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 SCHEMA = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.I | re.S)
@@ -80,6 +80,14 @@ def problems(raw, expected):
     return sorted(errors)
 
 
+def without_dated_line(raw, expected):
+    """llms.txt has one line with today's price and the next one, both dated. Only that exact line may name the next price."""
+    line = f"Price: {dated_prices(expected)}\n"
+    if not expected["sale"]:
+        return raw, True
+    return raw.replace(line, "", 1), raw.count(line) == 1
+
+
 def self_test(expected):
     right = expected["text"]
     stale = next(row["checkengine"] for row in expected["variants"] if row["checkengine"] != right)
@@ -99,6 +107,11 @@ def self_test(expected):
     cross_sell = f'<li data-sister-offer=""><span data-checkout-price="crisp">{sister}</span>.</li>'
     assert not problems(right + cross_sell, expected)
     assert problems(right + cross_sell.replace(sister, stale), expected)
+    if expected["sale"]:
+        line = f"Price: {dated_prices(expected)}\n"
+        assert not problems(without_dated_line(right + "\n" + line, expected)[0], expected)
+        assert problems(without_dated_line(line + stale, expected)[0], expected)
+        assert not without_dated_line(right, expected)[1]
     print("Offer fixtures passed (right, stale, two prices)")
 
 
@@ -116,6 +129,10 @@ def main():
         raw = page.read_text(encoding="utf-8")
         if page.suffix == ".txt":
             raw = re.sub(r"(?m)^> ?", "", raw)
+            raw, dated = without_dated_line(raw, expected)
+            if not dated:
+                bad += 1
+                print("llms.txt: the price line does not give the sale prices with their dates")
         errors = problems(raw, expected)
         if errors:
             bad += 1
