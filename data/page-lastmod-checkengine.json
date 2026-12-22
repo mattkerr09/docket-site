@@ -2300,9 +2300,9 @@
   "hash": "59c441eae1a3f6d9"
  },
  "vs/scrutiny-alternative/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "2db13614e4dd4bb1"
+  "hash": "b62afcb6459c7c66"
  },
  "vs/se-ranking-vs-screaming-frog/index.html": {
   "changed_in_build": false,
