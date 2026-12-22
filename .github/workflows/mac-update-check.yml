@@ -26,6 +26,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: mac-update-check
-          path: ${{ runner.temp }}/mac-check
+          path: |
+            ${{ runner.temp }}/mac-check/*.png
+            ${{ runner.temp }}/mac-check/*.log
           if-no-files-found: warn
           retention-days: 7

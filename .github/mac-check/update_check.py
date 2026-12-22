@@ -81,8 +81,10 @@ else:
 run("sudo", "sh", "-c", "printf '127.0.0.1 docketseo.app\\n127.0.0.1 checkengineseo.com\\n0.0.0.0 www.googleapis.com\\n' >> /etc/hosts; "
     "dscacheutil -flushcache; killall -HUP mDNSResponder")
 server = subprocess.Popen(["sudo", sys.executable, str(HERE / "feed_server.py"), str(WORK)])
-wait("the test feed", lambda: subprocess.run(
-    ["curl", "-fsS", "https://docketseo.app/updater.json"], capture_output=True).returncode == 0, 30)
+wait("the test feed", lambda: subprocess.run(["curl", "-fsS", "--cacert", "ca.pem", "https://docketseo.app/updater.json"],
+                                             capture_output=True).returncode == 0, 30)
+print("this Mac trusts the test feed:", run("security", "verify-cert", "-c", "server.pem", "-c", "ca.pem", "-p", "ssl",
+                                            "-n", "docketseo.app", check=False).strip())
 
 run("launchctl", "setenv", "DOCKET_NO_COUNTS", "1")
 run("open", "--stderr", LOG, "--stdout", LOG, APP)
