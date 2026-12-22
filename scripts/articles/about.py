@@ -138,7 +138,7 @@ link. The rates, the payout terms and the disclosure you owe your readers are on
              "sends Google PageSpeed Insights the address you are measuring (no API key needed), "
              "and asks Google's public autocomplete for topic suggestions. --offline, or "
              "\"Keep it private\" in the app, turns all of them off and the audit still completes. "
-             f"{F.speed_reader().capitalize()} then measures page speed itself."),
+             f"{F.speed_reader(start=True)} then measures page speed itself."),
         ],
     )
 

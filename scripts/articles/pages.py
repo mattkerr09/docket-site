@@ -542,7 +542,7 @@ Docket asks your own server what it tells AI crawlers, refreshes its crawler kno
 {LEGACY_HOST + "/data/knowledge.json" if SITE_BRAND == "checkengine" else HOST}, checks whether the email addresses you publish can actually receive mail,
 fetches Core Web Vitals from Google PageSpeed Insights, and asks Google's public autocomplete
 for topic suggestions. <code>--offline</code>, or the offline
-tick in the desktop app, turns all {CONNECTORS_WORD} off and the audit still completes. {F.speed_reader().capitalize()} then measures page speed itself.
+tick in the desktop app, turns all {CONNECTORS_WORD} off and the audit still completes. {F.speed_reader(start=True)} then measures page speed itself.
 The report says which checks did not run rather than quietly scoring them.</p>
 
 <p>Docket also asks {HOST} when it opens, and every thirty minutes while it stays open,
