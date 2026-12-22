@@ -111,7 +111,7 @@ def main() -> int:
     try:
         out = subprocess.run(
             ["gh", "release", "list", "--repo", REPO, "--limit", "1",
-             "--json", "tagName"],
+             "--exclude-pre-releases", "--exclude-drafts", "--json", "tagName"],
             capture_output=True, text=True, timeout=25)
         latest = json.loads(out.stdout)[0]["tagName"] if out.returncode == 0 else None
     except Exception as e:  # noqa: BLE001 — any failure here means "could not ask"

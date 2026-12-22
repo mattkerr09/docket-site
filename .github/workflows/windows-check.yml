@@ -1,0 +1,84 @@
+name: windows-check
+run-name: Windows check ${{ inputs.version }} ${{ inputs.sha256 }}
+
+# The signed Windows installer on a clean Windows PC: install, a free audit, the app's own window, page speed with Google
+# out of reach, uninstall. Started by hand. It reads public files only, holds no secret, and publishes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The pre-release that holds the installer"
+        required: true
+      version:
+        description: "The version the installed app must say, e.g. 1.3.178"
+        required: true
+      sha256:
+        description: "The installer's SHA-256"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      TAG: ${{ inputs.tag }}
+      VERSION: ${{ inputs.version }}
+      SHA256: ${{ inputs.sha256 }}
+      DOCKET_NO_COUNTS: "1"
+    steps:
+      - name: Stop unless the tag, version and hash are all given
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "::error::no usable tag"; exit 1; }
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::no usable version"; exit 1; }
+          [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::no usable SHA-256"; exit 1; }
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: The signed installer, by its hash
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILE="Check-Engine-SEO-$VERSION-x64-setup.exe"
+          curl -fsSL --retry 3 -o "$FILE" "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FILE"
+          echo "$SHA256  $FILE" | sha256sum -c -
+          echo "SETUP=$(cygpath -w "$PWD/$FILE")" >> "$GITHUB_ENV"
+          echo "DOCKET_SHOT_DIR=$(cygpath -w "$RUNNER_TEMP/desktop")" >> "$GITHUB_ENV"
+          python -m pip install --quiet pillow websocket-client
+      - name: Its signature is ours
+        shell: pwsh
+        run: |
+          $s = Get-AuthenticodeSignature $env:SETUP
+          Write-Host "$($s.Status): $($s.SignerCertificate.Subject)"
+          if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch '^CN=Kerr & Company LLC,') { exit 1 }
+      - name: The customer path (install, free audit, bad key, uninstall)
+        shell: pwsh
+        run: python .github/windows-check/scripts/windows_customer_path.py $env:SETUP $env:VERSION
+      - name: Render real pages with the helper
+        if: ${{ !cancelled() && env.SETUP != '' }}
+        shell: pwsh
+        run: |
+          Start-Process -Wait -FilePath $env:SETUP -ArgumentList '/S'
+          $helper = "$env:LOCALAPPDATA\Docket\docket\docket-render.exe", "$env:ProgramFiles\Docket\docket\docket-render.exe" |
+            Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $helper) { Write-Host "::error::the installed app has no page renderer"; exit 1 }
+          python .github/windows-check/scripts/render_smoke.py $helper
+      - name: Page speed with Google out of reach
+        if: ${{ !cancelled() && env.SETUP != '' }}
+        shell: pwsh
+        run: |
+          Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`r`n0.0.0.0 www.googleapis.com`r`n:: www.googleapis.com"
+          ipconfig /flushdns | Out-Null
+          python .github/windows-check/scripts/windows_speed_check.py $env:SETUP $env:VERSION
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-check
+          path: ${{ runner.temp }}\desktop
+          if-no-files-found: warn
+          retention-days: 7
