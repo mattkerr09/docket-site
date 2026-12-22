@@ -111,7 +111,7 @@ def free_seo_audit_tools() -> Path:
     body = f"""
 {disclosure()}
 <p id="measured-answer">A free SEO audit can find problems, but its crawl limit or locked report can leave work unseen.
-Check Engine's <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_RUN["pages"]} pages and found {_RUN["problems"]} problems; the free download shows the score, counts and main fix, while the full plan is paid.
+Check Engine's <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_RUN["pages"]} pages and found {_RUN["problems"]} problems; the free download shows the score, every problem by name and the main fix, while the full plan is paid.
 {source_link("Screaming Frog", "https://www.screamingfrog.co.uk/seo-spider/")} allows up to 500 URLs per free crawl, and {source_link("Ahrefs Free", FREE)} gives {FREE_CREDITS:,} crawl credits per verified project per month.
 {source_link("Semrush's free account", "https://www.semrush.com/prices/")} lists 1 demo project and 10 reports per day; the pages read do not state a per-audit page limit.</p>
 {checked("Screaming Frog, Ahrefs and Semrush", ("SEO Spider", "https://www.screamingfrog.co.uk/seo-spider/"), ("Ahrefs Free", FREE), ("Semrush free account", "https://www.semrush.com/prices/"))}
@@ -221,7 +221,7 @@ sets out what it checks and how a crawl is paid for.</p>
 """
     page = render(
         cat="best", slug="free-seo-audit-tools",
-        modified="2026-12-03",
+        modified="2026-12-21",
         title="Free SEO audit: tools and limits",
         desc=("Run a free SEO audit of a page or small site. Compare website audit tools, "
               "free limits, a Chrome plugin and what the free report shows."),
