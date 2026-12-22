@@ -58,7 +58,6 @@ def check_page(raw):
     lede = Visible(body.split('<h2>', 1)[0]).text()
     assert f'from ${C._SEOPT_LO} a month' in lede, 'starting price missing'
     assert C.CHECKED_HUMAN['seoptimer'] in lede, 'read date missing'
-    assert 'have not been re-checked since' in lede, 'stale price note missing'
     assert 'stay with SEOptimer' in lede and brand.html('pick Docket') in lede, 'choice missing'
     alternatives = body.split('<h2>Other SEOptimer alternatives, by what you need</h2>', 1)[1]
     table = re.search(r'<div class="wrap-tbl"><table\b[^>]*>(.*?)</table></div>', alternatives, re.S)

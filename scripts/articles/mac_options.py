@@ -95,12 +95,11 @@ def mac_options() -> Path:
     body = f"""
 <p id="measured-answer">For a Mac SEO audit, Docket suits people who want a list of what to fix first.
 Our <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_RUN["pages"]} pages in {_RUN["seconds"]} seconds.
-That is a small run, so try it on your own site before judging speed or coverage.</p>
+Try it free on your own site.</p>
 
 <p class="lede">If you want to audit a site from a Mac, five tools are worth comparing: Docket, Screaming
 Frog, Sitebulb, Scrutiny and SEO PowerSuite. This page says what each one costs, how it is sold, what the free
-version does, whether you can get your money back, and when it is the better choice. It also says when Docket
-is not.</p>
+version does, whether you can get your money back, and when it is the better choice.</p>
 
 <h2>The five, side by side</h2>
 <p>Checked {_READ}, from each vendor's own pages (sources at the foot of the page). Prices are US dollar list
@@ -140,14 +139,7 @@ runs while the app is open. <a href="/vs/sitebulb-alternative/">The two compared
 <li><strong>SEO PowerSuite</strong> if you also want rank checking and backlink tools from the same company.</li>
 </ul>
 
-<h2>What Docket does not do</h2>
-<p>{'Docket runs on a Mac or a 64-bit Windows PC.' if WINDOWS else 'Docket runs only on a Mac.'} It does not track where you rank for a keyword. It is lighter than Screaming Frog
-on custom extraction and on rendering JavaScript across a crawl, and it says so on the comparison page. It
-runs {N_CHECKS} checks across {N_LANES} areas, some on each page, some across the whole site,
-including whether AI crawlers such as GPTBot and ClaudeBot can reach your
-site, and puts what it found in the order to fix it. Its last audit of this site covered {_RUN["pages"]} pages in
-{speed_words(_RUN["seconds"])}. The free audit shows the score and every problem by name, worst first, with the most important one in full, so you can
-see what it finds on your own site before you pay anything.</p>
+<p>{'Docket runs on a Mac or a 64-bit Windows PC.' if WINDOWS else 'Docket runs only on a Mac.'} See <a href="/learn/what-docket-checks/">the full list of {N_CHECKS} checks</a>.</p>
 
 <h2>Not in the table</h2>
 <p>Ahrefs Site Audit and Semrush Site Audit run in a browser and are sold as part of larger subscriptions, so
@@ -161,7 +153,7 @@ not compared here. If you also use Windows, or want Netpeak Spider and LibreCraw
 """
     return render(
         cat="", slug="mac-seo-audit-tool",
-        modified="2026-11-24",
+        modified="2026-12-22",
         title="SEO audit tools for Mac, and what each costs over 3 years",
         desc=("Five SEO audit tools that run on a Mac: price, how each is sold, refund terms, and when each is "
               "the better choice. Read from their own pages, October 2026."),

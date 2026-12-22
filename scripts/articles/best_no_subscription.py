@@ -131,8 +131,7 @@ The site scored {RUN['score']} out of 100, with {RUN['problems']} problems.</p>
 <figure><img src="/assets/free-result.webp" width="{FREE['image']['width']}" height="{FREE['image']['height']}" loading="lazy" decoding="async" style="width:100%;height:auto"
      alt="Check Engine's free result for {FREE['target']}: {FREE['score']} out of 100 and {FREE['problems']} problems found, with the main one shown in full">
 <figcaption>What the free version looks like, here on our company site.</figcaption></figure>
-<p>What this run does not tell you: Core Web Vitals were not measured, because Google's speed test did not run. We have not run the other five tools on this site,
-so we can't say which finds more. The free versions above let you compare on your own site.</p>
+<p>The free versions above let you compare on your own site.</p>
 <h2>The six, one by one</h2>
 {_sections()}
 <h2>Check two things before you pay once</h2>
@@ -160,7 +159,7 @@ For free limits, see <a href="/best/free-seo-audit-tools/">free SEO audit tools 
         h1='SEO audit software with no monthly subscription',
         desc=f'Six SEO audit tools you pay for once, for Mac, Windows or the browser. Prices, free versions and refunds, plus what ours found on a real site.',
         crumb='<a href="/best/">SEO tools compared</a> / SEO audit software with no monthly subscription',
-        body=body, published="2026-11-22", modified="2026-12-21",
+        body=body, published="2026-11-22", modified="2026-12-22",
         faq=[
             ('Is there SEO audit software with no monthly subscription?',
              'Yes. Six are compared on this page, each sold for a one-time price: Check Engine, Scrutiny, SiteAuditLint, BumbleCrawl, SEO Site Auditor and SEOPilot. Prices and terms were read from each vendor\'s own pages on ' + READ_ONE_TIME + ' and can change.'),

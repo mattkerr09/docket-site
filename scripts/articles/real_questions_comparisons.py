@@ -269,9 +269,9 @@ quoted here. Confirm the billing period along with the allowances in your quote.
 {note("rq-jetoctopus", topic="JetOctopus allowances")}
 
 <h2>What Check Engine can contribute</h2>
-<p>Our app audits a site locally and produces a ranked plan of repairs. It does not analyse
-server logs. Use it for findings you can check from a crawl; a question about actual requests
-needs the request records and a tool that reads them.</p>
+<p>Our app audits a site locally and produces a ranked plan of repairs. It compares one log file
+with a crawl: <code>checkengine logs access.log --url example.com</code>. A question about actual
+requests needs the request records.</p>
 {_measured("<p>The area scores below come from our own crawl. They describe that run's coverage and findings, with no claim about another crawler's results.</p>", view="areas")}
 
 <h2>A short buying brief</h2>
@@ -288,7 +288,7 @@ analysis measures</a> before deciding what a crawl alone can settle.</p>
         desc="Choose between Sitebulb's desktop and cloud crawls and JetOctopus's cloud crawler with logs. Dated Sitebulb prices and separate crawl and log limits.",
         h1="Sitebulb vs JetOctopus",
         crumb='<a href="/">Check Engine</a> / <a href="/vs/">Compare</a> / Sitebulb vs JetOctopus',
-        body=body, published="2026-11-20", modified="2026-11-20",
+        body=body, published="2026-11-20", modified="2026-12-22",
         faq=[
             ("Must I use Sitebulb in the cloud?", answer_source(
                 "No. Sitebulb offers desktop software for Windows or Mac as well as its cloud product. Decide which setup you want before comparing allowances.", "Sitebulb products", sb)),
@@ -297,7 +297,7 @@ analysis measures</a> before deciding what a crawl alone can settle.</p>
             ("Are JetOctopus log lines counted as crawled URLs?", answer_source(
                 "Its pricing page lists separate allowances for crawled URLs and log lines per month. Estimate both types of use instead of treating them as a single pool.", "Separate plan limits", jp)),
             ("Can Check Engine answer a log question without server records?",
-             "No. Check Engine does not analyse server logs. Its audit reads what the site serves during a crawl, which cannot establish the history of requests your server received."),
+             "No. A crawl reads what the site serves, which cannot establish the history of requests your server received. If you have a log file, checkengine logs access.log reads it."),
         ],
     )
 

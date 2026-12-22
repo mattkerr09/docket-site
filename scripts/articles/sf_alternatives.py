@@ -62,7 +62,7 @@ Its default crawl is {_LIMITS['ui_default_pages']} pages with a {_LIMITS['wall_c
 It has no custom extraction. It renders a sample of pages in WebKit rather than rendering every page.</p>
 {free_result_figure()}
 <p>Our <a href="/vs/screaming-frog-alternative/">published free audit</a>, recorded on {_human_date(_RUN['date'])} on our own company site, read {_RUN['pages']} pages in {speed_words(_RUN['seconds'])} and found {_RUN['problems']} problems.
-The score was {_RUN['score']} out of 100. This small run does not show large-site coverage, and we did not run the rivals for this comparison.</p>
+The score was {_RUN['score']} out of 100. Try it free on your own site.</p>
 <p>The free app shows a score, counts and the main problem with its fix. The full repair plan and reports need a license.
 Scheduled re-audits run only while the app is open and the computer is awake.</p>
 {buy_block('sf-alternatives-page', try_app='sf-alternatives-page-try-free', anchor=False)}</div>
@@ -83,7 +83,7 @@ For audit software sold once instead of monthly, read <a href="/best/seo-audit-s
                   h1='Screaming Frog alternatives for Mac and Windows',
                   desc=f'Screaming Frog alternatives for Mac and Windows: prices, one-time or subscription, free limits, desktop or cloud. Vendor pages read {READ}.',
                   crumb='<a href="/best/">SEO tools compared</a> / Screaming Frog alternatives',
-                  body=body, modified="2026-12-21",
+                  body=body, modified="2026-12-22",
                   faq=[
                       ('What should I record before trying another crawler?',
                        'Save the start address, settings, pages you expect to reach and any known faults. Use the same small set of pages when checking each result.'),

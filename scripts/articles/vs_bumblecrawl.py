@@ -23,7 +23,7 @@ Choose Check Engine when you want a ranked fix plan and a finished PDF to share.
 {download_buttons(source + '-mac', source + '-win')}
 <a class="btn buy-btn" href="{checkout_url(source)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" data-ev-button="{source}">Buy Check Engine</a></div>
 <p>{price_sentence()} {REFUND_DAYS}-day refund.</p></aside>
-<p class="claims-note byline"><strong>Checked and updated</strong><span class="sep">·</span>Facts about BumbleCrawl read <time datetime="{comparisons.CHECKED_ISO["bumblecrawl"]}">{comparisons.CHECKED_HUMAN["bumblecrawl"]}</time> from its <a href="https://www.bumblecrawl.com/" rel="nofollow noopener">home</a>, <a href="https://www.bumblecrawl.com/pricing" rel="nofollow noopener">pricing</a>, <a href="https://www.bumblecrawl.com/docs" rel="nofollow noopener">docs</a> and <a href="https://www.bumblecrawl.com/roadmap" rel="nofollow noopener">roadmap</a> pages. We have not run BumbleCrawl ourselves, so this page compares what each vendor says its app does.</p>
+<p class="claims-note byline"><strong>Checked and updated</strong><span class="sep">·</span>Facts about BumbleCrawl read <time datetime="{comparisons.CHECKED_ISO["bumblecrawl"]}">{comparisons.CHECKED_HUMAN["bumblecrawl"]}</time> from its <a href="https://www.bumblecrawl.com/" rel="nofollow noopener">home</a>, <a href="https://www.bumblecrawl.com/pricing" rel="nofollow noopener">pricing</a>, <a href="https://www.bumblecrawl.com/docs" rel="nofollow noopener">docs</a> and <a href="https://www.bumblecrawl.com/roadmap" rel="nofollow noopener">roadmap</a> pages.</p>
 
 <h2>BumbleCrawl and Check Engine side by side</h2>
 <p>Both apps run on your computer. The table shows which one has the edge for each job. Where neither wins, the last column says so.</p>

@@ -89,7 +89,7 @@ def check_page(raw, facts):
     dates = schemas(raw, 'Article')[0]
     assert dates['datePublished'] == '2026-11-24'
     check_article_date(raw, dates['datePublished'])
-    assert 'Updated <time datetime="2026-12-16">' in raw, 'updated byline'
+    assert 'Updated <time datetime="2026-12-22">' in raw, 'updated byline'
     ahead = re.search(r'<h2>Where SEOmator is ahead</h2>(.*?)<h2>', body, re.S).group(1)
     assert ('Check Engine does not do AI-prompt tracking, Google rank tracking, '
             'Search Console data or CMS publishing.') in text(ahead)
