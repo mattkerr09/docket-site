@@ -74,7 +74,8 @@ const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
     await page.goto(origin + where);
     await page.evaluate(() => document.fonts.ready);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth);
-    if (wide > 320) bad.push();
+    console.log(where, 'is', wide, 'px wide on a 320 px screen');
+    if (wide > 320) bad.push(`${where}: the page is ${wide}px wide on a 320px screen`);
   }
   await browser.close();
   for (const line of bad.slice(0, 12)) console.log('FAIL ' + line);
