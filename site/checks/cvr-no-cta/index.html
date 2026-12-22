@@ -16,7 +16,7 @@
 <meta name="description" content="It checks for an action or useful enquiry form on the pages most likely to sell.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="9352e10a1063">
+<meta name="build-id" content="57bad27d1047">
 <link rel="canonical" href="https://checkengineseo.com/checks/cvr-no-cta/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -676,7 +676,7 @@ plausible.init()
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
-<script src="/checkout-offers.js?v=10d7422d03774586" data-app="checkengine" defer integrity="sha384-BG01QhDbgZlhaU+gLOuA7ZHqZpNTVeerWOy32kIq7ZOPl2rGZ2Tta/kT3tY72aMI"></script>
+<script src="/checkout-offers.js?v=df41af91fa5bc678" data-app="checkengine" defer integrity="sha384-bdqptYTSOnScwZMzy70W1YlooimcdYetDMJVYEAhvSdIMmIHCgJegRNBPY0zTKKM"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -856,7 +856,7 @@ function mountCheckoutOffers(win, offers) {
   win.refreshCheckout = tick;
   tick();
 }
-mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR","bp":3300,"starts":1798779600000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"cents":2613,"crisp":1273,"outlier":2613,"valid":"2027-01-31"}].map(formatOffer));
+mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR","bp":3300,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"cents":2613,"crisp":1273,"outlier":2613,"valid":"2027-01-31"}].map(formatOffer));
 })();
 // Install before deferred scripts, including analytics and checkout decoration.
 // A Buy press is never stopped. Checkout charges the current price, so the
