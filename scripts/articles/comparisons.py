@@ -2868,6 +2868,9 @@ def se_ranking_vs_screaming_frog() -> Path:
     sf = "https://www.screamingfrog.co.uk/seo-spider/"
     key = "se-ranking-vs-screaming-frog"
     body = f"""
+<p>SE Ranking combines a cloud site audit with rank tracking. Screaming Frog is a desktop crawler.
+You can use SE Ranking to track daily rankings across major search engines and Screaming Frog
+to run large crawls and examine the raw data on your own machine.</p>
 <p class="lede"><strong>SE Ranking vs Screaming Frog:</strong> choose SE Ranking if you need
 rank tracking and keyword research alongside a site audit. Choose Screaming Frog if you need
 a desktop crawler and want to work with the crawl data yourself. SE Ranking's cloud audit is
@@ -2982,7 +2985,7 @@ with what it checks and how a crawl is paid for.</p>
 """
     return render(
         cat="vs", slug="se-ranking-vs-screaming-frog",
-        modified="2026-11-24",  # the Screaming Frog and Ahrefs prices in its caveat were re-read on 22 November (rows in data/competitors.csv)
+        modified="2026-12-21",  # the Screaming Frog and Ahrefs prices in its caveat were re-read on 22 November (rows in data/competitors.csv)
         title="SE Ranking vs Screaming Frog: prices, limits | Docket",
         desc=("SE Ranking combines a cloud site audit with rank tracking. Screaming Frog is a "
               "desktop crawler. Compare prices, audit limits and when to use each."),

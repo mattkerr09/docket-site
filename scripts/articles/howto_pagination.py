@@ -23,9 +23,8 @@ from render import render  # noqa: E402
 def pagination() -> Path:
     body = """
 <p class="lede">For canonical pagination, each page that lists different items should point
-its canonical at itself. Do not point every page at the first page. That tells search engines
+its canonical at itself. On <code>/blog/page/2/</code>, use the full URL of page two. Do not point every page at the first page. That tells search engines
 the later pages are duplicates, even though they hold different products or articles.</p>
-<p>To audit your site, check a later page's canonical in the HTML, then fix the template.</p>
 
 <h2>Should paginated pages canonicalise to the first page?</h2>
 
@@ -37,6 +36,8 @@ the later pages are duplicates, even though they hold different products or arti
 <p>That says: <em>this page is a duplicate of page one, index that instead.</em> It is a
 statement about the page, and it is false. Page two is not another copy of page one; it holds
 different items.</p>
+
+<p>To audit your site, check a later page's canonical in the HTML, then fix the template.</p>
 
 <p>The cost is not the archive page itself, which nobody was searching for. It is everything
 <strong>only reachable from it</strong>. On a catalog or a blog with a long back-file, the
@@ -121,7 +122,7 @@ that is saying something untrue about it.</p>
     return render(
         cat="how-to", slug="fix-paginated-pages-that-canonicalise-to-page-1",
         # 2026-11-21: add setup choices, measured crawl findings and a noindex FAQ.
-        modified="2026-11-21",
+        modified="2026-12-21",
         title="Canonical pagination: use each page's URL | Docket",
         desc=("Each paginated page with different items should be self-canonical. "
               "See what a crawl caught when later pages pointed to page one or used noindex."),

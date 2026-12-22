@@ -70,6 +70,7 @@ def build() -> Path:
 {source_link("Ahrefs Free, formerly Webmaster Tools", FREE)}, gives {FREE_CREDITS:,} crawl credits per verified project per month.
 {source_link("Ahrefs pricing", PLANS)} lists Lite at ${lite_price:.2f} a month on monthly billing, with {lite_credits:,} crawl credits a month and at most {lite_pages:,} pages per project.
 Ahrefs does not list a separate Content Audit tool on the pages read; its {source_link("content-audit blog", CONTENT)} describes a process.</p>
+<p>The Ahrefs Site Audit tool crawls your site to find technical and on-page SEO issues. Redirects and error pages use no crawl credits. For a content audit, you can export URLs from Site Audit, then review each page to decide whether to keep, improve, merge or remove it.</p>
 {checked("Ahrefs", ("Site Audit", AUDIT), ("Ahrefs Free", FREE), ("pricing", PLANS), ("content audit", CONTENT))}
 <p id="check-engine-answer">{check_engine_answer()} We make Check Engine SEO. Ahrefs Lite is ${lite_price:.2f} a month, so one payment here is less than one month of it.
 The two are different tools: Ahrefs is a cloud suite with Site Audit as one part of it, and Check Engine runs on your computer and audits the site you point it at.</p>
@@ -202,7 +203,7 @@ For Check Engine's license and refund terms, read <a href="/pricing/">our pricin
         desc=f"Ahrefs Site Audit alternative that's cheaper: Ahrefs Lite is ${lite_price:.2f} a month and Check Engine SEO is paid once. Read {READ}.",
         h1="Ahrefs Site Audit alternative that's cheaper",
         crumb='<a href="/">Check Engine</a> / <a href="/vs/">Compare</a> / Ahrefs',
-        body=body, modified="2026-12-18",
+        body=body, modified="2026-12-21",
         faq=[
             ("How many free Ahrefs crawl credits does a verified project get?",
              f"Ahrefs Free gives {FREE_CREDITS:,} crawl credits per verified project per month. "

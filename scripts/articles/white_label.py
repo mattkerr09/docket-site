@@ -25,6 +25,9 @@ def white_label_tools() -> Path:
 White-label SEO audit tools differ in what carries your name: a PDF, an online report or a client portal.
 {source_link('SEO PowerSuite Enterprise', 'https://www.link-assistant.com/pricing.html')} lists white-label reports at $599.00 a year for the suite.
 Check which plan includes branding, and the report format you will send, before buying.</p>
+<p>A white-label SEO audit report lets you share audit results with clients under your agency's name.
+First, ask for a sample from the plan you want. Check whether you can add your logo and remove the vendor's.
+Then check how many URLs you can crawl and whether you pay per client or per report.</p>
 <p>In the plans we read on {READ_WL}, SEOPress lets you change the free plugin's branding with code,
 while Netpeak's free crawl covers 500 URLs and its branded PDF requires Pro.</p>
 <p>Open the <a href="{br['src']}">branded Check Engine sample report cover</a> to see where your agency name and logo appear above the audit results.</p>
@@ -87,9 +90,9 @@ For our report setup, see <a href="/for/agencies/">Check Engine for agencies</a>
 '''
     return render(cat='best', slug='white-label-seo-audit-tools',
                   title='White-label SEO audit tools compared', h1='White-label SEO audit tools compared',
-                  desc=f'Compare white-label report formats, required plans and year costs. Vendor sources read on {READ_WL}, with planned features labelled.',
+                  desc=f'Compare white-label SEO audit tools by report branding, plan limits and annual cost. Vendor sources read on {READ_WL}, with planned features labelled.',
                   crumb='<a href="/best/">SEO tools compared</a> / White-label SEO audit tools',
-                  body=body, modified='2026-12-16',
+                  body=body, modified='2026-12-21',
                   faq=[
                       ('What should a white-label report sample show before I pay?',
                        'Ask for a sample from the plan you would buy. Check your logo, the vendor marks, the file format and any client login or report address you need.'),

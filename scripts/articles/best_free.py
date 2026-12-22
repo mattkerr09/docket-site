@@ -114,6 +114,8 @@ def free_seo_audit_tools() -> Path:
 Check Engine's <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_RUN["pages"]} pages and found {_RUN["problems"]} problems; the free download shows the score, every problem by name and the main fix, while the full plan is paid.
 {source_link("Screaming Frog", "https://www.screamingfrog.co.uk/seo-spider/")} allows up to 500 URLs per free crawl, and {source_link("Ahrefs Free", FREE)} gives {FREE_CREDITS:,} crawl credits per verified project per month.
 {source_link("Semrush's free account", "https://www.semrush.com/prices/")} lists 1 demo project and 10 reports per day; the pages read do not state a per-audit page limit.</p>
+<p>A free SEO audit can flag problems and show you what to fix first. A Chrome add-on or SEO checker can check one page.
+Desktop software can crawl a site. If someone reviews your site, ask which pages they checked.</p>
 {checked("Screaming Frog, Ahrefs and Semrush", ("SEO Spider", "https://www.screamingfrog.co.uk/seo-spider/"), ("Ahrefs Free", FREE), ("Semrush free account", "https://www.semrush.com/prices/"))}
 {CHECKER_POINTER}
 
@@ -223,8 +225,8 @@ sets out what it checks and how a crawl is paid for.</p>
         cat="best", slug="free-seo-audit-tools",
         modified="2026-12-21",
         title="Free SEO audit: tools and limits",
-        desc=("Run a free SEO audit of a page or small site. Compare website audit tools, "
-              "free limits, a Chrome plugin and what the free report shows."),
+        desc=(f"Free SEO audit limits for Screaming Frog (500 URLs per crawl), Ahrefs Free ({FREE_CREDITS:,} "
+              "crawl credits per verified project per month) and Semrush (10 reports a day)."),
         h1="Free SEO audit tools and their limits",
         crumb='<a href="/best/">SEO tools compared</a> / free SEO audit tools',
         body=body,

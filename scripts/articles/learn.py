@@ -282,6 +282,9 @@ def seo_audit() -> Path:
     intel = (f'<span class="dl-mac">{installer_link(intel_src, to=INTEL_DMG)}, </span>'
              if INTEL else "")
     body = f"""
+<p>An SEO audit checks whether search engines can reach and index your pages. It also looks at how
+quickly the pages load, how they link to each other and whether the content answers the questions
+people ask. The report shows which pages need work and what to fix first.</p>
 <div class="callout" id="answer">
 <div class="callout-title">The short answer</div>
 <p>An SEO audit is a check of whether search engines can find your pages, understand them and choose to
@@ -420,10 +423,10 @@ against effort, and marks areas it could not assess as unknown rather than passi
 """
     return render(
         cat="learn", slug="seo-audit",
-        modified="2026-12-03",
+        modified="2026-12-21",
         title="What is an SEO audit? A checklist | Docket",
-        desc=("An SEO audit checks whether search engines can find, understand and choose to "
-              "show your site. Use this checklist to find faults and choose what to fix first."),
+        desc=("An SEO audit checks whether search engines can find and index your pages. "
+              "It also reviews page speed, internal links and content."),
         h1="What is an SEO audit?",
         crumb='<a href="/">Docket</a> / <a href="/learn/">Learn</a> / SEO audits',
         body=body,
