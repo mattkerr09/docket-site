@@ -945,12 +945,12 @@
   "hash": "5882fa6ff5bcae73"
  },
  "best/seo-audit-software-no-subscription/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "1b7febe3f19b3efd"
+  "hash": "29c45ee2ccac1f9e"
  },
  "best/seo-crawler-for-windows/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "fda51e8a59981f86"
  },
@@ -1473,6 +1473,11 @@
   "changed_in_build": false,
   "date": "2026-12-22",
   "hash": "1d2bcc5c3393c016"
+ },
+ "facts/index.html": {
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "f0a17ba99b1e2448"
  },
  "faq/index.html": {
   "changed_in_build": false,
@@ -2000,9 +2005,9 @@
   "hash": "9f0f61f1bdde50fa"
  },
  "learn/internal-link-equity/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "95850aee7fdd20ef"
+  "hash": "7095913ddf86ac8e"
  },
  "learn/internal-utm-links/index.html": {
   "changed_in_build": false,
@@ -2145,14 +2150,14 @@
   "hash": "73237ba5749f1cc4"
  },
  "legal/refunds/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "cd2798a605318abb"
+  "hash": "621e8d83e0f61963"
  },
  "legal/terms/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "d301d4d4842143f4"
+  "hash": "ae714602945aba66"
  },
  "mac-seo-audit-tool/index.html": {
   "changed_in_build": false,
@@ -2160,9 +2165,9 @@
   "hash": "effaea1507e1a144"
  },
  "pricing/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-22",
-  "hash": "02ee359d0009a278"
+  "hash": "ae3b39f487e801ec"
  },
  "score-card/index.html": {
   "changed_in_build": false,
