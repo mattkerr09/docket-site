@@ -930,9 +930,9 @@
   "hash": "0d781699a11a8d3c"
  },
  "best/free-seo-audit-tools/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "a69312fd45b7f04f"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "09e9fe2c48dac165"
  },
  "best/index.html": {
   "changed_in_build": false,
@@ -940,24 +940,24 @@
   "hash": "df5523870e9f4dad"
  },
  "best/screaming-frog-alternatives/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-21",
   "hash": "66d1b5fb600d678a"
  },
  "best/seo-audit-software-no-subscription/index.html": {
   "changed_in_build": true,
-  "date": "2026-12-21",
-  "hash": "4f903a572a00686f"
+  "date": "2026-12-22",
+  "hash": "367ac1832f0ddbfc"
  },
  "best/seo-crawler-for-windows/index.html": {
   "changed_in_build": true,
-  "date": "2026-12-21",
-  "hash": "c086a5d956e37fdc"
+  "date": "2026-12-22",
+  "hash": "130f2e6cb15c338e"
  },
  "best/white-label-seo-audit-tools/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-17",
-  "hash": "36b498a53642c063"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "857822b355e570b6"
  },
  "bot/index.html": {
   "changed_in_build": false,
@@ -1675,9 +1675,9 @@
   "hash": "8782edc04bd9bcd1"
  },
  "how-to/fix-paginated-pages-that-canonicalise-to-page-1/index.html": {
-  "changed_in_build": false,
-  "date": "2026-11-30",
-  "hash": "9e48cf35331a7c60"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "b4eef1152a553a46"
  },
  "how-to/fix-phone-links-that-will-not-dial/index.html": {
   "changed_in_build": false,
@@ -1855,7 +1855,7 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-21",
   "hash": "b40df65f88d3cc90"
  },
@@ -2040,9 +2040,9 @@
   "hash": "8b1d998353ebb9b2"
  },
  "learn/seo-audit/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "f8c19d4d879ff900"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "3ddbad7a10b42ba0"
  },
  "learn/site-monitoring/index.html": {
   "changed_in_build": false,
@@ -2215,9 +2215,9 @@
   "hash": "55b4b56ee9fcb987"
  },
  "tools/seo-checker/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "7ceb34640ed0eb4a"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "ac58f0b01df25651"
  },
  "tools/serp-preview/index.html": {
   "changed_in_build": false,
@@ -2235,9 +2235,9 @@
   "hash": "a16967b7b8c91e64"
  },
  "vs/ahrefs-site-audit-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-18",
-  "hash": "9917ba752c42e36c"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "91dae58bb1ce1f0f"
  },
  "vs/bumblecrawl-alternative/index.html": {
   "changed_in_build": false,
@@ -2300,9 +2300,9 @@
   "hash": "33665b41a5bb13e9"
  },
  "vs/se-ranking-vs-screaming-frog/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "7b529c48a51cf18e"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "d5aa9db82788e6d5"
  },
  "vs/semrush-site-audit-alternative/index.html": {
   "changed_in_build": false,
@@ -2320,9 +2320,9 @@
   "hash": "f8430561e3de65ef"
  },
  "vs/sitebulb-alternative/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-16",
-  "hash": "6e8051258d432863"
+  "changed_in_build": true,
+  "date": "2026-12-22",
+  "hash": "e8efb11de4d1752f"
  },
  "vs/sitebulb-vs-jetoctopus/index.html": {
   "changed_in_build": false,
