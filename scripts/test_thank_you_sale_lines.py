@@ -22,7 +22,8 @@ PAGE = "site/thank-you/index.html"
 BASE = "99fdf2ea9bf003ea4ac919382cfed31e9ab7314c"
 OFFER_BASE = "f6b28f706059f3a1680b18abdcada6dce51669e3"
 SALES = re.compile(r"\bvar SALES\s*=\s*(\[.*?\])\s*;", re.S)
-OFFER_LIST = re.compile(r"<h2>Also from Kerr &amp; Company</h2>\s*<ul\b[^>]*>(.*?)</ul>", re.S)
+# The owner line stays hidden and empty until the hub answers (test_thank_you_owner_price.py).
+OFFER_LIST = re.compile(r"<h2>Also from Kerr &amp; Company</h2>\s*(?:<p id=.ty-owner.[^>]* hidden></p>\s*)?<ul\b[^>]*>(.*?)</ul>", re.S)
 OFFER_LINE = re.compile(r"<li data-sister-offer>.*?</li>", re.S)
 LINK = re.compile(rb"<a\s[^>]*>.*?</a>", re.I | re.S)
 BANNED = re.compile(
