@@ -139,12 +139,13 @@ def _demo_section() -> str:
 </div>
 <figure class="shot demo-shot">
   <video class="demo-video" muted playsinline loop preload="none" controls
-         poster="/assets/demo-run-poster.jpg" width="1280" height="720"
+         data-poster="/assets/demo-run-poster.jpg" width="1280" height="720"
          data-brand-history aria-label="Docket auditing docketseo.app: the address typed, the crawl running, a score of {d['score']}, the fix list filtered to {d['area']}, and the finding '{d['held']}' opened with its fix.">
     <source src="/assets/demo-run.webm" type="video/webm">
     <source src="/assets/demo-run.mp4" type="video/mp4">
   </video>
 </figure>
+<noscript><style>video.demo-video{{background:url(/assets/demo-run-poster.jpg) center/cover}}</style></noscript>
 {next_step("home-after-recording")}
 </div></section>
 <script>
@@ -623,11 +624,24 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
 </figure>
 {HOME_CHECK_SCRIPT}
 <div class="hero-notes">
+  <div class="notes-words">
   {hero_facts()}
   <p class="hero-maker">I'm Matthew Kerr, and I build Check Engine in Grand Rapids. Our screen recording shows it auditing this site in {speed_words(HERO['seconds'])}.</p>
   {BNPL_BLOCK}
   <!-- The sample report is linked beside the download note. -->
   <p class="hero-note">The free version is the {DMG_SIZE} Mac download.{(f' Intel Mac? {installer_link("home-try-free-intel", "Get the app", to=INTEL_DMG)}.') if INTEL else ''}{sample_link("home-hero")}</p>
+  </div>
+  <div class="table-wrap free-paid"><table>
+    <caption>Free and paid, side by side</caption>
+    <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Paid once</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Your score and how many problems each area has</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Every problem by name, and how serious it is</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">The worst problem in full, with its fix</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">The fix for every other problem, with the markup to paste</th><td class="not">No</td><td>Yes</td></tr>
+      <tr><th scope="row">The order to fix them in</th><td class="not">No</td><td>Yes</td></tr>
+      <tr><th scope="row">A PDF report, with your name and logo if you add them</th><td class="not">No</td><td>Yes</td></tr>
+    </tbody></table></div>
   {proof}
   <p class="hero-note">No page meter, no credit counter, nothing to check before you run an audit.</p>
 </div>
@@ -635,7 +649,7 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
 <div class="wrap-wide hero-media-wrap">
 <figure class="hero-media" id="hero-recording">
   <video class="hero-video" loop muted playsinline preload="none"
-         poster="/assets/app-demo-poster.jpg" width="1280" height="800"
+         data-poster="/assets/app-demo-poster.jpg" width="1280" height="800"
          data-brand-history aria-label="Docket auditing docketseo.app: a URL is typed, the crawl runs,
                      and a report appears scoring {HERO['score']} out of 100, grade {HERO['grade']}.">
     <source data-src="/assets/app-demo.webm" data-src-hi="/assets/app-demo-hi.webm" type="video/webm">
@@ -644,17 +658,30 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   <figcaption data-brand-history>Docket auditing docketseo.app{FORMER_ADDRESS_NOTE}, recorded {_human_date(HERO['recorded'])}. <strong>Done in {speed_words(HERO['seconds']).replace(' ', '&nbsp;')}, {HERO['score']}/100</strong>.
   A screen recording of the shipped app, not a mockup.</figcaption>
 </figure>
+<noscript><style>video.hero-video{{background:url(/assets/app-demo-poster.jpg) center/cover}}</style></noscript>
 </div>
 <script>
 /* The demo starts when it is about to be seen, not at page load.
    It sits below the first screen at every width (y 1,500 at 1280, 2,300 at 375), so downloading it at load only competed
-   with the fonts and the first image. Until it starts, the poster is the picture, so the slot is never blank, and with no
-   JavaScript the poster stays: a still of the real app, not an empty box.
+   with the fonts and the first image. Its poster is fetched 900px ahead, before the video, so the slot is never blank, and
+   with no JavaScript the <noscript> style paints the same still. Both posters used to load with the page: 265 KB a phone
+   fetched before it had scrolled at all (23 Dec 2026).
 
    Pick the video source from what THIS ELEMENT will paint. The small file is used unless the slot needs the 2560px cut:
    the hero sits in `.wrap-wide`, which is min(1080px, 100% - 2rem), so desktop retina needs 2160 while a phone at
    ~350px needs ~1050 and must never pull the big file. devicePixelRatio is read ONCE, here, because it is not stable
    in headless engines under a heavy page (observed dropping 2 to 1 mid-load while innerWidth held). */
+(function () {{
+  var show = function (v) {{ v.setAttribute('poster', v.getAttribute('data-poster')); }};
+  document.addEventListener('DOMContentLoaded', function () {{
+    var vs = document.querySelectorAll('video[data-poster]');
+    if (!('IntersectionObserver' in window)) {{ [].forEach.call(vs, show); return; }}
+    var near = new IntersectionObserver(function (entries) {{
+      entries.forEach(function (x) {{ if (x.isIntersecting) {{ near.unobserve(x.target); show(x.target); }} }});
+    }}, {{ rootMargin: '900px 0px' }});
+    [].forEach.call(vs, function (v) {{ near.observe(v); }});
+  }});
+}})();
 (function () {{
   try {{
     var v = document.querySelector('video.hero-video');
