@@ -16,7 +16,7 @@
 <meta name="description" content="It checks sparse outgoing links and widespread pages with a single observed incoming link.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="437e760e5984">
+<meta name="build-id" content="85155ddde2c8">
 <link rel="canonical" href="https://checkengineseo.com/checks/links-internal-volume/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -324,7 +324,10 @@ body.landing article{padding:0}
 .hero-free figcaption strong{color:var(--text-mid);font-weight:600}
 @media(min-width:941px){
   .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);max-width:1080px;gap:2.6rem;align-items:start;
-    grid-template-areas:"main fig" "notes fig";grid-template-rows:auto 1fr}
+    grid-template-areas:"main fig" "notes notes"}
+
+  .hero-notes{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:2.6rem;align-items:start}
+  .hero-notes>.metrics,.hero-notes>.hero-note{grid-column:1/-1}
   .hero-grid .hero-h1{font-size:clamp(2.4rem,3.8vw,3.4rem)}
   .hero-free{margin-top:.2rem}
 }
@@ -341,6 +344,15 @@ body.landing article{padding:0}
 .hero-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .9rem}
 .pill{font-size:var(--t-sm);color:var(--text-mid);border:1px solid var(--border-strong);border-radius:999px;
   padding:.2rem .7rem;background:var(--brand-soft);white-space:nowrap}
+.free-paid{margin:0 0 1.2rem}
+.free-paid table{width:100%;min-width:0;border-collapse:collapse;font-size:var(--t-sm);line-height:1.45}
+.free-paid caption{text-align:left;font-family:var(--display);font-weight:600;font-size:var(--t-lg);color:var(--text);
+  padding:0 0 .6rem}
+.free-paid th,.free-paid td{padding:.6rem .7rem;border-bottom:1px solid var(--border-strong);text-align:left;vertical-align:top}
+.free-paid thead th{color:var(--text-mid);font-weight:600;white-space:nowrap}
+.free-paid tbody th{color:var(--text);font:inherit;letter-spacing:0;text-transform:none}
+.free-paid td{color:var(--brand-light);font-weight:600}
+.free-paid td.not{color:var(--text-dim);font-weight:400}
 .hero-maker{font-size:var(--t-md);color:var(--text);line-height:1.55;margin:0 0 1rem;max-width:34rem}
 .eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);
   font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--brand-light);
@@ -1099,6 +1111,10 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
   var show = function (e) { e.classList.add('is-in'); };
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || !window.IntersectionObserver) return;
+  /* Nothing on the first screen is hidden at load to be faded in: a visitor should see the page, not wait for it. */
+  var fold = window.innerHeight;
+  els = els.filter(function (e) { return e.getBoundingClientRect().top >= fold; });
+  if (!els.length) return;
   els.forEach(function (e) { e.classList.add('will-reveal'); });
   /* Outlier staggers by hand: 15 elements carry .d1, 9 carry .d2, 4 carry .d3,
      at .08/.16/.24s. Deriving it from position in the parent gets the same

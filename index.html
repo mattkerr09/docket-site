@@ -16,7 +16,7 @@
 <meta name="description" content="50% off, only $19.50 until December 24 · SEO audits for Mac and Windows. Try it free. Pro gives you a list of fixes in order.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="437e760e5984">
+<meta name="build-id" content="85155ddde2c8">
 <link rel="canonical" href="https://checkengineseo.com/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -324,7 +324,10 @@ body.landing article{padding:0}
 .hero-free figcaption strong{color:var(--text-mid);font-weight:600}
 @media(min-width:941px){
   .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);max-width:1080px;gap:2.6rem;align-items:start;
-    grid-template-areas:"main fig" "notes fig";grid-template-rows:auto 1fr}
+    grid-template-areas:"main fig" "notes notes"}
+
+  .hero-notes{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:2.6rem;align-items:start}
+  .hero-notes>.metrics,.hero-notes>.hero-note{grid-column:1/-1}
   .hero-grid .hero-h1{font-size:clamp(2.4rem,3.8vw,3.4rem)}
   .hero-free{margin-top:.2rem}
 }
@@ -341,6 +344,15 @@ body.landing article{padding:0}
 .hero-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .9rem}
 .pill{font-size:var(--t-sm);color:var(--text-mid);border:1px solid var(--border-strong);border-radius:999px;
   padding:.2rem .7rem;background:var(--brand-soft);white-space:nowrap}
+.free-paid{margin:0 0 1.2rem}
+.free-paid table{width:100%;min-width:0;border-collapse:collapse;font-size:var(--t-sm);line-height:1.45}
+.free-paid caption{text-align:left;font-family:var(--display);font-weight:600;font-size:var(--t-lg);color:var(--text);
+  padding:0 0 .6rem}
+.free-paid th,.free-paid td{padding:.6rem .7rem;border-bottom:1px solid var(--border-strong);text-align:left;vertical-align:top}
+.free-paid thead th{color:var(--text-mid);font-weight:600;white-space:nowrap}
+.free-paid tbody th{color:var(--text);font:inherit;letter-spacing:0;text-transform:none}
+.free-paid td{color:var(--brand-light);font-weight:600}
+.free-paid td.not{color:var(--text-dim);font-weight:400}
 .hero-maker{font-size:var(--t-md);color:var(--text);line-height:1.55;margin:0 0 1rem;max-width:34rem}
 .eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);
   font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--brand-light);
@@ -1204,11 +1216,24 @@ document.querySelectorAll('.home-check').forEach(function (form) {
 });
 </script>
 <div class="hero-notes">
+  <div class="notes-words">
   <div class="price-facts"><p class="hero-free-line"><strong>Free, with no account, no key and no time limit.</strong> You get your score and every problem by name, worst first, each with how serious it is and the area it's in. The worst one comes in full with its fix and markup. Buying opens the fix for every other problem, in the order to fix them, with the markup to paste and the PDF report.</p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p><p class="hero-note owner-note">Already own one of our apps? 25% off your second: its thank-you page shows your code, good for 60 days. During a sale you pay whichever price is lower.</p></div>
   <p class="hero-maker">I'm Matthew Kerr, and I build Check Engine in Grand Rapids. Our screen recording shows it auditing this site in 111 seconds.</p>
   
   <!-- The sample report is linked beside the download note. -->
   <p class="hero-note">The free version is the 32.0 MB Mac download. Intel Mac? <a rel="nofollow" href="/dl/?src=home-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.178/Check-Engine-SEO-1.3.178-x86_64.dmg" aria-label="Get the app for Mac (Intel)" data-ev="Download" data-ev-button="home-try-free-intel">Get the app for Mac (Intel)</a>. <a href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="home-hero">See a full sample report</a>.</p>
+  </div>
+  <div class="table-wrap free-paid"><table>
+    <caption>Free and paid, side by side</caption>
+    <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Paid once</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Your score and how many problems each area has</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Every problem by name, and how serious it is</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">The worst problem in full, with its fix</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">The fix for every other problem, with the markup to paste</th><td class="not">No</td><td>Yes</td></tr>
+      <tr><th scope="row">The order to fix them in</th><td class="not">No</td><td>Yes</td></tr>
+      <tr><th scope="row">A PDF report, with your name and logo if you add them</th><td class="not">No</td><td>Yes</td></tr>
+    </tbody></table></div>
   <div class="caps-in metrics">
   <div><div class="cap-n">111</div><p class="cap-l">seconds to audit this whole site</p><p class="cap-src"><a href="#hero-recording">Our screen recording, 22 December 2026</a></p></div>
   <div><div class="cap-n">473</div><p class="cap-l">pages read in that run</p><p class="cap-src"><a href="#hero-recording">Our screen recording, 22 December 2026</a></p></div>
@@ -1220,7 +1245,7 @@ document.querySelectorAll('.home-check').forEach(function (form) {
 <div class="wrap-wide hero-media-wrap">
 <figure class="hero-media" id="hero-recording">
   <video class="hero-video" loop muted playsinline preload="none"
-         poster="/assets/app-demo-poster.jpg" width="1280" height="800"
+         data-poster="/assets/app-demo-poster.jpg" width="1280" height="800"
          data-brand-history aria-label="Check Engine auditing docketseo.app: a URL is typed, the crawl runs,
                      and a report appears scoring 95 out of 100, grade A.">
     <source data-src="/assets/app-demo.webm" data-src-hi="/assets/app-demo-hi.webm" type="video/webm">
@@ -1229,17 +1254,30 @@ document.querySelectorAll('.home-check').forEach(function (form) {
   <figcaption data-brand-history>Check Engine auditing docketseo.app (this site's address until November 2026), recorded 22 December 2026. <strong>Done in 111&nbsp;seconds, 95/100</strong>.
   A screen recording of the shipped app, not a mockup.</figcaption>
 </figure>
+<noscript><style>video.hero-video{background:url(/assets/app-demo-poster.jpg) center/cover}</style></noscript>
 </div>
 <script>
 /* The demo starts when it is about to be seen, not at page load.
    It sits below the first screen at every width (y 1,500 at 1280, 2,300 at 375), so downloading it at load only competed
-   with the fonts and the first image. Until it starts, the poster is the picture, so the slot is never blank, and with no
-   JavaScript the poster stays: a still of the real app, not an empty box.
+   with the fonts and the first image. Its poster is fetched 900px ahead, before the video, so the slot is never blank, and
+   with no JavaScript the <noscript> style paints the same still. Both posters used to load with the page: 265 KB a phone
+   fetched before it had scrolled at all (23 Dec 2026).
 
    Pick the video source from what THIS ELEMENT will paint. The small file is used unless the slot needs the 2560px cut:
    the hero sits in `.wrap-wide`, which is min(1080px, 100% - 2rem), so desktop retina needs 2160 while a phone at
    ~350px needs ~1050 and must never pull the big file. devicePixelRatio is read ONCE, here, because it is not stable
    in headless engines under a heavy page (observed dropping 2 to 1 mid-load while innerWidth held). */
+(function () {
+  var show = function (v) { v.setAttribute('poster', v.getAttribute('data-poster')); };
+  document.addEventListener('DOMContentLoaded', function () {
+    var vs = document.querySelectorAll('video[data-poster]');
+    if (!('IntersectionObserver' in window)) { [].forEach.call(vs, show); return; }
+    var near = new IntersectionObserver(function (entries) {
+      entries.forEach(function (x) { if (x.isIntersecting) { near.unobserve(x.target); show(x.target); } });
+    }, { rootMargin: '900px 0px' });
+    [].forEach.call(vs, function (v) { near.observe(v); });
+  });
+})();
 (function () {
   try {
     var v = document.querySelector('video.hero-video');
@@ -1515,12 +1553,13 @@ grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}.compare-links a{overfl
 </div>
 <figure class="shot demo-shot">
   <video class="demo-video" muted playsinline loop preload="none" controls
-         poster="/assets/demo-run-poster.jpg" width="1280" height="720"
+         data-poster="/assets/demo-run-poster.jpg" width="1280" height="720"
          data-brand-history aria-label="Check Engine auditing docketseo.app: the address typed, the crawl running, a score of 95, the fix list filtered to Security &amp; trust, and the finding 'No HSTS header' opened with its fix.">
     <source src="/assets/demo-run.webm" type="video/webm">
     <source src="/assets/demo-run.mp4" type="video/mp4">
   </video>
 </figure>
+<noscript><style>video.demo-video{background:url(/assets/demo-run-poster.jpg) center/cover}</style></noscript>
 <div class="hero-cta next-step"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=home-after-recording&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.178/Check-Engine-SEO-1.3.178-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-after-recording">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=home-after-recording-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.177/Check-Engine-SEO-1.3.177-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-after-recording-win">Download for Windows</a><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-after-recording" data-ev="Buy" data-ev-price="19.5" data-ev-button="home-after-recording">Buy Check Engine<span class="offer-slot" data-kc-cta><span data-checkout-price="checkengine">50% off, only $19.50 until December 24</span></span></a></div>
 </div></section>
 <script>
@@ -2090,6 +2129,10 @@ support inbox myself. <a href="/about/">About me</a>.</p>
   var show = function (e) { e.classList.add('is-in'); };
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || !window.IntersectionObserver) return;
+  /* Nothing on the first screen is hidden at load to be faded in: a visitor should see the page, not wait for it. */
+  var fold = window.innerHeight;
+  els = els.filter(function (e) { return e.getBoundingClientRect().top >= fold; });
+  if (!els.length) return;
   els.forEach(function (e) { e.classList.add('will-reveal'); });
   /* Outlier staggers by hand: 15 elements carry .d1, 9 carry .d2, 4 carry .d3,
      at .08/.16/.24s. Deriving it from position in the parent gets the same
