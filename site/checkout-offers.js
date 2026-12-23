@@ -17,7 +17,7 @@ function formatOffer(row) {
                                              : "for " + whole(row.standard) + " once"
   };
   return {
-    sale: sale, labels: labels, bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
+    sale: sale, then: row.then || "", labels: labels, bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
     price: sale ? money(row.cents) : whole(row.cents), valid: row.valid,
     deadline: sale ? "Ends " + sale.endsText.slice(sale.endsShort.length + 1) + "." : ""
   };
@@ -93,6 +93,11 @@ function mountCheckoutOffers(win, offers) {
         write(el, next + (el.dataset.offerCopy === "sentence" ? "." : ""));
       }
     });
+    // The next price follows the offer line in the price boxes only.
+    doc.querySelectorAll("[data-sale-then]").forEach(function (el) {
+      write(el, info.then ? " " + info.then : "");
+      if (el.hidden !== !info.then) { el.hidden = !info.then; }
+    });
     doc.querySelectorAll("[data-offer-once]").forEach(function (el) {
       if (el.hidden !== !info.sale) { el.hidden = !info.sale; }
     });
@@ -153,7 +158,7 @@ function mountCheckoutOffers(win, offers) {
   win.refreshCheckout = tick;
   tick();
 }
-mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR","bp":3300,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"cents":2613,"crisp":1273,"outlier":2613,"valid":"2027-01-31"}].map(formatOffer));
+mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"then":"","cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"then":"Then $26.13.","cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR","bp":3300,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"then":"Then $39.","cents":2613,"crisp":1273,"outlier":2613,"valid":"2027-01-31"}].map(formatOffer));
 })();
 // Install before deferred scripts, including analytics and checkout decoration.
 // A Buy press is never stopped. Checkout charges the current price, so the

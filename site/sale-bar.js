@@ -19,7 +19,7 @@ function formatOffer(row) {
                                              : "for " + whole(row.standard) + " once"
   };
   return {
-    sale: sale, labels: labels, bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
+    sale: sale, then: row.then || "", labels: labels, bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
     price: sale ? money(row.cents) : whole(row.cents), valid: row.valid,
     deadline: sale ? "Ends " + sale.endsText.slice(sale.endsShort.length + 1) + "." : ""
   };
@@ -95,6 +95,11 @@ function mountCheckoutOffers(win, offers) {
         write(el, next + (el.dataset.offerCopy === "sentence" ? "." : ""));
       }
     });
+    // The next price follows the offer line in the price boxes only.
+    doc.querySelectorAll("[data-sale-then]").forEach(function (el) {
+      write(el, info.then ? " " + info.then : "");
+      if (el.hidden !== !info.then) { el.hidden = !info.then; }
+    });
     doc.querySelectorAll("[data-offer-once]").forEach(function (el) {
       if (el.hidden !== !info.sale) { el.hidden = !info.sale; }
     });
@@ -155,7 +160,7 @@ function mountCheckoutOffers(win, offers) {
   win.refreshCheckout = tick;
   tick();
 }
-mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR","bp":3300,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"cents":2613,"crisp":1273,"outlier":2613,"valid":"2027-01-31"}].map(formatOffer));
+mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"then":"","cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"then":"Then $26.13.","cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR","bp":3300,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"then":"Then $39.","cents":2613,"crisp":1273,"outlier":2613,"valid":"2027-01-31"}].map(formatOffer));
 })();
 // Install before deferred scripts, including analytics and checkout decoration.
 // A Buy press is never stopped. Checkout charges the current price, so the
@@ -290,16 +295,25 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
     stitchograph:   ["Stitchograph Pro", 2900],
     bedsidereader:  ["Bedside Reader Pro", 2900],
     cardlifeboat:   ["Card Lifeboat", 2900],
-    grammarnest:    ["Grammarnest Pro", 2900],
+    grammarnest:    ["Grammarnest Pro", 1900],
     mindtheminutes: ["Mind the Minutes", 3900],
-    adplaybook:     ["AdPlaybook Pro", 3900]
+    adplaybook:     ["AdPlaybook Pro", 3900],
+    neverexpireqr:  ["Never Expire QR Pro", 900],
+    cuelantern:     ["Cue Lantern Pro", 1900],
+    cookbookgoat:   ["Cookbook Goat Pro", 1900],
+    chatterjabber:  ["Chatter Jabber Pro", 1900],
+    pictureoutliner:["Picture Outliner Pro", 1900],
+    filetranslator: ["File Translator Pro", 1900],
+    voicesweep:     ["Voice Sweep Pro", 2900],
+    billloft:       ["Bill Loft Pro", 2900]
   };
 
   var OPENS = {
     bedsidereader: [Date.UTC(2026, 11, 10, 0, 0, 0), "December 10"]
   };
 
-  var NOT_ON_SALE = { stitchograph: true, grammarnest: true, adplaybook: true, mindtheminutes: true };
+  var NOT_ON_SALE = { stitchograph: true, grammarnest: true, adplaybook: true, mindtheminutes: true,
+    neverexpireqr: true, cuelantern: true, cookbookgoat: true, chatterjabber: true, pictureoutliner: true, filetranslator: true, voicesweep: true, billloft: true };
 
   function money(cents) { return "$" + (cents / 100).toFixed(2); }
   function priceWith(cents, bp) { return cents - Math.round(cents * bp / 10000); }
@@ -310,6 +324,16 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
       if (now >= SALES[i].starts && now < endEdge(SALES[i])) { return SALES[i]; }
     }
     return null;
+  }
+
+  function plain(cents) { return money(cents).replace(/\.00$/, ""); }
+
+  // What the app costs the moment this sale ends: the next sale's price if one starts within a day, else full price.
+  function afterCents(s, cents) {
+    for (var i = 0; i < SALES.length; i++) {
+      if (SALES[i].starts > s.starts && SALES[i].starts - endEdge(s) < 86400000) { return priceWith(cents, SALES[i].bp); }
+    }
+    return cents;
   }
 
   function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
@@ -328,8 +352,9 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
     var price = money(priceWith(a[1], s.bp));
     var pct = Math.round(s.bp / 100) + "%";
     var o = OPENS[app], soon = !!(o && now < o[0]);
+    var then = plain(afterCents(s, a[1]));
     return {
-      name: s.name, code: s.code, app: a[0], pct: pct, price: price, ends: s.ends,
+      name: s.name, code: s.code, app: a[0], pct: pct, price: price, then: then, ends: s.ends,
       endsText: s.endsText, endsShort: s.endsShort, soon: soon,
       lead: s.name + ": " + pct + " off " + a[0] + ", only " + price + " until " + s.endsText + ", with code",
       tail: (soon ? "when it comes out " + o[1] : "applied for you when you press Buy") + ".",
@@ -340,6 +365,10 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
   function offerText(st) { return st ? st.pct + " off, only " + st.price + " until " + st.endsShort : ""; }
 
   function offer(now, app) { return offerText(state(now, app)); }
+
+  function thenText(st) { return st ? "Then " + st.then + "." : ""; }
+
+  function after(now, app) { return thenText(state(now, app)); }
 
   function css(el, styles) { for (var k in styles) { el.style[k] = styles[k]; } return el; }
 
@@ -434,6 +463,11 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
         offers[i].textContent = text ? ", " + text : "";
         offers[i].hidden = !text;
       }
+      var afters = doc.querySelectorAll("[data-sale-then]");
+      for (var j = 0; j < afters.length; j++) {
+        afters[j].textContent = st ? " " + thenText(st) : "";
+        afters[j].hidden = !st;
+      }
       if (bar) { bar.parentNode && bar.parentNode.removeChild(bar); bar = null; }
       ownBars(!st);
       if (!st) {
@@ -525,6 +559,6 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3
   }
 
   return { SALES: SALES, APPS: APPS, OPENS: OPENS, NOT_ON_SALE: NOT_ON_SALE, state: state, leftText: leftText, priceWith: priceWith, money: money, mount: mount,
-    offer: offer };
+    offer: offer, after: after };
 });
 }
