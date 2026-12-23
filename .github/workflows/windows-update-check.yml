@@ -60,7 +60,7 @@ jobs:
           DOCKET_SHOT_DIR: ${{ runner.temp }}\update
         run: |
           $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v$env:FROM_VERSION/Check-Engine-SEO-$env:FROM_VERSION-x64-setup.exe"
-          $mode = if ($env:SOURCE -eq 'live') { @('--live') } else { @('--draft', $env:SOURCE, '--repo', $env:GITHUB_REPOSITORY) }
+          [string[]]$mode = if ($env:SOURCE -eq 'live') { @('--live') } else { @('--draft', $env:SOURCE, '--repo', $env:GITHUB_REPOSITORY) }
           python .github/windows-check/scripts/windows_update_proof.py --from-url $url --from-version $env:FROM_VERSION --to-version $env:VERSION @mode
           exit $LASTEXITCODE
       - name: Keep the pictures and the record
