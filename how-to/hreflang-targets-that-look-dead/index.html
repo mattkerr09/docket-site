@@ -16,7 +16,7 @@
 <meta name="description" content="Four reasons an hreflang target is called broken, two of which are facts about the audit rather than about your site.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="cda593d59818">
+<meta name="build-id" content="dd5c408957f8">
 <link rel="canonical" href="https://checkengineseo.com/how-to/hreflang-targets-that-look-dead/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -670,8 +670,12 @@ nav{background:rgba(7,12,13,.72);
 <style>
 .offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.offer-slot::before{content:"                                      ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.bundle-slot::before{content:"                                      "}
+.offer-slot::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.bundle-slot::before{content:"  % off, only $  .   until December   "}
+.offer-then::before{content:"  % off, only $  .   until December   . Then $  .  ."}
+.checkout-price .offer-then::before{font-weight:700}
+.offer-then [hidden]{display:none!important}
+.offer-then [data-sale-then]{white-space:nowrap}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
@@ -691,7 +695,7 @@ plausible.init()
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
-<script src="/checkout-offers.js?v=222a010f74bdfe14" data-app="checkengine" defer integrity="sha384-5bumcNsK5W0nvr8IpWfd7cozXI/P8qVrhUXPRNUWMKNWGn+vUAzvahmjYz0rd3wq"></script>
+<script src="/checkout-offers.js?v=22aa852071fe4a2b" data-app="checkengine" defer integrity="sha384-Vp13r1IFknJGMz5S4ERlA22Lr2EgHF79ScLb7S7bYBdpKNATH2k5vfuIVyea+qCD"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -735,7 +739,7 @@ function formatOffer(row) {
                                              : "for " + whole(row.standard) + " once"
   };
   return {
-    sale: sale, labels: labels, bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
+    sale: sale, then: row.then || "", labels: labels, bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
     price: sale ? money(row.cents) : whole(row.cents), valid: row.valid,
     deadline: sale ? "Ends " + sale.endsText.slice(sale.endsShort.length + 1) + "." : ""
   };
@@ -811,6 +815,11 @@ function mountCheckoutOffers(win, offers) {
         write(el, next + (el.dataset.offerCopy === "sentence" ? "." : ""));
       }
     });
+    // The next price follows the offer line in the price boxes only.
+    doc.querySelectorAll("[data-sale-then]").forEach(function (el) {
+      write(el, info.then ? " " + info.then : "");
+      if (el.hidden !== !info.then) { el.hidden = !info.then; }
+    });
     doc.querySelectorAll("[data-offer-once]").forEach(function (el) {
       if (el.hidden !== !info.sale) { el.hidden = !info.sale; }
     });
@@ -871,7 +880,7 @@ function mountCheckoutOffers(win, offers) {
   win.refreshCheckout = tick;
   tick();
 }
-mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR","bp":3300,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"cents":2613,"crisp":1273,"outlier":2613,"valid":"2027-01-31"}].map(formatOffer));
+mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"then":"","cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"then":"Then $26.13.","cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR","bp":3300,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"then":"Then $39.","cents":2613,"crisp":1273,"outlier":2613,"valid":"2027-01-31"}].map(formatOffer));
 })();
 // Install before deferred scripts, including analytics and checkout decoration.
 // A Buy press is never stopped. Checkout charges the current price, so the
