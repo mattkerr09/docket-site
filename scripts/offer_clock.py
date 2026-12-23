@@ -26,6 +26,8 @@ function amounts(sale) {
   const total = bundle.apps.reduce((sum, app) => sum + discounted(prices[app]), 0);
   return {
     sale, standard, total,
+    // The price that follows this sale, in the shared kit's words: "Then $26.13."
+    then: sale ? api.after(sale.starts, "checkengine") : "",
     cents: discounted(prices["Docket SEO"]), crisp: discounted(prices.Crisp), outlier: discounted(prices.Outlier),
     valid: sale && new Date(sale.ends).toLocaleDateString("sv-SE", {timeZone: "America/New_York"})
   };

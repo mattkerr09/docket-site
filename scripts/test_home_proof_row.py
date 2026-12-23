@@ -48,7 +48,7 @@ def check_home(site, opened):
     price = (f"{SALE_NAME}: {FOUNDING_NOW} once through {FOUNDING_END_DAY_US}. Then {LATER_STR}."
              if opened else OFFER["variants"][0]["checkengine"])
     assert f'<strong data-checkout-price="checkengine">{price}</strong>' in hero
-    assert ('<p class="price-line">Black Friday sale:' in html.replace(hero, "", 1)) == opened
+    assert bool(re.search(r'<p class="price-line">(?:<[^>]+>)*Black Friday sale:', html.replace(hero, "", 1))) == opened
     notes = html.split('<div class="hero-notes">', 1)[1].split('<div class="wrap-wide hero-media-wrap">', 1)[0]
     rows = re.findall(r'<div class="caps-in metrics">.*?\n</div>', notes, re.S)
     assert len(rows) == 1, rows

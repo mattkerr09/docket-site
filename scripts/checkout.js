@@ -15,7 +15,7 @@ function formatOffer(row) {
                                              : "for " + whole(row.standard) + " once"
   };
   return {
-    sale: sale, labels: labels, bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
+    sale: sale, then: row.then || "", labels: labels, bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
     price: sale ? money(row.cents) : whole(row.cents), valid: row.valid,
     deadline: sale ? "Ends " + sale.endsText.slice(sale.endsShort.length + 1) + "." : ""
   };
@@ -90,6 +90,11 @@ function mountCheckoutOffers(win, offers) {
       } else {
         write(el, next + (el.dataset.offerCopy === "sentence" ? "." : ""));
       }
+    });
+    // The next price follows the offer line in the price boxes only.
+    doc.querySelectorAll("[data-sale-then]").forEach(function (el) {
+      write(el, info.then ? " " + info.then : "");
+      if (el.hidden !== !info.then) { el.hidden = !info.then; }
     });
     doc.querySelectorAll("[data-offer-once]").forEach(function (el) {
       if (el.hidden !== !info.sale) { el.hidden = !info.sale; }

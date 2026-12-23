@@ -388,14 +388,24 @@ CHECKOUT_CTA_STYLE = """<style>
 .checkout-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 .9rem}
 .price-card>.checkout-cta{order:2}
 .checkout-price{line-height:1.3;width:min(100%,22rem);container-type:inline-size}
-.checkout-price strong{display:block;min-height:1.3em}
 .checkout-price:has(small){min-height:calc(1.3em + 2.75rem)}
-@container (max-width:19rem){.checkout-price strong{min-height:2.6em}}
 @container (min-width:20rem){.checkout-price small{font-size:.8rem}}
 .checkout-price small{display:block;line-height:1.3;min-height:2.6em;margin-top:.15rem;color:var(--text-mid)}
 .checkout-price small[hidden]{display:block!important;visibility:hidden}
 .checkout-cta .buy-btn{min-height:44px;align-content:center;position:relative}
 </style>"""
+
+#: The offer line of a price box: today's price and, while a sale runs, the price that follows it (Matthew, 2026-12-23).
+#: One box holds both sentences and keeps the room of the longest pair, so a sale change moves neither Buy nor Download.
+def _then(tag: str = "span") -> str:
+    return (f'<wbr><{tag} data-sale-then{"" if OFFER["then"] else " hidden"}>'
+            f'{" " + OFFER["then"] if OFFER["then"] else ""}</{tag}>')
+
+
+def price_line() -> str:
+    return ('<p class="price-line"><span class="offer-slot offer-then" data-kc-cta><span>'
+            f'<span data-offer-copy="sentence">{price_sentence()}</span>{_then()}</span></span></p>')
+
 
 def checkout_cta(src: str, *, label: str = "Buy Docket", big: bool = True, details: bool = True) -> str:
     size = " btn-lg" if big else ""
@@ -404,12 +414,10 @@ def checkout_cta(src: str, *, label: str = "Buy Docket", big: bool = True, detai
     hidden = "" if clock else " hidden"
     time = f'<small data-checkout-time{hidden}>{clock}</small>' if details else ""
     text = price_sentence() if FOUNDING_OPEN else OFFER["text"]
-    price = f'<strong data-checkout-price="checkengine">{text}</strong>'
-    if not details and not FOUNDING_OPEN:
-        # Here this row is the entire visible price sentence for the Pro offer.
-        # Full-price labels already end in a period. Show the extra period only during sales.
-        price = (f'<strong><span data-checkout-price="checkengine">{text}</span>'
-                 f'<span data-offer-once{hidden}>.</span></strong>')
+    # Full-price labels already end in a period. Show the extra period only during sales.
+    price = ('<span class="offer-slot offer-then"><span>'
+             f'<strong data-checkout-price="checkengine">{text}</strong>'
+             f'<strong data-offer-once{hidden}>.</strong>{_then("strong")}</span></span>')
     return (f'<div class="checkout-cta" data-kc-cta><div class="checkout-price">{price}{time}</div>'
             f'<a rel="nofollow" class="btn{size} buy-btn" href="{checkout_url(src)}" data-ev="Buy" '
             f'data-ev-price="{PRICE_TODAY}" data-ev-button="{src}">{label}</a></div>')
@@ -434,7 +442,7 @@ def buy_block(src: str, *, sample: bool = True, big: bool = True,
     if sale_first:
         out.append(checkout_cta(src, big=big))
     else:
-        out.append(f'<p class="price-line">{price_sentence()}</p>{requirements}')
+        out.append(f'{price_line()}{requirements}')
     actions = []
     if not sale_first:
         actions.append(f'<a class="btn{size} buy-btn" href="{checkout_url(src)}" data-ev="Buy" '
@@ -3173,10 +3181,17 @@ def tool_app_callout() -> str:
 
 
 # Size the same grid track for every offer, without a second readable price.
-# Figure spaces have the width of a digit, with ordinary spaces for wrapping.
+# Only the digits are blank (a figure space is as wide as a digit), so the room kept is as wide as the words
+# that show and leaves no gap before the next sentence.
 def _reserve(key):
     label = max((row[key] for row in OFFER["variants"]), key=len)
-    return re.sub(r"\S", "\u2007", label)
+    return re.sub(r"\d", "\u2007", label)
+
+
+def _reserve_line():
+    """The same for a price box, which says today's price and then the next one."""
+    pairs = [row["labels"]["checkengine"] + (". " + row["then"] if row["then"] else "") for row in OFFER["offers"]]
+    return re.sub(r"\d", "\u2007", max(pairs, key=len))
 
 
 OFFER_STYLE = """<style>
@@ -3184,12 +3199,16 @@ OFFER_STYLE = """<style>
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
 .offer-slot::before{content:"__APP__";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
 .bundle-slot::before{content:"__BUNDLE__"}
+.offer-then::before{content:"__THEN__"}
+.checkout-price .offer-then::before{font-weight:700}
+.offer-then [hidden]{display:none!important}
+.offer-then [data-sale-then]{white-space:nowrap}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
 </style>
-""".replace("__APP__", _reserve("checkengine")).replace("__BUNDLE__", _reserve("bundle"))
+""".replace("__APP__", _reserve("checkengine")).replace("__BUNDLE__", _reserve("bundle")).replace("__THEN__", _reserve_line())
 OFFER_GUARD = ('<script>\n'
                + checkout_runtime(OFFER)
                + '</script>\n')

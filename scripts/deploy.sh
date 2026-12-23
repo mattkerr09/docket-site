@@ -36,6 +36,7 @@ echo "==> build"
 # anchor the deployed-matches-committed gate compares the live build against.
 # Any other build writes it to a scratch path so the checkout stays clean.
 DOCKET_DEPLOY=1 "$PY" scripts/build.py >/dev/null
+"$PY" scripts/verify_offer_matches_clock.py --self-test || exit 1
 "$PY" scripts/verify_offer_matches_clock.py || exit 1
 
 echo "==> release churn gate"

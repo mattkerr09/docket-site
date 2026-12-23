@@ -77,6 +77,8 @@ def sale_comparison(raw: str, name: str):
                   f'{render.OFFER["labels"]["bundle"]}</span>')
         raw = raw.replace(bundle, "", 1)
     raw = raw.replace(OWNER_LINE, "")
+    # The invisible text that keeps a price box as wide as its longest offer. It holds no digits and is never shown.
+    raw = raw.replace(render.OFFER_STYLE, "")
     for key in ("checkengine", "crisp", "outlier"):
         label = render.OFFER["labels"][key]
         if name == "llms.txt":

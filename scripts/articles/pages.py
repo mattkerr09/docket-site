@@ -813,7 +813,7 @@ aside, so a very large single-page application still wants a dedicated rendering
 name and logo go on the client PDF, under Reports and then Report branding.</p>
 <p><a href="/contact/">Ask us about auditing several client sites</a></p>
 
-<div class="buy-block compact"><p class="price-line">__AGENCY_PRICE__</p>
+<div class="buy-block compact">__AGENCY_PRICE__
 <div class="hero-cta">__AGENCY_DOWNLOADS__
 <a class="btn buy-btn" href="/buy/?src=for-agencies" data-ev="Buy" data-ev-price="__AGENCY_EVENT_PRICE__" data-ev-button="for-agencies">Buy Docket</a>
 </div>__AGENCY_DOWNLOAD_NOTES__</div>
@@ -828,7 +828,7 @@ name and logo go on the client PDF, under Reports and then Report branding.</p>
     sample = (f' &middot; <a href="{_R.SAMPLE_REPORT}" data-ev="Sample report" '
               'data-ev-button="for-agencies">See a sample report</a>' if _R.HAS_SAMPLE else '')
     for key, value in {
-        "__AGENCY_PRICE__": _R.price_sentence(), "__AGENCY_EVENT_PRICE__": str(_R.PRICE_TODAY),
+        "__AGENCY_PRICE__": _R.price_line(), "__AGENCY_EVENT_PRICE__": str(_R.PRICE_TODAY),
         "__AGENCY_DOWNLOADS__": _R.download_buttons("for-agencies-try-free", "for-agencies-try-free-win"),
         "__AGENCY_DOWNLOAD_NOTES__": f'<p class="hero-note">{intel}{_R.REFUND_DAYS}-day refund{sample}.</p>',
         "__PRICE__": PRICE_COMPACT, "__COVERS__": F.licence_covers(), "__PAGES__": str(run["pages"]),

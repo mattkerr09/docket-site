@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the HTML and crawler copy without executing page JavaScript."""
 import argparse
+from datetime import datetime
 from html import unescape
 import json
 from pathlib import Path
@@ -12,6 +13,10 @@ SITE = Path(__file__).resolve().parents[1] / "site"
 SCHEMA = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.I | re.S)
 NODE = re.compile(r'<(span|strong)\b[^>]*data-checkout-price=["\'](\w+)["\'][^>]*>(.*?)</\1>', re.S)
 PROMO = re.compile(r'\d+% off, (?:only )?\$[\d.]+ until \w+ \d+')
+#: The next price, after the offer line of a price box. Only this element may name an amount that is not today's.
+THEN = re.compile(r'<(span|strong)\b([^>]*\bdata-sale-then\b[^>]*)>(.*?)</\1>', re.S)
+#: Pages a buyer decides on. Each must say the next price while a sale runs.
+PRICE_BOXES = ("index.html", "pricing/index.html", "download/index.html")
 # Competitor plans are recurring or explicitly named rows, never our one-time offer.
 PLAN = re.compile(r'\$\d+, \$\d+ and \$\d+ a month|SEOptimer Pro\s*\$\d+(?=\s*10 crawls)|\$\d+ a month\b')
 
@@ -33,6 +38,10 @@ def objects(value):
 def problems(raw, expected):
     errors = set()
     label = expected["text"].rstrip(".")
+    for _, attrs, text in THEN.findall(raw):
+        if plain(text) != expected["then"] or bool(re.search(r"\bhidden\b", attrs)) == bool(expected["then"]):
+            errors.add(f"wrong next price {plain(text)!r}")
+    raw = THEN.sub("", raw)
     for _, key, text in NODE.findall(raw):
         target = expected["labels"].get(key)
         if target is None or plain(text) != (target.rstrip(".") if key in ("crisp", "outlier") else target):
@@ -89,6 +98,10 @@ def without_dated_line(raw, expected):
 
 
 def self_test(expected):
+    for clock, words in (("2026-12-23T22:00:00", "Then $26.13."), ("2026-12-25T04:59:58", "Then $26.13."),
+                         ("2026-12-25T05:00:00", "Then $39."), ("2027-02-01T04:59:58", "Then $39."),
+                         ("2027-02-01T05:00:00", "")):
+        assert snapshot(datetime.fromisoformat(clock + "+00:00"))["then"] == words, clock
     right = expected["text"]
     stale = next(row["checkengine"] for row in expected["variants"] if row["checkengine"] != right)
     for name, values, fail in (("right", [right], False), ("stale", [stale], True),
@@ -103,6 +116,12 @@ def self_test(expected):
     assert problems(right + schema(priceValidUntil="2000-01-01"), expected)
     assert problems(f'<head><title>{right}</title></head>' + schema(), expected)
     assert problems(f'<meta name="description" content="{stale}">{right}', expected)
+    hidden = "" if expected["then"] else " hidden"
+    assert not problems(right + f'<span data-sale-then{hidden}>{expected["then"]}</span>', expected)
+    assert problems(right + '<span data-sale-then>Then $1.</span>', expected)
+    assert problems(right + '<span data-sale-then hidden>Then $1.</span>', expected)
+    if expected["then"]:
+        assert problems(f'{right} {expected["then"]}', expected), "the next price outside its own element"
     sister = expected["labels"]["crisp"].rstrip(".")
     cross_sell = f'<li data-sister-offer=""><span data-checkout-price="crisp">{sister}</span>.</li>'
     assert not problems(right + cross_sell, expected)
@@ -134,6 +153,8 @@ def main():
                 bad += 1
                 print("llms.txt: the price line does not give the sale prices with their dates")
         errors = problems(raw, expected)
+        if str(page.relative_to(SITE)) in PRICE_BOXES and not THEN.search(raw):
+            errors.append("the price box does not name the next price")
         if errors:
             bad += 1
             print(f"{page.relative_to(SITE)}: {', '.join(errors)}")

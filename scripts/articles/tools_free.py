@@ -26,7 +26,7 @@ import comparisons  # noqa: E402
 import facts as F  # noqa: E402
 from articles.tools_download import download_links  # noqa: E402
 from brand import SHORT  # noqa: E402
-from render import (CHROME_ADDON, HAS_SAMPLE, INTEL, INTEL_DMG, N_CHECKS, N_LANES, price_sentence, PRICE_TODAY,  # noqa: E402
+from render import (CHROME_ADDON, HAS_SAMPLE, INTEL, INTEL_DMG, N_CHECKS, N_LANES, price_line, PRICE_TODAY,  # noqa: E402
                     REFUND_DAYS, SAMPLE_REPORT, _human_date, buy_block, checkout_url, installer_link,
                     price_req_html, render)
 
@@ -111,7 +111,7 @@ def audit_next(src: str, *, what: str, own: bool = False, summary: str | None = 
 <div class="checker-next" id="checker-next" hidden>{top}{own_line}
   <p>{summary}</p>
   <div class="buy-block compact">
-    <p class="price-line">{price_sentence()}</p>
+    {price_line()}
     <div class="hero-cta">
       {download_links(try_src, "Download", button=True)}
       <a class="btn buy-btn" href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}"
@@ -132,7 +132,7 @@ def audit_next(src: str, *, what: str, own: bool = False, summary: str | None = 
          data-ev-button="{src}">Buy Docket</a>
       {sample}
     </div>
-    <p class="price-line">{price_sentence()}</p>
+    {price_line()}
     {price_req_html()}
     <p class="hero-note">{REFUND_DAYS}-day refund, no conditions.</p>
     {intel}
