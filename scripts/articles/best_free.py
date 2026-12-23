@@ -291,12 +291,15 @@ The guide also labels outside checks for sites where you cannot install one.
 A monitor checks for changes over time. Keep those tasks separate when you compare allowances.
 <a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives compared</a>.</p>
 <h2>Pay once, not monthly</h2>
-<p>Some audit software is sold for a one-time price instead of a subscription. The guide compares six, for Mac, Windows and the browser,
+<p>Some audit software is sold for a one-time price instead of a subscription. The guide compares seven, for Mac, Windows and the browser,
 and says what each page states about the free version and the refund.
 <a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a>.</p>
 <h2>Run a desktop crawl on Windows</h2>
 <p>Several crawlers run as Windows apps, and they differ in how they are sold and what their free version lets you finish.
 <a href="/best/seo-crawler-for-windows/">Desktop SEO crawlers for Windows, with a timed test</a>.</p>
+<h2>Audit a site from a Mac</h2>
+<p>Eight audit tools run on a Mac. The guide gives each one's price, free version and refund terms, what it costs over three years and who it suits.
+<a href="/mac-seo-audit-tool/">The best SEO audit tools for Mac, compared</a>.</p>
 <h2>Prepare a report for a client</h2>
 <p>Write down whether you need a PDF, a web report or a client login. A branding add-on may be charged separately from the audit plan.
 The guide marks reporting platforms and planned features so you can ask for the right sample.
@@ -308,7 +311,7 @@ A missing feature claim is left unknown rather than treated as proof that the to
 <p>We have no measured dataset that ranks these tools. For a trial, use pages you know, keep the settings and check the findings against the page.
 If the audit stops at a cap, keep that limit with the result. A partial crawl should not be presented as a whole-site review.</p>
 <div class="callout" id="check-engine"><h2>Check Engine is the tool we sell</h2>
-<p>Check Engine is our desktop audit app. The free result shows a score, counts and the main problem with its fix.
+<p>Check Engine is our desktop audit app. The free result shows your score, every problem by name and the main problem with its fix.
 The full plan and report exports are paid. It has no backlink index, rank tracking or shared team workspace.</p>
 <p>Its scheduled re-audits run only while the app is open and the computer is awake.
 Read the product box in a guide for the current price and the limits relevant to that task.
@@ -320,7 +323,7 @@ Read the product box in a guide for the current price and the limits relevant to
         desc="Compare SEO tools by task, free limits, yearly costs and stated features. Read the published method and dated vendor sources.",
         h1="SEO tools compared, by the job you are doing",
         crumb='<a href="/">Check Engine</a> / SEO tools compared',
-        body=with_next_step(body, "hub-best"), modified="2026-11-22", schema_type="CollectionPage",
+        body=with_next_step(body, "hub-best"), modified="2026-12-23", schema_type="CollectionPage",
         faq=[
             ("How do I choose which SEO comparison guide to read?",
              "Start with the result you need: a crawl, a WordPress check or a client report. Write down the number of pages and the output you must hand over."),

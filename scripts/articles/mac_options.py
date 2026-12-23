@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from render import speed_words, WINDOWS, MAC_HW, MACOS, N_CHECKS, N_LANES, LATER_PRICE, PRICE_COMPACT, REFUND_DAYS, buy_block, render  # noqa: E402
 
 import comparisons  # noqa: E402
+from best_compared_sources import ALTERNATIVES, CRAWLERS  # noqa: E402
 
 _DATA = json.loads((Path(__file__).resolve().parent.parent.parent / "data" / "mac-options.json").read_text())
 _OPTIONS = {o["slug"]: o for o in _DATA["options"]}
@@ -31,6 +32,24 @@ _READ = comparisons.CHECKED_HUMAN["mac-options"]
 _RUN = json.loads((Path(__file__).resolve().parent.parent.parent / "data" / "free-run.json").read_text())
 
 YEARS = 3
+
+#: Three more that have a Mac version. Their prices, sources and read dates are kept once, in best_compared_sources.
+_MORE = [next(t for t in ALTERNATIVES + CRAWLERS if t.name == name) for name in ("BumbleCrawl", "Netpeak Spider", "SiteOne Crawler")]
+_MORE_FREE = {"BumbleCrawl": "Every feature, up to 500 URLs a crawl", "Netpeak Spider": "Up to 500 URLs a crawl",
+              "SiteOne Crawler": "All of it, as a desktop app or a command-line tool"}
+_MORE_FOR = {"BumbleCrawl": "you want crawl data and custom extraction, bought once for one computer",
+             "Netpeak Spider": "you want a crawler with a lifetime license beside its yearly plan",
+             "SiteOne Crawler": "you want a free technical report, with security headers and accessibility in it"}
+
+
+def _more_table() -> str:
+    esc = html.escape
+    rows = "\n".join(
+        f'<tr><th scope="row">{esc(t.name)}</th><td>{esc(t.price)}</td><td>{esc(_MORE_FREE[t.name])}</td><td>{esc(_MORE_FOR[t.name])}</td>'
+        "<td>" + ", ".join(f'<a href="{esc(url)}" rel="nofollow noopener">{esc(label)}</a>' for label, url in t.sources)
+        + f". Read {esc(t.read)}.</td></tr>" for t in _MORE)
+    return ('<div class="wrap-tbl"><table class="cmp"><thead><tr><th>Tool</th><th>Price</th><th>Free version</th>'
+            f"<th>It is the better choice when</th><th>Dated source</th></tr></thead><tbody>\n{rows}\n</tbody></table></div>")
 
 
 def _usd(n: int) -> str:
@@ -97,17 +116,30 @@ def mac_options() -> Path:
 Our <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_RUN["pages"]} pages in {_RUN["seconds"]} seconds.
 Try it free on your own site.</p>
 
-<p class="lede">If you want to audit a site from a Mac, five tools are worth comparing: Docket, Screaming
-Frog, Sitebulb, Scrutiny and SEO PowerSuite. This page says what each one costs, how it is sold, what the free
+<p class="lede">Eight SEO audit tools run on a Mac and are worth comparing: Docket, Screaming
+Frog, Sitebulb, Scrutiny, SEO PowerSuite, BumbleCrawl, Netpeak Spider and SiteOne Crawler. This page says what each one costs, how it is sold, what the free
 version does, whether you can get your money back, and when it is the better choice.</p>
 
-<h2>The five, side by side</h2>
+<h2>Which SEO audit tool to pick on a Mac</h2>
+<ul>
+<li><strong>A list of repairs in order, for one payment:</strong> Docket.</li>
+<li><strong>Raw crawl data or a very large site:</strong> Screaming Frog.</li>
+<li><strong>An interactive map of the site:</strong> Sitebulb.</li>
+<li><strong>Spell checking and HTML validation:</strong> Scrutiny.</li>
+<li><strong>Rank checking and backlinks in the same suite:</strong> SEO PowerSuite.</li>
+<li><strong>A free, open source report:</strong> SiteOne Crawler.</li>
+</ul>
+
+<h2>Five Mac tools, side by side</h2>
 <p>Checked {_READ}, from each vendor's own pages (sources at the foot of the page). Prices are US dollar list
 prices for one person.</p>
 <div class="wrap-tbl"><table class="cmp"><thead><tr><th>Tool</th><th>On a Mac</th><th>How it is sold</th>
 <th>Free version</th><th>Refund</th><th>It is the better choice when</th></tr></thead><tbody>
 {side}
 </tbody></table></div>
+
+<h2>Three more SEO crawlers with a Mac version</h2>
+{_more_table()}
 
 <h2>What each costs over {YEARS} years</h2>
 <p>Add up what you would have paid at list price, with no discount codes, if you kept using the tool for
@@ -145,7 +177,7 @@ runs while the app is open. <a href="/vs/sitebulb-alternative/">The two compared
 <p>Ahrefs Site Audit and Semrush Site Audit run in a browser and are sold as part of larger subscriptions, so
 they are not Mac apps; see <a href="/vs/ahrefs-site-audit-alternative/">Ahrefs</a> and
 <a href="/vs/semrush-site-audit-alternative/">Semrush</a>. The Mac App Store also sells small crawlers. They were
-not compared here. If you also use Windows, or want Netpeak Spider and LibreCrawl in the comparison, see
+not compared here. If you also use Windows, or want LibreCrawl in the comparison, see
 <a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives for Mac and Windows</a>.</p>
 
 {buy_block("mac-options-page", try_app="mac-options-page-try-free", phone=False)}
@@ -153,20 +185,21 @@ not compared here. If you also use Windows, or want Netpeak Spider and LibreCraw
 """
     return render(
         cat="", slug="mac-seo-audit-tool",
-        modified="2026-12-22",
-        title="SEO audit tools for Mac, and what each costs over 3 years",
-        desc=("Five SEO audit tools that run on a Mac: price, how each is sold, refund terms, and when each is "
-              "the better choice. Read from their own pages, October 2026."),
-        h1="SEO audit tools for Mac",
+        modified="2026-12-23",
+        title="Best SEO audit tools for Mac: 8 apps and what they cost",
+        desc=("Eight SEO audit tools that run on a Mac: prices, free versions, refund terms and which one to pick. "
+              "Read from each maker's own pages, with dates."),
+        h1="The best SEO audit tools for Mac, compared",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / Mac SEO audit tools',
         body=body,
         faq=[
             ("Which SEO audit tools run on a Mac?",
-             "Docket, Screaming Frog SEO Spider, Sitebulb and Scrutiny run as Mac apps, and SEO PowerSuite lists an "
-             "Apple build. Ahrefs and Semrush are web tools and run in a browser."),
+             "Docket, Screaming Frog SEO Spider, Sitebulb, Scrutiny, BumbleCrawl, Netpeak Spider and SiteOne Crawler run on a Mac, and "
+             "SEO PowerSuite lists an Apple build. Ahrefs and Semrush are web tools and run in a browser."),
             ("Is there a one-time-price SEO audit tool for Mac?",
-             f"Yes. Scrutiny is a one-off {_usd(scr['once'])} purchase and Docket is a one-off {PRICE_COMPACT}. The others in this "
-             "comparison are yearly subscriptions."),
+             f"Yes. Scrutiny is a one-off {_usd(scr['once'])} purchase and Docket is a one-off {PRICE_COMPACT}. BumbleCrawl is $99 "
+             "for one computer, and Netpeak Spider sells a lifetime license for $496 beside its yearly plan. SiteOne Crawler is free. Screaming "
+             "Frog, Sitebulb and SEO PowerSuite are sold by the month or the year."),
             ("Does Docket have a free version?",
              "Yes. A full audit runs with no key and shows your score, every problem by name and the "
              "most important problem in full with its fix."),

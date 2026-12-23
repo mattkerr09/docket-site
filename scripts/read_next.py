@@ -11,6 +11,7 @@ LOCAL = ("/for/local-businesses/", "Audit your own business website", "ten fixes
 ANY = ("/audit-any-website/", "How to audit any website yourself", "from the first crawl to the report")
 AGENCY = ("/for/agencies/", "White-label SEO audits for agencies", "your name and logo on the report")
 SEOMATOR = ("/vs/seomator-alternative/", "Check Engine and SEOmator", "a tracking platform beside an installed app")
+MAC = ("/mac-seo-audit-tool/", "The best SEO audit tools for Mac, compared", "eight of them, with prices and refund terms")
 BUMBLE = ("/vs/bumblecrawl-alternative/", "Check Engine and BumbleCrawl", "two desktop crawlers on price, limits and reports")
 
 NEXT = {
@@ -24,17 +25,17 @@ NEXT = {
     ("vs", "lighthouse-alternative"): (ANY, SEOMATOR),
     ("vs", "screaming-frog-alternative"): (WINDOWS, NO_SUB, BUMBLE),
     ("vs", "screaming-frog-vs-semrush"): (NO_SUB, WINDOWS),
-    ("vs", "scrutiny-alternative"): (BUMBLE, NO_SUB),
+    ("vs", "scrutiny-alternative"): (MAC, BUMBLE, NO_SUB),
     ("vs", "se-ranking-vs-screaming-frog"): (NO_SUB, WINDOWS),
     ("vs", "semrush-site-audit-alternative"): (NO_SUB, SEOMATOR),
     ("vs", "seomator-alternative"): (NO_SUB, FREELANCE),
     ("vs", "seoptimer-alternative"): (SEOMATOR, AGENCY),
-    ("vs", "sitebulb-alternative"): (WINDOWS, BUMBLE),
+    ("vs", "sitebulb-alternative"): (MAC, WINDOWS, BUMBLE),
     ("vs", "sitebulb-vs-jetoctopus"): (WINDOWS, NO_SUB),
     ("vs", "sitechecker-alternative"): (NO_SUB, SEOMATOR),
     ("best", "free-seo-audit-tools"): (ANY, SEOMATOR),
     ("best", "screaming-frog-alternatives"): (BUMBLE, WINDOWS),
-    ("best", "seo-crawler-for-windows"): (BUMBLE, NO_SUB),
+    ("best", "seo-crawler-for-windows"): (MAC, BUMBLE, NO_SUB),
     ("learn", "seo-audit"): (ANY, LOCAL, FREELANCE),
     ("learn", "seo-audit-report"): (FREELANCE, AGENCY),
     ("learn", "index-coverage"): (ANY,),

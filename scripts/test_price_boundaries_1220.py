@@ -194,7 +194,7 @@ def check_copy(text, q, path="llms.txt"):
     rest = " ".join(unescape(text).split()).replace(q["text"].rstrip("."), "")
     # The two dated, one-time prices for competing products stay in comparisons.
     if path == "mac-seo-audit-tool/index.html":
-        rest = rest.replace("$149 once", "")
+        rest = rest.replace("$149 once", "").replace("$99 once", "").replace("$496 once", "")
     if path == "vs/bumblecrawl-alternative/index.html":
         rest = rest.replace("$99 once", "")
     assert not STALE.search(rest), STALE.search(rest)
