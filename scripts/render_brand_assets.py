@@ -36,9 +36,10 @@ expected colours from the page.
      warning" cannot use either meaningfully. A drift check alone would have
      let the orange back in silently as long as somebody re-ran the generator.
 
-Rendering goes through Playwright's WebKit from the app checkout, the same
-engine `visual_check.py` uses, because the honest answer to "what does this SVG
-resolve to" comes from a layout engine and nowhere else.
+Rendering goes through Playwright's headless Chromium from the app checkout,
+because the honest answer to "what does this SVG resolve to" comes from a layout
+engine and nowhere else. It was WebKit until 2026-12-23; WebKit
+crashed when one deploy drew the same pictures many times.
 """
 from __future__ import annotations
 
@@ -242,11 +243,11 @@ TARGETS = (
 )
 
 _NODE_SCRIPT = """
-const { webkit } = require(process.argv[2]);
+const { chromium } = require(process.argv[2]);
 const fs = require('fs');
 const jobs = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 (async () => {
-  const browser = await webkit.launch();
+  const browser = await chromium.launch();
   for (const job of jobs) {
     const page = await browser.newPage({
       viewport: { width: job.width, height: job.height },
@@ -292,8 +293,7 @@ def render(out_dir: pathlib.Path, *, fresh: bool = False) -> None:
     if not playwright.is_dir():
         raise SystemExit(
             f"Playwright is not installed at {playwright}. Run `npm install` in "
-            f"{app / 'ui'} — this renders through the same engine "
-            f"visual_check.py uses, deliberately.")
+            f"{app / 'ui'}: the pictures are drawn in its Chromium.")
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
