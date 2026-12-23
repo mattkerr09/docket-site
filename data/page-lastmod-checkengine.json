@@ -1860,9 +1860,9 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-22",
-  "hash": "aa8c2cb79be28a67"
+  "changed_in_build": true,
+  "date": "2026-12-23",
+  "hash": "1f532dddfcabaedf"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
