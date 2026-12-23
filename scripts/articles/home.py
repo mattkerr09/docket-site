@@ -65,8 +65,8 @@ HERO = json.loads((DATA.parent / "hero-recording.json").read_text())
 #: run: `docket-app/scripts/shot_free.mjs` writes this file in the same pass as the picture
 #: (site/assets/free-result.webp), so a re-shoot re-captions itself.
 FREE = json.loads((DATA.parent / "free-run.json").read_text())
-#: The first screen's own picture: one free audit in 1.3.174 on 22 December 2026. A computer sees the worst problem with its
-#: fix. A phone sees the score and that same problem and fix, cut from the saved report of a 1.3.177 audit of the same site on
+#: The first screen's own picture: one free audit in 1.3.178 on 23 December 2026. A computer sees the worst problem with its
+#: fix, then the same run moving: `docket-app/scripts/record_free_loop.mjs` records it, and the still is its last frame. A phone sees the score and that same problem and fix, cut from the saved report of a 1.3.177 audit of the same site on
 #: the same day (same score, same 15 problems), at a size it can read. Neither has a price in it, so no sale can make it wrong.
 SHOWN = json.loads((DATA.parent / "home-result.json").read_text())
 
@@ -647,16 +647,49 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   {hero_card("home-hero", try_app="home-try-free")}
 </div>
 <figure class="hero-free">
-  <picture data-kc-cta>
+  <div class="hero-shot"><picture data-kc-cta>
     <source media="(max-width:700px)" srcset="{SHOWN['phone']['file']}" width="{SHOWN['phone']['width']}" height="{SHOWN['phone']['height']}">
     <img src="{SHOWN['fix']['file']}" width="{SHOWN['fix']['width']}" height="{SHOWN['fix']['height']}"
        alt="Check Engine's free result for {SHOWN['target']}, scored {SHOWN['score']} out of 100: the most important of its {SHOWN['problems']} problems, “{SHOWN['shown']}”, with the fix written out."
        decoding="async" fetchpriority="high">
   </picture>
-  <figcaption>The free audit of our own company site, in the app. <strong>{SHOWN['score']}/100, {SHOWN['problems']} problems, every one named, the worst in full.</strong></figcaption>
+  <video class="hero-run" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="{SHOWN['fix']['width']}" height="{SHOWN['fix']['height']}" hidden>
+    <source data-src="{SHOWN['clip']['webm']}" type="video/webm">
+    <source data-src="{SHOWN['clip']['mp4']}" type="video/mp4">
+  </video>
+  <button class="hero-pause" type="button" hidden>Pause</button></div>
+  <figcaption>The free audit of our own company site, in the app. <strong>{SHOWN['score']}/100, {SHOWN['problems']} problems, every one named, the worst in full.</strong><span class="hero-cut"> It took {SHOWN['clip']['seconds']} seconds, cut to {round(SHOWN['clip']['clip_seconds'])} here.</span></figcaption>
   {home_check("home-check", second=True)}
 </figure>
 {HOME_CHECK_SCRIPT}
+<script>
+/* The first picture moves on a computer: the same free audit the still shows, on a loop. The still is what the page loads and
+   what a phone, a reader who asked for less motion, or a slow or data-saving connection keeps. The clip is asked for only
+   after the page has finished loading, and it is laid over the still at the same size, so nothing on the page moves. */
+window.addEventListener('load', function () {{
+  var v = document.querySelector('video.hero-run'), b = document.querySelector('.hero-pause'), cut = document.querySelector('.hero-cut');
+  var net = navigator.connection || {{}}, mm = window.matchMedia;
+  if (!v || !b || !mm || !mm('(min-width:701px)').matches || mm('(prefers-reduced-motion: reduce)').matches) return;
+  if (net.saveData || /2g|3g/.test(net.effectiveType || '')) return;
+  var stopped = false;
+  var play = function () {{ var p = v.play(); if (p && p.catch) p.catch(function () {{}}); }};
+  b.addEventListener('click', function () {{
+    stopped = !stopped;
+    b.textContent = stopped ? 'Play' : 'Pause';
+    if (stopped) v.pause(); else play();
+  }});
+  v.addEventListener('playing', function () {{ v.classList.add('on'); cut.classList.add('on'); b.hidden = false; }}, {{ once: true }});
+  setTimeout(function () {{
+    [].forEach.call(v.querySelectorAll('source[data-src]'), function (s) {{ s.setAttribute('src', s.getAttribute('data-src')); }});
+    v.hidden = false;
+    v.load();
+    play();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {{
+      if (!es[es.length - 1].isIntersecting) v.pause(); else if (!stopped) play();
+    }}).observe(v);
+  }}, 1200);
+}});
+</script>
 <div class="hero-notes">
   <div class="notes-words">
   {hero_facts()}
