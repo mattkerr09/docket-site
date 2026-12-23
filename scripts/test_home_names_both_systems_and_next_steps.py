@@ -84,9 +84,9 @@ class HomeNextStepsTests(unittest.TestCase):
         self.assertEqual(unescape(subtitle[1]),
                          "You get the fix for every problem, written out in order. Not just a score.")
         # The first sentence of the first screen (CEO, 2026-12-16): what it is, which systems, how many checks, the price model.
-        eyebrow = re.search(r'<span class="eyebrow">(.*?)</span>', hero[1], re.S)
+        eyebrow = re.search(r'<span class="eyebrow">(.*?)</span></span></span>', hero[1], re.S)
         self.assertIsNotNone(eyebrow, "Hero eyebrow is missing")
-        self.assertRegex(unescape(eyebrow[1]),
+        self.assertRegex(unescape(re.sub(r"<[^>]+>", "", eyebrow[1])),
                          r"^SEO audit app for Mac and Windows: \d+ checks, free to try, pay once$")
 
     def check_download_buttons(self, controls, src):

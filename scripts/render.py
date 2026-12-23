@@ -3205,7 +3205,7 @@ def offer_fragment(main: str) -> str:
         return match[0]
 
     main = re.sub(
-        r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<div class="checkout-cta"[^>]*>.*?</a></div>|<p class="hero-buy-line".*?</p>'
+        r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<div class="checkout-cta"[^>]*>.*?</a></div>|<div class="hero-buy-line".*?</div></div>'
         r'|<span data-(?:checkout-price|offer-copy)=[^>]+>.*?</span>'
         r'|(?P<link><a\b[^>]* href="/buy/\?src=[^>]+>(?:(?!</a>|<span class="offer-slot").)*)</a>'
         r'|<[^>]+>|(?P<copy>' + re.escape(PRICE_COMPACT) + r'\.?)', mark, main, flags=re.S)

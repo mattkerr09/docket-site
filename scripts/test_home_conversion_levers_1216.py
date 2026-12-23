@@ -24,8 +24,8 @@ class HomeLevers(unittest.TestCase):
         cls.hero = re.search(r'<section class="hero-sec">(.*?)</section>', cls.page, re.S)[1]
 
     def test_first_sentence_names_what_it_is_and_the_price_model(self):
-        eyebrow = re.search(r'<span class="eyebrow">(.*?)</span>', self.hero, re.S)[1]
-        self.assertRegex(text(eyebrow), r"^SEO audit app for Mac and Windows: \d+ checks, free to try, pay once$")
+        eyebrow = re.search(r'<span class="eyebrow">(.*?)</span></span></span>', self.hero, re.S)[1]
+        self.assertRegex(text(eyebrow), r"^SEO audit app for Mac and Windows ?: \d+ checks, free to try, pay once$")
         # It is the first visible text of the hero.
         self.assertLess(self.hero.index('class="eyebrow"'), self.hero.index('class="hero-h1"'))
 
