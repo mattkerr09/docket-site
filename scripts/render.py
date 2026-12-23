@@ -12,6 +12,7 @@ own strategy audit recorded "no entity schema" as its single highest-ROI gap,
 found months after launch: no reason to repeat that here.
 """
 from __future__ import annotations
+from read_next import read_next
 
 from html import escape
 from pathlib import Path
@@ -3585,7 +3586,7 @@ def render(
 {'<div class="home-sale-slot" aria-hidden="true"></div>' + chr(10) if home_sale else ''}{NAV_ARM if (cat, slug) in LINK_ARMS else NAV}
 {OFFER_GUARD if sale_bar else ""}<main id="main">
 {opening}
-{body}{tool_app_callout() if cat == "tools" and slug else ""}{faq_html}{closer}
+{body}{tool_app_callout() if cat == "tools" and slug else ""}{faq_html}{read_next(cat, slug) if not noindex else ""}{closer}
 {closing}
 </main>
 {(FOOTER_ARM if (cat, slug) in LINK_ARMS else FOOTER).replace(EARN_LINK, EARN_LINK if (cat or slug) else "")}{chr(10) + PHONE_DOWNLOAD_JS if phone_download else ""}
