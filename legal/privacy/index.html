@@ -16,7 +16,7 @@
 <meta name="description" content="Your audits stay on your computer. Anonymous app counts. Four third-party scripts and no advertising tracker. What each does and how to stop it.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="78daacc2673e">
+<meta name="build-id" content="437e760e5984">
 <link rel="canonical" href="https://checkengineseo.com/legal/privacy/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -995,8 +995,10 @@ macOS usually builds from the computer's name; on Windows, the computer name. Af
 id about once a day, when the app opens or an audit starts, and again if you deactivate. None
 of these requests carries anything about your audits, and no switch turns them off.</li>
 <li><strong>The update check, to this website.</strong> When the app opens, and every thirty
-minutes while it stays open, it asks <code>docketseo.app/updater.json</code> whether a newer
-version exists; <code>Check for Updates…</code> in the Check Engine menu asks on demand. It sends
+minutes while it stays open, it asks for our update file, to see whether a newer version exists:
+<code>checkengineseo.com/updater-darwin.json</code> on a Mac, <code>checkengineseo.com/updater-windows.json</code>
+on Windows. If it can't reach that, and on older versions, it asks
+<code>docketseo.app/updater.json</code>. <code>Check for Updates…</code> in the Check Engine menu asks on demand. It sends
 nothing but the request for that file. If you accept an update, the new build is downloaded
 from this site's releases on GitHub, and nothing installs without you saying yes. No switch
 turns the check off.</li>
