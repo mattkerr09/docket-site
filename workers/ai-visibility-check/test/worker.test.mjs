@@ -4,8 +4,11 @@ import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 
 import worker, * as api from '../src/index.js';
+import * as limits from '../src/limits.js';
 
-const { DAILY_LIMIT_PER_IP, VisibilityLimits, handle } = api;
+const { DAILY_LIMIT_PER_IP } = limits;
+
+const { VisibilityLimits, handle } = api;
 
 const ORIGIN = 'https://checkengineseo.com';
 const IP = '203.0.113.8';
@@ -586,8 +589,8 @@ test('the worst month of calls costs at most 20 dollars', () => {
   const input = 2.5;
   const output = 10;
   const longestInput = 700;
-  const worst = api.MONTHLY_REQUEST_CAP * (longestInput * input + api.MAX_OUTPUT_TOKENS * output) / 1e6;
-  assert.ok(api.MONTHLY_REQUEST_CAP > 0);
+  const worst = limits.MONTHLY_REQUEST_CAP * (longestInput * input + limits.MAX_OUTPUT_TOKENS * output) / 1e6;
+  assert.ok(limits.MONTHLY_REQUEST_CAP > 0);
   assert.ok(worst <= 20, String(worst));
 });
 
@@ -596,7 +599,57 @@ test('both calls ask for little thinking and stop at the same token limit', asyn
   await check(INPUT, env());
   const [openaiBody, anthropicBody] = upstream.calls.map(call => JSON.parse(call.arguments[1].body));
   assert.equal(openaiBody.reasoning_effort, 'low');
-  assert.equal(openaiBody.max_completion_tokens, api.MAX_OUTPUT_TOKENS);
+  assert.equal(openaiBody.max_completion_tokens, limits.MAX_OUTPUT_TOKENS);
   assert.deepEqual(anthropicBody.output_config, { effort: 'low' });
-  assert.equal(anthropicBody.max_tokens, api.MAX_OUTPUT_TOKENS);
+  assert.equal(anthropicBody.max_tokens, limits.MAX_OUTPUT_TOKENS);
+});
+
+test('the entry module exports only what the Workers runtime accepts', () => {
+  for (const [name, value] of Object.entries(api)) {
+    assert.ok(typeof value === 'function' || name === 'default', name);
+  }
+});
+
+test('calls use a redirect mode the Workers runtime accepts, and a redirect is not an answer', async t => {
+  const upstream = t.mock.method(globalThis, 'fetch', async () =>
+    new Response(null, { status: 302, headers: { Location: 'https://elsewhere.example/' } })).mock;
+  const response = await check(INPUT, env());
+  assert.deepEqual((await response.json()).results.openai, { status: 'unavailable', others: [] });
+  assert.equal(upstream.callCount(), 2);
+  for (const call of upstream.calls) assert.equal(call.arguments[1].redirect, 'manual');
+});
+
+test('the OpenAI call asks for the standard price tier', async t => {
+  const upstream = stub(t);
+  await check(INPUT, env());
+  assert.equal(JSON.parse(upstream.calls[0].arguments[1].body).service_tier, 'default');
+});
+
+test('control characters and broken pairs are refused before any call', async t => {
+  const upstream = stub(t);
+  for (const city of ['De\u0001troit', '\u0007'.repeat(80), 'Detroit\ud800']) {
+    assert.equal((await check({ ...INPUT, city }, env())).status, 400, JSON.stringify(city));
+  }
+  assert.equal(upstream.callCount(), 0);
+});
+
+test('short place names with a dot are accepted and web addresses are not', async t => {
+  stub(t);
+  for (const city of ['St.Louis', 'Ft.Worth', 'St.Paul, MN', 'Mt.Pleasant', 'East St.Louis']) {
+    assert.equal((await check({ ...INPUT, city }, env())).status, 200, city);
+  }
+  for (const city of ['st.louis.com', 'best.louis', 'www.st.louis', 'example.st']) {
+    assert.equal((await check({ ...INPUT, city }, env())).status, 400, city);
+  }
+});
+
+test('addresses in one IPv6 block share the daily limit', async t => {
+  stub(t);
+  const bindings = env();
+  const from = (ip, name) => check({ ...INPUT, name }, bindings, { ip });
+  for (const [index, ip] of ['2001:db8:1:2::1', '2001:0DB8:1:2:a:b:c:d', '2001:db8:1:2:ffff::'].entries()) {
+    assert.equal((await from(ip, 'Business ' + index)).status, 200, ip);
+  }
+  assert.equal((await from('2001:db8:1:2::9', 'Business 4')).status, 429);
+  assert.equal((await from('2001:db8:1:3::9', 'Business 4')).status, 200);
 });
