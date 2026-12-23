@@ -1,0 +1,73 @@
+name: windows-update-check
+run-name: Windows update ${{ inputs.from_version }} to ${{ inputs.version }} ${{ inputs.source }} ${{ inputs.sha256 }}
+
+# An installed copy of one published Windows version takes the update to the next, on a clean Windows PC. Started by hand.
+# `source` is a release tag that holds the new installer and its .sig (this PC alone then answers as the update server), or
+# `live` to read the update file every customer reads. It reads public files only, holds no secret, and publishes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      from_version:
+        description: "The published version installed first, e.g. 1.3.176"
+        required: true
+      version:
+        description: "The version it must become, e.g. 1.3.177"
+        required: true
+      sha256:
+        description: "The new installer's SHA-256"
+        required: true
+      source:
+        description: "The release tag that holds the new installer and its .sig, or live"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      FROM_VERSION: ${{ inputs.from_version }}
+      VERSION: ${{ inputs.version }}
+      SHA256: ${{ inputs.sha256 }}
+      SOURCE: ${{ inputs.source }}
+      DOCKET_NO_COUNTS: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Stop unless both versions, the hash and the source are all given
+        shell: bash
+        run: |
+          for v in "$FROM_VERSION" "$VERSION"; do [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::no usable version"; exit 1; }; done
+          [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::no usable SHA-256"; exit 1; }
+          [[ "$SOURCE" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "::error::no usable source"; exit 1; }
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: The new installer, by its hash
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILE="Check-Engine-SEO-$VERSION-x64-setup.exe"
+          TAG="$SOURCE"; [ "$SOURCE" = live ] && TAG="v$VERSION"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$FILE" "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FILE"
+          echo "$SHA256  $(cygpath -u "$RUNNER_TEMP")/$FILE" | sha256sum -c -
+          python -m pip install --quiet cryptography pillow
+      - name: Install the old version, press Update, and the new one opens
+        shell: pwsh
+        env:
+          DOCKET_SHOT_DIR: ${{ runner.temp }}\update
+        run: |
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v$env:FROM_VERSION/Check-Engine-SEO-$env:FROM_VERSION-x64-setup.exe"
+          $mode = if ($env:SOURCE -eq 'live') { @('--live') } else { @('--draft', $env:SOURCE, '--repo', $env:GITHUB_REPOSITORY) }
+          python .github/windows-check/scripts/windows_update_proof.py --from-url $url --from-version $env:FROM_VERSION --to-version $env:VERSION @mode
+          exit $LASTEXITCODE
+      - name: Keep the pictures and the record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-update-check
+          path: ${{ runner.temp }}\update
+          if-no-files-found: warn
+          retention-days: 14
