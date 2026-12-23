@@ -142,14 +142,14 @@ def check_history(site):
 
 
 def check_home_knowledge(site):
+    # The home answer sends people to the privacy page for the full list, so that list has to name the file.
     raw = (site / "index.html").read_text()
-    sentence = "The knowledge refresh fetches docketseo.app/data/knowledge.json."
-    assert sentence in words(raw)
     faq = next(block for block in Page(raw).json_ld if block.get("@type") == "FAQPage")
     answer = next(item["acceptedAnswer"]["text"] for item in faq["mainEntity"]
                   if "send my site data" in item["name"])
-    assert sentence in answer
+    assert "The full list is on the privacy page." in answer
     assert "refresh from this site" not in answer
+    assert "docketseo.app/data/knowledge.json" in words((site / "legal/privacy/index.html").read_text())
     for route in ("download", "about"):
         assert "crawler knowledge file from docketseo.app/data/knowledge.json" in words(
             (site / route / "index.html").read_text())
