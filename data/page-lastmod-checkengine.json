@@ -935,7 +935,7 @@
   "hash": "5bf73b4974ad29fb"
  },
  "best/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-23",
   "hash": "e60c0b4ee69a00bb"
  },
@@ -950,7 +950,7 @@
   "hash": "29c45ee2ccac1f9e"
  },
  "best/seo-crawler-for-windows/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-23",
   "hash": "309075153149d303"
  },
@@ -2160,7 +2160,7 @@
   "hash": "ae714602945aba66"
  },
  "mac-seo-audit-tool/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-23",
   "hash": "1f57f0ad733679f9"
  },
@@ -2300,7 +2300,7 @@
   "hash": "101dafb93e7924a1"
  },
  "vs/scrutiny-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-23",
   "hash": "ab8c5bcbfb702bfc"
  },
@@ -2325,7 +2325,7 @@
   "hash": "9077e0d51dd6b2d1"
  },
  "vs/sitebulb-alternative/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-23",
   "hash": "aeba6384d4b1cc38"
  },
