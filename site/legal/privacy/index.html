@@ -16,7 +16,7 @@
 <meta name="description" content="Your audits stay on your computer. Anonymous app counts. Four third-party scripts and no advertising tracker. What each does and how to stop it.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="437e760e5984">
+<meta name="build-id" content="f93a54e1a0f1">
 <link rel="canonical" href="https://checkengineseo.com/legal/privacy/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1168,6 +1168,12 @@ repeat check is quick. To keep the limits fair it also holds daily counts of che
 total; the visitor count uses a one-way code made from your internet address and the date, never the address, and
 all of it is deleted when the day ends. The checker sets no cookie and stores nothing in your browser. It runs on
 Cloudflare, which hosts it.</p>
+<p>The <a href="/tools/ai-visibility-checker/">AI visibility checker</a> sends the business name, city and type of work
+you type to <code>ai-visibility-check.kerrco.workers.dev</code>, a server we run, when you press the button. That server
+sends the city and type of work, not the business name, to OpenAI and Anthropic and compares their answers with the name.
+It keeps the result for up to seven days, under a scrambled code instead of the words you typed, so a repeat check is
+quick. To keep the limits fair it counts checks per visitor per day, under a scrambled code instead of your IP address,
+and deletes that count after two days. The checker sets no cookie and stores nothing in your browser.</p>
 <p>The same checks are offered to AI assistants as a connector at <code>mcp.docketseo.app</code>, run by the same
 server. When you ask an assistant such as Claude to use it, the assistant sends that server the tool's arguments: a
 page address, or for the snippet preview a title and description. Nothing else about you or the conversation is sent.

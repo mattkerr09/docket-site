@@ -1,0 +1,25 @@
+name = "ai-visibility-check"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+# The keys are Worker secrets (OPENAI_API_KEY and ANTHROPIC_API_KEY), never in this file.
+# A dearer model needs a lower MONTHLY_REQUEST_CAP: do the sum in README.md first.
+[vars]
+OPENAI_MODEL = "gpt-6.2-sol"
+ANTHROPIC_MODEL = "claude-sonnet-5-6"
+
+[observability]
+enabled = false
+
+[[durable_objects.bindings]]
+name = "LIMITS"
+class_name = "VisibilityLimits"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["VisibilityLimits"]
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "set-at-deploy"

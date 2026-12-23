@@ -84,7 +84,7 @@ def check_tool():
 
 def check_app_links():
     paths = sorted((SITE / "tools").glob("*/index.html"))
-    assert len(paths) == 11, f"expected 11 tool pages, found {len(paths)}"
+    assert len(paths) == 12, f"expected 12 tool pages, found {len(paths)}"
     for path in paths:
         page = Page(path.read_text(encoding="utf-8"))
         assert any(tag == "a" and attrs.get("href") == "/download/"

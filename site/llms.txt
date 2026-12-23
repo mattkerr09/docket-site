@@ -169,6 +169,7 @@ Michigan, United States.
 - [Audit a client's website before the first call](https://checkengineseo.com/for/freelancers/): choose what to check, show the fixes and put your name and logo on the report
 - [Best tools, by job](https://checkengineseo.com/best/): which SEO tool fits which job, with every claim read from the product's own documentation
 - [Free AI crawler checker](https://checkengineseo.com/tools/ai-crawler-checker/): type an address and see which AI crawlers its robots.txt lets in, and what each block costs
+- [Free AI visibility checker](https://checkengineseo.com/tools/ai-visibility-checker/): check if models from OpenAI and Anthropic name your business when asked who to recommend in your area
 - [Free robots.txt tester](https://checkengineseo.com/tools/robots-txt-tester/): paste a page address and see whether Googlebot, Bingbot and the AI crawlers may crawl it, and which line decides
 - [Free title and meta tag checker](https://checkengineseo.com/tools/meta-tag-checker/): title and description width, noindex, canonical, H1 and Open Graph tags for one page
 - [Free JSON-LD checker](https://checkengineseo.com/tools/json-ld-checker/): invalid JSON by line and column, and the properties each structured data item needs for a rich result

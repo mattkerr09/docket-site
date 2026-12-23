@@ -3340,7 +3340,8 @@ def render(
 """
         return _write_page(path_parts, filename, html)
 
-    phone_download = filename == "index.html" and (cat, slug) in {("", ""), ("download", ""), ("tools", "website-checker")}
+    phone_download = filename == "index.html" and (cat, slug) in {("", ""), ("download", ""), ("tools", "website-checker"),
+                                                                      ("tools", "ai-visibility-checker")}
     home_page = (cat, slug, filename) == ("", "", "index.html")
     home_sale = FOUNDING_OPEN and not browser_only and home_page
     if (cat, slug) == ("download", ""):

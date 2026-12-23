@@ -67,6 +67,8 @@ TOOLS = [
      "What is wrong with this page, how bad is it, and what should be fixed first?"),
     ("ai-crawler-checker", "AI crawler checker",
      "Can ChatGPT, Claude, Perplexity and Google's AI Overviews read your site?"),
+    ("ai-visibility-checker", "AI visibility checker",
+     "Do models from OpenAI and Anthropic name your business when asked who to recommend near you?"),
     ("robots-txt-tester", "Robots.txt tester",
      "Is this exact page open or blocked for Googlebot, Bingbot and the AI crawlers, and which line decides?"),
     ("meta-tag-checker", "Title and meta tag checker",

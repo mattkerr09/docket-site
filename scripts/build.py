@@ -152,6 +152,7 @@ import howto_headings  # noqa: E402
 import howto_broken_links  # noqa: E402
 import howto_compression  # noqa: E402
 import extractability  # noqa: E402
+import ai_visibility_checker  # noqa: E402
 import tool_ai_crawlers  # noqa: E402
 import tools_free  # noqa: E402
 import tool_llms_txt  # noqa: E402
@@ -870,6 +871,8 @@ def write_llms_txt() -> None:
          "every claim read from the product's own documentation"),
         ("Free AI crawler checker", f"{BASE}/tools/ai-crawler-checker/", "type an address "
          "and see which AI crawlers its robots.txt lets in, and what each block costs"),
+        ("Free AI visibility checker", f"{BASE}/tools/ai-visibility-checker/", "check if models from OpenAI and "
+         "Anthropic name your business when asked who to recommend in your area"),
         ("Free robots.txt tester", f"{BASE}/tools/robots-txt-tester/", "paste a page address "
          "and see whether Googlebot, Bingbot and the AI crawlers may crawl it, and which line decides"),
         ("Free title and meta tag checker", f"{BASE}/tools/meta-tag-checker/", "title and "
@@ -2215,6 +2218,7 @@ def main() -> int:
     pages += howto_broken_links.build_all()
     pages += howto_compression.build_all()
     pages += extractability.build_all()
+    pages.append(ai_visibility_checker.build())
     pages += tool_ai_crawlers.build_all()
     pages += tools_free.build_all()
     pages.append(tool_llms_txt.generator())
