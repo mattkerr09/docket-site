@@ -115,6 +115,13 @@ _DEMO_PATH = DATA.parent / "demo-recording.json"
 DEMO = json.loads(_DEMO_PATH.read_text()) if _DEMO_PATH.exists() else None
 
 
+def recorded_site(run: dict) -> str:
+    """The address a recording shows on screen, read from the recording's own data. The captions said docketseo.app by
+    hand, and went on saying it when the 22 December recordings audited checkengineseo.com."""
+    host = run["target"].split("//")[-1].strip("/")
+    return host + (FORMER_ADDRESS_NOTE if host == "docketseo.app" else "")
+
+
 def _demo_section() -> str:
     """A real run, start to finish (CEO's revenue pass, 2026-09-29: nothing on
     the homepage or Product Hunt showed Docket working through to a fix)."""
@@ -124,10 +131,10 @@ def _demo_section() -> str:
     d = {k: (_html.escape(v, quote=True) if isinstance(v, str) else v) for k, v in DEMO.items()}
     date = _human_date(d['recorded'])
     duration = speed_words(d['seconds'])
-    intro = f"Docket auditing docketseo.app, recorded {date}: the crawl in\n  {duration},"
+    intro = f"Docket auditing {recorded_site(DEMO)}, recorded {date}: the crawl in\n  {duration},"
     if DEMO['target'] == HERO['target'] and DEMO['seconds'] != HERO['seconds']:
         when = f"the same day, {date}" if DEMO['recorded'] == HERO['recorded'] else f"on {date}"
-        intro = (f"This is a second recording of the same audit of docketseo.app, made {when}. "
+        intro = (f"This is a second recording of the same audit of {recorded_site(DEMO)}, made {when}. "
                  f"Its crawl took {duration}. The video shows")
     return f"""
 <!-- ================= A REAL RUN ================= -->
@@ -140,7 +147,7 @@ def _demo_section() -> str:
 <figure class="shot demo-shot">
   <video class="demo-video" muted playsinline loop preload="none" controls
          data-poster="/assets/demo-run-poster.jpg" width="1280" height="720"
-         data-brand-history aria-label="Docket auditing docketseo.app: the address typed, the crawl running, a score of {d['score']}, the fix list filtered to {d['area']}, and the finding '{d['held']}' opened with its fix.">
+         data-brand-history aria-label="Docket auditing {recorded_site(DEMO)}: the address typed, the crawl running, a score of {d['score']}, the fix list filtered to {d['area']}, and the finding '{d['held']}' opened with its fix.">
     <source src="/assets/demo-run.webm" type="video/webm">
     <source src="/assets/demo-run.mp4" type="video/mp4">
   </video>
@@ -650,12 +657,12 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
 <figure class="hero-media" id="hero-recording">
   <video class="hero-video" loop muted playsinline preload="none"
          data-poster="/assets/app-demo-poster.jpg" width="1280" height="800"
-         data-brand-history aria-label="Docket auditing docketseo.app: a URL is typed, the crawl runs,
+         data-brand-history aria-label="Docket auditing {recorded_site(HERO)}: a URL is typed, the crawl runs,
                      and a report appears scoring {HERO['score']} out of 100, grade {HERO['grade']}.">
     <source data-src="/assets/app-demo.webm" data-src-hi="/assets/app-demo-hi.webm" type="video/webm">
     <source data-src="/assets/app-demo.mp4" type="video/mp4">
   </video>
-  <figcaption data-brand-history>Docket auditing docketseo.app{FORMER_ADDRESS_NOTE}, recorded {_human_date(HERO['recorded'])}. <strong>Done in {speed_words(HERO['seconds']).replace(' ', '&nbsp;')}, {HERO['score']}/100</strong>.
+  <figcaption data-brand-history>Docket auditing {recorded_site(HERO)}, recorded {_human_date(HERO['recorded'])}. <strong>Done in {speed_words(HERO['seconds']).replace(' ', '&nbsp;')}, {HERO['score']}/100</strong>.
   A screen recording of the shipped app, not a mockup.</figcaption>
 </figure>
 <noscript><style>video.hero-video{{background:url(/assets/app-demo-poster.jpg) center/cover}}</style></noscript>

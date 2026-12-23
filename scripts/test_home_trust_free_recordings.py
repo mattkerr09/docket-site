@@ -84,7 +84,7 @@ class HomeTrustFreeRecordingsTests(unittest.TestCase):
         if hero["target"] == demo["target"] and hero["seconds"] != demo["seconds"]:
             sub = demo_subtitle(self.page)
             self.assertIn("second recording", sub)
-            self.assertIn("docketseo.app", sub)
+            self.assertIn(demo["target"].split("//")[-1], sub)
             self.assertIn(_human_date(demo["recorded"]), sub)
             self.assertIn(speed_words(demo["seconds"]), sub)
             self.assertRegex(self.page, r'<p class="hero-maker">[^<]*'
@@ -99,7 +99,7 @@ class HomeTrustFreeRecordingsTests(unittest.TestCase):
         for hero in (dict(demo), dict(demo, target="https://example.test", seconds=demo["seconds"] + 1)):
             with self.subTest(hero=hero), patch.object(home, "DEMO", demo), patch.object(home, "HERO", hero):
                 sub = demo_subtitle(home._demo_section())
-                expected = (f"Docket auditing docketseo.app, recorded {_human_date(demo['recorded'])}: "
+                expected = (f"Docket auditing {home.recorded_site(demo)}, recorded {_human_date(demo['recorded'])}: "
                             f"the crawl in {speed_words(demo['seconds'])}, a score of {demo['score']}, "
                             "then the fix list narrowed to one area and one finding opened with the "
                             "markup to paste. A screen recording of the real app; the crawl is sped up.")
@@ -111,9 +111,17 @@ class HomeTrustFreeRecordingsTests(unittest.TestCase):
         hero = dict(demo, seconds=demo["seconds"] + 1, recorded=earlier.isoformat())
         with patch.object(home, "DEMO", demo), patch.object(home, "HERO", hero):
             sub = demo_subtitle(home._demo_section())
-        self.assertIn(f"second recording of the same audit of docketseo.app, made on {_human_date(demo['recorded'])}",
+        self.assertIn(f"second recording of the same audit of {home.recorded_site(demo)}, made on {_human_date(demo['recorded'])}",
                       sub)
         self.assertNotIn("the same day", sub)
+
+    def test_captions_name_the_site_the_recording_audited(self):
+        for run, tag in ((home.HERO, "hero-video"), (home.DEMO, "demo-video")):
+            shown = run["target"].split("//")[-1]
+            label = re.search(r'<video class="%s".*?aria-label="([^"]*)"' % tag, self.page, re.S).group(1)
+            self.assertIn(f"auditing {shown}:", label)
+        caption = re.search(r'id="hero-recording">.*?<figcaption[^>]*>(.*?)</figcaption>', self.page, re.S).group(1)
+        self.assertIn(f"auditing {home.recorded_site(home.HERO)}, recorded", caption)
 
 
 if __name__ == "__main__":

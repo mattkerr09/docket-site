@@ -129,9 +129,14 @@ def check_history(site):
     assert "auditing this site, recorded" not in " ".join(home.words)
     descriptions = [attrs.get("alt", attrs.get("aria-label", "")) for tag, attrs in home.tags
                     if tag in {"img", "video"}]
+    # A recording's label names the address the recording shows, read from its data; the two videos were made again on
+    # 22 December 2026 on the new host. The one picture left is of a finding about the old host.
+    runs = [json.loads((ROOT / "data" / name).read_text())["target"].split("//")[-1].strip("/")
+            for name in ("hero-recording.json", "demo-recording.json")]
+    labels = [attrs.get("aria-label", "") for tag, attrs in home.tags if tag == "video"]
+    assert len(labels) == 2 and all(f"auditing {host}:" in label for host, label in zip(runs, labels)), (runs, labels)
     recorded = [value for value in descriptions if OLD_HOST in value]
-    assert len(recorded) == 3, recorded
-    assert not any(NEW_HOST in value for value in descriptions)
+    assert len(recorded) == 1 + runs.count(OLD_HOST), recorded
     card = words((site / "score-card/index.html").read_text())
     assert "a short link to the score card page at the foot" in card
 
