@@ -2,13 +2,13 @@ name: mac-update-check
 
 # An installed copy updates itself on a clean Mac: the public app is installed, a test feed that exists only on this machine
 # offers the next signed build, and the app downloads it, checks its signature and reopens. Runs on a push to this branch.
-# It reads public files only, holds no secret, and publishes nothing.
+# The offered build is read from the draft release with this run's own token, in one step. It publishes nothing.
 on:
   push:
     branches: [mac-check]
 
 permissions:
-  contents: read
+  contents: write # a draft release can be read only with this
 
 jobs:
   check:
@@ -23,7 +23,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Fetch the offered build from the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/offered"
+          gh release download "v$(python3 -c 'import json;print(json.load(open(".github/mac-check/inputs.json"))["to_version"])')" -R "$GITHUB_REPOSITORY" -D "$RUNNER_TEMP/offered" -p '*.app.tar.gz' -p '*.app.tar.gz.sig'
       - name: Install, update and reopen
+        env:
+          OFFERED: ${{ runner.temp }}/offered
         run: python3 -u .github/mac-check/update_check.py
       - name: Keep the pictures and logs
         if: always()

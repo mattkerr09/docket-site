@@ -1,16 +1,17 @@
 """Answers as docketseo.app and checkengineseo.com on this machine only. Every request is written to a log."""
 import http.server, pathlib, ssl, sys
 
-work = pathlib.Path(sys.argv[1])
+work, files = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 
 
 class Feed(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         name = self.path.split("?")[0]
-        ok = name in ("/updater.json", "/updater-darwin.json")
+        archive = files / name.rsplit("/", 1)[-1] if name.startswith("/files/") else None
+        ok = name in ("/updater.json", "/updater-darwin.json") or bool(archive and archive.is_file())
         with open(work / "requests.log", "a") as log:
             log.write(f"{self.headers.get('Host')} {name} {200 if ok else 404}\n")
-        body = (work / "feed.json").read_bytes() if ok else b""
+        body = (archive or work / "feed.json").read_bytes() if ok else b""
         self.send_response(200 if ok else 404)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))

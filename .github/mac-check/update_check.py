@@ -56,12 +56,19 @@ dmg.unlink()
 assert version() == GIVEN["from_version"], version()
 print("installed", version(), run("spctl", "-a", "-vv", APP).strip().replace("\n", " | "))
 
-signature = urllib.request.urlopen(GIVEN["archive"] + ".sig").read().decode().strip()
-archive = urllib.request.urlopen(GIVEN["archive"]).read()
+FILES = pathlib.Path(os.environ["OFFERED"])
+signature = (FILES / (GIVEN["archive"] + ".sig")).read_text().strip()
+archive = (FILES / GIVEN["archive"]).read_bytes()
 print("offered archive", len(archive), "bytes, sha256", hashlib.sha256(archive).hexdigest())
+assert hashlib.sha256(archive).hexdigest() == GIVEN["sha256"], "not the file that was signed and checked"
+
+licences = subprocess.Popen([sys.executable, str(HERE / "kept.py"), "serve"])
+time.sleep(1)
+if subprocess.run([sys.executable, "-u", str(HERE / "kept.py"), "write", str(APP), str(WORK)]).returncode:
+    sys.exit(1)
 (WORK / "feed.json").write_text(json.dumps({"version": GIVEN["to_version"], "notes": "Test feed on this machine.",
     "pub_date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-    "platforms": {"darwin-aarch64" if ARM else "darwin-x86_64": {"signature": signature, "url": GIVEN["archive"]}}}))
+    "platforms": {"darwin-aarch64" if ARM else "darwin-x86_64": {"signature": signature, "url": "https://checkengineseo.com/files/" + GIVEN["archive"]}}}))
 
 os.chdir(WORK)
 (WORK / "ca.cnf").write_text("[req]\ndistinguished_name=dn\nx509_extensions=ca\nprompt=no\n[dn]\nCN=Throwaway test CA\n[ca]\n"
@@ -85,7 +92,7 @@ else:
     sys.exit("FAIL this machine would not trust the test CA")
 run("sudo", "sh", "-c", "printf '127.0.0.1 docketseo.app\\n127.0.0.1 checkengineseo.com\\n0.0.0.0 www.googleapis.com\\n' >> /etc/hosts; "
     "dscacheutil -flushcache; killall -HUP mDNSResponder")
-server = subprocess.Popen(["sudo", sys.executable, str(HERE / "feed_server.py"), str(WORK)])
+server = subprocess.Popen(["sudo", sys.executable, str(HERE / "feed_server.py"), str(WORK), str(FILES)])
 time.sleep(2)
 feed = subprocess.run(["/usr/bin/curl", "-sS", "--retry", "5", "--retry-all-errors", "--retry-delay", "2", "--cacert", "ca.pem",
                        "https://docketseo.app/updater.json"], capture_output=True, text=True)
@@ -96,6 +103,7 @@ print("this Mac trusts the test feed:", run("security", "verify-cert", "-c", "se
                                             "-n", "docketseo.app", check=False).strip())
 
 run("launchctl", "setenv", "DOCKET_NO_COUNTS", "1")
+run("launchctl", "setenv", "DOCKET_DODO_API_BASE", "http://127.0.0.1:9911")
 run("open", "--stderr", LOG, "--stdout", LOG, APP)
 before = wait("the app to start", pids, 60)
 print("running", version(), "as process", sorted(before))
@@ -147,6 +155,8 @@ print("feed requests:\n" + (WORK / "requests.log").read_text())
 
 run("osascript", "-e", 'tell application id "app.docket.desktop" to quit', check=False)
 time.sleep(5)
+if subprocess.run([sys.executable, "-u", str(HERE / "kept.py"), "read", str(APP), str(WORK)]).returncode:
+    sys.exit(1)
 if GIVEN.get("speed"):
     # The reading is of the real site, so our two names stop pointing at the test feed. Google stays out of reach.
     run("sudo", "sh", "-c", "sed -i '' -e '/docketseo.app/d' -e '/checkengineseo.com/d' /etc/hosts; dscacheutil -flushcache; killall -HUP mDNSResponder")
