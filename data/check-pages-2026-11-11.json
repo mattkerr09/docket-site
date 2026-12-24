@@ -15984,7 +15984,7 @@
         },
         "scope": "shared UI only, not check thresholds"
       },
-      "question": "Does your page declare the language it uses?",
+      "question": "Is your page written in the language it declares?",
       "answer": "It compares a page's declared language with conservative language clues in the text.",
       "why": "Your language attribute states how the page should be read. Names, link lists and bilingual passages can confuse a simple text comparison, which is why the code includes guards for each of those patterns.",
       "guide": "/how-to/fix-lang-attribute-mismatch/",

@@ -536,7 +536,7 @@ Compare source HTML with the loaded page. Serve the main text, links and essenti
 /how-to/javascript-seo-audit/
 
 content.lang_mismatch
-Does your page declare the language it uses?
+Is your page written in the language it declares?
 It compares a page's declared language with conservative language clues in the text.
 The page needs a language declaration and at least 40 words for language detection. Listing-like text with an anchor share of at least 0.7 is excluded. Name-heavy text is excluded when at least 40 usable words have a capitalized share of at least 0.55. A title favouring the declared language can suppress a mismatch. Bilingual text is accepted when its declared-language share reaches at least 0.4 of the competing language's share. For example, a page with fewer than 40 words cannot enter the language-detection comparison.
 The check reads page text, titles, language attributes and link labels on pages intended for search. Pages with too little usable text are left out. It leaves their language unknown.

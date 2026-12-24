@@ -1,7 +1,7 @@
 {
   "site": "checkengineseo.com",
   "pages": 471,
-  "edges": 16667,
+  "edges": 16676,
   "average_share_pct": 0.21,
   "below_half": 435,
   "nodes": [
@@ -1117,9 +1117,9 @@
     },
     {
       "path": "/audit-any-website/",
-      "inlinks": 14,
-      "share_pct": 0.08,
-      "index": 0.38
+      "inlinks": 15,
+      "share_pct": 0.09,
+      "index": 0.43
     },
     {
       "path": "/best/",
@@ -1784,8 +1784,8 @@
     {
       "path": "/dl/",
       "inlinks": 461,
-      "share_pct": 2.77,
-      "index": 13.19
+      "share_pct": 2.76,
+      "index": 13.14
     },
     {
       "path": "/download/",
@@ -1825,9 +1825,9 @@
     },
     {
       "path": "/for/ecommerce/",
-      "inlinks": 1,
-      "share_pct": 0.01,
-      "index": 0.05
+      "inlinks": 3,
+      "share_pct": 0.02,
+      "index": 0.1
     },
     {
       "path": "/for/freelancers/",
@@ -2665,9 +2665,9 @@
     },
     {
       "path": "/tools/llms-txt-generator/",
-      "inlinks": 1,
-      "share_pct": 0.01,
-      "index": 0.05
+      "inlinks": 4,
+      "share_pct": 0.02,
+      "index": 0.1
     },
     {
       "path": "/tools/meta-tag-checker/",
@@ -2749,9 +2749,9 @@
     },
     {
       "path": "/vs/google-search-console/",
-      "inlinks": 1,
-      "share_pct": 0.01,
-      "index": 0.05
+      "inlinks": 4,
+      "share_pct": 0.02,
+      "index": 0.1
     },
     {
       "path": "/vs/jetoctopus-alternative/",
@@ -2832,5 +2832,5 @@
       "index": 0.19
     }
   ],
-  "measured": "2026-12-23"
+  "measured": "2026-12-24"
 }

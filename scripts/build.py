@@ -862,7 +862,7 @@ def write_llms_txt() -> None:
          "shops, local businesses and SaaS companies"),
         ("How to audit any website yourself", f"{BASE}/audit-any-website/", "run a crawl, "
          "read the score and findings, work through the fixes and export the report"),
-        ("Audit your own business website", f"{BASE}/for/local-businesses/", "ten fixes for "
+        ("Small business website audit", f"{BASE}/for/local-businesses/", "ten fixes for "
          "the pages customers use to find your services, get directions or call"),
         ("Audit a client's website before the first call", f"{BASE}/for/freelancers/", "choose "
          "what to check, show the fixes and put your name and logo on the report"),

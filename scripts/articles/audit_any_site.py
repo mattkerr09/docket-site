@@ -172,9 +172,9 @@ from the report. Agree which page you will both check after the work is live.</p
 <a href="/audit-any-website/">steps for running a website audit</a>.</p>
 """
     return render(
-        cat="for", slug="local-businesses", title="Audit your own business website | Docket",
+        cat="for", slug="local-businesses", title="Small business website audit: ten fixes | Docket",
         desc="Use Docket to audit your small business website. Find ten practical fixes for pages, links, speed, contact details and crawl access.",
-        h1="Audit your own business website",
+        h1="Small business website audit: ten fixes you can make yourself",
         crumb='<a href="/">Docket</a> / <a href="/for/">For you</a> / Business website audit',
         body=body, published="", schema_type="",
     )

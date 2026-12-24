@@ -7,7 +7,10 @@ the one the linked page answers. A page is never sent to itself, and every addre
 NO_SUB = ("/best/seo-audit-software-no-subscription/", "SEO audit software with no monthly subscription", "seven tools you pay for once")
 WINDOWS = ("/best/seo-crawler-for-windows/", "Desktop SEO crawlers for Windows", "nine of them, with prices and a timed test")
 FREELANCE = ("/for/freelancers/", "Audit a client's website before the first call", "what to check and how to explain it")
-LOCAL = ("/for/local-businesses/", "Audit your own business website", "ten fixes an owner can make")
+LOCAL = ("/for/local-businesses/", "Small business website audit", "ten fixes an owner can make")
+SHOP = ("/for/ecommerce/", "What 10 real online shops got wrong", "the faults we measured, and which matter most")
+LLMS = ("/tools/llms-txt-generator/", "Free llms.txt generator", "write the file for your own site")
+CONSOLE = ("/vs/google-search-console/", "Check Engine and Google Search Console", "what only Google can tell you, and what it leaves out")
 ANY = ("/audit-any-website/", "How to audit any website yourself", "from the first crawl to the report")
 AGENCY = ("/for/agencies/", "White-label SEO audits for agencies", "your name and logo on the report")
 SEOMATOR = ("/vs/seomator-alternative/", "Check Engine and SEOmator", "a tracking platform beside an installed app")
@@ -38,7 +41,7 @@ NEXT = {
     ("best", "seo-crawler-for-windows"): (MAC, BUMBLE, NO_SUB),
     ("learn", "seo-audit"): (ANY, LOCAL, FREELANCE),
     ("learn", "seo-audit-report"): (FREELANCE, AGENCY),
-    ("learn", "index-coverage"): (ANY,),
+    ("learn", "index-coverage"): (CONSOLE, ANY),
     ("learn", "domain-authority-without-a-subscription"): (NO_SUB,),
     ("learn", "audit-tool-accuracy"): (WINDOWS, SEOMATOR),
     ("learn", "conversion-audit"): (LOCAL, FREELANCE),
@@ -46,9 +49,15 @@ NEXT = {
     ("how-to", "find-broken-links-and-seo-problems"): (ANY, WINDOWS),
     ("how-to", "fix-inconsistent-name-address-phone"): (LOCAL,),
     ("how-to", "fix-phone-links-that-will-not-dial"): (LOCAL,),
-    ("how-to", "fix-your-money-pages-first"): (LOCAL, FREELANCE),
+    ("how-to", "fix-your-money-pages-first"): (SHOP, LOCAL, FREELANCE),
     ("how-to", "outrank-a-bigger-competitor"): (LOCAL, ANY),
     ("how-to", "javascript-seo-audit"): (WINDOWS, ANY),
+    ("how-to", "fix-structured-data-that-does-not-match-the-page"): (SHOP,),
+    ("learn", "what-is-a-sitemap"): (CONSOLE,),
+    ("how-to", "traffic-drop-after-november-2026-core-update"): (CONSOLE, ANY),
+    ("how-to", "fix-ai-crawler-access"): (LLMS,),
+    ("learn", "what-is-llms-txt"): (LLMS,),
+    ("learn", "ai-search-visibility"): (LLMS,),
     ("how-to", "content-audit"): (ANY, FREELANCE),
 }
 
