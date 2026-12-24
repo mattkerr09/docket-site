@@ -165,7 +165,7 @@ Michigan, United States.
 - [BumbleCrawl alternative](https://checkengineseo.com/vs/bumblecrawl-alternative/): compare one-time prices, the free crawl, ranked fixes and client reports
 - [Check Engine for your situation](https://checkengineseo.com/for/): SEO agencies, freelancers, developers, online shops, local businesses and SaaS companies
 - [How to audit any website yourself](https://checkengineseo.com/audit-any-website/): run a crawl, read the score and findings, work through the fixes and export the report
-- [Audit your own business website](https://checkengineseo.com/for/local-businesses/): ten fixes for the pages customers use to find your services, get directions or call
+- [Small business website audit](https://checkengineseo.com/for/local-businesses/): ten fixes for the pages customers use to find your services, get directions or call
 - [Audit a client's website before the first call](https://checkengineseo.com/for/freelancers/): choose what to check, show the fixes and put your name and logo on the report
 - [Best tools, by job](https://checkengineseo.com/best/): which SEO tool fits which job, with every claim read from the product's own documentation
 - [Free AI crawler checker](https://checkengineseo.com/tools/ai-crawler-checker/): type an address and see which AI crawlers its robots.txt lets in, and what each block costs
