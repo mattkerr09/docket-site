@@ -63,7 +63,12 @@ print("offered archive", len(archive), "bytes, sha256", hashlib.sha256(archive).
 assert hashlib.sha256(archive).hexdigest() == GIVEN["sha256"], "not the file that was signed and checked"
 
 licences = subprocess.Popen([sys.executable, str(HERE / "kept.py"), "serve"])
-time.sleep(1)
+for _ in range(60):
+    if not subprocess.run(["nc", "-z", "127.0.0.1", "9911"], capture_output=True).returncode:
+        break
+    time.sleep(1)
+else:
+    sys.exit("FAIL the stand-in licence service did not start")
 if subprocess.run([sys.executable, "-u", str(HERE / "kept.py"), "write", str(APP), str(WORK)]).returncode:
     sys.exit(1)
 (WORK / "feed.json").write_text(json.dumps({"version": GIVEN["to_version"], "notes": "Test feed on this machine.",
