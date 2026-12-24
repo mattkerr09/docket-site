@@ -583,7 +583,7 @@ def with_top_buy(body: str, cat: str, slug: str, h1: str) -> str:
     line = top_buy_line(cat, slug, h1)
     if not line:
         return body
-    src = tag("-".join(p for p in (cat.replace("/", "-"), slug) if p), "-top-buy")
+    src = tag("-".join(p for p in (cat.replace("/", "-"), slug.replace("/", "-")) if p), "-top-buy")
     block = (f'{TOP_BUY_STYLE}<div class="top-buy" data-kc-cta><p>{line}</p>'
              f'<a class="btn buy-btn" href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" '
              f'data-ev-button="{src}">Buy Docket</a></div>')
