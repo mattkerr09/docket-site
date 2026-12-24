@@ -1,7 +1,7 @@
 {
   "from_version": "1.3.178",
   "to_version": "1.3.179",
-  "speed": true,
+  "speed": false,
   "arm64": {
     "from_dmg": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.178/Check-Engine-SEO-1.3.178-arm64.dmg",
     "archive": "Check-Engine-SEO.app.tar.gz",
