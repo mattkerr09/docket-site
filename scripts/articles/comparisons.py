@@ -1163,8 +1163,12 @@ Googlebot actually fetched rather than what your site would serve if asked.</p>
 
 
 def sitebulb() -> Path:
+    from render import COMPETITORS, PRICE_COMPACT, _human_date  # noqa: PLC0415
     audits = json.loads((DATA / "field-audits.json").read_text())["audits"]
     n = len(audits)
+    row = COMPETITORS["sitebulb"]
+    lite, pro = int(row["annual_low"]), int(row["annual_high"])
+    low, high = rival_monthly_range("sitebulb")
     crawl_hit = sum(1 for a in audits if a["by_area"].get("Crawlability & indexing", 0) > 0)
     body = f"""
 <p id="check-engine-answer">{check_engine_answer()} We make Check Engine SEO.</p>
@@ -1172,70 +1176,53 @@ def sitebulb() -> Path:
 In our <a href="/learn/seo-audit/">small-business audit results</a>, crawlability and indexing
 had problems on {crawl_hit} of the {n} sites checked with network checks off.</p>
 
-<p class="lede">Sitebulb and Docket are aiming at the same problem from different sides.
-Sitebulb turns crawl data into visual reports an agency can present. Docket turns it into an
-ordered list of work. If you need an interactive crawl map, Sitebulb is the better fit.
-If you need to know what to do on Monday, Docket is more direct about it.</p>
+<div class="wrap-tbl"><table class="cmp"><caption>What you pay over time, at the prices we read</caption>
+<thead><tr><th scope="col">Tool</th><th scope="col">First year</th><th scope="col">After three years</th></tr></thead>
+<tbody>
+<tr><th scope="row">Docket</th><td>One payment. {PRICE_COMPACT}.</td><td>Nothing more to pay.</td></tr>
+<tr><th scope="row">Sitebulb Lite, paid yearly</th><td>${lite:,}</td><td>${lite * 3:,}</td></tr>
+<tr><th scope="row">Sitebulb Pro, paid yearly</th><td>${pro:,}</td><td>${pro * 3:,}</td></tr>
+</tbody></table></div>
+<p class="verified-note">Sitebulb prices read on {_human_date(row["price_checked"])} from {source_link("its pricing page", row["price_source"])}. Later years assume the same prices.</p>
 
-<h2>Sitebulb's real advantage: an interactive crawl map</h2>
-<p>Sitebulb's interactive crawl map is Sitebulb's own. It draws the site as
-an interactive map: isolated content clusters, pages buried too
-deep, link equity pooling in the wrong places. Some structural problems are genuinely easier
-to see than to read, and a client will understand a picture of their own site faster than a
-table about it.</p>
-<p>Docket draws a static structure map in its HTML report: pages in rings by click depth, sized
-by link equity. It also compares audits with <code>docket diff</code>, writes client PDFs with
-your agency's name and logo, and runs scheduled monitoring while the app is open. The map is
-not interactive, so that remains a reason to choose Sitebulb.</p>
-
-<h2>Where Docket is more useful</h2>
-<p>Sitebulb prioritises issues and explains them in plain English, which is why it is the
-friendlier of the two established crawlers. The remaining complaint in reviews is that its
-hints still need experienced judgement to filter, particularly on large or programmatic
-sites, where the volume of surfaced issues is itself the problem.</p>
-
-<p>Docket's answer is to be conservative about what it reports and explicit about what it does
-not know:</p>
+<h2>What one payment gets you</h2>
 <ul>
-<li>An area that does not apply to your site is marked <strong>not applicable</strong>, never
-scored 100. A software company with a head office is not told to put a city in its titles.</li>
-<li>If a crawl is rate-limited or only reaches a fraction of the site, findings that claim
-something is missing <strong>site-wide</strong> are withheld, and the report says they are
-unknown rather than passing.</li>
-<li>Copy-quality checks are English-only and stand down on other languages instead of
-reporting every English phrase as absent.</li>
+<li><strong>A list you can start on today.</strong> Every problem in the order to fix it, with the change to make written out.</li>
+<li><strong>More than technical SEO.</strong> The same audit covers AI search visibility, local business SEO, landing pages and tracking.</li>
+<li><strong>Client reports included.</strong> PDFs with your agency's name and logo come with the one licence. Sitebulb's pricing page puts PDF reports in its Pro plan.</li>
+<li><strong>Sections found for you.</strong> The site is split into sections from its addresses and each one is scored, with no rules to write.</li>
+<li><strong>Straight answers.</strong> An area that does not apply to your site is marked not applicable, and anything the audit could not reach is called unknown, not passed.</li>
 </ul>
+<p>The free version shows your score, every problem by name and the top problem in full with its fix.</p>
 
 <h2>Side by side</h2>
 <div class="wrap-tbl"><table class="cmp">
 <thead><tr><th></th><th>Docket</th><th>Sitebulb</th></tr></thead>
 <tbody>
-<tr><td>Price</td><td>One-time</td><td>{price("sitebulb")}</td></tr>
+<tr><td>Price</td><td>One-time</td><td>${low} to ${high} a month, or ${lite:,} to ${pro:,} a year</td></tr>
 <tr><td>Runs on</td><td>Your Mac or Windows PC</td><td>Desktop or cloud</td></tr>
-<tr><td>Site architecture visualisation</td><td class="yes">Static rings by depth, sized by equity</td><td class="yes">Interactive force-directed map</td></tr>
-<tr><td>JavaScript rendering</td><td class="yes">Sampled, via WebKit</td><td class="yes">Yes, every page</td></tr>
-<tr><td>Team collaboration</td><td class="no">No team accounts; one licence covers {F.licence_covers()}</td><td class="yes">Cloud tier</td></tr>
 <tr><td>Ranked action plan</td><td class="yes">Four phases</td><td>Prioritised hints</td></tr>
-<tr><td>AI search visibility</td><td class="yes">Yes</td><td class="no">No</td></tr>
-<tr><td>Conversion &amp; tracking audit</td><td class="yes">Yes</td><td class="no">No</td></tr>
-<tr><td>Local business SEO</td><td class="yes">Yes</td><td class="no">No</td></tr>
+<tr><td>AI search visibility</td><td class="yes">Yes</td><td>Not listed</td></tr>
+<tr><td>Conversion &amp; tracking audit</td><td class="yes">Yes</td><td>Not listed</td></tr>
+<tr><td>Local business SEO</td><td class="yes">Yes</td><td>Not listed</td></tr>
 <tr><td>Section-by-section scoring</td><td class="yes">Inferred automatically</td><td>Segments you define</td></tr>
+<tr><td>Site map picture</td><td class="yes">Static rings by depth, sized by equity</td><td class="yes">Interactive crawl map</td></tr>
+<tr><td>JavaScript rendering</td><td class="yes">Sampled, via WebKit</td><td class="yes">Yes, every page</td></tr>
+<tr><td>Sharing</td><td>One licence covers {F.licence_covers()}</td><td class="yes">Team access in the cloud tier</td></tr>
 </tbody></table></div>
+<p>"Not listed" means Sitebulb's pricing and features pages did not name it when we read them on 24 December 2026.</p>
 
-<p>One difference worth drawing out: Docket splits a site into sections itself, inferring them
-from URL structure, on the theory that the people who most need the feature will not sit down
-and write rules. Sitebulb's features page describes a Custom URL explorer where you choose the
-columns, filters and sort, configuring the view rather than having it inferred. That is a
-trade, and the report says so: inferred sections are less precise than ones you define.</p>
+<h2>What Sitebulb adds</h2>
+<p>Sitebulb's interactive crawl map is Sitebulb's own. It draws the site as a picture you can move
+around, and shows isolated groups of pages, pages buried too deep and link equity pooling in the wrong places.
+Docket draws a static structure map in its HTML report: pages in rings by click depth, sized by link equity.</p>
+<p>Sitebulb also renders every page in Chromium, and its cloud version gives a team shared access.
+Its 14-day trial needs no credit card, so you can put both side by side on the same site before you pay for either.</p>
 
 <h2>Which one to pick</h2>
-<p><strong>Choose Sitebulb</strong> if visual reporting is how you sell work, if you need the
-interactive crawl map, if your clients' sites are JavaScript-heavy, or if a team needs shared
-access.</p>
-<p><strong>Choose Docket</strong> if you want the audit to cover marketing and AI visibility as
-well as technical SEO, if you would rather own the tool than rent it, or if you want a report
-that is careful about the difference between "we checked and it is fine" and "we could not
-check".</p>
+<p><strong>Choose Docket</strong> if you want to pay once, get the fixes in order, and have the audit cover
+AI visibility and marketing as well as technical SEO.</p>
+<p><strong>Choose Sitebulb</strong> if an interactive crawl map or shared team access is worth a yearly plan to you.</p>
 {_verified_note("sitebulb")}
 {CTA}"""
 
@@ -1248,21 +1235,18 @@ check".</p>
             if SITE_BRAND == "checkengine"
             else ("Sitebulb alternative: visual reports or a ranked plan? (2026)")
         ),
-        desc=("A Sitebulb alternative: Sitebulb has an interactive crawl map; Docket draws a static one in its report. Compare site audits, reports, prices and limits."),
+        desc=(f"A Sitebulb alternative you pay for once. Sitebulb Pro is ${pro:,} a year; compare three-year cost, fixes, client reports and crawl maps."),
         h1="Sitebulb alternative: Docket vs Sitebulb",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / Sitebulb',
         body=body,
-        modified="2026-12-22",
+        modified="2026-12-25",
         faq=[
-            ("Does Docket have site architecture visualisation like Sitebulb?",
-             "Both draw maps. Docket draws a static picture in its HTML report: pages in rings by click depth, sized "
-             "by link equity. Sitebulb's "
-             "interactive crawl map is a reason to choose it."),
             ("Is Docket cheaper than Sitebulb?",
-             "Docket is a one-time download; Sitebulb is " + price("sitebulb") + ". Over a year the "
-             "difference is substantial, but Sitebulb's cloud tier offers team collaboration "
-             "that Docket does not. Docket has no team accounts; one licence covers "
-             + F.licence_covers() + "."),
+             f"Yes. Docket is one payment, with no subscription. Sitebulb is a plan: Lite is ${lite:,} a year and Pro is "
+             f"${pro:,} a year, read {_human_date(row['price_checked'])}. One Docket licence covers {F.licence_covers()}."),
+            ("Does Docket have site architecture visualisation like Sitebulb?",
+             "Yes, as a static picture in its HTML report: pages in rings by click depth, sized by link equity. "
+             "Sitebulb's crawl map is interactive."),
         ],
     )
 
