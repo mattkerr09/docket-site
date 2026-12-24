@@ -5,11 +5,11 @@
   "arm64": {
     "from_dmg": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.178/Check-Engine-SEO-1.3.178-arm64.dmg",
     "archive": "Check-Engine-SEO.app.tar.gz",
-    "sha256": "4ae18a615bc7799a6022080ce1ad4987cfb74b4716cfad77b7ac4cd1d84c2d5a"
+    "sha256": "95c1d4cbb9af4160f924e0e7fa898d4778dd5c7b0c27939726842b2aaed28f61"
   },
   "x86_64": {
     "from_dmg": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.178/Check-Engine-SEO-1.3.178-x86_64.dmg",
     "archive": "Check-Engine-SEO-x86_64.app.tar.gz",
-    "sha256": "c1beaebd9124ae5bf86af9dda0bc37855c138e62e05294e7356bcc619cc42e33"
+    "sha256": "be17fcd29f468b0a950b74125768f2e6aa07b9d4098fe7124ae98c0510eb0f02"
   }
 }
