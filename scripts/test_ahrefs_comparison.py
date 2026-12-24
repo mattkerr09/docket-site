@@ -56,7 +56,8 @@ class AhrefsComparisonTests(unittest.TestCase):
     def test_one_decision_table_and_free_version_proof(self):
         page = self.page()
         body = page['body']
-        self.assertEqual(body.count('<table'), 2)
+        self.assertEqual(body.count('<table'), 3)
+        self.assertLess(body.index('What you pay over time'), body.index('<h2'))
         self.assertEqual(body.count('<caption>Ahrefs monthly prices and Site Audit limits</caption>'), 1)
         sheet = body.split('<h2>Repeat-crawl worksheet</h2>')[1].split('<h2>')[0]
         self.assertIn(A.READ, sheet)

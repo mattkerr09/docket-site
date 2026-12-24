@@ -5,8 +5,9 @@ import re
 from pathlib import Path
 
 import facts as F
+from best_no_subscription import _cost_table
 from comparisons import CTA_LINK_EXPERIMENT, _measured, source_link
-from render import DATA, N_CHECKS, N_LANES, PRICE_COMPACT, _human_date, check_engine_answer, founding_price_sentence, price_sentence, render
+from render import COMPETITORS, DATA, N_CHECKS, N_LANES, PRICE_COMPACT, _human_date, check_engine_answer, founding_price_sentence, price_sentence, render
 
 READ = "20 November 2026"
 AUDIT = "https://ahrefs.com/site-audit"
@@ -68,16 +69,37 @@ def build() -> Path:
     body = f"""
 <p id="check-engine-answer">{check_engine_answer()} We make Check Engine SEO. Ahrefs Lite is ${lite_price:.2f} a month, so one payment here is less than one month of it.
 The two are different tools: Ahrefs is a cloud suite with Site Audit as one part of it, and Check Engine runs on your computer and audits the site you point it at.</p>
+<ul id="price-row">
+<li><strong>Check Engine SEO:</strong> one payment, no subscription. {price_sentence()} {source_link("Check Engine pricing", "/pricing/")}, the live price.</li>
+<li><strong>Ahrefs Lite:</strong> ${lite_price:.2f} a month, billed monthly. {source_link("Ahrefs pricing", PLANS)}, read {READ}.</li>
+</ul>
+{_cost_table(COMPETITORS["screaming-frog"], lite_price)}
+<p class="verified-note">Ahrefs price read on {READ}. The Screaming Frog price is from {source_link("its pricing page", "https://www.screamingfrog.co.uk/seo-spider/pricing/")}, read {_human_date(COMPETITORS["screaming-frog"]["price_checked"])}. Later years assume the same prices.</p>
+
+<h2>What one payment gets you</h2>
+<ul>
+<li>{N_CHECKS} checks across {N_LANES} areas, run on your own computer. No crawl credits to count.</li>
+<li>Every problem in the order to fix it, with the change to make written out.</li>
+<li>Any public site: yours, a client's or a competitor's. You do not have to verify it first.</li>
+<li>Reports you can send, as a PDF, a web page or a spreadsheet.</li>
+</ul>
+<p>The free version shows the score, every problem by name and the top problem in full with its fix. {offer}</p>
+{_measured("<p>This is our app checking our own site, so you can see the kind of plan it writes.</p>", "list")}
+
+<h2>What Ahrefs adds</h2>
+<p>Ahrefs is a wider suite. It has a backlink index, a keyword index, rank tracking and shared team workspaces, and its crawls run on its own servers.
+If you need those every month, a paid plan earns its price. If what you need is the audit and the fixes, one payment covers it.
+You can also use both: Ahrefs Free for the sites they can verify, and Check Engine for the fix plan and everyone else's sites.</p>
+<p>To review links from other sites, use the <a href="/how-to/backlink-audit/">backlink audit worksheet</a> to record each source and your decision.
+Check Engine's scheduled re-audits run only while the app is open and the computer is awake.</p>
+
+<h2>What Ahrefs Site Audit gives you</h2>
 <p id="measured-answer">Ahrefs Site Audit is the crawler: its {source_link("Site Audit page", AUDIT)} lists {ISSUES}+ SEO and AEO issues.
 {source_link("Ahrefs Free, formerly Webmaster Tools", FREE)}, gives {FREE_CREDITS:,} crawl credits per verified project per month.
 {source_link("Ahrefs pricing", PLANS)} lists Lite at ${lite_price:.2f} a month on monthly billing, with {lite_credits:,} crawl credits a month and at most {lite_pages:,} pages per project.
 Ahrefs does not list a separate Content Audit tool on the pages read; its {source_link("content-audit blog", CONTENT)} describes a process.</p>
 <p>The Ahrefs Site Audit tool crawls your site to find technical and on-page SEO issues. Redirects and error pages use no crawl credits. For a content audit, you can export URLs from Site Audit, then review each page to decide whether to keep, improve, merge or remove it.</p>
 {checked("Ahrefs", ("Site Audit", AUDIT), ("Ahrefs Free", FREE), ("pricing", PLANS), ("content audit", CONTENT))}
-<ul id="price-row">
-<li><strong>Ahrefs Lite:</strong> ${lite_price:.2f} a month, billed monthly. {source_link("Ahrefs pricing", PLANS)}, read {READ}.</li>
-<li><strong>Check Engine SEO:</strong> one payment, no subscription. {price_sentence()} {source_link("Check Engine pricing", "/pricing/")}, the live price.</li>
-</ul>
 
 <h2>What spends an Ahrefs Site Audit crawl credit?</h2>
 <p>Ahrefs counts one credit for {rules["spends_a_credit"].replace(" (OK)", " OK")}. These are free to crawl.</p>
@@ -153,19 +175,6 @@ A list of URLs starts the review. You still need to decide what each page should
 whether to keep it, improve it, merge it or remove it.</p>
 {checked("Ahrefs", ("Pricing", PLANS), ("Site Audit", AUDIT), ("Webmaster Tools", FREE), ("Content-audit process", CONTENT))}
 
-<h2>Where Check Engine fits</h2>
-<p>We make Check Engine. It runs {N_CHECKS} checks across {N_LANES} areas on your computer
-and ranks repairs by impact and effort. Its free version shows the score, every problem by name
-and the top problem in full with its fix. The full plan and report exports need a license.</p>
-<p>Use Ahrefs Free if its verified-site allowance covers the crawl you need. Consider a
-paid Ahrefs plan when its listed limits and included tools fit your work. Try Check Engine
-when you want a local fix plan for a public site. It has no backlink or keyword index, no
-rank tracking and no shared team workspace.</p>
-<p>To review links from other sites, use the <a href="/how-to/backlink-audit/">backlink audit worksheet</a> to record each source and your decision.</p>
-<p>Check Engine's scheduled re-audits run only while the app is open and the computer is awake.
-If you need a crawler running while your computer is off, keep that requirement in your
-buying brief. {offer}</p>
-{_measured("<p>This is our app checking our own site. Read the findings to judge whether its fix plan fits the work you need to do.</p>", "list")}
 
 <h2>What can Check Engine export?</h2>
 <p>The <code>checkengine audit --help</code> output captured on {cli_read} lists the supported report formats.</p>
@@ -203,7 +212,7 @@ For Check Engine's license and refund terms, read <a href="/pricing/">our pricin
         desc=f"Ahrefs Site Audit alternative that's cheaper: Ahrefs Lite is ${lite_price:.2f} a month and Check Engine SEO is paid once. Read {READ}.",
         h1="Ahrefs Site Audit alternative that's cheaper",
         crumb='<a href="/">Check Engine</a> / <a href="/vs/">Compare</a> / Ahrefs',
-        body=body, modified="2026-12-21",
+        body=body, modified="2026-12-25",
         faq=[
             ("How many free Ahrefs crawl credits does a verified project get?",
              f"Ahrefs Free gives {FREE_CREDITS:,} crawl credits per verified project per month. "
