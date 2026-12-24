@@ -945,7 +945,7 @@
   "hash": "5e85657b968d32bb"
  },
  "best/seo-audit-software-no-subscription/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "6c7810007082c633"
  },
@@ -1565,9 +1565,9 @@
   "hash": "75d88e8386166bff"
  },
  "how-to/find-broken-links-and-seo-problems/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-23",
-  "hash": "aba22a954164562b"
+  "changed_in_build": true,
+  "date": "2026-12-24",
+  "hash": "12a5b47fd263bdec"
  },
  "how-to/findings-that-flag-correct-pages/index.html": {
   "changed_in_build": false,
