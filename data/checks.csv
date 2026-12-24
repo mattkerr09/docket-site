@@ -29,6 +29,7 @@ content.meta_in_body,content,Content quality,Search metadata in the head
 content.mojibake,content,Content quality,Broken text encoding
 content.placeholder,content,Content quality,Placeholder content
 content.readability,content,Content quality,Readability
+content.spelling,content,Content quality,Spelling
 content.thin,content,Content quality,Thin content
 content.title_same_as_description,content,Content quality,Title repeats the search description
 content.topic_gaps,content,Content quality,Topics worth writing about

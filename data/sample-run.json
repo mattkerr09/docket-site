@@ -1,21 +1,21 @@
 {
- "engine": "1.3.178",
- "recorded": "2026-12-22",
- "report_date": "2026-12-22",
+ "engine": "1.3.179",
+ "recorded": "2026-12-24",
+ "report_date": "2026-12-24",
  "url": "https://builtbykerr.com/",
  "score": 93,
  "grade": "A",
  "pages": 86,
- "seconds": 39,
- "issues": 22,
+ "seconds": 42,
+ "issues": 23,
  "counts": {
   "high": 1,
   "medium": 3,
-  "low": 14,
+  "low": 15,
   "notice": 4
  },
  "ceiling": 100,
- "actionable": 20,
+ "actionable": 21,
  "excluded": 2,
  "image": {
   "src": "/assets/sample-report-cover.webp",
@@ -29,7 +29,7 @@
   "name": "Your agency name"
  },
  "branded_pdf": {
-  "src": "/assets/agency-sample-2026-12-22.pdf",
+  "src": "/assets/agency-sample-2026-12-24.pdf",
   "pages": 13
  },
  "site_brand": "checkengine"

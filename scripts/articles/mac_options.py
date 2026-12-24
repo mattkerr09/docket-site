@@ -167,7 +167,7 @@ need JavaScript rendered across a whole crawl. Docket gives you a ranked answer 
 <li><strong>Sitebulb</strong> if you want an interactive crawl map. Docket draws a static structure map
 in its HTML report, compares audits, and writes PDFs with your agency's name and logo. Its scheduled monitoring
 runs while the app is open. <a href="/vs/sitebulb-alternative/">The two compared</a>.</li>
-<li><strong>Scrutiny</strong> if you want spell checking, HTML validation or site search. <a href="/vs/scrutiny-alternative/">The two compared</a>.</li>
+<li><strong>Scrutiny</strong> if you want HTML validation or site search. <a href="/vs/scrutiny-alternative/">The two compared</a>.</li>
 <li><strong>SEO PowerSuite</strong> if you also want rank checking and backlink tools from the same company.</li>
 </ul>
 

@@ -1,12 +1,12 @@
 {
-  "recorded": "2026-12-22",
+  "recorded": "2026-12-24",
   "site_brand": "checkengine",
-  "engine": "1.3.177",
+  "engine": "1.3.179",
   "target": "https://checkengineseo.com",
-  "status": "Ready · 202 checks",
-  "checks": 202,
+  "status": "Ready · 203 checks",
+  "checks": 203,
   "score": 95,
   "grade": "A",
   "pages": 473,
-  "seconds": 111
+  "seconds": 116
 }

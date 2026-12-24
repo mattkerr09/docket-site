@@ -1460,6 +1460,12 @@ def speed_reader(start: bool = False) -> str:
     return words[0].upper() + words[1:] if start else words
 
 
+def windows_lacks(release: str) -> bool:
+    """True while the Windows installer is older than `release`, so a page can say a new part is on the Mac."""
+    number = lambda value: tuple(int(n) for n in value.split("."))
+    return number(win_version()) < number(release)
+
+
 def win_setup_size_str() -> str:
     mb = download().get("win_setup_mb")
     return f"{mb:.1f} MB" if mb else ""

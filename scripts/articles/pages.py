@@ -664,7 +664,7 @@ be written, and this paragraph will say so rather than promising it indefinitely
 
 
 # Recheck pages four and thirteen below and the page eleven citation in learn.py together.
-AGENCY_WALKTHROUGH_SAMPLE = "2026-12-22"
+AGENCY_WALKTHROUGH_SAMPLE = "2026-12-24"
 
 
 def agency_sample_run() -> dict:

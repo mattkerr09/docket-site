@@ -242,7 +242,7 @@ def build_hubs() -> list[Path]:
              "it cannot answer is what is wrong with a page today."),
             ("/vs/scrutiny-alternative/", "Docket vs Scrutiny",
              "Both are apps you buy once and run on a Mac rather than subscribe to. Docket ranks what "
-             "it finds and covers conversion, brand and AI visibility; Scrutiny adds spell checking, "
+             "it finds and covers conversion, brand and AI visibility; Scrutiny adds "
              "HTML validation and site search."),
             ("/vs/crawler-sh-alternative/", "Docket vs crawler.sh",
              "Both run locally with no account, and they agree about almost everything "
@@ -482,7 +482,8 @@ def checks_page() -> Path:
 
     sections = []
     for lane, items in by_lane.items():
-        li = "".join(f"<li><strong>{r['title']}</strong> <code>{r['id']}</code></li>"
+        li = "".join(f"<li><strong>{r['title']}</strong> <code>{r['id']}</code>"
+                     f"{' (on a Mac)' if r['id'] == 'content.spelling' and F.windows_lacks('1.3.179') else ''}</li>"
                      for r in items)
         sections.append(f"<h2>{lane} <span style='color:var(--text-dim);"
                         f"font-size:var(--t-lg);font-weight:400'>({len(items)})</span></h2>"

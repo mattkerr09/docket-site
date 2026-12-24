@@ -1908,7 +1908,7 @@ def scrutiny() -> Path:
 the closest thing to Docket on the market: no account, no subscription, runs on
 your own computer. If you are choosing between the two, the short answer is that
 <strong>Docket costs less, runs on Windows as well as Mac, and gives you a ranked
-fix plan</strong>. Scrutiny's extras are spell checking, HTML validation and site
+fix plan</strong>. Scrutiny's extras are HTML validation and site
 search.</p>
 <p>On price, Docket is the cheaper of the two: {PRICE_COMPACT} against Scrutiny's
 {price('scrutiny')}, both paid once.</p>
@@ -1928,9 +1928,8 @@ often than anyone expects: a CDN or WAF rule refuses a crawler your
 you.</p>
 
 <h2>What Scrutiny adds</h2>
-<p>Three items on that list are Scrutiny's own:</p>
+<p>Two items on that list are Scrutiny's own:</p>
 <ul>
-<li><strong>Spell checking</strong> for the text on your pages.</li>
 <li><strong>HTML validation</strong> of your markup against the specification.
 Docket checks headings, canonicals and structured data instead.</li>
 <li><strong>Site search</strong> across the content it has crawled.</li>
@@ -1940,7 +1939,7 @@ Docket checks headings, canonicals and structured data instead.</li>
 <p><strong>Choose Docket</strong> if you want a ranked fix plan rather than a
 dataset, a client-ready report, and the AI-visibility and conversion checks that
 Scrutiny's feature list does not name.</p>
-<p><strong>Choose Scrutiny</strong> if spell checking a Mac site is the main job, or if
+<p><strong>Choose Scrutiny</strong> if
 validation and site search are what you actually need. It has been developed for years and it is
 macOS-native.</p>
 <p>Both run on your own machine and neither wants a subscription, which is more
@@ -1968,7 +1967,7 @@ page allowance.</p>
             ("Is Docket a Scrutiny alternative?",
              "Yes. Both are one-time purchases that run on your own computer, and Docket runs on "
              "Windows as well as Mac. Docket adds AI-crawler access, conversion and "
-             "local-business checks and a ranked fix plan. Scrutiny adds spell checking, HTML "
+             "local-business checks and a ranked fix plan. Scrutiny adds HTML "
              "validation and site search."),
             ("Which is cheaper?",
              f"Docket, at {PRICE_COMPACT} against Scrutiny's {price('scrutiny')}. Both "
