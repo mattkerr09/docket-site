@@ -81,7 +81,7 @@ class AhrefsComparisonTests(unittest.TestCase):
     def test_honest_docket_limits_stay_visible(self):
         body = ' '.join(self.page()['body'].split())
         for wording in ('on your computer', 'only while the app is open', 'the computer is awake',
-                        'no backlink or keyword index', 'no rank tracking', 'no shared team workspace',
+                        'a backlink index, a keyword index, rank tracking and shared team workspaces', 'Those are not part of Check Engine',
                         'If every one of those pages were an internal HTML page returning 200'):
             self.assertIn(wording, body)
         self.assertIn('Mac and 64-bit Windows', C.CTA_LINK_EXPERIMENT)

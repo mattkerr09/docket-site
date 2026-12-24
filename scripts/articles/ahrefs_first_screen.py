@@ -83,11 +83,11 @@ The two are different tools: Ahrefs is a cloud suite with Site Audit as one part
 <li>Any public site: yours, a client's or a competitor's. You do not have to verify it first.</li>
 <li>Reports you can send, as a PDF, a web page or a spreadsheet.</li>
 </ul>
-<p>The free version shows the score, every problem by name and the top problem in full with its fix. {offer}</p>
+<p>The free version shows the score, every problem by name and the top problem in full with its fix. The full plan and report exports need a license: {offer}</p>
 {_measured("<p>This is our app checking our own site, so you can see the kind of plan it writes.</p>", "list")}
 
 <h2>What Ahrefs adds</h2>
-<p>Ahrefs is a wider suite. It has a backlink index, a keyword index, rank tracking and shared team workspaces, and its crawls run on its own servers.
+<p>Ahrefs is a wider suite. It has a backlink index, a keyword index, rank tracking and shared team workspaces, and its crawls run on its own servers. Those are not part of Check Engine, which does the audit and the fix plan.
 If you need those every month, a paid plan earns its price. If what you need is the audit and the fixes, one payment covers it.
 You can also use both: Ahrefs Free for the sites they can verify, and Check Engine for the fix plan and everyone else's sites.</p>
 <p>To review links from other sites, use the <a href="/how-to/backlink-audit/">backlink audit worksheet</a> to record each source and your decision.
