@@ -1,0 +1,95 @@
+{
+ "what": "A four-page test site made for this page and served on our own computer, with links to three pages that do not exist, read by the released app with no key.",
+ "read_day": "24 December 2026",
+ "version": "1.3.178",
+ "addresses": 7,
+ "real_pages": 4,
+ "crawl_seconds": 3.7,
+ "missing": [
+  {
+   "address": "/summer-offer.html",
+   "linked_from": [
+    "the home page",
+    "the prices page"
+   ]
+  },
+  {
+   "address": "/boiler-guide.html",
+   "linked_from": [
+    "the services page"
+   ]
+  },
+  {
+   "address": "/book-now.html",
+   "linked_from": [
+    "the prices page"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "severity": "critical",
+   "title": "The site is not served over HTTPS"
+  },
+  {
+   "severity": "high",
+   "title": "The site has no structured data at all"
+  },
+  {
+   "severity": "high",
+   "title": "3 pages linked from your own site do not exist"
+  },
+  {
+   "severity": "high",
+   "title": "There is no way for a visitor to make contact"
+  },
+  {
+   "severity": "high",
+   "title": "No analytics tag on any page this audit could see"
+  },
+  {
+   "severity": "high",
+   "title": "No machine-readable business identity for AI assistants"
+  },
+  {
+   "severity": "medium",
+   "title": "4 pages have no canonical tag"
+  },
+  {
+   "severity": "medium",
+   "title": "The homepage's headline talks about you, not the customer"
+  },
+  {
+   "severity": "medium",
+   "title": "No XML sitemap found"
+  },
+  {
+   "severity": "medium",
+   "title": "No social proof on any conversion page"
+  },
+  {
+   "severity": "medium",
+   "title": "4 pages are thin"
+  },
+  {
+   "severity": "low",
+   "title": "No identifiable logo on 4 of 4 pages"
+  },
+  {
+   "severity": "low",
+   "title": "4 pages have no Open Graph tags"
+  },
+  {
+   "severity": "low",
+   "title": "No favicon found"
+  },
+  {
+   "severity": "low",
+   "title": "No About, Privacy policy page found"
+  },
+  {
+   "severity": "low",
+   "title": "4 pages reveal software versions in headers"
+  }
+ ]
+}
