@@ -169,6 +169,7 @@ echo "==> founding-offer gate"
 "$PY" scripts/test_sale_strip.py || exit 1
 
 "$PY" scripts/test_thank_you_open_app.py || exit 1
+"$PY" scripts/test_thank_you_owner_price.py || exit 1
 "$PY" scripts/test_bundle_sale_price.py || exit 1
 "$PY" scripts/test_launch_copy_contract.py || exit 1
 echo "==> capability-claims gate"

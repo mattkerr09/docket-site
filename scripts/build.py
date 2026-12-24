@@ -1280,10 +1280,63 @@ def _thank_you_xsell() -> str:
                 f'data-ev-button="ty-docket-xsell-{slug}">Buy {name.split()[0]}</a></li>')
     return f"""
 <h2>Also from Kerr &amp; Company</h2>
+<p id="ty-owner" role="status" aria-live="polite" hidden></p>
 <ul class="tool-list">
 {item("Crisp Video", "Crisp", "crisp", "Restores and upscales old video to 4K on your own Mac or PC.")}
 {item("Outlier", "Outlier", "outlier", "Runs AI models on your Mac with no cloud and no subscription.")}
 </ul>
+{_OWNER_PRICE_JS}"""
+
+
+#: 25% off one more app for somebody who has just bought (Matthew, 2026-11-06: "Yes, 25% off for owners"). The hub's
+#: GET /owner answers 404 while a public sale is 25% or more, so the lines keep the sale price until then and nothing here
+#: needs a date. Any other answer, or none in 10 seconds, leaves the lines as built.
+#: The payment id opens the buyer's own code. It stays in this script: a link would hold it where the click listeners read
+#: it, so these are buttons. They open a new tab because leaving this page would lose the license key.
+_OWNER_PRICE_JS = """<script id="ty-owner-price">
+(function () {
+  var ret = window.__dkReturn || {}, hub = 'https://kerr-affiliate-hub.kerrco.workers.dev';
+  if (ret.status !== 'succeeded' || !ret.payment_id || !window.fetch || !window.AbortController) return;
+  var stop = new AbortController();
+  var timer = setTimeout(function () { stop.abort(); }, 10000);
+  fetch(hub + '/owner?payment_id=' + encodeURIComponent(ret.payment_id), { credentials: 'omit', signal: stop.signal })
+    .then(function (r) { return r.status === 200 ? r.json() : null; })
+    .then(function (d) {
+      clearTimeout(timer);
+      if (!d || !/^OWN[A-Z0-9]{6,20}$/.test(d.code) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(d.expires) || !Array.isArray(d.offers)) return;
+      var until = new Date(d.expires + 'T00:00:00Z');
+      if (isNaN(until)) return;
+      var rows = d.offers.map(function (o) {
+        var price = o && document.querySelector('[data-sister-offer] [data-checkout-price="' + (o.app === 'crisp' ? 'crisp' : o.app === 'outlier' ? 'outlier' : 'none') + '"]');
+        var row = price && price.closest('[data-sister-offer]');
+        var ok = row && String(o.buy_url).indexOf(hub + '/owner/go?') === 0 &&
+          (o.price_usd === null || (typeof o.price_usd === 'number' && o.price_usd >= 1 && o.price_usd <= 1000));
+        return ok ? { price: price.parentElement, link: row.querySelector('a'), offer: o } : null;
+      });
+      if (rows.length !== 2 || !rows[0] || !rows[1] || rows[0].link === rows[1].link) return;
+      rows.forEach(function (r) {
+        var o = r.offer, name = r.link.textContent, button = document.createElement('button');
+        r.price.className = '';  // the slot keeps room for a sale line, which is not coming
+        r.price.textContent = o.price_usd === null ? '25% off, your owner price'
+          : '$' + o.price_usd.toFixed(2).replace(/\\.00$/, '') + ' once, your owner price';
+        button.type = 'button';
+        button.className = 'btn-ghost';
+        button.style.cssText = 'display:block;margin:8px 0 16px';
+        button.textContent = name;
+        button.setAttribute('data-ev', 'Buy');
+        button.setAttribute('data-ev-button', 'ty-docket-owner-' + o.app);
+        button.addEventListener('click', function () { window.open(o.buy_url, '_blank', 'noopener'); });
+        r.link.replaceWith(button);
+      });
+      var note = document.getElementById('ty-owner');
+      note.hidden = false;
+      note.textContent = 'Thanks for buying Check Engine. You get 25% off one more app. Your code ' +
+        d.code + ' is filled in at checkout. It works once, until ' +
+        until.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }) + '.';
+    })
+    .catch(function () { clearTimeout(timer); });
+})();
+</script>
 """
 
 
