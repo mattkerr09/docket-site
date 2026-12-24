@@ -17,6 +17,7 @@ The section on what Docket cannot do left on 22 December 2026.
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 import sys
@@ -64,8 +65,8 @@ HERO = json.loads((DATA.parent / "hero-recording.json").read_text())
 #: run: `docket-app/scripts/shot_free.mjs` writes this file in the same pass as the picture
 #: (site/assets/free-result.webp), so a re-shoot re-captions itself.
 FREE = json.loads((DATA.parent / "free-run.json").read_text())
-#: The first screen's own picture: one free audit in 1.3.174 on 22 December 2026. A computer sees the worst problem with its
-#: fix. A phone sees the score and that same problem and fix, cut from the saved report of a 1.3.177 audit of the same site on
+#: The first screen's own picture: one free audit in 1.3.178 on 23 December 2026. A computer sees the worst problem with its
+#: fix, then the same run moving: `docket-app/scripts/record_free_loop.mjs` records it, and the still is its last frame. A phone sees the score and that same problem and fix, cut from the saved report of a 1.3.177 audit of the same site on
 #: the same day (same score, same 15 problems), at a size it can read. Neither has a price in it, so no sale can make it wrong.
 SHOWN = json.loads((DATA.parent / "home-result.json").read_text())
 
@@ -391,12 +392,13 @@ document.querySelectorAll('.home-check').forEach(function (form) {
 </script>"""
 
 
-def home_check(place: str) -> str:
+def home_check(place: str, *, second: bool = False) -> str:
+    button = "btn btn-second" if second else "btn"
     return f"""<form class="home-check" id="{place}" action="/tools/website-checker/" autocomplete="off" novalidate>
     <label for="{place}-url">Check your site free, right here</label>
     <div class="checker-row">
       <input id="{place}-url" type="text" inputmode="url" placeholder="yoursite.com" spellcheck="false" autocapitalize="none">
-      <button class="btn" type="submit">Check it free</button>
+      <button class="{button}" type="submit">Check it free</button>
     </div>
     <p>Up to 25 pages in about 30 seconds. No account. The app checks the whole site.</p>
   </form>"""
@@ -409,15 +411,30 @@ def hero_jobs() -> str:
             '<a class="btn-ghost" href="#client-reports" data-ev="Job" data-ev-button="hero-client-site">A client\'s site</a></p>')
 
 
+#: One rival's cost over the years, in the price card. Screaming Frog is the tool most buyers name, and its price, the day
+#: it was read come from the comparison pages' own row, so a correction there moves this line too. The link goes to our
+#: comparison, which carries the source, so nobody leaves the site from the price card.
+RIVAL = next(r for r in csv.DictReader((DATA.parent / "competitors.csv").open(encoding="utf-8")) if r["slug"] == "screaming-frog")
+
+
+def rival_line() -> str:
+    year = int(RIVAL["annual_low"])
+    return (f'<p class="hero-rival">Pay once, not every year. <a href="/vs/screaming-frog-alternative/">{RIVAL["name"]}</a> is ${year} a year: '
+            f'<strong>${year * 3} over three years</strong> <span>(read {_human_date(RIVAL["price_checked"])}).</span></p>')
+
+
 def hero_buy_line() -> str:
-    """Phones only: the way to buy and today's price in one line above the free check. The Buy card starts below the picture."""
-    return (f'<p class="hero-buy-line" data-kc-cta><a rel="nofollow" href="{checkout_url("home-phone-line")}" data-ev="Buy" '
-            f'data-ev-price="{PRICE_TODAY}" data-ev-button="home-phone-line">Buy Docket</a>, '
-            f'<span data-checkout-price="checkengine">{OFFER["text"]}</span></p>')
+    """Phones only: today's price, Buy, and the link to send to the computer, above the free check. The card with the rest
+    starts below the picture."""
+    return (f'<div class="hero-buy-line" data-kc-cta><p><strong data-checkout-price="checkengine">{OFFER["text"]}</strong></p>'
+            f'<div class="hero-buy-row"><a rel="nofollow" class="btn-line" href="{checkout_url("home-phone-line")}" data-ev="Buy" '
+            f'data-ev-price="{PRICE_TODAY}" data-ev-button="home-phone-line">Buy Docket</a>'
+            f'<a class="btn-line" href="/download/" data-ev="Send Mac Link" data-ev-button="phone-line" data-phone-send>'
+            f'Send myself the link</a></div></div>')
 
 
 def hero_card(src: str, *, try_app: str) -> str:
-    # Both filled: the free download is the first thing to press.
+    # Filled: the free download is the first thing to press. Buy beside it is outlined, so one button leads.
     downloads = download_buttons(try_app, src + "-win", size=" btn-lg").replace("btn-ghost btn-lg", "btn btn-lg")
     # data-kc-cta: the round chat button hides itself while it would cover this card or the picture above it.
     out = ['<div class="buy-block price-card" data-kc-cta>',
@@ -428,7 +445,7 @@ def hero_card(src: str, *, try_app: str) -> str:
         out.append(f'<p class="mac-alt hero-note">On a Mac? {installer_link(src + "-mac", "Get the app")}.</p>')
     # The heading above already says "Pay once", so the price row is the offer line alone.
     price = checkout_cta(src)
-    out += [price, buy_after(), PHONE_DOWNLOAD_BLOCK]
+    out += [price, buy_after(), rival_line(), PHONE_DOWNLOAD_BLOCK]
     pills = ['<span class="pill">Notarized by Apple</span>']
     if WINDOWS:
         pills.append(f'<span class="pill">Signed by {escape(WIN_PUBLISHER)}</span>')
@@ -522,7 +539,8 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
    top of a real result. The label above the headline and the two job links repeat what is there, so they wait for a
    wider screen. */
 @media(max-width:700px){{
-  .hero-main .eyebrow,.hero-main .hero-jobs{{display:none}}
+  .hero-main .eyebrow-more,.hero-main .hero-jobs{{display:none}}
+  .hero-main>.eyebrow{{order:0;align-self:flex-start;margin-bottom:.7rem;padding:.3rem .6rem}}
   .hero-main .hero-h1{{font-size:clamp(1.35rem,7vw,2.6rem);line-height:1.12;margin-bottom:.7rem}}
   .hero-main .hero-sub{{font-size:var(--t-md);line-height:1.45;margin-bottom:.35rem}}
   .hero-main .hero-get{{color:var(--text);margin-bottom:.8rem}}
@@ -532,8 +550,10 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   .hero-sec .hero-main{{display:contents}}
   .hero-main>*{{order:6}}
   .hero-main>.hero-h1{{order:1}}
-  .hero-main>.hero-buy-line{{display:block;order:1;margin:-.3rem 0 .35rem;font-size:min(var(--t-sm),3.5vw);line-height:1.4;color:var(--text)}}
-  .hero-buy-line a{{display:inline-block;padding:.7rem 0;margin:-.35rem 0;font-weight:700}}
+  .hero-main>.hero-buy-line{{display:block;order:1;margin:-.2rem 0 .7rem;color:var(--text)}}
+  .hero-buy-line p{{margin:0 0 .45rem;font-size:min(var(--t-md),4vw);line-height:1.4;min-height:1.4em}}
+  .hero-buy-row{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}}
+  .hero-buy-row a{{padding:.6rem .2rem;font-size:min(var(--t-md),3.75vw)}}
   .hero-main>#home-check-phone{{order:2;margin-bottom:.65rem}}
   /* The box and its button say what they do, so the label is kept for screen readers only. */
   #home-check-phone label{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
@@ -573,6 +593,13 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
 .hero-jobs a{{padding:.45rem .9rem}}
 .buy-after{{margin:.5rem 0 0;font-size:var(--t-base);color:var(--text-mid)}}
 .hero-buy-line{{display:none}}
+/* One filled button to a screen. The others keep the brand colour in their edge and words, so they still read as buttons. */
+.btn-line,.hero-sec .price-card .buy-btn,.home-check .btn-second{{background:var(--brand-soft);color:var(--brand-light);
+  border:1.5px solid var(--brand);box-shadow:none}}
+.btn-line{{display:block;min-height:44px;box-sizing:border-box;align-content:center;text-align:center;font-weight:600;border-radius:var(--radius-md);text-decoration:none}}
+.btn-line:hover,.hero-sec .price-card .buy-btn:hover,.home-check .btn-second:hover{{background:var(--brand);color:var(--on-accent);text-decoration:none}}
+.hero-rival{{margin:.55rem 0 .8rem;font-size:var(--t-base);color:var(--text-mid)}}
+.hero-rival strong{{color:var(--text)}}
 .next-step{{margin:1.2rem 0 0}}
 .next-step>a{{min-height:48px;max-width:100%;align-content:center;overflow-wrap:anywhere}}
 .hero-cta.next-step .buy-btn{{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}}
@@ -608,7 +635,7 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
 {HOME_CHECK_STYLE}
 <section class="hero-sec"><div class="wrap-wide hero-grid">
 <div class="hero-main">
-  <span class="eyebrow">SEO audit app for Mac and Windows: {N_CHECKS} checks, free to try, pay once</span>
+  <span class="eyebrow"><span>SEO audit app for Mac and Windows<span class="eyebrow-more">: {N_CHECKS} checks, free to try, pay once</span></span></span>
   <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
   {hero_buy_line()}
   {home_check("home-check-phone")}
@@ -620,16 +647,49 @@ html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{{color:var(--text);
   {hero_card("home-hero", try_app="home-try-free")}
 </div>
 <figure class="hero-free">
-  <picture data-kc-cta>
+  <div class="hero-shot"><picture data-kc-cta>
     <source media="(max-width:700px)" srcset="{SHOWN['phone']['file']}" width="{SHOWN['phone']['width']}" height="{SHOWN['phone']['height']}">
     <img src="{SHOWN['fix']['file']}" width="{SHOWN['fix']['width']}" height="{SHOWN['fix']['height']}"
        alt="Check Engine's free result for {SHOWN['target']}, scored {SHOWN['score']} out of 100: the most important of its {SHOWN['problems']} problems, “{SHOWN['shown']}”, with the fix written out."
        decoding="async" fetchpriority="high">
   </picture>
-  <figcaption>The free audit of our own company site, in the app. <strong>{SHOWN['score']}/100, {SHOWN['problems']} problems, every one named, the worst in full.</strong></figcaption>
-  {home_check("home-check")}
+  <video class="hero-run" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="{SHOWN['fix']['width']}" height="{SHOWN['fix']['height']}" hidden>
+    <source data-src="{SHOWN['clip']['webm']}" type="video/webm">
+    <source data-src="{SHOWN['clip']['mp4']}" type="video/mp4">
+  </video>
+  <button class="hero-pause" type="button" hidden>Pause</button></div>
+  <figcaption>The free audit of our own company site, in the app. <strong>{SHOWN['score']}/100, {SHOWN['problems']} problems, every one named, the worst in full.</strong><span class="hero-cut"> It took {SHOWN['clip']['seconds']} seconds, cut to {round(SHOWN['clip']['clip_seconds'])} here.</span></figcaption>
+  {home_check("home-check", second=True)}
 </figure>
 {HOME_CHECK_SCRIPT}
+<script>
+/* The first picture moves on a computer: the same free audit the still shows, on a loop. The still is what the page loads and
+   what a phone, a reader who asked for less motion, or a slow or data-saving connection keeps. The clip is asked for only
+   after the page has finished loading, and it is laid over the still at the same size, so nothing on the page moves. */
+window.addEventListener('load', function () {{
+  var v = document.querySelector('video.hero-run'), b = document.querySelector('.hero-pause'), cut = document.querySelector('.hero-cut');
+  var net = navigator.connection || {{}}, mm = window.matchMedia;
+  if (!v || !b || !mm || !mm('(min-width:701px)').matches || mm('(prefers-reduced-motion: reduce)').matches) return;
+  if (net.saveData || /2g|3g/.test(net.effectiveType || '')) return;
+  var stopped = false;
+  var play = function () {{ var p = v.play(); if (p && p.catch) p.catch(function () {{}}); }};
+  b.addEventListener('click', function () {{
+    stopped = !stopped;
+    b.textContent = stopped ? 'Play' : 'Pause';
+    if (stopped) v.pause(); else play();
+  }});
+  v.addEventListener('playing', function () {{ v.classList.add('on'); cut.classList.add('on'); b.hidden = false; }}, {{ once: true }});
+  setTimeout(function () {{
+    [].forEach.call(v.querySelectorAll('source[data-src]'), function (s) {{ s.setAttribute('src', s.getAttribute('data-src')); }});
+    v.hidden = false;
+    v.load();
+    play();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {{
+      if (!es[es.length - 1].isIntersecting) v.pause(); else if (!stopped) play();
+    }}).observe(v);
+  }}, 1200);
+}});
+</script>
 <div class="hero-notes">
   <div class="notes-words">
   {hero_facts()}

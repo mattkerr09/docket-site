@@ -1918,6 +1918,15 @@ body.landing article{padding:0}
 .hero-free{margin:0;align-self:start;grid-area:fig}
 .hero-free img{display:block;width:100%;height:auto;border:1px solid var(--border-strong);border-radius:var(--radius-md);
   box-shadow:var(--lift)}
+.hero-shot{position:relative}
+.hero-run{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:1px solid var(--border-strong);border-radius:var(--radius-md);opacity:0;transition:opacity .4s}
+.hero-run.on{opacity:1}
+.hero-run[hidden],.hero-pause[hidden]{display:none}
+/* The room for this sentence is kept, so the page does not move when the clip starts. */
+.hero-cut{visibility:hidden}
+.hero-cut.on{visibility:visible}
+.hero-pause{position:absolute;right:.7rem;bottom:.7rem;min-width:4.2rem;min-height:2.75rem;padding:.4rem .8rem;border:1px solid var(--border-strong);border-radius:999px;background:rgba(13,17,20,.88);color:var(--text);font-family:inherit;font-size:var(--t-sm);font-weight:600;line-height:1;cursor:pointer}
+.hero-pause:hover{border-color:var(--brand-light)}
 .hero-free figcaption{margin-top:.7rem;font-size:var(--t-sm);color:var(--text-dim);line-height:1.5}
 .hero-free figcaption strong{color:var(--text-mid);font-weight:600}
 @media(min-width:941px){
@@ -3225,7 +3234,7 @@ def offer_fragment(main: str) -> str:
         return match[0]
 
     main = re.sub(
-        r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<div class="checkout-cta"[^>]*>.*?</a></div>|<p class="hero-buy-line".*?</p>'
+        r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<div class="checkout-cta"[^>]*>.*?</a></div>|<div class="hero-buy-line".*?</div></div>'
         r'|<span data-(?:checkout-price|offer-copy)=[^>]+>.*?</span>'
         r'|(?P<link><a\b[^>]* href="/buy/\?src=[^>]+>(?:(?!</a>|<span class="offer-slot").)*)</a>'
         r'|<[^>]+>|(?P<copy>' + re.escape(PRICE_COMPACT) + r'\.?)', mark, main, flags=re.S)
