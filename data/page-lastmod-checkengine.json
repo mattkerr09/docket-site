@@ -945,9 +945,9 @@
   "hash": "5e85657b968d32bb"
  },
  "best/seo-audit-software-no-subscription/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-22",
-  "hash": "29c45ee2ccac1f9e"
+  "changed_in_build": true,
+  "date": "2026-12-24",
+  "hash": "6c7810007082c633"
  },
  "best/seo-crawler-for-windows/index.html": {
   "changed_in_build": false,
@@ -1070,7 +1070,7 @@
   "hash": "1a3696ca5f4fe2ab"
  },
  "checks/content-lang-mismatch/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "86651fa7e298a7bb"
  },
@@ -1515,7 +1515,7 @@
   "hash": "15e89be599b4692b"
  },
  "for/local-businesses/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "21eb2918cec462fb"
  },
@@ -1585,7 +1585,7 @@
   "hash": "74591a334238d0c0"
  },
  "how-to/fix-ai-crawler-access/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "e7176edbbc3beddd"
  },
@@ -1635,7 +1635,7 @@
   "hash": "1ff175649cad4fb3"
  },
  "how-to/fix-inconsistent-name-address-phone/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "7d5700dabbb59443"
  },
@@ -1685,7 +1685,7 @@
   "hash": "b4eef1152a553a46"
  },
  "how-to/fix-phone-links-that-will-not-dial/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "5d3cc8db2b7c63bb"
  },
@@ -1715,7 +1715,7 @@
   "hash": "49579e0b066283ed"
  },
  "how-to/fix-structured-data-that-does-not-match-the-page/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "8e938639789b8811"
  },
@@ -1730,7 +1730,7 @@
   "hash": "9f1cd3b276294ac2"
  },
  "how-to/fix-your-money-pages-first/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "d00201b7f9ccce21"
  },
@@ -1765,7 +1765,7 @@
   "hash": "63b729e06761b636"
  },
  "how-to/outrank-a-bigger-competitor/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "9e3d92a73e32e882"
  },
@@ -1825,7 +1825,7 @@
   "hash": "0f81dc4cdbe19959"
  },
  "how-to/traffic-drop-after-november-2026-core-update/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "707ae6aebbf345e5"
  },
@@ -1900,7 +1900,7 @@
   "hash": "be0a0184181196e3"
  },
  "learn/ai-search-visibility/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "e26c2eebcc0bd9c1"
  },
@@ -1945,7 +1945,7 @@
   "hash": "ae920d771cb5b368"
  },
  "learn/conversion-audit/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "dccc207ae827f8b7"
  },
@@ -1995,7 +1995,7 @@
   "hash": "081cfd5a3f825fc1"
  },
  "learn/index-coverage/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "aa294033bb150e11"
  },
@@ -2005,7 +2005,7 @@
   "hash": "9f0f61f1bdde50fa"
  },
  "learn/internal-link-equity/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "0f353812902879e3"
  },
@@ -2050,7 +2050,7 @@
   "hash": "26aaa023c1c48dd4"
  },
  "learn/seo-audit/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "1d3b1b467236e80c"
  },
@@ -2085,7 +2085,7 @@
   "hash": "8e7ec8e10f5182f4"
  },
  "learn/what-is-a-sitemap/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "cc46ebb592864b12"
  },
@@ -2115,7 +2115,7 @@
   "hash": "118d3c6ef49ac0c9"
  },
  "learn/what-is-llms-txt/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "5cbda340bab1da85"
  },
@@ -2265,7 +2265,7 @@
   "hash": "f36b0054f0ae0416"
  },
  "vs/google-search-console/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-24",
   "hash": "3b92069457638805"
  },
