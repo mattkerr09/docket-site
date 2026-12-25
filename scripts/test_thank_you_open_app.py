@@ -12,18 +12,19 @@ KEY = "A1B2C3D4-E5F6-7788-99AA-BBCCDDEEFF00"  # made up
 LAPTOP = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"
 DOM = """
 const [ret, agent, script] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-const nodes = {}, clicks = {};
+const nodes = {}, clicks = {}, h1 = {textContent: ''};
 for (const id of ['ty-key', 'ty-key-wrap', 'ty-key-head', 'ty-open', 'ty-open-wrap', 'ty-pro', 'ty-lede', 'ty-activate'])
   nodes[id] = {hidden: id.endsWith('-wrap'), textContent: '', addEventListener: (type, run) => { clicks[id] = run; }};
 const store = {getItem: () => null, setItem: () => {}, removeItem: () => {}};
 const window = {__dkReturn: ret, location: {href: 'start'}};
-const document = {getElementById: id => nodes[id] || null, querySelector: () => null, querySelectorAll: () => [],
+const document = {getElementById: id => nodes[id] || null, querySelector: q => q === 'h1' ? h1 : null, querySelectorAll: () => [],
   createElement: () => ({}), head: {appendChild: () => {}}, addEventListener: () => {}};
 new Function('window', 'document', 'navigator', 'sessionStorage', 'localStorage', 'location', 'fetch', script)(
   window, document, {userAgent: agent}, store, store, window.location, () => new Promise(() => {}));
 const before = window.location.href;
 if (clicks['ty-open']) clicks['ty-open']();
-console.log(JSON.stringify({shown: !nodes['ty-open-wrap'].hidden, before, after: window.location.href, key: nodes['ty-key'].textContent}));
+console.log(JSON.stringify({shown: !nodes['ty-open-wrap'].hidden, before, after: window.location.href, key: nodes['ty-key'].textContent,
+  h1: h1.textContent, lede: nodes['ty-lede'].textContent, buy: !nodes['ty-pro'].hidden}));
 """
 
 
@@ -40,7 +41,16 @@ def main():
         return json.loads(out.stdout)
 
     paid = {"status": "succeeded", "license_key": KEY}
-    assert visit(paid) == {"shown": True, "before": "start", "after": f"checkengine://activate?key={KEY}", "key": KEY}
+    got = visit(paid)
+    assert {k: got[k] for k in ("shown", "before", "after", "key", "buy")} == {
+        "shown": True, "before": "start", "after": f"checkengine://activate?key={KEY}", "key": KEY, "buy": False}
+    for status in ("processing", "requires_merchant_action", "requires_capture", "partially_captured", "a_new_word"):
+        got = visit({"status": status})
+        assert not got["buy"] and "being processed" in got["h1"] and "pay again" in got["lede"], (status, got)
+    for status in ("failed", "cancelled", "requires_customer_action", "requires_payment_method"):
+        got = visit({"status": status})
+        assert got["buy"] and "did not go through" in got["h1"], (status, got)
+    assert visit({})["buy"] and not visit({})["h1"]
     for ret, agent in ((paid, "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)"),
                        ({"status": "failed", "license_key": KEY}, LAPTOP), ({"status": "succeeded"}, LAPTOP),
                        ({**paid, "license_key": KEY + "&go=1"}, LAPTOP), ({**paid, "license_key": "<b>x</b>"}, LAPTOP),

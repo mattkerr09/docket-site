@@ -1462,8 +1462,18 @@ _THANK_YOU_JS = """
   var pid = q.get('payment_id');
   var $ = function (id) { return document.getElementById(id); };
 
+  var h1 = document.querySelector('h1');
+  // Neither paid nor refused, such as a bank payment that takes a while. "Did not go through" with a Buy button under it
+  // would have somebody pay twice.
+  if (status && !/^(succeeded|failed|cancelled|requires_(customer_action|payment_method|confirmation))$/.test(status)) {
+    if (h1) h1.textContent = 'Your payment is being processed';
+    if ($('ty-lede')) $('ty-lede').textContent =
+      'Please don\u2019t pay again. Your license key comes by email as soon as it is done. Email __SUPPORT__ for help.';
+    if ($('ty-pro')) $('ty-pro').hidden = true;
+    return;
+  }
+
   if (status && status !== 'succeeded') {
-    var h1 = document.querySelector('h1');
     if (h1) h1.textContent = 'That payment did not go through';
     if ($('ty-lede')) $('ty-lede').textContent =
       'You can try Buy Pro below, or email __SUPPORT__ for help.';

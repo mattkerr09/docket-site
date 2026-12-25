@@ -334,6 +334,20 @@ echo "==> media-box gate"
 echo "==> no-internal-names gate"
 "$PY" scripts/verify_no_internal_names.py || exit 1
 
+echo "==> vendor-match gate"
+# The site takes the money and the app validates the key. If those name
+# different vendors, a customer pays and the app refuses what they were sent.
+# Every other money gate stays green through that: the checkout gate checks the
+# price, the download gate checks reachability, and neither knows which vendor
+# the binary behind the link will accept a key from.
+if ! python3 scripts/verify_vendor_match.py; then
+  echo "FAIL  vendor mismatch between the site and the build being shipped"
+  exit 1
+fi
+
+# Asked again: a hold placed while this deploy was building must not be published over.
+docket_brake_guard || exit 1
+
 echo "==> push main"
 git push -q origin main
 
@@ -351,6 +365,7 @@ PAGES="$(git commit-tree "HEAD:site" ${PUBLISHED:+-p "$PUBLISHED"} -m "${1:-site
 [ -n "$PAGES" ] || { echo "FAIL  could not make the commit to publish" >&2; exit 1; }
 git branch gh-pages-tmp "$PAGES"
 "$PY" scripts/stage_updates_mirror.py --publish gh-pages-tmp
+docket_brake_guard || exit 1
 git push -qf origin gh-pages-tmp:gh-pages
 git branch -D gh-pages-tmp >/dev/null
 
@@ -409,17 +424,6 @@ echo "==> hub-link nofollow gate"
 # They carry rel="nofollow" (render.py adds it); this refuses a page that slipped by.
 if ! python3 scripts/verify_hub_nofollow.py --self-test; then
   echo "FAIL  a built page links the hub's /buy or /dl without rel=nofollow"
-  exit 1
-fi
-
-echo "==> vendor-match gate"
-# The site takes the money and the app validates the key. If those name
-# different vendors, a customer pays and the app refuses what they were sent.
-# Every other money gate stays green through that: the checkout gate checks the
-# price, the download gate checks reachability, and neither knows which vendor
-# the binary behind the link will accept a key from.
-if ! python3 scripts/verify_vendor_match.py; then
-  echo "FAIL  vendor mismatch between the site and the build being shipped"
   exit 1
 fi
 
