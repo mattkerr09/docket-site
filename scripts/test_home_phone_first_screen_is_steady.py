@@ -54,7 +54,7 @@ const [first, second] = api.SALES;
 const offer = api.offer(first.starts, 'checkengine');
 // The discount applies to each of the three lines.
 const holidayCart = '50% off, only $48.50 until December 24';
-const januaryCart = '33% off, only $64.99 until January 31';
+const januaryCart = 'only $64.99 until January 31. Then $69';
 const standardCart = 'for $69 once';
 const hub = 'https://kerr-affiliate-hub.kerrco.workers.dev';
 const routes = { '/': 'home-hero', '/pricing/': 'pricing-page', '/download/': 'download-steps' };

@@ -55,7 +55,7 @@ def new_tab_presses(page, boundary):
     for kind, modifier in (("auxclick", None), ("click", "ctrlKey"), ("click", "metaKey")):
         # Observe delivery and prevent actual tab creation.
         # Include modified activations with no click count.
-        result = buy.evaluate("""(link, [kind, modifier, boundary]) => {
+        result = buy.evaluate("""async (link, [kind, modifier, boundary]) => {
           const options = {bubbles:true, cancelable:true, button:modifier ? 0 : 1};
           if (modifier) options[modifier] = true;
           let delivered = 0;
@@ -72,7 +72,9 @@ def new_tab_presses(page, boundary):
           press();
           Date.now = () => boundary;
           if (modifier) window.refreshCheckout();
-          const changed = [activate(), delivered, price()];
+          const pressed = activate();
+          await new Promise(done => setTimeout(done, 0));   // the words follow the press
+          const changed = [pressed, delivered, price()];
           document.removeEventListener(kind, intercept, true);
           return [cancelled, changed];
         }""", [kind, modifier, boundary])

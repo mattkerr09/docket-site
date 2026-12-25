@@ -59,17 +59,17 @@ def test_offer_calendar():
     assert start == last + second
     assert after == datetime(2027, 2, 1, 5, tzinfo=timezone.utc)
     assert (holiday["code"], holiday["endsShort"]) == ("HOLIDAY", "December 24")
-    assert (january["code"], january["endsShort"]) == ("NEWYEAR", "January 31")
+    assert (january["code"], january["endsShort"]) == ("NEWYEAR27", "January 31")
     labels = {sale["code"]: row for sale, row in zip(render.OFFER["sales"], render.OFFER["variants"][1:])}
     # Check the two sister prices independently of the renderer, including
     # the next whole hour, the old Pacific cutoff and a date months later.
     december_prices = ("50% off, only $9.50", "50% off, only $19.50")
-    january_prices = ("33% off, only $12.73", "33% off, only $26.13")
+    january_prices = ("27% off, only $13.87", "27% off, only $28.47")
     # The sale rules require the percentage on all sale lines.
     checkout = {
         "HOLIDAY": ("50% off, only $19.50 until December 24", 1950, "2026-12-24", "50% off, only $48.50 until December 24"),
         None: ("$39 once.", 3900, None, "for $69 once"),
-        "NEWYEAR": ("33% off, only $26.13 until January 31", 2613, "2027-01-31", "33% off, only $64.99 until January 31"),
+        "NEWYEAR27": ("27% off, only $28.47 until January 31", 2847, "2027-01-31", "only $64.99 until January 31. Then $69"),
     }
     cases = (
         (first - second, None, LIST_PRICES),

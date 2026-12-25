@@ -15,8 +15,11 @@ function formatOffer(row) {
   }
   var labels = {
     checkengine: label(row.cents), crisp: label(row.crisp), outlier: label(row.outlier),
-    bundle: sale && row.total < row.standard ? label(row.total)
-                                             : "for " + whole(row.standard) + " once"
+    // Where the bundle keeps its own code, its line is a price without a percentage.
+    bundle: sale && row.total < row.standard
+      ? (row.bundleBp === sale.bp ? label(row.total)
+                                  : "only " + money(row.total) + " until " + sale.endsShort + ". Then " + whole(row.standard))
+      : "for " + whole(row.standard) + " once"
   };
   return {
     sale: sale, then: row.then || "", labels: labels, bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
@@ -160,7 +163,7 @@ function mountCheckoutOffers(win, offers) {
   win.refreshCheckout = tick;
   tick();
 }
-mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"then":"","cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"then":"Then $26.13.","cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR","bp":3300,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"then":"Then $39.","cents":2613,"crisp":1273,"outlier":2613,"valid":"2027-01-31"}].map(formatOffer));
+mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp":0,"then":"","cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"bundleBp":5000,"then":"Then $28.47.","cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR27","bp":2700,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"bundleBp":3300,"then":"Then $39.","cents":2847,"crisp":1387,"outlier":2847,"valid":"2027-01-31"}].map(formatOffer));
 })();
 // Install before deferred scripts, including analytics and checkout decoration.
 // A Buy press is never stopped. Checkout charges the current price, so the
@@ -236,7 +239,9 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"then":""
   function activate(event) {
     if (buy(event.target)) {
       var refresh = window.refreshCheckout || window.checkoutClock;
-      if (refresh) { refresh(); }
+      // After every click handler has run: the link must say the sale the visitor saw,
+      // not the one this refresh writes a moment later.
+      if (refresh) { setTimeout(refresh, 0); }
       return;
     }
     var link = download(event.target);
@@ -282,7 +287,7 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"then":""
     { name: "Holiday sale", code: "HOLIDAY", bp: 5000,
       starts: Date.UTC(2026, 11, 6, 8, 16, 44), ends: Date.UTC(2026, 11, 25, 4, 59, 59),
       endsText: "December 24 at midnight Eastern", endsShort: "December 24" },
-    { name: "New Year sale", code: "NEWYEAR", bp: 3300,
+    { name: "New Year sale", code: "NEWYEAR27", bp: 2700,
       starts: Date.UTC(2026, 11, 25, 5, 0, 0), ends: Date.UTC(2027, 1, 1, 4, 59, 59),
       endsText: "January 31 at midnight Eastern", endsShort: "January 31" }
   ];

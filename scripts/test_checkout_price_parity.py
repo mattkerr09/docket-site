@@ -55,7 +55,7 @@ class CheckoutPriceParity(unittest.TestCase):
         standard, holiday, january = snapshot()["variants"]
         self.assertEqual(standard["bundle"], "for $69 once")
         self.assertEqual(holiday["bundle"], "50% off, only $48.50 until December 24")
-        self.assertEqual(january["bundle"], "33% off, only $64.99 until January 31")
+        self.assertEqual(january["bundle"], "only $64.99 until January 31. Then $69")
 
     def test_version(self):
         stamp = hashlib.sha256((SITE / "checkout-offers.js").read_bytes()).hexdigest()[:16]
@@ -74,7 +74,7 @@ class CheckoutPriceParity(unittest.TestCase):
         raw = (SITE / "buy/index.html").read_text()
         for tag in ('id="buy-go"', '<noscript><p>JavaScript is off.'):
             link = raw.split(tag, 1)[1].split("</a>", 1)[0]
-            self.assertIn(snapshot()["text"].rstrip("."), link)
+            self.assertNotIn("$", link)   # apps and pages say different sale prices
             self.assertIn("Continue to checkout", link)
 
 

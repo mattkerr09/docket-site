@@ -55,7 +55,7 @@ OWNER_LINE = ("Already own one of our apps? 25% off your second: its thank-you p
               "During a sale you pay whichever price is lower.")
 LLMS_DISCOUNT = re.compile(
     r"^(Holiday sale: )50% off (?=Check Engine SEO with code HOLIDAY at checkout\b)"
-    r"|^(New Year sale: )33% off (?=Check Engine SEO with code NEWYEAR at checkout\b)", re.M)
+    r"|^(New Year sale: )27% off (?=Check Engine SEO with code NEWYEAR27 at checkout\b)", re.M)
 
 
 def without_llms_discounts(text: str) -> str:
@@ -156,8 +156,8 @@ class SitewideCopyTests(unittest.TestCase):
             self.assertIsNone(sale_comparison(line, "control.txt"))
 
     def test_llms_discount_exception_requires_the_right_code_on_the_same_line(self):
-        for lead, percentage, code, wrong_code in (("Holiday", "50%", "HOLIDAY", "NEWYEAR"),
-                                                  ("New Year", "33%", "NEWYEAR", "HOLIDAY")):
+        for lead, percentage, code, wrong_code in (("Holiday", "50%", "HOLIDAY", "NEWYEAR27"),
+                                                  ("New Year", "27%", "NEWYEAR27", "HOLIDAY")):
             line = f"{lead} sale: {percentage} off Check Engine SEO with code {code} at checkout"
             with self.subTest(line=line):
                 self.assertIsNone(sale_comparison(line, "llms.txt"))
