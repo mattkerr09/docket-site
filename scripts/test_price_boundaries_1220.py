@@ -52,7 +52,7 @@ with patch('datetime.datetime', Clock):
     runpy.run_path('scripts/build.py', run_name='__main__')
 """
 STAMP = re.compile(rb'(<meta name="build-id" content=")([a-f0-9]{12})(">)')
-STALE = re.compile(r'\b(?:50|33)% off|\$\d+(?:\.\d+)? (?:once|until)\b|\b(?:HOLIDAY|NEWYEAR)\b')
+STALE = re.compile(r'\b(?:50|33|27)% off|\$\d+(?:\.\d+)? (?:once|until)\b|\b(?:HOLIDAY|NEWYEAR(?:27)?)\b')
 
 
 def git(*args):
@@ -70,12 +70,12 @@ def oracle():
     assert subtotal == book.prices["bundle"] and book.bundle_code
     fixed = subtotal - book.bundle_code.cents_off
     codes = [c for c in book.discounts if set(APPS).intersection(c.products)]
-    calendar = {"HOLIDAY": (5000, EDGES[0]), "NEWYEAR": (3300, EDGES[2])}
+    calendar = {"HOLIDAY": (5000, EDGES[0]), "NEWYEAR27": (2700, EDGES[2])}
     for name, (bp, end) in calendar.items():
         code, = [c for c in codes if c.code == name]
         assert code.bp == bp and set(APPS).issubset(code.products)
         assert code.ends_at == end
-        if name == "NEWYEAR":
+        if name == "NEWYEAR27":
             assert code.starts_at == EDGES[1]
 
     def amounts(code):
@@ -97,7 +97,7 @@ def oracle():
             assert amounts(ending[0]) != amounts(code)
             assert code is None
         name = code.code if code else None
-        assert name == ("HOLIDAY" if at < EDGES[0] else "NEWYEAR" if EDGES[1] <= at < EDGES[2] else None)
+        assert name == ("HOLIDAY" if at < EDGES[0] else "NEWYEAR27" if EDGES[1] <= at < EDGES[2] else None)
         shown = (snapshot(at)["sale"] or {}).get("code")
         lines = amounts(code)
         labels = {}

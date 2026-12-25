@@ -26,7 +26,7 @@ class UpdateNotesSaleLine(unittest.TestCase):
     def test_the_line_is_the_one_on_every_page(self):
         old = "**Check Engine is only $19.50 until December 24, paid once.** [Buy Check Engine](https://example.com)\n\n"
         for before in ("", old, f"**{LINE}.** [Buy Check Engine](https://example.com)\n\n"):
-            said = self.notes("Check Engine SEO 1.3.175\n\n" + before + FREE, {"sale": True, "text": LINE + "."})
+            said = self.notes("Check Engine SEO 1.3.175\n\n" + before + FREE, {"sale": {"code": "HOLIDAY"}, "text": LINE + "."})
             self.assertTrue(said.startswith(f"Check Engine SEO 1.3.175\n\n**{LINE}.** [Buy Check Engine]("), said)
             self.assertEqual(said.count("$19.50"), 1)
             self.assertTrue(said.endswith(FREE))

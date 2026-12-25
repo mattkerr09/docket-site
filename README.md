@@ -14,7 +14,7 @@ free limit), each once, carrying no site address or audit result, and they can b
 switched off: see the
 [privacy page](https://checkengineseo.com/legal/privacy/).
 
-**Price: 50% off, only $19.50 until December 24, then 33% off, only $26.13 until January 31.** One payment.
+**Price: 50% off, only $19.50 until December 24, then 27% off, only $28.47 until January 31.** One payment.
 
 - **Website:** [checkengineseo.com](https://checkengineseo.com/?utm_source=github)
 - **Download, price and system requirements:**

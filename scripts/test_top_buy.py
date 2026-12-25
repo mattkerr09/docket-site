@@ -25,7 +25,7 @@ const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 (async () => {
   const browser = await webkit.launch(), bad = [];
   for (const [day, price] of [['2026-12-23T12:00:00Z', '50% off, only $19.50 until December 24'],
-                              ['2026-12-26T12:00:00Z', '33% off, only $26.13 until January 31'], ['2027-02-02T12:00:00Z', '$39']]) {
+                              ['2026-12-26T12:00:00Z', '27% off, only $28.47 until January 31'], ['2027-02-02T12:00:00Z', '$39']]) {
     const context = await browser.newContext({...devices['iPhone 13'], viewport: {width: 390, height: 664}, serviceWorkers: 'block'});
     const page = await context.newPage();
     await page.clock.setFixedTime(new Date(day));

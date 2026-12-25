@@ -251,6 +251,9 @@ class BuyLinks(unittest.TestCase):
             ({"search": "?src=<>"}, {"src": "site-buy"}),
             ({"search": "?src=a&ct=xyz"}, {"src": "a", "ct": "xyz"}),
             ({"search": "?src=a&ct="}, {"src": "a", "ct": ""}),
+            ({"search": "?src=pricing-page&ct=1&sb=27"}, {"src": "pricing-page", "ct": "1", "sb": "27"}),
+            ({"search": "?src=a&sb=50"}, {"src": "a"}),
+            ({"search": "?src=app-menu"}, {"src": "app-menu"}),
             ({"search": "?" + urlencode({"ct": "A + B & #?"})}, {"src": "site-buy", "ct": "A + B & #?"}),
             ({"affiliate": json.dumps(live)}, {"src": "site-buy", "metadata_ref": "amy", "metadata_campaign": "q4"}),
             ({"affiliate": json.dumps({**live, "exp": 1000})}, {"src": "site-buy"}),
@@ -317,13 +320,18 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const script = fs.readFileSync(0, 'utf8');
 const href = '/buy/?src=home-hero';
+const words = {new: '27% off, only $28.47 until January 31', old: '33% off, only $26.13 until January 31', now: '50% off, only $19.50 until December 24'};
+const price = (text, shown = 1) => ({textContent: text, getClientRects: () => ({length: shown})});
+// Only a page that shows 27% everywhere a person can see says so. Anything else gets the lower price.
+const pages = [[[], ''], [[price(words.now)], ''], [[price(words.old)], ''], [[price(words.new)], '&sb=27'], [[price(words.new + '.'), price(words.old, 0)], '&sb=27'],
+  [[price(words.new), price(words.old)], ''], [[price(words.new, 0)], '']];
 const cases = [
   ['', null, ''],
   ['?ct=A%20%2B%26', null, ''],
   ['?ct=xyz&ref=chatgpt.com', 'blocked', '&metadata_landing_source=chatgpt'],
   ['?utm_source=unknown', 'claude-directory', '&metadata_landing_source=claude-directory'],
 ];
-for (const [search, stored, suffix] of cases) {
+for (const [prices, sale] of pages) for (const [search, stored, suffix] of cases) {
   let press;
   const link = {href, closest: () => link,
     get search() {return new URL(this.href, 'https://example.org').search;},
@@ -335,6 +343,7 @@ for (const [search, stored, suffix] of cases) {
       return key === 'dk_ls' ? stored : null;
     }},
     document: {addEventListener(type, fn) {assert.equal(type, "click"); press = fn;}, querySelectorAll(selector) {
+      if (selector.startsWith('[data-checkout-price')) return prices;
       assert.equal(selector, 'a[href^="/buy/?src="]');
       return [link];
     }}
@@ -343,9 +352,9 @@ for (const [search, stored, suffix] of cases) {
   press({target: link, isTrusted: false});
   assert.equal(link.href, href + suffix);
   press({target: link, isTrusted: true});
-  assert.equal(link.href, href + suffix + '&ct=1');
+  assert.equal(link.href, href + suffix + '&ct=1' + sale);
   press({target: link, isTrusted: true});
-  assert.equal(link.href, href + suffix + '&ct=1');
+  assert.equal(link.href, href + suffix + '&ct=1' + sale);
 }
 """], input=script[1], text=True, check=True, timeout=15)
 

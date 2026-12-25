@@ -58,7 +58,7 @@ def main():
         assert f'<link rel="canonical" href="{BASE}{route}">' in raw, route
         assert urls.count(BASE + route) == 1, route
         assert SALE_BAR_TAG in raw.partition('</head>')[0], route
-        assert not re.search(r'HOLIDAY|NEWYEAR|\d+% off', copy.replace(PRICE_COMPACT, '')), route
+        assert not re.search(r'HOLIDAY|NEWYEAR(?:27)?|\d+% off', copy.replace(PRICE_COMPACT, '')), route
         check_buy(links, source)
         assert sum(link['href'].startswith('/buy/?') for link in links) == 1, route
         downloads = set()

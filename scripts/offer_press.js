@@ -72,7 +72,9 @@
   function activate(event) {
     if (buy(event.target)) {
       var refresh = window.refreshCheckout || window.checkoutClock;
-      if (refresh) { refresh(); }
+      // After every click handler has run: the link must say the sale the visitor saw,
+      // not the one this refresh writes a moment later.
+      if (refresh) { setTimeout(refresh, 0); }
       return;
     }
     var link = download(event.target);

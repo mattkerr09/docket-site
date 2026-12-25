@@ -2915,6 +2915,11 @@ BUY_ATTRIBUTION_JS = f"""<script id="buy-attribution">
 (function () {{
   var query = new URLSearchParams(location.search);
   var params = new URLSearchParams();
+  function shows27() {{
+    var prices = document.querySelectorAll('[data-checkout-price="checkengine"], [data-offer-copy]');
+    var seen = Array.prototype.filter.call(prices, function (el) {{ return el.getClientRects().length; }});
+    return seen.length > 0 && seen.every(function (el) {{ return el.textContent.trim().indexOf('27%') === 0; }});
+  }}
   // An entry marker describes the previous hop. Confirm only this press.
   document.addEventListener('click', function (event) {{
     if (!event.isTrusted || event.defaultPrevented) return;
@@ -2922,6 +2927,8 @@ BUY_ATTRIBUTION_JS = f"""<script id="buy-attribution">
     if (!link) return;
     var press = new URLSearchParams(link.search);
     press.set('ct', '1');
+    // Say which sale this page shows, so checkout never charges more than the page did. No word means the lower price.
+    if (shows27()) press.set('sb', '27'); else press.delete('sb');
     link.setAttribute('href', '/buy/?' + press.toString() + (link.hash || ''));
   }}, true);
   var sources = /{LANDING_SOURCE_PATTERN}/;

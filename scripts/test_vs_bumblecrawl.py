@@ -42,7 +42,7 @@ def main():
     money = r"\$\s?\d+(?:[,.]\d+)*"
     assert own_copy.count(PRICE_COMPACT) == 2, own_copy.count(PRICE_COMPACT)
     assert set(re.findall(money, own_copy)) == {*re.findall(money, PRICE_COMPACT), "$99", "$199"}
-    assert not re.search(r"HOLIDAY|NEWYEAR|\d+%|\bwas \$|[\u2013\u2014!]", own_copy.replace(PRICE_COMPACT, ""))
+    assert not re.search(r"HOLIDAY|NEWYEAR(?:27)?|\d+%|\bwas \$|[\u2013\u2014!]", own_copy.replace(PRICE_COMPACT, ""))
 
     table = re.search(r'<table class="cmp">(.*?)</table>', article, re.S)[1]
     rows = {}

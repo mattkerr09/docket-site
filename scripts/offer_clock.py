@@ -23,10 +23,12 @@ const standard = subtotal - bundle.allthree_off_cents;
 if (standard !== Math.round(bundle.standard_price * 100)) throw Error("ALLTHREE total mismatch");
 function amounts(sale) {
   const discounted = price => api.priceWith(Math.round(price * 100), sale ? sale.bp : 0);
-  const total = bundle.apps.reduce((sum, app) => sum + discounted(prices[app]), 0);
+  // The bundle's checkout keeps the 33% New Year code, so its line gives the price and no percentage.
+  const bundleBp = sale ? (sale.code === "NEWYEAR27" ? 3300 : sale.bp) : 0;
+  const total = bundle.apps.reduce((sum, app) => sum + api.priceWith(Math.round(prices[app] * 100), bundleBp), 0);
   return {
-    sale, standard, total,
-    // The price that follows this sale, in the shared kit's words: "Then $26.13."
+    sale, standard, total, bundleBp,
+    // The price that follows this sale, in the shared kit's words: "Then $28.47."
     then: sale ? api.after(sale.starts, "checkengine") : "",
     cents: discounted(prices["Docket SEO"]), crisp: discounted(prices.Crisp), outlier: discounted(prices.Outlier),
     valid: sale && new Date(sale.ends).toLocaleDateString("sv-SE", {timeZone: "America/New_York"})

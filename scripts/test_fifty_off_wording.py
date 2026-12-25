@@ -13,7 +13,7 @@ from verify_structured_data_matches_page import visible
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 OLD_WORDING = re.compile(
-    r"\bonce\s+with\s+code\b|\$\s*\d[\d,]*(?:\.\d+)?\s+with\s+(?:code\s+)?(?:HOLIDAY|NEWYEAR)\b"
+    r"\bonce\s+with\s+code\b|\$\s*\d[\d,]*(?:\.\d+)?\s+with\s+(?:code\s+)?(?:HOLIDAY|NEWYEAR(?:27)?)\b"
     r"|[\"'](?:[^\"'\r\n]*: )?\$[\"']\s*\+[^;\n]*\+\s*[\"']\s*with\s+code\b",
     re.I,
 )
@@ -43,7 +43,7 @@ class FiftyOffWordingTests(unittest.TestCase):
                         self.assertIsNone(match, match[0] if match else "")
 
     def test_old_wording_controls(self):
-        for old in ("$19.50 with code HOLIDAY", "$26.13 with code NEWYEAR", "once with code",
+        for old in ("$19.50 with code HOLIDAY", "$28.47 with code NEWYEAR27", "once with code",
                     "sale.name + ': $' + (total / 100).toFixed(2) + ' with code '"):
             self.assertRegex(old, OLD_WORDING)
         self.assertRegex(visible("<p><strong>$19.50</strong> with code <b>HOLIDAY</b></p>"), OLD_WORDING)

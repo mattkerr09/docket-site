@@ -98,7 +98,7 @@ def without_dated_line(raw, expected):
 
 
 def self_test(expected):
-    for clock, words in (("2026-12-23T22:00:00", "Then $26.13."), ("2026-12-25T04:59:58", "Then $26.13."),
+    for clock, words in (("2026-12-23T22:00:00", "Then $28.47."), ("2026-12-25T04:59:58", "Then $28.47."),
                          ("2026-12-25T05:00:00", "Then $39."), ("2027-02-01T04:59:58", "Then $39."),
                          ("2027-02-01T05:00:00", "")):
         assert snapshot(datetime.fromisoformat(clock + "+00:00"))["then"] == words, clock

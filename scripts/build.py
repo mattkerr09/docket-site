@@ -1558,11 +1558,11 @@ def buy_redirect() -> Path:
     so a release never has to change when the checkout does. The site's Buy
     links use this same address. It is noindexed and outside the sitemap.
     """
-    from render import OFFER
+    # No price here: people arrive from pages that say one price and installed apps that say another.
     body = f"""
 <p class="lede" id="buy-lede">Opening secure checkout. If it does not open, use the link below.</p>
-<p><a id="buy-go" href="{BUY_ENDPOINT}?src=site-buy">Continue to checkout: {OFFER["text"].rstrip(".")}</a></p>
-<noscript><p>JavaScript is off. <a href="{BUY_ENDPOINT}?src=site-buy">Continue to checkout: {OFFER["text"].rstrip(".")}</a></p></noscript>
+<p><a id="buy-go" href="{BUY_ENDPOINT}?src=site-buy">Continue to checkout</a></p>
+<noscript><p>JavaScript is off. <a href="{BUY_ENDPOINT}?src=site-buy">Continue to checkout</a></p></noscript>
 <script id="buy-forward">
 (function () {{
   var query = new URLSearchParams(location.search);
@@ -1571,6 +1571,8 @@ def buy_redirect() -> Path:
   params.set('src', src || 'site-buy');
   var ct = query.get('ct');
   if (ct !== null) params.set('ct', ct);
+  // The sale the page showed when Buy was pressed. Without it checkout gives the lower price of the apps and older pages.
+  if (query.get('sb') === '27') params.set('sb', '27');
   try {{
     var affiliate = JSON.parse(localStorage.getItem('kc_aff'));
     if (affiliate && affiliate.exp > Date.now() && affiliate.v &&
@@ -2311,6 +2313,10 @@ def main() -> int:
 
 
 
+#: The update notes keep the New Year line that the installed apps show, not the site's 27%. Their Buy link gets that price.
+UPDATE_NOTES_SALE = {"NEWYEAR27": "33% off, only $26.13 until January 31"}
+
+
 def sale_line_in_update_notes(path: Path = SITE / "updater.json") -> None:
     """The sale, first thing under the title of the update notes while it runs, and gone once it ends. The version, the
     signatures and the links are left exactly as the release wrote them."""
@@ -2321,7 +2327,8 @@ def sale_line_in_update_notes(path: Path = SITE / "updater.json") -> None:
     title, _, rest = data["notes"].partition("\n\n")
     rest = re.sub(r"^\*\*(?:Check Engine is (?:only )?\$|\d+% off, )[^\n]*\n\n", "", rest)
     if OFFER["sale"]:
-        rest = (f"**{OFFER['text'].rstrip('.')}.** "
+        line = UPDATE_NOTES_SALE.get(OFFER["sale"]["code"], OFFER["text"].rstrip("."))
+        rest = (f"**{line}.** "
                 f"[Buy Check Engine](https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=release-notes)\n\n{rest}")
     data["notes"] = f"{title}\n\n{rest}"
     new = json.dumps(data, indent=2, ensure_ascii=raw.isascii()) + ("\n" if raw.endswith("\n") else "")

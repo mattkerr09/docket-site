@@ -73,6 +73,34 @@ def one_press(browser, origin, size, path, ends, blocked, hash_=""):
     ctx.close()
 
 
+def sale_word(browser, origin, loaded, pressed, path, expected):
+    """The press says sb=27 only when the words on the page at that moment are the 27% ones. Everyone else pays the lower price."""
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce", service_workers="block")
+    ctx.set_default_timeout(8000)
+    ctx.add_init_script(f"Date.now = () => location.pathname === '/buy/' ? {pressed} : {loaded}")
+    opened = []
+
+    def serve(route):
+        url = route.request.url
+        if url.startswith(HUB):
+            opened.append(url)
+            return route.fulfill(status=200, content_type="text/html", body="<title>checkout</title>")
+        return route.continue_() if url.startswith(origin + "/") else route.abort()
+
+    ctx.route("**/*", serve)
+    page = ctx.new_page()
+    page.goto(origin + path, wait_until="commit" if path.startswith("/buy/") else "load")
+    if not path.startswith("/buy/"):
+        price = '[data-checkout-price="checkengine"]'
+        assert page.locator(price).first.text_content() == snapshot(instant(loaded))["text"]
+        # The computer slept: the clock moved on, the words on the page did not, and Buy is pressed at once.
+        page.evaluate("ms => Date.now = () => ms", pressed)
+        page.locator(BUY).first.click()
+    page.wait_for_url(HUB + "*")
+    assert parse_qs(urlsplit(opened[0]).query).get("sb") == expected, (path, opened)
+    ctx.close()
+
+
 def main():
     served_files_have_no_step()
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=str(SITE)))
@@ -83,6 +111,14 @@ def main():
         with playwright() as pw:
             browser = launch(pw)
             try:
+                holiday, january = snapshot()["sales"]
+                hour = 3600000
+                for path in START:
+                    sale_word(browser, origin, january["starts"], january["starts"] + hour, path, ["27"])
+                    sale_word(browser, origin, holiday["ends"] - hour, january["starts"] + hour, path, None)
+                    sale_word(browser, origin, january["ends"] - hour, january["ends"] + hour, path, ["27"])
+                sale_word(browser, origin, january["starts"], january["starts"], "/buy/?src=app-menu", None)
+                print("PASS only a page showing 27% off says so")
                 for sale in snapshot()["sales"]:
                     for size in WIDTHS:
                         for blocked in (False, True):

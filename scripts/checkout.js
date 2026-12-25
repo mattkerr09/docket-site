@@ -11,8 +11,11 @@ function formatOffer(row) {
   }
   var labels = {
     checkengine: label(row.cents), crisp: label(row.crisp), outlier: label(row.outlier),
-    bundle: sale && row.total < row.standard ? label(row.total)
-                                             : "for " + whole(row.standard) + " once"
+    // Where the bundle keeps its own code, its line is a price without a percentage.
+    bundle: sale && row.total < row.standard
+      ? (row.bundleBp === sale.bp ? label(row.total)
+                                  : "only " + money(row.total) + " until " + sale.endsShort + ". Then " + whole(row.standard))
+      : "for " + whole(row.standard) + " once"
   };
   return {
     sale: sale, then: row.then || "", labels: labels, bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
