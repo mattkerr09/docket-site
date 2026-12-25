@@ -5,9 +5,9 @@
   "hash": "d87bb86a4e956276"
  },
  "ai-assistants/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-25",
-  "hash": "768bc7c763932b1a"
+  "hash": "5e6093dde9b78e61"
  },
  "ai-crawlers/addsearchbot/index.html": {
   "changed_in_build": false,
