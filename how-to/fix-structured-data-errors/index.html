@@ -16,7 +16,7 @@
 <meta name="description" content="Invalid JSON-LD is discarded whole, not partially read. The five ways schema breaks, why a single-URL validator misses most on a site, and the fix for each.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="01b65439563e">
+<meta name="build-id" content="a7e722dafb39">
 <link rel="canonical" href="https://checkengineseo.com/how-to/fix-structured-data-errors/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -668,16 +668,17 @@ nav{background:rgba(7,12,13,.72);
 
 <noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>
 <style>
-.offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
+.btn>.offer-slot,.btn-ghost>.offer-slot,.offer-then{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.offer-slot::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.bundle-slot::before{content:"  % off, only $  .   until December   "}
+.btn>.offer-slot::before,.btn-ghost>.offer-slot::before,.offer-then::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.btn>.bundle-slot::before,.btn-ghost>.bundle-slot::before{content:"  % off, only $  .   until December   "}
 .offer-then::before{content:"  % off, only $  .   until December   . Then $  .  ."}
 .checkout-price .offer-then::before{font-weight:700}
 .offer-then [hidden]{display:none!important}
 .offer-then [data-sale-then]{white-space:nowrap}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
+a>.bundle-slot{margin-inline-start:0}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
 </style>
@@ -1093,7 +1094,7 @@ comparison whenever you edit an answer.</li>
 <p>A page can leave this list simply by declaring the type. Run the separate
 syntax check and read the marked-up answers again before treating the work as
 complete. There is no reason to invent another question to reach the threshold.</p>
-<p><strong>Rich result opportunities</strong> (<code>opportunities</code>, revision <code>0bb8e8d3</code>). Our <a href="/learn/audit-tool-accuracy/">field audits</a> found issues across the Structured data area on 11 of the 14 sites. That figure cannot tell you how often this particular check came up.</p>
+<p><strong>Rich result opportunities</strong>. Our <a href="/learn/audit-tool-accuracy/">field audits</a> found issues across the Structured data area on 11 of the 14 sites. That figure cannot tell you how often this particular check came up.</p>
 
 <h2>Why the validator and the crawler disagree</h2>
 
@@ -1112,7 +1113,6 @@ which is why this is a crawl problem rather than a validation problem.</p>
 <p>Use the reported error and location to inspect the original block. Fix quoting, commas or leftover wrappers as appropriate, and ensure templates fill values before serving the page. Generate structured JSON through a serializer where possible. Parse the final served block again and check its factual content after syntax is repaired.</p>
 <p><a href="/how-to/json-ld-parser-errors/">Read the JSON-LD error, not the guess</a></p>
 <p>In our <a href="/learn/audit-tool-accuracy/">field audits</a>, 11 of 14 sites had findings in Structured data. Those totals cover the whole area.</p>
-<p>Engine source for this check is <code>invalid_json_ld</code> in <code>backend/seo_engine/checks/structured.py</code>, at revision <code>0bb8e8d3</code>.</p>
 </section>
 <section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>What happens if my JSON-LD has a syntax error?</h3><p>The whole block is discarded. Invalid JSON is not partially read, so a page with complete, correct markup and one trailing comma is treated exactly like a page with no markup at all.</p></div><div class="faq-item"><h3>Why does my structured data validate but produce no rich result?</h3><p>Usually a required property is missing for that type, or the marked-up content is not visible on the page. Both leave the markup valid and ineligible.</p></div><div class="faq-item"><h3>Can I mark up a rating that is not shown on the page?</h3><p>No. Search engines require marked-up content to be visible to the visitor, and this is the category most likely to attract a manual action rather than simply being ignored.</p></div><div class="faq-item"><h3>Does every page need structured data?</h3><p>No. Plenty of pages have no eligible rich result type. Coverage matters where a template should carry it (products, articles, FAQs) not as a number to maximise.</p></div><div class="faq-item"><h3>Why isn't a single-URL validator enough?</h3><p>Most schema failures are template-level and data-dependent: they appear only on pages whose content happens to break the template, such as a description containing a quotation mark. Testing a page that works proves nothing about the ones that do not.</p></div></div></section>
 </div></article>

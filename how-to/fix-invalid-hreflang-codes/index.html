@@ -16,7 +16,7 @@
 <meta name="description" content="What makes an hreflang value invalid, how Check Engine reports it, and what the audit can test.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="01b65439563e">
+<meta name="build-id" content="a7e722dafb39">
 <link rel="canonical" href="https://checkengineseo.com/how-to/fix-invalid-hreflang-codes/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -668,16 +668,17 @@ nav{background:rgba(7,12,13,.72);
 
 <noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>
 <style>
-.offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
+.btn>.offer-slot,.btn-ghost>.offer-slot,.offer-then{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.offer-slot::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.bundle-slot::before{content:"  % off, only $  .   until December   "}
+.btn>.offer-slot::before,.btn-ghost>.offer-slot::before,.offer-then::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.btn>.bundle-slot::before,.btn-ghost>.bundle-slot::before{content:"  % off, only $  .   until December   "}
 .offer-then::before{content:"  % off, only $  .   until December   . Then $  .  ."}
 .checkout-price .offer-then::before{font-weight:700}
 .offer-then [hidden]{display:none!important}
 .offer-then [data-sale-then]{white-space:nowrap}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
+a>.bundle-slot{margin-inline-start:0}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
 </style>
@@ -1161,7 +1162,6 @@ the indexing area these findings sit in.</p>
 <p>It does not judge translation quality or inspect an unavailable target&#x27;s language. Review each declaration against its intended audience.</p>
 <p>Check the target page and return tags after fixing the code, since spelling alone cannot establish a complete alternate-language relationship.</p>
 <p>In our <a href="/learn/audit-tool-accuracy/">field audits</a>, 12 of 14 sites had findings in Crawlability &amp; indexing. Those totals cover the whole area.</p>
-<p>Engine source for this check is <code>hreflang_codes</code> in <code>backend/seo_engine/checks/international.py</code>, at revision <code>0bb8e8d3</code>.</p>
 </section>
 <section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Is en-UK a valid hreflang value?</h3><p>No. The region subtag comes from the country standard, where the United Kingdom is GB, and the IANA language subtag registry has no UK region record. Google's own documentation says region codes outside that standard are not supported, so do not expect en-uk to connect the page to anything.</p></div><div class="faq-item"><h3>Does hreflang have to be uppercase for the country?</h3><p>No. The standard states that language tags and their subtags are to be treated as case insensitive at all times. Uppercase regions are a recommended convention, not a requirement, and af-za and af-ZA are the same tag. Check Engine reports neither.</p></div><div class="faq-item"><h3>Why does Check Engine say it does not recognize a language code I know is real?</h3><p>Because its language table is two-letter only, and some languages have no two-letter form: Cebuano is the usual example. That finding is a notice carrying a tool-limit flag: it scores nothing and stays off the fix list, because it is a statement about the tool rather than about your markup.</p></div><div class="faq-item"><h3>Is a deprecated language subtag like in-ID broken?</h3><p>It is out of date rather than broken. The registry marks it deprecated and names the current subtag, id for Indonesian. Whether a given search engine still honors the old form cannot be measured from outside, so Check Engine reports it at LOW as a tidy-up and makes no claim about what any engine does with it.</p></div><div class="faq-item"><h3>Will Check Engine catch every invalid country code in my hreflang tags?</h3><p>Some regions get a notice because they are missing from the audit's country list. Check the current registry before editing one of those tags.</p></div><div class="faq-item"><h3>Does Check Engine read hreflang from my XML sitemap?</h3><p>Not in this check. The values it judges come from link rel=alternate elements in the HTML it crawled. Google also supports hreflang in an HTTP Link header and in XML sitemap annotations, and a site declaring them that way gets no finding here rather than a clean result.</p></div></div></section>
 </div></article>

@@ -16,7 +16,7 @@
 <meta name="description" content="YandexAdditionalBot in the October 2026 robots.txt survey. Operator, purpose, named and blocked counts, and rules to allow or block it.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="01b65439563e">
+<meta name="build-id" content="a7e722dafb39">
 <link rel="canonical" href="https://checkengineseo.com/ai-crawlers/yandexadditionalbot/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -667,16 +667,17 @@ nav{background:rgba(7,12,13,.72);
 </style>
 
 <style>
-.offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
+.btn>.offer-slot,.btn-ghost>.offer-slot,.offer-then{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.offer-slot::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.bundle-slot::before{content:"  % off, only $  .   until December   "}
+.btn>.offer-slot::before,.btn-ghost>.offer-slot::before,.offer-then::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.btn>.bundle-slot::before,.btn-ghost>.bundle-slot::before{content:"  % off, only $  .   until December   "}
 .offer-then::before{content:"  % off, only $  .   until December   . Then $  .  ."}
 .checkout-price .offer-then::before{font-weight:700}
 .offer-then [hidden]{display:none!important}
 .offer-then [data-sale-then]{white-space:nowrap}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
+a>.bundle-slot{margin-inline-start:0}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
 </style>
@@ -1012,7 +1013,7 @@ Disallow: /</code></pre>
 Allow: /</code></pre><p>It's the 83rd most-named crawler of the 171 we counted in the <a href="/ai-crawlers/">crawler index</a>.</p>
 <h2>Which other spelling appears in the survey?</h2><ul><li><a href="/ai-crawlers/yandexadditionalbot/#names">YandexAdditional</a></li></ul>
 <h2>How we counted</h2>
-<p>For YandexAdditionalBot, on 19 October 2026, we requested robots.txt from Tranco’s top 10,000 sites. An 8-second wait or a file over 262,144 bytes ended a read. Missing, unreachable and oversized files do not contribute to these shares. Repeat readings are included, using <code>scripts/robots_2026_08_06.py (robots.py at app commit 07104ff)</code>. See the <a href="/learn/ai-crawler-directives/">full survey method</a>.</p><h2 id="names">Which exact names appear in robots.txt?</h2><div class="wrap-tbl"><table class="cmp"><thead><tr><th scope="col">Name in the survey</th><th scope="col">Operator source</th><th scope="col">Files naming it</th><th scope="col">Blocks in files naming it</th><th scope="col">All recorded blocks</th></tr></thead><tbody><tr><td><code>YandexAdditionalBot</code></td><td>No confirmation in our saved sources</td><td>71</td><td>67</td><td>174</td></tr><tr><td><code>YandexAdditional</code></td><td>No confirmation in our saved sources</td><td>63</td><td>58</td><td>164</td></tr></tbody></table></div><p>The October survey could read 6,171 robots.txt files. In the last column we count blocks whether or not the file named the crawler exactly. This total includes the blocks in the preceding column.</p>
+<p>For YandexAdditionalBot, on 19 October 2026, we requested robots.txt from Tranco’s top 10,000 sites. An 8-second wait or a file over 262,144 bytes ended a read. Missing, unreachable and oversized files do not contribute to these shares. Repeat readings are included, using our 6 August 2026 robots.txt survey script. See the <a href="/learn/ai-crawler-directives/">full survey method</a>.</p><h2 id="names">Which exact names appear in robots.txt?</h2><div class="wrap-tbl"><table class="cmp"><thead><tr><th scope="col">Name in the survey</th><th scope="col">Operator source</th><th scope="col">Files naming it</th><th scope="col">Blocks in files naming it</th><th scope="col">All recorded blocks</th></tr></thead><tbody><tr><td><code>YandexAdditionalBot</code></td><td>No confirmation in our saved sources</td><td>71</td><td>67</td><td>174</td></tr><tr><td><code>YandexAdditional</code></td><td>No confirmation in our saved sources</td><td>63</td><td>58</td><td>164</td></tr></tbody></table></div><p>The October survey could read 6,171 robots.txt files. In the last column we count blocks whether or not the file named the crawler exactly. This total includes the blocks in the preceding column.</p>
 <h3>Why are there more blocks than mentions?</h3>
 <p>For <code>YandexAdditional</code>, 63 files named the crawler.
 Of those, 58 blocked access to the root and

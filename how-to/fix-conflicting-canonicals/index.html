@@ -16,7 +16,7 @@
 <meta name="description" content="Fix canonical tag issues with one canonical pointing at an indexable URL on your own site. See what a real crawl caught and how to fix each case.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="01b65439563e">
+<meta name="build-id" content="a7e722dafb39">
 <link rel="canonical" href="https://checkengineseo.com/how-to/fix-conflicting-canonicals/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -668,16 +668,17 @@ nav{background:rgba(7,12,13,.72);
 
 <noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>
 <style>
-.offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
+.btn>.offer-slot,.btn-ghost>.offer-slot,.offer-then{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.offer-slot::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.bundle-slot::before{content:"  % off, only $  .   until December   "}
+.btn>.offer-slot::before,.btn-ghost>.offer-slot::before,.offer-then::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.btn>.bundle-slot::before,.btn-ghost>.bundle-slot::before{content:"  % off, only $  .   until December   "}
 .offer-then::before{content:"  % off, only $  .   until December   . Then $  .  ."}
 .checkout-price .offer-then::before{font-weight:700}
 .offer-then [hidden]{display:none!important}
 .offer-then [data-sale-then]{white-space:nowrap}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
+a>.bundle-slot{margin-inline-start:0}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
 </style>
@@ -1110,7 +1111,6 @@ findings for each test page, with a correct self-referencing canonical as the co
 <p>The finding says the affected pages declare &quot;two different canonical URLs&quot;. Conflicts are high severity. The report gives a source page and both targets so that the server configuration and page template can be reviewed together instead of guessing which layer supplied the wrong value.</p>
 <p>Choose the intended canonical destination. Align the server or proxy header with the HTML tag. Check every layer that can add a declaration. Request the page again and inspect both values in the new response.</p>
 <p>In our <a href="/learn/audit-tool-accuracy/">field audits</a>, 12 of 14 sites had findings in Crawlability &amp; indexing. Those totals cover the whole area.</p>
-<p>Engine source for this check is <code>canonical_conflict</code> in <code>backend/seo_engine/checks/international.py</code>, at revision <code>0bb8e8d3</code>.</p>
 </section>
 <section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>What happens if a page has two canonical tags?</h3><p>Google's documented behavior is to ignore conflicting canonical tags and choose a URL itself. Two tools each writing the tag leaves you with less control over indexing than having neither.</p></div><div class="faq-item"><h3>Can a canonical tag point to a noindex page?</h3><p>It can, and it is self-defeating: you have said the real version is elsewhere and that the elsewhere must not be indexed. Both pages drop out. Use noindex to remove a page, never a canonical.</p></div><div class="faq-item"><h3>Should every page canonicalise to itself?</h3><p>Yes, unless there is a specific duplicate to consolidate. Self-canonical is how a page says the version without tracking parameters, without www, on https, is the one that should be indexed.</p></div><div class="faq-item"><h3>Is a cross-domain canonical ever correct?</h3><p>Yes, for syndicated content. A partner's republished copy canonicalising back to your original is exactly right. Your own pages canonicalising to a domain you do not control almost never is.</p></div><div class="faq-item"><h3>How do I find canonical tag issues on my site?</h3><p>Crawl the site and compare each page's canonical with its own address and with the target's status. In our test, Check Engine reported a page with two canonicals, one pointing at a noindex page, one pointing at another domain and one with none, and left a correct self-canonical alone.</p></div></div></section>
 </div></article>

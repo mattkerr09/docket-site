@@ -16,7 +16,7 @@
 <meta name="description" content="A thin page has too little to answer what someone came for. Write it properly, merge it, noindex it or leave it, and why Google has no word count.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="01b65439563e">
+<meta name="build-id" content="a7e722dafb39">
 <link rel="canonical" href="https://checkengineseo.com/how-to/fix-thin-content-pages/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -667,16 +667,17 @@ nav{background:rgba(7,12,13,.72);
 </style>
 
 <style>
-.offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
+.btn>.offer-slot,.btn-ghost>.offer-slot,.offer-then{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.offer-slot::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.bundle-slot::before{content:"  % off, only $  .   until December   "}
+.btn>.offer-slot::before,.btn-ghost>.offer-slot::before,.offer-then::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.btn>.bundle-slot::before,.btn-ghost>.bundle-slot::before{content:"  % off, only $  .   until December   "}
 .offer-then::before{content:"  % off, only $  .   until December   . Then $  .  ."}
 .checkout-price .offer-then::before{font-weight:700}
 .offer-then [hidden]{display:none!important}
 .offer-then [data-sale-then]{white-space:nowrap}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
+a>.bundle-slot{margin-inline-start:0}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
 </style>
@@ -1114,7 +1115,6 @@ page, ranked with the rest; see how that compares with <a href="/vs/">other audi
 <p>Indexable page prose supplies word counts.</p>
 <p>Sparse archive pages can list &quot;almost nothing&quot; or carry &quot;little beyond the headlines&quot;. Utility and sparse archive findings are low.</p>
 <p>In our <a href="/learn/audit-tool-accuracy/">field audits</a>, 14 of 14 sites had findings in Content quality. Those totals cover the whole area.</p>
-<p>Engine source for this check is <code>thin_content</code> in <code>backend/seo_engine/checks/content.py</code>, at revision <code>0bb8e8d3</code>.</p>
 </section>
 <section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>What is thin content?</h3><p>A page with too little on it to answer what the reader came for. Check Engine flags short pages as candidates, and the judgment about whether one is really thin is yours.</p></div><div class="faq-item"><h3>How many words should a page have?</h3><p>Google says it has no preferred word count. A page should give a substantial, complete description of its topic, and some topics take three lines.</p></div><div class="faq-item"><h3>Should I noindex thin pages?</h3><p>Only if the page has a job but nothing to rank for, such as site search or a cart. For a page you want found, write it properly or merge it into a stronger page and redirect.</p></div><div class="faq-item"><h3>Does Check Engine flag a section index as thin?</h3><p>No. A page that lists three or more pages beneath its own address is treated as an index and left alone, because a short list is what an index should be.</p></div></div></section>
 </div></article>

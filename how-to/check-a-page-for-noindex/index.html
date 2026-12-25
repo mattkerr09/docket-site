@@ -16,7 +16,7 @@
 <meta name="description" content="Check meta robots in the page source and X-Robots-Tag in response headers. Google's robots.txt rule explains why an unread noindex can fail.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="01b65439563e">
+<meta name="build-id" content="a7e722dafb39">
 <link rel="canonical" href="https://checkengineseo.com/how-to/check-a-page-for-noindex/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -668,16 +668,17 @@ nav{background:rgba(7,12,13,.72);
 
 <noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>
 <style>
-.offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
+.btn>.offer-slot,.btn-ghost>.offer-slot,.offer-then{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.offer-slot::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.bundle-slot::before{content:"  % off, only $  .   until December   "}
+.btn>.offer-slot::before,.btn-ghost>.offer-slot::before,.offer-then::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.btn>.bundle-slot::before,.btn-ghost>.bundle-slot::before{content:"  % off, only $  .   until December   "}
 .offer-then::before{content:"  % off, only $  .   until December   . Then $  .  ."}
 .checkout-price .offer-then::before{font-weight:700}
 .offer-then [hidden]{display:none!important}
 .offer-then [data-sale-then]{white-space:nowrap}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
+a>.bundle-slot{margin-inline-start:0}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
 </style>
@@ -1068,7 +1069,6 @@ If this page is an alternate for another language, see
 <p>Keep deliberate exclusions and remove inappropriate sitemap entries. Check the root homepage separately, then request the page again to confirm the served directive changed.</p>
 <p><a href="/how-to/stop-indexing-site-search-and-cart-pages/">Site search and cart pages that ended up in Google</a></p>
 <p>In our <a href="/learn/audit-tool-accuracy/">field audits</a>, 12 of 14 sites had findings in Crawlability &amp; indexing. Those totals cover the whole area.</p>
-<p>Engine source for this check is <code>noindex_pages</code> in <code>backend/seo_engine/checks/indexability.py</code>, at revision <code>0bb8e8d3</code>.</p>
 </section>
 <aside class="buy-strip"><p><a rel="nofollow" class="dl-mac" href="/dl/?src=how-to-check-a-page-for-noindex-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.179/Check-Engine-SEO-1.3.179-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="how-to-check-a-page-for-noindex-try-free"><strong>Download for Mac (Apple silicon)</strong></a><span class="dl-mac"> &middot; <a rel="nofollow" href="/dl/?src=how-to-check-a-page-for-noindex-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.179/Check-Engine-SEO-1.3.179-x86_64.dmg" aria-label="Download for Mac (Intel)" data-ev="Download" data-ev-button="how-to-check-a-page-for-noindex-try-free-intel">Download for Mac (Intel)</a></span><span class="dl-win"><span class="dl-mac"> &middot; </span><a rel="nofollow" class="dl-win" href="/dl/?src=how-to-check-a-page-for-noindex-try-free-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.177/Check-Engine-SEO-1.3.177-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="how-to-check-a-page-for-noindex-try-free-win"><strong>Download for Windows</strong></a></span>: your score and every problem by name, worst first, with the worst one in full &middot; <a rel="nofollow" href="/buy/?src=how-to-check-a-page-for-noindex" data-ev="Buy" data-ev-price="28.47" data-ev-button="how-to-check-a-page-for-noindex">Buy Check Engine<span class="offer-slot" data-kc-cta><span data-checkout-price="checkengine">27% off, only $28.47 until January 31</span></span></a>, 30-day refund &middot; <a href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="how-to-check-a-page-for-noindex">See a sample report</a> &middot; <span class="offer-slot" data-kc-cta><span data-offer-copy="sentence">27% off, only $28.47 until January 31.</span></span></p></aside><section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Can a noindex header exist when View Source has no meta robots tag?</h3><p>Yes. X-Robots-Tag is an HTTP response header. Inspect the response headers as well as the HTML before drawing a conclusion. <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" rel="nofollow noopener">Header guidance</a>. Checked 20 November 2026.</p></div><div class="faq-item"><h3>Should I add noindex to robots.txt to remove a listing?</h3><p>No. Google does not support that rule in robots.txt. Its guide describes a meta tag or HTTP response header, on a resource the crawler can access. <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" rel="nofollow noopener">Noindex rules</a>. Checked 20 November 2026.</p></div><div class="faq-item"><h3>What should I save before changing a noindex setting?</h3><p>Save the exact address, the meta tag and response header you found, and the intended listing decision. That gives the person making the change a result they can check again.</p></div><div class="faq-item"><h3>Does a noindex finding always call for removing the directive?</h3><p>No. First decide whether the page should be listed. A checkout step or a private draft may have a different purpose from an article you want readers to find. Check the intended outcome before editing.</p></div></div></section>
 </div></article>
