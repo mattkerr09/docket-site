@@ -16,7 +16,7 @@
 <meta name="description" content="An audit that strips page furniture cannot see the footer your address sits in, and one that reads everything called a site's single address many variations.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="91c5f6765d38">
+<meta name="build-id" content="d7dfd2f7d07a">
 <link rel="canonical" href="https://checkengineseo.com/how-to/where-an-audit-looks-for-your-address/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -695,7 +695,7 @@ plausible.init()
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
-<script src="/checkout-offers.js?v=22aa852071fe4a2b" data-app="checkengine" defer integrity="sha384-Vp13r1IFknJGMz5S4ERlA22Lr2EgHF79ScLb7S7bYBdpKNATH2k5vfuIVyea+qCD"></script>
+<script src="/checkout-offers.js?v=b4151672586538e8" data-app="checkengine" defer integrity="sha384-YsVY8nDYR4OR2kCvTSLWQZHpBcNmm99DlU+q78nBtwA91p5ZixuGUfj4Vo1ivf2w"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -735,8 +735,11 @@ function formatOffer(row) {
   }
   var labels = {
     checkengine: label(row.cents), crisp: label(row.crisp), outlier: label(row.outlier),
-    bundle: sale && row.total < row.standard ? label(row.total)
-                                             : "for " + whole(row.standard) + " once"
+    // Where the bundle keeps its own code, its line is a price without a percentage.
+    bundle: sale && row.total < row.standard
+      ? (row.bundleBp === sale.bp ? label(row.total)
+                                  : "only " + money(row.total) + " until " + sale.endsShort + ". Then " + whole(row.standard))
+      : "for " + whole(row.standard) + " once"
   };
   return {
     sale: sale, then: row.then || "", labels: labels, bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
@@ -880,7 +883,7 @@ function mountCheckoutOffers(win, offers) {
   win.refreshCheckout = tick;
   tick();
 }
-mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"then":"","cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"then":"Then $26.13.","cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR","bp":3300,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"then":"Then $39.","cents":2613,"crisp":1273,"outlier":2613,"valid":"2027-01-31"}].map(formatOffer));
+mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp":0,"then":"","cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"bundleBp":5000,"then":"Then $28.47.","cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR27","bp":2700,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"bundleBp":3300,"then":"Then $39.","cents":2847,"crisp":1387,"outlier":2847,"valid":"2027-01-31"}].map(formatOffer));
 })();
 // Install before deferred scripts, including analytics and checkout decoration.
 // A Buy press is never stopped. Checkout charges the current price, so the
@@ -956,7 +959,9 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"then":""
   function activate(event) {
     if (buy(event.target)) {
       var refresh = window.refreshCheckout || window.checkoutClock;
-      if (refresh) { refresh(); }
+      // After every click handler has run: the link must say the sale the visitor saw,
+      // not the one this refresh writes a moment later.
+      if (refresh) { setTimeout(refresh, 0); }
       return;
     }
     var link = download(event.target);
@@ -1219,6 +1224,11 @@ the map pack &rarr;</a>. And if the address is there but written several ways, t
 (function () {
   var query = new URLSearchParams(location.search);
   var params = new URLSearchParams();
+  function shows27() {
+    var prices = document.querySelectorAll('[data-checkout-price="checkengine"], [data-offer-copy]');
+    var seen = Array.prototype.filter.call(prices, function (el) { return el.getClientRects().length; });
+    return seen.length > 0 && seen.every(function (el) { return el.textContent.trim().indexOf('27%') === 0; });
+  }
   // An entry marker describes the previous hop. Confirm only this press.
   document.addEventListener('click', function (event) {
     if (!event.isTrusted || event.defaultPrevented) return;
@@ -1226,6 +1236,8 @@ the map pack &rarr;</a>. And if the address is there but written several ways, t
     if (!link) return;
     var press = new URLSearchParams(link.search);
     press.set('ct', '1');
+    // Say which sale this page shows, so checkout never charges more than the page did. No word means the lower price.
+    if (shows27()) press.set('sb', '27'); else press.delete('sb');
     link.setAttribute('href', '/buy/?' + press.toString() + (link.hash || ''));
   }, true);
   var sources = /^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/;
