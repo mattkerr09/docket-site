@@ -65,6 +65,7 @@ jobs:
           exit $LASTEXITCODE
       - name: Keep the pictures and the record
         if: always()
+        continue-on-error: true   # full artifact storage must not turn a good update red
         uses: actions/upload-artifact@v4
         with:
           name: windows-update-check

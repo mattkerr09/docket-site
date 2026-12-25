@@ -1,84 +1,151 @@
 name: windows-check
-run-name: Windows check ${{ inputs.version }} ${{ inputs.sha256 }}
+run-name: ${{ inputs.part == 'update' && 'Windows update' || 'Windows check' }} ${{ inputs.version }} ${{ inputs.sha256 }}
 
-# The signed Windows installer on a clean Windows PC: install, a free audit, the app's own window, page speed with Google
-# out of reach, uninstall. Started by hand. It reads public files only, holds no secret, and publishes nothing.
+# The signed Windows installer on clean Windows PCs, before anyone is offered it. Started by hand.
+#   first:   install, a free audit, the app's own window, real pages, page speed with Google out of reach, uninstall; and on
+#            another PC, someone who has the released version opens the new installer: everything they had must still be there.
+#   update:  someone who has the released version takes the update inside the app while a site check is running.
+# The installers and the check's own files come from a DRAFT release of this repo, and each must match its SHA-256 before
+# anything runs. Results go back into that draft. A check that could not run is a failure, never a pass.
+# Only the steps that read and write the draft get the token. No key, no customer data; no checkout is opened.
 on:
   workflow_dispatch:
     inputs:
-      tag:
-        description: "The pre-release that holds the installer"
+      part:
+        description: "first or update"
+        required: true
+        type: choice
+        options: [first, update]
+      draft:
+        description: "The draft release that holds the installers and the check"
         required: true
       version:
-        description: "The version the installed app must say, e.g. 1.3.178"
+        description: "The version the installed app must say, e.g. 1.3.180"
         required: true
       sha256:
         description: "The installer's SHA-256"
         required: true
+      check_sha256:
+        description: "The SHA-256 of the check's own zip"
+        required: true
+      old_version:
+        description: "The released version a customer has, e.g. 1.3.177"
+        required: true
+      old_sha256:
+        description: "That installer's SHA-256"
+        required: true
 
 permissions:
-  contents: read
+  contents: write   # a draft can only be read with this, and the results are added to it
+
+concurrency:
+  group: windows-check
+  cancel-in-progress: false
+
+env:
+  PART: ${{ inputs.part }}
+  DRAFT: ${{ inputs.draft }}
+  VERSION: ${{ inputs.version }}
+  SHA256: ${{ inputs.sha256 }}
+  CHECK_SHA256: ${{ inputs.check_sha256 }}
+  OLD_VERSION: ${{ inputs.old_version }}
+  OLD_SHA256: ${{ inputs.old_sha256 }}
+
+defaults:
+  run:
+    shell: pwsh
 
 jobs:
-  check:
+  clean:
+    if: inputs.part == 'first'
     runs-on: windows-latest
-    timeout-minutes: 40
-    env:
-      TAG: ${{ inputs.tag }}
-      VERSION: ${{ inputs.version }}
-      SHA256: ${{ inputs.sha256 }}
-      DOCKET_NO_COUNTS: "1"
+    timeout-minutes: 60
     steps:
-      - name: Stop unless the tag, version and hash are all given
-        shell: bash
+      - &given
+        name: Stop unless the names, versions and hashes are all given
         run: |
-          [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "::error::no usable tag"; exit 1; }
-          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::no usable version"; exit 1; }
-          [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::no usable SHA-256"; exit 1; }
-      - uses: actions/checkout@v4
-        with: {persist-credentials: false}
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
-      - name: The signed installer, by its hash
-        shell: bash
+          if ($env:DRAFT -notmatch '^win-check-[\d.]+-\d+$') { throw "no usable draft name" }
+          foreach ($v in $env:VERSION, $env:OLD_VERSION) { if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "no usable version" } }
+          foreach ($s in $env:SHA256, $env:CHECK_SHA256, $env:OLD_SHA256) { if ($s -cnotmatch '^[0-9a-f]{64}$') { throw "no usable SHA-256" } }
+      - &fetch
+        name: Fetch the installers and the check
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          FILE="Check-Engine-SEO-$VERSION-x64-setup.exe"
-          curl -fsSL --retry 3 -o "$FILE" "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FILE"
-          echo "$SHA256  $FILE" | sha256sum -c -
-          echo "SETUP=$(cygpath -w "$PWD/$FILE")" >> "$GITHUB_ENV"
-          echo "DOCKET_SHOT_DIR=$(cygpath -w "$RUNNER_TEMP/desktop")" >> "$GITHUB_ENV"
-          python -m pip install --quiet pillow websocket-client
-      - name: Its signature is ours
-        shell: pwsh
+          $draft = gh release view $env:DRAFT -R $env:GITHUB_REPOSITORY --json isDraft --jq .isDraft
+          if ($LASTEXITCODE -ne 0 -or $draft -ne 'true') { throw "that release is not a draft" }
+          $new = "Check-Engine-SEO-$env:VERSION-x64-setup.exe"; $old = "Check-Engine-SEO-$env:OLD_VERSION-x64-setup.exe"
+          $files = @('-p', $new, '-p', $old, '-p', 'check.zip')
+          if ($env:PART -eq 'update') { $files += @('-p', "$new.sig") }
+          gh release download $env:DRAFT -R $env:GITHUB_REPOSITORY -D "$env:RUNNER_TEMP\in" @files
+          if ($LASTEXITCODE -ne 0) { throw "could not fetch the draft's files" }
+          "NEW=$env:RUNNER_TEMP\in\$new", "OLD=$env:RUNNER_TEMP\in\$old", "OUT=$env:RUNNER_TEMP\out" | Add-Content $env:GITHUB_ENV
+      - &hash
+        name: The signed installer, by its hash
         run: |
-          $s = Get-AuthenticodeSignature $env:SETUP
+          foreach ($p in @($env:NEW, $env:SHA256), @($env:OLD, $env:OLD_SHA256), @("$env:RUNNER_TEMP\in\check.zip", $env:CHECK_SHA256)) {
+            $got = (Get-FileHash -Algorithm SHA256 -LiteralPath $p[0]).Hash.ToLower()
+            if ($got -ne $p[1]) { throw "$(Split-Path -Leaf $p[0]) has another SHA-256: $got" }
+            Write-Host "ok $got $(Split-Path -Leaf $p[0])"
+          }
+          $s = Get-AuthenticodeSignature -LiteralPath $env:NEW
           Write-Host "$($s.Status): $($s.SignerCertificate.Subject)"
-          if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch '^CN=Kerr & Company LLC,') { exit 1 }
+          if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch '^CN=Kerr & Company LLC,') { throw "the signature is not ours" }
+          Expand-Archive "$env:RUNNER_TEMP\in\check.zip" "$env:RUNNER_TEMP\check"
+      - &python
+        uses: actions/setup-python@v5
+        with: {python-version: "3.11", token: ""}
+      - &packages
+        name: The check's three packages
+        run: |
+          python -m pip install --quiet --only-binary :all: pillow==13.0.0 websocket-client==1.9.2 cryptography==51.0.1
+          if ($LASTEXITCODE -ne 0) { throw "pip install failed" }
       - name: The customer path (install, free audit, bad key, uninstall)
-        shell: pwsh
-        run: python .github/windows-check/scripts/windows_customer_path.py $env:SETUP $env:VERSION
+        id: walk
+        run: python "$env:RUNNER_TEMP\check\run_check.py" customer --new $env:NEW --new-version $env:VERSION --out "$env:OUT\customer"
       - name: Render real pages with the helper
-        if: ${{ !cancelled() && env.SETUP != '' }}
-        shell: pwsh
-        run: |
-          Start-Process -Wait -FilePath $env:SETUP -ArgumentList '/S'
-          $helper = "$env:LOCALAPPDATA\Docket\docket\docket-render.exe", "$env:ProgramFiles\Docket\docket\docket-render.exe" |
-            Where-Object { Test-Path $_ } | Select-Object -First 1
-          if (-not $helper) { Write-Host "::error::the installed app has no page renderer"; exit 1 }
-          python .github/windows-check/scripts/render_smoke.py $helper
+        if: ${{ !cancelled() && steps.walk.outcome != 'skipped' }}
+        run: python "$env:RUNNER_TEMP\check\run_check.py" render --new $env:NEW --new-version $env:VERSION --out "$env:OUT\render"
       - name: Page speed with Google out of reach
-        if: ${{ !cancelled() && env.SETUP != '' }}
-        shell: pwsh
+        if: ${{ !cancelled() && steps.walk.outcome != 'skipped' }}
+        run: python "$env:RUNNER_TEMP\check\run_check.py" speed --new $env:NEW --new-version $env:VERSION --out "$env:OUT\speed"
+      - &results
+        name: Put the results into the draft
+        if: ${{ !cancelled() && steps.walk.outcome != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`r`n0.0.0.0 www.googleapis.com`r`n:: www.googleapis.com"
-          ipconfig /flushdns | Out-Null
-          python .github/windows-check/scripts/windows_speed_check.py $env:SETUP $env:VERSION
-      - name: Keep the pictures
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: windows-check
-          path: ${{ runner.temp }}\desktop
-          if-no-files-found: warn
-          retention-days: 7
+          $zip = "$env:RUNNER_TEMP\result-$env:GITHUB_JOB-$env:GITHUB_RUN_ID.zip"
+          Compress-Archive -Path $env:OUT -DestinationPath $zip
+          gh release upload $env:DRAFT $zip -R $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw "could not store the results" }
+
+  byhand:
+    if: inputs.part == 'first'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - *given
+      - *fetch
+      - *hash
+      - *python
+      - *packages
+      - name: Someone with the released version opens the new installer
+        id: walk
+        run: python "$env:RUNNER_TEMP\check\run_check.py" byhand --old $env:OLD --old-version $env:OLD_VERSION --new $env:NEW --new-version $env:VERSION --out "$env:OUT\byhand"
+      - *results
+
+  update:
+    if: inputs.part == 'update'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - *given
+      - *fetch
+      - *hash
+      - *python
+      - *packages
+      - name: Someone with the released version takes the update while a check runs
+        id: walk
+        run: python "$env:RUNNER_TEMP\check\run_check.py" update --old $env:OLD --old-version $env:OLD_VERSION --new $env:NEW --new-version $env:VERSION --out "$env:OUT\update"
+      - *results
