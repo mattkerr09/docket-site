@@ -65,7 +65,7 @@ Michigan, United States.
 - A Mac with Apple silicon or Intel running macOS 12 or later.
 - The Mac app is a 33.2 MB download, signed with a Developer ID and notarized by
   Apple.
-- Or a PC with 64-bit Windows: the installer is a 17.9 MB download, signed by Kerr &
+- Or a PC with 64-bit Windows: the installer is an 18.9 MB download, signed by Kerr &
   Company LLC.
 - A command-line build for Linux x86_64 is on the download page.
 - AI assistants can run it: Check Engine speaks MCP over stdio, so Claude Code (claude mcp
@@ -129,15 +129,15 @@ Michigan, United States.
 - Can I use it for client work? Yes. Audit any number of sites (yours, a client's, a
   prospect's or a competitor's) and charge clients for the work. The license belongs
   to the person or company that paid; it may not be resold or sublicensed.
-- Does it run on Windows? Yes. Check Engine v1.3.177 has an installer for 64-bit Windows,
-  17.9 MB, signed by Kerr & Company LLC. It is on the download page beside the Mac app
+- Does it run on Windows? Yes. Check Engine v1.3.180 has an installer for 64-bit Windows,
+  18.9 MB, signed by Kerr & Company LLC. It is on the download page beside the Mac app
   and a command-line build for Linux x86_64.
 - How do I get help? Email support@checkengineseo.com. Questions whose answers would
   help the next person can go on the public issue tracker instead.
 - Does Check Engine send my site data anywhere? The crawl and the report stay on your
   computer, and there is no account. Page speed and topic ideas come from Google,
   which is sent your main page addresses and topic words. Tick “Keep it private” to
-  skip Google, and a Mac measures page speed itself. The full list is on the privacy
+  skip Google, and the app measures page speed itself. The full list is on the privacy
   page.
 - How is Check Engine different from Screaming Frog? Screaming Frog gives you raw crawl data
   and leaves the interpretation to you. Check Engine ranks every finding by impact against
