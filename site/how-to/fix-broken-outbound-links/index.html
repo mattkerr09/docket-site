@@ -16,7 +16,7 @@
 <meta name="description" content="A dead outbound link and a host that refuses a crawler are not the same audit row. What Check Engine counts as broken, what is unverified, and what each needs.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="01b65439563e">
+<meta name="build-id" content="a7e722dafb39">
 <link rel="canonical" href="https://checkengineseo.com/how-to/fix-broken-outbound-links/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -668,16 +668,17 @@ nav{background:rgba(7,12,13,.72);
 
 <noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>
 <style>
-.offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
+.btn>.offer-slot,.btn-ghost>.offer-slot,.offer-then{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.offer-slot::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.bundle-slot::before{content:"  % off, only $  .   until December   "}
+.btn>.offer-slot::before,.btn-ghost>.offer-slot::before,.offer-then::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.btn>.bundle-slot::before,.btn-ghost>.bundle-slot::before{content:"  % off, only $  .   until December   "}
 .offer-then::before{content:"  % off, only $  .   until December   . Then $  .  ."}
 .checkout-price .offer-then::before{font-weight:700}
 .offer-then [hidden]{display:none!important}
 .offer-then [data-sale-then]{white-space:nowrap}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
+a>.bundle-slot{margin-inline-start:0}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
 </style>
@@ -1181,7 +1182,6 @@ unhelpful: the ones that say only "click here" or "read more" are at
 <p>The report says an outbound link &quot;could not be checked&quot; when it records a refusal notice.</p>
 <p>Check the source page after editing so that both the visible label and the hidden destination still describe the resource you intended.</p>
 <p>In our <a href="/learn/audit-tool-accuracy/">field audits</a>, 14 of 14 sites had findings in Links. Those totals cover the whole area.</p>
-<p>Engine source for this check is <code>broken_external</code> in <code>backend/seo_engine/checks/links.py</code>, at revision <code>0bb8e8d3</code>.</p>
 </section>
 <section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Is a 403 or 429 a broken link?</h3><p>No. A 403 means the server understood the request and refused it, and a 429 means it thinks you are asking too often. Neither says the page is missing. Check Engine files 401, 403, 405, 406, 429, 451 and 503, and 400 and 402 when the host is not yours, under links.unverified_external at NOTICE, with a note that they were neither reported as broken nor counted as working.</p></div><div class="faq-item"><h3>Why does my report list a link that works fine in my browser?</h3><p>Because the host answered our crawler differently from the way it answers you. That is common on large social platforms, which refuse automated requests as policy. If the row is in the unverified finding, that is exactly what it is telling you. If it is in the broken finding, open it: Check Engine confirms every failed HEAD with a GET before counting it, but it still only asked once.</p></div><div class="faq-item"><h3>Does the audit check every outbound link on my site?</h3><p>No. It checks a capped sample of the outbound links the crawler met first, and the sample shrinks further if your site asks crawlers to slow down. The finding prints how many it checked and calls it a sample in its own text.</p></div><div class="faq-item"><h3>Do broken outbound links lose me PageRank?</h3><p>This page does not make that claim, because we can point to no primary documentation for it. Check Engine reports dead outbound links at LOW severity and describes them as a small quality signal and a direct annoyance for visitors. The visitor is the reason to fix them.</p></div><div class="faq-item"><h3>What does a status code of zero mean in a link check?</h3><p>It is Check Engine's own marker for a request that never completed: a timeout, a DNS failure, a TLS failure, or a connection the host closed. Open the destination by hand to see whether it loads for a visitor.</p></div></div></section>
 </div></article>

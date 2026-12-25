@@ -166,8 +166,7 @@ will quote the paragraph, not the page.</p></blockquote>
 figure or day in the first sentence), and it attaches the URLs of the pages that failed,
 capped for readability, with the true total carried alongside. Only the failing pages: it
 used to attach every page considered, which sent people to rewrite pages that were already
-fine, and the test that pins the current behavior is
-<code>tests/test_finding_urls.py</code>.</p>
+fine, and a test now keeps it that way.</p>
 
 <p>It is also marked as requiring a full crawl: on a partial crawl it is withheld and
 reported as withheld, rather than quietly downgraded into a pass.</p>

@@ -609,6 +609,12 @@ Disallow: /</code></pre>
 Allow: /</code></pre>'''
 
 
+def parser_words(parser: str) -> str:
+    """The saved parser in a reader's words. Its file name carries the day it was saved."""
+    day = date(*map(int, re.search(r"(\d{4})_(\d\d)_(\d\d)", parser).groups()))
+    return f"our {day.day} {day:%B %Y} robots.txt survey script"
+
+
 def _context(row: dict, rows: list[dict]) -> str:
     method = row["method"]
     position = row["naming_position"]
@@ -637,11 +643,11 @@ def _context(row: dict, rows: list[dict]) -> str:
         'Only available files we could read enter the percentages.',
         'Missing, unreachable and oversized files do not contribute to these shares.',
     ]
-    parser = f'<code>{escape(method["parser"])}</code>'
+    parser = parser_words(method["parser"])
     readings = [
         f'Repeat readings are included, using {parser}.',
         f'Parsing includes files read again, through {parser}.',
-        f'{parser} parsed both initial and repeat readings.',
+        f'{parser[0].upper() + parser[1:]} parsed both initial and repeat readings.',
         f'The file readings, including repeats, use {parser}.',
         f'Later readings are included in results from {parser}.',
         f'Reading files again used {parser} as well.',

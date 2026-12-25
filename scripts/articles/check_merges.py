@@ -38,13 +38,11 @@ def finding_wording(row: dict, check_id: str, pattern: str) -> str:
 
 
 def check_reference(check_id: str) -> str:
-    """Retain the old card's catalogue label, source and area denominator."""
+    """Retain the old card's catalogue label and area denominator."""
     row = check_row(check_id)
     audits = row["field_audits"]
     return (
-        f'<p><strong>{escape(row["title"])}</strong> '
-        f'(<code>{escape(row["source"]["function"])}</code>, revision '
-        f'<code>{_data()["source_revision"][:8]}</code>). '
+        f'<p><strong>{escape(row["title"])}</strong>. '
         f'Our <a href="/learn/audit-tool-accuracy/">field audits</a> found issues '
         f'across the {escape(row["lane_label"])} area on '
         f'{audits["found"]} of the {audits["sites"]} sites. '
@@ -55,7 +53,6 @@ def check_reference(check_id: str) -> str:
 def check_section(row: dict, heading: str, *paragraphs: str, related: bool = False) -> str:
     copy = "".join(f"<p>{escape(paragraph)}</p>\n" for paragraph in paragraphs)
     audits = row["field_audits"]
-    source = row["source"]
     more = (f'<p><a href="{escape(row["guide"])}">{escape(row["guide_title"])}</a></p>\n'
             if related else "")
     return (
@@ -63,8 +60,5 @@ def check_section(row: dict, heading: str, *paragraphs: str, related: bool = Fal
         f'<p>In our <a href="/learn/audit-tool-accuracy/">field audits</a>, '
         f'{audits["found"]} of {audits["sites"]} sites had findings in {escape(row["lane_label"])}. '
         'Those totals cover the whole area.</p>\n'
-        f'<p>Engine source for this check is <code>{escape(source["function"])}</code> in '
-        f'<code>{escape(source["file"])}</code>, at revision '
-        f'<code>{_data()["source_revision"][:8]}</code>.</p>\n'
         '</section>\n'
     )

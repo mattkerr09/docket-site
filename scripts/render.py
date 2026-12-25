@@ -3187,7 +3187,8 @@ def tool_app_callout() -> str:
             '<a href="/download/">Check the whole site in the free Check Engine SEO app</a>.</p>')
 
 
-# Size the same grid track for every offer, without a second readable price.
+# In a button or a price box, size the same grid track for every offer, without a second readable price. A price in a
+# sentence is plain text: room kept there showed as a wide blank before the full stop.
 # Only the digits are blank (a figure space is as wide as a digit), so the room kept is as wide as the words
 # that show and leaves no gap before the next sentence.
 def _reserve(key):
@@ -3202,16 +3203,17 @@ def _reserve_line():
 
 
 OFFER_STYLE = """<style>
-.offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
+.btn>.offer-slot,.btn-ghost>.offer-slot,.offer-then{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.offer-slot::before{content:"__APP__";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.bundle-slot::before{content:"__BUNDLE__"}
+.btn>.offer-slot::before,.btn-ghost>.offer-slot::before,.offer-then::before{content:"__APP__";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.btn>.bundle-slot::before,.btn-ghost>.bundle-slot::before{content:"__BUNDLE__"}
 .offer-then::before{content:"__THEN__"}
 .checkout-price .offer-then::before{font-weight:700}
 .offer-then [hidden]{display:none!important}
 .offer-then [data-sale-then]{white-space:nowrap}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
+a>.bundle-slot{margin-inline-start:0}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
 </style>

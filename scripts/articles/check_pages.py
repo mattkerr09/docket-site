@@ -43,7 +43,6 @@ class Visible(HTMLParser):
 
     Use the same extraction for drafts, saved pages and regression tests. The
     purchase block is rendered by the shared shell, not authored check copy.
-    Method notes remain visible and count toward both words and similarity.
     """
 
     def __init__(self, *, include_chrome=False):
@@ -2129,7 +2128,6 @@ def body(row: dict) -> str:
                   f'{fields["found"]} of the {fields["sites"]} sites we audited. '
                   'These are area totals. '
                   '<a href="/learn/audit-tool-accuracy/">Read the field-audit method</a>.</p>')
-    source = row["source"]
     guide_label = GUIDE_LINK_LABELS.get(row["guide"], row["guide_title"])
     related = (f'<p><a href="{e(row["guide"])}">{e(guide_label)}</a></p>'
                if row["guide"] else "")
@@ -2144,11 +2142,7 @@ def body(row: dict) -> str:
             f'<p>{e(row["why"])}</p>'
             '<h2>How to fix it</h2>'
             f'<p>{e(row["fix"]["text"])}</p>' + WORKED_EXAMPLES.get(row["id"], "") + related +
-            '<h2>What we found in field audits</h2>' + field_note +
-            '<h2>Method note</h2>'
-            f'<p><code>{e(source["file"])}</code>, '
-            f'<code>{e(source["function"])}</code>, '
-            f'revision <code>{REVISION[:8]}</code>.</p>')
+            '<h2>What we found in field audits</h2>' + field_note)
 
 
 def next_step(tag: str) -> str:

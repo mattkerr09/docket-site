@@ -68,7 +68,7 @@ exports are part of the paid plan, so the free result tells you what is wrong ra
 <p>To test one page right now, paste it into the <a href="/tools/seo-checker/">free SEO checker</a>: a score and the first fix, with no sign-up.</p>
 
 <h2>What it finds: a small site with {WORDS[len(RUN['missing'])]} dead pages</h2>
-<p>We made a test site of {WORDS[RUN['real_pages']]} pages and put in links to {WORDS[len(RUN['missing'])]} pages that do not exist. On {RUN['read_day']} the free version of Check Engine {RUN['version']} read it,
+<p>We made a test site of {WORDS[RUN['real_pages']]} pages and put in links to {WORDS[len(RUN['missing'])]} pages that do not exist. On {RUN['read_day']} the free version of Check Engine read it,
 found all {WORDS[len(RUN['missing'])]}, and marked them high: "{next(p['title'] for p in RUN['problems'] if 'linked from your own site' in p['title'])}".
 It named {len(RUN['problems']) - 1} other problems in the same run, such as "{next(p['title'] for p in RUN['problems'] if 'sitemap' in p['title'])}".</p>
 {_missing()}

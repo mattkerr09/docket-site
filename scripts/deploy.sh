@@ -315,6 +315,25 @@ echo "==> top Buy gate"
 echo "==> updater mirror cache gate"
 "$PY" scripts/verify_updates_mirror.py --offline || exit 1
 
+# These four read only the built pages and the source, so they run before anything is published: on 2026-12-25 the
+# version-string gate refused a page after the site was already live.
+echo "==> version-string gate"
+"$PY" scripts/verify_version_strings.py
+
+# Same family as the gate above it: a string the site publishes must come from
+# somewhere, not from a default. `render()` used to emit
+# `dateModified = modified or published`, so 58 of 59 dated pages claimed they
+# were last modified on the day they were published — 41 of them on a date no
+# article ever chose.
+echo "==> dateline gate"
+"$PY" scripts/verify_datelines.py
+
+echo "==> media-box gate"
+"$PY" scripts/verify_media_boxes.py
+
+echo "==> no-internal-names gate"
+"$PY" scripts/verify_no_internal_names.py || exit 1
+
 echo "==> push main"
 git push -q origin main
 
@@ -403,20 +422,6 @@ if ! python3 scripts/verify_vendor_match.py; then
   echo "FAIL  vendor mismatch between the site and the build being shipped"
   exit 1
 fi
-
-echo "==> version-string gate"
-"$PY" scripts/verify_version_strings.py
-
-# Same family as the gate above it: a string the site publishes must come from
-# somewhere, not from a default. `render()` used to emit
-# `dateModified = modified or published`, so 58 of 59 dated pages claimed they
-# were last modified on the day they were published — 41 of them on a date no
-# article ever chose.
-echo "==> dateline gate"
-"$PY" scripts/verify_datelines.py
-
-echo "==> media-box gate"
-"$PY" scripts/verify_media_boxes.py
 
 echo "==> deployed-build gate (waits for the CDN)"
 "$PY" scripts/verify_deployed.py --wait 300

@@ -201,7 +201,7 @@ class CheckPageTests(unittest.TestCase):
                     self.assertFalse(repeated, (slug, repeated))
                 self.assertEqual(raw.count('id="try"'), 1)
                 self.assertLess(raw.index('<section class="faq" id="faq">'), raw.index('id="try"'))
-                self.assertLess(raw.index('<h2>Method note</h2>'), raw.index('id="try"'))
+                self.assertNotIn('Method note', raw)
                 self.assertLess(len(re.search(r'<title>(.*?)</title>', raw, re.S)[1]), 60)
                 self.assertLessEqual(len(self.rows[slug]["answer"]), 165)
         self.assertEqual(self.index.count('id="try"'), 1)
@@ -294,8 +294,7 @@ class CheckPageTests(unittest.TestCase):
             with self.subTest(slug=slug):
                 prose = checks.visible(raw)
                 self.assertNotRegex(prose, r"[\u2013\u2014]")
-                article = re.sub(r'<h2>Method note</h2>\s*<p>.*?</p>', ' ', raw, flags=re.S)
-                authored = checks.visible(article)
+                authored = checks.visible(raw)
                 self.assertNotRegex(authored, r"(?i)\b(?:branches|branch|helpers?|supply the condition|"
                                     r"the condition|parsed|evidence|content-bearing|lanes?|revisions?|"
                                     r"ctx|check_id|AST|Jaccard|backend|function)\b")

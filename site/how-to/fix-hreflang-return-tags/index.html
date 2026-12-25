@@ -16,7 +16,7 @@
 <meta name="description" content="Each alternate must link back to the exact same URL and list itself. Fix hreflang return tags with a shared block, plus see what a real crawl caught.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="01b65439563e">
+<meta name="build-id" content="a7e722dafb39">
 <link rel="canonical" href="https://checkengineseo.com/how-to/fix-hreflang-return-tags/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -668,16 +668,17 @@ nav{background:rgba(7,12,13,.72);
 
 <noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>
 <style>
-.offer-slot{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
+.btn>.offer-slot,.btn-ghost>.offer-slot,.offer-then{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.offer-slot::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.bundle-slot::before{content:"  % off, only $  .   until December   "}
+.btn>.offer-slot::before,.btn-ghost>.offer-slot::before,.offer-then::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.btn>.bundle-slot::before,.btn-ghost>.bundle-slot::before{content:"  % off, only $  .   until December   "}
 .offer-then::before{content:"  % off, only $  .   until December   . Then $  .  ."}
 .checkout-price .offer-then::before{font-weight:700}
 .offer-then [hidden]{display:none!important}
 .offer-then [data-sale-then]{white-space:nowrap}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
+a>.bundle-slot{margin-inline-start:0}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
 </style>
@@ -1105,7 +1106,7 @@ link, so fixing that pair would miss the actual fault. Spanish had no alternate
 list to check against itself. Start there by adding the group. Then open each
 version and verify the return links in both directions. Check the language labels
 by hand as well. A match on the address cannot establish which language the page uses.</p>
-<p><strong>hreflang self-reference</strong> (<code>hreflang_self_reference</code>, revision <code>0bb8e8d3</code>). Our <a href="/learn/audit-tool-accuracy/">field audits</a> found issues across the Crawlability &amp; indexing area on 12 of the 14 sites. That figure cannot tell you how often this particular check came up.</p>
+<p><strong>hreflang self-reference</strong>. Our <a href="/learn/audit-tool-accuracy/">field audits</a> found issues across the Crawlability &amp; indexing area on 12 of the 14 sites. That figure cannot tell you how often this particular check came up.</p>
 
 <h2>What a real crawl caught</h2>
 
@@ -1142,7 +1143,6 @@ findings together.</p>
 <p>At least 2 successful pages with hreflang are needed. Source and target addresses are compared without trailing slashes. Self-links and targets not in the successful crawl set are skipped.</p>
 <p>Crawl the target before treating a relationship outside the measured page set as confirmed broken or confirmed complete.</p>
 <p>In our <a href="/learn/audit-tool-accuracy/">field audits</a>, 12 of 14 sites had findings in Crawlability &amp; indexing. Those totals cover the whole area.</p>
-<p>Engine source for this check is <code>hreflang_return_tags</code> in <code>backend/seo_engine/checks/international.py</code>, at revision <code>0bb8e8d3</code>.</p>
 </section>
 <section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>What is an hreflang return tag?</h3><p>If page A lists page B as a language alternate, B must list A in return. That reciprocal declaration is the return tag. Without it the declaration is one-way and search engines ignore it.</p></div><div class="faq-item"><h3>Does every page need to list itself in hreflang?</h3><p>Yes. Each page in the set must include a self-referencing hreflang entry alongside the entries for the other versions. Omitting it is the most common way a set breaks.</p></div><div class="faq-item"><h3>Can hreflang and canonical tags conflict?</h3><p>They can, and it is the conflict that undoes most correct-looking setups. Each language version must canonicalise to itself. A canonical pointing at another language says that page is a duplicate, which removes it from the set.</p></div><div class="faq-item"><h3>Why can't I spot this by viewing the page source?</h3><p>Because nothing is wrong on the page you are looking at. Every tag can be present and valid in isolation; the error exists only in the relationship between two pages, so finding it requires fetching both and comparing them.</p></div><div class="faq-item"><h3>What does 'no return tags' mean?</h3><p>A page lists an alternate that does not list it back, or lists it back at a different URL, such as a variant with a query string or http instead of https. Use the same URL on both sides. A missing trailing slash alone won't trigger the finding.</p></div></div></section>
 </div></article>

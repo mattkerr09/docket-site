@@ -526,7 +526,7 @@ class CrawlerPageTests(unittest.TestCase):
         for slug, row in self.rows.items():
             # The standard product CTA is shared chrome backed by its own facts.
             text = visible(self.raw[slug])
-            allowed = numbers(row)
+            allowed = numbers(row) | numbers(crawlers.parser_words(row['method']['parser']))
             # The two consolidated pages compare both measured spellings.
             peer = {'google-notebooklm': 'notebooklm', 'yandexadditionalbot': 'yandexadditional'}.get(slug)
             if peer:
