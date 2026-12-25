@@ -1,14 +1,20 @@
 name: mac-update-check
 
-# An installed copy updates itself on a clean Mac: the public app is installed, a test feed that exists only on this machine
-# offers the next signed build, and the app downloads it, checks its signature and reopens. Runs on a push to this branch.
-# The offered build is read from the draft release with this run's own token, in one step. It publishes nothing.
+# An installed copy updates itself on a clean Mac, Apple silicon and Intel: the released app is installed with everything a
+# customer has, an exact copy of the update file is offered on this machine only, and the app downloads the published build,
+# checks its signature and reopens. Everything the person had must still be there. Runs on a push to this branch.
+# The check's own files come from a DRAFT release and must match their SHA-256 before anything runs. Results go back there.
 on:
   push:
     branches: [mac-check]
 
 permissions:
-  contents: write # a draft release can be read only with this
+  contents: write # a draft release can be read only with this, and the results are added to it
+
+env:
+  DRAFT: mac-check-1.3.180-177
+  PUBLISHED: v1.3.180
+  CHECK_SHA256: 22c571cb3b4075fc3eda415f262ec066206bbf0f4c61188e1da895f796260d1d
 
 jobs:
   check:
@@ -18,28 +24,33 @@ jobs:
         machine: [macos-15-intel, macos-15]
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 30
-    env:
-      DOCKET_NO_COUNTS: "1"
     steps:
-      - uses: actions/checkout@v4
-        with: {persist-credentials: false}
-      - name: Fetch the offered build from the draft
+      - name: Fetch the check and the published build
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir "$RUNNER_TEMP/offered"
-          gh release download "v$(python3 -c 'import json;print(json.load(open(".github/mac-check/inputs.json"))["to_version"])')" -R "$GITHUB_REPOSITORY" -D "$RUNNER_TEMP/offered" -p '*.app.tar.gz' -p '*.app.tar.gz.sig'
+          set -euo pipefail
+          test "$(gh release view "$DRAFT" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
+          mkdir "$RUNNER_TEMP/offered" "$RUNNER_TEMP/check" "$RUNNER_TEMP/in"
+          gh release download "$DRAFT" -R "$GITHUB_REPOSITORY" -D "$RUNNER_TEMP/in" -p check.zip
+          echo "$CHECK_SHA256  $RUNNER_TEMP/in/check.zip" | shasum -a 256 -c -
+          ditto -x -k "$RUNNER_TEMP/in/check.zip" "$RUNNER_TEMP/check"
+          gh release download "$PUBLISHED" -R "$GITHUB_REPOSITORY" -D "$RUNNER_TEMP/offered" -p '*.app.tar.gz' -p '*.app.tar.gz.sig'
       - name: Install, update and reopen
+        id: walk
         env:
+          DOCKET_NO_COUNTS: "1"
           OFFERED: ${{ runner.temp }}/offered
-        run: python3 -u .github/mac-check/update_check.py
-      - name: Keep the pictures and logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: mac-update-check-${{ matrix.machine }}
-          path: |
-            ${{ runner.temp }}/mac-check/*.png
-            ${{ runner.temp }}/mac-check/*.log
-          if-no-files-found: warn
-          retention-days: 7
+        run: python3 -u "$RUNNER_TEMP/check/run.py"
+      - name: Put the results into the draft
+        if: ${{ !cancelled() && steps.walk.outcome != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/out"
+          cd "$RUNNER_TEMP/mac-check"
+          for f in *.png *.log kept.json; do if [ -f "$f" ]; then cp "$f" "$RUNNER_TEMP/out/"; fi; done
+          zip="$RUNNER_TEMP/result-${{ matrix.machine }}-$GITHUB_RUN_ID.zip"
+          ditto -c -k "$RUNNER_TEMP/out" "$zip"
+          gh release upload "$DRAFT" "$zip" -R "$GITHUB_REPOSITORY"
