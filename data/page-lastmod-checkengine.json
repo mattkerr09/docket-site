@@ -2,7 +2,7 @@
  "about/index.html": {
   "changed_in_build": false,
   "date": "2026-12-25",
-  "hash": "d87bb86a4e956276"
+  "hash": "38d905d8948ace4c"
  },
  "ai-assistants/index.html": {
   "changed_in_build": false,
@@ -1471,18 +1471,18 @@
  },
  "download/index.html": {
   "changed_in_build": false,
-  "date": "2026-12-22",
-  "hash": "33605333368f8cd9"
+  "date": "2026-12-25",
+  "hash": "9de54c2b0c791e44"
  },
  "facts/index.html": {
   "changed_in_build": false,
   "date": "2026-12-25",
-  "hash": "4aedbff71d755416"
+  "hash": "92ab6420e44fc4d7"
  },
  "faq/index.html": {
   "changed_in_build": false,
-  "date": "2026-12-22",
-  "hash": "e6d241c429b1be90"
+  "date": "2026-12-25",
+  "hash": "a8836b7657456025"
  },
  "for/agencies/index.html": {
   "changed_in_build": false,
@@ -1862,7 +1862,7 @@
  "index.html": {
   "changed_in_build": false,
   "date": "2026-12-25",
-  "hash": "d0577d7bb628d329"
+  "hash": "a069e13ab6236e05"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -2072,7 +2072,7 @@
  "learn/what-docket-checks/index.html": {
   "changed_in_build": false,
   "date": "2026-12-25",
-  "hash": "eb26c079eea8e8e3"
+  "hash": "28a8f40098ad4f79"
  },
  "learn/what-is-a-404-error/index.html": {
   "changed_in_build": false,
@@ -2146,8 +2146,8 @@
  },
  "legal/privacy/index.html": {
   "changed_in_build": false,
-  "date": "2026-12-22",
-  "hash": "bfe186a20f0124ca"
+  "date": "2026-12-25",
+  "hash": "d97931a4e69374b7"
  },
  "legal/refunds/index.html": {
   "changed_in_build": false,
