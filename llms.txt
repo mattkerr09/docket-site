@@ -10,10 +10,9 @@ New Year sale: 27% off, only $28.47 until January 31. Buy applies NEWYEAR27 for 
 
 ## Is Check Engine SEO free? What does it cost?
 
-Free, with no account, no key and no time limit. You get your score and every problem
-by name, worst first, each with how serious it is and the area it's in. The worst one
-comes in full with its fix and markup. Buying opens the fix for every other problem,
-in the order to fix them, with the markup to paste and the PDF report.
+Free, with no account, no key and no time limit. See your score and every problem by
+name, worst first. Each entry tells you how serious it is. When a fix is available for
+the top problem, the app explains it in full and includes any code to paste.
 
 What it costs: 27% off, only $28.47 until January 31. You pay once for every fix.
 There is no subscription, no renewal date and nothing to cancel. Priced in US dollars.
@@ -149,6 +148,15 @@ Michigan, United States.
   and distinguishes them from training crawlers like GPTBot, which many sites block
   deliberately. It also says what Google-Extended does: it governs Gemini training and
   Gemini Apps, not AI Overviews, which follow Googlebot.
+- Can I tell whether Google indexed a page? If you’ve verified your site with Google,
+  Check Engine can ask Google about a specific page using your Search Console
+  credentials. IndexNow tells search engines a page changed. It doesn’t show the page
+  is indexed. How index checks work
+- Will my license work offline? Once the app first checks your key online, the license
+  works offline for up to 14 days.
+- What if I can’t find my key? Look in the receipt email or write to
+  support@checkengineseo.com. Matthew Kerr builds Check Engine and reads the support
+  inbox himself.
 
 ## Key pages
 
