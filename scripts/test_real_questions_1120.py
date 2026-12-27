@@ -103,7 +103,14 @@ def check_current_inventory(site, pages):
         assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', entry.findtext('{*}lastmod')), name
         for schema in blocks(raw):
             if schema.get('@type') == 'SoftwareApplication' and 'offers' in schema:
-                assert schema['offers'] == _price_offers(any(o['price'] == '0' for o in schema['offers'])), name
+                offers, shared = schema['offers'], _price_offers(any(o['price'] == '0' for o in schema['offers']))
+                if name == 'index.html':
+                    # The home page words its two offers as its own cards do. Everything else must equal the shared offers.
+                    text = ' '.join(re.sub(r'<[^>]+>', '', re.sub(r'<script.*?</script>', '', raw, flags=re.S)).split())
+                    for offer in offers:
+                        assert offer['description'] in text, (name, offer['description'])
+                    offers, shared = ([{k: v for k, v in o.items() if k != 'description'} for o in group] for group in (offers, shared))
+                assert offers == shared, name
     assert BASE + '/' in urls
     return urls
 

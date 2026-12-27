@@ -6,7 +6,6 @@ from pathlib import Path
 import re
 import unittest
 
-from test_home_names_both_systems_and_next_steps import Links
 from verify_structured_data_matches_page import visible
 
 
@@ -19,7 +18,8 @@ OLD_WORDING = re.compile(
 )
 COPY_FILES = {".html", ".js", ".json", ".mjs", ".py", ".txt", ".xml"}
 HOME_BUTTONS = {
-    "home-try-free": "Download for Mac (Apple silicon)",
+    "home-try-free": "Apple silicon",
+    "home-try-free-intel": "Intel Mac",
     "home-hero-win": "Download for Windows",
 }
 
@@ -53,12 +53,12 @@ class FiftyOffWordingTests(unittest.TestCase):
     def test_home_hero_download_labels(self):
         raw = (SITE / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("product-hunt-welcome", raw)  # the greeting was removed on 2026-12-16 (CEO)
-        hero = re.search(r'<section class="hero-sec">.*?</section>', raw, re.S)
+        hero = re.search(r'<section class="wrap hero"[^>]*>.*?</section>', raw, re.S)
         self.assertIsNotNone(hero)
-        labels = {attrs.get("data-ev-button"): label
-                  for attrs, label in Links(hero[0]).links if attrs.get("data-ev") == "Download"}
+        labels = {button: visible(words) for button, words in re.findall(
+            r'<a\b[^>]*data-ev="Download" data-ev-button="([^"]+)"[^>]*>(.*?)</a>', hero[0], re.S)}
         for button, label in HOME_BUTTONS.items():
-            self.assertEqual(labels.get(button), label, button)
+            self.assertEqual(labels.get(button, "").strip().lower(), label.lower(), button)
 
 
 if __name__ == "__main__":

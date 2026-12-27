@@ -12,6 +12,9 @@ READ = "20 November 2026"
 AUDIT = "https://ahrefs.com/site-audit"
 FREE = "https://ahrefs.com/webmaster-tools"
 PLANS = "https://ahrefs.com/pricing"
+STARTER = "https://ahrefs.com/blog/starter-plan/"
+STARTER_READ = "27 December 2026"
+STARTER_PRICE = 29
 CONTENT = "https://ahrefs.com/blog/content-audit/"
 # Supplied pricing-table and Webmaster Tools readings, including the addendum.
 FREE_CREDITS = 5_000
@@ -123,12 +126,13 @@ and links to other sites are free to crawl.</li>
 
 <h2>Read both paid crawl limits</h2>
 <p>Ahrefs' pricing page includes Site Audit and Always-on audit in Lite. Standard includes
-Lite's features, and Advanced adds HTTP authentication in Site Audit. These are the monthly
-billing figures and crawl limits read on that page:</p>
+Lite's features, and Advanced adds HTTP authentication in Site Audit. The table gives the monthly
+billing figures and crawl limits for Lite, Standard and Advanced:</p>
 <div class="wrap-tbl"><table class="cmp">
 <caption>Ahrefs monthly prices and Site Audit limits</caption>
 <thead><tr><th scope="col">Plan</th><th scope="col">Monthly billing</th><th scope="col">Crawl credits per month</th><th scope="col">Max pages per project</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
+<p>Ahrefs also offers Starter at ${STARTER_PRICE:.2f} a month with limited Site Audit access. Read {source_link("Ahrefs Starter", STARTER)} on {STARTER_READ}.</p>
 <p>Prices exclude tax. Lite's monthly credit total does not allow a single project to pass
 its page cap. Standard and Advanced also have separate monthly allowances and project caps.
 Check both before putting a large site on a plan.</p>
@@ -203,7 +207,7 @@ For Check Engine's license and refund terms, read <a href="/pricing/">our pricin
         desc=f"Ahrefs Site Audit alternative that's cheaper: Ahrefs Lite is ${lite_price:.2f} a month and Check Engine SEO is paid once. Read {READ}.",
         h1="Ahrefs Site Audit alternative that's cheaper",
         crumb='<a href="/">Check Engine</a> / <a href="/vs/">Compare</a> / Ahrefs',
-        body=body, modified="2026-12-21",
+        body=body, modified="2026-12-27",
         faq=[
             ("How many free Ahrefs crawl credits does a verified project get?",
              f"Ahrefs Free gives {FREE_CREDITS:,} crawl credits per verified project per month. "

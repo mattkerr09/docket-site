@@ -821,8 +821,8 @@ def write_llms_txt() -> None:
         "Scheduled re-audits run only while Docket is open: the schedule is a thread "
         "inside the app, so quitting it stops the clock.")
 
-    # The buyer's questions, from the homepage's own FAQ list rather than
-    # restated, so the answers here are the answers there.
+    # The questions buyers ask an assistant, then the home page's own that they do not cover.
+    import llms_questions
     import html as _html
     import re as _re
 
@@ -830,7 +830,7 @@ def write_llms_txt() -> None:
         return _html.unescape(_re.sub(r"<[^>]+>", "", text))
 
     out += ["", "## Frequently asked questions", ""]
-    out += facts(*(f"{plain(q)} {plain(a)}" for q, a in home.FAQ))
+    out += facts(*(f"{plain(q)} {plain(a)}" for q, a in llms_questions.questions(home.FAQ)))
 
     out += ["", "## Key pages", ""]
     out += links(

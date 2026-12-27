@@ -21,8 +21,10 @@ FALLBACK_PREFIX = f"{ENDPOINT}?src=site-dl&to="
 FALLBACK = FALLBACK_PREFIX + DMG
 DOWNLOAD_HREF = re.compile(r"/dl/\?src=([a-z0-9_.-]+)&to=([^&?#]+)")
 RELEASE_DIR = f"{REPO}/releases/download/{RELEASE}/"
-BUNDLES = {f"{RELEASE_DIR}Docket-{RELEASE.lstrip('v')}-{arch}.mcpb"
-           for arch in ("macos", "windows-x64", "linux-x86_64")}
+# Windows can be a version behind the Mac; its Claude extension comes from the same release as its installer.
+WINDOWS_RELEASE = re.search(r"/releases/download/(v[\d.]+)/", WIN_SETUP)[1]
+BUNDLES = {f"{REPO}/releases/download/{release}/Docket-{release.lstrip('v')}-{arch}.mcpb"
+           for arch, release in (("macos", RELEASE), ("windows-x64", WINDOWS_RELEASE), ("linux-x86_64", RELEASE))}
 EXPECTED_TARGETS = BUNDLES | {url for url in (DMG, INTEL_DMG, WIN_SETUP) if url}
 DIRECT_FILES = {("download/index.html", RELEASE_DIR + "SHA256SUMS"), ("download/index.html", LINUX)}
 

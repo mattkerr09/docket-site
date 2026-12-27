@@ -25,10 +25,10 @@ def main() -> int:
         assert NOTE in R.windows_download("t")
     # A buyer needs the note beside the installer, not on the front page.
     src = (ROOT / "scripts" / "articles" / "home.py").read_text(encoding="utf-8")
-    assert 'answer = "Yes. Same product, new name."' in src
+    assert '"Yes. Same product, new name."' in src
     raw = (ROOT / "site/index.html").read_text(encoding="utf-8")
-    hero = re.search(r'<section class="hero-sec">.*?</section>', raw, re.S)
-    faq = re.search(r'<section class="faq" id="faq">.*?</section>', raw, re.S)
+    hero = re.search(r'<section class="wrap hero"[^>]*>.*?</section>', raw, re.S)
+    faq = re.search(r'<section class="entry" id="faq"[^>]*>.*?</section>', raw, re.S)
     assert faq and raw.count(NOTE) == 0
     assert hero and NOTE not in hero[0]
     download = (ROOT / "site/download/index.html").read_text(encoding="utf-8")

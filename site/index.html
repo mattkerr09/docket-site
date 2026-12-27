@@ -1,745 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="check-engine-page">
 <head>
 <meta charset="UTF-8">
-<script>(function(n){var u=n.userAgent||'';if(/iPhone|iPad|iPod|Android|Mobi/i.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1))return;if(/Windows NT/.test(u))document.documentElement.classList.add('win');else if(/Macintosh/.test(u))document.documentElement.classList.add('mac')})(navigator)</script>
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="msvalidate.01" content="34D102FD9C044A2BDA597B176842725B" />
-<!-- The only way to set a referrer policy on a host that cannot send headers,
-     and GitHub Pages cannot. Browsers honor the meta form. strict-origin-when-cross-origin
-     sends the full URL to ourselves, the origin only to other sites, and nothing when
-     leaving HTTPS. There is no meta equivalent for X-Content-Type-Options, so that one
-     stays unset here and is not worth chasing. -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Check Engine: SEO audit for Mac and Windows</title>
-<meta name="description" content="27% off, only $28.47 until January 31 · SEO audits for Mac and Windows. Try it free. Pro gives you a list of fixes in order.">
-<meta name="theme-color" content="#070C0D">
-<meta name="color-scheme" content="dark">
-<meta name="build-id" content="ebd59835da1e">
+<meta name="description" content="Check up to 25 pages online or audit your whole site free on Mac or Windows. Pay once for the full SEO fix plan and PDF reports across all your sites.">
+<meta name="theme-color" content="#f4f4ed">
+<meta name="color-scheme" content="light">
+<meta name="build-id" content="eaed68091e03">
 <link rel="canonical" href="https://checkengineseo.com/">
-<link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/check-engine-home.css">
+<noscript><style>.check-engine-page .send :is(.mail-label,svg){display:none}</style></noscript>
 <meta property="og:type" content="website">
-<meta property="og:title" content="SEO audits that tell you what to fix, in order">
-<meta property="og:description" content="27% off, only $28.47 until January 31 · SEO audits for Mac and Windows. Try it free. Pro gives you a list of fixes in order.">
+<meta property="og:title" content="See what to fix first on your website.">
+<meta property="og:description" content="Check up to 25 pages online or audit your whole site free on Mac or Windows. Pay once for the full SEO fix plan and PDF reports across all your sites.">
 <meta property="og:url" content="https://checkengineseo.com/">
 <meta property="og:site_name" content="Check Engine SEO">
 <meta property="og:image" content="https://checkengineseo.com/og.png?v=20261108-win">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SEO audits that tell you what to fix, in order">
-<meta name="twitter:description" content="27% off, only $28.47 until January 31 · SEO audits for Mac and Windows. Try it free. Pro gives you a list of fixes in order.">
+<meta name="twitter:title" content="See what to fix first on your website.">
+<meta name="twitter:description" content="Check up to 25 pages online or audit your whole site free on Mac or Windows. Pay once for the full SEO fix plan and PDF reports across all your sites.">
 <meta name="twitter:image" content="https://checkengineseo.com/og.png?v=20261108-win">
-<style>
-
-@font-face{font-family:'DM Sans';src:url('/fonts/dmsans-latin.woff2') format('woff2');
-  font-weight:100 1000;font-style:normal;font-display:swap}
-
-
-:root{
-
-  --bg:#070C0D;--surface:#0D1517;--surface-2:#111A1D;--surface-3:#172225;
-  --text:#EAF2F1;--text-mid:#A9B8B8;--text-dim:#8B9C9C;
-
-  --brand:#2DD4BF;--brand-light:#5EEAD4;--brand-soft:rgba(45,212,191,.10);
-  --on-accent:#04100F;
-
-  --ok-rgb:74,222,128;--warn-rgb:251,191,36;--bad-rgb:248,113,113;
-  --ok:rgb(var(--ok-rgb));--warn:rgb(var(--warn-rgb));--bad:rgb(var(--bad-rgb));
-
-  --bad-text:#FF9C92;
-  --border:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.17);
-
-
-  --grad:linear-gradient(112deg,#7FF0E4 0%,#2DD4BF 46%,#22D3EE 100%);
-  --grad-btn:linear-gradient(180deg,#84E1DB 0%,#2DD4BF 100%);
-  --grad-line:linear-gradient(90deg,transparent,#7FF0E4,#2DD4BF,#22D3EE,transparent);
-  --lift:0 1px 0 0 rgba(255,255,255,.055) inset,0 0 0 1px rgba(255,255,255,.03) inset,0 18px 40px -24px rgba(0,0,0,.85);
-  --lift-lg:0 2px 0 0 rgba(255,255,255,.07) inset,0 0 0 1px rgba(255,255,255,.04) inset,0 60px 130px -40px rgba(0,0,0,.95);
-
-  --radius:5px;--radius-sm:3px;
-
-  --t-3xs:0.625rem;--t-2xs:0.6875rem;--t-xs:0.75rem;--t-sm:0.8125rem;--t-base:0.875rem;--t-md:0.9375rem;--t-lg:1.0rem;--t-xl:1.125rem;--t-2xl:1.5rem;
-
-  --radius-md:9px;--radius-lg:13px;--radius-pill:99px;
-  --display:'DM Sans',-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
-  --sans:'DM Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-
-  --sec-y:clamp(3.25rem,7vw,6.6rem);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:var(--t-xl);
-  line-height:1.66;-webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;overflow-x:hidden;
-  font-feature-settings:"ss03"}
-
-
-a{color:var(--brand-light);text-decoration:none;transition:color .16s}
-
-main :is(p,li,td,dd,figcaption,blockquote) a:not([class]){text-decoration:underline;
-  text-underline-offset:.15em;text-decoration-thickness:from-font}
-
-:not(pre)>code{overflow-wrap:anywhere}
-
-.eyebrow,.split-phase,.mock-rank,.rank-row .n,.split-list .n{font-family:var(--mono)}
-
-.split-list{flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.eyebrow{font-weight:600}
-table{border-collapse:collapse}
-th,td{border-bottom:1px solid var(--border)}
-th{font-family:var(--mono);font-size:var(--t-xs);letter-spacing:.08em;
-  text-transform:uppercase;color:var(--text-mid);font-weight:600}
-code,kbd,samp{background:var(--surface-2);border:1px solid var(--border)}
-::selection{background:var(--brand);color:var(--on-accent)}
-@media(hover:hover){a:hover{color:var(--text);text-decoration:underline}}
-.wrap{width:min(820px,calc(100% - 2rem));margin:0 auto}
-.wrap-wide{width:min(1080px,calc(100% - 2rem));margin:0 auto}
-
-nav{position:sticky;top:0;z-index:20;background:rgba(7,12,13,.88);
-  backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px;gap:1rem}
-.nav-brand{display:flex;align-items:center;gap:.55rem;font-weight:700;color:var(--text);
-  font-size:var(--t-xl);letter-spacing:-.02em}
-.nav-brand i{font-style:normal;font-family:var(--mono);font-weight:600;font-size:var(--t-xs);
-  letter-spacing:.04em;color:var(--brand);margin-left:.28em;
-  border:1px solid var(--brand);border-radius:var(--radius-sm);padding:.02em .3em}
-.nav-brand:hover{text-decoration:none;color:var(--brand-light)}
-
-.nav-brand span{white-space:nowrap}.nav-brand{flex-shrink:0}
-.nav-links{display:flex;gap:1.3rem;font-size:var(--t-md)}
-.nav-links a{color:var(--text-mid)}
-@media(hover:hover){.nav-links a:hover{color:var(--text);text-decoration:none}}
-@media(max-width:780px){
-
-  .nav-inner{flex-wrap:wrap;row-gap:.55rem;height:auto;min-height:60px;
-    padding-bottom:.5rem}
-
-  .nav-links{order:3;width:100%;gap:.55rem .8rem;font-size:var(--t-base);
-    flex-wrap:wrap;padding-bottom:.15rem}
-  .nav-links a{white-space:nowrap}
-
-  .hero-cta{gap:.6rem}
-  .hero-cta>*{width:100%;text-align:center}
-}
-
-.nav-more{display:none}
-
-@media(max-width:1000px){
-  .nav-inner{flex-wrap:nowrap;padding-bottom:0;gap:.5rem}
-  .nav-links{display:none}
-  .nav-more{display:block;margin-left:auto}
-  .nav-more>summary{list-style:none;cursor:pointer;min-width:44px;min-height:44px;display:flex;
-    align-items:center;justify-content:center;border:1px solid var(--border);
-    border-radius:var(--radius-md);color:var(--text);font-size:1.15rem}
-  .nav-more>summary::-webkit-details-marker{display:none}
-  .nav-more[open] .nav-more-links{position:absolute;left:0;right:0;top:100%;z-index:30;
-    display:grid;padding:.4rem 1rem .8rem;background:var(--bg);border-bottom:1px solid var(--border)}
-  .nav-more-links a{min-height:44px;display:flex;align-items:center;color:var(--text-mid)}
-}
-
-@media(max-width:420px){.nav-inner{gap:.3rem}.nav-brand{font-size:15px;gap:.4rem}.nav-brand svg{width:20px;height:20px}nav .btn{white-space:nowrap;padding:.5rem .65rem;font-size:.86rem}}
-@media(max-width:380px){.nav-brand{font-size:14px}.nav-brand i{font-size:.6rem;margin-left:.2em}nav .btn{padding:.5rem .5rem;font-size:.8rem}}
-
-@media(max-width:340px){.nav-brand i{display:none}.nav-inner{gap:.2rem}.nav-brand{font-size:13px;gap:.3rem}.nav-brand svg{width:18px;height:18px}nav .btn{padding:.45rem .4rem;font-size:.74rem}}
-
-.btn{display:inline-block;background:var(--brand);
-  color:var(--on-accent);font-weight:600;box-shadow:none;
-  none;
-  padding:0.6rem 1.2rem;border-radius:var(--radius-md);font-size:var(--t-md);border:0;cursor:pointer}
-.btn:hover{background:var(--brand-light);color:var(--on-accent);text-decoration:none}
-.btn-ghost{display:inline-block;border:1px solid var(--border-strong);color:var(--text-mid);
-  padding:.6rem 1.1rem;border-radius:var(--radius-md);font-size:var(--t-md);font-weight:600}
-.btn-ghost:hover{background:var(--surface-2);color:var(--text);text-decoration:none}
-
-article{padding:2.8rem 0 4.5rem}
-.foot-h{font-size:var(--t-sm);font-weight:600;letter-spacing:.02em;text-transform:none;
-  color:var(--text);margin:0 0 .55rem;font-family:var(--sans)}
-.crumb{font-family:var(--mono);font-size:var(--t-xs);color:var(--text-dim);
-  text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
-.crumb a{color:var(--text-dim)}
-
-
-article{overflow-wrap:break-word}article p a,article li a,article td a{overflow-wrap:anywhere}
-.byline{font-size:.86rem;color:var(--text-dim);margin:-.4rem 0 1.6rem;line-height:1.5}
-.byline .sep{opacity:.5;padding:0 .35em}
-h1{font-size:2.3rem;font-weight:600;line-height:1.14;letter-spacing:-.03em;margin-bottom:1rem;
-  color:var(--text)}
-h2{font-size:var(--t-2xl);letter-spacing:-.02em;font-weight:600;margin:2.6rem 0 .9rem}
-h3{font-size:var(--t-xl);margin:1.7rem 0 .5rem}
-p{color:var(--text-mid);margin-bottom:1rem}
-strong{color:var(--text);font-weight:700}
-.lede{font-size:var(--t-xl);color:var(--text);margin-bottom:1.4rem}
-ul,ol{color:var(--text-mid);margin:0 0 1.1rem 1.25rem}
-li{margin-bottom:.42rem}
-blockquote{border-left:3px solid var(--brand);padding:.2rem 0 .2rem 1.1rem;
-  margin:1.3rem 0;color:var(--text)}
-code{font-family:var(--mono);font-size:var(--t-base);background:var(--surface-2);
-  padding:.14em .4em;border-radius:var(--radius);color:var(--brand-light)}
-pre{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:1rem 1.1rem;overflow-x:auto;margin:1.2rem 0;font-size:var(--t-base);line-height:1.6}
-pre code{background:0;padding:0;color:var(--text-mid)}
-
-table.cmp{width:100%;border-collapse:collapse;margin:1.4rem 0;font-size:var(--t-md)}
-table.cmp th,table.cmp td{text-align:left;padding:0.6rem 0.7rem;
-  border-bottom:1px solid var(--border);vertical-align:top}
-table.cmp th{color:var(--text-dim);font-size:var(--t-xs);text-transform:uppercase;
-  letter-spacing:.06em;font-weight:700}
-table.cmp td:first-child{color:var(--text);font-weight:600}
-.yes{color:var(--ok);font-weight:700}
-.no{color:var(--bad)}
-.wrap-tbl{overflow-x:auto;margin:1.4rem 0}
-
-.callout{background:var(--surface);border:1px solid var(--border);box-shadow:var(--lift);
-  border-left:3px solid var(--brand);border-radius:var(--radius-sm);
-  padding:1rem 1.2rem;margin:1.5rem 0}
-.callout p:last-child{margin-bottom:0}
-.callout-title{color:var(--brand-light);font-weight:700;font-size:var(--t-sm);
-  text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4rem}
-
-.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:.8rem;margin:1.6rem 0}
-.stat{background:var(--surface);border:1px solid var(--border);box-shadow:var(--lift);
-  border-radius:var(--radius-sm);padding:1rem 1.1rem}
-.stat b{display:block;font-size:1.85rem;letter-spacing:-.03em;color:var(--text);
-  line-height:1.1;font-weight:700}
-.stat span{font-size:var(--t-sm);color:var(--text-dim)}
-
-footer{border-top:1px solid var(--border);padding:2.6rem 0 3rem;margin-top:3rem;
-  font-size:var(--t-base);color:var(--text-dim)}
-.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-  gap:1.6rem;margin-bottom:2rem}
-.foot-grid h4{font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.08em;
-  color:var(--text-dim);margin-bottom:.6rem;font-weight:700}
-.foot-grid a{display:block;color:var(--text-mid);padding:0.2rem 0;font-size:var(--t-md)}
-
-@media(max-width:720px){
-  .nav-links a{display:inline-flex;align-items:center;min-height:44px}
-
-  .nav-links{gap:1rem 1.15rem}
-  .foot-grid a{min-height:44px;display:flex;align-items:center;padding:0}
-
-  .sub button,.sub .btn,.nav-brand{min-height:44px}
-  .nav-brand{display:inline-flex;align-items:center}
-}
-.foot-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  border-top:1px solid var(--border);padding-top:1.3rem}
-
-
-body.landing article{padding:0}
-.hero-sec{padding:3.2rem 0 4.5rem;position:relative;overflow:hidden}
-
-
-.hero-sec::before{content:"";position:absolute;inset:0 -10% auto -10%;height:100%;
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.038) 0 1px,transparent 1px 72px),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.038) 0 1px,transparent 1px 72px);
-  background-position:center top;
-  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);
-  mask-image:linear-gradient(180deg,#000 55%,transparent);
-  pointer-events:none;z-index:0}
-.hero-grid{position:relative;z-index:1}
-
-
-
-
-.will-reveal{--rx:0;--ry:26px;--rs:1;opacity:0;
-  transform:translate(var(--rx),var(--ry)) scale(var(--rs));
-  transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
-.will-reveal.is-in{opacity:1;transform:none}
-.will-reveal.rd1{transition-delay:.08s}
-.will-reveal.rd2{transition-delay:.16s}
-.will-reveal.rd3{transition-delay:.24s}
-@media(prefers-reduced-motion:reduce){.will-reveal.rd1,.will-reveal.rd2,.will-reveal.rd3{transition-delay:0s}}
-.grid-3 > .will-reveal:nth-child(odd){--rx:-38px;--ry:8px}
-.grid-3 > .will-reveal:nth-child(even){--rx:38px;--ry:8px}
-.split > .will-reveal:nth-child(1){--rx:-46px;--ry:0}
-.split > .will-reveal:nth-child(2){--rx:46px;--ry:0}
-
-@media(max-width:720px){
-  .grid-3 > .will-reveal:nth-child(odd),.grid-3 > .will-reveal:nth-child(even),
-  .split > .will-reveal:nth-child(1),.split > .will-reveal:nth-child(2){--rx:0;--ry:22px}
-}
-@media(prefers-reduced-motion:reduce){.will-reveal,.will-reveal.is-in{opacity:1;transform:none;transition:none}}
-
-.shot-finding{margin:2.4rem auto 0;max-width:min(100%,980px)}
-.shot-finding img{box-shadow:var(--lift)}
-.cta-shot{margin:1.8rem auto 0;max-width:min(100%,760px)}
-.cta-shot img{display:block;width:100%;height:auto;border-radius:var(--radius-lg);
-  border:1px solid var(--border-strong);box-shadow:var(--lift)}
-.hero-media{margin:2.6rem 0 0;position:relative}
-.hero-media-wrap{position:relative;z-index:1}
-.hero-video{display:block;width:100%;height:auto;border-radius:var(--radius-lg);
-  border:1px solid var(--border-strong);background:var(--surface);
-  box-shadow:var(--lift-lg)}
-.hero-media figcaption{margin-top:.9rem;font-size:var(--t-sm);color:var(--text-dim);
-  line-height:1.5;max-width:62ch}
-.hero-media figcaption strong{color:var(--text-mid);font-weight:600}
-.demo-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius-lg);
-  border:1px solid var(--border-strong);background:var(--surface);box-shadow:var(--lift-lg)}
-
-
-
-
-.shot{margin:2.6rem auto 0;max-width:min(100%,1100px)}
-.split + .shot,.split + figure{margin-top:2.6rem}
-.shot img{display:block;width:100%;height:auto;border-radius:var(--radius-lg);
-  border:1px solid var(--border-strong);background:var(--surface);box-shadow:var(--lift-lg)}
-.shot figcaption{margin-top:0.8rem;color:var(--text-dim);font-size:var(--t-md);
-  line-height:1.6;max-width:62ch;margin-inline:auto;text-align:center}
-.shot figcaption strong{color:var(--text)}
-@media(max-width:640px){.shot figcaption{text-align:left}}
-
-
-.rank-demo{display:grid;gap:.6rem;margin:2rem 0 0}
-.rank-row{display:flex;align-items:center;gap:.9rem;background:var(--surface-2);
-  border:1px solid var(--border);border-radius:var(--radius-md);padding:0.8rem 1rem;
-  font-size:var(--t-md);color:var(--text-mid)}
-.rank-row .n{flex:none;width:26px;height:26px;border-radius:var(--radius-md);display:grid;
-  place-items:center;font-family:var(--mono);font-size:var(--t-xs);font-weight:600;
-  background:var(--surface-3);color:var(--text-dim)}
-.rank-row.hot .n{background:var(--brand);color:var(--on-accent)}
-.rank-row.hot{color:var(--text);border-color:var(--brand)}
-
-
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2.2rem;max-width:820px;
-  align-items:center;position:relative}
-@media(max-width:940px){.hero-grid{grid-template-columns:1fr;gap:2.4rem}}
-
-.hero-free-line{font-size:var(--t-md);color:var(--text);line-height:1.55;margin:0 0 1.1rem;max-width:34rem}
-.hero-free-line strong{color:var(--brand-light);font-weight:600}
-
-.hero-grid{grid-template-areas:"main" "fig" "notes"}
-.hero-main{grid-area:main;min-width:0}
-.hero-notes{grid-area:notes;min-width:0}
-.hero-free{margin:0;align-self:start;grid-area:fig}
-.hero-free img{display:block;width:100%;height:auto;border:1px solid var(--border-strong);border-radius:var(--radius-md);
-  box-shadow:var(--lift)}
-.hero-free figcaption{margin-top:.7rem;font-size:var(--t-sm);color:var(--text-dim);line-height:1.5}
-.hero-free figcaption strong{color:var(--text-mid);font-weight:600}
-@media(min-width:941px){
-  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);max-width:1080px;gap:2.6rem;align-items:start;
-    grid-template-areas:"main fig" "notes notes"}
-
-  .hero-notes{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:2.6rem;align-items:start}
-  .hero-notes>.metrics,.hero-notes>.hero-note{grid-column:1/-1}
-  .hero-grid .hero-h1{font-size:clamp(2.4rem,3.8vw,3.4rem)}
-  .hero-free{margin-top:.2rem}
-}
-
-.price-card{padding:1.15rem 1.25rem 1rem;border:1px solid var(--border-strong);border-radius:var(--radius-lg);
-  background:var(--surface);margin:0 0 1.2rem}
-.price-card-h{font-family:var(--display);font-weight:600;font-size:var(--t-xl);line-height:1.25;margin:0 0 .55rem;
-  letter-spacing:-.01em}
-.price-card .price-line{margin:0 0 .9rem;font-size:var(--t-md)}
-.price-card .hero-cta{margin-bottom:.8rem}
-.price-facts .price-req{margin:0 0 .5rem}
-.price-facts .hero-free-line{font-size:var(--t-base);margin:0 0 .7rem;max-width:none}
-.price-facts{margin:0 0 1.1rem}
-.hero-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .9rem}
-.pill{font-size:var(--t-sm);color:var(--text-mid);border:1px solid var(--border-strong);border-radius:999px;
-  padding:.2rem .7rem;background:var(--brand-soft);white-space:nowrap}
-.free-paid{margin:0 0 1.2rem}
-.free-paid table{width:100%;min-width:0;border-collapse:collapse;font-size:var(--t-sm);line-height:1.45}
-.free-paid caption{text-align:left;font-family:var(--display);font-weight:600;font-size:var(--t-lg);color:var(--text);
-  padding:0 0 .6rem}
-.free-paid th,.free-paid td{padding:.6rem .7rem;border-bottom:1px solid var(--border-strong);text-align:left;vertical-align:top}
-.free-paid thead th{color:var(--text-mid);font-weight:600;white-space:nowrap}
-.free-paid tbody th{color:var(--text);font:inherit;letter-spacing:0;text-transform:none}
-.free-paid td{color:var(--brand-light);font-weight:600}
-.free-paid td.not{color:var(--text-dim);font-weight:400}
-.hero-maker{font-size:var(--t-md);color:var(--text);line-height:1.55;margin:0 0 1rem;max-width:34rem}
-.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);
-  font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--brand-light);
-  background:var(--brand-soft);
-  border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:0.55rem 1rem;
-  margin-bottom:1.9rem}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;
-  background:var(--ok);box-shadow:0 0 0 3px rgba(var(--ok-rgb),.18)}
-
-@media(max-width:480px){
-  .eyebrow{white-space:nowrap;font-size:clamp(.58rem,2.9vw,.7rem);letter-spacing:.07em;padding:.45rem .7rem;margin-bottom:1.1rem}
-}
-
-
-.hero-h1{font-family:var(--display);font-weight:600;
-
-  font-size:clamp(2.5rem,5.6vw,3.5rem);line-height:1.02;letter-spacing:-.035em;
-  margin:0 0 1.3rem;max-width:15ch}
-
-h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
-.hero-h1 em{display:block}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  h1 em,h2 em,h3 em,.hero-h1 em{
-    background-image:var(--grad);-webkit-background-clip:text;background-clip:text;
-    color:transparent}
-}
-@media print{h1 em,h2 em,h3 em{background-image:none;color:var(--brand-light)}}
-.hero-h1 em{font-style:normal;color:var(--brand);display:block;
-  -webkit-text-fill-color:currentColor}
-.hero-sub{font-size:var(--t-xl);color:var(--text-mid);max-width:33rem;margin-bottom:1.9rem;line-height:1.6}
-.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
-
-.dl-win,.mac-alt{display:none}
-html:not(.mac):not(.win) a.dl-win{display:inline-block}
-html:not(.mac):not(.win) .buy-strip span.dl-win{display:inline}
-html:not(.mac):not(.win) a.article-download:not(.btn){margin-left:.4em}
-.win .dl-win{display:inline-block;order:-1}
-.win .dl-mac{display:none}
-.win .mac-alt{display:block}
-.win .hero-cta .buy-btn{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}
-.win .hero-cta .buy-btn:hover{background:var(--surface-2);color:var(--text)}
-.buy-block{margin:0 0 1.1rem}
-
-.price-line{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.6rem;row-gap:.15rem;
-  margin:0 0 .85rem;color:var(--text)}
-.price-big{font-size:2.5rem;font-weight:700;line-height:1;letter-spacing:-.02em}
-.price-pay4{font-size:1rem;font-weight:600;white-space:nowrap}
-.price-req{margin:-.5rem 0 .85rem;font-size:var(--t-base);color:var(--text-dim)}
-.pay4-em{color:var(--text);font-weight:600}
-
-.checker-next{margin:-.8rem 0 2rem;padding:1rem 1.2rem;border:1px solid var(--border-strong);
-  border-radius:var(--radius-lg)}
-.checker-next p{margin:0 0 .8rem}.checker-next .buy-block{margin:0}
-.checker-form{margin:1.4rem 0 2rem;padding:1.1rem 1.2rem;border:1px solid var(--border-strong);
-  border-radius:var(--radius-lg);background:var(--surface)}
-.checker-form label{display:block;font-weight:600;margin-bottom:.5rem;color:var(--text)}
-.checker-row{display:flex;gap:.6rem;flex-wrap:wrap}
-.checker-row input,.checker-row select{flex:1 1 14rem;min-width:0;padding:.7rem .85rem;border-radius:var(--radius-md);
-  border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font:inherit}
-.checker-form .checker-extra{margin:.9rem 0 .4rem;font-weight:500;color:var(--text-mid)}
-.checker-extra-input{width:100%;max-width:16rem;padding:.55rem .75rem;border-radius:var(--radius-md);
-  border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font:inherit}
-.checker-sitemaps{color:var(--text-mid);overflow-wrap:anywhere}
-
-.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;padding:.6rem 1rem;background:var(--surface);color:var(--text);border:2px solid var(--brand);border-radius:var(--radius-md)}
-.skip-link:focus{left:1rem;top:1rem}
-.checker-form .checker-row+label{margin-top:.9rem}
-.tool-out{margin:0 0 2rem;padding:1rem 1.2rem;border-left:3px solid var(--brand);background:var(--surface)}
-.tool-out .t2-when{font-size:1.25rem;font-weight:700;margin:0 0 .4rem}
-.tool-list li{margin:.5rem 0}
-.short-answer{margin:1rem 0 1.6rem}.short-answer li{margin:.45rem 0}
-.table-note{color:var(--text-mid);margin:.2rem 0 .8rem}
-.callout.compact{margin:1.2rem 0}
-.findings{list-style:none;padding:0;margin:1rem 0 1.5rem}
-.findings .finding{display:grid;grid-template-columns:7.5rem 1fr;gap:.15rem .8rem;padding:.65rem .8rem;
-  border:1px solid var(--border);border-radius:var(--radius-md);margin:.45rem 0;background:var(--surface)}
-.finding-level{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;grid-row:span 2}
-.finding.problem .finding-level{color:var(--bad-text)}.finding.warning .finding-level{color:var(--text)}
-.finding.note .finding-level{color:var(--text-mid)}.finding.ok .finding-level{color:var(--ok)}
-.finding-detail{color:var(--text-mid);overflow-wrap:anywhere}
-.meta-summary dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.35rem .8rem;margin:0 0 1rem}
-.meta-summary dt{font-weight:600}.meta-summary dd{margin:0;overflow-wrap:anywhere}
-@media(max-width:600px){.findings .finding,.meta-summary dl{grid-template-columns:1fr}.finding-level{grid-row:auto}}
-.checker-status{margin:.7rem 0 0;color:var(--text-mid);min-height:1.3em;overflow-wrap:anywhere}
-
-.tool-how{margin:0 0 2rem;padding:1rem 1.2rem;border:1px solid var(--border);border-radius:var(--radius-lg)}
-.tool-how p{margin:0 0 .6rem}.tool-how .tool-step-up{margin:.8rem 0 0;color:var(--text-mid)}
-.tool-steps{margin:.2rem 0 .8rem;padding-left:1.3rem}.tool-steps li,.tool-see li{margin:.25rem 0}
-.tool-see{margin:.2rem 0 0;padding-left:1.3rem}
-
-.serp-form input,.serp-form textarea{width:100%;padding:.7rem .85rem;border-radius:var(--radius-md);
-  border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font:inherit;resize:vertical}
-.serp-form label{margin-top:.9rem}.serp-form label:first-child{margin-top:0}
-.serp-count{margin:.35rem 0 0;color:var(--text-mid);font-size:var(--t-sm)}
-.serp-count.over{color:var(--bad-text)}
-.serp-box{margin:0 0 1rem;padding:1.1rem 1.2rem;border-radius:var(--radius-lg);background:#fff;color:#202124;
-  font-family:Arial,Helvetica,sans-serif;max-width:600px;overflow-wrap:anywhere}
-.serp-site{font-size:14px;line-height:20px;color:#202124}.serp-site .serp-path{color:#4d5156}
-.serp-title{font-size:20px;line-height:26px;color:#1a0dab;margin:4px 0 3px}
-.serp-desc{font-size:14px;line-height:22px;color:#4d5156}
-.serp-cut{color:#b3261e;font-weight:700}
-.serp-copy{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:0 0 2rem}
-
-.seo-result{margin:0 0 1.6rem}
-.seo-score-row{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;margin:0 0 1rem}
-.seo-score{margin:0;line-height:1}.seo-score-n{font-size:3rem;font-weight:800;color:var(--text)}
-.seo-score-of{font-size:var(--t-md);color:var(--text-mid);margin-left:.3rem}
-.seo-score-what{margin:0;color:var(--text-mid);flex:1 1 14rem;overflow-wrap:anywhere}
-.seo-top{margin:0 0 1rem;padding:1rem 1.2rem;border:1px solid var(--bad);border-radius:var(--radius-lg);background:var(--surface)}
-.seo-top p{margin:0 0 .4rem}.seo-top-h{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--bad-text)}
-.seo-top-label{font-weight:700;color:var(--text)}.seo-top-detail{color:var(--text-mid);overflow-wrap:anywhere}
-.seo-all{margin:0 0 .8rem}.seo-all summary{cursor:pointer;font-weight:600}
-.trace-url{overflow-wrap:anywhere;word-break:break-word}
-.checker-share{margin:-1rem 0 2rem;padding:1rem 1.2rem;border:1px solid var(--border-strong);
-  border-radius:var(--radius-lg);background:var(--surface)}
-.checker-share p{margin:.3rem 0 .5rem}
-.checker-share-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:0 0 .9rem}
-.checker-share input,.checker-share textarea{flex:1 1 14rem;min-width:0;padding:.55rem .75rem;
-  border-radius:var(--radius-md);border:1px solid var(--border-strong);background:var(--surface-2);
-  color:var(--text);font:inherit;font-size:.88rem}
-.checker-share textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 .6rem;resize:vertical;
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.checker-table .verdict{font-weight:600;overflow-wrap:anywhere}
-.checker-table .verdict.yes{color:var(--ok)}.checker-table .verdict.no{color:var(--bad-text)}
-
-@media(max-width:600px){
-  .checker-table{min-width:0;width:100%}
-  .checker-table thead{display:none}
-  .checker-table,.checker-table tbody,.checker-table td{display:block}
-  .checker-table tr{display:flex;flex-direction:column;gap:.3rem;padding:.85rem 0;border-bottom:1px solid var(--border)}
-  table.cmp.checker-table td{border:0;padding:0}
-  .checker-table td:nth-child(2){display:none}
-  .checker-table td.verdict{order:1}
-  .checker-table td:nth-child(3){order:2;color:var(--text-mid)}
-}
-.buy-block.compact .price-big{font-size:2rem}.buy-block.compact .price-pay4{font-size:.8rem}
-.cta-band .price-line{justify-content:center}
-@media(max-width:480px){.price-pay4{flex-basis:100%}}
-@media(max-width:480px){
-  a:is(.btn,.btn-ghost)[href^="/dl/"]{max-width:100%;padding-inline:.35rem;letter-spacing:-.02em}
-  a.btn[href^="/dl/"][data-ev-button^="learn-"]{font-size:clamp(.8125rem,4vw,.9375rem);letter-spacing:-.04em;min-height:44px;align-content:center}
-  .callout a.btn-ghost.btn-lg[href^="/dl/"]{font-size:.9375rem}
-  a.btn[href^="/dl/"][data-ev-button="learn-seo-audit-box"]{margin-inline:-1rem;max-width:calc(100% + 2rem);padding-inline:.2rem;font-size:clamp(.75rem,3.7vw,.9375rem)}
-}
-#buy{scroll-margin-top:4.5rem}.buy-block .hero-cta{margin-bottom:.7rem}
-.founding-note{margin:.2rem 0 .5rem}.founding-note code{font-size:.92em}
-.price-anchor{margin:.2rem 0 .5rem}
-.cta-band .buy-block .hero-cta{justify-content:center}
-.callout .buy-block{margin-top:.9rem}
-.buy-strip{margin:2.4rem 0 0;padding:1rem 1.2rem;border:1px solid var(--border);border-radius:var(--radius-lg);font-size:var(--t-md)}
-.buy-strip p{margin:0}
-ol.steps{margin:0 0 2rem;padding-left:1.4rem}ol.steps>li{margin:0 0 1rem}ol.steps .buy-block{margin-top:.8rem}
-.btn-lg{padding:1rem 2.05rem;font-size:var(--t-lg);border-radius:var(--radius-lg);letter-spacing:-.01em}
-.hero-note{font-size:var(--t-base);color:var(--text-dim)}
-
-.phone-link{display:none;margin:.75rem 0 0;font-size:var(--t-base);color:var(--text-dim)}
-.phone-link button{font:inherit;color:var(--text);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media (max-width:760px),(hover:none) and (pointer:coarse){.phone-link{display:block}}
-
-
-.mock-rank{background:var(--brand-soft);color:var(--brand-light);font-size:var(--t-3xs);font-weight:700;
-  width:16px;height:16px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-
-
-
-.mesh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.mesh b{position:absolute;border-radius:50%;filter:blur(120px);opacity:.52}
-.mesh .m1{width:60vw;height:60vw;max-width:820px;max-height:820px;
-  background:radial-gradient(circle,rgba(45,212,191,.38),transparent 68%);
-  top:-22vw;left:-8vw;animation:drift1 26s ease-in-out infinite}
-.mesh .m2{width:52vw;height:52vw;max-width:720px;max-height:720px;
-  background:radial-gradient(circle,rgba(34,211,238,.24),transparent 66%);
-  top:-6vw;right:-12vw;animation:drift2 32s ease-in-out infinite}
-.mesh .m3{width:46vw;height:46vw;max-width:640px;max-height:640px;
-  background:radial-gradient(circle,rgba(74,222,128,.20),transparent 66%);
-  top:44vw;left:34vw;animation:drift3 38s ease-in-out infinite}
-@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vw) scale(1.12)}}
-@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-5vw,6vw) scale(1.08)}}
-@keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-4vw,-5vw) scale(1.15)}}
-.grid-ovl{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.05) 1px,transparent 0);
-  background-size:34px 34px;
-  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 0%,transparent 75%);
-  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 0%,transparent 75%)}
-.spectrum{height:1px;width:100%;background:var(--grad-line);opacity:.5;border:0;margin:0}
-
-.sec::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;
-  background:var(--grad-line);opacity:.32;pointer-events:none}
-nav,article,footer,.hero-sec,.sec,.cta-band{position:relative;z-index:1}
-
-nav{z-index:40}
-@media(prefers-reduced-motion:reduce){.mesh b{animation:none}}
-.sec{padding:var(--sec-y) 0;position:relative;isolation:isolate}
-.cta-band{position:relative;isolation:isolate}
-
-.sec + .sec{border-top:1px solid var(--border)}
-.sec-head{text-align:center;max-width:41rem;margin:0 auto 2.6rem}
-.sec-head h2{font-family:var(--display);font-weight:600;
-  font-size:clamp(1.55rem,2.5vw,2.2rem);line-height:1.1;
-  letter-spacing:-.03em;margin:0 0 .85rem}
-.sec-head h2 em{font-style:normal;color:var(--brand-light)}
-.sec-head p{font-size:var(--t-lg);color:var(--text-mid);margin:0}
-.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:1rem}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem 1.5rem;
-  box-shadow:var(--lift);transition:border-color .18s,transform .18s,box-shadow .18s}
-.card:hover{border-color:var(--border-strong);transform:translateY(-2px);box-shadow:var(--lift-lg)}
-.card-ico{width:36px;height:36px;border-radius:var(--radius-md);background:var(--brand-soft);color:var(--brand-light);
-  display:flex;align-items:center;justify-content:center;margin-bottom:.85rem}
-.card h3{font-size:var(--t-lg);margin:0 0 .45rem}
-.card p{font-size:var(--t-md);margin:0;color:var(--text-mid)}
-.card.wide{grid-column:1/-1}
-
-
-.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-@media(max-width:760px){.split{grid-template-columns:1fr}}
-.split-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.3rem 1.4rem;box-shadow:var(--lift);display:flex;flex-direction:column}
-.split-col.good{border-color:var(--brand)}
-.split-tag{font-size:var(--t-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--text-dim);margin-bottom:.8rem}
-.split-col.good .split-tag{color:var(--brand-light)}
-.split-list{list-style:none;margin:0;padding:0;font-size:var(--t-base)}
-.split-list li{padding:.42rem 0;border-bottom:1px solid var(--border);color:var(--text-mid);
-  display:flex;gap:.55rem;align-items:flex-start}
-.split-list li:last-child{border-bottom:0}
-.split-list .n{color:var(--brand-light);font-weight:700;font-family:var(--mono);font-size:var(--t-xs);flex:0 0 auto}
-.split-phase{font-size:var(--t-2xs);text-transform:uppercase;letter-spacing:.07em;color:var(--brand-light);
-  font-weight:700;padding-top:.6rem}
-
-
-.chart{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem 1.6rem;box-shadow:var(--lift)}
-.bar-row{display:grid;grid-template-columns:130px 1fr 46px;gap:0.8rem;align-items:center;margin-bottom:.62rem}
-.bar-lbl{font-size:var(--t-sm);color:var(--text-mid);text-align:right}
-.bar-track{height:9px;background:var(--surface-3);border-radius:0;overflow:hidden}
-.bar-fill{display:block;height:100%;border-radius:var(--radius-pill);
-  background:var(--brand)}
-.bar-val{font-size:var(--t-sm);font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
-.chart-note{font-size:var(--t-sm);color:var(--text-dim);margin:1.1rem 0 0}
-
-.price-caveat,.chart-note,.claims-note,.foot-more{max-width:68ch}
-
-
-.sub{display:flex;gap:0.55rem;flex-wrap:wrap;align-items:flex-end;margin:1.1rem 0 .6rem}
-.sub-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.sub input[type=email]{flex:1 1 15rem;min-width:0;padding:0.6rem .8rem;
-  font:inherit;font-size:var(--t-md);color:var(--text);background:var(--surface);
-  border:1px solid var(--border);border-radius:var(--radius-sm)}
-.sub input[type=email]:focus-visible{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
-.sub .btn{flex:0 0 auto}
-.sub-fine{font-size:var(--t-sm);color:var(--text-dim);line-height:1.55;margin:.2rem 0 0}
-@media(max-width:34rem){.sub input[type=email]{flex:1 1 100%}.sub .btn{width:100%}}
-.win-wait{max-width:34rem;margin:1.6rem auto;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface)}
-.win-wait[hidden],.win-wait-row[hidden]{display:none}
-.win-wait-ask{display:block;font-size:var(--t-md);color:var(--text);margin:0 0 .7rem;line-height:1.5}
-.win-wait-row{display:flex;gap:.55rem;flex-wrap:wrap}
-.win-wait-row input[type=email]{flex:1 1 15rem;min-width:0;padding:.6rem .8rem;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--bg);color:var(--text);font:inherit}
-.win-wait-row input[type=email]:focus-visible{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
-.win-wait-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.win-wait-msg{font-size:var(--t-sm);color:var(--text-dim);margin:.5rem 0 0;min-height:1.2em}
-.win-wait-msg.is-bad{color:var(--bad-text)}
-@media(max-width:34rem){.win-wait-row input[type=email]{flex:1 1 100%}.win-wait-row .btn{width:100%}}
-.win-wait .btn,.win-wait-row input[type=email]{min-height:44px}
-.cta-band{text-align:center;padding:4.2rem 0}
-.cta-band h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.028em;margin-bottom:.7rem}
-.cta-band p{font-size:var(--t-lg);color:var(--text-mid);max-width:34rem;margin:0 auto 1.6rem}
-.cta-band .founder-note{font-size:var(--t-md);margin:2rem auto 0}
-.faq{padding:var(--sec-y) 0}
-.faq h2{margin:0 0 1.2rem}
-.faq-item{border-top:1px solid var(--border);padding:1.15rem 0}
-.faq-item h3{font-size:var(--t-lg);margin:0 0 .4rem}
-.faq-item p{font-size:var(--t-md);margin:0}
-
-
-
-
-.hero-sec::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(60% 55% at 50% 0%,rgba(45,212,191,.16),transparent 70%),
-             radial-gradient(35% 40% at 85% 10%,rgba(94,234,212,.06),transparent 70%)}
-
-
-nav{background:rgba(7,12,13,.72);
-  -webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px)}
-
-
-.btn{background:var(--brand) linear-gradient(180deg,#5EEAD4 0%,var(--brand) 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 34px -10px rgba(45,212,191,.6);
-  transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
-.btn:hover{background:var(--brand) linear-gradient(180deg,#5EEAD4 0%,var(--brand) 100%);filter:brightness(1.08);
-  transform:translateY(-1px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 40px -10px rgba(45,212,191,.75)}
-.btn-ghost{background:rgba(255,255,255,.03);transition:transform .15s ease,background .15s ease}
-.btn-ghost:hover{transform:translateY(-1px)}
-
-
-.card,.split-col{background:linear-gradient(180deg,var(--surface-2) 0%,var(--surface) 100%)}
-.card:hover,.split-col:hover{border-color:rgba(45,212,191,.28);
-  box-shadow:0 0 0 1px rgba(45,212,191,.12),0 30px 80px -30px rgba(45,212,191,.42),var(--lift-lg)}
-.split-col{transition:border-color .18s,transform .18s,box-shadow .18s}
-.split-col:hover{transform:translateY(-2px)}
-
-
-.shot-stage{perspective:1600px}
-.shot-stage img{transform-origin:50% 0;
-  box-shadow:0 0 0 1px rgba(45,212,191,.18),0 40px 120px -30px rgba(45,212,191,.45),0 30px 60px -20px #000}
-@keyframes stage-in{from{transform:rotateX(14deg) scale(.98)}to{transform:none}}
-@supports (animation-timeline:view()){
-  @media(min-width:641px) and (prefers-reduced-motion:no-preference){
-    .shot-stage img{animation:stage-in linear both;animation-timeline:view();
-      animation-range:entry 0% cover 50%}}}
-
-@media(prefers-reduced-motion:reduce){
-  .btn,.btn:hover,.btn-ghost:hover,.split-col:hover{transform:none}}
-</style>
-
-<style id="phone-download-style">
-.phone-download{display:none}
-@media (max-width:700px){
-  .phone-download{display:block;margin:.75rem 0 1rem}
-
-  .price-card{display:flex;flex-direction:column}
-  .price-card>*{order:5}
-  .price-card>.price-card-h{order:1}
-  .price-card>.price-line{order:2}
-  .price-card>.hero-cta{order:3}
-  .price-card>.phone-download{order:4;margin:.6rem 0 .6rem}
-  .price-card .phone-download p{margin:0 0 .6rem;font-size:var(--t-base)}
-  .price-card .phone-download [data-phone-copy]{display:none}
-  .price-card .phone-download .btn{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}
-  .hero-sec [data-ev-button="home-try-free"],
-  .hero-sec [data-ev-button="home-hero-win"],
-  .hero-sec .phone-link,.hero-sec .mac-alt{display:none}
-  .hero-sec .hero-dl{display:none}
-}
-@media (max-width:700px) and (pointer:coarse){
-  .phone-download .btn,.phone-download .btn-ghost{min-height:44px}
-}
-
-@media (max-width:480px){
-  .hero-sub{margin-bottom:1rem}
-  .hero-main>.hero-note{margin:0 0 .55rem}
-  .price-card{padding:.95rem 1rem .8rem}
-  .price-card-h{font-size:1.05rem;margin-bottom:.4rem}
-  .price-card .price-line{margin-bottom:.6rem}
-  .price-card .phone-download p{font-size:var(--t-sm);margin:0 0 .5rem}
-  .price-card .hero-pills{margin-bottom:.4rem}
-}
-</style>
-<style>
-.hero-notes .caps-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;
-  margin:1.2rem 0 .8rem;text-align:center}
-.hero-notes .caps-in>div{padding:.8rem .4rem;border:1px solid var(--border);
-  border-radius:var(--radius-md);background:var(--surface);overflow-wrap:anywhere}
-.hero-notes .cap-n{font-family:var(--display);font-size:clamp(2rem,3.4vw,2.9rem);line-height:1;
-  letter-spacing:-.02em;font-weight:500;color:var(--brand-light);font-variant-numeric:tabular-nums}
-.hero-notes .cap-l{margin:.5rem 0 0;font-size:var(--t-sm);line-height:1.4}
-.hero-notes .cap-src{margin:.35rem 0 0;font-size:var(--t-xs);line-height:1.4}
-.hero-notes .cap-src a{text-decoration:underline}
-#hero-recording{scroll-margin-top:4.5rem}
-@media(max-width:360px){.hero-notes .caps-in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<style>
-.btn>.offer-slot,.btn-ghost>.offer-slot,.offer-then{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
-.offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.btn>.offer-slot::before,.btn-ghost>.offer-slot::before,.offer-then::before{content:"  % off, only $  .   until December   ";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
-.btn>.bundle-slot::before,.btn-ghost>.bundle-slot::before{content:"  % off, only $  .   until December   "}
-.offer-then::before{content:"  % off, only $  .   until December   . Then $  .  ."}
-.checkout-price .offer-then::before{font-weight:700}
-.offer-then [hidden]{display:none!important}
-.offer-then [data-sale-then]{white-space:nowrap}
-td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
-a>.offer-slot{margin-inline-start:.35em}
-a>.bundle-slot{margin-inline-start:0}
-.btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
-.btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
-</style>
-<style>
-.checkout-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 .9rem}
-.price-card>.checkout-cta{order:2}
-.checkout-price{line-height:1.3;width:min(100%,22rem);container-type:inline-size}
-.checkout-price:has(small){min-height:calc(1.3em + 2.75rem)}
-@container (min-width:20rem){.checkout-price small{font-size:.8rem}}
-.checkout-price small{display:block;line-height:1.3;min-height:2.6em;margin-top:.15rem;color:var(--text-mid)}
-.checkout-price small[hidden]{display:block!important;visibility:hidden}
-.checkout-cta .buy-btn{min-height:44px;align-content:center;position:relative}
-</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine crawls a website, runs 203 checks across SEO, copy, speed, structured data, local visibility, AI search visibility and marketing conversion, and returns a ranked list of what to fix. The crawl and the report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "Your site's score and every problem by name, worst first, with the worst one in full and its fix.", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Pro", "price": "28.47", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "The rest of the problems, the ranked fix plan and the markup to paste.", "priceValidUntil": "2027-01-31"}], "featureList": "203 checks, ranked action plan, PDF report, scheduled monitoring, competitor comparison, AI crawler access audit", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "headline": "SEO audits that tell you what to fix, in order", "description": "27% off, only $28.47 until January 31 · SEO audits for Mac and Windows. Try it free. Pro gives you a list of fixes in order.", "datePublished": "2026-08-06", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "Matthew Kerr", "description": "Builds Check Engine. Every number on this site comes from running it."}, "publisher": {"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "url": "https://checkengineseo.com/"}, "mainEntityOfPage": "https://checkengineseo.com/", "inLanguage": "en"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Check Engine free?", "acceptedAnswer": {"@type": "Answer", "text": "Free: your score, every problem by name, worst first, and the top problem in full with its fix. Pro: the fix for every problem, the ranked plan in the order to fix it, the markup to paste and the PDF report. Pro is 27% off, only $28.47 until January 31. There is a 30-day refund. There is no subscription and nothing to cancel."}}, {"@type": "Question", "name": "What if it isn't for me?", "acceptedAnswer": {"@type": "Answer", "text": "Ask for a refund within 30 days of buying and you get your money back. No conditions and no questions. Write to support@checkengineseo.com, or reply to the receipt the payment processor emails you. The license key is revoked, so the copy goes back to the free version."}}, {"@type": "Question", "name": "How many computers does one license cover?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 3 computers at a time, Mac or Windows. Activating Check Engine on a computer uses one; deactivate it to move the license to another. On a Mac: Apple silicon or Intel, macOS 12 or later."}}, {"@type": "Question", "name": "Are updates included?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. While Check Engine is on version 1.x, every update is free and installs through the app's own updater. The copy you paid for keeps working."}}, {"@type": "Question", "name": "Can I use it for client work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Audit any number of sites (yours, a client's, a prospect's or a competitor's) and charge clients for the work. The license belongs to the person or company that paid; it may not be resold or sublicensed."}}, {"@type": "Question", "name": "Does it run on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Check Engine v1.3.181 has an installer for 64-bit Windows, 18.9 MB, signed by Kerr & Company LLC. It is on the download page beside the Mac app and a command-line build for Linux x86_64."}}, {"@type": "Question", "name": "How do I get help?", "acceptedAnswer": {"@type": "Answer", "text": "Email support@checkengineseo.com. Questions whose answers would help the next person can go on the public issue tracker instead."}}, {"@type": "Question", "name": "Does Check Engine send my site data anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "The crawl and the report stay on your computer, and there is no account. Page speed and topic ideas come from Google, which is sent your main page addresses and topic words. Tick “Keep it private” to skip Google, and the app measures page speed itself. The full list is on the privacy page."}}, {"@type": "Question", "name": "How is Check Engine different from Screaming Frog?", "acceptedAnswer": {"@type": "Answer", "text": "Screaming Frog gives you raw crawl data and leaves the interpretation to you. Check Engine ranks every finding by impact against effort and gives you an ordered plan with the exact markup to paste. Both run JavaScript: Check Engine renders a sample of every audit automatically, in the WebKit engine macOS already ships."}}, {"@type": "Question", "name": "Can Check Engine tell me if ChatGPT can see my website?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Check Engine checks each AI crawler separately (OAI-SearchBot for ChatGPT Search, PerplexityBot and Claude-SearchBot) and distinguishes them from training crawlers like GPTBot, which many sites block deliberately. It also says what Google-Extended does: it governs Gemini training and Gemini Apps, not AI Overviews, which follow Googlebot."}}]}</script>
+<script>
+(function (n) {
+  var ua = n.userAgent || '';
+  var phone = /iPhone|iPad|iPod|Android|Mobi/i.test(ua) ||
+    (/Macintosh/.test(ua) && n.maxTouchPoints > 1);
+  document.documentElement.dataset.platform = phone ? 'phone' :
+    /Windows NT/.test(ua) ? 'win' : /Macintosh/.test(ua) ? 'mac' : 'other';
+})(navigator);
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine runs 203 checks on a website and gives you a ranked plan of repairs. The crawl and report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "See your score and every problem by name, worst first. Each entry tells you how serious it is. When a fix is available for the top problem, the app explains it in full and includes any code to paste.", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Pro", "price": "28.47", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "Get written instructions for every problem and a plan that puts the most useful fixes first. Export the report as a PDF with your own name and logo.", "priceValidUntil": "2027-01-31"}], "featureList": "203 checks, ranked fix plan, branded PDF reports, AI crawler access checks, scheduled re-audits, Pro accessibility checks", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "headline": "See what to fix first on your website.", "description": "Check up to 25 pages online or audit your whole site free on Mac or Windows. Pay once for the full SEO fix plan and PDF reports across all your sites.", "datePublished": "2026-08-06", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Matthew Kerr"}, "publisher": {"@id": "https://checkengineseo.com/#org"}, "mainEntityOfPage": "https://checkengineseo.com/", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What can I see for free?", "acceptedAnswer": {"@type": "Answer", "text": "Free, with no account, no key and no time limit. See your score and every problem by name, worst first. Each entry tells you how serious it is. When a fix is available for the top problem, the app explains it in full and includes any code to paste."}}, {"@type": "Question", "name": "What if it doesn\u2019t work for me?", "acceptedAnswer": {"@type": "Answer", "text": "Reply to your receipt within 30 days for a full refund. No conditions or questions. We revoke the key and the app goes back to the free version."}}, {"@type": "Question", "name": "Does the app send you my audit?", "acceptedAnswer": {"@type": "Answer", "text": "The report stays on your computer. The app sends anonymous usage counts without site addresses or findings. For speed and topic suggestions, it sends Google page addresses and topic words. You can turn those checks off and measure speed locally. See what the app sends."}}, {"@type": "Question", "name": "Can I tell whether Google indexed a page?", "acceptedAnswer": {"@type": "Answer", "text": "If you\u2019ve verified your site with Google, Check Engine can ask Google about a specific page using your Search Console credentials. IndexNow tells search engines a page changed. It doesn\u2019t show the page is indexed. How index checks work"}}, {"@type": "Question", "name": "Do I pay for updates?", "acceptedAnswer": {"@type": "Answer", "text": "All 1.x updates are included. If a future major release costs extra, the version you bought keeps working."}}, {"@type": "Question", "name": "Will my license work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Once the app first checks your key online, the license works offline for up to 14 days."}}, {"@type": "Question", "name": "Can I resell my license?", "acceptedAnswer": {"@type": "Answer", "text": "The license belongs to whoever bought it and can\u2019t be resold or sublicensed. License terms"}}, {"@type": "Question", "name": "What if I can\u2019t find my key?", "acceptedAnswer": {"@type": "Answer", "text": "Look in the receipt email or write to support@checkengineseo.com. Matthew Kerr builds Check Engine and reads the support inbox himself."}}]}</script>
 <script src="/checkout-offers.js?v=b4151672586538e8" data-app="checkengine" defer integrity="sha384-YsVY8nDYR4OR2kCvTSLWQZHpBcNmm99DlU+q78nBtwA91p5ZixuGUfj4Vo1ivf2w"></script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script src="https://kerr-lead-agent.kerrco.workers.dev/embed.js" defer></script>
@@ -750,31 +51,22 @@ window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push
 plausible.init()
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
-
 </head>
-<body class="landing">
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="mesh" aria-hidden="true"><b class="m1"></b><b class="m2"></b><b class="m3"></b></div>
-<div class="grid-ovl" aria-hidden="true"></div>
-<nav><div class="wrap-wide nav-inner">
-<a class="nav-brand" href="/" aria-label="Check Engine SEO"><svg viewBox="0 0 1024 1024" width="23" height="23" aria-hidden="true"><path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 C310 838 158 706 158 522 L158 242 Z" fill="var(--brand)"/><g fill="none" stroke="var(--bg)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"><path d="M348 636 L676 396"/><path d="M540 388 L688 388 L688 536"/></g></svg><span>Check Engine<i>SEO</i></span></a>
-<div class="nav-links">
-<a href="/tools/" data-ev="Free check" data-ev-button="nav">Free tools</a>
-<a href="/learn/">Learn</a>
-<a href="/vs/">Compare</a>
-<a href="/for/">For you</a>
-<a href="/about/">About</a>
-</div>
-<details class="nav-more"><summary aria-label="Menu"><span aria-hidden="true">&#9776;</span></summary>
-<div class="nav-more-links">
-<a href="/tools/" data-ev="Free check" data-ev-button="nav">Free tools</a>
-<a href="/learn/">Learn</a>
-<a href="/vs/">Compare</a>
-<a href="/for/">For you</a>
-<a href="/about/">About</a>
-</div></details>
-<a class="btn" href="/download/#buy" data-ev="Buy" data-ev-button="nav">Get Check Engine</a>
-</div></nav>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap masthead">
+  <a class="brand" href="/" aria-label="Check Engine SEO">
+    <svg viewBox="0 0 1024 1024" width="38" height="38" aria-hidden="true"><path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 C310 838 158 706 158 522 L158 242 Z" fill="var(--brand)"/><g fill="none" stroke="var(--ink)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"><path d="M348 636 L676 396"/><path d="M540 388 L688 388 L688 536"/></g></svg>
+    Check Engine <span>SEO</span>
+  </a>
+  <nav aria-label="Main">
+    <a class="wide" href="/tools/" data-ev="Free check" data-ev-button="nav">Free tools</a>
+    <a class="wide" href="/learn/">Guides</a>
+    <a href="/pricing/">Pricing</a>
+    <a href="/download/#buy" data-ev="Buy" data-ev-button="nav">Buy</a>
+    <a href="/help/">Help</a>
+  </nav>
+</header>
 <script>
 (function () {
 // One formatter for the static generator and the browser. Keep inactive
@@ -1052,898 +344,256 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
 })();
 </script>
 <main id="main">
-<article>
+<section class="wrap hero" aria-labelledby="home-title">
+    <div class="intro">
+      <h1 id="home-title">See what to fix first<br> on your website.</h1>
+      <p class="lead">Check up to 25 pages here, or run a free SEO audit of your whole site on Mac or Windows.</p>
 
-<!-- ================= HERO ================= -->
-<style>
-.hero-pills .pill{padding-inline:.35rem}
-.hero-pills a.pill{text-decoration:underline;text-underline-offset:.15em}
-/* One row: the free download and Buy, side by side, under the price. The card is a grid, and the
-   download row and the price row give their children to it. */
-.hero-sec .price-card{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);column-gap:.8rem}
-.hero-sec .price-card>*{grid-column:1/-1;order:6;min-width:0}
-.hero-sec .price-card>.price-card-h{order:1}
-.hero-sec .price-card>.checkout-cta,.hero-sec .price-card>.hero-cta{display:contents}
-.hero-sec .checkout-price{grid-column:1/-1;order:2;width:auto;container-type:normal;min-height:3.4rem;margin-bottom:.7rem}
-.hero-sec .checkout-price strong{display:inline;font-size:var(--t-lg)}
-.hero-sec .checkout-price span{font-weight:600;font-size:var(--t-lg)}
-.hero-sec .checkout-price small{min-height:1.3em}
-.hero-sec .price-card>.hero-cta>a{order:3;grid-column:1;margin:0;padding-inline:1rem}
-.hero-sec .price-card .buy-btn{order:4;grid-column:2;margin:0;padding-inline:1.4rem}
-html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win{
-  display:block;grid-column:1/-1;justify-self:start;order:5;margin:.6rem 0 0;padding:0;border:0;background:none;
-  box-shadow:none;color:var(--text-dim);font-size:var(--t-base);font-weight:400;text-decoration:underline;min-height:0;width:auto;text-align:left;
-}
-html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win:hover{color:var(--text);transform:none}
-/* A phone's first screen: the headline, the free check, what you get, the price, Buy beside the link to the app, and the
-   top of a real result. The label above the headline and the two job links repeat what is there, so they wait for a
-   wider screen. */
-@media(max-width:700px){
-  .hero-main .eyebrow,.hero-main .hero-jobs{display:none}
-  .hero-main .hero-h1{font-size:clamp(1.35rem,7vw,2.6rem);line-height:1.12;margin-bottom:.7rem}
-  .hero-main .hero-sub{font-size:var(--t-md);line-height:1.45;margin-bottom:.35rem}
-  .hero-main .hero-get{color:var(--text);margin-bottom:.8rem}
-  /* The order on a phone: headline, form, what you get, the score from the real result, the price and Buy, the rest.
-     The picture is the score and the worst problem with its fix, at a size a phone can show. */
-  .hero-sec .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
-  .hero-sec .hero-main{display:contents}
-  .hero-main>*{order:6}
-  .hero-main>.hero-h1{order:1}
-  .hero-main>.hero-buy-line{display:block;order:1;margin:-.3rem 0 .35rem;font-size:min(var(--t-sm),3.5vw);line-height:1.4;color:var(--text)}
-  .hero-buy-line a{display:inline-block;padding:.7rem 0;margin:-.35rem 0;font-weight:700}
-  .hero-main>#home-check-phone{order:2;margin-bottom:.65rem}
-  /* The box and its button say what they do, so the label is kept for screen readers only. */
-  #home-check-phone label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  #home-check-phone p{margin-top:.45rem;font-size:.82rem}
-  .hero-main>.hero-get{order:3}
-  .hero-sec .hero-free{order:4;margin:0 0 .8rem;width:100%;align-self:stretch}
-  .hero-main>.price-card{order:5;margin-bottom:.9rem}
-  .hero-sec .hero-notes{order:7;margin-top:1.2rem}
-  /* The picture has its own two frames, so it gets none here. */
-  .hero-sec .hero-free img{border:0;border-radius:15px;box-shadow:none}
-  .hero-free figcaption{display:none}
-  .hero-sec .price-card{padding-top:.8rem}
-  .hero-sec .price-card>.price-card-h{order:5;margin:.8rem 0 0}
-  #home-check-phone .checker-row{flex-wrap:nowrap}
-  #home-check-phone input{flex:1 1 0;width:0}
-  #home-check-phone .btn{flex:none;padding-inline:.9rem}
-}
-/* Buy belongs on the first screen of a laptop. It started below the bottom edge of a common Windows one. */
-@media(min-width:941px){
-  .hero-sec{padding-top:2.2rem}
-  .hero-main .eyebrow{letter-spacing:.01em;padding:.4rem .8rem;margin-bottom:1.1rem}
-  .hero-main .hero-h1{margin-bottom:1rem}
-  .hero-main .hero-sub{font-size:var(--t-lg);line-height:1.5;max-width:none;margin-bottom:.25rem}
-  .hero-main .hero-get{color:var(--text)}
-  .hero-main .hero-jobs{margin-top:1rem}
-}
-@media(min-width:941px) and (max-height:860px){
-  .hero-sec{padding-top:1.4rem}
-  .hero-main .eyebrow{margin-bottom:.8rem}
-  .hero-main .hero-h1{font-size:2.6rem;max-width:none;margin-bottom:.7rem}
-  .hero-main .hero-sub{font-size:var(--t-md);margin-bottom:.25rem}
-  .hero-main .hero-jobs{margin:.7rem 0 .8rem}
-  .hero-sec .price-card{padding-top:.8rem}
-  .hero-sec .price-card-h{font-size:var(--t-lg)}
-}
-.hero-jobs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
-.hero-jobs a{padding:.45rem .9rem}
-.buy-after{margin:.5rem 0 0;font-size:var(--t-base);color:var(--text-mid)}
-.hero-buy-line{display:none}
-.next-step{margin:1.2rem 0 0}
-.next-step>a{min-height:48px;max-width:100%;align-content:center;overflow-wrap:anywhere}
-.hero-cta.next-step .buy-btn{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}
-.hero-cta.next-step .buy-btn:hover{background:var(--surface-2);color:var(--text)}
-.hero-check-next .next-step{margin:0 0 .5rem}
-.hero-check-next .next-step a{margin:0}
-.hero-check-next .next-step a.btn-ghost{text-decoration:none}
-.win .hero-check-next .dl-mac{display:none}
-#faq{padding-bottom:0}
-/* The tilted report image can extend past the viewport as it scrolls in. */
-.sec:has(.shot-stage){overflow-x:clip}
-@media(max-width:700px){
-  .hero-sec{padding-top:1.3rem}
-  .hero-sec .price-card-h{font-size:var(--t-md);line-height:1.2}
-  .hero-sec .price-card{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.6rem;justify-content:stretch}
-  .hero-sec .price-card>.hero-cta>a,html:not(.win) .hero-sec .price-card>.hero-cta>.dl-win{display:none}
-  .hero-sec .checkout-price{margin-bottom:.55rem}
-  .hero-sec .checkout-price strong,.hero-sec .checkout-price span{font-size:max(14px,min(var(--t-md),3.65vw));line-height:1.5rem}
-  /* The price changes by itself when a sale ends: the room it needs is kept, so Buy never moves under a thumb. */
-  .hero-sec .checkout-price{min-height:4.65rem}
-  .hero-sec .checkout-price small{font-size:.82rem}
-  .hero-sec .price-card .buy-btn{grid-column:1;padding:.6rem .5rem;font-size:var(--t-md);text-align:center}
-  .hero-sec .price-card>.phone-download,.hero-sec .phone-download>.hero-cta{display:contents}
-  .hero-sec .phone-download [data-phone-send]{order:4;grid-column:2;margin:0;padding:.6rem .2rem;font-size:min(var(--t-md),3.75vw);align-content:center;text-align:center}
-  .hero-sec .phone-download p{grid-column:1/-1;order:5;margin:.6rem 0 0}
-  @media(max-width:389px){.hero-sec .checkout-price strong,.hero-sec .checkout-price span{font-size:13px}}
-  @media(max-width:374px){.hero-sec .checkout-price{min-height:5.8rem}}
-  /* The line above the free check keeps two lines here, so a shorter offer moves nothing under it. */
-  @media(max-width:389px){.hero-sec .hero-buy-line{min-height:3rem}}
-  .hero-pills{gap:.35rem}
-}
-</style>
-<style>
-.home-check{margin:1.1rem 0 0;padding:1rem 1.1rem;border:1px solid var(--border-strong);border-radius:var(--radius-lg);
-  background:var(--surface)}
-.home-check label{display:block;font-weight:600;margin:0 0 .55rem;color:var(--text);font-size:var(--t-md)}
-.home-check p{margin:.6rem 0 0;font-size:var(--t-base);color:var(--text-mid);line-height:1.5}
-.home-check .btn{min-height:44px}
-#home-check-phone{display:none}
-@media(max-width:940px){
-  #home-check{display:none}
-  #home-check-phone{display:block;margin:0 0 1rem;padding:.8rem .9rem}
-}
-</style>
-<section class="hero-sec"><div class="wrap-wide hero-grid">
-<div class="hero-main">
-  <span class="eyebrow">SEO audit app for Mac and Windows: 203 checks, free to try, pay once</span>
-  <h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client's.</em></h1>
-  <p class="hero-buy-line" data-kc-cta><a rel="nofollow" href="/buy/?src=home-phone-line" data-ev="Buy" data-ev-price="28.47" data-ev-button="home-phone-line">Buy Check Engine</a>, <span data-checkout-price="checkengine">27% off, only $28.47 until January 31</span></p>
-  <form class="home-check" id="home-check-phone" action="/tools/website-checker/" autocomplete="off" novalidate>
-    <label for="home-check-phone-url">Check your site free, right here</label>
-    <div class="checker-row">
-      <input id="home-check-phone-url" type="text" inputmode="url" placeholder="yoursite.com" spellcheck="false" autocapitalize="none">
-      <button class="btn" type="submit">Check it free</button>
-    </div>
-    <p>Up to 25 pages in about 30 seconds. No account. The app checks the whole site.</p>
-  </form>
-  <!-- The approved line under the headline (CEO order, Conversion Desk, sales red). The check count is the catalogue's:
-       the check list and the engine's registered checks agree, so the line follows the site. -->
-  <p class="hero-sub hero-sub-line">Full site audit on your Mac or PC. 203 checks, paid once, no subscription.</p>
-  <p class="hero-sub hero-get">You get the fix for every problem, written out in order. Not just a score.</p>
-  <p class="hero-jobs" aria-label="What are you auditing?"><a class="btn-ghost" href="#ai-check" data-ev="Job" data-ev-button="hero-own-site">My own site</a><a class="btn-ghost" href="#client-reports" data-ev="Job" data-ev-button="hero-client-site">A client's site</a></p>
-  <div class="buy-block price-card" data-kc-cta><h2 class="price-card-h">Free version: your score and every problem by name. Pay once for every fix.</h2><div class="hero-cta"><a rel="nofollow" class="btn btn-lg dl-mac" href="/dl/?src=home-try-free&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-try-free">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn btn-lg dl-win" href="/dl/?src=home-hero-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-hero-win">Download for Windows</a></div><p class="mac-alt hero-note">On a Mac? <a rel="nofollow" href="/dl/?src=home-hero-mac&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg" aria-label="Get the app for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-hero-mac">Get the app for Mac (Apple silicon)</a>.</p><div class="checkout-cta" data-kc-cta><div class="checkout-price"><span class="offer-slot offer-then"><span><strong data-checkout-price="checkengine">27% off, only $28.47 until January 31</strong><strong data-offer-once>.</strong><wbr><strong data-sale-then> Then $39.</strong></span></span><small data-checkout-time>Ends at midnight Eastern.</small></div><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-hero" data-ev="Buy" data-ev-price="28.47" data-ev-button="home-hero">Buy Check Engine</a></div><p class="buy-after">After you pay, your key arrives by email in about a minute. <strong>30 days, no conditions, no questions asked</strong>: <a href="/legal/refunds/">refund policy</a>.</p><div class="phone-download">
-<p>Check Engine runs on a Mac or a Windows PC. Send yourself the link and open it there.</p>
-<div class="hero-cta">
-<a class="btn" href="/download/" data-ev="Send Mac Link" data-ev-button="phone-card" data-phone-send>Send myself the link</a>
-<button class="btn-ghost" type="button" data-phone-copy aria-live="polite">Copy the link</button>
-</div>
-<noscript><p>https://checkengineseo.com/download/</p></noscript>
-</div><p class="hero-pills"><span class="pill">Notarized by Apple</span> <span class="pill">Signed by Kerr &amp; Company LLC</span> <a class="pill" href="https://apps.microsoft.com/detail/xpdf21r6w95n99?cid=docketseo-home-trust" rel="noopener">On the Microsoft Store</a> <a class="pill" href="/legal/refunds/">30-day refund</a> <span class="pill">One license, all your sites</span></p></div>
-</div>
-<figure class="hero-free">
-  <picture data-kc-cta>
-    <source media="(max-width:700px)" srcset="/assets/home-result-phone.webp" width="1074" height="1314">
-    <img src="/assets/home-result-fix.webp" width="1144" height="724"
-       alt="Check Engine's free result for kerrandcompanyholdings.com, scored 92 out of 100: the most important of its 15 problems, “No phone number found anywhere on the site”, with the fix written out."
-       decoding="async" fetchpriority="high">
-  </picture>
-  <figcaption>The free audit of our own company site, in the app. <strong>92/100, 15 problems, every one named, the worst in full.</strong></figcaption>
-  <form class="home-check" id="home-check" action="/tools/website-checker/" autocomplete="off" novalidate>
-    <label for="home-check-url">Check your site free, right here</label>
-    <div class="checker-row">
-      <input id="home-check-url" type="text" inputmode="url" placeholder="yoursite.com" spellcheck="false" autocapitalize="none">
-      <button class="btn" type="submit">Check it free</button>
-    </div>
-    <p>Up to 25 pages in about 30 seconds. No account. The app checks the whole site.</p>
-  </form>
-</figure>
-<script>
-document.querySelectorAll('.home-check').forEach(function (form) {
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    var box = form.querySelector('input');
-    var site = box.value.trim();
-    if (!site) { box.focus(); return; }
-    if (window.plausible) window.plausible('Checker', { props: { tool: form.id } });
-    location.href = form.action + '#site=' + encodeURIComponent(site);
-  });
-});
-</script>
-<div class="hero-notes">
-  <div class="notes-words">
-  <div class="price-facts"><p class="hero-free-line"><strong>Free, with no account, no key and no time limit.</strong> You get your score and every problem by name, worst first, each with how serious it is and the area it's in. The worst one comes in full with its fix and markup. Buying opens the fix for every other problem, in the order to fix them, with the markup to paste and the PDF report.</p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p><p class="hero-note owner-note">Already own one of our apps? 25% off your second: its thank-you page shows your code, good for 60 days. During a sale you pay whichever price is lower.</p></div>
-  <p class="hero-maker">I'm Matthew Kerr, and I build Check Engine in Grand Rapids. Our screen recording shows it auditing this site in 116 seconds.</p>
-  
-  <!-- The sample report is linked beside the download note. -->
-  <p class="hero-note">The free version is the 33.2 MB Mac download. Intel Mac? <a rel="nofollow" href="/dl/?src=home-try-free-intel&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x86_64.dmg" aria-label="Get the app for Mac (Intel)" data-ev="Download" data-ev-button="home-try-free-intel">Get the app for Mac (Intel)</a>. <a href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="home-hero">See a full sample report</a>.</p>
-  </div>
-  <div class="table-wrap free-paid"><table>
-    <caption>Free and paid, side by side</caption>
-    <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Paid once</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Your score and how many problems each area has</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Every problem by name, and how serious it is</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">The worst problem in full, with its fix</th><td>Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">The fix for every other problem, with the markup to paste</th><td class="not">No</td><td>Yes</td></tr>
-      <tr><th scope="row">The order to fix them in</th><td class="not">No</td><td>Yes</td></tr>
-      <tr><th scope="row">A PDF report, with your name and logo if you add them</th><td class="not">No</td><td>Yes</td></tr>
-    </tbody></table></div>
-  <div class="caps-in metrics">
-  <div><div class="cap-n">116</div><p class="cap-l">seconds to audit this whole site</p><p class="cap-src"><a href="#hero-recording">Our screen recording, 24 December 2026</a></p></div>
-  <div><div class="cap-n">473</div><p class="cap-l">pages read in that run</p><p class="cap-src"><a href="#hero-recording">Our screen recording, 24 December 2026</a></p></div>
-  <div><div class="cap-n">203</div><p class="cap-l">checks in every audit</p><p class="cap-src"><a href="/checks/">The full list</a></p></div>
-</div>
-  <p class="hero-note">No page meter, no credit counter, nothing to check before you run an audit.</p>
-</div>
-</div>
-<div class="wrap-wide hero-media-wrap">
-<figure class="hero-media" id="hero-recording">
-  <video class="hero-video" loop muted playsinline preload="none"
-         data-poster="/assets/app-demo-poster.jpg" width="1280" height="800"
-         data-brand-history aria-label="Check Engine auditing checkengineseo.com: a URL is typed, the crawl runs,
-                     and a report appears scoring 95 out of 100, grade A.">
-    <source data-src="/assets/app-demo.webm" data-src-hi="/assets/app-demo-hi.webm" type="video/webm">
-    <source data-src="/assets/app-demo.mp4" type="video/mp4">
-  </video>
-  <figcaption data-brand-history>Check Engine auditing checkengineseo.com, recorded 24 December 2026. <strong>Done in 116&nbsp;seconds, 95/100</strong>.
-  A screen recording of the shipped app, not a mockup.</figcaption>
-</figure>
-<noscript><style>video.hero-video{background:url(/assets/app-demo-poster.jpg) center/cover}</style></noscript>
-</div>
-<script>
-/* The demo starts when it is about to be seen, not at page load.
-   It sits below the first screen at every width (y 1,500 at 1280, 2,300 at 375), so downloading it at load only competed
-   with the fonts and the first image. Its poster is fetched 900px ahead, before the video, so the slot is never blank, and
-   with no JavaScript the <noscript> style paints the same still. Both posters used to load with the page: 265 KB a phone
-   fetched before it had scrolled at all (23 Dec 2026).
-
-   Pick the video source from what THIS ELEMENT will paint. The small file is used unless the slot needs the 2560px cut:
-   the hero sits in `.wrap-wide`, which is min(1080px, 100% - 2rem), so desktop retina needs 2160 while a phone at
-   ~350px needs ~1050 and must never pull the big file. devicePixelRatio is read ONCE, here, because it is not stable
-   in headless engines under a heavy page (observed dropping 2 to 1 mid-load while innerWidth held). */
-(function () {
-  var show = function (v) { v.setAttribute('poster', v.getAttribute('data-poster')); };
-  document.addEventListener('DOMContentLoaded', function () {
-    var vs = document.querySelectorAll('video[data-poster]');
-    if (!('IntersectionObserver' in window)) { [].forEach.call(vs, show); return; }
-    var near = new IntersectionObserver(function (entries) {
-      entries.forEach(function (x) { if (x.isIntersecting) { near.unobserve(x.target); show(x.target); } });
-    }, { rootMargin: '900px 0px' });
-    [].forEach.call(vs, function (v) { near.observe(v); });
-  });
-})();
-(function () {
-  try {
-    var v = document.querySelector('video.hero-video');
-    if (!v) return;
-    var DPR = window.devicePixelRatio || 1;
-    var hi = ((v.getBoundingClientRect().width || v.clientWidth || 0) * DPR) > 1400;
-    var started = false;
-    var start = function () {
-      if (started) return;
-      started = true;
-      [].forEach.call(v.querySelectorAll('source[data-src]'), function (s) {
-        s.setAttribute('src', (hi && s.getAttribute('data-src-hi')) || s.getAttribute('data-src'));
-      });
-      v.load();
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {});
-    };
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        if (entries[0] && entries[0].isIntersecting) { io.disconnect(); start(); }
-      }, { rootMargin: '600px 0px' });
-      io.observe(v);
-    } else { start(); }
-  } catch (e) { /* a hero that stays on its poster is not worth throwing over */ }
-})();
-</script>
-</section>
-<!-- ================= WHAT IT DOES AND DOES NOT DO =================
-     (CEO order, conversion test one). Every claim is read from the shipped app and the privacy page:
-     the engine only sends GET and HEAD (fetcher.py), the crawl and checks run locally, the optional checks and the
-     three anonymous counts are listed on /legal/privacy/. "Sends nothing unless you export" was NOT used: Google
-     PageSpeed, the license check and the counts do leave the computer, and the privacy page says so. -->
-<section class="sec" id="does-and-does-not"><div class="wrap-wide">
-<div class="sec-head">
-  <h2>How it treats your site</h2>
-</div>
-<div class="grid-3">
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></div>
-    <h3>It reads your pages</h3>
-    <p>The crawl and every check run on your computer. It asks for your pages the way a visitor does,
-    and it waits between requests when your robots.txt asks it to.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13M3 12h9M3 18h5"/><path d="M17 14l3 3 4-5"/></svg></div>
-    <h3>It changes nothing on your site</h3>
-    <p>It only asks to read pages. It never posts a form, edits or deletes anything, so there is
-    nothing on your site to undo afterward.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-    <h3>Your audit stays on your computer</h3>
-    <p>No account, and nothing about the site you audit is sent to us. The report leaves your computer
-    only when you export it. Page speed and topic ideas come from Google. Tick &ldquo;Keep it private&rdquo; to skip
-    Google, and the app measures page speed itself. <a href="/legal/privacy/">The privacy page</a> has the full list.</p></div>
-</div>
-</div></section>
-<!-- ================= FREE AI CRAWLER CHECK ================= -->
-<section class="sec" id="ai-check"><div class="wrap">
-<div class="sec-head">
-  <h2>Can ChatGPT, Claude and Perplexity <em>read your site?</em></h2>
-  <p>A free check of your robots.txt in the browser, before you download anything.</p>
-</div>
-  <form class="hero-check" action="/tools/ai-crawler-checker/" method="get">
-  <label for="hero-check-address">Your website address</label>
-  <div class="hero-check-row">
-    <input id="hero-check-address" type="text" name="d" inputmode="url" autocomplete="off"
-           autocapitalize="off" spellcheck="false" placeholder="yoursite.com">
-    <button class="btn" type="submit">Check it free</button>
-  </div>
-</form>
-<p class="hero-check-privacy">The checker fetches only your robots.txt, names itself in the request, keeps a copy for a few
-minutes so repeated checks do not hit your server, and stores nothing about you or your site.</p>
-<div class="hero-check-result" id="hero-check-result" role="status" aria-live="polite">
-  <p id="hero-check-status"></p>
-  <div id="hero-check-answer" hidden>
-    <ul><li>ChatGPT: <strong id="hero-check-verdict-0"></strong></li><li>Claude: <strong id="hero-check-verdict-1"></strong></li><li>Perplexity: <strong id="hero-check-verdict-2"></strong></li></ul>
-    <p id="hero-check-summary"></p>
-    <div id="hero-check-fix" hidden>
-      <h2>How to fix it</h2>
-      <p id="hero-check-fix-google" hidden>Your robots.txt blocks Googlebot as well, so start there: removing that block lets these crawlers in too. Then, if you want to refuse model training, add Disallow groups for the training crawlers only.</p>
-      <div id="hero-check-fix-wildcard" hidden>
-        <p>These crawlers are blocked by your * rule. Add these lines to your robots.txt. A group that names a crawler beats the * rule for that crawler.</p>
-        <pre id="hero-check-fix-snippet"></pre>
-        <button class="btn-ghost" type="button" data-copy="hero-check-fix-snippet">Copy</button>
+      <form class="home-check" id="home-check" method="get" action="/tools/website-checker/" autocomplete="off">
+        <div class="field-label">
+          <label class="label" for="home-check-url">Website address</label>
+          <span class="small" id="account">No account needed</span>
+        </div>
+        <div class="checker-row">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <input id="home-check-url" type="text" inputmode="url" aria-describedby="account" placeholder="yoursite.com" required pattern=".*\S.*" autocapitalize="none" spellcheck="false">
+          <button type="submit">Check it free
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
+          </button>
+        </div>
+        <noscript><p class="small">With JavaScript off, enter your address again on the checker page.</p></noscript>
+      </form>
+      <div class="buy-block">
+        <div class="checkout-cta" data-kc-cta>
+          <div class="actions">
+            <details class="choose">
+            <summary class="button"><svg class="os-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11M5 8l5 5 5-5M2 13v4h16v-4"/></svg>Download for Mac
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+            </summary>
+            <div class="mac-list">
+              <p class="small">Choose your Mac chip</p>
+              <a href="/dl/?src=home-try-free&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg" rel="nofollow" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-try-free">Apple silicon</a>
+              <a href="/dl/?src=home-try-free-intel&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x86_64.dmg" rel="nofollow" aria-label="Download for Intel Mac" data-ev="Download" data-ev-button="home-try-free-intel">Intel Mac</a>
+            </div>
+          </details>
+          <a class="button windows" href="/dl/?src=home-hero-win&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x64-setup.exe" rel="nofollow" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-hero-win"><svg class="os-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11M5 8l5 5 5-5M2 13v4h16v-4"/></svg>Download for Windows</a>
+          <a class="button send" data-ev="Send Mac Link" data-ev-button="phone-card" data-phone-send href="/download/"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="3.5" width="17" height="13" rx="1.5"/><path d="m2 5 8 6 8-6"/></svg><span class="mail-label">Send me the link</span><noscript>Get the app link</noscript></a>
+          <a class="link buy buy-btn mobile-buy" href="/buy/?src=home-phone-line" rel="nofollow" data-ev="Buy" data-ev-button="home-phone-line" data-ev-price="28.47">Buy Check Engine</a>
+          <a class="link buy buy-btn desktop-buy" href="/buy/?src=home-hero" rel="nofollow" data-ev="Buy" data-ev-button="home-hero" data-ev-price="28.47">Buy Check Engine</a>
+          </div>
+          <p class="offer checkout-price" data-offer-reserve="  % off, only $  .   until December   . Then $  .  ."><span><strong data-checkout-price="checkengine">27% off, only $28.47 until January 31</strong><span data-offer-once>.</span><wbr><span data-sale-then> Then $39.</span></span><span class="small countdown-slot"><small data-checkout-time>Ends at midnight Eastern.</small></span></p>
+          <p class="small license-line">One payment covers every fix on all your sites.</p>
+        </div>
       </div>
-      <p id="hero-check-fix-name" hidden></p>
-      <p id="hero-check-fix-server" hidden></p>
     </div>
-    <p>This reads your robots.txt only. A firewall or CDN can still refuse a crawler that robots.txt allows, and no robots.txt check can see that.</p>
-  </div>
-</div>
-<div class="hero-check-next" id="hero-check-next" hidden>
-<div class="hero-cta next-step"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=home-hero-check&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-hero-check">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=home-hero-check-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-hero-check-win">Download for Windows</a><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-after-robots" data-ev="Buy" data-ev-price="28.47" data-ev-button="home-after-robots">Buy Check Engine<span class="offer-slot" data-kc-cta><span data-checkout-price="checkengine">27% off, only $28.47 until January 31</span></span></a></div>
-  <a id="hero-check-every" href="/tools/ai-crawler-checker/">See every crawler</a>
-</div>
-<style>
-.hero-check{max-width:33rem;margin:0 0 .7rem}
-.hero-check label{display:block;font-size:var(--t-base);margin-bottom:.4rem}
-.hero-check-row{display:flex;gap:.5rem}
-.hero-check input{min-width:0;flex:1;padding:.75rem;border:1px solid var(--border-strong);
-  border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font:inherit;font-size:1rem}
-.hero-check button{flex-shrink:0;padding:.75rem 1rem}
-.hero-check-privacy{max-width:33rem;font-size:var(--t-sm);color:var(--text-dim);line-height:1.5;margin:0 0 1rem}
-.hero-check-result{max-width:33rem;font-size:var(--t-base);overflow-wrap:anywhere}
-.hero-check-result p:empty{display:none}
-.hero-check-result ul{list-style:none;padding:0;margin:0 0 .7rem}
-.hero-check-next{margin:0 0 1.5rem}
-#hero-check-fix{max-width:33rem}
-#hero-check-fix h2{font-size:var(--t-base);margin:.8rem 0 .4rem}
-#hero-check-fix pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0}
-.hero-check-next a{margin:0 .5rem .5rem 0}
-.hero-check-next a:not(.btn){display:inline-block;text-decoration:underline}
-</style>
-<script>
-(function () {
-  function buildCrawlerFix(results, searchNames) {
-  var by = {};
-  results.forEach(function (r) { by[r.agent] = r; });
-  var googleBlocked = results.some(function (r) {
-    return r.agent === 'Googlebot' && r.allowed === false;
-  });
-  var byWildcard = [];
-  var byName = [];
-  var byServer = [];
-  searchNames.forEach(function (name) {
-    var r = by[name];
-    if (!r || r.allowed !== false) return;
-    if (r.governedBy === 'wildcard') byWildcard.push(name);
-    else if (r.governedBy === 'name') byName.push(name);
-    else byServer.push(name);
-  });
-  var snippet = '';
-  if (!googleBlocked && byWildcard.length) {
-    snippet = '# Let AI search crawlers read your site (they are not training crawlers)\n' +
-      byWildcard.map(function (name) { return 'User-agent: ' + name + '\nAllow: /'; }).join('\n\n');
-  }
-  return {googleBlocked: googleBlocked, byWildcard: byWildcard, byName: byName,
-    byServer: byServer, snippet: snippet};
-}
-  var ENDPOINT = "https://ai-crawler-check.kerrco.workers.dev/check";
-  var AGENTS = "Googlebot,Bingbot,Google-CloudVertexBot,ChatGPT-User,OAI-SearchBot,Claude-SearchBot,Claude-User,Perplexity-User,PerplexityBot,Amazonbot,Meta-ExternalFetcher,Meta-WebIndexer,MistralAI-Index,Shap-User,ShapBot,Google-Extended,GoogleOther,GPTBot,ClaudeBot,Applebot-Extended,Bytespider,CCBot,meta-externalagent,MistralAI-Training";
-  var SEARCH_NAMES = ["OAI-SearchBot", "PerplexityBot", "Claude-SearchBot", "Meta-WebIndexer", "ChatGPT-User", "Claude-User", "Perplexity-User"];
-  var ASSISTANTS = [{"label": "ChatGPT", "agents": ["ChatGPT-User", "OAI-SearchBot"]}, {"label": "Claude", "agents": ["Claude-SearchBot", "Claude-User"]}, {"label": "Perplexity", "agents": ["Perplexity-User", "PerplexityBot"]}];
-  var form = document.querySelector('form.hero-check');
-  if (!form || !window.fetch) return;
-  var input = document.getElementById('hero-check-address');
-  var status = document.getElementById('hero-check-status');
-  var answer = document.getElementById('hero-check-answer');
-  var summary = document.getElementById('hero-check-summary');
-  var fixBox = document.getElementById('hero-check-fix');
-  var next = document.getElementById('hero-check-next');
-  var every = document.getElementById('hero-check-every');
-  var request = 0;
-  var copy = fixBox.querySelector('[data-copy]');
-  copy.addEventListener('click', function () {
-    var el = document.getElementById(copy.getAttribute('data-copy'));
-    var done = function () { var t = copy.textContent; copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = t; }, 1500); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.textContent).then(done, function () {});
-    else {
-      var range = document.createRange();
-      range.selectNodeContents(el);
-      var selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      try { document.execCommand('copy'); done(); } catch (e) {}
-    }
-    if (window.plausible) window.plausible('fix_copied');
-  });
-  [].forEach.call(next.querySelectorAll('.btn'), function (link) {
-    link.addEventListener('click', function () {
-      if (window.plausible) window.plausible('result_to_download');
-    });
-  });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (window.plausible) window.plausible('check_started');
-    run();
-  });
-  function run() {
-    var current = ++request;
-    var v = (input.value || '').trim();
-    answer.hidden = true;
-    next.hidden = true;
-    fixBox.hidden = true;
-    document.getElementById('hero-check-fix-snippet').textContent = '';
-    document.getElementById('hero-check-fix-name').textContent = '';
-    document.getElementById('hero-check-fix-server').textContent = '';
-    if (!v) { status.textContent = 'Enter your website address.'; return; }
-    status.textContent = 'Reading robots.txt…';
-    fetch(ENDPOINT + '?url=' + encodeURIComponent(v) + '&agents=' + encodeURIComponent(AGENTS))
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (res) {
-        if (current !== request) return;
-        var j = res.j;
-        if (!res.ok || j.error) { status.textContent = j.error || 'That address could not be checked.'; return; }
-        var refused = j.state === 'unavailable' && (j.status === 401 || j.status === 403);
-        var by = {};
-        (j.results || []).forEach(function (r) { by[r.agent] = r; });
-        var blocked = 0;
-        var blockedCrawlers = 0;
-        var readable = 0;
-        ASSISTANTS.forEach(function (assistant, i) {
-          var returned = assistant.agents.map(function (name) { return by[name]; }).filter(Boolean);
-          var denied = returned.filter(function (r) { return r.allowed === false; }).length;
-          var verdict = 'Not checked';
-          if (refused) verdict = 'Unknown: the site refused this checker';
-          else if (denied) { verdict = 'Blocked'; blocked++; blockedCrawlers += denied; }
-          else if (returned.length && returned.every(function (r) { return r.allowed === true; })) {
-            verdict = 'Can read'; readable++;
-          }
-          document.getElementById('hero-check-verdict-' + i).textContent = verdict;
-        });
-        var msg = { parsed: 'Read ' + j.robots_url + '.', unavailable: (j.status === 401 || j.status === 403) ? j.robots_url + ' refused this checker (HTTP ' + j.status + '). The site may send crawlers it trusts a file this checker cannot see, so the answer is unknown.' : j.robots_url + ' was not found (HTTP ' + j.status + '), so every crawler may crawl.', unreachable: j.robots_url + ' could not be read' + (j.status ? ' (HTTP ' + j.status + ')' : '') + ', so crawlers stay out until it can.', blocked: j.note || 'That address could not be checked.' }[j.state] || '';
-        if (j.note && j.state !== 'blocked') msg += ' ' + j.note;
-        if (j.warnings && j.warnings.length) msg += ' ' + j.warnings[0];
-        status.textContent = msg;
-        var fix = buildCrawlerFix(j.results || [], SEARCH_NAMES);
-        fixBox.hidden = !(fix.byWildcard.length || fix.byName.length || fix.byServer.length);
-        document.getElementById('hero-check-fix-google').hidden = !fix.googleBlocked;
-        document.getElementById('hero-check-fix-wildcard').hidden = !fix.snippet;
-        document.getElementById('hero-check-fix-snippet').textContent = fix.snippet;
-        var named = document.getElementById('hero-check-fix-name');
-        named.hidden = !fix.byName.length;
-        named.textContent = fix.byName.length ? "Your robots.txt names these crawlers and disallows them, so this reads as a decision: " + fix.byName.join(', ') + ". If you want them to read your site, delete that crawler's Disallow line, or change it to Allow: /." : '';
-        var server = document.getElementById('hero-check-fix-server');
-        server.hidden = !fix.byServer.length;
-        server.textContent = fix.byServer.length ? 'These crawlers were blocked by the way your server answered for robots.txt, not by a rule: ' + fix.byServer.join(', ') + '. Make /robots.txt answer 200 or 404.' : '';
-        summary.textContent = '';
-        if (blocked) {
-          summary.textContent = blockedCrawlers + (blockedCrawlers === 1 ? ' crawler is blocked.' : ' crawlers are blocked.') + ' Check whether that matches your policy. The free audit shows up to one eligible fix.';
-          if (window.plausible) window.plausible('result_blocked', { props: { blocked: blocked } });
-        } else if (readable === ASSISTANTS.length) {
-          summary.textContent = 'Your robots.txt lets all three read your site. The free audit checks the rest, in order.';
-          if (window.plausible) window.plausible('result_allowed');
-        }
-        var host = '';
-        try { host = new URL(j.robots_url).hostname; } catch (e) {}
-        if (!host) {
-          try { host = new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v).hostname; } catch (e) {}
-        }
-        every.href = '/tools/ai-crawler-checker/?d=' + encodeURIComponent(host);
-        answer.hidden = false;
-        next.hidden = false;
-      })
-      .catch(function () {
-        if (current === request) status.textContent = 'The checker could not be reached. Try again in a minute.';
-      });
-  }
-})();
-</script>
-</div></section>
-<section class="sec" id="compare"><div class="wrap">
-<div class="sec-head"><h2>Compare and decide</h2></div>
-<ul class="compare-links">
-  <li><a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives for Mac and Windows</a></li>
-  <li><a href="/vs/sitebulb-alternative/">Sitebulb alternative</a></li>
-  <li><a href="/vs/ahrefs-site-audit-alternative/">Cheaper Ahrefs Site Audit alternative</a></li>
-  <li><a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a></li>
-  <li><a href="/best/seo-crawler-for-windows/">Desktop SEO crawlers for Windows</a></li>
-  <li><a href="/how-to/find-broken-links-and-seo-problems/">How to find broken links and SEO problems on your site</a></li>
-  <li><a href="/best/free-seo-audit-tools/">Free SEO audit tools and their limits</a></li>
-  <li><a href="/mac-seo-audit-tool/">SEO audit tools for Mac</a></li>
-  <li><a href="/best/white-label-seo-audit-tools/">White-label SEO audit tools for agencies</a></li>
-  <li><a href="/for/agencies/">Put your agency's name on SEO audit reports</a></li>
-</ul>
-<style>.compare-links{list-style:none;padding:0;margin:0 auto;max-width:41rem;display:grid;gap:.6rem;
-grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}.compare-links a{overflow-wrap:anywhere}</style>
-<div class="hero-cta next-step"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=home-after-compare&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-after-compare">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=home-after-compare-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-after-compare-win">Download for Windows</a><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-after-compare" data-ev="Buy" data-ev-price="28.47" data-ev-button="home-after-compare">Buy Check Engine<span class="offer-slot" data-kc-cta><span data-checkout-price="checkengine">27% off, only $28.47 until January 31</span></span></a></div>
-</div></section>
 
-<!-- ================= A REAL RUN ================= -->
-<section class="sec" id="watch"><div class="wrap-wide">
-<div class="sec-head">
-  <h2>One real audit.<br><em>Start to finish.</em></h2>
-  <p class="sec-sub" data-brand-history>This is a second recording of the same audit of checkengineseo.com, made the same day, 24 December 2026. Its crawl took 115 seconds. The video shows a score of 95, then the fix list narrowed to one area and one finding opened with the
-  markup to paste. A screen recording of the real app; the crawl is sped up.</p>
-</div>
-<figure class="shot demo-shot">
-  <video class="demo-video" muted playsinline loop preload="none" controls
-         data-poster="/assets/demo-run-poster.jpg" width="1280" height="720"
-         data-brand-history aria-label="Check Engine auditing checkengineseo.com: the address typed, the crawl running, a score of 95, the fix list filtered to Security &amp; trust, and the finding 'No HSTS header' opened with its fix.">
-    <source src="/assets/demo-run.webm" type="video/webm">
-    <source src="/assets/demo-run.mp4" type="video/mp4">
-  </video>
-</figure>
-<noscript><style>video.demo-video{background:url(/assets/demo-run-poster.jpg) center/cover}</style></noscript>
-<div class="hero-cta next-step"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=home-after-recording&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-after-recording">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=home-after-recording-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-after-recording-win">Download for Windows</a><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-after-recording" data-ev="Buy" data-ev-price="28.47" data-ev-button="home-after-recording">Buy Check Engine<span class="offer-slot" data-kc-cta><span data-checkout-price="checkengine">27% off, only $28.47 until January 31</span></span></a></div>
-</div></section>
-<script>
-/* Plays only while at least a third of it is on screen, and never for someone
-   who asked for reduced motion (they get the controls and the poster). */
-(function () {
-  var v = document.querySelector('video.demo-video');
-  if (!v || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      else v.pause();
-    });
-  }, { threshold: 0.33 }).observe(v);
-})();
-</script>
+    <figure class="ticket">
+      <figcaption class="ticket-head">
+        <span class="label tag">Top problem</span>
+        <strong>Our company site</strong>
+        <span class="label">From the free app</span>
+      </figcaption>
+      <picture class="finding">
+        <source media="(max-width:1160px)" srcset="/assets/home-result-phone.webp" width="1074" height="1314">
+        <img src="/assets/home-result-fix.webp" width="1144" height="724" fetchpriority="high"
+          decoding="async" alt="Check Engine found no phone number on our site. High priority, estimated effort of minutes. Put the phone number in the header as a tappable tel: link and repeat it on the contact page.">
+      </picture>
+      <div class="tear">
+        <a class="link" href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="home-hero">See a client report (PDF)
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg>
+        </a>
+        <span class="small">You can charge clients for audits.</span>
+      </div>
+    </figure>
+  </section>
 
-<!-- ================= THE REAL ARTIFACT =================
-     This section is Docket run against our own site: page 1 of the PDF the
-     engine writes, made by scripts/make_sample_report.py with the sample, not
-     rebuilt in CSS (see SAMPLE above).
+  <div class="sheet">
+    <div class="wrap">
+      <section class="entry" id="watch" aria-labelledby="evidence">
+        <div class="columns">
+          <div class="copy">
+            <h2 id="evidence">Why fix the phone number first?</h2>
+            <p>Our company site earned a high score. But the app found no phone number anywhere on it.</p>
+            <p>Check Engine weighs the impact of each problem against the work it takes to fix. A missing phone number can cost a business calls. Adding a tap-to-call link takes minutes.</p>
+            <p>The free app showed us how to fix it. Pro gives you every other fix, in order, and lists the affected pages. Each fix comes with a time estimate.</p>
+            <div class="actions">
+              <a class="link" href="/learn/what-docket-checks/">See what the app checks</a>
+              <a class="link buy" href="/buy/?src=home-after-recording" rel="nofollow" data-ev="Buy" data-ev-button="home-after-recording" data-ev-price="28.47">Buy Check Engine</a>
+            </div>
+          </div>
+          <figure class="recording" id="hero-recording">
+            <video controls muted playsinline preload="none" poster="/assets/demo-run-poster.jpg" width="1280" height="720" aria-label="Silent recording of Check Engine auditing checkengineseo.com" aria-describedby="recording-note">
+              <source src="/assets/demo-run.webm" type="video/webm">
+              <source src="/assets/demo-run.mp4" type="video/mp4">
+            </video>
+            <figcaption class="small" id="recording-note">We ran Check Engine on checkengineseo.com on December 24, 2026. Watch the app read the pages, give the site a score and open a fix with code to paste. We sped up the crawl.</figcaption>
+          </figure>
+        </div>
+      </section>
 
-     This comment used to open "the hero above is an HTML replica ... a drawing
-     of the product rather than the product". That stopped being true when the
-     hero became a screen recording of the shipped app, and the comment was not
-     updated with it — so it sat here contradicting the hero's own figcaption,
-     which says "screen recording of the shipped app, not a mockup". The
-     figcaption is the correct one: frame 12 of app-demo.mp4 is the real window,
-     status bar and all.
+      <section class="entry" id="downloads" aria-labelledby="systems">
+        <div class="columns">
+          <div class="copy">
+            <h2 id="systems">Will it run on my computer?</h2>
+            <p>You need an internet connection to reach the site. Enter its address in the app and press <strong>Run audit</strong>. You can stop early and see the results for the pages it has read.</p>
+            <p>Check Engine reads pages without submitting forms or editing the site. <strong>You or your developer make the changes.</strong></p>
+            <p class="small">On Linux, the <a href="/download/">command line</a> runs on x86_64. There’s no Linux desktop app or JavaScript rendering on Linux.</p>
+          </div>
+          <div>
+            <dl class="platform">
+              <dt>Mac</dt>
+              <dd>macOS 12 or later, 33.2 MB. Choose the download for your chip.
+                <div>
+                  <a href="/dl/?src=home-free-block&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg" rel="nofollow" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-free-block">Apple silicon</a>
+                  <a href="/dl/?src=home-free-block-intel&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x86_64.dmg" rel="nofollow" aria-label="Download for Intel Mac" data-ev="Download" data-ev-button="home-free-block-intel">Intel Mac</a>
+                </div>
+                <p class="small">Apple has notarized the app.</p>
+              </dd>
+              <dt>Windows</dt>
+              <dd>64-bit Windows, 18.9 MB. Signed by Kerr &amp; Company LLC.
+                <div>
+                  <a href="/dl/?src=home-free-block-win&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x64-setup.exe" rel="nofollow" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-free-block-win">Download for Windows</a>
+                  <a href="https://apps.microsoft.com/detail/xpdf21r6w95n99?cid=docketseo-home" rel="noopener" data-ev="Download" data-ev-button="home-msstore">Microsoft Store</a>
+                </div>
+              </dd>
+            </dl>
+            <div class="phone">
+              <label for="download-url">Open this link on your Mac or PC.</label>
+              <input readonly id="download-url" type="text" value="https://checkengineseo.com/download/">
+              <button type="button" data-phone-copy hidden aria-live="polite">Copy the link</button>
+            </div>
+            <p class="scope" id="does-and-does-not">The app follows links to every page it can reach, except pages your robots.txt blocks. It runs JavaScript on a sample of pages. To run it on every page, choose “Read every page in a browser” in Crawl settings.</p>
+          </div>
+        </div>
+      </section>
 
-     THE STATUS BAR IN THAT FOOTAGE PRINTS A CHECK COUNT, and a number inside a
-     video cannot drift back into line. Twice it fell behind the derived count
-     this page prints, for weeks; the note that stood here said re-recording
-     needed a screen-recording permission, which was never true. The footage
-     is re-shot by docket-app/scripts/record_hero.mjs --site, which drives the
-     real UI against the real engine, reads the numbers off the screen into
-     data/hero-recording.json, and writes every cut. verify_numbers.py
-     compares that file's count with data/checks.csv, so a new check fails
-     the deploy until the video is re-shot. Do not "fix" a mismatch by
-     softening the prose to match a stale video.
+      <section class="entry" aria-labelledby="free">
+        <div class="columns">
+          <div class="copy">
+            <h2 id="free">What can I see for free?</h2>
+            <p>You can run the same full audit in the free app as in Pro.</p>
+            <p>If you buy inside the app, the report you’re reading opens in full. You don’t need to run the audit again.</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Free on the web</h3>
+              <p>Enter your address <a href="#home-check">at the top of this page</a>. The web checker reads up to 25 pages in about 30 seconds.</p>
+            </li>
+            <li>
+              <h3>Free in the app</h3>
+              <p>Free, with no account, no key and no time limit. See your score and every problem by name, worst first. Each entry tells you how serious it is. When a fix is available for the top problem, the app explains it in full and includes any code to paste.</p>
+            </li>
+            <li>
+              <h3>Pro</h3>
+              <p>Get written instructions for every problem and a plan that puts the most useful fixes first. Export the report as a PDF with your own name and logo.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-     Our own site on purpose. Publishing a critical audit of someone else's
-     property without asking is not ours to do, and auditing ourselves is the
-     stronger demonstration anyway — it is the report we cannot quietly curate. -->
-<section class="sec"><div class="wrap-wide">
-<div class="sec-head">
-  <h2>This is the actual report.<br><em>Run against our own site.</em></h2>
-  <p class="sec-sub">Not a mockup or a marketing render. It is page one of the PDF Check Engine writes, from an audit
-  of our own agency site made by Check Engine on 24 December 2026. It is our own site, so
-  you can check every line of it. <a href="/assets/docket-sample-report.pdf" data-ev="Sample report"
-  data-ev-button="home-actual-report">Read the whole report</a>.</p>
-</div>
-<figure class="shot shot-stage">
-  <img src="/assets/sample-report-cover.webp" width="1280" height="998"
-       loading="lazy" decoding="async"
-       alt="Page one of a Check Engine SEO audit of builtbykerr.com, made by Check Engine: a score of 93 out of 100, grade A, with 1 high, 3 medium, 15 low and 4 notices; 86 pages crawled, 23 issues found, 42 seconds to audit.">
-  <figcaption>One run on 24 December 2026: 86 pages crawled in 42 seconds (the time depends on the computer and the connection). It grades our own site
-  <strong>93/A</strong> and still lists 23 issues, and says fixing 21 of them would take it to 100/100.</figcaption>
-</figure>
-</div></section>
+      <section class="entry" id="ai-check" aria-labelledby="more-checks">
+        <div class="columns">
+          <div class="copy">
+            <h2 id="more-checks">What else can I check?</h2>
+            <p>Check Engine runs <a href="/checks/">203 checks</a> across SEO, content, speed and more.</p>
+          </div>
+          <div class="pro-features">
+            <p><strong>AI crawler access.</strong> Check what your server returns to crawlers from ChatGPT Search, Claude and Perplexity. <a href="/tools/ai-crawler-checker/" data-ev="Free check" data-ev-button="home-ai-check">Try the free AI crawler checker.</a></p>
+            <p><a href="/ai-assistants/">Also inside ChatGPT: check any page from a chat.</a></p>
+            <p><strong>Scheduled re-audits.</strong> Run them while Check Engine is open and your computer is awake.</p>
+            <p><strong>Accessibility checks with Pro.</strong> It finds common accessibility faults on a website and saves them as a PDF report. It finds faults, it does not certify that a site meets a law.</p>
+            <a class="link buy" href="/buy/?src=home-after-robots" rel="nofollow" data-ev="Buy" data-ev-button="home-after-robots" data-ev-price="28.47">Buy Check Engine</a>
+          </div>
+        </div>
+      </section>
 
-<!-- ================= THE DIFFERENCE ================= -->
-<section class="sec"><div class="wrap-wide">
-<div class="sec-head">
-  <h2>Most tools hand you a list.<br><em>This one hands you an order.</em></h2>
-  <!-- ⚠️ THIS SAID "Neither tells you what to do first" about Semrush and Ahrefs.
-       Both say they do, on their own pages, read 2026-09-24: Ahrefs' Site Audit
-       "segments issues into errors, warnings, and notices, so you know which ones
-       to fix first", and Semrush promises "prioritized recommendations for what to
-       fix first". The difference is real but smaller than the sentence claimed:
-       severity buckets against a ranked order with a time on each item. -->
-  <p>Semrush publishes 140+ checkpoints and Ahrefs lists 180+, and both sort what they find
-  by severity: Ahrefs into errors, warnings and notices, Semrush into priorities
-  &ldquo;based on severity&rdquo;. Check Engine ranks every finding by impact against the effort of
-  fixing it and says how long each fix takes, so the plan answers <em>what first</em> and
-  <em>how long</em> together. <a href="/vs/sitebulb-alternative/">Sitebulb</a> prioritises
-  too. <span class="qual">Semrush and Ahrefs pages read 21 December 2026, Sitebulb&rsquo;s 22 December 2026.</span></p>
-</div>
-<div class="split">
-  <div class="split-col">
-    <div class="split-tag">What a crawler gives you</div>
-    <ul class="split-list">
-      <li><span class="n">·</span> 412 pages have a short title</li>
-      <li><span class="n">·</span> 38 pages missing meta description</li>
-      <li><span class="n">·</span> 1 page set to noindex</li>
-      <li><span class="n">·</span> 96 images without alt text</li>
-      <li><span class="n">·</span> 12 redirect chains</li>
-      <li><span class="n">·</span> …and 160 more rows</li>
-    </ul>
-  </div>
-  <div class="split-col good">
-    <div class="split-tag">What Check Engine gives you</div>
-    <div class="rank-demo">
-      <div class="rank-row hot"><span class="n">1</span>The homepage is set to noindex</div>
-      <div class="rank-row"><span class="n">2</span>Analytics missing from 39 of 40 pages</div>
-      <div class="rank-row"><span class="n">3</span>OAI-SearchBot blocked in robots.txt</div>
-      <div class="rank-row"><span class="n">4</span>No LocalBusiness schema on service pages</div>
-      <div class="rank-row"><span class="n">5</span>96 images without alt text</div>
+      <section class="entry" id="client-reports" aria-labelledby="cost">
+        <div>
+          <div class="columns">
+            <div class="copy">
+              <h2 id="cost">One license for all your sites</h2>
+              <p>Pay once for Pro. Audit any number of sites, any time. There’s no subscription or fee per page.</p>
+              <p>Use your key on up to 3 computers at a time, Mac or Windows. Deactivate one to move it to another computer.</p>
+            </div>
+            <div class="price" id="buy" data-kc-cta>
+              <p class="offer checkout-price" data-offer-reserve="  % off, only $  .   until December   . Then $  .  ."><span><strong data-checkout-price="checkengine">27% off, only $28.47 until January 31</strong><span data-offer-once>.</span><wbr><span data-sale-then> Then $39.</span></span></p>
+              <a class="button" href="/buy/?src=home-after-compare" rel="nofollow" data-ev="Buy" data-ev-button="home-after-compare" data-ev-price="28.47">Buy Check Engine</a>
+              <p class="small">Prices are in US dollars. Dodo Payments shows your currency and any local tax at checkout. Your key arrives with your email receipt, usually in about a minute.</p>
+              <p class="small owner-note">Already own one of our apps? 25% off your second: its thank-you page shows your code, good for 60 days. During a sale you pay whichever price is lower.</p>
+            </div>
+          </div>
+          <div class="proof">
+            <div>
+              <h3>What you can send a client</h3>
+              <p>You can charge for audits. The PDF includes the score, the ordered fixes and a page explaining what the audit covered and what it couldn’t measure. Here’s the report from our agency site, builtbykerr.com, on December 24, 2026.</p>
+              <a class="link" href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="home-actual-report">Read the whole report (PDF)</a>
+            </div>
+            <img src="/assets/sample-report-cover.webp" width="1280" height="998" loading="lazy" decoding="async" alt="First page of our agency report with the Kerr &amp; Company name above the score and the findings grouped by severity.">
+          </div>
+          <details class="comparison" id="compare">
+            <summary>Compare Check Engine with Sitebulb and Ahrefs</summary>
+            <table aria-label="SEO audit tools and published prices in US dollars">
+              <thead><tr><th scope="col">Tool</th><th scope="col">Check Engine</th><th scope="col">Sitebulb</th><th scope="col">Ahrefs Site Audit</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Desktop</th><td>Mac or Windows</td><td>Yes</td><td>No</td></tr>
+                <tr><th scope="row">Full cloud audit</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+                <tr><th scope="row">Report</th><td>A list of fixes, in order</td><td>Visual report</td><td>Errors, warnings and notices</td></tr>
+                <tr><th scope="row">Priority</th><td>Impact and effort</td><td>Ranks issues</td><td>Severity</td></tr>
+                <tr><th scope="row">Paid plans</th><td>One payment</td><td>Monthly plans</td><td>Lite to Advanced: $129 to $449 a month. Starter: $29.</td></tr>
+              </tbody>
+            </table>
+            <p class="small">Sitebulb sells desktop and cloud plans separately. Ahrefs also offers free audits for sites you verify you own. See <a href="https://sitebulb.com/pricing/" rel="nofollow noopener">Sitebulb’s published plans</a>. Checked <a href="https://ahrefs.com/pricing" rel="nofollow noopener">Ahrefs’ Lite to Advanced pricing</a> on December 22, 2026 and <a href="https://ahrefs.com/blog/starter-plan/" rel="nofollow noopener">Starter pricing</a> on December 27, 2026.</p>
+            <p class="small">Screaming Frog also lets you switch agent and follow that agent’s robots.txt directives. Checked against the <a href="https://www.screamingfrog.co.uk/seo-spider/user-guide/configuration/#robots-txt" rel="nofollow noopener">Screaming Frog user guide</a> on 21 November 2026.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="entry" id="faq" aria-labelledby="help">
+        <div class="columns">
+          <div class="copy">
+            <h2 id="help">What if it doesn’t work for me?</h2>
+            <p>Reply to your receipt within 30 days for a full refund. No conditions or questions. We revoke the key and the app goes back to the free version.</p>
+            <div class="actions">
+              <a class="link" href="/legal/refunds/">Read the refund policy</a>
+              <a class="link buy" href="/buy/?src=home-after-faq" rel="nofollow" data-ev="Buy" data-ev-button="home-after-faq" data-ev-price="28.47">Buy Check Engine</a>
+            </div>
+          </div>
+          <div class="questions">
+            <details><summary>Does the app send you my audit?</summary><p>The report stays on your computer. The app sends anonymous usage counts without site addresses or findings. For speed and topic suggestions, it sends Google page addresses and topic words. You can turn those checks off and measure speed locally. <a href="/legal/privacy/">See what the app sends.</a></p></details>
+            <details><summary>Can I tell whether Google indexed a page?</summary><p>If you’ve verified your site with Google, Check Engine can ask Google about a specific page using your Search Console credentials. IndexNow tells search engines a page changed. It doesn’t show the page is indexed. <a href="/learn/index-coverage/">How index checks work</a></p></details>
+            <details><summary>Do I pay for updates?</summary><p>All 1.x updates are included. If a future major release costs extra, the version you bought keeps working.</p></details>
+            <details><summary>Will my license work offline?</summary><p>Once the app first checks your key online, the license works offline for up to 14 days.</p></details>
+            <details><summary>Can I resell my license?</summary><p>The license belongs to whoever bought it and can’t be resold or sublicensed. <a href="/legal/terms/">License terms</a></p></details>
+            <details><summary>What if I can’t find my key?</summary><p>Look in the receipt email or write to support@checkengineseo.com. Matthew Kerr builds Check Engine and reads the <a href="/contact/">support inbox</a> himself.</p></details>
+            <details><summary>Is Check Engine the same product as Docket SEO?</summary><p>Yes. Same product, new name.</p></details>
+          </div>
+        </div>
+      </section>
     </div>
-    <p style="font-size:var(--t-base);color:var(--text-dim);margin-top:1rem">
-    Ranked by what each one costs you, not by category.</p>
   </div>
-</div>
-<figure class="shot shot-plan">
-  <img src="/assets/app-plan.webp" width="1768" height="1104" loading="lazy" decoding="async"
-       alt="Check Engine's ranked plan: numbered items under a BUILD phase heading reading
-            'Worth real effort. Schedule once the quick wins are done.' Each item carries a
-            severity chip, the lane it belongs to, an effort estimate, how many pages it
-            affects, an explanation, and a Fix paragraph with the change to make.">
-  <figcaption>The same idea inside the product. Every item is numbered in the order to
-  do it, grouped into phases, and carries what it is worth, how long it takes, how many
-  pages it touches, and the fix, written out.</figcaption>
-</figure>
-</section>
-
-<!-- ================= THREE LANES ================= -->
-<section class="sec"><div class="wrap-wide">
-<div class="sec-head">
-  <h2>Four things a crawler will not tell you.</h2>
-  <p>Technical SEO is table stakes, and it is most of what a crawler is built to return.
-  These four are where the money actually leaks. Three of them appear in neither the Screaming Frog
-  nor the Sitebulb feature list, and the fourth appears in Screaming Frog's only as a user-agent
-  setting. Elsewhere each is a separate subscription.
-  We <a href="/vs/">checked their own documentation</a> on 21 November 2026.</p>
-</div>
-<div class="grid-3">
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.4"/></svg></div>
-    <h3>AI search visibility</h3>
-    <p>Every AI crawler in one pass, because <code>GPTBot</code> trains models and
-    <code>OAI-SearchBot</code> builds the index ChatGPT answers from. Blocking them is not
-    the same decision. A crawler can answer this one a user-agent at a time: Screaming Frog
-    lets you switch agent and follow that agent's <code>robots.txt</code> directives. What it
-    reads is the file. Check Engine also asks the server, as each bot, and tells you when the two
-    disagree. A CDN rule blocking <code>GPTBot</code> is invisible in a
-    <code>robots.txt</code> that permits it.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.5 12h11L21 7H6"/></svg></div>
-    <h3>Conversion &amp; landing pages</h3>
-    <p>Calls to action, the above-the-fold promise, form friction, social proof, whether the
-    price is findable, and whether the headline matches what the search result promised.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6l7.4 3.1v5.4c0 4.5-3.1 8.5-7.4 9.9-4.3-1.4-7.4-5.4-7.4-9.9V5.7z"/><path d="M9.3 12l1.9 1.9 3.6-3.9"/></svg></div>
-    <h3>Brand consistency</h3>
-    <p>Whether your company name is spelled the same way in your title tags, your schema, your
-    og:site_name and your logo alt text. That is where a knowledge panel and an AI
-    citation get it from. Plus typeface and palette sprawl, and whether every page makes the
-    same promise or a different one.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
-    <h3>Local business SEO</h3>
-    <p>NAP consistency, LocalBusiness schema and its subtypes, opening hours, geo signals,
-    review markup. It also knows a software company with an office is not a local business.</p></div>
-</div>
-</div></section>
-
-<!-- ================= AI DISCOVERABILITY ================= -->
-<!-- Placed above the Index because it is the one thing here no other tool does,
-     and it was buried as one card in a three-card comparison. Every claim below
-     is a mechanism the engine actually performs; the count is derived from the
-     exported catalog rather than typed. -->
-<section class="sec"><div class="wrap-wide">
-<div class="sec-head">
-  <h2>Can an AI answer even reach you?</h2>
-  <p class="sec-sub">A crawler reads your <code>robots.txt</code> and believes it. Check Engine asks
-  your server as <code>OAI-SearchBot</code>, as <code>ClaudeBot</code> and as
-  <code>PerplexityBot</code>, and compares the answer to what the file promises.</p>
-  <p class="sec-sub">Try it on your own site now, free:
-  <a href="/tools/ai-crawler-checker/" data-ev="Free check" data-ev-button="home-ai-section">the AI crawler checker</a>
-  and <a href="/tools/robots-txt-tester/" data-ev="Free check" data-ev-button="home-ai-section">the robots.txt tester</a>,
-  or <a href="/tools/" data-ev="Free check" data-ev-button="home-ai-section">every free checker</a>, including
-  title, meta tag and structured data checks.</p>
-  <p class="sec-sub"><a href="/ai-assistants/">Also inside ChatGPT: check any page from a chat.</a></p>
-</div>
-<div class="grid-3">
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.4"/></svg></div>
-    <h3>The file says yes, the server says no</h3>
-    <p>A bot-protection rule at your CDN blocks anything not on its known-good list, and AI
-    crawlers are newer than most of those lists. Nothing in your <code>robots.txt</code> shows
-    it. Check Engine makes the request and reports the disagreement.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13M3 12h9M3 18h5"/><path d="M17 14l3 3 4-5"/></svg></div>
-    <h3>It knows what you meant</h3>
-    <p>Blocking <code>GPTBot</code> on purpose is a decision, not a defect. It trains
-    models. <code>OAI-SearchBot</code> builds the index ChatGPT answers from, which is a
-    different decision. Check Engine only reports the crawlers your own file permits and your server
-    refuses anyway.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
-    <h3>10 checks, not one</h3>
-    <p>Whether your content survives without JavaScript, whether your claims are specific
-    enough to quote, whether your entity is defined, and whether your dates are machine-readable.</p></div>
-</div>
-</div></section>
-
-<!-- ================= INDEX COVERAGE ================= -->
-<section class="sec"><div class="wrap-wide">
-<div class="sec-head">
-  <h2>Is the page actually <em>in</em> there?</h2>
-  <p class="sec-sub">Being indexed is not a property of your HTML, so no crawler can read it
-  off your page. Check Engine asks Google, Bing and Brave directly, with your own credentials, and
-  records what you announced through IndexNow. Then it says which of those answered about
-  the page and which answered about the site.</p>
-</div>
-<div class="grid-3">
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></div>
-    <h3>Per page, where per page exists</h3>
-    <p>Google answers for a single URL against a property you have verified, so that column is
-    real. Bing answers for the whole site and says so, because its per-URL call throttles long
-    before a real site finishes. Two different questions, never averaged into one score.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-    <h3>It will not invent an absence</h3>
-    <p>Brave can only be enumerated to a fixed depth. Past it, &ldquo;not in the results&rdquo;
-    and &ldquo;past what anyone could read&rdquo; are the same observation, so Check Engine reports
-    blindness rather than telling you a page is missing when nobody looked.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
-    <h3>Announcing is not indexing</h3>
-    <p>IndexNow records that you told the search engines a URL changed. That is a real action
-    and a useful one, and it is still your outbox rather than anyone's index, so it is
-    labelled a submission and never counted toward whether you are indexed.</p></div>
-</div>
-<p style="text-align:center;margin-top:1.6rem">
-<a class="btn-ghost" href="/learn/index-coverage/">How each engine is asked &rarr;</a></p>
-</div></section>
-
-<!-- ================= THE INDEX ================= -->
-<section class="sec"><div class="wrap-wide">
-<div class="sec-head">
-  <h2>We measured who's blocking AI search.</h2>
-  <p><strong>26% of the 98 major sites we measured block at least one AI search crawler.</strong> Among those blocking any AI crawler, 68% also blocked one that decides whether they appear in ChatGPT, Perplexity or Claude, almost certainly without meaning to.</p>
-</div>
-
-<div class="chart">
-<div class="bar-row"><span class="bar-lbl">News &amp; media</span><span class="bar-track"><i class="bar-fill" style="width:89.5%"></i></span><span class="bar-val">89%</span></div><div class="bar-row"><span class="bar-lbl">Reference</span><span class="bar-track"><i class="bar-fill" style="width:42.9%"></i></span><span class="bar-val">43%</span></div><div class="bar-row"><span class="bar-lbl">Ecommerce</span><span class="bar-track"><i class="bar-fill" style="width:13.3%"></i></span><span class="bar-val">13%</span></div><div class="bar-row"><span class="bar-lbl">Local business</span><span class="bar-track"><i class="bar-fill" style="width:1.2%"></i></span><span class="bar-val">0%</span></div><div class="bar-row"><span class="bar-lbl">SaaS</span><span class="bar-track"><i class="bar-fill" style="width:1.2%"></i></span><span class="bar-val">0%</span></div><div class="bar-row"><span class="bar-lbl">SEO tools</span><span class="bar-track"><i class="bar-fill" style="width:1.2%"></i></span><span class="bar-val">0%</span></div><div class="bar-row"><span class="bar-lbl">Nonprofit</span><span class="bar-track"><i class="bar-fill" style="width:1.2%"></i></span><span class="bar-val">0%</span></div>
-<p class="chart-note">Share of sites in each category blocking at least one AI <em>search</em>
-crawler. 98 sites with a robots.txt, measured 2026-08-06 with Check Engine's own parser.
-The script and the site list ship with the dataset. Re-run it and check.</p>
-</div>
-<p style="text-align:center;margin-top:1.6rem">
-<a class="btn-ghost" href="/index/">Read the full Index →</a></p>
-</div></section>
-
-<!-- ================= FEATURES ================= -->
-<section class="sec" id="client-reports"><div class="wrap-wide">
-<div class="sec-head"><h2>What you actually get.</h2></div>
-<div class="grid-3">
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13M3 12h9M3 18h5"/><path d="M17 14l3 3 4-5"/></svg></div>
-    <h3>A sequence, not a pile</h3>
-    <p>Every finding ranked by impact against effort, in four phases. There is always a
-    defensible first task. Every finding carries its evidence: the page it is on, the
-    exact value found there, and the fix.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
-    <h3>Client-ready PDF</h3>
-    <p>Designed to send, not rebuild. Score, scorecard, ranked plan, paste-ready markup, and
-    a scope page saying exactly what was and was not measured.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
-    <h3>Scheduled monitoring</h3>
-    <p>Re-audits on a cadence and tells you what changed. Regressions come first, because a site that was
-    clean and broke is the thing you need to know. It checks while the app is
-    open, and catches up on anything it missed when you open it again.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></div>
-    <h3>Go on the offensive</h3>
-    <p>Against a rival with years and links you cannot match, Check Engine finds where none of that
-    helps them: crawlers they have blocked, rich results they cannot win, searches neither of
-    you answers. It reads their domain authority from <a href="https://commoncrawl.org/">Common Crawl</a> so the size of the gap is a
-    number, not a guess. <a href="/how-to/outrank-a-bigger-competitor/">See what it finds</a>.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-    <h3>The report stays on your computer</h3>
-    <p>No account, and we never see the site you audit or its results. You get a page
-    speed reading even with &ldquo;Keep it private&rdquo; ticked, measured on your own computer. <a href="/legal/privacy/">How it handles your
-    data</a>.</p></div>
-  <div class="card"><div class="card-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13M3 12h9M3 18h5"/><path d="M17 14l3 3 4-5"/></svg></div>
-    <h3>A CLI, and an MCP server for your AI assistant</h3>
-    <p><code>checkengine audit</code> exits non-zero on a critical issue, such as a noindexed homepage or a
-    5xx, so CI can fail the build before it ships. <code>checkengine mcp</code> speaks the Model Context
-    Protocol over stdio, so Claude Desktop or any MCP client can audit a site, read back a kept
-    audit or compare two: five tools, no server, no API key. <a href="/for/developers/#mcp">The config to
-    paste</a>. <code>checkengine attack</code> ranks a competitor's weak points by how winnable they are.</p></div>
-</div>
-</div>
-<figure class="shot shot-finding">
-  <img src="/assets/app-finding.webp" width="1688" height="478" loading="lazy" decoding="async"
-       data-brand-history alt="One finding from a Check Engine audit: a numbered item titled 'http://docketseo.app does not
-            redirect to https://', tagged High, Security &amp; trust, Under an hour, with an
-            explanation and a Fix reading 'Add a site-wide 301 from http://docketseo.app to
-            https://, preserving the path.'">
-  <figcaption>One item, as the app writes it: what is wrong, how bad, which area, how long it
-  takes, and the change to make. This one is real and it is ours. Check Engine found it auditing
-  <span data-brand-history>docketseo.app</span>.</figcaption>
-</figure>
-</section>
-
-<!-- ================= COMPARISON ================= -->
-<section class="sec"><div class="wrap-wide">
-<div class="sec-head"><h2><span class="offer-slot" data-kc-cta><span data-offer-copy="compact">27% off, only $28.47 until January 31</span></span></h2>
-
-<p>Every tool below is a subscription. Check Engine is a one-time purchase, and the audit runs on your computer, so there are no crawl credits to ration. </p></div>
-<div class="wrap-tbl"><table class="cmp">
-<thead><tr><th>Tool</th><th>Price</th><th>Runs</th><th>Output</th></tr></thead>
-<tbody>
-<tr><td>Check Engine</td><td class="yes"><span class="offer-slot" data-kc-cta><span data-offer-copy="compact">27% off, only $28.47 until January 31</span></span><small data-offer-once> Pay once.</small></td><td class="yes">Your Mac or PC</td><td>Ranked fix plan</td></tr>
-<tr><td>Ahrefs Site Audit</td><td>$129–$449/mo, and free for sites you verify you own</td><td>Cloud, metered</td><td>180+ issues</td></tr>
-<tr><td>Semrush Site Audit</td><td>$139–$549/mo</td><td>Cloud, metered</td><td>140+ checkpoints</td></tr>
-<tr><td>Sitebulb</td><td>$18–$42/mo ($180–$425/yr read from their annual pricing page)</td><td>Local + cloud</td><td>Visual issue report</td></tr>
-<tr><td>Screaming Frog</td><td>$279/yr USD</td><td>Your machine</td><td>Raw crawl data</td></tr>
-</tbody></table></div>
-<p class="price-caveat"><strong>Checked against the vendor's own pricing page:</strong> Ahrefs Site Audit checked 2026-12-22 (<a href="https://ahrefs.com/pricing" rel="nofollow noopener">source</a>); CrawlRaven checked 2026-12-21 (<a href="https://crawlraven.com/pricing" rel="nofollow noopener">source</a>); Google Lighthouse checked 2026-12-21 (<a href="https://developer.chrome.com/docs/lighthouse/overview" rel="nofollow noopener">source</a>); JetOctopus checked 2026-12-21 (<a href="https://jetoctopus.com/pricing/" rel="nofollow noopener">source</a>); Otterly.AI checked 2026-12-21 (<a href="https://otterly.ai/pricing/" rel="nofollow noopener">source</a>); Profound checked 2026-11-20 (<a href="https://www.tryprofound.com/pricing" rel="nofollow noopener">source</a>); SE Ranking checked 2026-12-21 (<a href="https://seranking.com/subscription.html" rel="nofollow noopener">source</a>); SEOptimer checked 2026-10-08 (<a href="https://www.seoptimer.com/pricing" rel="nofollow noopener">source</a>); Screaming Frog checked 2026-11-22 (<a href="https://www.screamingfrog.co.uk/seo-spider/pricing/" rel="nofollow noopener">source</a>); Scrutiny checked 2026-12-21 (<a href="https://peacockmedia.software/mac/scrutiny/" rel="nofollow noopener">source</a>); Semrush Site Audit checked 2026-12-21 (<a href="https://www.semrush.com/pricing/seo-ai-search/" rel="nofollow noopener">source</a>); Sitebulb checked 2026-12-21 (<a href="https://sitebulb.com/pricing/" rel="nofollow noopener">source</a>); Sitechecker checked 2026-12-16 (<a href="https://sitechecker.pro/account/plans/" rel="nofollow noopener">source</a>); Ubersuggest checked 2026-10-19 (<a href="https://app.neilpatel.com/en/pricing" rel="nofollow noopener">source</a>); crawler.sh checked 2026-12-21 (<a href="https://crawler.sh" rel="nofollow noopener">source</a>). Prices change; check before you buy, and tell us if one here is wrong.</p>
-
-<div class="sec-head" style="margin-top:3rem"><h3>Or you could pay someone to do it.</h3>
-<p>Most people are choosing between a tool and hiring someone, and those are
-different orders of magnitude.</p></div>
-<div style="max-width:44rem;margin-inline:auto">
-<p class="hero-note">Agencies average $3,209 a month for SEO (<a href="https://ahrefs.com/blog/seo-pricing/" rel="nofollow noopener">Ahrefs</a>)
-and one audit is quoted at $500 to $5,000 (<a href="https://seoprofy.com/blog/seo-audit-pricing/" rel="nofollow noopener">SEOProfy</a>).</p>
-
-<p class="verified-note"><strong>Checked 7 December 2026.</strong> Sources read 7 December 2026. SEOProfy quotes an SEO audit at $500 to $5,000 (<a href="https://seoprofy.com/blog/seo-audit-pricing/" rel="nofollow noopener">source</a>); WebFX's survey says most businesses, 43%, pay $101 to $750 for an audit (<a href="https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/" rel="nofollow noopener">source</a>); Ahrefs says agencies charge $3,209 a month on average for SEO (<a href="https://ahrefs.com/blog/seo-pricing/" rel="nofollow noopener">source</a>).
-Prices vary with the work and the site.</p>
-<p class="hero-note price-anchor"><span class="offer-slot" data-kc-cta><span data-offer-copy="sentence">27% off, only $28.47 until January 31.</span></span> Screaming Frog is $279 a year. Ahrefs plans with Site Audit run $129&ndash;$449 a month. <span class="qual">Screaming Frog&rsquo;s price read 22 November 2026, Ahrefs&rsquo; 22 December 2026.</span></p>
-</div>
-<div class="wrap-tbl"><table class="cmp">
-<thead><tr><th>What you could buy</th><th>Price</th><th>For that you get</th></tr></thead>
-<tbody>
-<tr><td>Check Engine</td><td class="yes"><span class="offer-slot" data-kc-cta><span data-offer-copy="compact">27% off, only $28.47 until January 31</span></span><small data-offer-once> Pay once.</small></td><td>Unlimited audits, on your computer</td></tr>
-<tr><td>WebFX, published rate</td><td>$8,600/month</td>
-    <td>Up to 70 pages reviewed; up to 2.5 hours of implementation support</td></tr>
-<tr><td>Agency retainer, survey average</td><td>$3,209/month</td>
-    <td>Average monthly retainer across all agency respondents</td></tr>
-<tr><td>One-off project, most common band</td><td>$2,501+</td>
-    <td>Most common one-off project fee band ($2,501–$5,000)</td></tr>
-</tbody></table></div>
-<div style="max-width:44rem;margin-inline:auto">
-<p>One month at the published agency rate buys at least 220 Check Engine licenses.
-The bottom of the most common one-off project band buys at least 64.
-Check Engine is bought once and run as often as you like.</p>
-<p>And what you get back is the thing you were paying for: every finding says how bad it is, how
-long the fix takes and the exact change to make, and names the pages when it is a
-page-level problem rather than a site-wide one. That is why it pays for itself the first time
-you act on one report, instead of the fifth month of a retainer.</p>
-<p class="note"><strong>Where these come from:</strong> <a href="https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/" rel="nofollow noopener">WebFX</a>’s own published price, read 2026-09-08; <a href="https://ahrefs.com/blog/seo-pricing" rel="nofollow noopener">Ahrefs survey of 439 providers</a>, published 2024-08-15. Check Engine gives you the audit and the fixes written out; you or your developer make the changes.</p>
-</div>
-
-<p style="text-align:center;margin-top:1.4rem"><a class="btn-ghost" href="/vs/">See the honest
-comparisons →</a></p>
-</div></section>
-
-<!-- ================= NOT READY YET ================= -->
-<section class="sec"><div class="wrap" style="max-width:34rem">
-<div class="sec-head"><h2>Not ready to buy? Try it free.</h2></div>
-<p>Download Check Engine and audit any site, with no key and no account. Free: your score, every problem by name, worst first, and the top problem in full with its fix. Pro: the fix for every problem, the ranked plan in the order to fix it, the markup to paste and the PDF report.</p>
-<p>Buy from inside the app and the audit you just ran opens in full, at once: nothing is
-crawled twice.</p>
-<p><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=home-free-block&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-free-block">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=home-free-block-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-free-block-win">Download for Windows</a></p>
-<p class="phone-link">On your phone? <button type="button" data-send-mac-link>Send the Mac link to yourself</button></p>
-<p class="sub-fine dl-mac">macOS 12 or later, Apple silicon or Intel, 33.2 MB, notarized by Apple.</p>
-<p class="sub-fine dl-win">64-bit Windows, 18.9 MB, signed by Kerr &amp; Company LLC.</p>
-</div></section>
-<section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="faq-item"><h3>Is Check Engine the same product as Docket SEO?</h3><p>Yes. Same product, new name.</p></div><div class="faq-item"><h3>Is Check Engine free?</h3><p>Free: your score, every problem by name, worst first, and the top problem in full with its fix. Pro: the fix for every problem, the ranked plan in the order to fix it, the markup to paste and the PDF report. Pro is <span class="offer-slot" data-kc-cta><span data-offer-copy="sentence">27% off, only $28.47 until January 31.</span></span> There is a 30-day refund. There is no subscription and nothing to cancel.</p></div><div class="faq-item"><h3>What if it isn't for me?</h3><p>Ask for a refund within 30 days of buying and you get your money back. No conditions and no questions. Write to support@checkengineseo.com, or reply to the receipt the payment processor emails you. The license key is revoked, so the copy goes back to the free version.</p></div><div class="faq-item"><h3>How many computers does one license cover?</h3><p>Up to 3 computers at a time, Mac or Windows. Activating Check Engine on a computer uses one; deactivate it to move the license to another. On a Mac: Apple silicon or Intel, macOS 12 or later.</p></div><div class="faq-item"><h3>Are updates included?</h3><p>Yes. While Check Engine is on version 1.x, every update is free and installs through the app's own updater. The copy you paid for keeps working.</p></div><div class="faq-item"><h3>Can I use it for client work?</h3><p>Yes. Audit any number of sites (yours, a client's, a prospect's or a competitor's) and charge clients for the work. The license belongs to the person or company that paid; it may not be resold or sublicensed.</p></div><div class="faq-item"><h3>Does it run on Windows?</h3><p>Yes. Check Engine v1.3.181 has an installer for 64-bit Windows, 18.9 MB, signed by Kerr & Company LLC. It is on the download page beside the Mac app and a command-line build for Linux x86_64.</p></div><div class="faq-item"><h3>How do I get help?</h3><p>Email support@checkengineseo.com. Questions whose answers would help the next person can go on the public issue tracker instead.</p></div><div class="faq-item"><h3>Does Check Engine send my site data anywhere?</h3><p>The crawl and the report stay on your computer, and there is no account. Page speed and topic ideas come from Google, which is sent your main page addresses and topic words. Tick “Keep it private” to skip Google, and the app measures page speed itself. The full list is on the privacy page.</p></div><div class="faq-item"><h3>How is Check Engine different from Screaming Frog?</h3><p>Screaming Frog gives you raw crawl data and leaves the interpretation to you. Check Engine ranks every finding by impact against effort and gives you an ordered plan with the exact markup to paste. Both run JavaScript: Check Engine renders a sample of every audit automatically, in the WebKit engine macOS already ships.</p></div><div class="faq-item"><h3>Can Check Engine tell me if ChatGPT can see my website?</h3><p>Yes. Check Engine checks each AI crawler separately (OAI-SearchBot for ChatGPT Search, PerplexityBot and Claude-SearchBot) and distinguishes them from training crawlers like GPTBot, which many sites block deliberately. It also says what Google-Extended does: it governs Gemini training and Gemini Apps, not AI Overviews, which follow Googlebot.</p></div></div></section><div class="wrap"><div class="hero-cta next-step"><a rel="nofollow" class="btn-ghost dl-mac" href="/dl/?src=home-after-faq&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-after-faq">Download for Mac (Apple silicon)</a><a rel="nofollow" class="btn dl-win" href="/dl/?src=home-after-faq-win&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x64-setup.exe" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-after-faq-win">Download for Windows</a><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-after-faq" data-ev="Buy" data-ev-price="28.47" data-ev-button="home-after-faq">Buy Check Engine<span class="offer-slot" data-kc-cta><span data-checkout-price="checkengine">27% off, only $28.47 until January 31</span></span></a></div></div>
-<section class="cta-band"><div class="wrap">
-<h2>Audit your site in about a minute</h2>
-<p>Download it, type a domain, press Run. There is no onboarding because none is
-needed, and the crawl and the report stay on your computer.</p>
-<figure class="cta-shot">
-  <img src="/assets/app-running.webp" width="1280" height="800" loading="lazy" decoding="async"
-       alt="Check Engine mid-audit: the URL being crawled, a progress bar, and four counters reading
-            pages crawled, pages queued, errors, and seconds elapsed.">
-</figure>
-<div class="buy-block" data-kc-cta><p class="price-line"><span class="offer-slot offer-then" data-kc-cta><span><span data-offer-copy="sentence">27% off, only $28.47 until January 31.</span><wbr><span data-sale-then> Then $39.</span></span></span></p><p class="price-req">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows</p><p class="price-req">Priced in US dollars. Checkout shows your currency and any local tax.</p><div class="hero-cta"><a rel="nofollow" class="btn btn-lg buy-btn" href="/buy/?src=home-closer" data-ev="Buy" data-ev-price="28.47" data-ev-button="home-closer">Buy Check Engine<span class="offer-slot" data-kc-cta><span data-checkout-price="checkengine">27% off, only $28.47 until January 31</span></span></a><a class="btn-ghost btn-lg" href="/assets/docket-sample-report.pdf" data-ev="Sample report" data-ev-button="home-closer">See a full sample report</a></div><p class="hero-note price-anchor"><span class="offer-slot" data-kc-cta><span data-offer-copy="sentence">27% off, only $28.47 until January 31.</span></span> Screaming Frog is $279 a year. Ahrefs plans with Site Audit run $129&ndash;$449 a month. <span class="qual">Screaming Frog&rsquo;s price read 22 November 2026, Ahrefs&rsquo; 22 December 2026.</span></p><p class="hero-note"><strong>30 days, no conditions, no questions asked</strong>. <a href="/legal/refunds/">Refund policy</a></p></div>
-
-<p class="founder-note">I'm Matthew Kerr. I build Check Engine in Grand Rapids, Michigan, and I read the
-support inbox myself. <a href="/about/">About me</a>.</p>
-</div>
-<!-- Windows: the waiting list (first-party, shown only to a visitor on Windows) until the installer ships, then its download line (render.windows_waitlist). -->
-<div class="wrap"><p class="win-dl">On Windows? <a rel="nofollow" href="/dl/?src=home-windows&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x64-setup.exe" aria-label="Download Check Engine for Windows" data-ev="Download" data-ev-button="home-windows">Download Check Engine for Windows</a> (18.9 MB, 64-bit, signed by Kerr & Company LLC). Or <a href="https://apps.microsoft.com/detail/xpdf21r6w95n99?cid=docketseo-home" rel="noopener" data-ev="Download" data-ev-button="home-msstore">get it from Microsoft</a>, the same app through the Microsoft Store.</p></div>
-<div class="wrap"><form class="win-wait" data-monthly method="post" action="https://kerr-subscribe.kerrco.workers.dev/monthly" novalidate
+  <section class="wrap close" aria-labelledby="start">
+    <h2 id="start">Try the free audit on your own site.</h2>
+    <div data-kc-cta>
+      <p class="offer checkout-price" data-offer-reserve="  % off, only $  .   until December   . Then $  .  ."><span><strong data-checkout-price="checkengine">27% off, only $28.47 until January 31</strong><span data-offer-once>.</span><wbr><span data-sale-then> Then $39.</span></span></p>
+      <p class="small">For Macs with Apple silicon or Intel, macOS 12 or later, and 64-bit Windows.</p>
+      <div class="actions">
+        <details class="choose">
+            <summary class="button"><svg class="os-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11M5 8l5 5 5-5M2 13v4h16v-4"/></svg>Download for Mac
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+            </summary>
+            <div class="mac-list">
+              <p class="small">Choose your Mac chip</p>
+              <a href="/dl/?src=home-after-faq&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg" rel="nofollow" aria-label="Download for Mac (Apple silicon)" data-ev="Download" data-ev-button="home-after-faq">Apple silicon</a>
+              <a href="/dl/?src=home-after-faq-intel&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x86_64.dmg" rel="nofollow" aria-label="Download for Intel Mac" data-ev="Download" data-ev-button="home-after-faq-intel">Intel Mac</a>
+            </div>
+          </details>
+          <a class="button windows" href="/dl/?src=home-after-faq-win&amp;to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x64-setup.exe" rel="nofollow" aria-label="Download for Windows" data-ev="Download" data-ev-button="home-after-faq-win"><svg class="os-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11M5 8l5 5 5-5M2 13v4h16v-4"/></svg>Download for Windows</a>
+        <a class="button send" data-send-mac-link href="/download/"><span class="mail-label">Send me the link</span><noscript>Get the app link</noscript></a>
+        <a class="link buy buy-btn" href="/buy/?src=home-closer" rel="nofollow" data-ev="Buy" data-ev-button="home-closer" data-ev-price="28.47">Buy Check Engine</a>
+      </div>
+    </div>
+  </section>
+  <div class="wrap monthly"><form class="win-wait" data-monthly method="post" action="https://kerr-subscribe.kerrco.workers.dev/monthly" novalidate
   data-done="Thanks. Before the first update we’ll email you once to confirm. Nothing else comes until you click it.">
   <label class="win-wait-ask" for="monthly-home"><strong>Get one short update a month.</strong> What changed in Check Engine
   that month, and what’s next. One email a month, nothing else.</label>
@@ -1984,46 +634,51 @@ support inbox myself. <a href="/about/">About me</a>.</p>
     });
   });
 })();</script></div>
-<script>(function(){function carry(u){var q=[];try{var s=sessionStorage.getItem('dk_ls')||'';if(/^[a-z_]{1,20}$/.test(s))q.push('ref='+encodeURIComponent(s))}catch(e){}try{var a=JSON.parse(localStorage.getItem('kc_aff')||'null');var v=(a&&a.exp>Date.now()&&a.v)||{};if(!q.length&&(v.ref||v.landing_source))q.push('ref='+encodeURIComponent(v.ref||v.landing_source));['via','rekomi_ref','affonso_referral','awc','cjevent','irclickid'].forEach(function(k){if(v[k])q.push(k+'='+encodeURIComponent(v[k]))})}catch(e){}return q.length?u+'&'+q.join('&'):u}function go(){var url=carry('https://checkengineseo.com/?utm_source=phone-share&utm_medium=share');var text='Check Engine SEO for Mac is free to try: your site\'s score and every problem by name, worst first, with the worst one in full. Open this on your Mac to download it.';if(typeof plausible==='function'){try{plausible('Send Mac Link')}catch(e){}}if(navigator.share){navigator.share({title:'Check Engine SEO for Mac',text:text,url:url}).catch(function(){})}else{location.href='mailto:?subject='+encodeURIComponent('Check Engine SEO for Mac: download link')+'&body='+encodeURIComponent(text+'\n\n'+url)}}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-send-mac-link]');if(b){e.preventDefault();go()}})})();</script>
-</section>
-</article>
 </main>
-<footer><div class="wrap-wide">
-<div class="foot-grid">
-<div><h2 class="foot-h">Check Engine SEO</h2>
-<a href="/">Overview</a><a href="/download/">Download Check Engine SEO</a>
-<a href="/pricing/">Price</a><a href="/facts/">Facts</a>
-<a href="/index/">The Check Engine Index</a><a href="/learn/what-docket-checks/">What it checks</a><a href="/tools/ai-crawler-checker/" data-ev="Free check" data-ev-button="footer-checker">Free AI crawler checker</a><a href="/tools/" data-ev="Free check" data-ev-button="footer">Free SEO checkers</a></div>
-<div><h2 class="foot-h">Compare</h2>
-<a href="/vs/screaming-frog-alternative/">vs Screaming Frog</a>
-<a href="/vs/se-ranking-vs-screaming-frog/">SE Ranking vs Screaming Frog</a>
-<a href="/vs/sitebulb-alternative/">vs Sitebulb</a>
-<a href="/vs/ahrefs-site-audit-alternative/">vs Ahrefs</a>
-<a href="/vs/semrush-site-audit-alternative/">vs Semrush</a>
-<a href="/vs/">All comparisons</a>
-<a href="/mac-seo-audit-tool/">SEO audit tools for Mac</a></div>
-<div><h2 class="foot-h">Learn</h2>
-<a href="/learn/ai-search-visibility/">AI search visibility</a>
-<a href="/learn/seo-audit/">What an SEO audit is</a>
-<a href="/learn/">All guides</a>
-<a href="/best/">Best-of lists</a>
-<a href="/how-to/">How-to fixes</a></div>
-<div><h2 class="foot-h">Contact</h2>
-<a href="/about/">About Check Engine</a>
-<a href="/contact/">Get in touch</a>
-<a href="/help/">Help</a><a href="/contact/">Support</a><a href="/faq/">FAQ</a>
-<a href="/bot/">Our crawler</a>
-<a href="https://github.com/mattkerr09/docket-site/issues">Issue tracker</a>
-<a href="/legal/privacy/">Privacy</a><a href="/legal/terms/">Terms</a>
-<a href="/legal/refunds/">Refunds</a></div>
-</div>
-<div class="foot-more">
-<p>Made by <a href="https://kerrandcompanyholdings.com/">Kerr &amp; Company</a></p>
-</div>
-<div class="foot-bottom">
-<span>© 2026 Check Engine SEO · Audits run on your computer, and the reports stay there.</span>
-<span><svg viewBox="0 0 1024 1024" width="15" height="15" aria-hidden="true"><path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 C310 838 158 706 158 522 L158 242 Z" fill="var(--text-dim)"/><g fill="none" stroke="var(--bg)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"><path d="M348 636 L676 396"/><path d="M540 388 L688 388 L688 536"/></g></svg></span>
-</div></div></footer>
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Check Engine SEO">
+      <svg viewBox="0 0 1024 1024" width="38" height="38" aria-hidden="true"><path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 C310 838 158 706 158 522 L158 242 Z" fill="var(--brand)"/><g fill="none" stroke="var(--ink)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"><path d="M348 636 L676 396"/><path d="M540 388 L688 388 L688 536"/></g></svg>
+      Check Engine <span>SEO</span>
+    </a>
+    <div>
+      <p class="label">Check Engine</p>
+      <a href="/download/">All downloads</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/vs/">Comparisons</a>
+      <a href="/facts/">Product facts</a>
+      <a href="/about/">About</a>
+    </div>
+    <div>
+      <p class="label">Resources</p>
+      <a href="/tools/" data-ev="Free check" data-ev-button="footer">Free SEO tools</a>
+      <a href="/tools/ai-crawler-checker/" data-ev="Free check" data-ev-button="footer-checker">AI crawler checker</a>
+      <a href="/learn/">All guides</a>
+      <a href="/how-to/">How-to fixes</a>
+      <a href="/index/">Check Engine Index</a>
+      <a href="/best/">Best-of lists</a>
+    </div>
+    <div class="policies">
+      <p class="label">Help</p>
+      <a href="/help/">Help center</a>
+      <a href="/contact/">Support</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/legal/refunds/">Refunds</a>
+      <a href="/legal/privacy/">Privacy</a>
+      <a href="/legal/terms/">Terms</a>
+    </div>
+    <div class="footer-links small">
+      <a href="/for/">Who it helps</a>
+      <a href="/ai-assistants/">Check Engine for AI assistants</a>
+      <a href="/bot/">Our crawler</a>
+      <a href="https://github.com/mattkerr09/docket-site/issues">Issue tracker</a>
+    </div>
+    <div class="folio small">
+      <span>© 2026 Check Engine SEO</span>
+      <a href="https://kerrandcompanyholdings.com/">Made by Kerr &amp; Company</a>
+    </div>
+  </div>
+</footer>
 <script id="phone-download-script">
 (function () {
   var page = new URL(window.location.href);
@@ -2060,8 +715,59 @@ support inbox myself. <a href="/about/">About me</a>.</p>
 })();
 </script>
 <script>
+(function(){function carry(u){var q=[];try{var s=sessionStorage.getItem('dk_ls')||'';if(/^[a-z_]{1,20}$/.test(s))q.push('ref='+encodeURIComponent(s))}catch(e){}try{var a=JSON.parse(localStorage.getItem('kc_aff')||'null');var v=(a&&a.exp>Date.now()&&a.v)||{};if(!q.length&&(v.ref||v.landing_source))q.push('ref='+encodeURIComponent(v.ref||v.landing_source));['via','rekomi_ref','affonso_referral','awc','cjevent','irclickid'].forEach(function(k){if(v[k])q.push(k+'='+encodeURIComponent(v[k]))})}catch(e){}return q.length?u+'&'+q.join('&'):u}function go(){var url=carry('https://checkengineseo.com/?utm_source=phone-share&utm_medium=share');var text='Check Engine SEO for Mac is free to try: your site\'s score and every problem by name, worst first, with the worst one in full. Open this on your Mac to download it.';if(typeof plausible==='function'){try{plausible('Send Mac Link')}catch(e){}}if(navigator.share){navigator.share({title:'Check Engine SEO for Mac',text:text,url:url}).catch(function(){})}else{location.href='mailto:?subject='+encodeURIComponent('Check Engine SEO for Mac: download link')+'&body='+encodeURIComponent(text+'\n\n'+url)}}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-send-mac-link]');if(b){e.preventDefault();go()}})})();
+</script>
+<script id="home-interactions">
+const checker = document.getElementById('home-check');
+checker.addEventListener('submit', event => {
+  event.preventDefault();
+  const input = checker.querySelector('input');
+  const address = input.value.trim();
+  if (!address) {
+    input.focus();
+    return;
+  }
+  try {
+    window.plausible?.('Checker', {props: {tool: checker.id}});
+  } catch {
+    // Checking must work even when analytics fails.
+  }
+  // Fragments keep the audit address out of the navigation request.
+  location.href = checker.action + '#site=' + encodeURIComponent(address);
+});
+
+const choosers = document.querySelectorAll('.choose');
+function closeOtherChoosers(event) {
+  for (const chooser of choosers) {
+    if (!chooser.contains(event.target)) chooser.open = false;
+  }
+}
+document.addEventListener('click', closeOtherChoosers);
+document.addEventListener('focusin', closeOtherChoosers);
+for (const chooser of choosers) {
+  chooser.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && chooser.open) {
+      chooser.open = false;
+      chooser.querySelector('summary').focus();
+    }
+  });
+  chooser.addEventListener('click', event => {
+    if (event.target.closest('.mac-list a')) setTimeout(() => { chooser.open = false; }, 0);
+  });
+}
+
+const downloadAddress = document.getElementById('download-url');
+const copyDownload = document.querySelector('[data-phone-copy]');
+const downloadUrl = new URL(downloadAddress.value);
+const ref = new URLSearchParams(location.search).get('ref');
+if (ref !== null) downloadUrl.searchParams.set('ref', ref);
+downloadAddress.value = downloadUrl.href;
+copyDownload.hidden = false;
+</script>
+<script>
 (function(){var L=/^(producthunt|product_hunt|ph|hackernews|hn|reddit|twitter|x|youtube|github|betalist|indiehackers|newsletter|linkedin|facebook|instagram|tiktok|google|bing|chatgpt|perplexity|discord|claude|claude-directory|claude-connector|chatgpt-directory)$/,K='dk_ls',H='https://kerr-affiliate-hub.kerrco.workers.dev/',s='';try{var q=new URLSearchParams(location.search),v=(q.get('ref')||q.get('via')||q.get('utm_source')||'').toLowerCase();if(v==='chatgpt.com')v='chatgpt';else if(v==='claude.ai')v='claude';if(L.test(v)){s=v;sessionStorage.setItem(K,v)}else{s=sessionStorage.getItem(K)||''}}catch(e){}function t(a,trusted){var h=a.getAttribute('href')||'';if(h.indexOf('/dl/?src=')===0){var tags=(L.test(s)&&!/[?&]ls=/.test(h)?'ls='+s+'&':'')+(trusted&&!/[?&]ct=/.test(h)?'ct=1&':'');if(tags)a.setAttribute('href',h.replace('&to=','&'+tags+'to='));return}if(!L.test(s)||h.indexOf(H)!==0)return;var p=h.slice(H.length);if(p.indexOf('dl/')===0&&!/[?&]ls=/.test(h)){a.setAttribute('href',/[?&]to=/.test(h)?h.replace(/([?&])to=/,'$1ls='+s+'&to='):h+(h.indexOf('?')<0?'?':'&')+'ls='+s)}else if(p.indexOf('buy/')===0&&!/[?&]metadata_landing_source=/.test(h)){a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'metadata_landing_source='+s)}}function all(){var a=document.querySelectorAll('a[href^="'+H+'"],a[href^="/dl/?src="]');for(var i=0;i<a.length;i++)t(a[i],false)}all();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);document.addEventListener('click',function(e){var p=e.composedPath?e.composedPath():[e.target];for(var i=0;i<p.length;i++){if(p[i]&&p[i].tagName==='A'){t(p[i],e.isTrusted);break}}},true)})();
-</script><script id="buy-attribution">
+</script>
+<script id="buy-attribution">
 (function () {
   var query = new URLSearchParams(location.search);
   var params = new URLSearchParams();
@@ -2094,103 +800,6 @@ support inbox myself. <a href="/about/">About me</a>.</p>
   document.querySelectorAll('a[href^="/buy/?src="]').forEach(function (link) {
     link.setAttribute('href', link.getAttribute('href') + '&' + tags);
   });
-})();
-</script>
-
-<script>
-/* Scroll reveal. Every reference site animates content in; this one shipped no
-   behavioral JavaScript at all, which is part of why it read as inert.
-
-   THREE FAILSAFES, because a reveal that does not fire is content nobody can
-   read, and this project's own tooling has been bitten by exactly that: the
-   portfolio screenshot tool once captured 10,500px of blank because an
-   IntersectionObserver never fired for offscreen sections, and the file passed
-   every check because it was the right height and a plausible size.
-     1. the hiding class is added BY this script, so with JS off, blocked, or
-        still parsing, nothing is hidden and the page is simply static;
-     2. reduced-motion, or no IntersectionObserver, returns before anything is
-        hidden at all;
-     3. a hard timeout reveals everything after 1.4s whatever the observer did,
-        so the worst case is an un-animated page, never an empty one. */
-(function () {
-  /* A looping autoplay video is motion nobody asked for, and CSS cannot stop
-     it. `prefers-reduced-motion` can hide or freeze almost anything except a
-     playing <video>. So the script pauses it and rewinds to the poster frame,
-     which is a real frame of the same run, so nothing is lost.
-     A sister site carries ten prefers-reduced-motion blocks to this file's
-     two; this is the one that was actually missing something. */
-  try {
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('video[autoplay]').forEach(function (v) {
-        v.removeAttribute('autoplay'); v.pause(); v.currentTime = 0;
-      });
-    }
-  } catch (e) { /* a video that keeps playing is not worth throwing over */ }
-  /* GRANULARITY IS THE EFFECT. Measured on a sister site: 51 revealed units,
-     median height 171px, SIX in view at once. This page had 31 large ones and
-     only TWO in flight at any scroll position, which is why it read as sections
-     popping rather than a page assembling itself. Adding the smaller units (
-     the faq rows, the chart rows, the ranked rows, the notes) roughly doubles
-     the count without touching any markup. */
-  var SEL = '.sec-head, .card, .split-col, .shot, .chart, .stat, .hero-media, .rank-demo,'
-          + '.faq-item, .bar-row, .rank-row, .hero-note, .cta-shot, .coverage,'
-          + '.wrap-tbl, .callout, figure,'
-          /* ARTICLES ARE 57 OF THE 58 PAGES and were getting almost none of
-             this: measured 2-4 reveal units each, none of them in the viewport
-             at load, so the 1.4s failsafe revealed them and nothing ever
-             animated. The list above is homepage-shaped (`.card`, `.chart`,
-             `.rank-row`), and an article is <h2>, <h3>, <pre> and prose.
-
-             HEADINGS AND BLOCKS ONLY, never <p>. Fading in body text as
-             somebody reads it is a different and worse thing than a section
-             arriving; the point is to animate structure, not sentences. */
-          + 'article h2, article h3, article pre, article .lede,'
-          + 'article table, article blockquote';
-  var els = [].slice.call(document.querySelectorAll(SEL));
-  if (!els.length) return;
-  var show = function (e) { e.classList.add('is-in'); };
-  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !window.IntersectionObserver) return;
-  /* Nothing on the first screen is hidden at load to be faded in: a visitor should see the page, not wait for it. */
-  var fold = window.innerHeight;
-  els = els.filter(function (e) { return e.getBoundingClientRect().top >= fold; });
-  if (!els.length) return;
-  els.forEach(function (e) { e.classList.add('will-reveal'); });
-  /* Outlier staggers by hand: 15 elements carry .d1, 9 carry .d2, 4 carry .d3,
-     at .08/.16/.24s. Deriving it from position in the parent gets the same
-     cascade with no markup: the second sibling waits .08s, the third .16s, the
-     rest .24s, so a row of cards arrives in sequence rather than as a block. */
-  els.forEach(function (e) {
-    if (!e.parentElement) return;
-    var sibs = [].slice.call(e.parentElement.children).filter(function (c) {
-      return c.classList.contains('will-reveal');
-    });
-    var i = sibs.indexOf(e);
-    if (i === 1) e.classList.add('rd1');
-    else if (i === 2) e.classList.add('rd2');
-    else if (i > 2) e.classList.add('rd3');
-  });
-  /* TWO-WAY, and the observer is deliberately NOT unobserved. That call is
-     what made this one-shot: the page filled in on the way down and stayed
-     filled. Outlier toggles on both edges so content leaves the way it came. */
-  var ran = false;
-  var io = new IntersectionObserver(function (entries) {
-    ran = true;
-    entries.forEach(function (x) { x.target.classList.toggle('is-in', x.isIntersecting); });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  els.forEach(function (e) { io.observe(e); });
-  /* THE FAILSAFE HAD TO GET MORE PRECISE. "nothing is revealed yet" is not the
-     same as "the observer never ran": on an article page every revealed unit is
-     below the fold at load, so nothing was intersecting, the failsafe concluded
-     the observer was dead and pinned all of them visible permanently, which
-     silently disabled the two-way behavior on 57 of the 58 pages.
-
-     IntersectionObserver invokes its callback once for every element it is
-     given, intersecting or not, so a flag set inside the callback is a direct
-     answer to "did this run". */
-  setTimeout(function () {
-    if (!ran) els.forEach(show);
-  }, 1400);
 })();
 </script>
 </body>

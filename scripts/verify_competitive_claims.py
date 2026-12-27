@@ -107,7 +107,6 @@ CLAIMS_SOURCE = "scripts/articles/comparisons.py"
 # comparison uses plain facts and does not match the superiority patterns.
 VERIFIED_PAGES = {
     "ai-assistants-mcp": "ai-assistants/index.html",
-    "audit-agency-prices-home": "index.html",
     "audit-agency-prices-pricing": "pricing/index.html",
     "audit-agency-prices-checker": "tools/ai-crawler-checker/index.html",
 }

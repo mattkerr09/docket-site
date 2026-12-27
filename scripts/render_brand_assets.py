@@ -323,7 +323,7 @@ def render(out_dir: pathlib.Path, *, fresh: bool = False) -> None:
         for job in jobs:
             key.update(repr((job["width"], job["height"], job["transparent"])).encode())
             key.update(pathlib.Path(job["html"]).read_bytes())
-        for font in sorted((SITE / "fonts").glob("*")):
+        for font in sorted(f for f in (SITE / "fonts").rglob("*") if f.is_file()):
             key.update(font.read_bytes())
         kept = pathlib.Path(tempfile.gettempdir()) / f"brand-assets-{key.hexdigest()[:24]}"
         names = [pathlib.Path(job["out"]).name for job in jobs]

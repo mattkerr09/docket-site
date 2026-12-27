@@ -229,7 +229,7 @@ def check_chatgpt_markup():
             'rel="noopener">Add Check Engine to ChatGPT</a></p>\n\n'
             '<h2>From one page to the whole site</h2>'
         ),
-        "index.html": '  title, meta tag and structured data checks.</p>\n  <p class="sec-sub">' + line + '</p>',
+        "index.html": 'Try the free AI crawler checker.</a></p>\n            <p>' + line + '</p>',
         "download/index.html": 'in each area, to send to a client or a colleague.</p>\n<p>' + line + '</p>',
     }
     for relative, block in blocks.items():

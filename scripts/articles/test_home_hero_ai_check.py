@@ -17,9 +17,6 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE)]
-import brand
-import facts as F
-import comparisons
 import hero_check
 import home
 import render
@@ -68,16 +65,22 @@ class HomeHeroTests(unittest.TestCase):
             cls.tool = tool.checker().read_text()
 
     def test_heading_form_and_no_script_fallback(self):
-        # 22 Nov 2026 (growth check, action 3): the app is the H1 again and the checker has its own
-        # section below the hero, opened by the question that used to be the H1.
-        h1 = '<h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client\'s.</em></h1>'
-        self.assertIn(h1, self.page)
         self.assertEqual(self.page.count('<h1'), 1)
-        heading = '<h2>Can ChatGPT, Claude and Perplexity <em>read your site?</em></h2>'
-        self.assertEqual(normal(heading), "Can ChatGPT, Claude and Perplexity read your site?")
-        self.assertTrue(re.search('<section class="sec" id="ai-check"><div class="wrap">\\s*<div class="sec-head">\\s*' + re.escape(heading)
-                                  + r'\s*<p>[^<]+</p>\s*</div>\s*<form class="hero-check"', home.body()))
-        self.assertLess(home.body().index("</section>"), home.body().index('<form class="hero-check"'))
+        self.assertIn("See what to fix first on your website.", normal(self.page))
+        page_tags = Markup(self.page).tags
+        [home_form] = [attrs for tag, attrs in page_tags if tag == "form"]
+        self.assertEqual(home_form["id"], "home-check")
+        self.assertEqual(home_form["action"], "/tools/website-checker/")
+        self.assertEqual(home_form["method"], "get")
+        self.assertEqual(home_form["autocomplete"], "off")
+        field = next(attrs for tag, attrs in page_tags if tag == "input" and attrs.get("id") == "home-check-url")
+        self.assertNotIn("name", field)  # No query or body data with JavaScript off.
+        self.assertIn("required", field)
+        self.assertIn(("label", {"class": "label", "for": "home-check-url"}), page_tags)
+        ai_section = re.search(r'<section[^>]+id="ai-check".*?</section>', self.page, re.S)[0]
+        self.assertIn('href="/tools/ai-crawler-checker/"', ai_section)
+        self.assertIn("enter your address again on the checker page", self.page)
+        # The older embedded checker and the standalone tool still share the same protocol.
         tags = Markup(self.fragment).tags
         form = next(attrs for tag, attrs in tags if tag == "form")
         self.assertEqual(form, {"class": "hero-check", "action": "/tools/ai-crawler-checker/", "method": "get"})
@@ -124,9 +127,9 @@ class HomeHeroTests(unittest.TestCase):
         self.assertIn("<p>" + privacy + "</p>", self.tool)
         self.assertLess(self.fragment.index("</form>"), self.fragment.index(privacy))
         self.assertNotRegex(self.fragment, r"\$\d")
-        self.assertIn(home.hero_card("home-hero", try_app="home-try-free"), home.body())
-        self.assertIn(normal(render.price_sentence()), normal(self.page))
-        self.assertIn(f'{F.index_citation_pct()}% of the {F.index_n()} major sites', normal(self.page))
+        from verify_structured_data_matches_page import visible
+
+        self.assertIn(render.price_sentence().lower(), visible(self.page))
 
     def test_shared_fix_inside_answer(self):
         self.assertIn(FIX_JS, self.script)
@@ -175,48 +178,65 @@ class HomeHeroTests(unittest.TestCase):
                 self.assertEqual(query["to"], [render.WIN_SETUP])
         self.assertEqual(self.fragment.count("Download the app to run the full audit</a>"), 2 if render.WINDOWS else 1)
 
-    def test_rest_of_hero_and_page_metadata_match_base(self):
-        hero = home.body().split("</section>", 1)[0]
-        free = re.search(r'<p class="hero-free-line">(.*?)</p>', hero, re.S)
-        self.assertIsNotNone(free)
-        self.assertEqual(hero.count('<p class="hero-free-line">'), 1)
-        self.assertEqual(hero.count('<p class="hero-sub">'), 1)
-        self.assertLess(hero.index('<p class="hero-sub">'), free.start())
-        card = home.hero_card("home-hero", try_app="home-try-free")
-        self.assertLess(hero.index(card), free.start())
-        for wording in ("no account, no key and no time limit", "every problem by name",
-                        "The worst one comes in full", "Buying opens the fix for every other problem"):
-            self.assertIn(wording, normal(free[1]))
-        added = (f"Agencies average {comparisons.AGENCY_SEO_MONTHLY} a month for SEO "
-                 f'({comparisons.source_link("Ahrefs", "https://ahrefs.com/blog/seo-pricing/")}) '
-                 f"and one audit is quoted at {comparisons.SEO_AUDIT_RANGE} "
-                 f'({comparisons.source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")}).')
-        comparison = home.body().split("<!-- ================= COMPARISON ================= -->", 1)[1].split("</section>", 1)[0]
-        self.assertIn(normal(added), normal(comparison))
-        self.assertNotIn(normal(added), normal(hero))
-        note = comparisons._verified_note("audit-agency-prices-home", closing="Prices vary with the work and the site.")
-        self.assertEqual(comparison.count(note), 1)
-        self.assertNotIn(note, hero)
-        self.assertIn('<figure class="hero-free">', hero)
-        self.assertNotIn('<form class="hero-check"', hero)
-        self.assertNotRegex(normal(hero.split('<figure class="hero-free">', 1)[0].replace(card, '')), "[\u2013\u2014]")
-        tags = Markup(self.page).tags
-        titles = re.findall(r"<title>(.*?)</title>", self.page)
-        self.assertEqual(len(titles), 1)
-        self.assertTrue(0 < len(titles[0]) <= 60)
-        self.assertIn("SEO", titles[0])
-        desc = next(attrs["content"] for tag, attrs in tags if tag == "meta" and attrs.get("name") == "description")
-        self.assertIn(render.PRICE_COMPACT, desc)
-        self.assertIn("SEO audits for Mac and Windows", desc)
-        self.assertIn(("link", {"rel": "canonical", "href": render.BASE + "/"}), tags)
-        from verify_structured_data_matches_page import blocks as schema_blocks
+    def test_new_headline_and_metadata_match_the_page(self):
+        from verify_structured_data_matches_page import blocks, problems
 
-        blocks = list(schema_blocks(self.page))
-        faq = next(block for block in blocks if block.get("@type") == "FAQPage")
-        self.assertEqual([item["name"] for item in faq["mainEntity"]], [brand.text(q) for q, _ in home.FAQ])
-        schema = next(block for block in blocks if block.get("@type") == "WebPage")
-        self.assertGreaterEqual(schema["dateModified"], "2026-11-24")
+        tags = Markup(self.page).tags
+        [title] = re.findall(r"<title>(.*?)</title>", self.page)
+        self.assertTrue(0 < len(title) <= 60)
+        self.assertIn("SEO audit for Mac and Windows", title)
+        desc = next(attrs["content"] for tag, attrs in tags
+                    if tag == "meta" and attrs.get("name") == "description")
+        self.assertIn("Check up to 25 pages online", desc)
+        self.assertIn("Mac or Windows", desc)
+        self.assertIn(("link", {"rel": "canonical", "href": render.BASE + "/"}), tags)
+        self.assertEqual(problems(self.page), [])
+        schema = next(block for block in blocks(self.page) if block.get("@type") == "WebPage")
+        self.assertIn(schema["headline"], normal(self.page))
+        self.assertEqual(schema["description"], desc)
+        self.assertGreaterEqual(schema["dateModified"], "2026-12-27")
         self.assertIn(render.checkout_url("home-closer"), self.page)
+
+    def test_website_form_routes_once_without_sending_the_address_to_analytics(self):
+        from test_new_home_1227 import inline, node
+
+        script = inline(self.page, "const checker =")
+        node(r"""
+            const assert = require('node:assert/strict');
+            const vm = require('node:vm');
+            const fs = require('node:fs');
+            const script = JSON.parse(fs.readFileSync(0, 'utf8'));
+            for (const failAnalytics of [false, true]) {
+              const counts = [], destinations = [];
+              let handler, focused = 0, prevented = 0;
+              const location = {search: ''};
+              Object.defineProperty(location, 'href', {set: url => destinations.push(url)});
+              const input = {value: '', focus: () => focused++};
+              const checker = {id: 'home-check', action: 'https://checkengineseo.com/tools/website-checker/',
+                querySelector: () => input, addEventListener: (type, fn) => {
+                  assert.equal(type, 'submit'); handler = fn;
+                }};
+              const window = {plausible: (name, info) => {
+                if (failAnalytics) throw Error('blocked');
+                counts.push([name, JSON.stringify(info)]);
+              }};
+              vm.runInNewContext(script, {window, URL, URLSearchParams, location, document: {
+                getElementById: id => id === 'home-check' ? checker : {value: 'https://checkengineseo.com/download/'},
+                querySelectorAll: () => [], addEventListener() {}, querySelector: () => ({hidden: true})
+              }});
+              const event = {preventDefault: () => prevented++};
+              input.value = '   ';
+              handler(event);
+              assert.equal(focused, 1);
+              assert.deepEqual(destinations, []);
+              input.value = ' https://example.test/a?private=1&name=2#top ';
+              handler(event);
+              assert.equal(prevented, 2);
+              assert.deepEqual(destinations, ['https://checkengineseo.com/tools/website-checker/#site=' +
+                encodeURIComponent(input.value.trim())]);
+              assert.deepEqual(counts, failAnalytics ? [] : [['Checker', '{"props":{"tool":"home-check"}}']]);
+            }
+        """, script)
 
     @unittest.skipUnless(shutil.which("node"), "node was not found on PATH; skipping browser JavaScript cases")
     def test_browser_states_events_and_retries(self):

@@ -101,7 +101,13 @@ class PhoneDownloadTests(unittest.TestCase):
         self.assertIn('data-phone-send>Send myself the link</a>', block)
         self.assertIn('data-phone-copy aria-live="polite">Copy the link</button>', block)
         self.assertIn('<noscript><p>https://checkengineseo.com/download/</p></noscript>', block)
-        for route, raw in self.after.items():
+        # The home page has its own card with the same three ways to take the link to a computer.
+        self.assertIn('data-phone-send href="/download/"', self.after["home"])
+        self.assertIn('data-phone-copy', self.after["home"])
+        self.assertIn('value="https://checkengineseo.com/download/"', self.after["home"])
+        self.assertEqual(self.after["home"].count('id="phone-download-script"'), 1)
+        self.assertIsNone(sale_comparison(self.after["home"], "home"))
+        for route, raw in (("download", self.after["download"]),):
             self.assertEqual(raw.count(block), 1)
             self.assertEqual(raw.count('id="phone-download-script"'), 1)
             self.assertEqual(raw.count('id="phone-download-style"'), 1)

@@ -23,6 +23,8 @@ FREE_RUN = json.loads((ROOT / 'data/free-run.json').read_text())
 # are pinned to FACTS.md and its addendum, including the two Ahrefs counts.
 PAGES = {
     'best/free-seo-audit-tools/index.html': {
+        'read': '21 December 2026',
+        'ownership': '21 December 2026 (Screaming Frog on 22 November 2026)',
         'words': ('free', 'seo', 'audit'),
         'figures': {str(FREE_RUN['pages']), str(FREE_RUN['problems']), '500', '5,000', '1', '10'},
         'sources': ('/vs/screaming-frog-alternative/',
@@ -59,13 +61,16 @@ def check_answer(raw, spec):
     h2 = re.search(r'<h2\b', raw)
     assert h1 and h2 and h1.end() < match.start() < match.end() < h2.start(), 'answer placement'
     if '<p class="ownership">' in raw:
-        assert READ in raw[h1.end():h2.start()], 'missing first-screen read date'
+        assert spec.get('read', READ) in raw[h1.end():h2.start()], 'missing first-screen read date'
     preceding = re.sub(r'<p class="byline">.*?</p>', '', raw[h1.end():match.start()], flags=re.S)
     # 20 November comparison batch: the free page now discloses ownership
     # before its answer. Permit only that exact line and the pinned document.
     if '<p class="ownership">' in preceding:
         from test_best_compared_3 import OWNERSHIP
-        preceding = preceding.replace(f'<p class="ownership">{OWNERSHIP}</p>', '', 1)
+        read = spec.get('ownership', spec.get('read', READ))
+        preceding = preceding.replace(f'<p class="ownership">{OWNERSHIP.replace(READ, read)}</p>', '', 1)
+    # The page's own first line on Check Engine comes before the measured answer (18 December 2026).
+    preceding = re.sub(r'<p id="check-engine-answer">.*?</p>', '', preceding, count=1, flags=re.S)
     assert not Visible(preceding).text(), 'answer must be first body prose'
     first_screen = raw[h1.end():h2.start()]
     assert not re.search(r'<p class="lede"|id="try-now"', first_screen), 'second first-screen answer'
@@ -78,7 +83,7 @@ def check_answer(raw, spec):
     assert set(NUMBER.findall(answer)) == spec['figures'], 'unsourced answer figure'
     for url in spec['sources']:
         assert f'href="{url}"' in match.group(), 'missing answer source'
-    assert READ in first_screen, 'missing first-screen read date'
+    assert spec.get('read', READ) in first_screen, 'missing first-screen read date'
     return match
 
 
@@ -98,7 +103,7 @@ def check_page(raw, spec):
             from render import _human_date
             import facts
 
-            known = {READ, _human_date(facts.credits_read()), '22 November 2026'}
+            known = {spec.get('read', READ), _human_date(facts.credits_read()), '22 November 2026'}
             dates = re.findall(r'(?:Checked|read)[^.]*?\d{1,2} [A-Z][a-z]+ 2026', Visible(section).text())
             assert dates and any(day in date for day in known for date in dates), 'missing dated rival section'
     check_monthly_cents(Visible(without_price_helpers(raw)).text())
@@ -182,7 +187,7 @@ def main():
             rejected(raw.replace(match.group(), '', 1), spec, 'expected one measured answer')
             figure = NUMBER.search(answer).group()
             rejected(raw[:match.start()] + match.group().replace(figure, '987654.321', 1) + raw[match.end():], spec, 'unsourced answer figure')
-            rejected(raw.replace('20 November 2026', '19 November 2026'), spec, 'missing first-screen read date')
+            rejected(raw.replace(spec.get('read', READ), '19 November 2026'), spec, 'missing first-screen read date')
             source = spec['sources'][0]
             rejected(raw.replace(f'href="{source}"', 'href="https://example.invalid/"', 1), spec, 'missing answer source')
             late = raw.replace(match.group(), '', 1).replace('</article>', match.group() + '</article>', 1)

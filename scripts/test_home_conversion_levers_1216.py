@@ -1,75 +1,61 @@
 #!/usr/bin/env python3
-"""The home page's conversion levers of 16 December 2026 (CEO): the first sentence, the line under Buy,
-the five-link menu, the owner line and the two job buttons. Reads the built site."""
-from __future__ import annotations
-
-import html
+"""Check the redesigned home's first screen, navigation and purchase copy."""
 import re
 import unittest
-from pathlib import Path
 
-from render import OFFER
-
-SITE = Path(__file__).resolve().parent.parent / "site"
-
-
-def text(raw: str) -> str:
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", raw)).split())
+from test_new_home_1227 import HTML, SITE, Page, visible
 
 
 class HomeLevers(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.page = (SITE / "index.html").read_text(encoding="utf-8")
-        cls.hero = re.search(r'<section class="hero-sec">(.*?)</section>', cls.page, re.S)[1]
+        hero = re.search(r'<section class="wrap hero" .*?</section>', HTML, re.S)
+        if hero is None:
+            raise AssertionError("The first screen is missing")
+        cls.hero = hero[0]
 
-    def test_first_sentence_names_what_it_is_and_the_price_model(self):
-        eyebrow = re.search(r'<span class="eyebrow">(.*?)</span>', self.hero, re.S)[1]
-        self.assertRegex(text(eyebrow), r"^SEO audit app for Mac and Windows: \d+ checks, free to try, pay once$")
-        # It is the first visible text of the hero.
-        self.assertLess(self.hero.index('class="eyebrow"'), self.hero.index('class="hero-h1"'))
+    def test_first_screen_names_the_product_platforms_and_price(self):
+        self.assertIn("free seo audit of your whole site on mac or windows", visible(self.hero))
+        self.assertIn("one payment covers every fix on all your sites", visible(self.hero))
+        self.assertNotIn("product hunt", visible(self.hero))
+        self.assertNotIn("product-hunt-welcome", HTML)
+        self.assertRegex(self.hero, r'data-checkout-price="checkengine">[^<]*\$\d')
+        self.assertLess(self.hero.index('id="home-check"'), self.hero.index('data-ev-button="home-hero"'))
+        self.assertLess(self.hero.index('data-ev-button="home-try-free"'),
+                        self.hero.index('data-ev-button="home-hero"'))
 
-    def test_the_greeting_is_gone_and_the_sale_price_is_on_the_first_screen(self):
-        self.assertNotIn("Product Hunt", text(self.hero))
-        self.assertNotIn("product-hunt", self.page)
-        card = re.search(r'<div class="buy-block price-card" data-kc-cta>(.*?)<p class="buy-after">', self.hero, re.S)
-        self.assertIsNotNone(card)
-        self.assertIn(OFFER["text"], text(card[1]))
+    def test_payment_and_refund_are_stated_at_the_buy_and_faq_sections(self):
+        price = HTML.split('id="client-reports"', 1)[1].split("</section>", 1)[0]
+        self.assertRegex(visible(price), r"your key arrives with your email receipt, usually in about a minute")
+        faq = HTML.split('id="faq"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("within 30 days for a full refund. no conditions or questions", visible(faq))
+        self.assertIn('href="/legal/refunds/"', faq)
 
-    def test_line_under_buy_names_the_key_email_and_the_refund_terms(self):
-        line = re.search(r'<p class="buy-after">(.*?)</p>', self.hero, re.S)
+    def test_owner_offer_and_its_conditions_are_unchanged(self):
+        line = re.search(r'<p class="small owner-note">(.*?)</p>', HTML, re.S)
         self.assertIsNotNone(line)
-        words = text(line[1])
-        self.assertIn("After you pay, your key arrives by email in about a minute.", words)
-        self.assertIn("30 days, no conditions, no questions asked", words)
-        self.assertIn('href="/legal/refunds/"', line[1])
-        # Directly after the Buy button's block; the free download comes first (21 December 2026).
-        self.assertLess(self.hero.index('class="checkout-cta"'), self.hero.index('class="buy-after"'))
-        self.assertLess(self.hero.index('class="hero-cta"'), self.hero.index('class="checkout-cta"'))
+        self.assertEqual(visible(line[1]), "already own one of our apps? 25% off your second: its thank-you page "
+                         "shows your code, good for 60 days. during a sale you pay whichever price is lower.")
+        self.assertNotRegex(line[1], r"<(s|del|strike)\b|line-through|\$")
 
-    def test_owner_line_is_plain_and_never_crossed_out(self):
-        line = re.search(r'<p class="hero-note owner-note">(.*?)</p>', self.hero, re.S)
-        self.assertIsNotNone(line)
-        words = text(line[1])
-        self.assertTrue(words.startswith("Already own one of our apps? 25% off your second"))
-        self.assertIn("good for 60 days", words)
-        self.assertIn("During a sale you pay whichever price is lower.", words)
-        self.assertNotRegex(line[1], r"<(s|del|strike)\b|line-through")
-        self.assertNotIn("$", words)
+    def test_ai_checker_and_client_report_are_reachable(self):
+        ai = HTML.split('id="ai-check"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('href="/tools/ai-crawler-checker/"', ai)
+        client = HTML.split('id="client-reports"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('href="/assets/docket-sample-report.pdf"', client)
+        self.assertIn("what you can send a client", visible(client))
 
-    def test_two_job_buttons_point_at_real_sections(self):
-        jobs = re.search(r'<p class="hero-jobs"[^>]*>(.*?)</p>', self.hero, re.S)
-        self.assertIsNotNone(jobs)
-        links = re.findall(r'<a\b[^>]*href="([^"]*)"[^>]*>(.*?)</a>', jobs[1], re.S)
-        self.assertEqual([(href, text(label)) for href, label in links],
-                         [("#ai-check", "My own site"), ("#client-reports", "A client's site")])
-        for href, _ in links:
-            self.assertEqual(len(re.findall(rf'<section\b[^>]*id="{href[1:]}"', self.page)), 1, href)
-        self.assertIn("Client-ready PDF", re.search(r'<section\b[^>]*id="client-reports".*?</section>',
-                                                    self.page, re.S)[0])
+    def test_home_menu_has_pricing_and_the_existing_buy_destination(self):
+        nav = re.search(r'<nav aria-label="Main">.*?</nav>', HTML, re.S)[0]
+        self.assertEqual([a["href"] for a in Page(nav).attrs("a")],
+                         ["/tools/", "/learn/", "/pricing/", "/download/#buy", "/help/"])
+        self.assertEqual(Page(nav).attrs("a")[3]["data-ev-button"], "nav")
+        foot = re.search(r'<footer class="foot">.*?</footer>', HTML, re.S)[0]
+        for href in ("/index/", "/best/", "/how-to/"):
+            self.assertIn(f'href="{href}"', foot)
 
-    def test_menu_is_five_links_and_one_button_and_the_rest_moved_to_the_footer(self):
-        for name in ("index.html", "download/index.html", "vs/index.html"):
+    def test_subpage_nav_is_unchanged(self):
+        for name in ("download/index.html", "vs/index.html"):
             raw = (SITE / name).read_text(encoding="utf-8")
             nav = re.search(r"<nav>.*?</nav>", raw, re.S)[0]
             row = re.search(r'<div class="nav-links">(.*?)</div>', nav, re.S)[1]
@@ -79,7 +65,7 @@ class HomeLevers(unittest.TestCase):
             foot = re.search(r"<footer>.*?</footer>", raw, re.S)[0]
             for href in ("/index/", "/best/", "/how-to/"):
                 self.assertNotIn(f'href="{href}"', row, name)
-                self.assertIn(f'href="{href}"', foot, f"{name}: {href} must stay linked from the footer")
+                self.assertIn(f'href="{href}"', foot, name)
 
 
 if __name__ == "__main__":

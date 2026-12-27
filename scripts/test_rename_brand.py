@@ -129,14 +129,13 @@ def check_history(site):
     assert "auditing this site, recorded" not in " ".join(home.words)
     descriptions = [attrs.get("alt", attrs.get("aria-label", "")) for tag, attrs in home.tags
                     if tag in {"img", "video"}]
-    # A recording's label names the address the recording shows, read from its data; the two videos were made again on
-    # 22 December 2026 on the new host. The one picture left is of a finding about the old host.
-    runs = [json.loads((ROOT / "data" / name).read_text())["target"].split("//")[-1].strip("/")
-            for name in ("hero-recording.json", "demo-recording.json")]
+    # The recording's label names the address the recording shows, read from its data. The page has had one recording
+    # since 27 December 2026, and no picture of a finding about the old host.
+    runs = [json.loads((ROOT / "data/demo-recording.json").read_text())["target"].split("//")[-1].strip("/")]
     labels = [attrs.get("aria-label", "") for tag, attrs in home.tags if tag == "video"]
-    assert len(labels) == 2 and all(f"auditing {host}:" in label for host, label in zip(runs, labels)), (runs, labels)
+    assert len(labels) == 1 and labels[0].endswith(f"auditing {runs[0]}"), (runs, labels)
     recorded = [value for value in descriptions if OLD_HOST in value]
-    assert len(recorded) == 1 + runs.count(OLD_HOST), recorded
+    assert len(recorded) == runs.count(OLD_HOST), recorded
     card = words((site / "score-card/index.html").read_text())
     assert "a short link to the score card page at the foot" in card
 
@@ -146,8 +145,9 @@ def check_home_knowledge(site):
     raw = (site / "index.html").read_text()
     faq = next(block for block in Page(raw).json_ld if block.get("@type") == "FAQPage")
     answer = next(item["acceptedAnswer"]["text"] for item in faq["mainEntity"]
-                  if "send my site data" in item["name"])
-    assert "The full list is on the privacy page." in answer
+                  if "send you my audit" in item["name"])
+    assert answer.endswith("See what the app sends.")
+    assert re.search(r'<a href="/legal/privacy/[^"]*">See what the app sends\.</a>', raw)
     assert "refresh from this site" not in answer
     assert "docketseo.app/data/knowledge.json" in words((site / "legal/privacy/index.html").read_text())
     for route in ("download", "about"):
@@ -327,9 +327,9 @@ def check_site(site):
         assert (site / rel).read_text().count("formerly Docket SEO") == count, rel
     home = (site / "index.html").read_text()
     assert home.count(HOME_RENAME_QUESTION) == 1 and "formerly Docket SEO" not in home
-    faq = re.search(r'<section class="faq" id="faq">.*?</section>', home, re.S)
-    assert faq and f'<h3>{HOME_RENAME_QUESTION}</h3><p>Yes. Same product, new name.' in faq[0]
-    hero = re.search(r'<section class="hero-sec">.*?</section>', home, re.S)
+    faq = re.search(r'<section class="entry" id="faq"[^>]*>.*?</section>', home, re.S)
+    assert faq and f'<summary>{HOME_RENAME_QUESTION}</summary><p>Yes. Same product, new name.' in faq[0]
+    hero = re.search(r'<section class="wrap hero"[^>]*>.*?</section>', home, re.S)
     assert hero and "Docket SEO" not in hero[0]
     for rel in ("download/index.html", "for/developers/index.html"):
         raw = (site / rel).read_text()

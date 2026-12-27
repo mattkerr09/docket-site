@@ -3,8 +3,7 @@
 
 The tests check order and wording in the built HTML; the first-screen position was measured in a browser at 1024x768 and 1440x800.
 The pages are the home page, /download/, /pricing/, /best/screaming-frog-alternatives/ and /learn/what-is-claudebot/.
-On the home page the free website check took the row's place on 21 December 2026, and the price card's free download comes
-before Buy. Each page is built into a scratch folder, so nothing under site/ changes.
+On the home page the free website check comes first, then the free download, then Buy. Each page is built into a scratch folder, so nothing under site/ changes.
 """
 from __future__ import annotations
 
@@ -72,25 +71,21 @@ class FreeDownloadRows(unittest.TestCase):
         # The line follows the buttons.
         self.assertLess(row.index("hero-cta"), row.index("free-dl-line"))
 
-    def test_the_home_page_has_the_free_check_once_for_a_computer_and_once_for_a_phone(self):
-        figure = re.search(r'<figure class="hero-free">(.*?)</figure>', self.home, re.S)
-        self.assertLess(figure[1].index("</figcaption>"), figure[1].index('id="home-check"'))
-        self.assertLess(self.home.index("</h1>"), self.home.index('id="home-check-phone"'))
-        self.assertLess(self.home.index('id="home-check-phone"'), self.home.index('class="hero-sub hero-sub-line"'))
+    def test_the_home_page_has_the_free_check_once_before_any_button(self):
+        self.assertEqual(self.home.count('class="home-check"'), 1)
+        form = re.search(r'<form class="home-check" id="home-check"(.*?)</form>', self.home, re.S)[1]
+        self.assertLess(self.home.index("</h1>"), self.home.index('id="home-check"'))
+        self.assertLess(self.home.index('id="home-check"'), self.home.index('data-ev="Download"'))
+        self.assertIn("Check up to 25 pages here", text(self.home[:self.home.index('id="home-check"')]))
+        self.assertIn("No account needed", form)
+        self.assertIn('placeholder="yoursite.com"', form)
+        self.assertIn("Check it free", form)
         self.assertNotIn("home-top-free", self.home)
-        for place in ("home-check", "home-check-phone"):
-            form = re.search(rf'<form class="home-check" id="{place}"(.*?)</form>', self.home, re.S)[1]
-            self.assertIn("Check your site free, right here", form)
-            self.assertIn('placeholder="yoursite.com"', form)
-            self.assertIn("Check it free", form)
-            self.assertIn("Up to 25 pages in about 30 seconds. No account.", form)
-        # A phone shows only its own form; a computer only the one under the picture.
-        self.assertIn("#home-check-phone{display:none}\n@media(max-width:940px){\n  #home-check{display:none}\n"
-                      "  #home-check-phone{display:block", self.home)
 
-    def test_the_price_card_puts_the_free_download_before_buy(self):
-        card = self.home[self.home.index('class="buy-block price-card"'):]
-        self.assertLess(card.index('data-ev-button="home-try-free"'), card.index('data-ev-button="home-hero"'))
+    def test_the_first_screen_puts_the_free_download_before_buy(self):
+        hero = self.home[self.home.index('class="wrap hero"'):]
+        self.assertLess(hero.index('data-ev-button="home-try-free"'), hero.index('data-ev-button="home-hero"'))
+        self.assertLess(hero.index("data-phone-send"), hero.index('data-ev-button="home-phone-line"'))
 
     def test_the_download_page_opens_with_the_free_download(self):
         body = re.search(r"<article.*?</article>", self.download, re.S)[0]

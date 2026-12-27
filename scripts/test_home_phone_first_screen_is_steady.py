@@ -11,8 +11,8 @@ from test_sale_bar_tag import OFFER_URL
 from render import HAS_SAMPLE, INTEL, WINDOWS
 
 HOME_PAGE = Path(__file__).resolve().parent.parent / "site/index.html"
-HERO_BUY = '.hero-sec [data-ev="Buy"][data-ev-button="home-hero"]'
-HERO_SEND = ".hero-sec .phone-download [data-phone-send]"
+HERO_BUY = '.hero .buy[data-ev="Buy"]:visible'
+HERO_SEND = ".hero [data-phone-send]"
 OFFER = '[data-checkout-price="checkengine"]'
 
 # Node also runs the existing phone download test. Playwright is optional.
@@ -59,14 +59,17 @@ const standardCart = 'for $69 once';
 const hub = 'https://kerr-affiliate-hub.kerrco.workers.dev';
 const routes = { '/': 'home-hero', '/pricing/': 'pricing-page', '/download/': 'download-steps' };
 
-async function localPage(browser, viewport) {
-  const isMobile = viewport.width === 375;
+async function localPage(browser, viewport, options = {}) {
+  const isMobile = viewport.width <= 430;
   const page = await browser.newPage({viewport, isMobile, hasTouch: isMobile,
-    reducedMotion: 'reduce', serviceWorkers: 'block', offline: true});
+    reducedMotion: 'reduce', serviceWorkers: 'block', offline: true,
+    userAgent: isMobile ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)' :
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', ...options});
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     const fromSite = url.origin === origin &&
-      (url.pathname.endsWith('/') || url.pathname === '/checkout-offers.js' || /^\/fonts\/[^/]+\.woff2$/.test(url.pathname));
+      (url.pathname.endsWith('/') || url.pathname === '/checkout-offers.js' ||
+        /^(?:\/fonts|\/css|\/assets)\//.test(url.pathname));
     if (!fromSite) return route.abort();
     const file = path.join(site, url.pathname, url.pathname.endsWith('/') ? 'index.html' : '');
     return fs.existsSync(file) ? route.fulfill({path: file}) : route.abort();
@@ -79,7 +82,9 @@ async function checkFirstScreen(page, route, src, viewport) {
   await page.evaluate(() => document.fonts.ready);
   const row = page.locator('.checkout-cta').first();
   const price = row.locator(offerSelector);
-  const buy = row.locator('a');
+  const isHome = route === '/';
+  const buy = isHome ? page.locator(buySelector) : row.locator('a');
+  if (isHome && viewport.width <= 430) src = 'home-phone-line';
   const countdown = row.locator('[data-checkout-time]');
   const where = `${route} at ${viewport.width}x${viewport.height}`;
   assert.equal(await price.textContent(), offer, where);
@@ -101,13 +106,17 @@ async function checkFirstScreen(page, route, src, viewport) {
   if (route === '/' && viewport.width === 375) {
     const send = await page.locator(sendSelector).boundingBox();
     const primary = await page.locator(buySelector).boundingBox();
-    assert.ok(send && send.y >= primary.y + primary.height && send.x + send.width <= viewport.width - 72,
-      `Phone send must sit below Buy and clear the launcher: ${JSON.stringify(send)}`);
+    assert.ok(send && primary && send.height >= 44 && primary.height >= 44 &&
+      send.x + send.width <= viewport.width - 72 && send.y + send.height <= viewport.height,
+      `Phone send has its own tap area, clear of the launcher: ${JSON.stringify(send)}`);
+    const overlap = send.x < primary.x + primary.width && primary.x < send.x + send.width &&
+      send.y < primary.y + primary.height && primary.y < send.y + send.height;
+    assert.ok(!overlap, 'Buy and Send do not overlap');
   }
 }
 
 async function checkDownloads(page) {
-  for (const route of ['/', '/download/', '/pricing/', '/learn/seo-audit/', '/learn/javascript-rendering/',
+  for (const route of ['/download/', '/pricing/', '/learn/seo-audit/', '/learn/javascript-rendering/',
                        '/best/screaming-frog-alternatives/', '/best/seo-audit-software-no-subscription/',
                        '/best/seo-crawler-for-windows/', '/best/white-label-seo-audit-tools/',
                        '/vs/ahrefs-site-audit-alternative/', '/ai-assistants/']) {
@@ -158,9 +167,16 @@ async function checkDateChange(page, route) {
   await page.clock.install({time: new Date(first.ends - 120000)});
   await page.clock.pauseAt(new Date(first.ends - 1000));
   await page.goto(origin + route);
+  await page.evaluate(() => document.fonts.ready);
   const bundle = page.locator('[data-checkout-price="bundle"]');
   const row = page.locator('.checkout-cta').first();
   const price = row.locator(offerSelector);
+  const homeActions = page.locator('.hero .actions a:visible, #buy a:visible, .close .actions a:visible');
+  const positions = async () => homeActions.evaluateAll(controls => controls.map(el => {
+    const rect = el.getBoundingClientRect();
+    return [rect.x, rect.y, rect.width, rect.height];
+  }));
+  const before = route === '/' ? await positions() : [];
   assert.equal(await price.textContent(), offer);
   assert.equal(await row.locator('[data-checkout-time]').textContent(),
     'Less than 1 minute left. Ends at midnight Eastern.');
@@ -169,6 +185,7 @@ async function checkDateChange(page, route) {
   assert.equal(await price.textContent(), offer);
   await page.clock.runFor(1);
   assert.equal(await price.textContent(), '$39 once.');
+  if (route === '/') assert.deepEqual(await positions(), before, 'offer expiry moved a home action');
   if (route !== '/') assert.equal(await bundle.textContent(), standardCart);
   assert.ok(!await row.locator('[data-checkout-time]').isVisible());
   await page.clock.fastForward(second.starts - first.ends - 1);
@@ -176,12 +193,123 @@ async function checkDateChange(page, route) {
   await page.clock.runFor(1);
   if (route !== '/') assert.equal(await bundle.textContent(), januaryCart);
   assert.equal(await price.textContent(), api.offer(second.starts, 'checkengine'));
+  if (route === '/') {
+    assert.deepEqual(await positions(), before, 'next sale moved a home action');
+    // The test clock cannot jump more than 2^31 ms (24 days) at once, and this sale is longer than that.
+    const half = Math.floor((second.ends - second.starts) / 2);
+    await page.clock.fastForward(half);
+    assert.equal(await price.textContent(), api.offer(second.starts, 'checkengine'));
+    await page.clock.fastForward(second.ends - second.starts - half - 1);
+    assert.equal(await price.textContent(), api.offer(second.starts, 'checkengine'));
+    await page.clock.runFor(1);
+    assert.equal(await price.textContent(), '$39 once.');
+    assert.deepEqual(await positions(), before, 'New Year sale expiry moved a home action');
+  }
   const afterSale = second.ends;
   await page.clock.setFixedTime(new Date(afterSale));
   await page.reload();
   assert.equal(await price.textContent(), '$39 once.');
   if (route !== '/') assert.equal(await bundle.textContent(), standardCart);
   assert.ok(!await row.locator('[data-checkout-time]').isVisible());
+}
+
+async function checkHomeActions(browser) {
+  const mac = await localPage(browser, {width: 1280, height: 800});
+  const downloads = [];
+  await mac.route(/\/dl\/\?/, route => {
+    downloads.push(new URL(route.request().url()));
+    return route.fulfill({status: 204});
+  });
+  for (const [label, source, file] of [
+    ['Apple silicon', 'home-try-free', /arm64\.dmg$/],
+    ['Intel Mac', 'home-try-free-intel', /x86_64\.dmg$/]
+  ]) {
+    await mac.goto(origin + '/');
+    assert.ok(!await mac.locator('.hero .windows').isVisible());
+    const chooser = mac.locator('.hero .choose');
+    await chooser.locator('summary').click();
+    assert.ok(await chooser.locator('.mac-list').isVisible());
+    await chooser.locator('summary').press('Escape');
+    assert.ok(!await chooser.locator('.mac-list').isVisible());
+    await chooser.locator('summary').click();
+    // Read the address from the response: the request is seen before the handler above has noted it.
+    const [answer] = await Promise.all([
+      mac.waitForResponse(response => response.url().includes('/dl/?src=' + source + '&')),
+      chooser.getByText(label, {exact: true}).click()
+    ]);
+    const asked = new URL(answer.url()).searchParams;
+    assert.equal(asked.get('src'), source);
+    assert.equal(asked.get('ct'), '1');
+    assert.match(asked.get('to'), file);
+  }
+  assert.equal(downloads.length, 2);
+
+  const win = await localPage(browser, {width: 1280, height: 800},
+    {userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'});
+  await win.goto(origin + '/');
+  assert.ok(await win.locator('.hero .windows').isVisible());
+  assert.ok(!await win.locator('.hero .choose').isVisible());
+  assert.match(await win.locator('.hero .windows').getAttribute('href'), /-x64-setup\.exe$/);
+
+  const phone = await localPage(browser, {width: 375, height: 667});
+  await phone.addInitScript(() => {
+    window.homePresses = [];
+    document.addEventListener('click', event => {
+      const control = event.target.closest('.hero .actions a');
+      if (control) window.homePresses.push(control.dataset.evButton);
+    }, true);
+    navigator.share = async info => { window.shared = info.url; };
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {writeText: async text => { window.copied = text; }}
+    });
+  });
+  await phone.goto(origin + '/?ref=chatgpt');
+  await phone.evaluate(() => document.fonts.ready);
+  for (const width of [320, 375, 390, 430]) {
+    await phone.setViewportSize({width, height: width === 320 ? 568 : 667});
+    for (const control of [phone.locator(buySelector), phone.locator(sendSelector), phone.locator('#home-check button')]) {
+      const box = await control.boundingBox();
+      assert.ok(box && box.x >= 0 && box.x + box.width <= width &&
+        box.y + box.height <= phone.viewportSize().height, `${width}: ${JSON.stringify(box)}`);
+    }
+    assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  assert.ok(!await phone.locator('.hero .windows').isVisible());
+  assert.ok(!await phone.locator('.hero .choose').isVisible());
+  assert.match(await phone.locator(sendSelector).getAttribute('href'), /^mailto:\?/);
+  if (browser.browserType().name() === 'chromium') {
+    const session = await phone.context().newCDPSession(phone);
+    for (const selector of [buySelector, sendSelector]) {
+      const {x, y, width, height} = await phone.locator(selector).boundingBox();
+      await session.send('Input.dispatchTouchEvent', {
+        type: 'touchStart', touchPoints: [{x: x + width / 2, y: y + height / 2}]
+      });
+      await session.send('Input.dispatchTouchEvent', {type: 'touchCancel', touchPoints: []});
+    }
+    assert.deepEqual(await phone.evaluate(() => window.homePresses), []);
+    assert.equal(phone.url(), origin + '/?ref=chatgpt');
+    await session.detach();
+  }
+  await phone.locator('[data-phone-copy]').click();
+  assert.equal(await phone.evaluate(() => window.copied), origin + '/download/?ref=chatgpt');
+  await phone.locator('[data-send-mac-link]').click();
+  assert.match(await phone.evaluate(() => window.shared), /utm_source=phone-share/);
+
+  const siteAddress = 'https://example.test/a?private=1&b=2';
+  await phone.locator('#home-check-url').fill(siteAddress);
+  await phone.locator('#home-check button').click();
+  await phone.waitForURL(url => url.pathname === '/tools/website-checker/');
+  const checked = new URL(phone.url());
+  assert.equal(checked.search, '');
+  // The checker page reads the address after the hash, puts it in its own box and takes it out of the address bar.
+  assert.equal(await phone.locator('#checker-url').inputValue(), siteAddress);
+
+  const noScript = await localPage(browser, {width: 375, height: 667}, {javaScriptEnabled: false});
+  await noScript.goto(origin + '/');
+  const fallback = noScript.locator(sendSelector);
+  assert.equal(await fallback.getAttribute('href'), '/download/');
+  assert.match(await fallback.innerText(), /Get the app link/);
+  assert.ok(await noScript.locator(buySelector).isVisible());
 }
 
 async function withBrowser(check) {
@@ -202,7 +330,7 @@ async function withBrowser(check) {
   for (const viewport of [{width: 375, height: 667}, {width: 1280, height: 720}]) {
     const checked = await withBrowser(async browser => {
       const page = await localPage(browser, viewport);
-      await page.clock.setFixedTime(new Date('2026-12-11T23:42:00Z'));
+      await page.clock.setFixedTime(new Date(first.ends - 13 * 86400000 - 60000));
       for (const [route, src] of Object.entries(routes)) await checkFirstScreen(page, route, src, viewport);
       await checkOtherPages(page);
       if (viewport.width === 375) {
@@ -217,6 +345,7 @@ async function withBrowser(check) {
   for (const route of Object.keys(routes)) {
     await withBrowser(async browser => checkDateChange(await localPage(browser, {width: 375, height: 667}), route));
   }
+  await withBrowser(checkHomeActions);
   console.log('Browser checks passed at 375x667 and 1280x720');
 })().catch(error => {
   console.error(error);
@@ -247,7 +376,8 @@ class HomePhoneTests(unittest.TestCase):
                              (HOME_PAGE.parent / "download/index.html", "download-steps")):
             with self.subTest(path=path):
                 html = path.read_text(encoding="utf-8")
-                row = re.search(r'<div class="checkout-cta" data-kc-cta>.*?</a></div>', html, re.S)
+                end = '</section>' if path == HOME_PAGE else '</a></div>'
+                row = re.search(r'<div class="checkout-cta" data-kc-cta>.*?' + end, html, re.S)
                 self.assertIsNotNone(row)
                 self.assertIn(OFFER[1:-1], row[0])
                 self.assertIn(f'href="/buy/?src={button}"', row[0])
@@ -266,27 +396,20 @@ class HomePhoneTests(unittest.TestCase):
                     self.assertEqual(sum(attrs.get("src") == OFFER_URL for attrs in tags), 1)
 
     def test_hero_ids_and_events_are_kept(self):
-        ids = {
-            "main", "phone-download-style", "phone-download-script",
-            "ai-check",
-            "hero-check-address", "hero-check-result", "hero-check-status", "hero-check-answer",
-            "hero-check-verdict-0", "hero-check-verdict-1", "hero-check-verdict-2",
-            "hero-check-summary", "hero-check-fix", "hero-check-fix-google",
-            "hero-check-fix-wildcard", "hero-check-fix-snippet", "hero-check-fix-name",
-            "hero-check-fix-server", "hero-check-next", "hero-check-every",
-        }
+        ids = {"main", "phone-download-script", "ai-check", "home-check", "hero-recording", "watch"}
         self.assertSetEqual(ids - {attrs.get("id") for attrs in self.tags}, set())
 
-        hero = re.search(r'<section class="hero-sec">.*?</section>', self.html, re.S)
+        hero = re.search(r'<section class="wrap hero" .*?</section>', self.html, re.S)
         self.assertIsNotNone(hero, "Missing hero")
         tags = StartTags(hero[0]).attrs
-        expected = {("Send Mac Link", "phone-card"), ("Buy", "home-hero"), ("Download", "home-try-free")}
+        expected = {("Send Mac Link", "phone-card"), ("Buy", "home-hero"),
+                    ("Buy", "home-phone-line"), ("Download", "home-try-free")}
         if WINDOWS:
-            expected.update({("Download", "home-hero-win"), ("Download", "home-hero-mac")})
+            expected.add(("Download", "home-hero-win"))
         if INTEL:
             expected.add(("Download", "home-try-free-intel"))
-            self.assertRegex(hero[0], r'Intel Mac\? <a [^>]*aria-label="Get the app for Mac \(Intel\)" '
-                             r'[^>]*data-ev-button="home-try-free-intel">Get the app for Mac \(Intel\)</a>')
+            self.assertRegex(hero[0], r'aria-label="Download for Intel Mac"'
+                             r'[^>]*data-ev-button="home-try-free-intel">Intel Mac</a>')
         if HAS_SAMPLE:
             expected.add(("Sample report", "home-hero"))
         events = {(attrs.get("data-ev"), attrs.get("data-ev-button")) for attrs in tags}

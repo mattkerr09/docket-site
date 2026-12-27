@@ -24,7 +24,6 @@ import comparisons
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = {
-    "audit-agency-prices-home": ("index.html", "2026-12-07", "7 December 2026"),
     "audit-agency-prices-pricing": ("pricing/index.html", "2026-12-22", "22 December 2026"),
     "audit-agency-prices-checker": ("tools/ai-crawler-checker/index.html", "2026-11-22", "22 November 2026"),
 }
@@ -33,8 +32,6 @@ SOURCES = (
     "https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/",
     "https://ahrefs.com/blog/seo-pricing/",
 )
-HOME = (f"Agencies average {comparisons.AGENCY_SEO_MONTHLY} a month for SEO (Ahrefs) "
-        f"and one audit is quoted at {comparisons.SEO_AUDIT_RANGE} (SEOProfy).")
 CHECKER = ("Save thousands by doing it yourself: an audit is quoted at $500 to $5,000 "
            "(SEOProfy, read 22 November 2026).")
 PRICING = (
@@ -71,20 +68,7 @@ def check_pages(site, price):
         expected_note = PRICING_NOTE if relative == "pricing/index.html" else AUDIT_NOTE
         assert expected_note in note_text, (relative, note_text)
         assert "Prices vary with the work and the site." in note_text, relative
-        if relative == "index.html":
-            expected = ("Ahrefs", "SEOProfy")
-            section = re.search(r'<p class="hero-note">Agencies average .*?</p>', raw, re.S)[0]
-            added = section
-            assert HOME in visible(added), visible(added)
-            hero = re.search(r'<section class="hero-sec">.*?</section>', raw, re.S)[0]
-            assert '<h1 class="hero-h1">Audit any website yourself. <em>Yours, or a client\'s.</em></h1>' in hero
-            assert added not in hero and note[0] not in hero
-            assert '<h2>Can ChatGPT, Claude and Perplexity <em>read your site?</em></h2>' in raw
-            price_card = re.search(r'<div class="buy-block price-card" data-kc-cta>.*?<strong data-checkout-price="checkengine">(.*?)</strong>', hero, re.S)
-            expected_label = next(row["checkengine"] for row in R.OFFER["variants"]
-                                  if row["checkengine"].rstrip(".") == price)
-            assert price_card and visible(price_card[1]) == expected_label, relative
-        elif relative == "pricing/index.html":
+        if relative == "pricing/index.html":
             expected = ("SEOProfy", "WebFX", "Ahrefs")
             section = raw.split("<h2>What an audit costs elsewhere</h2>", 1)[1].split("<h2>What you get</h2>", 1)[0]
             added = section
@@ -107,8 +91,7 @@ def check_pages(site, price):
                 restored = opening + section.replace(added, "", 1).replace(note[0], "", 1)
                 assert " ".join(restored.split()) == " ".join(original.split())
         text = visible(added)
-        if relative != 'index.html':
-            assert f"Check Engine is {price}." in text, text
+        assert f"Check Engine is {price}." in text, text
         assert "once once" not in text
         new_text = text + " " + note_text
         assert not re.search(r"[\u2013\u2014]", new_text), new_text
@@ -124,7 +107,7 @@ def check_pages(site, price):
                  if any(f'href="{source}"' in match[0] for source in SOURCES)]
         assert all(name in named for name in expected), (relative, named)
         notes[relative] = (raw, note[0])
-    print(f"PASS three built surfaces, sourced figures, read dates and helper price {price}")
+    print(f"PASS two built surfaces, sourced figures, read dates and helper price {price}")
     return notes
 
 
@@ -158,7 +141,7 @@ def check_registration(site, notes):
                     assert code == 1 and expected in output.getvalue(), output.getvalue()
             finally:
                 page.write_text(raw)
-    print("PASS competitive gate rejects missing notes, wrong dates and each missing source on all three pages")
+    print("PASS competitive gate rejects missing notes, wrong dates and each missing source on both pages")
 
 
 def check_december(destination, env):
@@ -176,10 +159,8 @@ class DecemberClock(datetime.datetime):
 with patch('datetime.datetime', DecemberClock):
     import build as B
     import render as R
-    import home
     import tool_ai_crawlers
     R.SITE = B.SITE = Path('december-site')
-    home.build()
     B.pricing_page()
     tool_ai_crawlers.checker()
     assert not R.FOUNDING_OPEN

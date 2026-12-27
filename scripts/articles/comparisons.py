@@ -110,7 +110,6 @@ CHECKED_HUMAN: dict[str, str] = {
     # checker page keeps its 22 November read.
     # Re-read 2026-12-22 for /pricing/: SEOProfy in a browser ("$500 and can go up to $5,000", Last Updated 26 Oct 2026),
     # WebFX ($101-$750 for 43% of 250) and Ahrefs ($3,209 a month) by direct fetch. All three unchanged; only the pricing key moves.
-    "audit-agency-prices-home": "7 December 2026",
     "audit-agency-prices-pricing": "22 December 2026",
     "audit-agency-prices-checker": "22 November 2026",
     # Host read both pricing pages on 2026-11-11 for the MCP access claim.
@@ -181,7 +180,6 @@ CHECKED_HUMAN: dict[str, str] = {
 CHECKED_ISO: dict[str, str] = {
     "seomator": "2026-12-21",
     "bumblecrawl": "2026-12-17",
-    "audit-agency-prices-home": "2026-12-07",
     "audit-agency-prices-pricing": "2026-12-22",
     "audit-agency-prices-checker": "2026-11-22",
     "ai-assistants-mcp": "2026-11-24",
@@ -280,14 +278,6 @@ VERIFIED: dict[str, list[tuple[str, str]]] = {
          "https://github.com/seo-skills/seo-audit-skill"),
         ("The CLI lists JSON, HTML, Markdown and LLM output formats, without PDF; the dashboard and desktop app rank fixes by returned score points and keep local SQLite history",
          "https://github.com/seo-skills/seo-audit-skill"),
-    ],
-    "audit-agency-prices-home": [
-        ("SEOProfy quotes an SEO audit at $500 to $5,000",
-         "https://seoprofy.com/blog/seo-audit-pricing/"),
-        ("WebFX's survey says most businesses, 43%, pay $101 to $750 for an audit",
-         "https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/"),
-        ("Ahrefs says agencies charge $3,209 a month on average for SEO",
-         "https://ahrefs.com/blog/seo-pricing/"),
     ],
     "audit-agency-prices-pricing": [
         ("SEOProfy's guide puts an SEO audit in the $500 to $5,000 range",
@@ -965,7 +955,7 @@ _SEOPT_CRAWLS_LO, _SEOPT_CRAWLS_HI = (int(_SEOPT_PLANS[0][2].split()[0]), int(_S
 
 
 # Display the figures from the dated claims that the history gate reads.
-_AUDIT_PRICES = VERIFIED["audit-agency-prices-home"]
+_AUDIT_PRICES = VERIFIED["audit-agency-prices-pricing"]
 SEO_AUDIT_RANGE = " to ".join(re.findall(r"\$[\d,]+", _AUDIT_PRICES[0][0]))
 WEBFX_AUDIT_RANGE = " to ".join(re.findall(r"\$[\d,]+", _AUDIT_PRICES[1][0]))
 WEBFX_AUDIT_SHARE = re.search(r"\d+%", _AUDIT_PRICES[1][0])[0]

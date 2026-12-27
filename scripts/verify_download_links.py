@@ -39,6 +39,9 @@ HUB_LABELS = {target: f"Download for {system}" for target, system in SYSTEM.item
 HUB_LABELS.update({target: f"Download the Claude Desktop extension for {system}"
                    for target, system in EXTENSIONS.values()})
 ROUTE = re.compile(r"/dl/\?src=([a-z0-9_.-]{1,60})&to=([^&?#]+)")
+# The home page lists the two chips under "Mac" or "Choose your Mac chip", so each link there shows the chip alone.
+# The spoken name still says what it downloads and holds the words on screen.
+HOME_CHIPS = {ARM: ("Apple silicon", "Download for Mac (Apple silicon)"), INTEL: ("Intel Mac", "Download for Intel Mac")}
 OTHER = re.compile(r"\b(mac|macos|apple silicon|intel|windows|linux|arm64|x86_64|x64)\b", re.I)
 
 
@@ -162,6 +165,10 @@ class Downloads(HTMLParser):
         expected = WIN if src.endswith(("-win", "-windows")) else INTEL if src.endswith("-intel") else ARM
         if target != expected:
             self.errors.append(f"{src} expected {expected}, found {target}")
+        if self.page == "/" and expected in HOME_CHIPS:
+            if (label, attrs.get("aria-label")) != HOME_CHIPS[expected]:
+                self.errors.append(f"{src} must read {HOME_CHIPS[expected]}, found {(label, attrs.get('aria-label'))}")
+            return
         system = SYSTEM[expected]
         for field, value in (("text", label), ("aria-label", attrs.get("aria-label") or "")):
             prefix, found, suffix = value.partition(system)
@@ -214,11 +221,25 @@ def self_test():
         "missing event": good.replace('data-ev="Download"', ""),
         "wrong button": good.replace('button="vs-page-mac"', 'button="other"'),
     }
-    valid = Downloads(good + intel + win, "/")
+    valid = Downloads(good + intel + win, "/vs/")
     if valid.errors or len(valid.links) != 3:
         raise SystemExit(f"valid controls failed {valid.errors}")
     for name, markup in controls.items():
-        if not Downloads(markup, "/").errors:
+        if not Downloads(markup, "/vs/").errors:
+            raise SystemExit(f"accepted {name}")
+    chips = {target: (f'<a href="/dl/?src=home{end}&amp;to={target}" data-ev="Download" data-ev-button="home{end}" '
+                      f'aria-label="{spoken}">{shown}</a>')
+             for (target, (shown, spoken)), end in zip(HOME_CHIPS.items(), ("", "-intel"))}
+    if Downloads("".join(chips.values()) + win, "/").errors:
+        raise SystemExit("valid home page chips failed")
+    for name, markup, page in (
+            ("a bare chip name off the home page", chips[ARM], "/vs/"),
+            ("swapped home chips", chips[ARM].replace(ARM, INTEL), "/"),
+            ("the wrong chip name", chips[ARM].replace(">Apple silicon<", ">Intel Mac<"), "/"),
+            ("the wrong spoken chip", chips[INTEL].replace("for Intel Mac", "for Mac (Apple silicon)"), "/"),
+            ("an old file on the home page", chips[ARM].replace(VERSION, wrong_version), "/"),
+            ("a chip with no event", chips[ARM].replace('data-ev="Download"', ""), "/")):
+        if not Downloads(markup, page).errors:
             raise SystemExit(f"accepted {name}")
     for src, (target, label) in EXTENSIONS.items():
         link = (f'<a href="/dl/?src={src}&amp;to={target}" data-ev="Download" '

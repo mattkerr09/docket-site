@@ -28,11 +28,14 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import app_path  # noqa: E402
 import release_names as names  # noqa: E402
 
+import base64
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -112,8 +115,8 @@ PROBE = """
     (colors[c] = colors[c] || []).push(a.getAttribute('href'));
   }
   const nav = document.querySelector('nav');
-  const hero = document.querySelector('.hero-sec');
-  const heroBefore = hero ? getComputedStyle(hero, '::before') : null;
+  const homePage = document.documentElement.classList.contains('check-engine-page');
+  const hero = document.querySelector('.hero');
 
   // An element wider than the viewport is only a bug if nothing can scroll
   // it. Wide tables and code blocks sit inside `overflow-x: auto` wrappers on
@@ -231,7 +234,7 @@ PROBE = """
       ? tightest.tagName.toLowerCase() +
         (tightest.className ? '.' + String(tightest.className).split(' ')[0] : '')
       : '',
-    brand: varColor('--brand-light'),
+    brand: varColor(homePage ? '--link' : '--brand-light'),
     linkColors: colors,
     linkCount: links.length,
     contrast: contrast,
@@ -270,8 +273,11 @@ PROBE = """
       // the top row: logo, toggle and Buy button must each sit inside the
       // window, in order without overlapping, and the button must stay one line.
       var vw = document.documentElement.clientWidth;
-      var row = [nav.querySelector('.nav-brand'), nav.querySelector('.nav-more > summary'),
-                 nav.querySelector('.btn')].filter(function (el) {
+      // The home page has its own header: the name, then every link that is shown.
+      var mast = homePage ? document.querySelector('.masthead') : null;
+      var row = (mast ? [mast.querySelector('.brand')].concat([].slice.call(nav.querySelectorAll('a')))
+                 : [nav.querySelector('.nav-brand'), nav.querySelector('.nav-more > summary'),
+                    nav.querySelector('.btn')]).filter(function (el) {
         return el && getComputedStyle(el).display !== 'none'
           && getComputedStyle(el.parentElement).display !== 'none';
       });
@@ -292,6 +298,15 @@ PROBE = """
           && brandText.getBoundingClientRect().height > parseFloat(getComputedStyle(brandText).fontSize) * 2.4) {
         out.push('brand name wraps');
       }
+      if (mast) {
+        row.forEach(function (el) {
+          var words = document.createRange();
+          words.selectNodeContents(el);
+          if (words.getBoundingClientRect().height > parseFloat(getComputedStyle(el).fontSize) * 2.4) {
+            out.push((el.textContent || '').trim().replace(/\s+/g, ' ') + ' wraps');
+          }
+        });
+      }
       return out;
     })(),
     footerLinks: document.querySelectorAll('footer a').length,
@@ -299,9 +314,10 @@ PROBE = """
     bodyText: (document.body.innerText || '').trim().length,
     scrollWidth: document.documentElement.scrollWidth,
     overflowing: [...new Set(over)].slice(0, 6),
-    heroGlow: heroBefore
-      ? {content: heroBefore.content, w: parseFloat(heroBefore.width) || 0,
-         h: parseFloat(heroBefore.height) || 0, bg: heroBefore.backgroundImage !== 'none'}
+    hero: hero
+      ? {h1: hero.querySelectorAll('h1').length,
+         actions: [...hero.querySelectorAll('button, .button, .buy-btn')]
+           .filter(e => e.getBoundingClientRect().height >= 24).length}
       : null
   };
 })()
@@ -390,7 +406,33 @@ def require_width_support(helper: Path) -> None:
                 f"  packaging/render/DocketRender.swift.")
 
 
+STYLESHEET = re.compile(r'<link rel="stylesheet" href="(/css/[a-z-]+\.css)">')
+
+
+def standalone(html: str) -> str:
+    """The page with its own stylesheet and fonts inside it.
+
+    The home page links /css/check-engine-home.css. A file:// page cannot follow that address, so the gate judged a
+    page with no styles at all.
+    """
+    def font(match: re.Match) -> str:
+        data = base64.b64encode((SITE / match[1].lstrip("/")).read_bytes()).decode()
+        return f'url("data:font/woff2;base64,{data}")'
+
+    def sheet(match: re.Match) -> str:
+        css = (SITE / match[1].lstrip("/")).read_text(encoding="utf-8")
+        return "<style>" + re.sub(r'url\("(/fonts/[^"]+\.woff2)"\)', font, css) + "</style>"
+
+    return STYLESHEET.sub(sheet, html)
+
+
 def probe(helper: Path, page: Path, width: int) -> dict:
+    html = page.read_text(encoding="utf-8")
+    if STYLESHEET.search(html):
+        with tempfile.TemporaryDirectory() as tmp:
+            whole = Path(tmp) / page.name
+            whole.write_text(standalone(html), encoding="utf-8")
+            return probe(helper, whole, width)
     proc = subprocess.run(
         [str(helper), f"file://{page}", "--width", str(width),
          "--height", "1400", "--settle", "0.25", "--timeout", "15",
@@ -496,17 +538,13 @@ def check(name: str, width: int, r: dict) -> list[str]:
                    f"{c['sel']} {c['fg']} on {c['bg']} at {c['px']}px "
                    f"({c['text']!r})")
 
-    # 6. The second stray brace. Only the homepage has a hero.
-    if r["heroGlow"] is not None:
-        g = r["heroGlow"]
-        if g["content"] == "none":
-            bad.append(f"{name}: .hero-sec::before is not generated — the rule "
-                       f"is gone")
-        elif not g["bg"] or g["w"] < 100 or g["h"] < 100:
-            bad.append(f"{name}: hero glow is {g['w']}x{g['h']} "
-                       f"bg={g['bg']} — it will not be visible")
-    elif name.startswith("homepage"):
-        bad.append("homepage: .hero-sec is missing")
+    # 6. The first screen of the home page: one heading, and the check, a download and Buy to press.
+    if name.startswith("homepage"):
+        if r["hero"] is None:
+            bad.append("homepage: .hero is missing")
+        elif r["hero"]["h1"] != 1 or r["hero"]["actions"] < 3:
+            bad.append(f"{name}: the first screen has {r['hero']['h1']} headings and {r['hero']['actions']} "
+                       f"buttons to press, expected 1 and at least 3")
 
     return bad
 
@@ -522,17 +560,21 @@ def check(name: str, width: int, r: dict) -> list[str]:
 MIN_GUTTER = 8
 
 INJECTIONS = [
-    ("index.html", "homepage", "hero glow",
-     ".hero-sec::before{content", ".hero-sec::befores{content"),
+    ("index.html", "homepage", "first screen", '<section class="wrap hero"', '<section class="wrap heroes"'),
+    ("index.html", "homepage", "gutter",
+     ".wrap { width:min(1184px,100% - 2 * var(--pad))", ".wrap { width:min(1184px,100%)"),
+    ("index.html", "homepage", "nav clipping", "nav { gap:clamp(8px,3vw,18px)", "nav { gap:5rem"),
+    ("index.html", "homepage", "brand name",
+     "  white-space:nowrap;\n  text-decoration:none;\n}", "  white-space:normal;\n  max-width:90px;\n}"),
     ("learn/googlebot-2mb-limit/index.html", "article", "link colour",
      "a{color:var(--brand-light)", "a}{color:var(--brand-light)"),
-    ("index.html", "homepage", "gutter",
+    ("download/index.html", "download", "gutter",
      ".wrap{width:min(820px,calc(100% - 2rem))",
      ".wrap{width:min(820px,calc(100% - 0rem))"),
     # The real regression, replayed: take the wrap off the nav rail and put the
     # scroll behaviour back, which is exactly the state that shipped "About"
     # off the right edge at 375px.
-    ("index.html", "homepage", "nav clipping",
+    ("download/index.html", "download", "nav clipping",
      # The phone header is one row since 2026-09-24 — logo, menu toggle, Buy —
      # so the regression replayed is that row outgrowing the window: a gap
      # wide enough to push the button off the right edge (measured: its right
@@ -545,7 +587,7 @@ INJECTIONS = [
      "@media(max-width:420px){.nav-inner{gap:.3rem}",
      "@media(max-width:420px){.nav-inner{gap:5rem}"),
     # The wrapped name, replayed: put the 18px name back and let it shrink, and the row no longer fits, so the name breaks onto two lines again at 375px.
-    ("index.html", "homepage", "nav clipping",
+    ("download/index.html", "download", "nav clipping",
      ".nav-brand span{white-space:nowrap}.nav-brand{flex-shrink:0}",
      ".nav-brand span{white-space:normal}.nav-brand{flex-shrink:1;font-size:18px!important}"),
 ]
@@ -553,12 +595,10 @@ INJECTIONS = [
 
 def self_test(helper: Path) -> int:
     """Break each rule in a copy and require the gate to notice."""
-    import tempfile
-
     failures = []
     for rel, label, what, find, replace in INJECTIONS:
         source = SITE / rel
-        html = source.read_text()
+        html = standalone(source.read_text(encoding="utf-8"))
         if html.count(find) != 1:
             failures.append(
                 f"{what}: {rel} contains {html.count(find)} copies of "
