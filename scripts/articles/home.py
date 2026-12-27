@@ -200,6 +200,7 @@ def body() -> str:
     </div>
 
     <figure class="ticket">
+      <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><circle class="dial" cx="100" cy="100" r="94"/><path class="low" d="M37.3 136.2A72.4 72.4 0 0 1 63.8 37.3"/><path class="mid" d="M63.8 37.3A72.4 72.4 0 0 1 136.2 37.3"/><path class="high" d="M136.2 37.3A72.4 72.4 0 0 1 162.7 136.2"/><g class="ticks"><path d="M100 14v20" transform="rotate(-120 100 100)"/><path d="M100 14v12" transform="rotate(-108 100 100)"/><path d="M100 14v12" transform="rotate(-96 100 100)"/><path d="M100 14v12" transform="rotate(-84 100 100)"/><path d="M100 14v12" transform="rotate(-72 100 100)"/><path d="M100 14v20" transform="rotate(-60 100 100)"/><path d="M100 14v12" transform="rotate(-48 100 100)"/><path d="M100 14v12" transform="rotate(-36 100 100)"/><path d="M100 14v12" transform="rotate(-24 100 100)"/><path d="M100 14v12" transform="rotate(-12 100 100)"/><path d="M100 14v20" transform="rotate(0 100 100)"/><path d="M100 14v12" transform="rotate(12 100 100)"/><path d="M100 14v12" transform="rotate(24 100 100)"/><path d="M100 14v12" transform="rotate(36 100 100)"/><path d="M100 14v12" transform="rotate(48 100 100)"/><path d="M100 14v20" transform="rotate(60 100 100)"/><path d="M100 14v12" transform="rotate(72 100 100)"/><path d="M100 14v12" transform="rotate(84 100 100)"/><path d="M100 14v12" transform="rotate(96 100 100)"/><path d="M100 14v12" transform="rotate(108 100 100)"/><path d="M100 14v20" transform="rotate(120 100 100)"/></g><path class="needle" d="M97 104 100 34l3 70Z"/><circle class="hub" cx="100" cy="100" r="9"/><text x="100" y="152">FIX FIRST</text></svg>
       <figcaption class="ticket-head">
         <span class="label tag">Top problem</span>
         <strong>Our company site</strong>
@@ -218,6 +219,13 @@ def body() -> str:
       </div>
     </figure>
   </section>
+<div class="lights">
+  <ul class="wrap">
+    <li><strong>25 pages</strong> checked here, free</li>
+    <li><strong>1 payment</strong> every fix, on all your sites</li>
+    <li><strong>30 days</strong> to change your mind</li>
+  </ul>
+</div>
 
   <div class="sheet">
     <div class="wrap">
