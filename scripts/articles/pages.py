@@ -2508,7 +2508,7 @@ it; we hold nothing separately.</p>
         body=body,
         # From git: 884a2caee, 2026-11-04 (the crawler names the edge-access check sends). Before this the page showed
         # only "Published 6 August 2026" over changes dated 2 November (Matthew's full audit, 2026-11-04, row 19).
-        modified="2026-12-22",  # the monthly-update form; was 2026-12-16: the agency-list paragraph came off with the agencies form; was 2026-11-10 (the dated "No advertising pixel" paragraph)
+        modified="2026-12-27",  # Keep it private contacts only the audited site from 1.3.181; was 2026-12-22: the monthly-update form; was 2026-12-16: the agency-list paragraph came off with the agencies form; was 2026-11-10 (the dated "No advertising pixel" paragraph)
         schema_type="WebPage",
     )
 
