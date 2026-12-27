@@ -1870,7 +1870,7 @@ link. The rates, the payout terms and the disclosure you owe your readers are on
 of the Kerr &amp; Company site (kerrandcompanyholdings.com/affiliates), linked from the footer.</p>
 """
     return render(
-        cat="", slug="pricing",
+        cat="", slug="pricing", modified="2026-12-27",  # the line about the accessibility check
         title="Check Engine SEO price: SEO audit app, one-time purchase",
         desc=(f"An SEO audit app for Mac and Windows. Pay once, with no subscription and a {REFUND_DAYS}-day refund. "
               "The free version scores your site and names every problem."),
