@@ -207,7 +207,7 @@ in your browser, with nothing uploaded and no account. It is a page check, not a
 For a site audit, the Check Engine download runs on your computer.
 {FREE_LINE} The free result is a starting point, not the full paid report.</p>
 
-<p>Docket's paid version is {PRICE_COMPACT} and adds the full ranked plan.
+<p>Docket's paid version adds the full ranked plan. It is {PRICE_COMPACT}.
 If the free tools already tell you what to fix, keep using them. For a paid crawler or platform,
 <a href="/vs/se-ranking-vs-screaming-frog/">SE Ranking vs Screaming Frog</a> sets out the
 different ways their audits are paid for.</p>

@@ -39,7 +39,7 @@ class Visible(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         hidden = (tag in {'head', 'nav', 'header', 'footer', 'script', 'style'}
-                  or attributes.get('class') in {'byline', 'crumb', 'skip-link'}
+                  or attributes.get('class') in {'byline', 'crumb', 'skip-link', 'skip'}
                   # The button after the answer is chrome, like the foot's; the sentence above it is read.
                   or attributes.get('data-ev-button', '').endswith('-top-buy')
                   or self.prose_only and tag in {'table', 'pre'})
@@ -551,7 +551,7 @@ class CrawlerPageTests(unittest.TestCase):
             all_visible = html.unescape(re.sub(r'<[^>]+>', ' ', all_visible))
             self.assertNotRegex(all_visible, '[\u2013\u2014]')
             self.assertIn('id="try"', raw)
-            next_step = '<footer aria-label="Next step">' + render.with_next_step('', 'ai-crawlers-' + slug)
+            next_step = '<nav aria-label="Next step">' + render.with_next_step('', 'ai-crawlers-' + slug)
             next_step = next_step.replace('&ndash;', '-').replace('&mdash;', ', ')
             next_step = next_step.replace('\u2013', '-').replace('\u2014', ', ')
             next_step = render.nofollow_hub_links(render.brand_html(next_step))

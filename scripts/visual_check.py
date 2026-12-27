@@ -567,29 +567,13 @@ INJECTIONS = [
     ("index.html", "homepage", "brand name",
      "  white-space:nowrap;\n  text-decoration:none;\n}", "  white-space:normal;\n  max-width:90px;\n}"),
     ("learn/googlebot-2mb-limit/index.html", "article", "link colour",
-     "a{color:var(--brand-light)", "a}{color:var(--brand-light)"),
+     ":where(.check-engine-page) a { color:var(--link)", ":where(.check-engine-page) a { } color:var(--link)"),
+    # The inner pages share the home page's stylesheet, so the same faults have to be caught on them as well.
     ("download/index.html", "download", "gutter",
-     ".wrap{width:min(820px,calc(100% - 2rem))",
-     ".wrap{width:min(820px,calc(100% - 0rem))"),
-    # The real regression, replayed: take the wrap off the nav rail and put the
-    # scroll behaviour back, which is exactly the state that shipped "About"
-    # off the right edge at 375px.
-    ("download/index.html", "download", "nav clipping",
-     # The phone header is one row since 2026-09-24 — logo, menu toggle, Buy —
-     # so the regression replayed is that row outgrowing the window: a gap
-     # wide enough to push the button off the right edge (measured: its right
-     # edge lands at 419px in a 375px window). The previous injection targeted
-     # the old link rail, which phones no longer show; this self-test is what
-     # refused the deploy and said so, exactly as it did on 2026-08-18.
-     # Aimed at the narrowest rule, which is the one in force at 375px — the
-     # first version targeted the 780px rule and a later 420px rule overrode
-     # the injection, so the self-test failed rather than the gate passing.
-     "@media(max-width:420px){.nav-inner{gap:.3rem}",
-     "@media(max-width:420px){.nav-inner{gap:5rem}"),
-    # The wrapped name, replayed: put the 18px name back and let it shrink, and the row no longer fits, so the name breaks onto two lines again at 375px.
-    ("download/index.html", "download", "nav clipping",
-     ".nav-brand span{white-space:nowrap}.nav-brand{flex-shrink:0}",
-     ".nav-brand span{white-space:normal}.nav-brand{flex-shrink:1;font-size:18px!important}"),
+     ".wrap { width:min(1184px,100% - 2 * var(--pad))", ".wrap { width:min(1184px,100%)"),
+    ("download/index.html", "download", "nav clipping", "nav { gap:clamp(8px,3vw,18px)", "nav { gap:5rem"),
+    ("download/index.html", "download", "brand name",
+     "  white-space:nowrap;\n  text-decoration:none;\n}", "  white-space:normal;\n  max-width:90px;\n}"),
 ]
 
 

@@ -15,7 +15,7 @@ import app_path
 import test_measured_answers as round_one
 import test_measured_answers_2 as round_two
 import test_measured_answers_3 as round_three
-from test_measured_answers import ANSWER, NUMBER, Visible
+from test_measured_answers import FAQ_ROW, ANSWER, NUMBER, Visible
 from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -169,7 +169,7 @@ def check_page(raw, spec):
     # note, including the first-screen answer before the first h2.
     for section in re.split(r'<h2\b[^>]*>.*?</h2>', body, flags=re.S):
         if 'rel="nofollow noopener"' in section:
-            dated = FAQ_CHECKED if '<div class="faq-item">' in section else CHECKED
+            dated = FAQ_CHECKED if '<details class="faq-item">' in section else CHECKED
             assert dated in section, 'missing dated source block'
             if '<p class="verified-note">' in section:
                 before_note = section.split('<p class="verified-note">', 1)[0]
@@ -179,7 +179,7 @@ def check_page(raw, spec):
     assert len(faqs) == 1
     qa = faqs[0]['mainEntity']
     assert 3 <= len(qa) <= 5
-    visible = re.findall(r'<div class="faq-item"><h3>(.*?)</h3><p>(.*?)</p></div>', raw, re.S)
+    visible = FAQ_ROW.findall(raw)
     expected = [(Visible(q['name']).text(), Visible(q['acceptedAnswer']['text']).text()) for q in qa]
     assert [(Visible(q).text(), Visible(a).text()) for q, a in visible] == expected, 'FAQ schema differs'
     for q in qa:

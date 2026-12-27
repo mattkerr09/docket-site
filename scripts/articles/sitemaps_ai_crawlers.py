@@ -157,14 +157,14 @@ request from that user-agent for your sitemap URL, and no survey of other people
 can stand in for that. We are publishing the cross-tab because nobody else has, and labelling its
 limit because the limit is real.</p>
 
-<table>
+<div class="wrap-tbl"><table>
 <thead><tr><th>Group of sites</th><th>Sites</th><th>With a <code>Sitemap:</code> line</th><th>Share</th></tr></thead>
 <tbody>
 <tr><td>All readable robots.txt files</td><td>{readable:,}</td><td>{sm_sites:,}</td><td>{sm_pct}%</td></tr>
 <tr><td>Blocking at least one of the {n_crawlers} AI crawlers</td><td>{blk_any:,}</td><td>{blk_any_sm:,}</td><td>{blk_any_pct}%</td></tr>
 <tr><td>Blocking a citation crawler specifically</td><td>{blk_cit:,}</td><td>{blk_cit_sm:,}</td><td>{blk_cit_pct}%</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h2>The blockers are not the outliers here</h2>
 

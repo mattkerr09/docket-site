@@ -4,7 +4,7 @@ from html import unescape
 import re
 from xml.etree import ElementTree
 
-from render import BASE, DMG, N_CHECKS, PRICE_COMPACT, PRICE_TODAY, SITE, WIN_SETUP
+from render import BASE, DMG, N_CHECKS, OFFER, PRICE_COMPACT, PRICE_TODAY, SITE, WIN_SETUP
 from test_buy_links_stay_on_our_domain import Anchors, SALE_BAR_TAG
 from test_real_questions_1120 import article_html, prose, shingles, similarity
 
@@ -41,7 +41,9 @@ def main():
     assert "Checked and updated" in copy
     money = r"\$\s?\d+(?:[,.]\d+)*"
     assert own_copy.count(PRICE_COMPACT) == 2, own_copy.count(PRICE_COMPACT)
-    assert set(re.findall(money, own_copy)) == {*re.findall(money, PRICE_COMPACT), "$99", "$199"}
+    if OFFER["then"]:
+        assert own_copy.count(PRICE_COMPACT + ". " + OFFER["then"]) == 2
+    assert set(re.findall(money, own_copy)) == {*re.findall(money, PRICE_COMPACT + OFFER["then"]), "$99", "$199"}
     assert not re.search(r"HOLIDAY|NEWYEAR(?:27)?|\d+%|\bwas \$|[\u2013\u2014!]", own_copy.replace(PRICE_COMPACT, ""))
 
     table = re.search(r'<table class="cmp">(.*?)</table>', article, re.S)[1]
@@ -92,7 +94,14 @@ def main():
             assert count == 1, name
             inbound.add(name)
         best = max(best, (similarity(ours, shingles(prose(other))), name))
-    assert inbound == {"vs/index.html", "pricing/index.html"}, inbound
+    # Keep the full set of referring pages from the live 27 Dec site.
+    assert inbound == {
+        "vs/index.html", "pricing/index.html", "best/screaming-frog-alternatives/index.html",
+        "best/seo-crawler-for-windows/index.html", "vs/sitebulb-alternative/index.html",
+        "vs/screaming-frog-alternative/index.html", "vs/crawlraven-alternative/index.html",
+        "vs/jetoctopus-alternative/index.html", "vs/scrutiny-alternative/index.html",
+        "vs/crawler-sh-alternative/index.html",
+    }, inbound
     assert best[0] < 0.5, best
     print(f"BumbleCrawl comparison passed. Max Jaccard {best[0]:.4f} with {best[1]}")
 

@@ -114,7 +114,7 @@ class DownloadLinks(unittest.TestCase):
 
     def test_forwarder_has_chrome_and_is_noindex(self):
         self.assertIn('<meta name="robots" content="noindex">', self.raw)
-        self.assertIn("<nav>", self.raw)
+        self.assertIn('<nav aria-label="Main">', self.raw)
         self.assertIn("<footer>", self.raw)
         for loc in ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc"):
             self.assertNotEqual(urlsplit(loc.text).path.rstrip("/"), "/dl")

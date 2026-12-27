@@ -139,7 +139,7 @@ return 200?", because that question produces false findings on real servers.</p>
 
 <h2>Four outcomes, and only one of them is a defect</h2>
 
-<table>
+<div class="wrap-tbl"><table>
 <thead><tr><th>What the other spelling did</th><th>Hosts</th><th>Is it a problem?</th></tr></thead>
 <tbody>
 <tr><td>Did not resolve at all</td><td>{absent}</td><td><strong>No.</strong> There is no second
@@ -153,7 +153,7 @@ This is the resolved state the advice asks for.</td></tr>
 <td><strong>Yes.</strong> Two hostnames are serving the site.</td></tr>
 <tr><td><strong>Reachable origins</strong></td><td><strong>{reachable}</strong></td><td></td></tr>
 </tbody>
-</table>
+</table></div>
 
 <p>The second row is the one that separates a real check from a naive one. Picture a site that answers
 403 to everything automated. Both spellings return 403 and neither redirects to the other. That is not a

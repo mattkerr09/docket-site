@@ -1,0 +1,395 @@
+/* Article components on the same stock, type scale and grid as the front page. */
+:root {
+  --text:var(--ink);
+  --text-mid:var(--body);
+  --text-dim:var(--quiet);
+  --brand-light:var(--link);
+  --accent-note:#874210;
+  --border:var(--rule);
+  --border-strong:var(--quiet);
+  --surface-2:var(--paper);
+  --radius-md:4px;
+  --mono-family:"IBM Plex Mono",monospace;
+  --t-xs:13px;
+  --t-sm:16px;
+  --t-md:18px;
+  --t-lg:22px;
+  --t-xl:28px;
+  --bad:#9b301d;
+  --measure:760px;
+}
+:focus-visible { outline:3px solid var(--link); outline-offset:4px }
+:target { scroll-margin-top:18px }
+button, main summary, [role="button"] { min-height:44px }
+button:disabled { cursor:default; opacity:.72 }
+.foot .wrap { grid-template-columns:1.25fr 1.25fr 1fr 1fr }
+.foot h2.label { display:flex; align-items:center; min-height:44px; margin:0 }
+.foot .folio p a { display:inline-flex; align-items:center; min-height:44px }
+.foot .folio p { margin:0 }
+@media (max-width:900px) {
+  .foot .wrap { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width:430px) {
+  .foot .brand { white-space:normal; line-height:1.1 }
+  .foot .brand svg { width:26px; height:26px }
+}
+/* Keep a steady baseline when the dated line switches off on an open page. */
+.sale-slot { min-height:46px }
+.sale-strip {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:46px;
+  padding-inline:6px;
+  background:var(--wash);
+  border-bottom:1px solid var(--rule);
+  font-size:16px;
+  line-height:1.25;
+  color:var(--ink);
+}
+.sale-strip[hidden] { display:none }
+.sale-strip a { display:inline-flex; align-items:center; min-height:44px; font-weight:700; white-space:nowrap }
+.sale-strip .ss-short { display:none }
+@media (max-width:480px) {
+  .sale-strip { gap:8px; font-size:clamp(13px,4vw,16px) }
+  .sale-strip .ss-long { display:none }
+  .sale-strip .ss-short { display:inline }
+}
+
+/* Reading column, with a wider track for tables, figures and the checkout. */
+article { padding-block:clamp(36px,5vw,64px) clamp(48px,6vw,80px) }
+article > .wrap:not(.guide) { max-width:880px }
+article .wrap .wrap { width:100% }
+article > .wrap-wide { width:min(1184px,100% - 2 * var(--pad)); margin-inline:auto }
+article :where(p,ul,ol,dl,blockquote) { margin:0 0 16px; max-width:var(--measure) }
+article p:last-child { margin-bottom:0 }
+article ul, article ol { padding-inline-start:1.35em }
+article li + li { margin-top:8px }
+article li::marker { color:var(--link); font-weight:600 }
+article dt { color:var(--ink); font-weight:600 }
+article dd + dt { margin-top:16px }
+.crumb,.callout-title,.finding-level,.seo-top-h {
+  font:var(--mono);
+  color:var(--link);
+  letter-spacing:.065em;
+  text-transform:uppercase;
+}
+.crumb { margin-bottom:20px }
+.byline { font-size:16px; color:var(--quiet); margin:16px 0 26px; text-wrap:pretty }
+.byline .sep { padding-inline:7px }
+.byline time { white-space:nowrap }
+article h1 { margin-bottom:20px }
+article h1 + .byline { margin-top:0 }
+.lede, #measured-answer:first-of-type { font-size:22px; line-height:1.38; text-wrap:pretty }
+article h2 { margin:42px 0 20px }
+article h3 { margin:32px 0 14px }
+article h4 { font-size:20px; color:var(--ink); margin:26px 0 12px }
+article :is(h1,h2,h3) code { font-size:.82em; color:inherit; padding:0; background:none }
+article > .wrap > h2, article > .wrap > :where(section:not(.tool-how)) > h2:where(:first-child), .read-next h2, .faq h2 {
+  border-top:1px solid var(--rule);
+  padding-top:40px;
+  margin-top:48px;
+}
+ol.steps { counter-reset:step; padding-left:0 }
+.steps > li { counter-increment:step; margin-bottom:20px }
+.steps > li::marker { content:"" }
+.steps > li::before {
+  content:counter(step,decimal-leading-zero) / "";
+  float:left;
+  margin:1px 16px 0 0;
+  padding:3px 8px;
+  background:var(--ink);
+  border-bottom:4px solid var(--brand);
+  color:var(--brand);
+  font:var(--mono);
+  letter-spacing:0;
+}
+article figure,article pre,article blockquote,.stat-row,.callout,.tool-how,.checker-form,.win-wait,.checker-share {
+  margin:28px 0;
+  padding:24px;
+  background:var(--paper);
+  border-top:4px solid var(--ink);
+  box-shadow:4px 5px 0 #dbe0d6;
+}
+article figure { margin-inline:0 }
+article figcaption { color:var(--quiet); font-size:16px; margin-top:16px }
+article blockquote { border-top:0; border-left:4px solid var(--link) }
+code,kbd,samp { font:var(--mono); color:var(--ink); background:var(--wash); padding:.1em .2em }
+article pre { max-width:100%; overflow:auto; font:var(--mono); line-height:1.65; tab-size:4 }
+pre code { color:inherit; padding:0; background:none; line-height:inherit }
+.stat-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:20px }
+.stat b { display:block; color:var(--link); font-size:42px; line-height:1.1; font-weight:700 }
+.stat span,.hero-note,.price-req,.price-anchor,.intel-dl,.table-note,.claims-note,.price-caveat,.verified-note,
+.qual,.operator-citation,.sub-fine,.win-wait-msg,.checker-status,.serp-count {
+  color:var(--quiet);
+  font-size:16px;
+  line-height:1.42;
+}
+.callout-title { margin-bottom:12px }
+.callout > :is(h2,h3):first-child { margin-top:0 }
+.read-next ul { padding:0; list-style:none; margin-bottom:0 }
+.read-next li { margin-top:0; border-bottom:1px solid var(--rule) }
+.read-next a { display:flex; min-height:48px; padding-block:10px; align-items:center; font-weight:600 }
+.faq .wrap { width:100% }
+.questions h3 { font:inherit; letter-spacing:normal; color:inherit; margin:0 }
+.questions summary:focus-visible { outline-offset:0 }
+@media (min-width:1001px) {
+  .faq .wrap { display:grid; grid-template-columns:31% minmax(0,1fr); gap:5%; margin-top:56px; border-top:1px solid var(--rule); padding-top:48px }
+  .faq h2 { border-top:0; padding-top:0; margin:0 }
+}
+
+/* Keep every comparison in its own scroll area, including long host names. */
+.wrap-tbl { max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; margin:24px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--rule) }
+table { table-layout:auto; background:var(--paper) }
+table:has(tr > :nth-child(3)) { min-width:32rem }
+table:has(tr > :nth-child(5)) { min-width:45rem }
+table:has(tr > :nth-child(7)) { min-width:56rem }
+table th:first-child { padding-left:12px; width:auto }
+table th,table td { line-height:1.35; overflow-wrap:anywhere }
+table thead th { font-size:20px }
+table caption { text-align:left; padding:14px; font-weight:600 }
+table button { text-align:left; text-decoration:underline; text-underline-offset:4px; color:var(--link) }
+tr > :nth-child(2) { background:var(--wash) }
+.yes,.finding.ok .finding-level { color:var(--link) }
+.no,.is-bad,.over,.finding.problem .finding-level { color:var(--bad) }
+@media (max-width:710px) {
+  article { padding-block:26px 42px }
+  article h1 { font-size:clamp(34px,10vw,42px); line-height:1.04; margin-bottom:16px }
+  .crumb { margin-bottom:14px; font-size:13px; letter-spacing:.045em }
+  .byline { margin-bottom:20px }
+  .lede { font-size:20px }
+  article > .wrap > h2, article > .wrap > :where(section:not(.tool-how)) > h2:where(:first-child), .read-next h2, .faq h2 {
+    margin-top:34px; padding-top:28px; margin-bottom:16px;
+  }
+  article figure,article pre,article blockquote,.stat-row,.callout,.tool-how,.checker-form,.win-wait,.checker-share { padding:16px }
+  table th,table td,table thead th { font-size:16px; padding:10px 8px }
+}
+
+/* Keep the actions in the document order used by checkout and installer links. */
+main :is(.btn,.btn-ghost) {
+  display:inline-flex;
+  max-width:100%;
+  vertical-align:middle;
+  overflow-wrap:anywhere;
+  padding-inline:18px;
+}
+main .btn-ghost { background:var(--paper); font-weight:600 }
+main .btn-ghost:hover { background:var(--wash) }
+main :is(.btn,.btn-ghost):has(.offer-slot) { flex-direction:column; gap:3px }
+main .btn .offer-slot { font-weight:600; font-variant-numeric:tabular-nums }
+.hero-cta,.checker-row,.checker-share-row,.win-wait-row,.serp-copy {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+}
+.hero-cta > * { min-width:0 }
+.hero-cta { margin-block:16px 12px }
+.dl-win,.mac-alt,.phone-link { display:none }
+html:not(.mac):not(.win) .buy-strip span.dl-win,.win .buy-strip span.dl-win { display:inline }
+html:not(.mac):not(.win) a.article-download:not(.btn) { margin-left:.4em }
+html.mac main .dl-win,.win main .dl-mac { display:none }
+.win .mac-alt { display:block }
+.win .hero-cta .dl-win { order:-1 }
+html:not(.mac) a.dl-win:not(.btn,.btn-ghost) { display:inline }
+html:not(.mac) main a.dl-win:is(.btn,.btn-ghost) { display:inline-flex }
+.phone-link button { color:var(--link); text-decoration:underline; text-underline-offset:3px }
+@media (max-width:760px),(hover:none) and (pointer:coarse) {
+  .phone-link { display:block }
+}
+.buy-block,.top-buy,.buy-strip,.answer-box,.checker-next,#try.callout {
+  margin:28px 0;
+  padding:24px 28px;
+  background:var(--wash);
+  border-top:4px solid var(--ink);
+  box-shadow:none;
+}
+main :where(.callout,.checker-next,#buy) > .buy-block {
+  background:transparent;
+  margin:0;
+  padding:0;
+  border:0;
+}
+.guide > .buy-block,.guide > #buy {
+  margin:0;
+  border-top:4px solid var(--ink);
+  padding:28px 32px;
+  background:var(--wash);
+}
+.buy-block :is(.hero-note,.free-dl-line,.price-req,.price-anchor,.phone-link) { margin:8px 0 0; color:var(--body) }
+.buy-block .price-anchor { padding-top:12px; margin-top:16px; border-top:1px dashed var(--quiet) }
+.free-dl-line { font-size:17px; line-height:1.4 }
+.price-line,.checkout-price {
+  margin:0 0 12px;
+  color:var(--ink);
+  font-size:28px;
+  line-height:1.18;
+  font-weight:700;
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.checkout-price strong { font-weight:inherit }
+.checkout-price .offer-then,.price-line .offer-then { display:grid; grid-template-columns:minmax(0,1fr) }
+.checkout-price small {
+  display:block;
+  margin-top:6px;
+  font-size:16px;
+  font-weight:400;
+  line-height:1.35;
+  letter-spacing:normal;
+  color:var(--body);
+}
+.checkout-price:has(small) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+}
+.checkout-price:has(small)::after {
+  content:"23 hours 59 minutes left. Ends at midnight Eastern." / "";
+  visibility:hidden;
+  font:400 16px/1.35 "IBM Plex Sans Condensed","Check Engine Sans Fallback","Arial Narrow",sans-serif;
+  letter-spacing:normal;
+  margin-top:6px;
+}
+.checkout-price small,.checkout-price:has(small)::after { grid-area:2/1 }
+.checkout-cta { margin-bottom:14px }
+.checkout-cta .buy-btn { position:relative; min-height:54px; padding-inline:28px }
+.top-buy { display:flex; gap:18px; align-items:center; justify-content:space-between }
+.top-buy p { margin:0; max-width:44ch }
+.top-buy .btn { flex:0 0 42% }
+.answer-box .hero-cta,.free-dl .hero-cta { margin-top:0 }
+.answer-box { padding-inline:20px }
+.guide {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:5%;
+  align-items:start;
+  padding-bottom:48px;
+  margin-bottom:42px;
+  border-bottom:1px solid var(--rule);
+}
+.guide-copy .hero-cta { margin-top:26px }
+.guide-copy .lede { max-width:36ch }
+.guide #buy > p { font-size:20px; line-height:1.35 }
+.guide .hero-cta { align-items:stretch }
+.guide .hero-cta a { flex:auto }
+.guide .checkout-cta .buy-btn { width:100% }
+@media (max-width:1100px) {
+  .guide { gap:3% }
+  .guide h1 { font-size:clamp(40px,5.28vw,58px) }
+  .guide > .buy-block,.guide > #buy { padding:22px }
+  .guide .checkout-price { font-size:25px }
+}
+@media (max-width:850px) {
+  .guide { display:flex; flex-direction:column; align-items:stretch; gap:0; margin-bottom:24px; padding-bottom:28px }
+  .guide-copy { display:contents }
+  .guide-copy :is(.crumb,h1,.free-dl) { order:-2 }
+  .guide > .buy-block,.guide > #buy { order:-1 }
+  .guide-copy .byline { margin:18px 0 12px }
+  .guide-copy .hero-cta { margin-top:0 }
+  .guide #buy { display:flex; flex-direction:column }
+  .guide #buy > p { order:1; font-size:18px; margin:16px 0 0 }
+  .free-dl { margin-bottom:20px }
+}
+@media (max-width:710px) {
+  .guide h1 { font-size:clamp(34px,10vw,42px) }
+  .guide > .buy-block,.guide > #buy,.buy-block,.top-buy,.buy-strip,.answer-box,.checker-next,#try.callout { padding:18px }
+  .guide .checkout-price,.price-line,.checkout-price { font-size:22px }
+  .guide .checkout-cta .buy-btn { min-height:48px }
+  .top-buy { display:block }
+  .top-buy p { margin-bottom:12px }
+  .top-buy .btn,.hero-cta > :is(.btn,.btn-ghost),.checkout-cta .buy-btn { width:100% }
+  main :is(.btn,.btn-ghost) { padding-inline:12px }
+  main :is(.btn,.btn-ghost)[href^="/dl/"] { font-size:16px; letter-spacing:-.015em; padding-inline:6px }
+  main .btn[href^="/dl/"][data-ev-button^="learn-"] {
+    font-size:clamp(13px,3.8vw,16px);
+    padding-inline:4px;
+    letter-spacing:-.04em;
+  }
+  .callout a.btn[data-ev-button="learn-seo-audit-box"] { margin-inline:-10px; max-width:calc(100% + 20px) }
+}
+@media (max-width:359px) {
+  .guide > .buy-block,.guide > #buy,.buy-block,.answer-box,.checker-next,#try.callout { padding-inline:12px }
+  main :is(.btn,.btn-ghost)[href^="/dl/"] { font-size:15px }
+}
+
+/* Local tools, result states and forms */
+main :is(input,textarea,select) {
+  display:block;
+  font:inherit;
+  min-height:48px;
+  min-width:0;
+  width:100%;
+  padding:10px 14px;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--quiet);
+  border-radius:4px;
+}
+main textarea { resize:vertical }
+main label { display:block; margin:14px 0 6px; font-weight:600; color:var(--ink) }
+main label:first-child { margin-top:0 }
+:is(.checker-row,.checker-share-row,.win-wait-row) :is(input,select) { flex:1 1 14rem }
+.checker-row button { flex:0 1 auto }
+.checker-extra-input { max-width:18rem }
+.checker-status,.win-wait-msg { margin:10px 0 0; min-height:1.42em }
+.win-wait-hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden }
+.win-wait,.checker-form,.checker-share { max-width:var(--measure) }
+.win-wait .sub-fine,.tool-step-up { margin-top:12px }
+.serp-form button,.serp-copy,.checker-share-row,.tool-out,.checker-share textarea,.seo-result { margin-block:16px }
+.serp-count { margin:6px 0 0 }
+.serp-box { background:white; padding:20px; max-width:600px; color:#202124; font:14px/1.5 Arial,Helvetica,sans-serif }
+.serp-title { color:#1a0dab; font-size:20px; line-height:1.3; margin:4px 0 }
+.serp-path,.serp-desc { color:#4d5156 }
+.serp-cut { color:var(--bad); font-weight:bold }
+.seo-score-row { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-bottom:16px }
+.seo-score-row p { margin:0 }
+.seo-score-what { flex:1 1 14rem }
+.seo-score-n { font-size:48px; font-weight:700; color:var(--ink) }
+.seo-score-of { margin-left:.3em; color:var(--quiet) }
+.seo-top { padding:20px; background:var(--paper); border-top:4px solid var(--bad); margin-bottom:16px }
+.seo-top-h { color:var(--bad) }
+.seo-top-label,.verdict { font-weight:600 }
+.seo-all summary { color:var(--link); padding-block:10px }
+.seo-all summary::after { content:"+"; margin-left:12px }
+.seo-all[open] summary::after { content:"−" }
+.findings { list-style:none; padding:0 }
+.findings .finding,.meta-summary dl { display:grid; grid-template-columns:8rem minmax(0,1fr); gap:6px 14px }
+.findings .finding { background:var(--paper); padding:14px; border-top:1px solid var(--rule) }
+.finding-level { grid-row:span 2; color:var(--quiet) }
+.finding.warning .finding-level { color:var(--accent-note) }
+.meta-summary dt { margin:0 }
+@media (max-width:600px) {
+  .findings .finding,.meta-summary dl { grid-template-columns:minmax(0,1fr) }
+  .finding-level { grid-row:auto }
+  .meta-summary dd + dt { margin-top:10px }
+  :is(.checker-row,.checker-share-row,.win-wait-row) button { width:100% }
+  .wrap-tbl .checker-table { min-width:0 }
+  .checker-table thead { display:none }
+  .checker-table,.checker-table tbody,.checker-table td { display:block }
+  .checker-table tr { display:flex; flex-direction:column; gap:6px; padding:14px; border-bottom:1px solid var(--rule) }
+  table.cmp.checker-table td { padding:0; border:0 }
+  .checker-table td:nth-child(2) { display:none }
+  .checker-table td.verdict { order:1 }
+  .checker-table td:nth-child(3) { order:2; color:var(--quiet) }
+}
+#website-issues > li { padding:14px 0; border-bottom:1px solid var(--rule) }
+#website-issues p { margin:6px 0 0 }
+#website-issues code { display:inline-block; max-width:100%; margin-right:10px }
+#checker-next { border-color:var(--brand) }
+#checker-next h2 { margin:0 0 8px; font-size:28px }
+#checker-next .hero-cta { align-items:stretch }
+#checker-next .hero-cta > * { margin:0 }
+#checker-next .phone-download .hero-cta { margin-top:10px }
+@media (max-width:700px) {
+  /* Show the send link under Buy in place of desktop installers. */
+  #checker-next .buy-block > .hero-cta :is(.dl-mac,.dl-win), #checker-next .intel-dl { display:none!important }
+}
+@media print {
+  .sale-slot,.phone-download,.phone-link,.win-wait,main :is(.btn,.btn-ghost) { display:none }
+  .guide { display:block }
+  .wrap-tbl,article pre { overflow:visible }
+  .wrap-tbl table { min-width:0; table-layout:fixed; font-size:12px }
+  article pre { white-space:pre-wrap }
+  article h2,article h3 { break-after:avoid }
+}

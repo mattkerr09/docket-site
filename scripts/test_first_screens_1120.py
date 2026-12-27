@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 import app_path
-from test_measured_answers import ANSWER, NUMBER, Visible
+from test_measured_answers import FAQ_ROW, ANSWER, NUMBER, Visible
 from test_real_questions_1120 import check_article_date, check_current_inventory, article_html, prose, schemas, shingles, similarity, without_price_helpers
 from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
@@ -112,7 +112,7 @@ def check_page(raw, spec):
             answer = question['acceptedAnswer']['text']
             if 'rel="nofollow noopener"' in answer:
                 assert READ in answer, 'FAQ missing read date'
-        visible = re.findall(r'<div class="faq-item"><h3>(.*?)</h3><p>(.*?)</p></div>', raw, re.S)
+        visible = FAQ_ROW.findall(raw)
         assert [(Visible(q).text(), Visible(a).text()) for q, a in visible] == [
             (Visible(q['name']).text(), Visible(q['acceptedAnswer']['text']).text()) for q in faq['mainEntity']], 'FAQ schema differs'
     return match

@@ -147,7 +147,7 @@ named crawler tokens. Most of that list is AI crawlers; <code>Googlebot</code> a
 footnote.</strong> Only about {readable_pct}% of the hosts we asked produced a robots.txt this
 survey could read and parse. The rest split three ways:</p>
 
-<table>
+<div class="wrap-tbl"><table>
 <thead><tr><th>Outcome</th><th>Hosts</th><th>Share of hosts attempted</th></tr></thead>
 <tbody>
 <tr><td>Readable, parseable robots.txt: <strong>the denominator for every percentage below</strong></td><td>{readable:,}</td><td>{readable_pct}%</td></tr>
@@ -156,7 +156,7 @@ survey could read and parse. The rest split three ways:</p>
 <tr><td>Excluded as oversize before the readable set was formed</td><td>{oversize:,}</td><td>{oversize_pct}%</td></tr>
 <tr><td><strong>Attempted</strong></td><td><strong>{attempted:,}</strong></td><td></td></tr>
 </tbody>
-</table>
+</table></div>
 
 <p>Those {unreachable:,} unreachable hosts are not evidence of anything about robots.txt. They are
 hosts that did not answer us, and a survey that quietly folded them into a denominator would be
@@ -215,25 +215,25 @@ product". It obeys its own token in robots.txt. Denying it does not remove a sit
 {gother_ratio} times as many. We cannot show why, and will not guess, but the two tokens are
 genuinely different decisions, and the cost of getting them confused is asymmetric:</p>
 
-<table>
+<div class="wrap-tbl"><table>
 <thead><tr><th>Token</th><th>What it fetches for</th><th>What denying it costs</th></tr></thead>
 <tbody>
 <tr><td><code>Googlebot</code></td><td>The Search index</td><td>Pages stop being fetched for Search. This is the expensive one.</td></tr>
 <tr><td><code>GoogleOther</code></td><td>Google product and research work other than the Search index</td><td>Those non-Search uses stop. Search is unaffected.</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <p>Sorting the readable files by which of the two tokens they deny leaves three shapes, and the way
 they are sized is the most useful thing on this page:</p>
 
-<table>
+<div class="wrap-tbl"><table>
 <thead><tr><th>Shape</th><th>Files</th><th>What the file expresses</th></tr></thead>
 <tbody>
 <tr><td>Both tokens denied</td><td>{both_google:,}</td><td>The commonest shape, and most files denying <code>Googlebot</code> are in it: the two often move together.</td></tr>
 <tr><td><code>GoogleOther</code> denied, <code>Googlebot</code> allowed</td><td>{gother_only:,}</td><td>Non-Search fetching refused while Search fetching is permitted. The two tokens pulled apart, and the commoner way of pulling them apart, by a factor of about {only_ratio}.</td></tr>
 <tr><td><code>Googlebot</code> denied, <code>GoogleOther</code> allowed</td><td>{gbot_only:,}</td><td>The rarest of the three shapes by a wide margin.</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <p><strong>The asymmetry is what carries the argument.</strong> If "Google" were being treated as one
 undifferentiated switch, almost everything would sit in the top row and both of the other two would

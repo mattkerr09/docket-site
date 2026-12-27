@@ -104,6 +104,9 @@ def test_offer_calendar():
             assert actual["sale"] is None, moment
             assert actual["labels"] == render.OFFER["variants"][0], moment
         assert tuple(actual["labels"][key] for key in ("crisp", "outlier")) == prices, moment
+        later = {None: ("", ""), "HOLIDAY": ("Then $13.87.", "Then $28.47."),
+                 "NEWYEAR27": ("Then $19.", "Then $39.")}
+        assert tuple(actual["sisterThen"][key] for key in ("crisp", "outlier")) == later[sale and sale["code"]], moment
     print(f"Checked {len(cases)} thank-you clocks")
 
 
@@ -133,18 +136,20 @@ def main():
     # build.py's checkout_cta). It is the only link allowed to differ from the base page; it must appear once.
     pro = [link for link in LINK.findall(raw) if b'href="/buy/?src=thank-you-pro"' in link]
     assert len(pro) == 1, "Expected exactly one thank-you Buy Pro link"
-    # 2026-12-16 (CEO, lever L13): The Index, Best and Fix it left the menu (two copies each) and the footer gained Best and
-    # Fix it under other words. Those are the only link changes besides Buy Pro.
-    menu_removed = (b'<a href="/index/">The Index</a>', b'<a href="/best/">Best</a>', b'<a href="/how-to/">Fix it</a>')
-    footer_added = (b'<a href="/best/">Best-of lists</a>', b'<a href="/how-to/">How-to fixes</a>',
+    # The 27 Dec home header replaces both menus. Check its links separately
+    # and keep comparing every other link to the original thank-you page.
+    home = subprocess.check_output(["git", "show", "348a14df14:site/index.html"], cwd=ROOT)
+    start = b'<main id="main">'
+    assert LINK.findall(raw.split(start)[0]) == LINK.findall(home.split(start)[0])
+    footer_added = (b'<a href="/for/">For you</a>', b'<a href="/best/">Best-of lists</a>', b'<a href="/how-to/">How-to fixes</a>',
                     b'<a href="https://kerrandcompanyholdings.com/affiliates/" rel="nofollow noopener">Earn with us</a>',
                     b'<a href="/pricing/">Price</a>', b'<a href="/facts/">Facts</a>')
     # The page's own Download button opens a new tab: the key is no longer in the address, so leaving the page loses it.
     same_tab = b'<a class="btn" href="/download/">Download Check Engine</a>'
     new_tab = b'<a class="btn" href="/download/" target="_blank" rel="noopener">Download Check Engine</a>'
     assert raw.count(new_tab) == 1 and same_tab in base, "Expected one Download button that keeps this page open"
-    assert [link for link in LINK.findall(raw) if link not in pro and link not in footer_added] == \
-        [link.replace(same_tab, new_tab) for link in LINK.findall(base) if link not in menu_removed], \
+    assert [link for link in LINK.findall(raw.split(start)[1]) if link not in pro and link not in footer_added] == \
+        [link.replace(same_tab, new_tab) for link in LINK.findall(base.split(start)[1])], \
         "A thank-you link changed from the base page"
 
     page = raw.decode("utf-8")
@@ -160,6 +165,8 @@ def main():
     copy = visible(block[1])
     for app, old in zip(("crisp", "outlier"), LIST_PRICES):
         price = render.OFFER["labels"][app].rstrip(".") + "."
+        if render.OFFER["sisterThen"][app]:
+            price += " " + render.OFFER["sisterThen"][app]
         expected = expected.replace(old, price)
         assert copy.count(price) == 1
         copy = copy.replace(price, "")

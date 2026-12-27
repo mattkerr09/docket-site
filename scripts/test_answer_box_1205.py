@@ -6,7 +6,7 @@ from html import unescape
 import re
 import sys
 
-from render import ANSWER_BOX_SKIP, LINK_ARMS, SITE, WINDOWS, PRICE_COMPACT
+from render import ANSWER_BOX_SKIP, LINK_ARMS, SITE, WINDOWS, PRICE_COMPACT, OFFER, REFUND_DAYS
 
 
 SECTIONS = ("learn", "how-to", "vs", "best")
@@ -89,8 +89,11 @@ def main() -> int:
                     errors.append(f"{route}: answer box event button does not match {link[2]!r}")
 
             copy = unescape(re.sub(r'<[^>]+>', ' ', box[0]))
-            if copy.count(PRICE_COMPACT) != 2:
-                errors.append(f"{route}: expected the current offer in and beside Buy")
+            label = body[answer.end() - main_body.start(1):].partition("</a>")[0]
+            offer = PRICE_COMPACT + "." + (" " + OFFER["then"] if OFFER["then"] else "")
+            line = re.sub(r"<[^>]*>", "", box[0].partition("</div>")[2]).strip()
+            if label != "Buy Check Engine" or copy.count(PRICE_COMPACT) != 1 or line != f"{offer} {REFUND_DAYS}-day refund.":
+                errors.append(f"{route}: expected one current offer and refund below Buy Check Engine")
             if BAD_COPY.search(copy.replace(PRICE_COMPACT, "")) or STRIKE.search(box[0]):
                 errors.append(f"{route}: price comparison in the answer box")
             if len(copy.split()) >= 30:

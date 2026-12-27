@@ -115,7 +115,7 @@ def main():
                         for page in opened:
                             page.wait_for_load_state("domcontentloaded")
                             check(page, expected)
-                        nav = opened[0].locator("body > nav")
+                        nav = opened[0].locator("body > header.masthead")
                         assert nav.evaluate("el => [getComputedStyle(el).position, getComputedStyle(el).zIndex]") == ["relative", "40"]
                         if crosses:
                             boundary = ms + 1

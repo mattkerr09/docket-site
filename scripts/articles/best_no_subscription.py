@@ -191,7 +191,7 @@ A1 Website Analyzer includes every 12.x release, and version 13 if it comes out 
 and <a href="/best/white-label-seo-audit-tools/">compare plans that put your logo on a client report</a>.</p>
 <div class="callout" id="check-engine"><h2>Check Engine: sold once, on Mac and Windows</h2>
 <p>Check Engine runs {N_CHECKS} checks across {N_LANES} areas and orders repairs by impact and effort.
-It is {PRICE_COMPACT}, one payment and no subscription, with a {REFUND_DAYS}-day refund and no conditions.
+It is {PRICE_COMPACT}. One payment and no subscription, with a {REFUND_DAYS}-day refund and no conditions.
 The free version shows a score, every problem by name, worst first, and the main problem in full with its fix; the full plan and report exports need a license.</p>
 {buy_block('best-no-subscription', try_app='best-no-subscription-try-free', anchor=False)}</div>
 <p>For a Mac-only comparison, read <a href="/mac-seo-audit-tool/">SEO audit tools for Mac and what each costs over three years</a>.

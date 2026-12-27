@@ -183,13 +183,13 @@ not that the site has {cap} pages.</strong> For those hosts the count is a lower
 <strong>the share of the site affected is unmeasured</strong>. <strong>{at_cap}</strong> of the
 affected hosts sit at that ceiling.</p>
 
-<table>
+<div class="wrap-tbl"><table>
 <thead><tr><th>Host (withheld)</th><th>Pages carrying such a link, of up to {cap} crawled</th>
 <th>What that shape is consistent with</th></tr></thead>
 <tbody>
 {rows}
 </tbody>
-</table>
+</table></div>
 
 <p>The affected hosts do not sit on a smooth curve from "a bit" to "a lot". They sit at the two ends:
 <strong>{isolated}</strong> hosts had it on {ISOLATED_MAX_HUMAN} pages or fewer, and the rest had it on

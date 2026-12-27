@@ -53,12 +53,13 @@ def test_the_line_is_printed_once_between_header_and_content():
     for path, raw in pages():
         for strip in STRIP.findall(raw):
             assert strip.count("data-checkout-price=") == 1, path
-            assert len(re.findall(r"\$\d", strip)) == 1, path
+            assert strip.count("data-sale-then") == 1, path
+            assert len(re.findall(r"\$\d", strip)) == 1 + bool(render.OFFER["then"]), path
             assert '<a href="/pricing/">' in strip and "data-offer-once" in strip, path
             assert "data-offer-copy" not in strip and "offer-slot" not in strip, path
             # After the header, and before the script that writes it ahead of the first paint.
             at = raw.index(strip)
-            assert raw.index("</nav>") < at < raw.index("mountCheckoutOffers(window") < raw.index('<main id="main">'), path
+            assert raw.index("</header>") < at < raw.index("mountCheckoutOffers(window") < raw.index('<main id="main">'), path
 
 
 def test_words_built_at_four_times():
@@ -70,36 +71,51 @@ def test_words_built_at_four_times():
         assert opening.endswith(" hidden") == (words is None), (moment, opening)
         if words:
             assert f'<span data-checkout-price="checkengine">{words}</span>' in strip, (moment, strip)
+            assert re.sub("<[^>]*>", "", strip.partition("<a ")[0]) == words + ". " + offer["then"]
 
 
 def test_the_page_script_rewrites_and_hides_it():
     rows = json.dumps(snapshot()["rows"])
     times = json.dumps([int(datetime.fromisoformat(t).timestamp() * 1000) for t, _ in TIMES])
+    answer = json.dumps({"@type": "Answer", "text": render.faq_answer(render.price_sentence())})
     harness = CHECKOUT.read_text() + """
 const out = [];
+const price = {textContent: "", dataset: {}, getAttribute: () => "checkengine", closest: () => null};
+const strip = {}, later = {}, sister = {dataset: {sisterThen: "crisp"}};
+const faq = {textContent: JSON.stringify(ANSWER)};
+const document = {readyState: "complete", addEventListener() {}, querySelector: () => null,
+  querySelectorAll: s => ({
+    "[data-checkout-price], [data-offer-copy]": [price], "[data-offer-once]": [strip],
+    "[data-sale-then]": [later], "[data-sister-then]": [sister], 'script[type="application/ld+json"]': [faq]
+  }[s] || [])};
+const win = {document, addEventListener() {}, setTimeout() {}, clearTimeout() {}};
 for (const now of TIMES) {
   Date.now = () => now;
-  const price = {textContent: "", dataset: {}, getAttribute: () => "checkengine", closest: () => null};
-  const strip = {hidden: null};
-  const document = {readyState: "complete", addEventListener() {}, querySelector: () => null,
-    querySelectorAll: s => s.startsWith("[data-checkout-price]") ? [price] : s === "[data-offer-once]" ? [strip] : []};
-  mountCheckoutOffers({document, addEventListener() {}, setTimeout() {}, clearTimeout() {}}, ROWS.map(formatOffer));
-  out.push([price.textContent, strip.hidden]);
+  if (win.checkoutClock) win.checkoutClock();
+  else mountCheckoutOffers(win, ROWS.map(formatOffer));
+  out.push([price.textContent, strip.hidden, later.textContent, later.hidden, sister.textContent, sister.hidden,
+            JSON.parse(faq.textContent).text]);
 }
 console.log(JSON.stringify(out));
-""".replace("TIMES", times).replace("ROWS", rows)
+""".replace("TIMES", times).replace("ROWS", rows).replace("ANSWER", answer)
     got = json.loads(subprocess.check_output(["node", "-e", harness], text=True))
-    for (moment, words), (text, hidden) in zip(TIMES, got):
+    for (moment, words), (text, hidden, later, gone, sister, sister_gone, faq) in zip(TIMES, got):
+        offer = snapshot(datetime.fromisoformat(moment))
         assert hidden == (words is None), (moment, hidden)
-        if words:
-            assert text == words, (moment, text)
+        assert text == (words or "$39 once."), (moment, text)
+        assert (later.strip(), gone) == (offer["then"], not words), moment
+        assert (sister.strip(), sister_gone) == (offer["sisterThen"]["crisp"], not words), moment
+        with patch.object(render, "OFFER", offer):
+            assert faq == text.rstrip(".") + "." + render._then(), (moment, faq)
 
 
 def test_fixed_height_and_tap_size():
-    style = render.SALE_STRIP_STYLE
-    assert "height:2.25rem" in style and "white-space:nowrap" in style
-    assert ".sale-strip[hidden]{display:none}" in style
-    assert "height:1.75rem" in style  # 28px tap target.
+    style = (SITE / "css/check-engine-inner.css").read_text()
+    assert '<div class="sale-slot"><aside class="sale-strip"' in render.sale_strip()
+    assert ".sale-slot { min-height:46px }" in style
+    assert ".sale-strip[hidden] { display:none }" in style
+    link = re.search(r"\.sale-strip a \{([^}]+)\}", style)[1]
+    assert "min-height:44px" in link and "white-space:nowrap" in link
 
 
 if __name__ == "__main__":

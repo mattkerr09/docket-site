@@ -66,13 +66,13 @@ region the check could not see.</p>
 in plain English, that no physical address appeared anywhere on the site. Four markup shapes were
 tested afterwards, and the address survived into the stripped text in exactly one of them:</p>
 
-<table>
+<div class="wrap-tbl"><table>
 <tr><th>Markup</th><th>Address visible to the check</th></tr>
 <tr><td>A <code>&lt;footer&gt;</code> element, page has a <code>&lt;main&gt;</code></td><td>No</td></tr>
 <tr><td>A <code>&lt;footer&gt;</code> element, no <code>&lt;main&gt;</code></td><td>No: stripped as boilerplate</td></tr>
 <tr><td>A plain <code>&lt;div&gt;</code> footer, page has a <code>&lt;main&gt;</code></td><td>No: outside the main container</td></tr>
 <tr><td>A plain <code>&lt;div&gt;</code> footer, no <code>&lt;main&gt;</code></td><td>Yes</td></tr>
-</table>
+</table></div>
 
 <p>Read that table again. The only markup the check worked on was the least semantic version.
 <strong>A site that followed the advice these very reports hand out (use

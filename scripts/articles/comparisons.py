@@ -24,8 +24,6 @@ from render import (_human_date, speed_words, BETA_NOTE, FREE_CLAUSE, FOUNDING_O
                     price, price_note_html, render, buy_block, rival_monthly_range, COMPETITORS,
                     INTEL, INTEL_DMG, installer_link, DATA, REFUND_DAYS, WINDOWS, N_LANES, founding_price_sentence, price_sentence)
 
-_DOCKET_LATER = f"Docket's price of {PRICE_COMPACT}"
-
 #: The source tag on the Download and Buy links added under the Screaming Frog answer for the ChatGPT playbook
 #: (built 2026-12-17). Every link in that box carries it, so a click can be told from the page's lower box.
 CHATGPT_SRC = "cd-20261217-chatgpt-1"
@@ -1014,7 +1012,7 @@ def screaming_frog() -> Path:
     body = f"""
 <p class="lede">Docket is a Screaming Frog alternative for Mac and Windows with a free version and a one-time
 purchase, for people who want to be told what to fix first rather than handed the crawl data. It is
-{PRICE_COMPACT}, where Screaming Frog is ${sf_year} a
+{PRICE_COMPACT}. Screaming Frog is ${sf_year} a
 year for each user, and when we pointed the free version at this site it read {run["pages"]} pages in
 {run["seconds"]} seconds and put the most important of its {run["problems"]} problems first, with the fix.
 Screaming Frog's extras are raw crawl data, custom extraction and very large crawls.</p>
@@ -1275,7 +1273,7 @@ def _months_past_docket(monthly: int) -> int:
 def _starter_comparison(monthly: int) -> str:
     month = _months_past_docket(monthly)
     return (f"Starter adds up to ${month * monthly} by month {month}. "
-            f"Compared with {_DOCKET_LATER}, from month {month} it has cost more.")
+            f"Compared with Docket, from month {month} it has cost more.")
 
 
 def _credit_rows() -> str:
@@ -1313,8 +1311,8 @@ def semrush() -> Path:
     argument and table rows are its own.
     """
     body = f"""
-<p class="lede">Docket gives you the site audit without the subscription: {PRICE_COMPACT}, on your own
-Mac or Windows PC, with {N_CHECKS} checks, no monthly page allowance and a list of fixes in order. Semrush
+<p class="lede">Docket gives you the site audit without the subscription, on your own
+Mac or Windows PC, with {N_CHECKS} checks, no monthly page allowance and a list of fixes in order. {PRICE_COMPACT}. Semrush
 sells an index of the web with an audit tool attached, from ${_SEM_LO} a month. If Site Audit is the part of
 Semrush you actually open, you are renting the index to get at it.</p>
 
@@ -1374,8 +1372,8 @@ Business, and their knowledge base notes those reset on the 1st rather than roll
 
 <h2>What each costs over a year</h2>
 <p>Semrush's pricing page lists the entry plan at $139 a month, or $117.33 a month billed
-annually. Paid monthly that is $1,668 in the first year and the same again in the second. Docket is {PRICE_COMPACT} ({FREE_CLAUSE}), which works out at roughly {_SEM_WEEKS}
-{"week" if _SEM_WEEKS == 1 else "weeks"} of the cheapest Semrush plan.</p>
+annually. Paid monthly that is $1,668 in the first year and the same again in the second. Docket is {PRICE_COMPACT}. That works out at roughly {_SEM_WEEKS}
+{"week" if _SEM_WEEKS == 1 else "weeks"} of the cheapest Semrush plan. {FREE_CLAUSE.capitalize()}.</p>
 <p>The $139 also pays for keyword research, rank tracking and a backlink index. Docket saves you that
 bill when Site Audit is the part you open and the rest goes unused.</p>
 <p>Their pricing page currently sells SEO, Starter,
@@ -1456,7 +1454,7 @@ stand; the local tool answers what to change next.</p>
             ("How much cheaper is Docket than Semrush?",
              "Semrush's pricing page lists its entry plan at $139 a month, or $117.33 a month "
              "billed annually, which is $1,668 in a year paid monthly. Docket is " + PRICE_COMPACT
-             + f", about {_SEM_WEEKS} {'week' if _SEM_WEEKS == 1 else 'weeks'} of that plan. You save that when the "
+             + f". That is about {_SEM_WEEKS} {'week' if _SEM_WEEKS == 1 else 'weeks'} of that plan. You save that when the "
              "site audit is the part of Semrush you use."),
             ("Does Docket have crawl limits like Semrush?",
              "Not monthly ones. Semrush's knowledge base lists 20,000 pages per audit on Pro "
@@ -1604,7 +1602,7 @@ window, so the answer to whether it worked is there and nowhere else.</li>
 Lighthouse grades a page, Docket sequences the work on a site.</p>
 
 <h2>Which one to pick</h2>
-<p><strong>Choose Docket</strong> when the question is which of forty things to do first. It costs {PRICE_COMPACT}, runs {N_CHECKS} checks on your own machine with no account, and
+<p><strong>Choose Docket</strong> when the question is which of forty things to do first. {PRICE_COMPACT}. It runs {N_CHECKS} checks on your own machine with no account, and
 its command line can fail a build on findings of a chosen severity with <code>--fail-on</code>.
 The desktop app runs on {MACOS} or later ({MAC_HW}){' and on 64-bit Windows' if WINDOWS else ''}.
 Linux runs the command line only.</p>
@@ -1900,8 +1898,8 @@ your own computer. If you are choosing between the two, the short answer is that
 <strong>Docket costs less, runs on Windows as well as Mac, and gives you a ranked
 fix plan</strong>. Scrutiny's extras are HTML validation and site
 search.</p>
-<p>On price, Docket is the cheaper of the two: {PRICE_COMPACT} against Scrutiny's
-{price('scrutiny')}, both paid once.</p>
+<p>On price, Docket is the cheaper of the two. {PRICE_COMPACT}. Scrutiny costs
+{price('scrutiny')}. Both are paid once.</p>
 
 <h2>What Docket does that Scrutiny's feature list does not name</h2>
 <p>Scrutiny's published feature list names link checking, HTML validation, XML
@@ -1960,7 +1958,7 @@ page allowance.</p>
              "local-business checks and a ranked fix plan. Scrutiny adds HTML "
              "validation and site search."),
             ("Which is cheaper?",
-             f"Docket, at {PRICE_COMPACT} against Scrutiny's {price('scrutiny')}. Both "
+             f"Docket is {PRICE_COMPACT}. Scrutiny costs {price('scrutiny')}. Both "
              "are one-time purchases rather than subscriptions."),
             ("Does Scrutiny run on Windows?",
              "No. Its product page says there are no plans for Windows. "
@@ -2131,7 +2129,7 @@ If clients need your logo on the PDF, <a href="/best/white-label-seo-audit-tools
              "exports carry no branding at all. SEOptimer also names white-label PDF reporting "
              "on its Pro and Max plans."),
             ("Which is cheaper, Docket or SEOptimer?",
-             f"Docket is {PRICE_COMPACT}, and SEOptimer's Starter plan is ${_SEOPT_LO} a month. "
+             f"Docket is {PRICE_COMPACT}. SEOptimer's Starter plan is ${_SEOPT_LO} a month. "
              f"{_starter_comparison(_SEOPT_LO)} Docket has no recurring fee, "
              "and the free version shows your score and every problem by name."),
             ("How many crawls does SEOptimer allow?",
@@ -2167,7 +2165,7 @@ def sitechecker() -> Path:
     has not been measured.
     """
     body = f"""
-<p>Docket finds what is wrong with your site and tells you what to fix first. It is {PRICE_COMPACT}, and it runs on
+<p>Docket finds what is wrong with your site and tells you what to fix first. It is {PRICE_COMPACT}. It runs on
 your own Mac or Windows PC with no account. Sitechecker is a cloud SEO platform from {price('sitechecker')}: it
 crawls too, and adds rank tracking.</p>
 
@@ -2176,8 +2174,7 @@ crawls too, and adds rank tracking.</p>
 <p>{N_CHECKS} checks across thirteen areas, including conversion and brand consistency, which
 do not appear in Sitechecker's listed core tools. Findings arrive as a ranked plan with the fix
 written out rather than as a dashboard. <a href="/learn/priority-model/">The ordering formula is published</a>. It runs on your computer
-with no account, and the crawl and the report stay there. And it is {PRICE_COMPACT} rather than
-a monthly bill.</p>
+with no account, and the crawl and the report stay there. There is no monthly bill. {PRICE_COMPACT}.</p>
 
 <p>That last one is the plainest difference. A year on Sitechecker's entry plan costs several
 times what Docket costs in total, and the second year costs the same again. Docket re-audits saved sites on a
@@ -2256,7 +2253,7 @@ This page is built from both vendors' published feature lists.</p>
              f"{len(F.probes()['ai'])} AI crawlers plus {F.probes()['search']}. Access is a "
              "precondition for citation, not the same thing as it."),
             ("Which is cheaper?",
-             f"Docket costs less even for a month at the listed prices: {PRICE_COMPACT}; "
+             f"Docket costs less even for a month at the listed prices. {PRICE_COMPACT}. "
              f"Sitechecker runs {price('sitechecker')} and keeps billing. Choose Sitechecker "
              "for its cloud platform tools, including monitoring and rank history. Docket "
              "re-audits saved sites on a schedule while the app is open."),
@@ -2409,7 +2406,7 @@ def jetoctopus() -> Path:
     """
     body = f"""
 <p>JetOctopus is an enterprise technical-SEO platform built around server log files. Docket is a
-{PRICE_COMPACT} desktop app for Mac and Windows. Before any comparison is worth making, the important part:
+desktop app for Mac and Windows. {PRICE_COMPACT}. Before any comparison is worth making, the important part:
 <strong>JetOctopus reads server logs in the cloud, at scale</strong>, and on a large site that is
 the most valuable technical-SEO data there is.</p>
 
@@ -2536,8 +2533,8 @@ def crawlraven() -> Path:
     r = _RUN
     first = r["top"][0]
     body = f"""
-<p class="lede">Docket is a technical audit you buy once: {PRICE_COMPACT}, for any site, with no page allowance, on
-your own Mac or 64-bit Windows PC, and it puts the fixes in order. CrawlRaven is the closest tool to it among the
+<p class="lede">Docket is a technical audit you buy once for any site, with no page allowance, on
+your own Mac or 64-bit Windows PC, and it puts the fixes in order. {PRICE_COMPACT}. CrawlRaven is the closest tool to it among the
 cheaper ones: it joins Search Console and GA4 to a technical audit and hands back prioritised action items. You pay by
 the month, or once for a fixed number of sites, and its audit runs within a monthly page allowance.</p>
 
@@ -2578,7 +2575,7 @@ lifetime plan can't be switched or replaced later.</p>
 </tbody></table></div>
 
 <p>CrawlRaven's Starter plan is ${_CR_STARTER} a month and Docket is {PRICE_COMPACT}. {_starter_comparison(_CR_STARTER)} Twelve months of Starter come to
-${_CR_STARTER * 12} for one site, against {PRICE_COMPACT} for any site; its one-time
+${_CR_STARTER * 12} for one site. Docket covers any site. {PRICE_COMPACT}. CrawlRaven's one-time
 Starter plan is ${_CR_LIFETIME_STARTER} for one site. They are not the same purchase: one is a content-insights platform with a
 metered audit, the other is the audit, running locally on your own computer with no account and no site limit.</p>
 
@@ -2630,7 +2627,7 @@ for {price('scrutiny')}.</p>
              "and AI-visibility checks alongside it. CrawlRaven joins Search Console and GA4 data and keyword "
              "work to its audit, for a set number of sites."),
             ("Which is cheaper, Docket or CrawlRaven?",
-             f"Docket is {PRICE_COMPACT} for any site and CrawlRaven's Starter plan is ${_CR_STARTER} a month for one site. "
+             f"Docket covers any site. {PRICE_COMPACT}. CrawlRaven's Starter plan is ${_CR_STARTER} a month for one site. "
              f"{_starter_comparison(_CR_STARTER)} Twelve months of Starter come to ${_CR_STARTER * 12}, and its "
              f"one-time Starter plan is ${_CR_LIFETIME_STARTER} for one fixed site, as read on {CHECKED_HUMAN['crawlraven']}."),
             ("Does CrawlRaven have a technical SEO audit?",
@@ -2746,7 +2743,7 @@ own published descriptions.</p>
              "Yes. Its free tier is capped at 50 pages a session and its paid CLI tier at "
              f"10,000. Docket has no page cap. {F.crawl_stops()}"),
             ("Which is cheaper?",
-             f"Docket, at {PRICE_COMPACT} against crawler.sh's {price('crawler-sh')}, which "
+             f"Docket is {PRICE_COMPACT}. The crawler.sh plan costs {price('crawler-sh')} and "
              "renews every year. Both have a free version that needs no account; Docket's "
              "names every problem, worst first, and gives the fix for the worst one; the other fixes are paid."),
             ("Do both render JavaScript?",

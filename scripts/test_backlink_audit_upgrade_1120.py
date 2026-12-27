@@ -9,7 +9,7 @@ import re
 import sys
 import tempfile
 
-from test_measured_answers import Visible
+from test_measured_answers import FAQ_ROW, Visible
 from test_real_questions_1120 import (
     article_html, check_answer, prose, schemas, shingles, similarity,
     without_price_helpers,
@@ -132,7 +132,7 @@ def check_page(raw):
     faqs = schemas(raw, 'FAQPage')
     assert len(faqs) == 1 and 4 <= len(faqs[0]['mainEntity']) <= 6, 'FAQ count'
     qa = faqs[0]['mainEntity']
-    visible = re.findall(r'<div class="faq-item"><h3>(.*?)</h3><p>(.*?)</p></div>', raw, re.S)
+    visible = FAQ_ROW.findall(raw)
     expected = [(Visible(q['name']).text(), Visible(q['acceptedAnswer']['text']).text()) for q in qa]
     assert [(Visible(q).text(), Visible(a).text()) for q, a in visible] == expected, 'FAQ schema differs'
     return answer, [q['name'] for q in qa], rows

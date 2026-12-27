@@ -12,7 +12,7 @@ import tempfile
 from bs4 import BeautifulSoup
 
 import app_path
-from test_measured_answers import ANSWER, NUMBER, Visible
+from test_measured_answers import FAQ_ROW, ANSWER, NUMBER, Visible
 from test_real_questions_1120 import check_article_date, check_current_inventory, article_html, prose, schemas, shingles, similarity, without_price_helpers
 from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
@@ -136,7 +136,7 @@ def check_page(name, raw):
         assert 'logo upload not confirmed' in text
     faq = schemas(raw, 'FAQPage')
     assert len(faq) == 1 and 3 <= len(faq[0]['mainEntity']) <= 5, 'FAQ count'
-    visible = re.findall(r'<div class="faq-item"><h3>(.*?)</h3><p>(.*?)</p></div>', raw, re.S)
+    visible = FAQ_ROW.findall(raw)
     assert [(Visible(q).text(), Visible(a).text()) for q, a in visible] == [
         (Visible(q['name']).text(), Visible(q['acceptedAnswer']['text']).text()) for q in faq[0]['mainEntity']], 'FAQ schema differs'
     bodies = re.findall(r'<tbody>(.*?)</tbody>', body, re.S)

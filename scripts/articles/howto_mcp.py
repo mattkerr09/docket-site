@@ -188,7 +188,7 @@ what the paid version adds. <code>list_checks</code> works either way, because i
 nothing. A free audit is not kept, so the three tools that read kept audits have nothing to read
 until the copy is activated, and they say so. Activate once with <code>docket license --key YOUR-KEY</code>, or in the app, and the
 audit tool returns every finding from then on.
-Docket is {PRICE_COMPACT}, so there is no seat to add for the assistant.</p>
+Docket is {PRICE_COMPACT}. There is no seat to add for the assistant.</p>
 
 <h2>What it does not do</h2>
 

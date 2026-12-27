@@ -41,7 +41,7 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 #: email addresses no page renders. Keep measurements here; publish the pages
 #: that quote them.
 DATA = Path(__file__).resolve().parent.parent / "data"
-from brand import BASE, HOST, NAME, TAGLINE, SITE_BRAND, FORMERLY, LEGACY_BASE, formerly_note, WIN_INSTALLER_NOTE
+from brand import BASE, HOST, NAME, SHORT, TAGLINE, SITE_BRAND, FORMERLY, LEGACY_BASE, formerly_note, WIN_INSTALLER_NOTE
 from brand import html as brand_html
 from urllib.parse import quote
 
@@ -228,7 +228,8 @@ def price_anchor_html() -> str:
     else:
         when = (f"Screaming Frog&rsquo;s price read {_day(sf['price_checked'])}, "
                 f"Ahrefs&rsquo; {_day(ah['price_checked'])}.")
-    return (f'<p class="hero-note price-anchor">{price_sentence()} '
+    # The shared buy block already gives our price above the comparison.
+    return ('<p class="hero-note price-anchor">'
             f'Screaming Frog is ${sf["annual_low"]} a year. '
             f'Ahrefs plans with Site Audit run ${lo}&ndash;${hi} a month. '
             f'<span class="qual">{when}</span></p>')
@@ -361,13 +362,8 @@ def installer_link(src: str, action: str = "Download", *, to: str = "", css: str
 #: One plain line on what the free version gives, set beside a Download button (CEO, 18 Dec 2026, Matthew: "more downloads
 #: and clicks and people using it"). The words follow FREE_STRONG and FREE_REST on the home page: no account, no time limit,
 #: the score and every problem by name, the worst one in full.
-FREE_DL_STYLE = ('<style id="free-dl-style">.free-dl-line{margin:.45rem 0 .9rem;color:var(--text-mid);line-height:1.5;'
-                 'font-size:var(--t-md);max-width:44rem}.free-dl-line strong{color:var(--text)}'
-                 '.free-dl .hero-cta{margin-bottom:.3rem}.hero-dl{margin-top:1.1rem}</style>')
-
-
 def free_dl_line() -> str:
-    return (f'{FREE_DL_STYLE}<p class="free-dl-line"><strong>Free, with no account and no time limit.</strong> '
+    return ('<p class="free-dl-line"><strong>Free, with no account and no time limit.</strong> '
             'You get your score and every problem by name, and the worst one in full with its fix.</p>')
 
 
@@ -384,17 +380,6 @@ def free_download_row(src: str) -> str:
 
 PRO_VALUE = "Pro shows how to fix every problem, gives you code to paste, and lets you export a PDF report."
 
-CHECKOUT_CTA_STYLE = """<style>
-.checkout-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 .9rem}
-.price-card>.checkout-cta{order:2}
-.checkout-price{line-height:1.3;width:min(100%,22rem);container-type:inline-size}
-.checkout-price:has(small){min-height:calc(1.3em + 2.75rem)}
-@container (min-width:20rem){.checkout-price small{font-size:.8rem}}
-.checkout-price small{display:block;line-height:1.3;min-height:2.6em;margin-top:.15rem;color:var(--text-mid)}
-.checkout-price small[hidden]{display:block!important;visibility:hidden}
-.checkout-cta .buy-btn{min-height:44px;align-content:center;position:relative}
-</style>"""
-
 #: The offer line of a price box: today's price and, while a sale runs, the price that follows it (Matthew, 2026-12-23).
 #: One box holds both sentences and keeps the room of the longest pair, so a sale change moves neither Buy nor Download.
 def _then(tag: str = "span") -> str:
@@ -402,9 +387,28 @@ def _then(tag: str = "span") -> str:
             f'{" " + OFFER["then"] if OFFER["then"] else ""}</{tag}>')
 
 
+def sister_then(slug: str) -> str:
+    """Reuse the shared label only when the whole price schedule agrees."""
+    if FOUNDING_OPEN:
+        return ""
+    if all(o["sisterThen"][slug] == o["then"] for o in OFFER["offers"]):
+        return _then()
+    later = OFFER["sisterThen"][slug]
+    return (f'<wbr><span data-sister-then="{slug}"{"" if later else " hidden"}>'
+            f'{" " + later if later else ""}</span>')
+
+
 def price_line() -> str:
     return ('<p class="price-line"><span class="offer-slot offer-then" data-kc-cta><span>'
             f'<span data-offer-copy="sentence">{price_sentence()}</span>{_then()}</span></span></p>')
+
+
+def checkout_line(tag: str = "span") -> str:
+    """The clock replaces the label, sale-only period and following price independently."""
+    text = price_sentence() if FOUNDING_OPEN else OFFER["text"]
+    hidden = "" if OFFER["sale"] else " hidden"
+    return (f'<{tag} data-checkout-price="checkengine">{text}</{tag}>'
+            f'<{tag} data-offer-once{hidden}>.</{tag}>{_then(tag)}')
 
 
 def checkout_cta(src: str, *, label: str = "Buy Docket", big: bool = True, details: bool = True) -> str:
@@ -413,11 +417,7 @@ def checkout_cta(src: str, *, label: str = "Buy Docket", big: bool = True, detai
     clock = OFFER["deadline"]
     hidden = "" if clock else " hidden"
     time = f'<small data-checkout-time{hidden}>{clock}</small>' if details else ""
-    text = price_sentence() if FOUNDING_OPEN else OFFER["text"]
-    # Full-price labels already end in a period. Show the extra period only during sales.
-    price = ('<span class="offer-slot offer-then"><span>'
-             f'<strong data-checkout-price="checkengine">{text}</strong>'
-             f'<strong data-offer-once{hidden}>.</strong>{_then("strong")}</span></span>')
+    price = f'<span class="offer-slot offer-then"><span>{checkout_line("strong")}</span></span>'
     return (f'<div class="checkout-cta" data-kc-cta><div class="checkout-price">{price}{time}</div>'
             f'<a rel="nofollow" class="btn{size} buy-btn" href="{checkout_url(src)}" data-ev="Buy" '
             f'data-ev-price="{PRICE_TODAY}" data-ev-button="{src}">{label}</a></div>')
@@ -527,7 +527,7 @@ def buy_strip(src: str) -> str:
 
 #: Pages that also say what the free version gives, in one short line just above their answer box (CEO, 18 Dec 2026).
 #: The box itself is held under 30 words and immediately before the first section (scripts/test_answer_box_1205.py), and
-#: it has room for only four more, so the line comes before it and the style that sets it comes with the line.
+#: it has room for only four more, so the line comes before it and the other words belong to the answer.
 FREE_SHORT_LINE = ('<p class="free-dl-line"><strong>Check Engine SEO is free to try, no account:</strong> '
                    'your score and every problem by name.</p>')
 FREE_LINE_PAGES = {("best", "screaming-frog-alternatives"), ("learn", "what-is-claudebot")}
@@ -547,9 +547,6 @@ def answer_box(src: str) -> str:
 APP_CRAWLERS = frozenset("""GPTBot OAI-SearchBot ChatGPT-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot
     Perplexity-User Google-Extended Applebot-Extended Amazonbot Bytespider meta-externalagent CCBot Meta-ExternalFetcher
     Meta-WebIndexer MistralAI-Index MistralAI-Training GoogleOther Google-CloudVertexBot ShapBot Shap-User""".split())
-TOP_BUY_STYLE = ("<style>.top-buy{margin:1.1rem 0 1.6rem}.top-buy p{margin:0 0 .7rem}"
-                 "@media(max-width:640px){.top-buy .btn{width:100%;box-sizing:border-box;justify-content:center;text-align:center}}</style>")
-
 
 def two_app_crawlers(slug: str) -> tuple[str, str]:
     """Two crawlers the app does report, for a page about one it does not: the line must not promise a result for that
@@ -584,9 +581,11 @@ def with_top_buy(body: str, cat: str, slug: str, h1: str) -> str:
     if not line:
         return body
     src = tag("-".join(p for p in (cat.replace("/", "-"), slug.replace("/", "-")) if p), "-top-buy")
-    block = (f'{TOP_BUY_STYLE}<div class="top-buy" data-kc-cta><p>{line}</p>'
+    # This is the only Buy button without a separate price line in its panel.
+    price = f'<span class="offer-slot offer-then"><span>{checkout_line()}</span></span>'
+    block = (f'<div class="top-buy" data-kc-cta><p>{line}</p>'
              f'<a class="btn buy-btn" href="{checkout_url(src)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" '
-             f'data-ev-button="{src}">Buy Docket</a></div>')
+             f'data-ev-button="{src}">Buy Docket{price}</a></div>')
     end = body.find("</p>", max(body.find('<p class="lede"'), 0))
     if end < 0:
         raise SystemExit(f"/{cat}/{slug}/ has no opening paragraph to put Buy after")
@@ -1107,6 +1106,14 @@ def price_sentence() -> str:
     return founding_price_sentence() if FOUNDING_OPEN else PRICE_COMPACT + "."
 
 
+def faq_answer(answer: str) -> str:
+    """Keep the same following price in FAQ markup and the structured answer."""
+    if SITE_BRAND != "checkengine" or FOUNDING_OPEN:
+        return answer
+    line = price_sentence()
+    return answer.replace(line, line + _then())
+
+
 def prices_ahead() -> str:
     """llms.txt's price line: today's price, then the next dated one, each with its year."""
     return dated_prices(OFFER) or price_sentence()
@@ -1375,973 +1382,30 @@ def seller_address() -> str:
     return ", ".join(p for p in (SELLER_STREET, SELLER_CITY, SELLER_COUNTRY) if p)
 
 
-# --------------------------------------------------------------------------
-# Design system. Dark, high-contrast, indigo accent carried from the app icon.
-# Indigo by measurement: the old amber sat 4 degrees of hue from the
-# HIGH-severity colour, so brand chrome was indistinguishable from alarm.
-# --warn stays amber, which is the semantic that colour should have had
-# all along.
-#
-# ⚠️ DOCKET'S OWN AUDIT OF THIS SITE (2026-10-20) REPORTS brand.colour_drift FOR TWO
-# PAIRS, AND BOTH ARE LEFT AS THEY ARE. This note is a Python comment on purpose: a
-# CSS comment in the string below ships to every page.
-#   #04100F (--on-accent) and #070C0D (--bg). One is the ink on the teal fill, the
-#     other is the page ground. They sit a few points apart today and are different
-#     jobs, so changing the ground must not move the label on a button.
-#   #0D1517 (--surface) and #111A1D (--surface-2). Neighbouring rungs of the
-#     elevation ladder, deliberately 1.046 apart in luminance (see the ladder note in
-#     :root). Merging them would delete a plane.
-# Docket's own advice for this finding is to leave a ramp step or a different job
-# alone, and it cannot tell those from a copied value. If a third value ever lands
-# within a few points of one of these, that is real drift: fold it into the token.
-# --------------------------------------------------------------------------
-STYLE = """<style>
-/* DM Sans, self-hosted: one variable woff2 (62 KB, weights 100 to 1000 and an optical-size axis) in place of four static
-   faces. It replaced Switzer on 23 Nov 2026 (CEO ruling): Switzer is a Fontshare "Closed Source" font under the ITF Free
-   Font License, whose section 02 forbids making the files available through a public repository, and this repo is public.
-   DM Sans is under the SIL Open Font License 1.1 (license text beside the file, /fonts/OFL-DM-Sans.txt), which allows it.
-   Self-hosted because Docket flags render-blocking third-party resources in its own audits, and shipping one would be
-   the inconsistency it exists to catch. Weights 400, 500, 600 and 700 are all real here, from the one file. */
-@font-face{font-family:'DM Sans';src:url('/fonts/dmsans-latin.woff2') format('woff2');
-  font-weight:100 1000;font-style:normal;font-display:swap}
-/* Clash Display and General Sans were declared here and never applied to a single
-   element, and neither .woff2 was in site/fonts. Four @font-face blocks pointing at four 404s, styling nothing.
-   Removed rather than fixed: the retheme uses one family throughout, so the files were never needed. */
-
-:root{
-  /* Ink, and the content lifted off it.
-     This replaces the paper ground the site carried until 2026-08-18. That
-     ground had a written thesis (every SEO tool ships a dark dashboard, so
-     don't), and it is worth knowing it was abandoned deliberately rather than
-     drifted away from. What replaces it is not a neon dashboard: it is a dark
-     ground with the reading surfaces raised a few points above it, which is a
-     different idea. Nothing glows; the lift does the work.
-
-     The ladder is the whole mechanic and the steps are deliberately small.
-     Measured luminance ratios between neighbors: bg->surface 1.065,
-     surface->surface-2 1.046, surface-2->surface-3 1.086. Large enough to read
-     as separate planes, small enough that four of them stacked do not band.
-     Every surface is LIGHTER than the ground beneath it, never darker. That
-     is what makes a box read as raised rather than as a hole. */
-  --bg:#070C0D;--surface:#0D1517;--surface-2:#111A1D;--surface-3:#172225;
-  --text:#EAF2F1;--text-mid:#A9B8B8;--text-dim:#8B9C9C;
-  /* Deep teal, and deliberately NOT the desktop app's indigo. The app is a
-     tool you run; this is paper you read, and #4338CA on a warm ground reads
-     as a hyperlink from 2003. The hue is unchanged from the paper era; only
-     the lightness moved, because #134E4A on a near-black ground is 1.6:1 and
-     invisible. Measured on --bg / --surface / --surface-2 / --surface-3:
-     --brand 10.57/9.92/9.49/8.73, --brand-light 13.30/12.49/11.94/10.99, and
-     --on-accent on --brand is 10.39. Fill, link text and rule all clear AA.
-     This is Docket's own teal and NOT the violet of the site this look was
-     taken from; two products in one portfolio should not be the same product.
-
-     Every published image of the mark is rendered FROM this token by
-     scripts/render_brand_assets.py, which is why the favicon cannot go on
-     being indigo eight months after the site stopped being: it did, and
-     nothing noticed until somebody looked at the file. */
-  --brand:#2DD4BF;--brand-light:#5EEAD4;--brand-soft:rgba(45,212,191,.10);
-  --on-accent:#04100F;
-  /* Severity, defined ONCE as a channel triple and derived from there.
-     Every tinted background in this stylesheet is the severity color at low
-     alpha, and each one used to be a hand-copied `rgba(74,222,128,.18)` sitting
-     next to `var(--ok)` on the same line, so a token change moved the fill and
-     left the glow behind. That already happened once with amber: eight glows
-     survived a token swap because no gate reads color.
-     `rgba(var(--ok-rgb),.18)` cannot drift; there is nothing to forget.
-
-     These are the DARK values. The paper set was darkened from an earlier dark
-     set; going back to ink restores the bright ones, because #7A5F00 amber on
-     near-black is 1.9:1 and unreadable. Amber remains the warning semantic;
-     that is exactly why the brand is not amber, and why a "safety orange"
-     brand accent was rejected: it would make the brand color and "this is a
-     warning" the same color. Measured on --bg / --surface / --surface-2 /
-     --surface-3: ok 11.29/10.60/10.13/9.33, warn 11.78/11.07/10.58/9.74,
-     bad 7.11/6.68/6.38/5.88. Worst pair is bad on --surface-3 at 5.88. */
-  --ok-rgb:74,222,128;--warn-rgb:251,191,36;--bad-rgb:248,113,113;
-  --ok:rgb(var(--ok-rgb));--warn:rgb(var(--warn-rgb));--bad:rgb(var(--bad-rgb));
-  /* Salmon on near-black needs hand-tuning, which is why this token exists
-     separately again: --bad at 7.11 is fine, but --bad-text lifts the reading
-     color to 9.76 so a failure line is legible at body size. */
-  --bad-text:#FF9C92;
-  --border:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.17);
-  /* THE LIFT. This is the one thing that makes content read as floating above
-     the page rather than drawn onto it, and it is three effects stacked, not a
-     drop shadow:
-       1. a 1px inset highlight on the TOP edge only: light catching a raised
-          lip. Without this a card is a flat rectangle no matter how large the
-          shadow is; it is the single most load-bearing line here.
-       2. a hairline inset ring, so the edge stays defined on any surface.
-       3. a wide, very soft, heavily negative-spread shadow. The spread is what
-          keeps it from reading as a 2010 drop shadow: the shadow is much
-          smaller than the blur, so it is a pool of darkness under the card
-          rather than an outline around it.
-     Measured off a sister site's stylesheet at 1440x900, which does the same three things:
-     rgba(255,255,255,.06) 0 2px 0 inset, rgba(255,255,255,.04) 0 0 0 1px inset,
-     rgba(0,0,0,.95) 0 60px 130px -40px. */
-  /* Ported from outlier-site: one gradient for text, one for a filled control,
-     one for a hairline. Teal-cyan-green instead of purple-magenta-indigo. */
-  --grad:linear-gradient(112deg,#7FF0E4 0%,#2DD4BF 46%,#22D3EE 100%);
-  --grad-btn:linear-gradient(180deg,#84E1DB 0%,#2DD4BF 100%);
-  --grad-line:linear-gradient(90deg,transparent,#7FF0E4,#2DD4BF,#22D3EE,transparent);
-  --lift:0 1px 0 0 rgba(255,255,255,.055) inset,0 0 0 1px rgba(255,255,255,.03) inset,0 18px 40px -24px rgba(0,0,0,.85);
-  --lift-lg:0 2px 0 0 rgba(255,255,255,.07) inset,0 0 0 1px rgba(255,255,255,.04) inset,0 60px 130px -40px rgba(0,0,0,.95);
-  /* Hard corners. A 16px radius is the house style of every SaaS dashboard;
-     4px reads as a printed rule, and 0 on the data surfaces reads as a table. */
-  --radius:5px;--radius-sm:3px;
-  /* One type scale, because the drift was not taste: it was arithmetic.
-     Measured on the live page at 1440x900 on 2026-08-18: 34 distinct rendered
-     font sizes, 19 of them inside the 12.48-17.76px band, with .92/.93/.94/.95
-     and 1.02/1.03/1.04/1.05 each sitting inside 0.03rem. Nobody chose those
-     sets; each was picked to sit well beside its neighbor and nothing kept the
-     whole coherent. Two `em` values compounded and produced 12.9536px.
-     Snapping 33 declared values onto these nine steps moves no text more than
-     0.48px at a 16px root and needed no design judgment, which is exactly why
-     it is worth having a name for each step. */
-  --t-3xs:0.625rem;--t-2xs:0.6875rem;--t-xs:0.75rem;--t-sm:0.8125rem;--t-base:0.875rem;--t-md:0.9375rem;--t-lg:1.0rem;--t-xl:1.125rem;--t-2xl:1.5rem;
-  /* Corner radii, same story: twelve distinct values rendered against two
-     tokens. The comment below says a 16px radius is the SaaS-dashboard house
-     style and that this site is not that, and .mock was rendering exactly
-     16px. These five are every value that was actually in use, rounded to a
-     set, so the largest move is 3px. */
-  --radius-md:9px;--radius-lg:13px;--radius-pill:99px;
-  --display:'DM Sans',-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
-  --sans:'DM Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  /* One vertical rhythm for every section. Space is most of what separates a
-     considered page from a cramped one. */
-  --sec-y:clamp(3.25rem,7vw,6.6rem);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:var(--t-xl);
-  line-height:1.66;-webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;overflow-x:hidden;
-  font-feature-settings:"ss03"}
-
-/* No scroll-reveal. It was built twice (once hiding content by default, once
-   arming from JavaScript with a timed backstop), and neither could be shown to
-   work: IntersectionObserver does not fire in the webview used to verify this
-   site, and nor did the setTimeout fallback.
-
-   Shipping an effect that cannot be verified, on a page whose entire argument
-   is that Docket reports only what it can prove, is the wrong trade. The type,
-   spacing and depth carry the page; content renders immediately and is never
-   contingent on a script.
-
-   The rule that used to be here left its closing brace behind when it was
-   deleted, and a stray `}` at the top level made the browser discard the very
-   next rule, which was the one giving every link its color. Every body link
-   on every article rendered in default browser blue on a near-black page for
-   as long as that brace survived, and no gate on this site looks at color. */
-a{color:var(--brand-light);text-decoration:none;transition:color .16s}
-/* Links in running text are underlined, not marked by color alone (WCAG Use
-   of Color). Docket's Public Site Check found 121 such links on 7 of the 10
-   pages it rendered on 8 November 2026. Links with a class keep their look. */
-main :is(p,li,td,dd,figcaption,blockquote) a:not([class]){text-decoration:underline;
-  text-underline-offset:.15em;text-decoration-thickness:from-font}
-/* Long unbroken inline code wraps, so a narrow window has no sideways scroll
-   (WCAG Reflow). Code blocks keep their own scrolling box. */
-:not(pre)>code{overflow-wrap:anywhere}
-/* --- instrument, not dashboard -------------------------------------------
-   Monospace carries every label, eyebrow and measured value. Prose stays in
-   the sans, because a whole page of mono is a pose rather than a choice. The
-   hard rules replace the soft panel fills the dark theme leaned on: on paper a
-   1px line separates better than a 4% wash, and it survives being printed,
-   which a report about a website eventually is. */
-.eyebrow,.split-phase,.mock-rank,.rank-row .n,.split-list .n{font-family:var(--mono)}
-/* The two panels are a matched pair by design, so the shorter one has slack.
-   Six short rows against five taller ones plus a closing line, measured at
-   ~150px of empty panel under the last row. Letting the list absorb it spreads
-   the rows instead, which reads as a deliberate rhythm rather than a card that
-   ran out of content. */
-.split-list{flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.eyebrow{font-weight:600}
-table{border-collapse:collapse}
-th,td{border-bottom:1px solid var(--border)}
-th{font-family:var(--mono);font-size:var(--t-xs);letter-spacing:.08em;
-  text-transform:uppercase;color:var(--text-mid);font-weight:600}
-code,kbd,samp{background:var(--surface-2);border:1px solid var(--border)}
-::selection{background:var(--brand);color:var(--on-accent)}
-@media(hover:hover){a:hover{color:var(--text);text-decoration:underline}}
-.wrap{width:min(820px,calc(100% - 2rem));margin:0 auto}
-.wrap-wide{width:min(1080px,calc(100% - 2rem));margin:0 auto}
-
-nav{position:sticky;top:0;z-index:20;background:rgba(7,12,13,.88);
-  backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px;gap:1rem}
-.nav-brand{display:flex;align-items:center;gap:.55rem;font-weight:700;color:var(--text);
-  font-size:var(--t-xl);letter-spacing:-.02em}
-.nav-brand i{font-style:normal;font-family:var(--mono);font-weight:600;font-size:var(--t-xs);
-  letter-spacing:.04em;color:var(--brand);margin-left:.28em;
-  border:1px solid var(--brand);border-radius:var(--radius-sm);padding:.02em .3em}
-.nav-brand:hover{text-decoration:none;color:var(--brand-light)}
-/* The name stays on one line at every width (it wrapped to "Check / Engine SEO" at 375px on 10 Nov 2026, and the page
-   scrolled sideways at 320px). The phone rules below make the row fit instead of letting the name break. */
-.nav-brand span{white-space:nowrap}.nav-brand{flex-shrink:0}
-.nav-links{display:flex;gap:1.3rem;font-size:var(--t-md)}
-.nav-links a{color:var(--text-mid)}
-@media(hover:hover){.nav-links a:hover{color:var(--text);text-decoration:none}}
-@media(max-width:780px){
-  /* `height` cannot contain a wrapped row, so the links overflowed the sticky
-     bar by 19px and floated over the page with no background behind them once
-     scrolled. Measured at 375px: nav box ended at 61, links ended at 80. */
-  .nav-inner{flex-wrap:wrap;row-gap:.55rem;height:auto;min-height:60px;
-    padding-bottom:.5rem}
-  /* These wrap. They used to be a scroll rail with the gap tuned to the exact
-     width of the links, and that is why this comment is longer than the rule.
-
-     The first version noted: "The six links total 273px of text at this size.
-     At a 1.15rem gap they needed 365px in a 343px rail, so About was clipped
-     to Ab at 375px. Measured: they fit at any gap up to 14px", and set the gap
-     to 12.8px. Correct, measured, and true of *six* links.
-
-     A seventh (Best) was added later. Seven total 307px, which at that same gap
-     needs 383px in the same 343px rail, so About went back off the edge. Sitting
-     at x=360-399 in a 375px viewport, reachable only by a horizontal swipe with
-     nothing on screen suggesting one. The fade that would have hinted at it was
-     behind `max-width:359px`, so at 375px there was no affordance at all. The
-     live gate caught it; the pre-deploy gate did not, which is fixed too.
-
-     A constant tuned to today's link count is a fix with an expiry date nobody
-     writes down. Wrapping has no such number in it: the nav grows a second row
-     instead of hiding its last item, at any count and any width. It costs ~26px
-     of vertical space on phones when it wraps, and that is the whole trade. */
-  .nav-links{order:3;width:100%;gap:.55rem .8rem;font-size:var(--t-base);
-    flex-wrap:wrap;padding-bottom:.15rem}
-  .nav-links a{white-space:nowrap}
-  /* Stacked CTAs were 200px and 185px against a 343px column: a ragged right
-     edge on the most-looked-at element of the page. Full width once they wrap. */
-  .hero-cta{gap:.6rem}
-  .hero-cta>*{width:100%;text-align:center}
-}
-/* A COMPACT MENU ON PHONES. The wrapped link rows above made the header 168px
-   tall at 375px (106px of it links, each row 44px for the tap target), and
-   pushed the hero's Buy button down to 732-790px of an 812px screen (the CEO's
-   pass, 2026-09-24; measured the same day). The links move behind one 44px
-   toggle in the top row; the <details> element needs no script, and the same
-   links stay in the page for anyone and anything reading it. */
-.nav-more{display:none}
-/* 1000px, not 780px: with the free-check link the row needs ~960px, and at
-   900px it pushed the page 30px wider than the window (measured 2026-09-29;
-   the visual gate renders only 375, 1280 and 1600, so it could not see it). */
-@media(max-width:1000px){
-  .nav-inner{flex-wrap:nowrap;padding-bottom:0;gap:.5rem}
-  .nav-links{display:none}
-  .nav-more{display:block;margin-left:auto}
-  .nav-more>summary{list-style:none;cursor:pointer;min-width:44px;min-height:44px;display:flex;
-    align-items:center;justify-content:center;border:1px solid var(--border);
-    border-radius:var(--radius-md);color:var(--text);font-size:1.15rem}
-  .nav-more>summary::-webkit-details-marker{display:none}
-  .nav-more[open] .nav-more-links{position:absolute;left:0;right:0;top:100%;z-index:30;
-    display:grid;padding:.4rem 1rem .8rem;background:var(--bg);border-bottom:1px solid var(--border)}
-  .nav-more-links a{min-height:44px;display:flex;align-items:center;color:var(--text-mid)}
-}
-/* One line, always: the gate renders in WebKit (the engine an iPhone uses)
-   where this label measured wider than in Chrome and wrapped to two lines
-   on three pages at 375px. nowrap plus a little less padding and type
-   keeps the row inside 343px with room to spare. */
-@media(max-width:420px){.nav-inner{gap:.3rem}.nav-brand{font-size:15px;gap:.4rem}.nav-brand svg{width:20px;height:20px}nav .btn{white-space:nowrap;padding:.5rem .65rem;font-size:.86rem}}
-@media(max-width:380px){.nav-brand{font-size:14px}.nav-brand i{font-size:.6rem;margin-left:.2em}nav .btn{padding:.5rem .5rem;font-size:.8rem}}
-/* 320px: the row (logo, name, menu, "Get Check Engine") measured 298px in a 274px box, so the button ran 24px past the
-   container and, in a window with a 14px scrollbar, past the edge (22 Nov 2026, found by the visual gate on every page
-   type; the shorter name "Docket" had hidden it). The menu keeps its 44px touch target; the rest tightens. */
-@media(max-width:340px){.nav-brand i{display:none}.nav-inner{gap:.2rem}.nav-brand{font-size:13px;gap:.3rem}.nav-brand svg{width:18px;height:18px}nav .btn{padding:.45rem .4rem;font-size:.74rem}}
-/* The nav button carries no price (CEO, 2026-11-09): the launch price and the later price are stated once, in the launch
-   sentence, and a second number in the header read as a second price. */
-.btn{display:inline-block;background:var(--brand);
-  color:var(--on-accent);font-weight:600;box-shadow:none;
-  none;
-  padding:0.6rem 1.2rem;border-radius:var(--radius-md);font-size:var(--t-md);border:0;cursor:pointer}
-.btn:hover{background:var(--brand-light);color:var(--on-accent);text-decoration:none}
-.btn-ghost{display:inline-block;border:1px solid var(--border-strong);color:var(--text-mid);
-  padding:.6rem 1.1rem;border-radius:var(--radius-md);font-size:var(--t-md);font-weight:600}
-.btn-ghost:hover{background:var(--surface-2);color:var(--text);text-decoration:none}
-
-article{padding:2.8rem 0 4.5rem}
-.foot-h{font-size:var(--t-sm);font-weight:600;letter-spacing:.02em;text-transform:none;
-  color:var(--text);margin:0 0 .55rem;font-family:var(--sans)}
-.crumb{font-family:var(--mono);font-size:var(--t-xs);color:var(--text-dim);
-  text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
-.crumb a{color:var(--text-dim)}
-/* An article title had no weight of its own and fell through to the UA default
-   of 700, so the 57 article pages stayed the heaviest thing on the site while
-   the homepage moved to 600. Declared here rather than left to the browser.
-
-   NO GRADIENT ON AN ARTICLE TITLE, and the reason is worth keeping. A whole
-   heading run through background-clip:text has `color:transparent`, and the
-   deploy's contrast gate reads the COLOR, not the paint: it measured 1.07:1
-   against a 3:1 requirement on all ten article templates and refused. It is
-   right to. Transparent text is what a forced-colors mode and an automated
-   checker both see. The homepage accents are safe because they are an <em>
-   INSIDE a heading that keeps its own color; a title has no such half, so the
-   choice there is all-or-nothing, and all is wrong. */
-/* A long web address or crawler name breaks inside itself instead of making a phone page slide sideways. */
-article{overflow-wrap:break-word}article p a,article li a,article td a{overflow-wrap:anywhere}
-.byline{font-size:.86rem;color:var(--text-dim);margin:-.4rem 0 1.6rem;line-height:1.5}
-.byline .sep{opacity:.5;padding:0 .35em}
-h1{font-size:2.3rem;font-weight:600;line-height:1.14;letter-spacing:-.03em;margin-bottom:1rem;
-  color:var(--text)}
-h2{font-size:var(--t-2xl);letter-spacing:-.02em;font-weight:600;margin:2.6rem 0 .9rem}
-h3{font-size:var(--t-xl);margin:1.7rem 0 .5rem}
-p{color:var(--text-mid);margin-bottom:1rem}
-strong{color:var(--text);font-weight:700}
-.lede{font-size:var(--t-xl);color:var(--text);margin-bottom:1.4rem}
-ul,ol{color:var(--text-mid);margin:0 0 1.1rem 1.25rem}
-li{margin-bottom:.42rem}
-blockquote{border-left:3px solid var(--brand);padding:.2rem 0 .2rem 1.1rem;
-  margin:1.3rem 0;color:var(--text)}
-code{font-family:var(--mono);font-size:var(--t-base);background:var(--surface-2);
-  padding:.14em .4em;border-radius:var(--radius);color:var(--brand-light)}
-pre{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:1rem 1.1rem;overflow-x:auto;margin:1.2rem 0;font-size:var(--t-base);line-height:1.6}
-pre code{background:0;padding:0;color:var(--text-mid)}
-
-table.cmp{width:100%;border-collapse:collapse;margin:1.4rem 0;font-size:var(--t-md)}
-table.cmp th,table.cmp td{text-align:left;padding:0.6rem 0.7rem;
-  border-bottom:1px solid var(--border);vertical-align:top}
-table.cmp th{color:var(--text-dim);font-size:var(--t-xs);text-transform:uppercase;
-  letter-spacing:.06em;font-weight:700}
-table.cmp td:first-child{color:var(--text);font-weight:600}
-.yes{color:var(--ok);font-weight:700}
-.no{color:var(--bad)}
-.wrap-tbl{overflow-x:auto;margin:1.4rem 0}
-
-.callout{background:var(--surface);border:1px solid var(--border);box-shadow:var(--lift);
-  border-left:3px solid var(--brand);border-radius:var(--radius-sm);
-  padding:1rem 1.2rem;margin:1.5rem 0}
-.callout p:last-child{margin-bottom:0}
-.callout-title{color:var(--brand-light);font-weight:700;font-size:var(--t-sm);
-  text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4rem}
-
-.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:.8rem;margin:1.6rem 0}
-.stat{background:var(--surface);border:1px solid var(--border);box-shadow:var(--lift);
-  border-radius:var(--radius-sm);padding:1rem 1.1rem}
-.stat b{display:block;font-size:1.85rem;letter-spacing:-.03em;color:var(--text);
-  line-height:1.1;font-weight:700}
-.stat span{font-size:var(--t-sm);color:var(--text-dim)}
-
-footer{border-top:1px solid var(--border);padding:2.6rem 0 3rem;margin-top:3rem;
-  font-size:var(--t-base);color:var(--text-dim)}
-.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-  gap:1.6rem;margin-bottom:2rem}
-.foot-grid h4{font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.08em;
-  color:var(--text-dim);margin-bottom:.6rem;font-weight:700}
-.foot-grid a{display:block;color:var(--text-mid);padding:0.2rem 0;font-size:var(--t-md)}
-/* TOUCH TARGETS, measured at 375px on 2026-08-19 before any ad spend.
-   30 standalone links were under 44px: nav and footer at 23px, barely half
-   the minimum Apple and Google both publish. Inline links inside prose are
-   deliberately NOT included: a link in a sentence is text-height by nature and
-   padding one to 44px would break the line box it sits in.
-   The two primary CTAs already passed; this is everything else. */
-@media(max-width:720px){
-  .nav-links a{display:inline-flex;align-items:center;min-height:44px}
-  /* The rail carried the height instead of the links, so the nav grew by the
-     full padding twice over. Links own their own hit box now and the rail
-     stays as tight as it was. */
-  .nav-links{gap:1rem 1.15rem}
-  .foot-grid a{min-height:44px;display:flex;align-items:center;padding:0}
-  /* The capture submit is a conversion control, so it gets the same floor as
-     the buy button rather than the smaller size a form input inherits. */
-  .sub button,.sub .btn,.nav-brand{min-height:44px}
-  .nav-brand{display:inline-flex;align-items:center}
-}
-.foot-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  border-top:1px solid var(--border);padding-top:1.3rem}
-
-/* ============ Landing page only ============
-   The article shell is a single 820px column, which is right for reading and
-   wrong for a homepage. These rules only apply on pages that opt in via
-   body.landing, so the article template is untouched. */
-body.landing article{padding:0}
-.hero-sec{padding:3.2rem 0 4.5rem;position:relative;overflow:hidden}
-/* Ambient light. A flat dark page reads as unlit; two soft pools give the
-   canvas depth without anything on it looking decorated. */
-/* The substrate the hero sits on. This used to be two indigo radial glows.
-   The exact device every dark SaaS homepage uses, and the reason this site was
-   indistinguishable from eight others a buyer had already opened. A ruled grid
-   says instrument instead: graph paper under a measurement.
-   Kept faint on purpose. It reads at the edges of the type and disappears
-   behind it; a grid you notice is a grid competing with the headline.
-   The pseudo-element itself is load-bearing beyond decoration. Visual_check
-   asserts it generates, because a stray brace once ate this rule silently. */
-.hero-sec::before{content:"";position:absolute;inset:0 -10% auto -10%;height:100%;
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.038) 0 1px,transparent 1px 72px),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.038) 0 1px,transparent 1px 72px);
-  background-position:center top;
-  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);
-  mask-image:linear-gradient(180deg,#000 55%,transparent);
-  pointer-events:none;z-index:0}
-.hero-grid{position:relative;z-index:1}
-/* THE HERO MEDIA. Until 2026-08-18 this slot held `_mockup()`. A hundred lines
-   of CSS pretending to be the results view, tilted with `transform:perspective()`
-   so a drawing would read as a photograph. It is now a screen recording of the
-   shipped app auditing this site, captured through the e2e harness against the
-   real sidecar.
-
-   The reason is measured, not stylistic. Across the six sites named as the bar
-   (langchain, cofounder, mistral, mobbin, framer, avo): 51-258 images each, and
-   four of the six carry autoplay looping video of the actual product. This page
-   carried ONE image and no video. No amount of spacing or type-size work closes
-   that gap, which is why earlier passes at "redesign" kept producing a page
-   that looked the same. */
-/* `.will-reveal` is applied by SCRIPT, never by the markup, so the resting
-   state of this page is fully visible. See the note by the script tag. */
-/* Directional reveal, ported from outlier-site. Cards arrive from alternating
-   sides instead of everything sliding up, which is what stops a long page
-   reading as one repeated animation.
-
-   THE SPECIFICITY NOTE IS THEIRS AND IT IS EASY TO GET WRONG: the offsets live
-   in custom properties on the more specific selectors, because
-   `.grid-3 > .will-reveal:nth-child(odd)` outranks `.will-reveal.is-in`. Write
-   the offset as `transform` there and it beats the settled state, so the card
-   never arrives. `.will-reveal.is-in{transform:none}` has to stay the ONLY rule
-   that sets transform. */
-/* The offsets are RESET here, not just defaulted. Custom properties inherit, so
-   a `.rank-row` nested inside a `.split-col` that carries `--rx:46px` inherited
-   the 46px and translated with it. Pushing the document 15px past a 1280px
-   viewport. `var(--rx,0)` does not help: the fallback only applies when the
-   property is unset, and an inherited value is set. Declaring them on
-   `.will-reveal` means every revealed element starts from zero and only the
-   specific rules below move it. Caught by the visual gate. */
-.will-reveal{--rx:0;--ry:26px;--rs:1;opacity:0;
-  transform:translate(var(--rx),var(--ry)) scale(var(--rs));
-  transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
-.will-reveal.is-in{opacity:1;transform:none}
-.will-reveal.rd1{transition-delay:.08s}
-.will-reveal.rd2{transition-delay:.16s}
-.will-reveal.rd3{transition-delay:.24s}
-@media(prefers-reduced-motion:reduce){.will-reveal.rd1,.will-reveal.rd2,.will-reveal.rd3{transition-delay:0s}}
-.grid-3 > .will-reveal:nth-child(odd){--rx:-38px;--ry:8px}
-.grid-3 > .will-reveal:nth-child(even){--rx:38px;--ry:8px}
-.split > .will-reveal:nth-child(1){--rx:-46px;--ry:0}
-.split > .will-reveal:nth-child(2){--rx:46px;--ry:0}
-/* No sideways travel on a narrow screen. An un-revealed card sits at its
-   offset, so a +38px slide is +38px of document width until it arrives. The
-   visual gate measured the homepage at 428px in a 375px viewport and called the
-   source unknown, because by the time anything screenshots it the cards have
-   usually settled. The offsets are the only thing on the page that can be wider
-   than the page. */
-@media(max-width:720px){
-  .grid-3 > .will-reveal:nth-child(odd),.grid-3 > .will-reveal:nth-child(even),
-  .split > .will-reveal:nth-child(1),.split > .will-reveal:nth-child(2){--rx:0;--ry:22px}
-}
-@media(prefers-reduced-motion:reduce){.will-reveal,.will-reveal.is-in{opacity:1;transform:none;transition:none}}
-/* The closing ask shows the thing it is asking for. */
-.shot-finding{margin:2.4rem auto 0;max-width:min(100%,980px)}
-.shot-finding img{box-shadow:var(--lift)}
-.cta-shot{margin:1.8rem auto 0;max-width:min(100%,760px)}
-.cta-shot img{display:block;width:100%;height:auto;border-radius:var(--radius-lg);
-  border:1px solid var(--border-strong);box-shadow:var(--lift)}
-.hero-media{margin:2.6rem 0 0;position:relative}
-.hero-media-wrap{position:relative;z-index:1}
-.hero-video{display:block;width:100%;height:auto;border-radius:var(--radius-lg);
-  border:1px solid var(--border-strong);background:var(--surface);
-  box-shadow:var(--lift-lg)}
-.hero-media figcaption{margin-top:.9rem;font-size:var(--t-sm);color:var(--text-dim);
-  line-height:1.5;max-width:62ch}
-.hero-media figcaption strong{color:var(--text-mid);font-weight:600}
-.demo-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius-lg);
-  border:1px solid var(--border-strong);background:var(--surface);box-shadow:var(--lift-lg)}
-
-/* The product sits on light rather than beside it. */
-/* A dated specimen of real output, NOT a picture of the UI.
-   This file's homepage docstring argues against screenshots, and the argument is
-   right for the HERO: an HTML replica stays sharp, follows the theme, weighs
-   nothing, and cannot show last month's interface. That reasoning is untouched
-   and the replica above stays.
-   This is a different job. Its entire value is that it IS the artifact: the
-   file the reporter wrote, on a named site, on a stated date. A replica of a
-   report cannot demonstrate that the report exists. The staleness risk is
-   handled by the caption carrying the date and the site, so it reads as
-   evidence from a moment rather than a claim about the current build. */
-/* The plan screenshot sat flush against the comparison panels above it (
-   measured gap 0px), so the two blocks read as one run-on object. */
-.shot{margin:2.6rem auto 0;max-width:min(100%,1100px)}
-.split + .shot,.split + figure{margin-top:2.6rem}
-.shot img{display:block;width:100%;height:auto;border-radius:var(--radius-lg);
-  border:1px solid var(--border-strong);background:var(--surface);box-shadow:var(--lift-lg)}
-.shot figcaption{margin-top:0.8rem;color:var(--text-dim);font-size:var(--t-md);
-  line-height:1.6;max-width:62ch;margin-inline:auto;text-align:center}
-.shot figcaption strong{color:var(--text)}
-@media(max-width:640px){.shot figcaption{text-align:left}}
-
-/* ---- the signature: a list becoming an order ------------------------------
-   Docket's whole claim is that it ranks. Saying so is weaker than showing it, so
-   the rows arrive unordered and settle into sequence as the section enters. One
-   move, once, on the one idea the product is actually about. */
-.rank-demo{display:grid;gap:.6rem;margin:2rem 0 0}
-.rank-row{display:flex;align-items:center;gap:.9rem;background:var(--surface-2);
-  border:1px solid var(--border);border-radius:var(--radius-md);padding:0.8rem 1rem;
-  font-size:var(--t-md);color:var(--text-mid)}
-.rank-row .n{flex:none;width:26px;height:26px;border-radius:var(--radius-md);display:grid;
-  place-items:center;font-family:var(--mono);font-size:var(--t-xs);font-weight:600;
-  background:var(--surface-3);color:var(--text-dim)}
-.rank-row.hot .n{background:var(--brand);color:var(--on-accent)}
-.rank-row.hot{color:var(--text);border-color:var(--brand)}
-/* No entrance animation here. It was built, and IntersectionObserver turned out
-   not to fire at all in the webview used to verify it, so the effect could not
-   be confirmed working, only confirmed shipped. A motion effect that cannot be
-   verified is a liability on a page whose whole argument is rigour, and a
-   static ranked list makes the same point without one.
-
-   Second orphaned brace of the same kind, found by the same look. This one was
-   dropping `.hero-sec::before` (the glow behind the homepage hero), so that
-   effect was designed, shipped, and never once rendered.
-
-   That repair then went wrong in a quieter way: it wrote a *replacement*
-   `.hero-sec::before` here instead of removing the brace that was eating the
-   original one above. Both fixes landed, so the page carried two rules for the
-   same pseudo-element and the later one won. A single centered brand ellipse,
-   where the rule at the top of this sheet asks for two pools.
-   The glow rendered, the brace gate passed, and the design still was not the
-   one anybody wrote. The duplicate is gone; the original is the live rule. */
-/* ONE column. The media used to sit in a ~500px second column, too small to
-   read a product UI in: the page rendered the thing it sells illegible. Framer,
-   Mobbin and Cofounder all give the product the full measure and put the copy
-   above it. The copy keeps a prose measure; only the media is full width. */
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2.2rem;max-width:820px;
-  align-items:center;position:relative}
-@media(max-width:940px){.hero-grid{grid-template-columns:1fr;gap:2.4rem}}
-/* The first screen shows what the free audit gives: the words on the left, the real result on the right
-   (CEO, 2026-10-17: 46 real visitors, no confirmed downloads). Beside the copy only on a wide screen;
-   below it on a phone, where the one-line version above the buttons does the work. */
-.hero-free-line{font-size:var(--t-md);color:var(--text);line-height:1.55;margin:0 0 1.1rem;max-width:34rem}
-.hero-free-line strong{color:var(--brand-light);font-weight:600}
-/* rule 77 (Article Studio's blind score, 23 Nov 2026): the real result sat at y=637 beside a 2,000px column at 1280 (the top
-   right empty beside the headline) and at y=2198 on a phone. It starts level with the eyebrow on a wide screen, and sits
-   right under the buttons on a phone: the grid names three areas, the copy and the price card, the result, the notes. */
-.hero-grid{grid-template-areas:"main" "fig" "notes"}
-.hero-main{grid-area:main;min-width:0}
-.hero-notes{grid-area:notes;min-width:0}
-.hero-free{margin:0;align-self:start;grid-area:fig}
-.hero-free img{display:block;width:100%;height:auto;border:1px solid var(--border-strong);border-radius:var(--radius-md);
-  box-shadow:var(--lift)}
-.hero-free figcaption{margin-top:.7rem;font-size:var(--t-sm);color:var(--text-dim);line-height:1.5}
-.hero-free figcaption strong{color:var(--text-mid);font-weight:600}
-@media(min-width:941px){
-  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);max-width:1080px;gap:2.6rem;align-items:start;
-    grid-template-areas:"main fig" "notes notes"}
-  /* The second screen: the words on the left, free and paid side by side on the right, the three measured numbers across. */
-  .hero-notes{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:2.6rem;align-items:start}
-  .hero-notes>.metrics,.hero-notes>.hero-note{grid-column:1/-1}
-  .hero-grid .hero-h1{font-size:clamp(2.4rem,3.8vw,3.4rem)}
-  .hero-free{margin-top:.2rem}
-}
-/* The one price card: heading, the sale sentence, the buttons, then what a buyer asks before pressing Buy. */
-.price-card{padding:1.15rem 1.25rem 1rem;border:1px solid var(--border-strong);border-radius:var(--radius-lg);
-  background:var(--surface);margin:0 0 1.2rem}
-.price-card-h{font-family:var(--display);font-weight:600;font-size:var(--t-xl);line-height:1.25;margin:0 0 .55rem;
-  letter-spacing:-.01em}
-.price-card .price-line{margin:0 0 .9rem;font-size:var(--t-md)}
-.price-card .hero-cta{margin-bottom:.8rem}
-.price-facts .price-req{margin:0 0 .5rem}
-.price-facts .hero-free-line{font-size:var(--t-base);margin:0 0 .7rem;max-width:none}
-.price-facts{margin:0 0 1.1rem}
-.hero-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .9rem}
-.pill{font-size:var(--t-sm);color:var(--text-mid);border:1px solid var(--border-strong);border-radius:999px;
-  padding:.2rem .7rem;background:var(--brand-soft);white-space:nowrap}
-.free-paid{margin:0 0 1.2rem}
-.free-paid table{width:100%;min-width:0;border-collapse:collapse;font-size:var(--t-sm);line-height:1.45}
-.free-paid caption{text-align:left;font-family:var(--display);font-weight:600;font-size:var(--t-lg);color:var(--text);
-  padding:0 0 .6rem}
-.free-paid th,.free-paid td{padding:.6rem .7rem;border-bottom:1px solid var(--border-strong);text-align:left;vertical-align:top}
-.free-paid thead th{color:var(--text-mid);font-weight:600;white-space:nowrap}
-.free-paid tbody th{color:var(--text);font:inherit;letter-spacing:0;text-transform:none}
-.free-paid td{color:var(--brand-light);font-weight:600}
-.free-paid td.not{color:var(--text-dim);font-weight:400}
-.hero-maker{font-size:var(--t-md);color:var(--text);line-height:1.55;margin:0 0 1rem;max-width:34rem}
-.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);
-  font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--brand-light);
-  background:var(--brand-soft);
-  border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:0.55rem 1rem;
-  margin-bottom:1.9rem}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;
-  background:var(--ok);box-shadow:0 0 0 3px rgba(var(--ok-rgb),.18)}
-/* The mono pill above the headline wrapped to two lines at 375 ("NO / SUBSCRIPTION"); one line, scaled to the screen. */
-@media(max-width:480px){
-  .eyebrow{white-space:nowrap;font-size:clamp(.58rem,2.9vw,.7rem);letter-spacing:.07em;padding:.45rem .7rem;margin-bottom:1.1rem}
-}
-
-/* WEIGHT 600, not 700. Measured across the six sites named as the bar:
-   mobbin 652, langchain 300, framer 500, avo 600, outlier 600, cofounder 400:
-   median ~550, and this page was the heaviest in the set at 700. 600 lands on
-   the same value as two of them, and the variable font file already covers 600, so this
-   costs nothing to serve. */
-.hero-h1{font-family:var(--display);font-weight:600;
-  /* 56px at the top end, measured at 1440. The CEILING is the whole rule: the
-     vw term only governs between roughly 715px and 1000px, so at any desktop
-     width this renders at exactly the ceiling.
-
-     It was 4.3rem, which renders 68.8px. Above the 38-64px band that
-     bin/hero-scale-gate.py measures across six reference sites (getfernand 38,
-     set.space 39, pryzm 48, framer 54, arrakis 56, coderabbit 64). 3.5rem lands
-     on arrakis rather than on the boundary, because a value sitting exactly at
-     64 would flip the gate on any rounding difference.
-
-     The comment this replaced said "84px at the top end" long after the ceiling
-     had been lowered to 68.8px, describing a number no longer in the file.
-     Tight tracking is what stops large type reading as merely big. */
-  font-size:clamp(2.5rem,5.6vw,3.5rem);line-height:1.02;letter-spacing:-.035em;
-  margin:0 0 1.3rem;max-width:15ch}
-/* GRADIENT ACCENT TEXT. outlier-site puts `.accent` on the second half of a
-   heading and runs `--grad` through background-clip:text. Every heading on this
-   site already marks its accent half with <em>, so the same treatment lands
-   with no markup change.
-
-   The solid color is declared FIRST and the transparent version only inside
-   @supports, because `color:transparent` over a background that does not paint
-   is invisible text. Same defense as the app's start heading, and the app's
-   primary button is the one place I forgot it and shipped 1.18:1. */
-h1 em,h2 em,h3 em,.hero-h1 em{font-style:normal;color:var(--brand-light)}
-.hero-h1 em{display:block}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  h1 em,h2 em,h3 em,.hero-h1 em{
-    background-image:var(--grad);-webkit-background-clip:text;background-clip:text;
-    color:transparent}
-}
-@media print{h1 em,h2 em,h3 em{background-image:none;color:var(--brand-light)}}
-.hero-h1 em{font-style:normal;color:var(--brand);display:block;
-  -webkit-text-fill-color:currentColor}
-.hero-sub{font-size:var(--t-xl);color:var(--text-mid);max-width:33rem;margin-bottom:1.9rem;line-height:1.6}
-.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
-/* Offer both installers when the system is unknown, including without script. */
-.dl-win,.mac-alt{display:none}
-html:not(.mac):not(.win) a.dl-win{display:inline-block}
-html:not(.mac):not(.win) .buy-strip span.dl-win{display:inline}
-html:not(.mac):not(.win) a.article-download:not(.btn){margin-left:.4em}
-.win .dl-win{display:inline-block;order:-1}
-.win .dl-mac{display:none}
-.win .mac-alt{display:block}
-.win .hero-cta .buy-btn{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}
-.win .hero-cta .buy-btn:hover{background:var(--surface-2);color:var(--text)}
-.buy-block{margin:0 0 1.1rem}
-/* The price, and pay-in-four on its baseline at 40% of its size, same face,
-   full-strength text color (never the dim note color). One line at 1280;
-   under 480px the instalment drops to its own line under the price. */
-.price-line{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.6rem;row-gap:.15rem;
-  margin:0 0 .85rem;color:var(--text)}
-.price-big{font-size:2.5rem;font-weight:700;line-height:1;letter-spacing:-.02em}
-.price-pay4{font-size:1rem;font-weight:600;white-space:nowrap}
-.price-req{margin:-.5rem 0 .85rem;font-size:var(--t-base);color:var(--text-dim)}
-.pay4-em{color:var(--text);font-weight:600}
-/* The AI crawler checker's form and its answer column. */
-.checker-next{margin:-.8rem 0 2rem;padding:1rem 1.2rem;border:1px solid var(--border-strong);
-  border-radius:var(--radius-lg)}
-.checker-next p{margin:0 0 .8rem}.checker-next .buy-block{margin:0}
-.checker-form{margin:1.4rem 0 2rem;padding:1.1rem 1.2rem;border:1px solid var(--border-strong);
-  border-radius:var(--radius-lg);background:var(--surface)}
-.checker-form label{display:block;font-weight:600;margin-bottom:.5rem;color:var(--text)}
-.checker-row{display:flex;gap:.6rem;flex-wrap:wrap}
-.checker-row input,.checker-row select{flex:1 1 14rem;min-width:0;padding:.7rem .85rem;border-radius:var(--radius-md);
-  border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font:inherit}
-.checker-form .checker-extra{margin:.9rem 0 .4rem;font-weight:500;color:var(--text-mid)}
-.checker-extra-input{width:100%;max-width:16rem;padding:.55rem .75rem;border-radius:var(--radius-md);
-  border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font:inherit}
-.checker-sitemaps{color:var(--text-mid);overflow-wrap:anywhere}
-/* WCAG 2.4.1 Bypass Blocks: our own Public Site Check found no skip link or main landmark here (2026-11-08). */
-.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;padding:.6rem 1rem;background:var(--surface);color:var(--text);border:2px solid var(--brand);border-radius:var(--radius-md)}
-.skip-link:focus{left:1rem;top:1rem}
-.checker-form .checker-row+label{margin-top:.9rem}
-.tool-out{margin:0 0 2rem;padding:1rem 1.2rem;border-left:3px solid var(--brand);background:var(--surface)}
-.tool-out .t2-when{font-size:1.25rem;font-weight:700;margin:0 0 .4rem}
-.tool-list li{margin:.5rem 0}
-.short-answer{margin:1rem 0 1.6rem}.short-answer li{margin:.45rem 0}
-.table-note{color:var(--text-mid);margin:.2rem 0 .8rem}
-.callout.compact{margin:1.2rem 0}
-.findings{list-style:none;padding:0;margin:1rem 0 1.5rem}
-.findings .finding{display:grid;grid-template-columns:7.5rem 1fr;gap:.15rem .8rem;padding:.65rem .8rem;
-  border:1px solid var(--border);border-radius:var(--radius-md);margin:.45rem 0;background:var(--surface)}
-.finding-level{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;grid-row:span 2}
-.finding.problem .finding-level{color:var(--bad-text)}.finding.warning .finding-level{color:var(--text)}
-.finding.note .finding-level{color:var(--text-mid)}.finding.ok .finding-level{color:var(--ok)}
-.finding-detail{color:var(--text-mid);overflow-wrap:anywhere}
-.meta-summary dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.35rem .8rem;margin:0 0 1rem}
-.meta-summary dt{font-weight:600}.meta-summary dd{margin:0;overflow-wrap:anywhere}
-@media(max-width:600px){.findings .finding,.meta-summary dl{grid-template-columns:1fr}.finding-level{grid-row:auto}}
-.checker-status{margin:.7rem 0 0;color:var(--text-mid);min-height:1.3em;overflow-wrap:anywhere}
-/* Every free checker: no sign-up, three steps, what you will see, the step up (2026-11-06). */
-.tool-how{margin:0 0 2rem;padding:1rem 1.2rem;border:1px solid var(--border);border-radius:var(--radius-lg)}
-.tool-how p{margin:0 0 .6rem}.tool-how .tool-step-up{margin:.8rem 0 0;color:var(--text-mid)}
-.tool-steps{margin:.2rem 0 .8rem;padding-left:1.3rem}.tool-steps li,.tool-see li{margin:.25rem 0}
-.tool-see{margin:.2rem 0 0;padding-left:1.3rem}
-/* The search result preview. */
-.serp-form input,.serp-form textarea{width:100%;padding:.7rem .85rem;border-radius:var(--radius-md);
-  border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font:inherit;resize:vertical}
-.serp-form label{margin-top:.9rem}.serp-form label:first-child{margin-top:0}
-.serp-count{margin:.35rem 0 0;color:var(--text-mid);font-size:var(--t-sm)}
-.serp-count.over{color:var(--bad-text)}
-.serp-box{margin:0 0 1rem;padding:1.1rem 1.2rem;border-radius:var(--radius-lg);background:#fff;color:#202124;
-  font-family:Arial,Helvetica,sans-serif;max-width:600px;overflow-wrap:anywhere}
-.serp-site{font-size:14px;line-height:20px;color:#202124}.serp-site .serp-path{color:#4d5156}
-.serp-title{font-size:20px;line-height:26px;color:#1a0dab;margin:4px 0 3px}
-.serp-desc{font-size:14px;line-height:22px;color:#4d5156}
-.serp-cut{color:#b3261e;font-weight:700}
-.serp-copy{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:0 0 2rem}
-/* The one-page SEO checker's result. */
-.seo-result{margin:0 0 1.6rem}
-.seo-score-row{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;margin:0 0 1rem}
-.seo-score{margin:0;line-height:1}.seo-score-n{font-size:3rem;font-weight:800;color:var(--text)}
-.seo-score-of{font-size:var(--t-md);color:var(--text-mid);margin-left:.3rem}
-.seo-score-what{margin:0;color:var(--text-mid);flex:1 1 14rem;overflow-wrap:anywhere}
-.seo-top{margin:0 0 1rem;padding:1rem 1.2rem;border:1px solid var(--bad);border-radius:var(--radius-lg);background:var(--surface)}
-.seo-top p{margin:0 0 .4rem}.seo-top-h{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--bad-text)}
-.seo-top-label{font-weight:700;color:var(--text)}.seo-top-detail{color:var(--text-mid);overflow-wrap:anywhere}
-.seo-all{margin:0 0 .8rem}.seo-all summary{cursor:pointer;font-weight:600}
-.trace-url{overflow-wrap:anywhere;word-break:break-word}
-.checker-share{margin:-1rem 0 2rem;padding:1rem 1.2rem;border:1px solid var(--border-strong);
-  border-radius:var(--radius-lg);background:var(--surface)}
-.checker-share p{margin:.3rem 0 .5rem}
-.checker-share-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:0 0 .9rem}
-.checker-share input,.checker-share textarea{flex:1 1 14rem;min-width:0;padding:.55rem .75rem;
-  border-radius:var(--radius-md);border:1px solid var(--border-strong);background:var(--surface-2);
-  color:var(--text);font:inherit;font-size:.88rem}
-.checker-share textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 .6rem;resize:vertical;
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.checker-table .verdict{font-weight:600;overflow-wrap:anywhere}
-.checker-table .verdict.yes{color:var(--ok)}.checker-table .verdict.no{color:var(--bad-text)}
-/* On a phone each crawler is a card: its name, then the answer, then what a
-   block costs. Four columns at 375px put the answer off-screen. */
-@media(max-width:600px){
-  .checker-table{min-width:0;width:100%}
-  .checker-table thead{display:none}
-  .checker-table,.checker-table tbody,.checker-table td{display:block}
-  .checker-table tr{display:flex;flex-direction:column;gap:.3rem;padding:.85rem 0;border-bottom:1px solid var(--border)}
-  table.cmp.checker-table td{border:0;padding:0}
-  .checker-table td:nth-child(2){display:none}
-  .checker-table td.verdict{order:1}
-  .checker-table td:nth-child(3){order:2;color:var(--text-mid)}
-}
-.buy-block.compact .price-big{font-size:2rem}.buy-block.compact .price-pay4{font-size:.8rem}
-.cta-band .price-line{justify-content:center}
-@media(max-width:480px){.price-pay4{flex-basis:100%}}
-@media(max-width:480px){
-  a:is(.btn,.btn-ghost)[href^="/dl/"]{max-width:100%;padding-inline:.35rem;letter-spacing:-.02em}
-  a.btn[href^="/dl/"][data-ev-button^="learn-"]{font-size:clamp(.8125rem,4vw,.9375rem);letter-spacing:-.04em;min-height:44px;align-content:center}
-  .callout a.btn-ghost.btn-lg[href^="/dl/"]{font-size:.9375rem}
-  a.btn[href^="/dl/"][data-ev-button="learn-seo-audit-box"]{margin-inline:-1rem;max-width:calc(100% + 2rem);padding-inline:.2rem;font-size:clamp(.75rem,3.7vw,.9375rem)}
-}
-#buy{scroll-margin-top:4.5rem}.buy-block .hero-cta{margin-bottom:.7rem}
-.founding-note{margin:.2rem 0 .5rem}.founding-note code{font-size:.92em}
-.price-anchor{margin:.2rem 0 .5rem}
-.cta-band .buy-block .hero-cta{justify-content:center}
-.callout .buy-block{margin-top:.9rem}
-.buy-strip{margin:2.4rem 0 0;padding:1rem 1.2rem;border:1px solid var(--border);border-radius:var(--radius-lg);font-size:var(--t-md)}
-.buy-strip p{margin:0}
-ol.steps{margin:0 0 2rem;padding-left:1.4rem}ol.steps>li{margin:0 0 1rem}ol.steps .buy-block{margin-top:.8rem}
-.btn-lg{padding:1rem 2.05rem;font-size:var(--t-lg);border-radius:var(--radius-lg);letter-spacing:-.01em}
-.hero-note{font-size:var(--t-base);color:var(--text-dim)}
-/* "Send the Mac link to yourself": phones only (PHONE_LINK, CEO 2026-10-02) */
-.phone-link{display:none;margin:.75rem 0 0;font-size:var(--t-base);color:var(--text-dim)}
-.phone-link button{font:inherit;color:var(--text);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media (max-width:760px),(hover:none) and (pointer:coarse){.phone-link{display:block}}
-
-/* Product mockup: an HTML replica of the app, not a screenshot. Stays sharp at
-   any density, weighs nothing, and follows the page theme. */
-.mock-rank{background:var(--brand-soft);color:var(--brand-light);font-size:var(--t-3xs);font-weight:700;
-  width:16px;height:16px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-
-/* Sections */
-/* AMBIENT MESH. Ported from outlier-site/index.html rather than guessed at.
-   Three things do the work there, and building this from screenshots got two
-   of them wrong:
-
-     1. `filter:blur(120px)` on each orb. Without it a radial-gradient is a
-        colored smudge; with it, it is light. This was the missing piece.
-     2. `position:fixed`, so the orbs stay put while the page scrolls past.
-        That is what "the gradient moves with the scrolling" actually is. The
-        content travels THROUGH a light field that does not move with it.
-     3. slow drift, 26-38s, a few vw of translate and ~1.1 scale. Long enough
-        that nothing appears to move while you look straight at it.
-
-   Outlier's hues are purple / magenta / indigo. Docket's are teal, cyan and
-   green. The same three-hue texture in its own palette, and the green is the
-   one the product already uses for a lane that passes. */
-.mesh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.mesh b{position:absolute;border-radius:50%;filter:blur(120px);opacity:.52}
-.mesh .m1{width:60vw;height:60vw;max-width:820px;max-height:820px;
-  background:radial-gradient(circle,rgba(45,212,191,.38),transparent 68%);
-  top:-22vw;left:-8vw;animation:drift1 26s ease-in-out infinite}
-.mesh .m2{width:52vw;height:52vw;max-width:720px;max-height:720px;
-  background:radial-gradient(circle,rgba(34,211,238,.24),transparent 66%);
-  top:-6vw;right:-12vw;animation:drift2 32s ease-in-out infinite}
-.mesh .m3{width:46vw;height:46vw;max-width:640px;max-height:640px;
-  background:radial-gradient(circle,rgba(74,222,128,.20),transparent 66%);
-  top:44vw;left:34vw;animation:drift3 38s ease-in-out infinite}
-@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vw) scale(1.12)}}
-@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-5vw,6vw) scale(1.08)}}
-@keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-4vw,-5vw) scale(1.15)}}
-.grid-ovl{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.05) 1px,transparent 0);
-  background-size:34px 34px;
-  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 0%,transparent 75%);
-  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 0%,transparent 75%)}
-.spectrum{height:1px;width:100%;background:var(--grad-line);opacity:.5;border:0;margin:0}
-/* Every section boundary is a gradient hairline rather than a flat rule: the
-   `.spectrum` idea from outlier-site, applied without touching the markup. */
-.sec::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;
-  background:var(--grad-line);opacity:.32;pointer-events:none}
-nav,article,footer,.hero-sec,.sec,.cta-band{position:relative;z-index:1}
-/* The open phone menu is absolutely positioned inside <nav>. With nav and the
-   article both at z-index 1, the article (later in the page) painted over the
-   menu, so its links showed through the hero text with no panel behind them.
-   Measured at 375px, 2026-09-29. The nav sits above the page instead. */
-nav{z-index:40}
-@media(prefers-reduced-motion:reduce){.mesh b{animation:none}}
-.sec{padding:var(--sec-y) 0;position:relative;isolation:isolate}
-.cta-band{position:relative;isolation:isolate}
-/* Hairlines between every section made the page read as a stack of boxes.
-   Space separates them now; a rule is used only where one is doing work. */
-.sec + .sec{border-top:1px solid var(--border)}
-.sec-head{text-align:center;max-width:41rem;margin:0 auto 2.6rem}
-.sec-head h2{font-family:var(--display);font-weight:600;
-  font-size:clamp(1.55rem,2.5vw,2.2rem);line-height:1.1;
-  letter-spacing:-.03em;margin:0 0 .85rem}
-.sec-head h2 em{font-style:normal;color:var(--brand-light)}
-.sec-head p{font-size:var(--t-lg);color:var(--text-mid);margin:0}
-.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:1rem}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem 1.5rem;
-  box-shadow:var(--lift);transition:border-color .18s,transform .18s,box-shadow .18s}
-.card:hover{border-color:var(--border-strong);transform:translateY(-2px);box-shadow:var(--lift-lg)}
-.card-ico{width:36px;height:36px;border-radius:var(--radius-md);background:var(--brand-soft);color:var(--brand-light);
-  display:flex;align-items:center;justify-content:center;margin-bottom:.85rem}
-.card h3{font-size:var(--t-lg);margin:0 0 .45rem}
-.card p{font-size:var(--t-md);margin:0;color:var(--text-mid)}
-.card.wide{grid-column:1/-1}
-
-/* Before/after: a list vs a sequence */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-@media(max-width:760px){.split{grid-template-columns:1fr}}
-.split-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.3rem 1.4rem;box-shadow:var(--lift);display:flex;flex-direction:column}
-.split-col.good{border-color:var(--brand)}
-.split-tag{font-size:var(--t-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--text-dim);margin-bottom:.8rem}
-.split-col.good .split-tag{color:var(--brand-light)}
-.split-list{list-style:none;margin:0;padding:0;font-size:var(--t-base)}
-.split-list li{padding:.42rem 0;border-bottom:1px solid var(--border);color:var(--text-mid);
-  display:flex;gap:.55rem;align-items:flex-start}
-.split-list li:last-child{border-bottom:0}
-.split-list .n{color:var(--brand-light);font-weight:700;font-family:var(--mono);font-size:var(--t-xs);flex:0 0 auto}
-.split-phase{font-size:var(--t-2xs);text-transform:uppercase;letter-spacing:.07em;color:var(--brand-light);
-  font-weight:700;padding-top:.6rem}
-
-/* Index chart, drawn from the measured dataset */
-.chart{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem 1.6rem;box-shadow:var(--lift)}
-.bar-row{display:grid;grid-template-columns:130px 1fr 46px;gap:0.8rem;align-items:center;margin-bottom:.62rem}
-.bar-lbl{font-size:var(--t-sm);color:var(--text-mid);text-align:right}
-.bar-track{height:9px;background:var(--surface-3);border-radius:0;overflow:hidden}
-.bar-fill{display:block;height:100%;border-radius:var(--radius-pill);
-  background:var(--brand)}
-.bar-val{font-size:var(--t-sm);font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
-.chart-note{font-size:var(--t-sm);color:var(--text-dim);margin:1.1rem 0 0}
-/* Prose inside a wide container. `.wrap-wide` is 1080px so a comparison
-   table is not cramped; a table wants that width and a sentence does not.
-   Measured on the live homepage at 1600px: the pricing caveat ran 1080px
-   wide across 316 characters, about 140 characters a line, and the chart
-   note 1027px. Ordinary paragraphs sit at 820px because .wrap caps them.
-   Found by probing a width the visual gate had never rendered.
-   The footer's "More from Kerr & Company" paragraph sits in the footer's
-   .wrap-wide too, so it takes the same cap rather than a style of its own. */
-.price-caveat,.chart-note,.claims-note,.foot-more{max-width:68ch}
-
-/* Email capture. Quiet on purpose: it sits after the buy CTA and must not
-   compete with it. Someone ready to buy should not be diverted into a form. */
-.sub{display:flex;gap:0.55rem;flex-wrap:wrap;align-items:flex-end;margin:1.1rem 0 .6rem}
-.sub-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.sub input[type=email]{flex:1 1 15rem;min-width:0;padding:0.6rem .8rem;
-  font:inherit;font-size:var(--t-md);color:var(--text);background:var(--surface);
-  border:1px solid var(--border);border-radius:var(--radius-sm)}
-.sub input[type=email]:focus-visible{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
-.sub .btn{flex:0 0 auto}
-.sub-fine{font-size:var(--t-sm);color:var(--text-dim);line-height:1.55;margin:.2rem 0 0}
-@media(max-width:34rem){.sub input[type=email]{flex:1 1 100%}.sub .btn{width:100%}}
-.win-wait{max-width:34rem;margin:1.6rem auto;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface)}
-.win-wait[hidden],.win-wait-row[hidden]{display:none}
-.win-wait-ask{display:block;font-size:var(--t-md);color:var(--text);margin:0 0 .7rem;line-height:1.5}
-.win-wait-row{display:flex;gap:.55rem;flex-wrap:wrap}
-.win-wait-row input[type=email]{flex:1 1 15rem;min-width:0;padding:.6rem .8rem;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--bg);color:var(--text);font:inherit}
-.win-wait-row input[type=email]:focus-visible{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
-.win-wait-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.win-wait-msg{font-size:var(--t-sm);color:var(--text-dim);margin:.5rem 0 0;min-height:1.2em}
-.win-wait-msg.is-bad{color:var(--bad-text)}
-@media(max-width:34rem){.win-wait-row input[type=email]{flex:1 1 100%}.win-wait-row .btn{width:100%}}
-.win-wait .btn,.win-wait-row input[type=email]{min-height:44px}
-.cta-band{text-align:center;padding:4.2rem 0}
-.cta-band h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.028em;margin-bottom:.7rem}
-.cta-band p{font-size:var(--t-lg);color:var(--text-mid);max-width:34rem;margin:0 auto 1.6rem}
-.cta-band .founder-note{font-size:var(--t-md);margin:2rem auto 0}
-.faq{padding:var(--sec-y) 0}
-.faq h2{margin:0 0 1.2rem}
-.faq-item{border-top:1px solid var(--border);padding:1.15rem 0}
-.faq-item h3{font-size:var(--t-lg);margin:0 0 .4rem}
-.faq-item p{font-size:var(--t-md);margin:0}
-
-/* Teal lighting, a frosted navigation bar, and button highlights. */
-
-/* 1. Light bleeding down from the top behind the hero, with a fainter pool off
-   to the right. Over the ruled grid, under the type. */
-.hero-sec::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(60% 55% at 50% 0%,rgba(45,212,191,.16),transparent 70%),
-             radial-gradient(35% 40% at 85% 10%,rgba(94,234,212,.06),transparent 70%)}
-
-/* 2. Frosted nav. It stays where it is rather than sticking: the founding-offer
-   bar already sticks to the top of every page, and two sticky bars at top:0 put
-   the nav under it. More see-through, so the glow and the grid show through it. */
-nav{background:rgba(7,12,13,.72);
-  -webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px)}
-
-/* 3. Buttons that glow: a top-lit gradient between Docket's two teals, a 1px
-   inset highlight and a soft teal shadow. --on-accent on #5EEAD4 is 13.1:1 and
-   on #2DD4BF 10.4:1, so the label clears AA everywhere on the gradient. */
-.btn{background:var(--brand) linear-gradient(180deg,#5EEAD4 0%,var(--brand) 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 34px -10px rgba(45,212,191,.6);
-  transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
-.btn:hover{background:var(--brand) linear-gradient(180deg,#5EEAD4 0%,var(--brand) 100%);filter:brightness(1.08);
-  transform:translateY(-1px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 40px -10px rgba(45,212,191,.75)}
-.btn-ghost{background:rgba(255,255,255,.03);transition:transform .15s ease,background .15s ease}
-.btn-ghost:hover{transform:translateY(-1px)}
-
-/* 4. Cards that lift: a faint top-lit fill, and on hover a 2px rise with a teal
-   ring and glow under the existing lift. */
-.card,.split-col{background:linear-gradient(180deg,var(--surface-2) 0%,var(--surface) 100%)}
-.card:hover,.split-col:hover{border-color:rgba(45,212,191,.28);
-  box-shadow:0 0 0 1px rgba(45,212,191,.12),0 30px 80px -30px rgba(45,212,191,.42),var(--lift-lg)}
-.split-col{transition:border-color .18s,transform .18s,box-shadow .18s}
-.split-col:hover{transform:translateY(-2px)}
-
-/* 5. The real report on a 3D stage: tilted back as it comes up the screen,
-   flat by the time it is half in view. Driven by the scroll itself
-   (animation-timeline), so no script is added; a browser without it, a phone
-   (where a tilt costs legibility) and reduced motion all get it flat. The
-   page's reveal script was tried first and flattens it as soon as 8% shows,
-   which is too soon to see. */
-.shot-stage{perspective:1600px}
-.shot-stage img{transform-origin:50% 0;
-  box-shadow:0 0 0 1px rgba(45,212,191,.18),0 40px 120px -30px rgba(45,212,191,.45),0 30px 60px -20px #000}
-@keyframes stage-in{from{transform:rotateX(14deg) scale(.98)}to{transform:none}}
-@supports (animation-timeline:view()){
-  @media(min-width:641px) and (prefers-reduced-motion:no-preference){
-    .shot-stage img{animation:stage-in linear both;animation-timeline:view();
-      animation-range:entry 0% cover 50%}}}
-
-@media(prefers-reduced-motion:reduce){
-  .btn,.btn:hover,.btn-ghost:hover,.split-col:hover{transform:none}}
-</style>
-"""
+# Keep the existing measure for notes injected by the build. The claims pass
+# also inspects the raw HTML, including this rule, before appending any copy.
+STYLE = """<style>.price-caveat,.chart-note,.claims-note,.foot-more{max-width:68ch}</style>"""
+SITE_STYLE = """<link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/check-engine-home.css">"""
+INNER_STYLE = SITE_STYLE + '\n<link rel="stylesheet" href="/css/check-engine-inner.css">'
 
 
-def _mark(size: int = 22, color: str = "var(--brand)") -> str:
-    """The Docket shield, inline so there is no extra request and no flash."""
-    return (
-        f'<svg viewBox="0 0 1024 1024" width="{size}" height="{size}" aria-hidden="true">'
-        f'<path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 '
-        f'C310 838 158 706 158 522 L158 242 Z" fill="{color}"/>'
-        f'<g fill="none" stroke="var(--bg)" stroke-width="112" stroke-linecap="round" '
-        f'stroke-linejoin="round"><path d="M348 636 L676 396"/>'
-        f'<path d="M540 388 L688 388 L688 536"/></g></svg>'
-    )
+SHIELD = '''<svg viewBox="0 0 1024 1024" width="38" height="38" aria-hidden="true"><path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 C310 838 158 706 158 522 L158 242 Z" fill="var(--brand)"/><g fill="none" stroke="var(--ink)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"><path d="M348 636 L676 396"/><path d="M540 388 L688 388 L688 536"/></g></svg>'''
+
+
+def redirect_page(raw: str) -> str:
+    """Style the single-destination fallback after the immediate redirect."""
+    viewport = '' if 'name="viewport"' in raw else '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    styles = (viewport + '<meta name="theme-color" content="#ffffff">\n'
+              '<link rel="stylesheet" href="/css/check-engine-home.css">\n'
+              '<style>.redirect{max-width:44rem;padding-block:8vh}.redirect>svg{margin-bottom:24px}'
+              '.redirect h1{margin-bottom:18px}.redirect p{font-size:22px}'
+              '.redirect footer{border-top:1px solid var(--ink, #102b29);padding-top:16px;margin-top:40px}'
+              '.redirect footer p{font-size:16px}.redirect a{display:inline-flex;min-height:44px;'
+              'max-width:100%;align-items:center}</style>\n')
+    return (raw.replace('<html lang="en">', '<html lang="en" class="check-engine-page">', 1)
+            .replace('</head>', styles + '</head>', 1)
+            .replace('<body>', f'<body class="wrap redirect">{SHIELD}', 1))
 
 
 #: The founding bar, on every page. Matthew, 2026-09-25 (relayed by the CEO):
@@ -2434,22 +1498,23 @@ body > #kc-founding-bar{height:0}
 @media(max-width:560px){.home-sale-slot{min-height:calc(2.88rem + 1px)}}
 </style>"""
 
-#: The section links, written once: the desktop row and the phone menu both
-#: print them, and two hand-kept lists are how one of them loses a link.
-#:
-#: 2026-12-16 (CEO, lever L13): the menu is five links and one button, down from eight links and one button. The three
-#: that left (The Index, Best, Fix it) are linked from the footer on every page instead, so no page lost an internal
-#: link to them; /index/ was already in the footer's first column.
-_NAV_LINKS = """<a href="/learn/">Learn</a>
-<a href="/vs/">Compare</a>
-<a href="/for/">For you</a>
-<a href="/about/">About</a>"""
-
-#: The one thing a visitor can try for free, in the menu on every page (the
-#: CEO's revenue pass, 2026-09-29: Docket cannot be tried free, the checker
-#: can, and 5 of 138 pages linked it). Listed first so it is the first thing
-#: in the phone menu too.
-_CHECKER_NAV = '<a href="/tools/" data-ev="Free check" data-ev-button="nav">Free tools</a>\n'
+# One header for the homepage and the inner pages. The footer carries
+# the remaining destinations, including For you and All comparisons.
+NAV = f"""<a class="skip" href="#main">Skip to content</a>
+<header class="wrap masthead">
+  <a class="brand" href="/" aria-label="{NAME}">
+    {SHIELD}
+    {SHORT} <span>SEO</span>
+  </a>
+  <nav aria-label="Main">
+    <a class="wide" href="/tools/" data-ev="Free check" data-ev-button="nav">Free tools</a>
+    <a class="wide" href="/learn/">Guides</a>
+    <a href="/pricing/">Pricing</a>
+    <a href="/download/#buy" data-ev="Buy" data-ev-button="nav">Buy</a>
+    <a href="/help/">Help</a>
+  </nav>
+</header>
+"""
 
 #: Pages whose INTERNAL links are frozen by a registered experiment. They get
 #: the menu and footer as they were, without the checker link. Empty since
@@ -2464,23 +1529,7 @@ LINK_ARMS: set = set()
 ANSWER_BOX_SKIP = {("vs", "screaming-frog-alternative")}
 
 
-def _nav(checker: bool) -> str:
-    links = (_CHECKER_NAV if checker else "") + _NAV_LINKS
-    return f"""<nav><div class="wrap-wide nav-inner">
-<a class="nav-brand" href="/" aria-label="Docket SEO">{_mark(23)}<span>Docket<i>SEO</i></span></a>
-<div class="nav-links">
-{links}
-</div>
-<details class="nav-more"><summary aria-label="Menu"><span aria-hidden="true">&#9776;</span></summary>
-<div class="nav-more-links">
-{links}
-</div></details>
-<a class="btn" href="/download/#buy" data-ev="Buy" data-ev-button="nav">Get Docket</a>
-</div></nav>"""
-
-
-NAV = _nav(True)
-NAV_ARM = _nav(False)
+NAV_ARM = NAV.replace('    <a class="wide" href="/tools/" data-ev="Free check" data-ev-button="nav">Free tools</a>\n', '')
 
 #: The one off-site link in the footer: the company that takes the payment.
 #: Dodo shows buyers "Kerr & Company" and the card statement reads
@@ -2505,13 +1554,12 @@ KERR_MORE_ARM = KERR_MORE
 EARN_LINK = ('<a href="https://kerrandcompanyholdings.com/affiliates/" rel="nofollow noopener">'
              'Earn with us</a>')
 
-FOOTER = f"""<footer><div class="wrap-wide">
-<div class="foot-grid">
-<div><h2 class="foot-h">Docket SEO</h2>
+FOOTER = f"""<footer><div class="foot"><div class="wrap">
+<div><h2 class="brand">{SHIELD} {SHORT} <span>SEO</span></h2>
 <a href="/">Overview</a><a href="/download/">Download Docket SEO</a>
 <a href="/pricing/">Price</a><a href="/facts/">Facts</a>
 <a href="/index/">The Docket Index</a><a href="/learn/what-docket-checks/">What it checks</a>__FOOT_CHECKER__</div>
-<div><h2 class="foot-h">Compare</h2>
+<div><h2 class="label">Compare</h2>
 <a href="/vs/screaming-frog-alternative/">vs Screaming Frog</a>
 <a href="/vs/se-ranking-vs-screaming-frog/">SE Ranking vs Screaming Frog</a>
 <a href="/vs/sitebulb-alternative/">vs Sitebulb</a>
@@ -2519,28 +1567,28 @@ FOOTER = f"""<footer><div class="wrap-wide">
 <a href="/vs/semrush-site-audit-alternative/">vs Semrush</a>
 <a href="/vs/">All comparisons</a>
 <a href="/mac-seo-audit-tool/">SEO audit tools for Mac</a></div>
-<div><h2 class="foot-h">Learn</h2>
+<div><h2 class="label">Learn</h2>
 <a href="/learn/ai-search-visibility/">AI search visibility</a>
 <a href="/learn/seo-audit/">What an SEO audit is</a>
 <a href="/learn/">All guides</a>
+<a href="/for/">For you</a>
 <a href="/best/">Best-of lists</a>
 <a href="/how-to/">How-to fixes</a></div>
-<div><h2 class="foot-h">Contact</h2>
+<div><h2 class="label">Contact</h2>
 <a href="/about/">About Docket</a>
 <a href="/contact/">Get in touch</a>
 <a href="/help/">Help</a><a href="/contact/">Support</a><a href="/faq/">FAQ</a>
 <a href="/bot/">Our crawler</a>
-<a href="{REPO}/issues">Issue tracker</a>
+<a href="{REPO}/issues">Issue tracker</a></div>
+<div class="footer-links small">
 <a href="/legal/privacy/">Privacy</a><a href="/legal/terms/">Terms</a>
 <a href="/legal/refunds/">Refunds</a>{EARN_LINK}</div>
-</div>
-<div class="foot-more">
+<div class="folio small">
 {KERR_MORE}
-</div>
 <div class="foot-bottom">
 <span>© 2026 Docket SEO · Audits run on your computer, and the reports stay there.</span>
-<span>{_mark(15, "var(--text-dim)")}</span>
-</div></div></footer>"""
+</div>
+</div></div></div></footer>"""
 
 FOOTER_ARM = FOOTER.replace("__FOOT_CHECKER__", "").replace(KERR_MORE, KERR_MORE_ARM)
 assert KERR_MORE_ARM in FOOTER_ARM
@@ -2804,36 +1852,6 @@ PHONE_DOWNLOAD_STYLE = '''<style id="phone-download-style">
 .phone-download{display:none}
 @media (max-width:700px){
   .phone-download{display:block;margin:.75rem 0 1rem}
-  /* rule 68 row 22 (the CEO, 24 Nov 2026): on a phone Buy is the filled button and "Send myself the link" is the outline one
-     under it, both inside the first 812px: heading, sale sentence, Buy, the link block, then the rest. It was the other way
-     round from 23 Nov (rule 77); the 14 days after the swap measure Buy clicks against Send Mac Link taps (button phone-card). */
-  .price-card{display:flex;flex-direction:column}
-  .price-card>*{order:5}
-  .price-card>.price-card-h{order:1}
-  .price-card>.price-line{order:2}
-  .price-card>.hero-cta{order:3}
-  .price-card>.phone-download{order:4;margin:.6rem 0 .6rem}
-  .price-card .phone-download p{margin:0 0 .6rem;font-size:var(--t-base)}
-  .price-card .phone-download [data-phone-copy]{display:none}
-  .price-card .phone-download .btn{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--border-strong)}
-  .hero-sec [data-ev-button="home-try-free"],
-  .hero-sec [data-ev-button="home-hero-win"],
-  .hero-sec .phone-link,.hero-sec .mac-alt{display:none}
-  .hero-sec .hero-dl{display:none}
-}
-@media (max-width:700px) and (pointer:coarse){
-  .phone-download .btn,.phone-download .btn-ghost{min-height:44px}
-}
-/* The sale bar adds 45px above the header on a phone, which left Buy's last 17px under the 812px fold at 375 on the
-   live page (measured 2026-11-23, build dd237ab1dcb6). Tighter spacing in the card and above it brings it back inside. */
-@media (max-width:480px){
-  .hero-sub{margin-bottom:1rem}
-  .hero-main>.hero-note{margin:0 0 .55rem}
-  .price-card{padding:.95rem 1rem .8rem}
-  .price-card-h{font-size:1.05rem;margin-bottom:.4rem}
-  .price-card .price-line{margin-bottom:.6rem}
-  .price-card .phone-download p{font-size:var(--t-sm);margin:0 0 .5rem}
-  .price-card .hero-pills{margin-bottom:.4rem}
 }
 </style>'''
 
@@ -3202,46 +2220,46 @@ def _reserve_line():
     return re.sub(r"\d", "\u2007", max(pairs, key=len))
 
 
+CHECKOUT_CTA_STYLE = """<style>.checkout-price small[hidden]{display:block!important;visibility:hidden}</style>
+"""
 OFFER_STYLE = """<style>
 .btn>.offer-slot,.btn-ghost>.offer-slot,.offer-then{display:inline-grid;max-width:100%;vertical-align:top;grid-template-columns:minmax(0,auto)}
 .offer-slot>*{grid-area:1/1;overflow-wrap:anywhere;white-space:normal}
-.btn>.offer-slot::before,.btn-ghost>.offer-slot::before,.offer-then::before{content:"__APP__";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
+.btn>.offer-slot::before,.btn-ghost>.offer-slot::before,.offer-then::before{content:"__THEN__";grid-area:1/1;visibility:hidden;white-space:normal;overflow-wrap:anywhere}
 .btn>.bundle-slot::before,.btn-ghost>.bundle-slot::before{content:"__BUNDLE__"}
-.offer-then::before{content:"__THEN__"}
 .checkout-price .offer-then::before{font-weight:700}
 .offer-then [hidden]{display:none!important}
-.offer-then [data-sale-then]{white-space:nowrap}
+[data-sale-then]{white-space:nowrap}
 td [data-offer-once][hidden]{display:inline!important;visibility:hidden}
 a>.offer-slot{margin-inline-start:.35em}
 a>.bundle-slot{margin-inline-start:0}
 .btn>.offer-slot,.btn-ghost>.offer-slot{display:grid;margin:0;font-size:.875em;line-height:1.35}
 .btn:has(.offer-slot),.btn-ghost:has(.offer-slot){white-space:normal;max-width:100%}
 </style>
-""".replace("__APP__", _reserve("checkengine")).replace("__BUNDLE__", _reserve("bundle")).replace("__THEN__", _reserve_line())
+""".replace("__BUNDLE__", _reserve("bundle")).replace("__THEN__", _reserve_line())
 OFFER_GUARD = ('<script>\n'
                + checkout_runtime(OFFER)
                + '</script>\n')
 
 
 def offer_fragment(main: str) -> str:
-    """Mark prose and inline Buy prices. Preserve existing checkout rows and non-text content."""
+    """Mark each prose price once. The panel owns its price, not every link to Buy."""
     def mark(match):
-        if match["link"]:
-            return match["link"] + f'<span class="offer-slot" data-kc-cta><span data-checkout-price="checkengine">{OFFER["text"]}</span></span></a>'
-        if match["copy"]:
-            kind = "sentence" if match["copy"].endswith(".") else "compact"
-            return f'<span class="offer-slot" data-kc-cta><span data-offer-copy="{kind}">{match["copy"]}</span></span>'
-        return match[0]
+        if not match["copy"]:
+            return match[0]
+        price = (f'<span class="offer-slot" data-kc-cta><span data-offer-copy="sentence">'
+                 f'{price_sentence()}</span>{_then()}</span>')
+        # A standalone price cell also states the payment frequency during a sale.
+        if match["cell"]:
+            hidden = "" if OFFER["sale"] else " hidden"
+            price += f'<small data-offer-once{hidden}> Pay once.</small>'
+        return price
 
-    main = re.sub(
-        r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<div class="checkout-cta"[^>]*>.*?</a></div>|<p class="hero-buy-line".*?</p>'
-        r'|<span data-(?:checkout-price|offer-copy)=[^>]+>.*?</span>'
-        r'|(?P<link><a\b[^>]* href="/buy/\?src=[^>]+>(?:(?!</a>|<span class="offer-slot").)*)</a>'
-        r'|<[^>]+>|(?P<copy>' + re.escape(PRICE_COMPACT) + r'\.?)', mark, main, flags=re.S)
-    # A comparison cell must specify the payment frequency even during a promotion.
-    hidden = "" if OFFER["sale"] else " hidden"
-    return re.sub(r'(<td[^>]*>(?:<strong>)?<span class="offer-slot"[^>]*><span data-offer-copy="compact">[^<]+</span></span>)(?=(?:</strong>)?</td>)',
-                  rf'\1<small data-offer-once{hidden}> Pay once.</small>', main)
+    return re.sub(
+        r'<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<p class="hero-buy-line".*?</p>'
+        r'|<(span|strong) data-(?:checkout-price|offer-copy)=[^>]+>.*?</\1>'
+        r'|<[^>]+>|(?P<copy>' + re.escape(PRICE_COMPACT) + r')(?:\.|(?=(?P<cell>(?:</strong>)?</td>)))?',
+        mark, main, flags=re.S)
 
 
 def offer_markup(html: str) -> str:
@@ -3272,15 +2290,6 @@ def bare_css(html: str) -> str:
 #: One slim sale line under the header of a guide or inner page, so the sale is seen without scrolling (22 Dec 2026).
 #: The words sit in the same span as every other inline sale line, so the offer script rewrites them at each sale change;
 #: data-offer-once makes it hide the whole strip when no sale runs. The height is fixed, so neither change moves the page.
-SALE_STRIP_STYLE = ('<style>.sale-strip{display:flex;align-items:center;justify-content:center;gap:.6rem;height:2.25rem;'
-                    'padding:0 .5rem;overflow:hidden;white-space:nowrap;font-size:.8125rem;line-height:1.2;'
-                    'background:var(--surface-2);border-bottom:1px solid var(--border);color:var(--text)}'
-                    '.sale-strip[hidden]{display:none}'
-                    '.sale-strip a{display:inline-flex;align-items:center;height:1.75rem;font-weight:700;'
-                    'color:var(--brand);text-decoration:underline}'
-                    '.sale-strip .ss-short{display:none}'
-                    '@media(max-width:430px){.sale-strip .ss-long{display:none}.sale-strip .ss-short{display:inline}}'
-                    '</style>')
 #: Pages that sell or take the order themselves, and pages a buyer is only passing through.
 SALE_STRIP_SKIP = {"", "pricing", "download", "buy", "dl", "thank-you", "public-site-check"}
 #: A page whose own sale line has fewer visible characters than this ahead of it already shows the line on a phone's
@@ -3300,10 +2309,10 @@ def sale_line_is_near_the_top(main: str) -> bool:
 
 def sale_strip() -> str:
     hidden = "" if OFFER["sale"] else " hidden"
-    return (f'{SALE_STRIP_STYLE}\n<aside class="sale-strip" aria-label="Sale" data-offer-once{hidden}>'
-            f'<span data-checkout-price="checkengine">{OFFER["text"]}</span>'
+    return (f'<div class="sale-slot"><aside class="sale-strip" aria-label="Sale" data-offer-once{hidden}>'
+            f'<span>{checkout_line()}</span>'
             '<a href="/pricing/"><span>Get <span class="ss-long">Check Engine</span><span class="ss-short">it</span></span></a>'
-            '</aside>\n')
+            '</aside></div>\n')
 
 
 def add_sale_strip(html: str, cat: str, slug: str, filename: str) -> str:
@@ -3335,6 +2344,8 @@ def render(
     h1: str,
     crumb: str,
     body: str,
+    # The opening copy and purchase panel share a row on sales pages.
+    sales_intro: tuple[str, str] | None = None,
     published: str | None = None,
     modified: str | None = None,
     schema_type: str = "Article",
@@ -3379,7 +2390,7 @@ def render(
 </main></body>
 </html>
 """
-        return _write_page(path_parts, filename, html)
+        return _write_page(path_parts, filename, redirect_page(html))
 
     phone_download = filename == "index.html" and (cat, slug) in {("", ""), ("download", ""), ("tools", "website-checker")}
     home_page = (cat, slug, filename) == ("", "", "index.html")
@@ -3430,7 +2441,8 @@ def render(
         published = _published_for("/".join(path_parts) or ".")
     # The page's own newest date is a floor for when it last changed (row 19; see `content_date`). Read from what the
     # article shows under its byline: the body, the FAQ and the closer.
-    _own = content_date(body + " ".join(f"{q} {a}" for q, a in (faq or [])) + closer)
+    article_content = "".join(sales_intro or ()) + body
+    _own = content_date(article_content + " ".join(f"{q} {a}" for q, a in (faq or [])) + closer)
     if _own and published and _own > max(published, modified or ""):
         modified = _own
     url = BASE + "/" + ("/".join(path_parts) + "/" if path_parts else "")
@@ -3438,14 +2450,14 @@ def render(
 
     # The Offer rides along only where a visitor can see the number it states.
     # Include the FAQ and closing CTA, which are visible after the authored body.
-    price_copy = body + closer + " ".join(answer for _, answer in (faq or []))
+    price_copy = article_content + closer + " ".join(answer for _, answer in (faq or []))
     # A sister app can have the same price. Its offer is not an offer for this app.
     price_copy = re.sub(r"<li data-sister-offer>.*?</li>", "", price_copy, flags=re.S)
     shows_price = ((cat, slug) not in {("", "dl"), ("", "thank-you")}
                    and price_sentence() in re.sub(r"<[^>]+>", "", price_copy))
     # The same rule for the free version: the Free offer rides along only where
     # the page states what free is.
-    blocks = [_entity_schema(with_offer=shows_price, with_free=FREE_LINE in body)]
+    blocks = [_entity_schema(with_offer=shows_price, with_free=FREE_LINE in article_content)]
     crumb_schema = _breadcrumb_schema(crumb)
     if crumb_schema:
         blocks.append(crumb_schema)
@@ -3498,7 +2510,7 @@ def render(
     faq_html = ""
     if faq:
         items = "".join(
-            f'<div class="faq-item"><h3>{q}</h3><p>{a}</p></div>' for q, a in faq
+            f'<details class="faq-item"><summary><h3>{q}</h3></summary><p>{a}</p></details>' for q, a in faq
         )
         # `.wrap` matters here: every other block on the page is inside one, and
         # the FAQ was emitted bare. On a wide window it ran flush to both edges
@@ -3506,12 +2518,12 @@ def render(
         # and below it stayed centred — visible immediately in a screenshot and
         # invisible to every gate, because nothing overflowed and no link broke.
         faq_html = (f'<section class="faq" id="faq"><div class="wrap">'
-                    f'<h2>Common questions</h2>{items}</div></section>')
+                    f'<h2>Common questions</h2><div class="questions">{items}</div></div></section>')
 
     if faq:
         qa = ",".join(
             '{"@type":"Question","name":"' + esc(q) + '",'
-            '"acceptedAnswer":{"@type":"Answer","text":"' + esc(a) + '"}}'
+            '"acceptedAnswer":{"@type":"Answer","text":"' + esc(faq_answer(a)) + '"}}'
             for q, a in faq
         )
         blocks.append(
@@ -3527,7 +2539,7 @@ def render(
         if (cat, slug) not in ANSWER_BOX_SKIP and (cat, slug) not in LINK_ARMS:
             lead, h2, rest = body.partition("<h2")
             if h2 and 'class="buy-block' not in lead:
-                free = (FREE_DL_STYLE + FREE_SHORT_LINE) if (cat, slug) in FREE_LINE_PAGES else ""
+                free = FREE_SHORT_LINE if (cat, slug) in FREE_LINE_PAGES else ""
                 body = lead + free + answer_box(_src) + h2 + rest
     if not noindex:
         body = with_top_buy(body, cat, slug, h1)
@@ -3542,9 +2554,13 @@ def render(
         closing = "</article>"
     else:
         body_class = ""
-        opening = (f'<article><div class="{wrap_class}">'
-                   f'<div class="crumb">{crumb}</div><h1>{h1}</h1>'
-                   + _byline(published, modified))
+        heading = f'<div class="crumb">{crumb}</div><h1>{h1}</h1>' + _byline(published, modified)
+        if sales_intro:
+            intro, purchase = sales_intro
+            opening = (f'<article><div class="wrap guide"><div class="guide-copy">{heading}{intro}</div>'
+                       f'{purchase}</div>\n<div class="{wrap_class}">')
+        else:
+            opening = f'<article><div class="{wrap_class}">{heading}'
         closing = "</div></article>"
 
     social_title = title if social_title_matches_title else h1
@@ -3557,7 +2573,7 @@ def render(
         part.lower() for part in page_parts
     ):
         sale_bar = checkout_tag(OFFER)
-    checkout_style = CHECKOUT_CTA_STYLE + "\n" if 'class="checkout-cta"' in body + closer else ""
+    has_checkout = 'class="checkout-cta"' in price_copy
     # The parser has seen every link at the foot of the page. Do not wait for
     # a deferred widget to finish before adding the visit source to downloads.
     tool_downloads = browser_only and cat == "tools" and 'href="/dl/?src=' in body + closer
@@ -3568,7 +2584,7 @@ def render(
         if tool_downloads:
             analytics += EVENTS
     html = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="check-engine-page">
 <head>
 <meta charset="UTF-8">
 {WIN_HEAD_JS}
@@ -3583,11 +2599,11 @@ def render(
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{title}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="theme-color" content="#070C0D">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <meta name="build-id" content="__BUILD_ID__">
 {robots}{f'<link rel="canonical" href="{url}">' if not noindex else ''}
-<link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+{INNER_STYLE}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -3604,13 +2620,10 @@ def render(
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{BASE}/og.png?v={OG_VERSION}">
 {STYLE}{strip_no_script}{chr(10) + PHONE_DOWNLOAD_STYLE if phone_download else ""}{chr(10) + HOME_SALE_STYLE if home_sale else ""}
-{HOME_PROOF_STYLE + chr(10) if home_page else ""}{OFFER_STYLE if sale_bar else ""}{checkout_style}{schema}
-{sale_bar if checkout_style else ''}{analytics}
-{"" if browser_only else META_PIXEL}{'' if checkout_style else sale_bar}</head>
+{HOME_PROOF_STYLE + chr(10) if home_page else ""}{CHECKOUT_CTA_STYLE if has_checkout else ""}{OFFER_STYLE if sale_bar else ""}{schema}
+{sale_bar if has_checkout else ''}{analytics}
+{"" if browser_only else META_PIXEL}{'' if has_checkout else sale_bar}</head>
 <body{body_class}>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="mesh" aria-hidden="true"><b class="m1"></b><b class="m2"></b><b class="m3"></b></div>
-<div class="grid-ovl" aria-hidden="true"></div>
 {'<div class="home-sale-slot" aria-hidden="true"></div>' + chr(10) if home_sale else ''}{NAV_ARM if (cat, slug) in LINK_ARMS else NAV}
 {OFFER_GUARD if sale_bar else ""}<main id="main">
 {opening}
@@ -3620,27 +2633,7 @@ def render(
 {(FOOTER_ARM if (cat, slug) in LINK_ARMS else FOOTER).replace(EARN_LINK, EARN_LINK if (cat or slug) else "")}{chr(10) + PHONE_DOWNLOAD_JS if phone_download else ""}
 {landing}{BUY_ATTRIBUTION_JS + chr(10) if 'href="/buy/?src=' in price_copy else ''}{"" if browser_only or (cat, slug) == ("", "thank-you") else FOUNDING_MOUNT}
 <script>
-/* Scroll reveal. Every reference site animates content in; this one shipped no
-   behavioral JavaScript at all, which is part of why it read as inert.
-
-   THREE FAILSAFES, because a reveal that does not fire is content nobody can
-   read, and this project's own tooling has been bitten by exactly that: the
-   portfolio screenshot tool once captured 10,500px of blank because an
-   IntersectionObserver never fired for offscreen sections, and the file passed
-   every check because it was the right height and a plausible size.
-     1. the hiding class is added BY this script, so with JS off, blocked, or
-        still parsing, nothing is hidden and the page is simply static;
-     2. reduced-motion, or no IntersectionObserver, returns before anything is
-        hidden at all;
-     3. a hard timeout reveals everything after 1.4s whatever the observer did,
-        so the worst case is an un-animated page, never an empty one. */
 (function () {{
-  /* A looping autoplay video is motion nobody asked for, and CSS cannot stop
-     it. `prefers-reduced-motion` can hide or freeze almost anything except a
-     playing <video>. So the script pauses it and rewinds to the poster frame,
-     which is a real frame of the same run, so nothing is lost.
-     A sister site carries ten prefers-reduced-motion blocks to this file's
-     two; this is the one that was actually missing something. */
   try {{
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {{
       document.querySelectorAll('video[autoplay]').forEach(function (v) {{
@@ -3648,71 +2641,6 @@ def render(
       }});
     }}
   }} catch (e) {{ /* a video that keeps playing is not worth throwing over */ }}
-  /* GRANULARITY IS THE EFFECT. Measured on a sister site: 51 revealed units,
-     median height 171px, SIX in view at once. This page had 31 large ones and
-     only TWO in flight at any scroll position, which is why it read as sections
-     popping rather than a page assembling itself. Adding the smaller units (
-     the faq rows, the chart rows, the ranked rows, the notes) roughly doubles
-     the count without touching any markup. */
-  var SEL = '.sec-head, .card, .split-col, .shot, .chart, .stat, .hero-media, .rank-demo,'
-          + '.faq-item, .bar-row, .rank-row, .hero-note, .cta-shot, .coverage,'
-          + '.wrap-tbl, .callout, figure,'
-          /* ARTICLES ARE 57 OF THE 58 PAGES and were getting almost none of
-             this: measured 2-4 reveal units each, none of them in the viewport
-             at load, so the 1.4s failsafe revealed them and nothing ever
-             animated. The list above is homepage-shaped (`.card`, `.chart`,
-             `.rank-row`), and an article is <h2>, <h3>, <pre> and prose.
-
-             HEADINGS AND BLOCKS ONLY, never <p>. Fading in body text as
-             somebody reads it is a different and worse thing than a section
-             arriving; the point is to animate structure, not sentences. */
-          + 'article h2, article h3, article pre, article .lede,'
-          + 'article table, article blockquote';
-  var els = [].slice.call(document.querySelectorAll(SEL));
-  if (!els.length) return;
-  var show = function (e) {{ e.classList.add('is-in'); }};
-  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !window.IntersectionObserver) return;
-  /* Nothing on the first screen is hidden at load to be faded in: a visitor should see the page, not wait for it. */
-  var fold = window.innerHeight;
-  els = els.filter(function (e) {{ return e.getBoundingClientRect().top >= fold; }});
-  if (!els.length) return;
-  els.forEach(function (e) {{ e.classList.add('will-reveal'); }});
-  /* Outlier staggers by hand: 15 elements carry .d1, 9 carry .d2, 4 carry .d3,
-     at .08/.16/.24s. Deriving it from position in the parent gets the same
-     cascade with no markup: the second sibling waits .08s, the third .16s, the
-     rest .24s, so a row of cards arrives in sequence rather than as a block. */
-  els.forEach(function (e) {{
-    if (!e.parentElement) return;
-    var sibs = [].slice.call(e.parentElement.children).filter(function (c) {{
-      return c.classList.contains('will-reveal');
-    }});
-    var i = sibs.indexOf(e);
-    if (i === 1) e.classList.add('rd1');
-    else if (i === 2) e.classList.add('rd2');
-    else if (i > 2) e.classList.add('rd3');
-  }});
-  /* TWO-WAY, and the observer is deliberately NOT unobserved. That call is
-     what made this one-shot: the page filled in on the way down and stayed
-     filled. Outlier toggles on both edges so content leaves the way it came. */
-  var ran = false;
-  var io = new IntersectionObserver(function (entries) {{
-    ran = true;
-    entries.forEach(function (x) {{ x.target.classList.toggle('is-in', x.isIntersecting); }});
-  }}, {{ rootMargin: '0px 0px -8% 0px', threshold: 0.08 }});
-  els.forEach(function (e) {{ io.observe(e); }});
-  /* THE FAILSAFE HAD TO GET MORE PRECISE. "nothing is revealed yet" is not the
-     same as "the observer never ran": on an article page every revealed unit is
-     below the fold at load, so nothing was intersecting, the failsafe concluded
-     the observer was dead and pinned all of them visible permanently, which
-     silently disabled the two-way behavior on 57 of the 58 pages.
-
-     IntersectionObserver invokes its callback once for every element it is
-     given, intersecting or not, so a flag set inside the callback is a direct
-     answer to "did this run". */
-  setTimeout(function () {{
-    if (!ran) els.forEach(show);
-  }}, 1400);
 }})();
 </script>
 </body>
@@ -3720,6 +2648,11 @@ def render(
 """
 
     html = brand_html(html)
+    if faq:
+        # The raw offer checker pairs this generated marker in both HTML
+        # and FAQ JSON-LD. Leave all other JSON closing tags escaped.
+        marker = _then()
+        html = html.replace(marker.replace("</", "<\\/"), marker)
     if FORMERLY:
         html = html.replace('<div class="foot-bottom">', '<p>' + FORMERLY + '</p><div class="foot-bottom">', 1)
         if (cat, slug) in {("", ""), ("about", "")} and filename == "index.html":

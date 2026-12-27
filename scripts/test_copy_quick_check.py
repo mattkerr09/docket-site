@@ -365,7 +365,11 @@ def main():
         assert ids['website-copy']['_text'] == 'Copy this summary'
         assert 'hidden' in ids['website-copy'] and 'disabled' in ids['website-copy']
         # The shared .btn-ghost display rule overrides the browser's hidden style.
-        assert '#website-copy[hidden]{display:none}' in raw
+        # Since the redesign one shared rule does it, in a stylesheet this page links.
+        assert '<link rel="stylesheet" href="/css/check-engine-home.css">' in raw
+        shared = (destination / 'site/css/check-engine-home.css').read_text()
+        assert ':where(.check-engine-page) [hidden]:not([data-checkout-time]) { display:none !important }' in shared
+        assert re.search(r'<html[^>]*class="[^"]*\bcheck-engine-page\b', raw)
         section = re.search(r'<section\b[^>]*id="website-result".*?</section>', raw, re.S)[0]
         assert 'id="website-copy"' in section
         assert ids['website-copy-status']['role'] == 'status'

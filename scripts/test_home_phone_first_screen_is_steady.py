@@ -159,8 +159,9 @@ async function checkOtherPages(page) {
   assert.equal(await page.locator('[data-checkout-price="crisp"]').textContent(), api.offer(first.starts, 'crisp'));
   assert.equal(await page.locator('[data-checkout-price="outlier"]').textContent(), offer);
   await page.goto(origin + '/learn/seo-audit/');
-  const inlineOffer = page.locator('main a[href^="/buy/?src="] ' + offerSelector).first();
-  assert.equal(await inlineOffer.textContent(), offer);
+  const box = page.locator('main .answer-box');
+  assert.equal(await box.locator('a[data-ev="Buy"]').innerText(), 'Buy Check Engine');
+  assert.equal(await box.locator('p').textContent(), offer + '. ' + api.after(first.starts, 'checkengine') + ' 30-day refund.');
 }
 
 async function checkDateChange(page, route) {

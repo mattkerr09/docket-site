@@ -31,7 +31,7 @@ sys.path.append(str(HERE / "articles"))
 import facts as F  # noqa: E402
 import platform_feeds  # noqa: E402
 from render import BASE, DATA, MAC_HW, MACOS, OFFER, PRICE, PROCESSOR, SITE, SUPPORT_EMAIL, WINDOWS, render, with_next_step  # noqa: E402
-from render import DOWNLOAD_TARGETS, LANDING_SOURCE_PATTERN  # noqa: E402
+from render import DOWNLOAD_TARGETS, LANDING_SOURCE_PATTERN, redirect_page  # noqa: E402
 from render import content_date as _content_date  # noqa: E402
 
 import about  # noqa: E402
@@ -1272,11 +1272,12 @@ def _thank_you_xsell() -> str:
     checkout as well." BELOW the key steps and the support line, never above: this page is the handover, and what a
     buyer must do next comes first. Hub buy links only, nofollow, and no link to a sibling domain (verify_sibling_links:
     only /about/ may). Base prices come from data/bundle.json."""
-    from render import HUB, app_price
+    from render import HUB, app_price, sister_then
 
     def item(name: str, key: str, slug: str, blurb: str) -> str:
         return (f'<li data-sister-offer><strong>{name}</strong>: {blurb} '
-                f'<span class="offer-slot"><span data-checkout-price="{slug}">{app_price(key)}</span></span>. '
+                f'<span class="offer-slot" data-kc-cta><span data-checkout-price="{slug}">{app_price(key)}</span>'
+                f'.{sister_then(slug)}</span> '
                 f'<a href="{HUB}/buy/{slug}?src=ty-docket-xsell" rel="nofollow" data-ev="Buy" '
                 f'data-ev-button="ty-docket-xsell-{slug}">Buy {name.split()[0]}</a></li>')
     return f"""
@@ -1647,7 +1648,7 @@ def download_redirect() -> Path:
     free = FREE_LINE.partition(". Pro:")[0].removeprefix("Free: ")
     body = f"""
 <p id="dl-retry" hidden>If it did not start, try again. <a id="dl-go" href="{fallback}" aria-label="{labels[DMG]}">{labels[DMG]}</a>.</p>
-<noscript><style>#dl-mac,#dl-windows,#dl-extension{{display:block}}</style></noscript>
+<noscript><style>#dl-mac,#dl-windows,#dl-extension{{display:block!important}}</style></noscript>
 <div id="dl-choices">
 <p>Choose a download for your computer.</p>
 <ul>
@@ -1794,20 +1795,12 @@ and a license bought in the sale is never asked to pay the difference later.</p>
         if founding else
         """<p>You pay once, at the price shown on the day you buy. Nothing renews, nothing is taken when the price
 changes, and a license bought at an earlier price is never asked to pay a difference later.</p>""")
-    body = f"""
-<style>
-/* On a phone the price and Buy come right after the headline, before the byline and the opening paragraphs. */
-@media (max-width:640px){{
-  article>.wrap{{display:flex;flex-direction:column}}
-  article>.wrap>*{{min-width:0;max-width:100%}}
-  article>.wrap>.crumb,article>.wrap>h1{{order:-2}}
-  article>.wrap>.buy-block{{order:-1}}
-}}
-</style>
-<p class="lede">Pay once for the full fix plan and PDF report. No subscription.</p>
+    intro = f"""<p class="lede">Pay once for the full fix plan and PDF report. No subscription.</p>
 <p>Check Engine SEO is an SEO audit app for Mac and Windows, sold as a one-time purchase: no subscription, one license for
 {F.licence_covers()}, and a {REFUND_DAYS}-day refund.</p>
-{buy_block("pricing-page", try_app="pricing-page-try-free", phone=False, sale_first=True, free_line=True)}
+"""
+    purchase = buy_block("pricing-page", try_app="pricing-page-try-free", phone=False, sale_first=True, free_line=True)
+    body = f"""
 <p class="hero-note"{' data-founding-until="' + bundle["founding_ends_at"] + '"' if founding else ""}>{bundle_line}.</p>
 <p class="hero-note">Bought it already? {installer_link("pricing-page", f"Get the {DMG_SIZE} download")}{(f' or {installer_link("pricing-page-windows", "the " + WIN_SETUP_SIZE + " {system} installer", to=WIN_SETUP)}') if WINDOWS else ''} and paste the key from your receipt.</p>
 <p><a href="/vs/bumblecrawl-alternative/">Compare Check Engine and BumbleCrawl</a>, or see
@@ -1876,6 +1869,7 @@ of the Kerr &amp; Company site (kerrandcompanyholdings.com/affiliates), linked f
               "The free version scores your site and names every problem."),
         h1="Check Engine SEO pricing: pay once, no subscription",
         crumb='<a href="/">Docket</a> / Pricing',
+        sales_intro=(intro, purchase),
         body=body,
         schema_type="",
         faq=[
@@ -1945,7 +1939,7 @@ def moved_stub(page: Path, title: str, target: str, *, permanent: bool = False) 
     destination = canonical if permanent else target
     robots = '' if permanent else '<meta name="robots" content="noindex,follow">\n'
     page.parent.mkdir(parents=True, exist_ok=True)
-    page.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+    page.write_text(redirect_page(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 {BING_SITE_VERIFICATION}
 <title>Moved: {title}</title>
 <link rel="canonical" href="{canonical}">
@@ -1956,7 +1950,7 @@ def moved_stub(page: Path, title: str, target: str, *, permanent: bool = False) 
 <p>Made by <a href="https://kerrandcompanyholdings.com/">Kerr &amp; Company</a></p>
 </footer>
 </body></html>
-''', encoding="utf-8")
+'''), encoding="utf-8")
     return page
 
 
@@ -2270,7 +2264,7 @@ def main() -> int:
         branded = brand.html(source)
         if brand.FORMERLY:
             branded = branded.replace("</footer>", brand.formerly_note() + "</footer>", 1)
-        (SITE / relative).write_text(branded, encoding="utf-8")
+        (SITE / relative).write_text(redirect_page(branded), encoding="utf-8")
 
     # Keep the direct comparison links from 7314eb262d in the surrounding
     # articles. The crawler index lists each restored name and its comparison.

@@ -23,7 +23,6 @@ import render
 sys.path.insert(1, str(HERE / "articles"))
 import home
 import pages
-from test_sale_bar_tag import TAG as SALE_BAR_TAG
 from test_sitewide_copy import sale_comparison
 
 BASE = "7119c1591"  # The last build before the download links moved to /dl/.
@@ -31,44 +30,15 @@ OLD_DOWNLOAD = f'href="{render.HUB}/dl/docket?src='
 NEW_DOWNLOAD = 'href="/dl/?src='
 
 
-def previous(path):
-    source = subprocess.check_output(["git", "show", f"{BASE}:scripts/{path}"], cwd=HERE, text=True)
+def previous(path, revision=BASE):
+    source = subprocess.check_output(["git", "show", f"{revision}:scripts/{path}"], cwd=HERE, text=True)
     module = types.ModuleType("_previous_" + Path(path).stem)
     module.__file__ = str(HERE / path)
     exec(compile(source, module.__file__, "exec"), module.__dict__)
     return module
 
 
-def with_system_strip(raw):
-    old_strip = (r'(<aside class="buy-strip"><p><a rel="nofollow")'
-                 r'(?P<mac> href="/dl/\?src=[^"]+" data-ev="Download" '
-                 r'data-ev-button="(?P<src>[^"]+-try-free)"><strong>Try it free</strong></a>)'
-                 r'(?P<intel> \(<a rel="nofollow" href="/dl/\?src=[^"]+" data-ev="Download" '
-                 r'data-ev-button="(?P=src)-intel">Intel Mac</a>\))?(?=: your score and )')
-
-    def replace_strip(match):
-        mac = match[1] + ' class="dl-mac"' + match["mac"].replace('>Try it free<', '>Download for Mac<')
-        intel = f'<span class="dl-mac"> &middot; {match["intel"][2:-1]}</span>' if match["intel"] else ""
-        win_src = match["src"] + "-win"
-        win = (f'<span class="dl-win"><span class="dl-mac"> &middot; </span><a rel="nofollow" class="dl-win" '
-               f'href="/dl/?src={win_src}&to={render.WIN_SETUP}" data-ev="Download" data-ev-button="{win_src}">'
-               '<strong>Download for Windows</strong></a></span>' if render.WINDOWS else "")
-        return mac + intel + win
-
-    raw, strips = re.subn(old_strip, replace_strip, raw)
-    if strips and render.WINDOWS:
-        fallback = '<noscript><style>.buy-strip .dl-win{display:inline}</style></noscript>'
-        raw = raw.replace('</style>\n', f'</style>\n\n{fallback}', 1)
-    return re.sub(r'<p class="intel-dl">(?=Intel Mac\? <a rel="nofollow" href="/dl/\?src=[^"&]+-try-free-intel&)',
-                  '<p class="intel-dl dl-mac">', raw)
-
-
 class PhoneDownloadTests(unittest.TestCase):
-    @classmethod
-    def with_download_forwarder(cls, raw):
-        raw = raw.replace(cls.old_render.LANDING_SOURCE_JS, render.LANDING_SOURCE_JS)
-        return render.nofollow_hub_links(raw.replace(OLD_DOWNLOAD, NEW_DOWNLOAD))
-
     @staticmethod
     def with_download_labels(raw):
         raw = (raw.replace('>Try it free for Mac</a>', '>Download for Mac</a>')
@@ -159,15 +129,15 @@ class PhoneDownloadTests(unittest.TestCase):
         self.assertIn(".phone-download{display:none}", base)
         self.assertNotIn('data-ev-button', base)
         queries = re.findall(r'@media ([^{]+)\{', css)
-        self.assertEqual(queries, ["(max-width:700px)", "(max-width:700px) and (pointer:coarse)",
-                                   "(max-width:480px)"])
-        # Every media rule is bounded at 700px, including the touch variant,
-        # so wider tablets retain the same styles as desktop.
+        self.assertEqual(queries, ["(max-width:700px)"])
         self.assertIn('.phone-download{display:block;', media)
-        for selector in ('.hero-sec [data-ev-button="home-try-free"]',
-                         '.hero-sec [data-ev-button="home-hero-win"]'):
-            self.assertIn(selector, media)
-        self.assertIn('.hero-sec .phone-link,.hero-sec .mac-alt{display:none}', media)
+        # The new masthead uses the home sheet. Keep its phone handoff and
+        # the shared 48px controls independent of the old hero-sec markup.
+        shared = (HERE.parent / "site/css/check-engine-home.css").read_text()
+        self.assertIn('[data-platform="phone"] :is(.choose,.windows,.desktop-buy) { display:none }', shared)
+        self.assertIn('[data-platform="phone"] :is(.send,.mobile-buy) { display:flex }', shared)
+        self.assertIn(':not([data-platform]) :is(.send,.mobile-buy) { display:flex }', shared)
+        self.assertRegex(shared, r'\.btn-ghost\) \{\s*min-height:48px;')
 
     def test_sale_once_beside_buy_and_structured_offers_unchanged(self):
         from datetime import datetime, timedelta
@@ -199,72 +169,63 @@ class PhoneDownloadTests(unittest.TestCase):
     def test_inline_buy_and_prose_price_markup(self):
         raw = ('<main id="main"><a href="/buy/?src=phone-test" data-ev="Buy">Buy</a>'
                '<p>Pro costs $39 once.</p></main>')
-        expected = ('<main id="main"><a href="/buy/?src=phone-test" data-ev="Buy">Buy'
-                    '<span class="offer-slot" data-kc-cta><span data-checkout-price="checkengine">$39 once.</span></span></a>'
-                    '<p>Pro costs <span class="offer-slot" data-kc-cta><span data-offer-copy="sentence">$39 once.</span></span></p></main>')
-        with patch.multiple(render, PRICE_COMPACT="$39 once", OFFER={"text": "$39 once.", "sale": None}):
+        expected = ('<main id="main"><a href="/buy/?src=phone-test" data-ev="Buy">Buy</a>'
+                    '<p>Pro costs <span class="offer-slot" data-kc-cta><span data-offer-copy="sentence">$39 once.</span>'
+                    '<wbr><span data-sale-then hidden></span></span></p></main>')
+        with patch.multiple(render, PRICE_COMPACT="$39 once", OFFER={"text": "$39 once.", "sale": None, "then": ""}):
             self.assertEqual(render.offer_markup(raw), expected)
             self.assertEqual(render.offer_markup(expected), expected)
 
     def test_other_pages_match_expected_shared_changes(self):
+        from test_buy_links_stay_on_our_domain import Anchors
+        from test_measured_answers import Visible
+
+        # Compare with the last inner-page renderer, which already has the
+        # /dl/ forwarder, system-specific links and current checkout clock.
+        old = previous("render.py", "348a14df14")
         args = dict(cat="learn", slug="phone-test", title="A title", desc="An answer", h1="A title",
                     crumb="Home", body="<p>A useful answer.</p>", published="2026-11-19")
-        cases = (
-            ({}, {}),
-            (dict(cat="", slug="", filename="404.html", noindex=True), {}),
-            (dict(cat="learn", slug="", body=render.next_step_block("hub-learn")),
-             dict(body=self.old_render.next_step_block("hub-learn"))),
-        )
-        for overrides, old_overrides in cases:
-            with patch.object(render, "SITE", Path(self.temp.name) / "after"):
-                after = render.render(**(args | overrides)).read_bytes()
-            with patch.object(self.old_render, "SITE", Path(self.temp.name) / "before"):
-                before = self.old_render.render(**(args | overrides | old_overrides)).read_text()
-            expected = self.with_download_labels(with_system_strip(self.with_download_forwarder(before)))
-            expected = expected.replace(self.old_render.WIN_HEAD_JS, render.WIN_HEAD_JS)
-            for start, end in (("/* Offer both installers", ".win .dl-win{"),
-                               ("@media(max-width:480px){\n  a:is(.btn,.btn-ghost)", "#buy{scroll-margin")):
-                css = render.STYLE[render.STYLE.index(start):render.STYLE.index(end)]
-                if start.startswith("/*"):
-                    old = self.old_render.STYLE
-                    expected = expected.replace(old[old.index("/* THE WINDOWS DOWNLOAD"):old.index(end)], css)
-                else:
-                    expected = expected.replace(end, css + end)
-            expected = expected.replace(self.old_render.BUY_ATTRIBUTION_JS, render.BUY_ATTRIBUTION_JS)
-            expected = expected.replace("var p={};if(a.getAttribute('data-ev-button'))",
-                                        "if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;"
-                                        "var p={};if(a.getAttribute('data-ev-button'))")
-            expected = re.sub(r'/\* ---- Futuristic touches \([^,\n]+, 2026-10-09\).*?\*/',
-                              '/* Teal lighting, a frosted navigation bar, and button highlights. */',
-                              expected, count=1, flags=re.S)
-            expected = expected.replace('<a href="/support/">Support</a>', '<a href="/contact/">Support</a>')
-            # 2026-12-16 (CEO, lever L13): the menu is five links, and the three that left are in the footer.
-            expected = expected.replace(self.old_render._NAV_LINKS, render._NAV_LINKS)
-            expected = expected.replace('<a href="/learn/">All guides</a></div>',
-                                        '<a href="/learn/">All guides</a>\n<a href="/best/">Best-of lists</a>\n'
-                                        '<a href="/how-to/">How-to fixes</a></div>')
-            if brand.SITE_BRAND == "checkengine" and overrides.get("filename") != "404.html":
-                expected = expected.replace("</head>", f"{SALE_BAR_TAG}\n</head>", 1)
-            expected = re.sub(r"RULES (\d+)", r"rule \1", expected)
-            landing = "<script>\n" + render.LANDING_SOURCE_JS + "\n</script>\n"
-            self.assertIn(landing, expected)
-            expected = expected.replace(landing, "", 1)
-            guard = ""
-            if SALE_BAR_TAG in expected:
-                guard = render.OFFER_GUARD
-                expected = expected.replace('<script type="application/ld+json">',
-                                            render.OFFER_STYLE + '<script type="application/ld+json">', 1)
-            position = '<script id="buy-attribution">' if 'href="/buy/?src=' in expected else '\n<script>\n/* Scroll reveal.'
-            expected = expected.replace(position, landing.rstrip() + guard + position, 1)
-            if guard:
-                old = render.OFFER["variants"][0]["checkengine"]
-                expected = expected.replace(old, render.price_sentence())
-                expected = expected.replace(f'data-ev-price="{render.PRICE}"',
-                                            f'data-ev-price="{render.PRICE_TODAY}"')
-                expected = expected.replace(json.dumps(self.old_render._price_offers(False)[0]),
-                                            json.dumps(render._price_offers(False)[0]))
-                expected = render.offer_markup(expected)
-            self.assertEqual(render.bare_css(expected).encode(), after)
+
+        def sample(module, overrides, folder):
+            if overrides.get("slug") == "" and "filename" not in overrides:
+                overrides = dict(overrides, body=module.next_step_block("hub-learn"))
+            with patch.object(module, "SITE", Path(self.temp.name) / folder):
+                return module.render(**(args | overrides)).read_text()
+
+        for overrides in ({}, dict(cat="", slug="", filename="404.html", noindex=True), dict(slug="")):
+            # Compare the live renderer with only the new shared components
+            # substituted. Keep all destinations, tracking and article copy.
+            with patch.multiple(old, NAV=render.NAV, FOOTER=render.FOOTER,
+                                OFFER_STYLE=render.OFFER_STYLE, sale_strip=render.sale_strip,
+                                offer_fragment=render.offer_fragment, price_anchor_html=render.price_anchor_html):
+                before = sample(old, overrides, "before")
+            after = sample(render, overrides, "after")
+            before = re.sub(r'<a class="skip-link".*?<div class="grid-ovl" aria-hidden="true"></div>\s*',
+                            '', before, flags=re.S)
+            self.assertEqual(Anchors(before).anchors, Anchors(after).anchors)
+            self.assertEqual(Visible(before).text(), Visible(after).text())
+            self.assertIn(render.INNER_STYLE, after)
+            if render.OFFER_STYLE in before:
+                self.assertIn(render.OFFER_STYLE, after)
+            # Keep the old motion preference handler byte for byte. Only the
+            # animation setup and the scroll observer around it went away.
+            before = re.sub(r'/\* Scroll reveal\..*?  try \{\n    if \(window.matchMedia',
+                            '(function () {\n  try {\n    if (window.matchMedia', before, flags=re.S)
+            before = re.sub(r'  /\* GRANULARITY IS THE EFFECT.*?</script>', '})();\n</script>', before, flags=re.S)
+
+            # Match everything outside the redesigned header and footer,
+            # including all metadata, schema, event code and offer scripts.
+            def without_layout(raw):
+                raw = raw.replace(render.INNER_STYLE, "").replace(
+                    '<link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>', "")
+                raw = raw.replace(old.bare_css(old.STYLE), "").replace(render.STYLE, "")
+                raw = re.sub(r'<meta name="(?:theme-color|color-scheme)"[^>]*>', '', raw)
+                raw = raw.replace('<html lang="en" class="check-engine-page">', '<html lang="en">')
+                raw = re.sub(r'<a class="skip".*?</header>', '', raw, flags=re.S)
+                raw = re.sub(r'<footer>.*?</footer>', '', raw, flags=re.S)
+                return re.sub(r'\n+', '\n', raw)
+
+            self.assertEqual(without_layout(before), without_layout(after))
 
     def test_email_referrals_and_clipboard_with_fallback(self):
         source = re.search(r'<script[^>]*>(.*?)</script>', render.PHONE_DOWNLOAD_JS, re.S)[1]

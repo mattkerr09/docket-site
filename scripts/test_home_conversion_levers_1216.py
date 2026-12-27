@@ -54,17 +54,14 @@ class HomeLevers(unittest.TestCase):
         for href in ("/index/", "/best/", "/how-to/"):
             self.assertIn(f'href="{href}"', foot)
 
-    def test_subpage_nav_is_unchanged(self):
+    def test_subpage_header_matches_home(self):
+        header = re.search(r"<header\b.*?</header>", HTML, re.S)[0]
         for name in ("download/index.html", "vs/index.html"):
             raw = (SITE / name).read_text(encoding="utf-8")
-            nav = re.search(r"<nav>.*?</nav>", raw, re.S)[0]
-            row = re.search(r'<div class="nav-links">(.*?)</div>', nav, re.S)[1]
-            self.assertEqual(re.findall(r'href="([^"]+)"', row),
-                             ["/tools/", "/learn/", "/vs/", "/for/", "/about/"], name)
-            self.assertEqual(len(re.findall(r'<a class="btn"', nav)), 1, name)
+            self.assertEqual(re.findall(r"<header\b.*?</header>", raw, re.S), [header], name)
             foot = re.search(r"<footer>.*?</footer>", raw, re.S)[0]
-            for href in ("/index/", "/best/", "/how-to/"):
-                self.assertNotIn(f'href="{href}"', row, name)
+            for href in ("/index/", "/best/", "/how-to/", "/vs/", "/for/", "/about/"):
+                self.assertNotIn(f'href="{href}"', header, name)
                 self.assertIn(f'href="{href}"', foot, name)
 
 

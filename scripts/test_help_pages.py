@@ -65,7 +65,7 @@ def check_built(root):
             assert expected in source_words.replace("licence", "license"), (item["id"], supported)
         question, marked_answer = help_pages.question_answer(item)
         questions.append(brand.text(html.unescape(question)))
-        expected_answers.append(brand.text(marked_answer))
+        expected_answers.append(brand.text(R.faq_answer(marked_answer)))
 
     sitemap = (site / "sitemap.xml").read_text()
     lastmod = json.loads((root / "data" / brand.LASTMOD_FILE).read_text())
@@ -95,7 +95,7 @@ def check_built(root):
         assert '<a href="/contact/">Support</a>' in footer
         for linked in ROUTES:
             assert f'href="/{linked}/"' in footer
-            assert f'href="/{linked}/"' not in nav
+            assert (f'href="/{linked}/"' in nav) == (linked == "help")
 
     faq_raw = (site / "faq/index.html").read_text()
     faq_page = Page(faq_raw)
@@ -114,6 +114,7 @@ def check_built(root):
     quick = {item["id"]: item for item in records}
     for item, key in zip(help_schema["mainEntity"], ("try", "price", "activate")):
         question, answer = help_pages.question_answer(quick[key], brief=True)
+        answer = R.faq_answer(answer)
         assert item["name"] == brand.text(html.unescape(question))
         assert html.unescape(item["acceptedAnswer"]["text"]) == html.unescape(brand.text(answer))
         assert words(brand.text(answer)) in words(help_raw)

@@ -27,6 +27,7 @@ PAGES = {
         ('4 pages', '9 problems'),
     ),
 }
+FAQ_ROW = re.compile(r'<details class="faq-item"><summary><h3>(.*?)</h3></summary><p>(.*?)</p></details>', re.S)
 ANSWER = re.compile(r'<p id="measured-answer">(.*?)</p>', re.S)
 NUMBER = re.compile(r'(?<![\w.])\d+(?:[,.]\d+)*(?:%)?(?![\w.])')
 

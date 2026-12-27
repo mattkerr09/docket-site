@@ -18,7 +18,7 @@ def build() -> Path:
 <p class="ownership">We make Check Engine. We earn money if you buy it.</p>
 <p id="measured-answer">BumbleCrawl is the better pick for crawling pages behind a login, running a desktop crawler on Linux,
 or reading Search Console data next to crawl results. Its free version runs every feature on up to {BUMBLECRAWL_FREE_LIMIT} URLs per crawl.
-Choose Check Engine when you want a ranked fix plan and a finished PDF to share. Check Engine is {PRICE_COMPACT}, and BumbleCrawl Pro costs {rival_price} once for one computer.</p>
+Choose Check Engine when you want a ranked fix plan and a finished PDF to share. Check Engine is {PRICE_COMPACT}. BumbleCrawl Pro costs {rival_price} once for one computer.</p>
 <aside class="buy-block callout compact answer-box" id="buy"><div class="hero-cta">
 {download_buttons(source + '-mac', source + '-win')}
 <a class="btn buy-btn" href="{checkout_url(source)}" data-ev="Buy" data-ev-price="{PRICE_TODAY}" data-ev-button="{source}">Buy Check Engine</a></div>

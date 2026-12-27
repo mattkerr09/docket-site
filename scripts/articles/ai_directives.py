@@ -100,12 +100,12 @@ citations, traffic or revenue, and no figure on this page should be read as meas
 
 <h2>The {F.ai_agents_word()} crawlers, and what each block costs</h2>
 
-<table>
+<div class="wrap-tbl"><table>
 <thead><tr><th>User-agent</th><th>Operator</th><th>Job</th><th>What blocking it does</th></tr></thead>
 <tbody>
 {_rows_html()}
 </tbody>
-</table>
+</table></div>
 
 <p>The impact column is the engine's own wording, printed here from the same table the checks
 read, so a crawler added to Docket appears here without anyone editing this page.</p>

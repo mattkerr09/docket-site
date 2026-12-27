@@ -39,8 +39,8 @@ def about() -> Path:
     body = f"""
 <p class="lede">Docket is built by Matthew Kerr, in {SELLER_CITY}, and published by his
 company, {SELLER}. It is {'an app for Mac and 64-bit Windows' if WINDOWS else 'a Mac app'} that
-audits a site's SEO, copy and branding against {N_CHECKS} checks across {N_LANES} areas,
-runs the crawl on your own machine, and costs {PRICE_COMPACT}, and {FREE_CLAUSE}.</p>
+audits a site's SEO, copy and branding against {N_CHECKS} checks across {N_LANES} areas
+and runs the crawl on your own machine. {PRICE_COMPACT}. {FREE_CLAUSE.capitalize()}.</p>
 
 <p>Email <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a> and I answer it myself.</p>
 

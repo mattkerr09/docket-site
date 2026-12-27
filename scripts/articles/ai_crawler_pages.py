@@ -1409,7 +1409,7 @@ def _next_step(src: str) -> str:
     block = with_next_step("", src)
     block = block.replace("&ndash;", "-").replace("&mdash;", ", ")
     block = block.replace("\u2013", "-").replace("\u2014", ", ")
-    return '<footer aria-label="Next step">' + block + '</footer>'
+    return '<nav aria-label="Next step">' + block + '</nav>'
 
 
 def _title(token: str) -> str:
@@ -1633,10 +1633,10 @@ document.querySelectorAll('[data-crawler-sort]').forEach(function (button) {
 INDEX_STYLE = '''<style>
 .crawler-index .crawler-counts { display: none; }
 @media (max-width: 639px) {
-  .crawler-index .wrap-tbl { overflow: visible; }
+  .crawler-index .wrap-tbl { overflow-x: auto; }
   .crawler-index table, .crawler-index tbody, .crawler-index tr { display: block; width: 100%; min-width: 0; }
   .crawler-index thead, .crawler-index table.cmp td:nth-child(n+3) { display: none; }
-  .crawler-index tr { padding: .6rem 0; border-bottom: 1px solid var(--border); }
+  .crawler-index tr { padding: .6rem 0; border-bottom: 1px solid var(--rule, #b8c6bd); }
   .crawler-index table.cmp td { display: block; padding: 0; border: 0; }
   .crawler-index td:first-child { overflow-wrap: anywhere; }
   .crawler-index table.cmp td:nth-child(2) { display: flex; gap: .25em; font-size: .75rem; white-space: nowrap; }

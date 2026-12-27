@@ -167,26 +167,6 @@ def closing_actions() -> str:
     ))
 
 
-SHIELD = '''<svg viewBox="0 0 1024 1024" width="38" height="38" aria-hidden="true"><path d="M512 122 L866 242 L866 522 C866 706 714 838 512 902 C310 838 158 706 158 522 L158 242 Z" fill="var(--brand)"/><g fill="none" stroke="var(--ink)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"><path d="M348 636 L676 396"/><path d="M540 388 L688 388 L688 536"/></g></svg>'''
-
-def header() -> str:
-    return f"""<a class="skip" href="#main">Skip to content</a>
-<header class="wrap masthead">
-  <a class="brand" href="/" aria-label="Check Engine SEO">
-    {SHIELD}
-    Check Engine <span>SEO</span>
-  </a>
-  <nav aria-label="Main">
-    <a class="wide" href="/tools/" data-ev="Free check" data-ev-button="nav">Free tools</a>
-    <a class="wide" href="/learn/">Guides</a>
-    <a href="/pricing/">Pricing</a>
-    <a href="/download/#buy" data-ev="Buy" data-ev-button="nav">Buy</a>
-    <a href="/help/">Help</a>
-  </nav>
-</header>
-"""
-
-
 def body() -> str:
     return rf"""<section class="wrap hero" aria-labelledby="home-title">
     <div class="intro">
@@ -376,6 +356,14 @@ def body() -> str:
             <p class="small">Sitebulb sells desktop and cloud plans separately. Ahrefs also offers free audits for sites you verify you own. See <a href="https://sitebulb.com/pricing/" rel="nofollow noopener">Sitebulb’s published plans</a>. Checked <a href="https://ahrefs.com/pricing" rel="nofollow noopener">Ahrefs’ Lite to Advanced pricing</a> on December 22, 2026 and <a href="https://ahrefs.com/blog/starter-plan/" rel="nofollow noopener">Starter pricing</a> on December 27, 2026.</p>
             <p class="small">Screaming Frog also lets you switch agent and follow that agent’s robots.txt directives. Checked against the <a href="https://www.screamingfrog.co.uk/seo-spider/user-guide/configuration/#robots-txt" rel="nofollow noopener">Screaming Frog user guide</a> on 21 November 2026.</p>
           </details>
+          <p class="small comparison-links">
+            <span>Compare Check Engine with</span>
+            <a href="/vs/screaming-frog-alternative/">Screaming Frog</a>
+            <a href="/vs/sitebulb-alternative/">Sitebulb</a>
+            <a href="/vs/semrush-site-audit-alternative/">Semrush</a>
+            <a href="/vs/ahrefs-site-audit-alternative/">Ahrefs</a>
+            <a href="/best/screaming-frog-alternatives/">List of alternatives</a>
+          </p>
         </div>
       </section>
 
@@ -414,7 +402,7 @@ def footer() -> str:
     return f"""<footer class="foot">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Check Engine SEO">
-      {SHIELD}
+      {site.SHIELD}
       Check Engine <span>SEO</span>
     </a>
     <div>
@@ -580,15 +568,14 @@ def build() -> Path:
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{TITLE}</title>
 <meta name="description" content="{DESCRIPTION}">
-<meta name="theme-color" content="#f4f4ed">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <meta name="build-id" content="__BUILD_ID__">
 <link rel="canonical" href="{BASE}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/check-engine-home.css">
+{site.SITE_STYLE}
 <noscript><style>.check-engine-page .send :is(.mail-label,svg){{display:none}}</style></noscript>
 <meta property="og:type" content="website">
 <meta property="og:title" content="{HEADLINE}">
@@ -606,7 +593,7 @@ def build() -> Path:
 {structured_data()}
 {checkout_tag(site.OFFER)}{site.WIDGETS}{site.EVENTS}{site.META_PIXEL}</head>
 <body>
-{header()}{site.OFFER_GUARD}<main id="main">
+{site.NAV}{site.OFFER_GUARD}<main id="main">
 {body()}</main>
 {footer()}{site.PHONE_DOWNLOAD_JS}
 <script>

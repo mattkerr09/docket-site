@@ -56,7 +56,7 @@ class Visible(HTMLParser):
         classes = set(attrs.get("class", "").split())
         hidden = (tag in {"head", "script", "style"} or not self.include_chrome and (
                   tag in {"nav", "header", "footer"}
-                  or bool(classes & {"byline", "crumb", "skip-link", "buy-strip"})
+                  or bool(classes & {"byline", "crumb", "skip-link", "skip", "buy-strip"})
                   or attrs.get("id") == "try"))
         if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input",
                        "link", "meta", "param", "source", "track", "wbr"}:
@@ -2149,7 +2149,7 @@ def next_step(tag: str) -> str:
     """Place the shared next step at the end, as on the AI-crawler pages."""
     result = with_next_step("", tag)
     result = re.sub(r'<p class="hero-note price-anchor">.*?</p>', '', result, flags=re.S)
-    return '<footer aria-label="Next step">' + result + '</footer>'
+    return '<nav aria-label="Next step">' + result + '</nav>'
 
 
 def draft(row: dict) -> str:

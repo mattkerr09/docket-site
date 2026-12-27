@@ -128,8 +128,8 @@ analysis over time rather than a single comparison. If log files are your daily 
 tool.</p>
 
 <p>What Docket gives you is the one comparison that answers "is Google spending its time on my
-important pages", included in the {PRICE_COMPACT} one-time price rather than as a second annual
-subscription.</p>
+important pages", included in the one-time price rather than as a second annual
+subscription. {PRICE_COMPACT}.</p>
 
 <h2>Which log files it reads</h2>
 

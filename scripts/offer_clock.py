@@ -30,6 +30,10 @@ function amounts(sale) {
     sale, standard, total, bundleBp,
     // The price that follows this sale, in the shared kit's words: "Then $28.47."
     then: sale ? api.after(sale.starts, "checkengine") : "",
+    sisterThen: {
+      crisp: sale ? api.after(sale.starts, "crisp") : "",
+      outlier: sale ? api.after(sale.starts, "outlier") : ""
+    },
     cents: discounted(prices["Docket SEO"]), crisp: discounted(prices.Crisp), outlier: discounted(prices.Outlier),
     valid: sale && new Date(sale.ends).toLocaleDateString("sv-SE", {timeZone: "America/New_York"})
   };

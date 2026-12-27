@@ -18,11 +18,9 @@ asserts computed CSS, and `verify_live.py` checks that files are served — a
 served file that is the wrong picture passes all three. Nothing read a pixel.
 
 **So the four files stop being four facts.** The geometry lives once, in
-`MARK_PATHS`, taken from the shield the nav already draws inline. The palette
-lives once, read out of `render.py`'s own `--brand` and `--bg` tokens rather
-than typed here, because a hex typed here is a second copy and the two will
-disagree — that is the same reasoning `visual_check.py` gives for deriving its
-expected colours from the page.
+`MARK_PATHS`, taken from the shield the nav already draws inline. The tile
+uses the shared stylesheet's brand colour. The social card keeps its own
+dark background and light type when the pages change paper colour.
 
 **What `--check` actually checks**, since a hash comparison would only say
 "different" and not "wrong":
@@ -62,7 +60,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import app_path  # noqa: E402
 
 #: The shield and the arrow, on a 1024 grid. Copied from nowhere: this is the
-#: source, and `render.py::_mark` draws the same outline inline for the nav.
+#: source, and `render.py::SHIELD` draws the same outline inline for the nav.
 MARK_PATHS = {
     "shield": ("M512 122 L866 242 L866 522 C866 706 714 838 512 902 "
                "C310 838 158 706 158 522 L158 242 Z"),
@@ -74,23 +72,12 @@ TILE_RADIUS = 228
 
 
 def palette() -> dict:
-    """The brand colours, read out of the stylesheet that defines them.
-
-    Not typed here. `render.py` is where `--brand` and `--bg` are decided and
-    argued for in a comment; duplicating the hexes into this file is how the
-    favicon came to be indigo eight months after the site stopped being.
-    """
-    css = (ROOT / "scripts" / "render.py").read_text(encoding="utf-8")
-
-    def token(name: str) -> str:
-        m = re.search(rf"--{name}\s*:\s*(#[0-9A-Fa-f]{{6}})", css)
-        if not m:
-            raise SystemExit(
-                f"cannot find --{name} in render.py. The brand moved and this "
-                f"script did not: fix the lookup rather than hardcoding a hex.")
-        return m.group(1).upper()
-
-    brand = token("brand")
+    """Use the page's shield colour for the icon and the existing dark social card."""
+    sheet = SITE / "css" / "check-engine-home.css"
+    match = re.search(r"--brand\s*:\s*(#[0-9A-Fa-f]{6})", sheet.read_text(encoding="utf-8"))
+    if not match:
+        raise SystemExit(f"cannot find --brand in {sheet}")
+    brand = match.group(1).upper()
     return {
         # The tile, and the shield knocked out of it. Both are the brand at a
         # TARGET LIGHTNESS, not the brand scaled by a fixed fraction — that is
@@ -113,8 +100,8 @@ def palette() -> dict:
         # version of this produced a grey-green arrow that looked like a
         # rendering fault rather than a colour.
         "arrow": _lift(brand, 0.70),
-        "paper": token("bg"),
-        "ink": token("text"),
+        "paper": "#070C0D",
+        "ink": "#EAF2F1",
     }
 
 

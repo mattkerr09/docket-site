@@ -89,7 +89,7 @@ removal instruction.</p>
 
 <h2>Three controls, three different jobs</h2>
 
-<table>
+<div class="wrap-tbl"><table>
 <thead><tr><th>Control</th><th>Stops indexing</th><th>Stops fetching</th><th>Who has to co-operate</th></tr></thead>
 <tbody>
 <tr><td><code>noindex</code> (meta robots or <code>X-Robots-Tag</code>)</td>
@@ -105,7 +105,7 @@ removal instruction.</p>
 <td><strong>Yes</strong>, for everybody. This is the enforcement layer</td>
 <td>Nobody. The refusal is issued, not requested</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <p>Crawlers choose whether to honor robots.txt. Your server enforces a block.</p>
 

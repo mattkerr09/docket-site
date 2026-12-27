@@ -234,28 +234,6 @@ def website_checker() -> Path:
     form = _form('Check this website', 'yourbusiness.com').replace('Page address', 'Website address')
     form = form.replace('type="submit"', 'type="submit" disabled')
     body = f"""
-<style>
-#website-issues>li{{padding:.8rem 0;border-bottom:1px solid var(--border)}}
-#website-issues p{{margin:.4rem 0 0}}
-#website-issues code{{display:inline-block;margin-right:.6rem;overflow-wrap:anywhere}}
-#website-copy[hidden]{{display:none}}
-#checker-next{{border-color:var(--brand);padding:1.2rem 1.3rem}}
-#checker-next h2{{margin:0 0 .5rem;font-size:var(--t-xl)}}
-#checker-next .buy-block .hero-cta{{align-items:stretch;gap:.7rem}}
-#checker-next .buy-block .hero-cta>*{{margin:0}}
-#checker-next .price-line{{font-weight:600;color:var(--text)}}
-/* Every button on this block is one line: the price is said once, above them. */
-#checker-next .buy-btn .offer-slot{{display:none}}
-#checker-next .phone-download .hero-cta{{margin-top:.6rem}}
-/* A phone cannot install the app, so the link to it takes the download's place, under Buy. */
-@media(max-width:700px){{
-  #checker-next .buy-block>.hero-cta .dl-mac,#checker-next .buy-block>.hero-cta .dl-win,#checker-next .intel-dl{{display:none!important}}
-  #checker-next .buy-block .hero-cta>.btn,#checker-next .buy-block .hero-cta>.btn-ghost{{width:100%;text-align:center}}
-}}
-#website-copy-text{{display:block;width:100%;box-sizing:border-box;padding:.7rem .85rem;
-  border-radius:var(--radius-md);border:1px solid var(--border-strong);background:var(--surface-2);
-  color:var(--text);font:inherit;resize:vertical}}
-</style>
 <p id="measured-answer">To check your website for technical SEO issues for free, enter its address below
 and start with the first issue found. In our <a href="/tools/seo-checker/">published small-business audits</a>,
 the app found a median of {fa_pages:g} pages and {fa_problems:g} problems per site at its default settings.

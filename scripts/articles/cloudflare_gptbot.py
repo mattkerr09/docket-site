@@ -72,7 +72,7 @@ ads, while <em>Search</em> stays allowed.</p>
 
 <p>OpenAI's crawler page lists four user agents, and three of them matter here:</p>
 
-<table>
+<div class="wrap-tbl"><table>
 <thead><tr><th>Crawler</th><th>What it is for</th><th>What blocking it costs you</th></tr></thead>
 <tbody>
 <tr><td><code>GPTBot</code></td><td>Training</td><td>Your content is not used to train the model.
@@ -82,7 +82,7 @@ ChatGPT's search results.</strong></td></tr>
 <tr><td><code>ChatGPT-User</code></td><td>Live fetch</td><td>A page a user asks about cannot be
 fetched and read back to them.</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <p>The fourth, <code>OAI-AdsBot</code>, only visits pages submitted as ads in ChatGPT, and OpenAI says the
 data it collects is not used to train its models. It does not bear on this question.</p>

@@ -279,22 +279,12 @@ def _payment_note() -> str:
 
 def download() -> Path:
     # Show Pro and its offer early. Keep the install steps in order for free users.
-    body = f"""
-<style>
-/* On a phone the byline waits until after the price and Buy, and the price comes before the line about Pro. */
-@media (max-width:640px){{
-  article>.wrap{{display:flex;flex-direction:column}}
-  article>.wrap>*{{min-width:0;max-width:100%;order:1}}
-  article>.wrap>.crumb,article>.wrap>h1,article>.wrap>.free-dl,article>.wrap>#buy{{order:0}}
-  #buy{{display:flex;flex-direction:column}}
-  #buy>p{{order:1}}
-}}
-</style>
-{_R.free_download_row("download-top")}
-<div id="buy" data-kc-cta>
+    purchase = f"""<div id="buy" data-kc-cta>
 <p>{_R.PRO_VALUE}</p>
 {buy_block("download-steps", sample=True, big=True, sale_first=True)}
 </div>
+"""
+    body = f"""
 <p id="measured-answer">For SEO audit software without a monthly subscription, Check Engine is a desktop app you pay for once.
 The free version runs the whole audit on your own site, with no account and no key.
 Our <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_FREE_RUN["pages"]} pages in {_FREE_RUN["seconds"]} seconds.</p>
@@ -347,7 +337,7 @@ audit, the report says so. From a terminal, <code>docket audit</code> starts at
 
 <h2>What it costs over three years</h2>
 
-<p>{PRICE_COMPACT}, against a subscription. The arithmetic, from the prices on
+<p>{PRICE_COMPACT}. Here is how that compares with a subscription, using the prices on
 <a href="/vs/">the comparison pages</a>:</p>
 
 <div class="wrap-tbl"><table class="cmp"><thead><tr>
@@ -359,7 +349,7 @@ audit, the report says so. From a terminal, <code>docket audit</code> starts at
 {_derived_caveat()}
 {price_note_html()}
 
-<p>{PRICE_COMPACT} is less than {_SF_MONTHS} months of Screaming Frog and less than one year of any tool in
+<p>{PRICE_COMPACT}. That is less than {_SF_MONTHS} months of Screaming Frog and less than one year of any tool in
 this table, and nothing after that. It is priced like a video game rather than like software for businesses,
 because it runs on your computer, so there are no servers to pay for.</p>
 
@@ -572,6 +562,7 @@ is gone.</p>
                "issue so it can gate a deploy.")),
         h1="Download Docket SEO for Mac and Windows" if WINDOWS else "Download Docket for Mac",
         crumb='<a href="/">Docket</a> / Download',
+        sales_intro=(_R.free_download_row("download-top"), purchase),
         body=body,
         modified="2026-12-22",
         schema_type="WebPage",
@@ -701,7 +692,7 @@ def for_agencies() -> Path:
     body = """
 <p class="lede">Docket is a white-label SEO audit tool you buy once. In the paid version its PDF
 and HTML reports carry your agency's name and logo in place of Docket's and say &ldquo;Prepared
-by&rdquo; you, and you can audit as many client sites as you like for __PRICE__, on __COVERS__.
+by&rdquo; you, and you can audit as many client sites as you like on __COVERS__. __PRICE__.
 The report below is a real one, of our own site: __PAGES__ pages audited in __SECONDS__ seconds,
 __ISSUES__ findings including notices, shown here with a placeholder in place of your name and logo.</p>
 
@@ -1035,7 +1026,7 @@ audit is well under a minute, so a run bills as one: roughly
 hundred pull requests in a month.</p>
 
 <p>Worth saying plainly: that is a recurring cost on a tool sold as a one-time
-{PRICE_COMPACT}, and it is GitHub's, not ours. If it bothers you, gate on merges to main rather
+purchase, and it is GitHub's, not ours. Docket is {PRICE_COMPACT}. If it bothers you, gate on merges to main rather
 than every push, or run the job on a computer you already own. There is no per-seat price, but a license
 covers {F.licence_covers()}, and a runner that activates the key uses one of them: keep one self-hosted
 runner, or deactivate the key when a runner is retired.</p>

@@ -70,7 +70,7 @@ def check_identity(page, row):
     modified = article['dateModified']
     assert modified >= '2026-12-03', slug
     assert page.select_one(f'.byline time[datetime="{modified}"]'), slug
-    next_step = page.select_one('footer[aria-label="Next step"]')
+    next_step = page.select_one('nav[aria-label="Next step"]')
     assert next_step and next_step.select_one('a[href^="/buy/?src="]'), slug
     assert next_step.select_one('a[href^="/dl/?src="]'), slug
     assert render.price_sentence() in next_step.get_text(' ', strip=True), slug
@@ -189,7 +189,7 @@ def check_page(path, row, sources, built):
         check_source_literals(section, row, source, read, is_reference=section is reference)
     assert read in operator.get_text(), slug
     if not first_batch:
-        assert "2 December 2026" not in article.get_text(), slug
+        assert not re.search(r"\b2 December 2026\b", article.get_text()), slug
     if fallback and not first_batch:
         looked = operator.select_one(".where-we-looked")
         assert read in looked.get_text() and urls(source["where_we_looked"]) <= {
