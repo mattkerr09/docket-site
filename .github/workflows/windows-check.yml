@@ -4,7 +4,8 @@ run-name: ${{ inputs.part == 'update' && 'Windows update' || 'Windows check' }} 
 # The signed Windows installer on clean Windows PCs, before anyone is offered it. Started by hand.
 #   first:   install, a free audit, the app's own window, real pages, page speed with Google out of reach, uninstall; and on
 #            another PC, someone who has the released version opens the new installer: everything they had must still be there.
-#            On two more: files of the app held open by another program, and who the app contacts.
+#            On more: files of the app held open by another program, the installer stopped halfway, and who the app contacts.
+#   byhand:  only the part where the new installer is opened over the released version.
 #   update:  someone who has the released version takes the update inside the app while a site check is running.
 # The installers and the check's own files come from a DRAFT release of this repo, and each must match its SHA-256 before
 # anything runs. Results go back into that draft. A check that could not run is a failure, never a pass.
@@ -13,10 +14,10 @@ on:
   workflow_dispatch:
     inputs:
       part:
-        description: "first or update"
+        description: "first, byhand or update"
         required: true
         type: choice
-        options: [first, update]
+        options: [first, byhand, update]
       draft:
         description: "The draft release that holds the installers and the check"
         required: true
@@ -122,7 +123,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "could not store the results" }
 
   byhand:
-    if: inputs.part == 'first'
+    if: inputs.part == 'first' || inputs.part == 'byhand'
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
@@ -149,6 +150,21 @@ jobs:
       - name: Another program holds a file of the app while the new installer runs
         id: walk
         run: python "$env:RUNNER_TEMP\check\run_check.py" setup --old $env:OLD --old-version $env:OLD_VERSION --new $env:NEW --new-version $env:VERSION --out "$env:OUT\setup"
+      - *results
+
+  halfway:
+    if: inputs.part == 'first'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - *given
+      - *fetch
+      - *hash
+      - *python
+      - *packages
+      - name: The new installer is stopped halfway, by itself and by force
+        id: walk
+        run: python "$env:RUNNER_TEMP\check\run_check.py" halfway --old $env:OLD --old-version $env:OLD_VERSION --new $env:NEW --new-version $env:VERSION --out "$env:OUT\halfway"
       - *results
 
   contacts:
