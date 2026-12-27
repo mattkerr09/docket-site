@@ -8,16 +8,17 @@ def keyboard_presses(page):
     results = {}
     for key, modifier in (("Enter", "ctrlKey"), ("Enter", "metaKey"), ("Enter", None),
                           (" ", "ctrlKey"), (None, "ctrlKey")):
-        results[key, modifier] = buy.evaluate("""(link, [key, modifier]) => {
+        results[key, modifier] = buy.evaluate("""async (link, [key, modifier]) => {
           const options = {bubbles:true, cancelable:true, detail:0};
           link.dispatchEvent(new PointerEvent('pointerdown', options));
           link.dispatchEvent(new PointerEvent('pointercancel', options));
           if (modifier) options[modifier] = true;
-          let delivered = 0, refreshed = 0, prevented;
+          let delivered = 0, refreshed = 0, early = 0, prevented;
           const refresh = window.refreshCheckout;
           window.refreshCheckout = () => { refreshed++; refresh(); };
           function intercept(e) {
             delivered++;
+            early = refreshed;
             prevented = e.defaultPrevented;
             e.preventDefault();  // Keep the test on this page after observing delivery.
           }
@@ -29,11 +30,14 @@ def keyboard_presses(page):
           const click = new MouseEvent('click', options);
           link.dispatchEvent(click);
           document.removeEventListener('click', intercept, true);
+          // The price is read again only after the press is on its way, so the link keeps the sale the visitor saw.
+          early += refreshed;
+          await new Promise(done => setTimeout(done, 20));
           window.refreshCheckout = refresh;
-          return [prevented ?? click.defaultPrevented, delivered, refreshed];
+          return [prevented ?? click.defaultPrevented, delivered, early, refreshed];
         }""", [key, modifier])
     for result in results.values():
-        assert result == [False, 1, 1], results
+        assert result == [False, 1, 0, 1], results
 
 
 def held_middle_press(page, boundary):
