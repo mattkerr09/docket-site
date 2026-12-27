@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 from io import StringIO
 import json
 from pathlib import Path
+import hashlib
 import re
 import subprocess
 import tempfile
@@ -55,6 +56,8 @@ SCRIPTS = {
     "https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js",
     "https://stats.kerrandcompanyholdings.com/js/pa-lagX1zI5muPHUdc7BeoCQ.js",
     re.search(r'src="([^"]+)"', CHECKOUT_TAG)[1],
+    # The New Year sale bar (Matthew, 27 December); its address carries the file's own number.
+    "/js/year-sale.js?v=" + hashlib.sha256((ROOT / "site/js/year-sale.js").read_bytes()).hexdigest()[:12],
 }
 
 

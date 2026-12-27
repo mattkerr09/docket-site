@@ -1,9 +1,9 @@
 {
   "site": "checkengineseo.com",
   "pages": 471,
-  "edges": 16663,
+  "edges": 16676,
   "average_share_pct": 0.21,
-  "below_half": 436,
+  "below_half": 435,
   "nodes": [
     {
       "path": "/",
@@ -1135,7 +1135,7 @@
     },
     {
       "path": "/best/free-seo-audit-tools/",
-      "inlinks": 13,
+      "inlinks": 14,
       "share_pct": 0.08,
       "index": 0.38
     },
@@ -1147,19 +1147,19 @@
     },
     {
       "path": "/best/seo-audit-software-no-subscription/",
-      "inlinks": 17,
-      "share_pct": 0.1,
-      "index": 0.48
+      "inlinks": 18,
+      "share_pct": 0.11,
+      "index": 0.52
     },
     {
       "path": "/best/seo-crawler-for-windows/",
-      "inlinks": 14,
-      "share_pct": 0.08,
-      "index": 0.38
+      "inlinks": 15,
+      "share_pct": 0.09,
+      "index": 0.43
     },
     {
       "path": "/best/white-label-seo-audit-tools/",
-      "inlinks": 13,
+      "inlinks": 14,
       "share_pct": 0.08,
       "index": 0.38
     },
@@ -1784,8 +1784,8 @@
     {
       "path": "/dl/",
       "inlinks": 461,
-      "share_pct": 2.77,
-      "index": 13.19
+      "share_pct": 2.76,
+      "index": 13.14
     },
     {
       "path": "/download/",
@@ -1813,13 +1813,13 @@
     },
     {
       "path": "/for/agencies/",
-      "inlinks": 12,
-      "share_pct": 0.07,
-      "index": 0.33
+      "inlinks": 13,
+      "share_pct": 0.08,
+      "index": 0.38
     },
     {
       "path": "/for/developers/",
-      "inlinks": 8,
+      "inlinks": 9,
       "share_pct": 0.05,
       "index": 0.24
     },
@@ -1909,9 +1909,9 @@
     },
     {
       "path": "/how-to/find-broken-links-and-seo-problems/",
-      "inlinks": 2,
-      "share_pct": 0.01,
-      "index": 0.05
+      "inlinks": 3,
+      "share_pct": 0.02,
+      "index": 0.1
     },
     {
       "path": "/how-to/findings-that-flag-correct-pages/",
@@ -2143,9 +2143,9 @@
     },
     {
       "path": "/how-to/outrank-a-bigger-competitor/",
-      "inlinks": 2,
-      "share_pct": 0.01,
-      "index": 0.05
+      "inlinks": 3,
+      "share_pct": 0.02,
+      "index": 0.1
     },
     {
       "path": "/how-to/pages-an-audit-could-not-reach/",
@@ -2305,9 +2305,9 @@
     },
     {
       "path": "/learn/ai-search-visibility/",
-      "inlinks": 469,
-      "share_pct": 2.81,
-      "index": 13.38
+      "inlinks": 470,
+      "share_pct": 2.82,
+      "index": 13.43
     },
     {
       "path": "/learn/ai-sounding-copy/",
@@ -2479,9 +2479,9 @@
     },
     {
       "path": "/learn/seo-audit/",
-      "inlinks": 469,
-      "share_pct": 2.81,
-      "index": 13.38
+      "inlinks": 470,
+      "share_pct": 2.82,
+      "index": 13.43
     },
     {
       "path": "/learn/site-monitoring/",
@@ -2611,9 +2611,9 @@
     },
     {
       "path": "/mac-seo-audit-tool/",
-      "inlinks": 469,
-      "share_pct": 2.81,
-      "index": 13.38
+      "inlinks": 470,
+      "share_pct": 2.82,
+      "index": 13.43
     },
     {
       "path": "/pricing/",
@@ -2683,7 +2683,7 @@
     },
     {
       "path": "/tools/robots-txt-tester/",
-      "inlinks": 11,
+      "inlinks": 12,
       "share_pct": 0.07,
       "index": 0.33
     },
@@ -2791,9 +2791,9 @@
     },
     {
       "path": "/vs/se-ranking-vs-screaming-frog/",
-      "inlinks": 469,
-      "share_pct": 2.81,
-      "index": 13.38
+      "inlinks": 470,
+      "share_pct": 2.82,
+      "index": 13.43
     },
     {
       "path": "/vs/semrush-site-audit-alternative/",

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from html import escape, unescape
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -398,6 +399,40 @@ def body() -> str:
 """
 
 
+GUIDES = (
+    ("/tools/robots-txt-tester/", "robots.txt tester"),
+    ("/how-to/find-broken-links-and-seo-problems/", "Find broken links"),
+    ("/learn/seo-audit/", "What an SEO audit checks"),
+    ("/learn/ai-search-visibility/", "Show up in AI search"),
+    ("/how-to/outrank-a-bigger-competitor/", "Outrank a bigger competitor"),
+    ("/best/free-seo-audit-tools/", "Free SEO audit tools"),
+    ("/best/seo-audit-software-no-subscription/", "SEO audit software without a subscription"),
+    ("/best/white-label-seo-audit-tools/", "White label SEO audit tools"),
+    ("/best/seo-crawler-for-windows/", "SEO crawler for Windows"),
+    ("/mac-seo-audit-tool/", "SEO audit tool for Mac"),
+    ("/for/agencies/", "For agencies"),
+    ("/for/developers/", "For developers"),
+    ("/vs/se-ranking-vs-screaming-frog/", "SE Ranking vs Screaming Frog"),
+)
+
+
+def sale_bar() -> str:
+    """The New Year sale line. Its script writes the price, and only before the sale ends."""
+    number = hashlib.sha256((Path(__file__).resolve().parents[2] / "site/js/year-sale.js").read_bytes()).hexdigest()[:12]
+    return f'''<div class="year-sale" id="year-sale" hidden></div>
+<script src="/js/year-sale.js?v={number}"></script>
+'''
+
+
+def guide_row() -> str:
+    links = "\n".join(f'        <a href="{path}">{name}</a>' for path, name in GUIDES)
+    return f'''<nav class="guide-row wrap" aria-label="Guides and free tools">
+      <span>Guides and free tools</span>
+{links}
+</nav>
+'''
+
+
 def footer() -> str:
     return f"""<footer class="foot">
   <div class="wrap">
@@ -593,9 +628,9 @@ def build() -> Path:
 {structured_data()}
 {checkout_tag(site.OFFER)}{site.WIDGETS}{site.EVENTS}{site.META_PIXEL}</head>
 <body>
-{site.NAV}{site.OFFER_GUARD}<main id="main">
+{sale_bar()}{site.NAV}{site.OFFER_GUARD}<main id="main">
 {body()}</main>
-{footer()}{site.PHONE_DOWNLOAD_JS}
+{guide_row()}{footer()}{site.PHONE_DOWNLOAD_JS}
 <script>
 {site.PHONE_LINK_JS}
 </script>

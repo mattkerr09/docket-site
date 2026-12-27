@@ -214,6 +214,15 @@ async function checkDateChange(page, route) {
   assert.ok(!await row.locator('[data-checkout-time]').isVisible());
 }
 
+// Both downloads show side by side on a computer, the visitor's own first.
+async function checkBothDownloads(page, first, second) {
+  const a = await page.locator('.hero ' + first).boundingBox();
+  const b = await page.locator('.hero ' + second).boundingBox();
+  assert.ok(a && b, 'a computer shows both downloads');
+  assert.ok(Math.abs(a.y - b.y) < 2, 'the two downloads are side by side');
+  assert.ok(a.x + a.width <= b.x, 'the visitor\'s own download comes first');
+}
+
 async function checkHomeActions(browser) {
   const mac = await localPage(browser, {width: 1280, height: 800});
   const downloads = [];
@@ -226,7 +235,7 @@ async function checkHomeActions(browser) {
     ['Intel Mac', 'home-try-free-intel', /x86_64\.dmg$/]
   ]) {
     await mac.goto(origin + '/');
-    assert.ok(!await mac.locator('.hero .windows').isVisible());
+    await checkBothDownloads(mac, '.choose', '.windows');
     const chooser = mac.locator('.hero .choose');
     await chooser.locator('summary').click();
     assert.ok(await chooser.locator('.mac-list').isVisible());
@@ -248,8 +257,7 @@ async function checkHomeActions(browser) {
   const win = await localPage(browser, {width: 1280, height: 800},
     {userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'});
   await win.goto(origin + '/');
-  assert.ok(await win.locator('.hero .windows').isVisible());
-  assert.ok(!await win.locator('.hero .choose').isVisible());
+  await checkBothDownloads(win, '.windows', '.choose');
   assert.match(await win.locator('.hero .windows').getAttribute('href'), /-x64-setup\.exe$/);
 
   const phone = await localPage(browser, {width: 375, height: 667});
