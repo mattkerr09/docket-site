@@ -12,9 +12,9 @@ permissions:
   contents: write # a draft release can be read only with this, and the results are added to it
 
 env:
-  DRAFT: mac-check-1.3.181-180
+  DRAFT: mac-check-1.3.181-177
   PUBLISHED: v1.3.181
-  CHECK_SHA256: 33513aab9d6aa647256cc8936b2073b784fdd6b50d067f07eb2035236d4c7346
+  CHECK_SHA256: 6328f57fd44bb17d7ee0fa9b45439d58da4f9e29fc5cea864c02567a9b76f79c
 
 jobs:
   check:
