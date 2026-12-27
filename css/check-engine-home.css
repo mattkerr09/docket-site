@@ -24,7 +24,6 @@
   --link:#00665a;
   --brand:#2dd4bf;
   --wash:#def5ed;
-  --stock:#f4f4ed;
   --paper:#fff;
   --rule:#b8c6bd;
   --mono:500 14px/1.45 "IBM Plex Mono",monospace;
@@ -33,7 +32,7 @@
 :where(.check-engine-page) * { box-sizing:border-box }
 :where(.check-engine-page) body, :where(.check-engine-page) h1, :where(.check-engine-page) h2, :where(.check-engine-page) h3, :where(.check-engine-page) p, :where(.check-engine-page) figure, :where(.check-engine-page) dl, :where(.check-engine-page) dd { margin:0 }
 :where(.check-engine-page) body {
-  background:var(--stock);
+  background:var(--paper);
   color:var(--body);
   font:400 18px/1.5 "IBM Plex Sans Condensed","Check Engine Sans Fallback","Arial Narrow",sans-serif;
   -webkit-text-size-adjust:100%;
@@ -66,13 +65,15 @@
 :where(.check-engine-page) .lead { font-size:22px; line-height:1.35; text-wrap:pretty }
 :where(.check-engine-page) .copy > * + * { margin-top:16px }
 :where(.check-engine-page) .copy h2 + * { margin-top:22px }
-:where(.check-engine-page) .skip { position:absolute; left:12px; top:-120px; background:white; padding:12px; z-index:4 }
+:where(.check-engine-page) .skip { position:absolute; left:12px; top:-120px; background:white; padding:12px; z-index:41 }
 :where(.check-engine-page) .skip:focus { top:12px }
-:where(.check-engine-page) .masthead, :where(.check-engine-page) .brand, :where(.check-engine-page) nav, :where(.check-engine-page) .actions, :where(.check-engine-page) .button, :where(.check-engine-page) .mac-list a, :where(.check-engine-page) .link, :where(.check-engine-page) .ticket-head, :where(.check-engine-page) .tear, :where(.check-engine-page) .folio {
+:where(.check-engine-page) .masthead, :where(.check-engine-page) .brand, :where(.check-engine-page .masthead) nav, :where(.check-engine-page) .actions, :where(.check-engine-page) :is(.button,:where(main) .btn,:where(main) .btn-ghost), :where(.check-engine-page) .mac-list a, :where(.check-engine-page) .link, :where(.check-engine-page) .ticket-head, :where(.check-engine-page) .tear, :where(.check-engine-page) .folio {
   display:flex;
   align-items:center;
 }
 :where(.check-engine-page) .masthead {
+  position:relative;
+  z-index:40;
   min-height:80px;
   gap:18px;
   justify-content:space-between;
@@ -91,9 +92,9 @@
 }
 :where(.check-engine-page) .brand svg { margin-left:-5px }
 :where(.check-engine-page) .brand span { font:var(--mono); letter-spacing:.02em; line-height:1.18; padding:0 3px; border:1px solid currentColor; color:var(--link); border-radius:3px }
-:where(.check-engine-page) nav { gap:clamp(14px,3vw,36px) }
-:where(.check-engine-page) nav a { display:flex; align-items:center; min-height:44px; text-decoration:none; color:var(--body); font-weight:600 }
-:where(.check-engine-page) nav a:hover, :where(.check-engine-page) .foot a:hover { text-decoration:underline }
+:where(.check-engine-page .masthead) nav { gap:clamp(14px,3vw,36px) }
+:where(.check-engine-page .masthead) nav a { display:flex; align-items:center; min-height:44px; text-decoration:none; color:var(--body); font-weight:600 }
+:where(.check-engine-page .masthead) nav a:hover, :where(.check-engine-page) .foot a:hover { text-decoration:underline }
 
 /* Intake form and the app actions */
 :where(.check-engine-page) .hero {
@@ -107,7 +108,7 @@
 :where(.check-engine-page) .home-check { margin:32px 0 28px }
 :where(.check-engine-page) .field-label { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 10px; margin-bottom:8px }
 :where(.check-engine-page) .field-label label { color:var(--ink) }
-:where(.check-engine-page) .checker-row {
+:where(.check-engine-page .home-check) .checker-row {
   display:flex;
   align-items:center;
   border:2px solid var(--ink);
@@ -116,12 +117,12 @@
   padding-inline-start:16px;
   gap:12px;
 }
-:where(.check-engine-page) .checker-row > svg { color:var(--quiet) }
-:where(.check-engine-page) .checker-row:focus-within { outline:3px solid var(--link); outline-offset:3px }
-:where(.check-engine-page) .checker-row input { width:100%; min-width:0; height:60px; font-size:22px; color:var(--ink) }
-:where(.check-engine-page) .checker-row input:focus-visible { outline-offset:-3px }
-:where(.check-engine-page) .checker-row input::placeholder { color:var(--quiet); opacity:1 }
-:where(.check-engine-page) .checker-row button {
+:where(.check-engine-page .home-check) .checker-row > svg { color:var(--quiet) }
+:where(.check-engine-page .home-check) .checker-row:focus-within { outline:3px solid var(--link); outline-offset:3px }
+:where(.check-engine-page .home-check) .checker-row input { width:100%; min-width:0; height:60px; font-size:22px; color:var(--ink) }
+:where(.check-engine-page .home-check) .checker-row input:focus-visible { outline-offset:-3px }
+:where(.check-engine-page .home-check) .checker-row input::placeholder { color:var(--quiet); opacity:1 }
+:where(.check-engine-page .home-check) .checker-row button {
   display:flex;
   flex:none;
   align-items:center;
@@ -133,11 +134,11 @@
   font-size:22px;
   white-space:nowrap;
 }
-:where(.check-engine-page) .checker-row button::before { content:""; height:32px; width:1px; background:var(--rule); margin-right:5px }
-:where(.check-engine-page) .checker-row button:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px }
-:where(.check-engine-page) .checker-row button:focus-visible { outline-offset:-4px }
+:where(.check-engine-page .home-check) .checker-row button::before { content:""; height:32px; width:1px; background:var(--rule); margin-right:5px }
+:where(.check-engine-page .home-check) .checker-row button:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px }
+:where(.check-engine-page .home-check) .checker-row button:focus-visible { outline-offset:-4px }
 :where(.check-engine-page) .actions { flex-wrap:wrap; gap:6px 22px }
-:where(.check-engine-page) .button {
+:where(.check-engine-page) :is(.button,:where(main) .btn,:where(main) .btn-ghost) {
   min-height:54px;
   justify-content:center;
   padding:10px 22px;
@@ -151,8 +152,8 @@
   text-align:center;
   text-decoration:none;
 }
-:where(.check-engine-page) .button:hover, :where(.check-engine-page) .choose[open] summary { background:#65e5d0 }
-:where(.check-engine-page) .button:active { background:#22b9a5 }
+:where(.check-engine-page) :is(.button,:where(main) .btn,:where(main) .btn-ghost):hover, :where(.check-engine-page) .choose[open] summary { background:#65e5d0 }
+:where(.check-engine-page) :is(.button,:where(main) .btn,:where(main) .btn-ghost):active { background:#22b9a5 }
 :where(.check-engine-page) .link { width:fit-content; min-height:44px; font-weight:600; gap:8px; line-height:1.25 }
 :where(.check-engine-page) .buy { color:var(--ink); text-decoration-color:var(--link); text-decoration-thickness:2px }
 :where(.check-engine-page) .buy:hover { color:var(--link) }
@@ -235,7 +236,7 @@
 :where(.check-engine-page) .ticket-head strong { font-size:22px; letter-spacing:-.018em }
 :where(.check-engine-page) .ticket-head .label { color:var(--ink) }
 :where(.check-engine-page) .tag { background:var(--brand); padding:4px 8px }
-:where(.check-engine-page) .finding { display:block; margin-inline:18px; border-radius:4px; overflow:hidden }
+:where(.check-engine-page .ticket) .finding { display:block; margin-inline:18px; border-radius:4px; overflow:hidden }
 :where(.check-engine-page) .tear {
   margin-top:20px;
   border-top:1px dashed #879a91;
@@ -249,7 +250,7 @@
   content:"";
   width:14px;
   height:14px;
-  background:var(--stock);
+  background:var(--paper);
   position:absolute;
   top:-8px;
   border-radius:50%;
@@ -257,7 +258,7 @@
 :where(.check-engine-page) .tear::before { left:-8px; border-right:1px solid var(--rule) }
 :where(.check-engine-page) .tear::after { right:-8px; border-left:1px solid var(--rule) }
 
-:where(.check-engine-page) .sheet { background:#fffefa; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule) }
+:where(.check-engine-page) .sheet { background:var(--paper); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule) }
 :where(.check-engine-page) .entry {
   padding-block:66px;
 }
@@ -289,7 +290,7 @@
 :where(.check-engine-page) .proof img { border:1px solid var(--rule) }
 :where(.check-engine-page) .proof h3 { margin-bottom:10px }
 :where(.check-engine-page) .proof p { margin-bottom:8px }
-:where(.check-engine-page) .price { border-top:4px solid var(--ink); background:var(--wash); padding:28px 32px }
+:where(.check-engine-page) :is(.price,:where(article) .buy-block) { border-top:4px solid var(--ink); background:var(--wash); padding:28px 32px }
 :where(.check-engine-page) .price .offer { font-size:28px; font-weight:700; letter-spacing:-.02em; line-height:1.18 }
 :where(.check-engine-page) .price .button { width:fit-content; margin:20px 0 12px }
 :where(.check-engine-page) .price .small { color:var(--body) }
@@ -320,6 +321,8 @@
 :where(.check-engine-page) th:first-child { padding-left:0; width:21% }
 :where(.check-engine-page) tr > :nth-child(2) { background:var(--wash) }
 :where(.check-engine-page) .comparison .small { padding-block:18px; max-width:820px }
+.comparison-links { max-width:820px; display:flex; align-items:baseline; flex-wrap:wrap; gap:0 18px; margin-top:12px }
+.comparison-links a { display:inline-flex; align-items:center; min-height:44px }
 :where(.check-engine-page) .close { display:flex; align-items:center; justify-content:space-between; gap:28px; padding-block:68px }
 :where(.check-engine-page) .close h2 { max-width:16ch }
 :where(.check-engine-page) .close .actions { margin-top:20px }
@@ -357,12 +360,12 @@
 }
 @media (max-width:1160px) {
   :where(.check-engine-page) .hero { padding-block:54px 66px }
-  :where(.check-engine-page) .checker-row input, :where(.check-engine-page) .checker-row button { font-size:18px; min-height:52px; height:52px }
-  :where(.check-engine-page) .checker-row button { gap:9px }
+  :where(.check-engine-page .home-check) .checker-row input, :where(.check-engine-page .home-check) .checker-row button { font-size:18px; min-height:52px; height:52px }
+  :where(.check-engine-page .home-check) .checker-row button { gap:9px }
   :where(.check-engine-page) .ticket-head strong { font-size:18px }
   :where(.check-engine-page) .ticket-head { padding:16px 14px }
-  :where(.check-engine-page) .finding { position:relative; margin-inline:14px; aspect-ratio:1074/642 }
-  :where(.check-engine-page) .finding img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:bottom }
+  :where(.check-engine-page .ticket) .finding { position:relative; margin-inline:14px; aspect-ratio:1074/642 }
+  :where(.check-engine-page .ticket) .finding img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:bottom }
   :where(.check-engine-page) .tear { margin-top:16px; padding-inline:14px }
   :where(.check-engine-page) .home-check { margin-block:24px }
   :where(.check-engine-page) .close { flex-direction:column; align-items:start }
@@ -394,12 +397,12 @@
   :where(.check-engine-page) .field-label { margin-bottom:6px }
   :where(.check-engine-page) .field-label .label, :where(.check-engine-page) .ticket-head .label { letter-spacing:.01em }
   :where(.check-engine-page) .field-label .small { font-size:14px }
-  :where(.check-engine-page) .checker-row { padding-left:12px; gap:8px }
-  :where(.check-engine-page) .checker-row button { gap:6px; padding-right:10px }
-  :where(.check-engine-page) .checker-row button::before { margin-right:4px; height:26px }
-  :where(.check-engine-page) .checker-row input, :where(.check-engine-page) .checker-row button { min-height:50px; height:50px }
-  :where(.check-engine-page) .checker-row svg { width:18px; height:18px }
-  :where(.check-engine-page) .button { min-height:48px; padding:10px 14px; gap:8px }
+  :where(.check-engine-page .home-check) .checker-row { padding-left:12px; gap:8px }
+  :where(.check-engine-page .home-check) .checker-row button { gap:6px; padding-right:10px }
+  :where(.check-engine-page .home-check) .checker-row button::before { margin-right:4px; height:26px }
+  :where(.check-engine-page .home-check) .checker-row input, :where(.check-engine-page .home-check) .checker-row button { min-height:50px; height:50px }
+  :where(.check-engine-page .home-check) .checker-row svg { width:18px; height:18px }
+  :where(.check-engine-page) :is(.button,:where(main) .btn,:where(main) .btn-ghost) { min-height:48px; padding:10px 14px; gap:8px }
   :where(.check-engine-page) .actions .buy { font-size:16px }
   :where(.check-engine-page) .offer, :where(.check-engine-page) .license-line { font-size:16px }
   :where(.check-engine-page) .actions + .offer { margin-top:12px }
@@ -407,12 +410,12 @@
   :where(.check-engine-page) .ticket-head { padding:12px 10px; gap:5px }
   :where(.check-engine-page) .ticket-head strong { font-size:16px }
   :where(.check-engine-page) .ticket-head .tag { padding:3px 5px }
-  :where(.check-engine-page) .finding { margin-inline:8px }
+  :where(.check-engine-page .ticket) .finding { margin-inline:8px }
   :where(.check-engine-page) .tear { margin-top:12px; padding:4px 12px 12px }
   :where(.check-engine-page) .tear .small { flex-basis:100% }
   :where(.check-engine-page) .masthead { min-height:62px; gap:12px }
-  :where(.check-engine-page) nav { gap:clamp(8px,3vw,18px); font-size:16px }
-  :where(.check-engine-page) nav .wide { display:none }
+  :where(.check-engine-page .masthead) nav { gap:clamp(8px,3vw,18px); font-size:16px }
+  :where(.check-engine-page .masthead) nav .wide { display:none }
   :where(.check-engine-page) .brand { font-size:18px; gap:4px }
   :where(.check-engine-page) .brand svg { width:30px; height:30px }
   :where(.check-engine-page) .entry { padding-block:32px }
@@ -424,7 +427,7 @@
   :where(.check-engine-page) .platform a { margin-right:14px }
   :where(.check-engine-page) .proof { display:flex; flex-direction:column; gap:16px; margin-top:32px }
   :where(.check-engine-page) .proof img { max-width:405px; margin-inline:auto }
-  :where(.check-engine-page) .price { padding:18px }
+  :where(.check-engine-page) :is(.price,:where(article) .buy-block) { padding:18px }
   :where(.check-engine-page) .price .offer, :where(.check-engine-page) h3, :where(.check-engine-page) .steps h3 { font-size:22px }
   :where(.check-engine-page) .price .button { width:100% }
   :where(.check-engine-page) .comparison { margin-top:28px }
@@ -447,19 +450,19 @@
   :where(.check-engine-page) .actions .send svg { display:none }
 }
 @media (max-width:359px) {
-  :where(.check-engine-page) .checker-row > svg { display:none }
+  :where(.check-engine-page .home-check) .checker-row > svg { display:none }
   :where(.check-engine-page) .field-label .label { text-transform:none }
   :where(.check-engine-page) .ticket-head .tag { padding:2px 4px }
   :where(.check-engine-page) .ticket-head strong { flex-basis:100%; order:1 }
   :where(.check-engine-page) .actions .button { font-size:16px }
-  :where(.check-engine-page) .button { padding:10px }
-  :where(.check-engine-page) nav { gap:8px }
+  :where(.check-engine-page) :is(.button,:where(main) .btn,:where(main) .btn-ghost) { padding:10px }
+  :where(.check-engine-page .masthead) nav { gap:8px }
 }
 @media (max-width:339px) {
   :where(.check-engine-page) .masthead { gap:8px }
   :where(.check-engine-page) .brand { font-size:16px; gap:2px }
   :where(.check-engine-page) .brand svg { width:26px; height:26px }
-  :where(.check-engine-page) nav a { white-space:nowrap }
+  :where(.check-engine-page .masthead) nav a { white-space:nowrap }
 }
 .check-engine-page[data-platform="phone"] :is(.choose,.windows,.desktop-buy) { display:none }
 .check-engine-page[data-platform="phone"] :is(.send,.mobile-buy) { display:flex }

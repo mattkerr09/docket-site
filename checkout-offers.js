@@ -20,7 +20,8 @@ function formatOffer(row) {
       : "for " + whole(row.standard) + " once"
   };
   return {
-    sale: sale, then: row.then || "", labels: labels, bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
+    sale: sale, then: row.then || "", sisterThen: row.sisterThen, labels: labels,
+    bundleCents: row.standard, text: labels.checkengine, cents: row.cents,
     price: sale ? money(row.cents) : whole(row.cents), valid: row.valid,
     deadline: sale ? "Ends " + sale.endsText.slice(sale.endsShort.length + 1) + "." : ""
   };
@@ -96,10 +97,15 @@ function mountCheckoutOffers(win, offers) {
         write(el, next + (el.dataset.offerCopy === "sentence" ? "." : ""));
       }
     });
-    // The next price follows the offer line in the price boxes only.
+    // One next-price marker follows each Check Engine sale line.
     doc.querySelectorAll("[data-sale-then]").forEach(function (el) {
       write(el, info.then ? " " + info.then : "");
       if (el.hidden !== !info.then) { el.hidden = !info.then; }
+    });
+    doc.querySelectorAll("[data-sister-then]").forEach(function (el) {
+      var then = info.sisterThen[el.dataset.sisterThen];
+      write(el, then ? " " + then : "");
+      if (el.hidden !== !then) { el.hidden = !then; }
     });
     doc.querySelectorAll("[data-offer-once]").forEach(function (el) {
       if (el.hidden !== !info.sale) { el.hidden = !info.sale; }
@@ -127,6 +133,10 @@ function mountCheckoutOffers(win, offers) {
     doc.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
       var data = replace(el.textContent);
       var parsed = JSON.parse(data, function (key, value) {
+        if (value && value["@type"] === "Answer" && typeof value.text === "string") {
+          value.text = value.text.replace(/data-sale-then(?: hidden)?>[^<]*(?=<\/span>)/g,
+            info.then ? "data-sale-then> " + info.then : "data-sale-then hidden>");
+        }
         if (value && value["@type"] === "Offer" && value.name === "Pro") {
           value.price = (info.cents / 100).toFixed(2);
           if (info.valid) { value.priceValidUntil = info.valid; }
@@ -134,7 +144,8 @@ function mountCheckoutOffers(win, offers) {
         }
         return value;
       });
-      write(el, JSON.stringify(parsed).replace(/<\//g, "<\\/"));
+      // Keep the FAQ price span paired in serialized HTML as at build time.
+      write(el, JSON.stringify(parsed).replace(/<\/(?!span>)/g, "<\\/"));
     });
     compact = next;
   }
@@ -161,7 +172,7 @@ function mountCheckoutOffers(win, offers) {
   win.refreshCheckout = tick;
   tick();
 }
-mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp":0,"then":"","cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"bundleBp":5000,"then":"Then $28.47.","cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR27","bp":2700,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"bundleBp":3300,"then":"Then $39.","cents":2847,"crisp":1387,"outlier":2847,"valid":"2027-01-31"}].map(formatOffer));
+mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp":0,"then":"","sisterThen":{"crisp":"","outlier":""},"cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"bundleBp":5000,"then":"Then $28.47.","sisterThen":{"crisp":"Then $13.87.","outlier":"Then $28.47."},"cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR27","bp":2700,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"bundleBp":3300,"then":"Then $39.","sisterThen":{"crisp":"Then $19.","outlier":"Then $39."},"cents":2847,"crisp":1387,"outlier":2847,"valid":"2027-01-31"}].map(formatOffer));
 })();
 // Install before deferred scripts, including analytics and checkout decoration.
 // A Buy press is never stopped. Checkout charges the current price, so the
