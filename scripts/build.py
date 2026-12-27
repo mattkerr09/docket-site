@@ -2326,18 +2326,20 @@ def main() -> int:
 
 #: The update notes keep the New Year line that the installed apps show, not the site's 27%. Their Buy link gets that price.
 UPDATE_NOTES_SALE = {"NEWYEAR27": "33% off, only $26.13 until January 31"}
+#: The last version whose notes carry a price. 1.3.181 shows 27%, and its notes are read inside an older copy that shows 33%.
+LAST_NOTES_WITH_A_PRICE = (1, 3, 180)
 
 
 def sale_line_in_update_notes(path: Path = SITE / "updater.json") -> None:
-    """The sale, first thing under the title of the update notes while it runs, and gone once it ends. The version, the
-    signatures and the links are left exactly as the release wrote them."""
+    """The sale, first thing under the title of the update notes up to 1.3.180 while it runs, and gone once it ends. The
+    version, the signatures and the links are left exactly as the release wrote them."""
     if not path.is_file():
         return
     raw = path.read_text(encoding="utf-8")
     data = json.loads(raw)
     title, _, rest = data["notes"].partition("\n\n")
     rest = re.sub(r"^\*\*(?:Check Engine is (?:only )?\$|\d+% off, )[^\n]*\n\n", "", rest)
-    if OFFER["sale"]:
+    if OFFER["sale"] and platform_feeds.version_key(data["version"]) <= LAST_NOTES_WITH_A_PRICE:
         line = UPDATE_NOTES_SALE.get(OFFER["sale"]["code"], OFFER["text"].rstrip("."))
         rest = (f"**{line}.** "
                 f"[Buy Check Engine](https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=release-notes)\n\n{rest}")

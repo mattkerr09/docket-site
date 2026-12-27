@@ -250,6 +250,7 @@ def _load(path: Path, name: str):
 
 def load_parsers():
     aug = _load(AUG_PARSER, "robots_2026_08_06")
+    sys.path.append(str(app_path.backend()))   # the app's parser imports its neighbours
     cur = _load(app_path.backend() / "seo_engine" / "robots.py", "robots_current")
     return aug, cur
 
