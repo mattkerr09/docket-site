@@ -1827,6 +1827,8 @@ changes, and a license bought at an earlier price is never asked to pay a differ
 and move it by deactivating one.</li>
 <li>No limit on sites. Audit your own, a client's or a prospect's, as often as you want, and
 bill clients for the work. Nothing is counted per page or per site.</li>
+<li>An accessibility check is included. It finds common accessibility faults on a website and saves
+them as a PDF report. It finds faults, it does not certify that a site meets a law.</li>
 <li>Every 1.x release, delivered by the updater inside the app. If a 2.0 ever costs money,
 the version you bought keeps running.</li>
 <li>The key by email, on the receipt. No account to sign up for. The app sends three anonymous counts,
