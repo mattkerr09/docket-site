@@ -5,7 +5,7 @@
   "hash": "38d905d8948ace4c"
  },
  "ai-assistants/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-27",
   "hash": "4480f719b5984c9d"
  },
@@ -2145,7 +2145,7 @@
   "hash": "bea04a4d019b5249"
  },
  "legal/privacy/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-27",
   "hash": "66e22d2f71c618f4"
  },
@@ -2165,9 +2165,9 @@
   "hash": "d113fa0a8df6b95d"
  },
  "pricing/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-22",
-  "hash": "ae3b39f487e801ec"
+  "changed_in_build": true,
+  "date": "2026-12-27",
+  "hash": "0b578d19019bd5e6"
  },
  "score-card/index.html": {
   "changed_in_build": false,
