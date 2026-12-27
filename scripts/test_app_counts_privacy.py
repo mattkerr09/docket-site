@@ -48,6 +48,13 @@ def check_built(destination):
         "mcp.docketseo.app/app-event", "no cookie", "no body",
     ):
         assert phrase in text, f"Privacy page is missing: {phrase}"
+    page = words(raw)
+    for phrase in (
+        "From version 1.3.181, an audit run with the box ticked contacts only the site you audit",
+        "a page opened in the browser loads nothing from another site",
+        "own license check and update check are separate from the audit and stay on",
+    ):
+        assert phrase in page, f"Privacy page is missing: {phrase}"
     for event in allowed_events():
         assert event in text, f"Worker event missing from privacy page: {event}"
     assert not any(dash in text for dash in ("\u2013", "\u2014")), "Keep the new copy plain"

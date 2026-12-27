@@ -48,6 +48,7 @@ ARTICLES = ROOT / "articles"
 #: Numbers that are constants of the world rather than measurements of it.
 #: A reason is required for every entry, and "it looked fine" is not one.
 ALLOWED = {
+    "1.3.181": "the version from which Keep it private contacts only the audited site: a fact about that version, it never moves",
     # -- verbatim quotations from a vendor's own purchase page --------------
     # These two are inside quotation marks on /vs/se-ranking-vs-screaming-frog/
     # and are Screaming Frog's own sentence, read 2026-09-08 and recorded in

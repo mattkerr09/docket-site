@@ -16,7 +16,7 @@
 <meta name="description" content="Your audits stay on your computer. Anonymous app counts. Four third-party scripts and no advertising tracker. What each does and how to stop it.">
 <meta name="theme-color" content="#070C0D">
 <meta name="color-scheme" content="dark">
-<meta name="build-id" content="180832b787b2">
+<meta name="build-id" content="bc11cb902e67">
 <link rel="canonical" href="https://checkengineseo.com/legal/privacy/">
 <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1075,9 +1075,15 @@ load, such as analytics or advertising pixels, is requested too.</li>
 lookups, topic suggestions, the knowledge refresh and the edge-access checks. In the app it is
 the box labelled &ldquo;Keep it private: only contact this site&rdquo;, and on the
 command line it is <code>--offline</code>. It also keeps stylesheet fetches to the site you
-audit. It does not turn off the license check, the update check, the link check or rendering.
-Unticking &ldquo;Also check that links to other sites still work&rdquo; in the app, or
-<code>--no-link-check</code>, turns off the link check, and rendering can be turned off only on
+audit.</p>
+<p>From version 1.3.181, an audit run with the box ticked contacts only the site you audit. Links to
+other sites are not checked, and a page opened in the browser loads nothing from another site: no
+pictures, styles, scripts, analytics or advertising pixels. The report says what was left out. In
+earlier versions the link check and the pages opened in the browser still contacted other sites with
+the box ticked, so update if you rely on it.</p>
+<p>The app's own license check and update check are separate from the audit and stay on. Without the
+box, unticking &ldquo;Also check that links to other sites still work&rdquo; in the app, or
+<code>--no-link-check</code>, turns off the link check, and rendering can be turned off on
 the command line, with <code>--render 0</code>. There is no separate switch for each of the
 five: the offline switch is the one control. These runs ignore it, and always make the five
 checks and render pages as usual: re-audits of the sites you save, whether on their schedule,
