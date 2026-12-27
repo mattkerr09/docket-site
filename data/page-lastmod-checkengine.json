@@ -5,9 +5,9 @@
   "hash": "38d905d8948ace4c"
  },
  "ai-assistants/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-25",
-  "hash": "5e6093dde9b78e61"
+  "changed_in_build": true,
+  "date": "2026-12-27",
+  "hash": "4480f719b5984c9d"
  },
  "ai-crawlers/addsearchbot/index.html": {
   "changed_in_build": false,
@@ -2145,9 +2145,9 @@
   "hash": "bea04a4d019b5249"
  },
  "legal/privacy/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-25",
-  "hash": "d97931a4e69374b7"
+  "changed_in_build": true,
+  "date": "2026-12-27",
+  "hash": "66e22d2f71c618f4"
  },
  "legal/refunds/index.html": {
   "changed_in_build": false,
