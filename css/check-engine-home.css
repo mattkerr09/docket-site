@@ -507,7 +507,8 @@
 .check-engine-page .ticket { position:relative; background:none; border-color:transparent; box-shadow:none; transform:rotate(1.1deg) }
 .check-engine-page .ticket::before, .check-engine-page .ticket::after { content:""; position:absolute; z-index:-1; inset:0; border:1px solid #102b2926; background:#ffd98a; transform:rotate(-4.4deg) translate(-7px, 9px); box-shadow:26px 4px 0 -1px #bfe8ff }
 .check-engine-page .ticket::after { background:#fff; border-top:5px solid var(--ink); transform:none; box-shadow:0 34px 70px #0c4a3f47 }
-.check-engine-page .ticket-head .label:last-of-type { padding-right:92px }
+/* The gauge sits on the card's top right corner; the card's heading stays clear of it at every width. */
+.check-engine-page .ticket-head { padding-right:122px }
 .check-engine-page .ticket .finding { position:relative }
 .check-engine-page .ticket .finding::after { content:""; position:absolute; left:0; right:0; top:0; height:64px; background:linear-gradient(transparent, #2dd4bf4d 88%, #7dffe9); animation:scan 4.6s ease-in-out infinite; pointer-events:none }
 @keyframes scan { 0% { transform:translateY(-70px) } 60%, 100% { transform:translateY(420px) } }
@@ -520,7 +521,7 @@
 .check-engine-page .home-check { filter:drop-shadow(0 12px 22px #0c4a3f29) }
 .check-engine-page .actions .button { box-shadow:0 1px 0 #ffffff99 inset, 0 10px 22px #0c4a3f38; transition:transform .16s } .check-engine-page .actions .button:hover { transform:translateY(-2px) }
 @media (max-width:1160px) { .check-engine-page .gauge { right:6px; top:-64px; width:104px } }
-@media (max-width:720px) { .check-engine-page .ticket { margin-top:44px } }
+@media (max-width:720px) { .check-engine-page .ticket { margin-top:72px } }
 
 .lights { background: #102b29; color: #bfe0d8; position: relative; }
 .lights::before { content: ""; display: block; height: 12px; background: repeating-linear-gradient(90deg, transparent 0 9px, #102b29 9px 12px), linear-gradient(90deg, #2dd4bf 0 46%, #ffc24d 46% 76%, #ff6b5e 76%); }
@@ -529,4 +530,4 @@
 .lights li:last-child { border-right: 1px dashed #ffffff3d; }
 .lights strong { display: block; color: #fff; font-size: clamp(25px, 2.7vw, 36px); line-height: 1.1; margin-bottom: 5px; }
 @media (max-width: 720px) { .lights ul { grid-template-columns: 1fr; } .lights li { padding: 15px 0; border: 0; border-top: 1px dashed #ffffff3d; } .lights li:first-child, .lights li:last-child { border-right: 0; } }
-@media (prefers-reduced-motion: reduce) { .ticket .finding::after, .gauge .needle { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .check-engine-page .ticket .finding::after { display: none } .gauge .needle { animation: none !important; } }
