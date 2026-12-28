@@ -6,6 +6,7 @@ run-name: ${{ inputs.part == 'update' && 'Windows update' || 'Windows check' }} 
 #            another PC, someone who has the released version opens the new installer: everything they had must still be there.
 #            On more: files of the app held open by another program, the installer stopped halfway, and who the app contacts.
 #   byhand:  only the part where the new installer is opened over the released version.
+#   controls: every item of the app's menus, F11 and the first screen's help, pressed; nothing can leave the machine.
 #   update:  someone who has the released version takes the update inside the app while a site check is running.
 # The installers and the check's own files come from a DRAFT release of this repo, and each must match its SHA-256 before
 # anything runs. Results go back into that draft. A check that could not run is a failure, never a pass.
@@ -14,10 +15,10 @@ on:
   workflow_dispatch:
     inputs:
       part:
-        description: "first, byhand or update"
+        description: "first, byhand, update or controls"
         required: true
         type: choice
-        options: [first, byhand, update]
+        options: [first, byhand, update, controls]
       draft:
         description: "The draft release that holds the installers and the check"
         required: true
@@ -183,6 +184,21 @@ jobs:
       - name: Who is asked about a license key
         if: ${{ !cancelled() && steps.walk.outcome != 'skipped' }}
         run: python "$env:RUNNER_TEMP\check\run_check.py" address --new $env:NEW --new-version $env:VERSION --out "$env:OUT\address"
+      - *results
+
+  controls:
+    if: inputs.part == 'controls'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - *given
+      - *fetch
+      - *hash
+      - *python
+      - *packages
+      - name: Every menu item pressed, with nothing able to leave the machine
+        id: walk
+        run: python "$env:RUNNER_TEMP\check\run_check.py" controls --new $env:NEW --new-version $env:VERSION --out "$env:OUT\controls"
       - *results
 
   update:
