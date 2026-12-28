@@ -14,7 +14,16 @@ def search_names(rows) -> list[str]:
     have = {r["name"] for r in rows}
     return [name for name in AI_SEARCH_CRAWLERS if name in have]
 
-FIX_JS = r"""function buildCrawlerFix(results, searchNames) {
+#: No website behind the address: the checker's host answers 520 to 530 itself when it finds no site or no
+#: safe connection there. That says nothing about the site's rules, so no crawler is called blocked for it.
+NO_SITE_JS = r"""function noSite(j) {
+  if (j.state !== 'unreachable' || (j.status && (j.status < 520 || j.status > 530))) return '';
+  var host = String(j.site || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+  return 'No website could be reached at ' + (host || 'that address') + '. Check the address and try again.';
+}"""
+
+FIX_JS = NO_SITE_JS + r"""
+function buildCrawlerFix(results, searchNames) {
   var by = {};
   results.forEach(function (r) { by[r.agent] = r; });
   var googleBlocked = results.some(function (r) {

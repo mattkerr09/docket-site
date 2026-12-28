@@ -26,6 +26,7 @@ import comparisons  # noqa: E402
 import facts as F  # noqa: E402
 from articles.tools_download import download_links  # noqa: E402
 from brand import SHORT  # noqa: E402
+from crawler_fix import NO_SITE_JS  # noqa: E402
 from render import (CHROME_ADDON, HAS_SAMPLE, INTEL, INTEL_DMG, N_CHECKS, N_LANES, price_line, PRICE_TODAY,  # noqa: E402
                     REFUND_DAYS, SAMPLE_REPORT, _human_date, buy_block, checkout_url, installer_link,
                     price_req_html, render)
@@ -562,6 +563,7 @@ then ranks what to fix with the rest of its {N_CHECKS} checks.</p>
 
 <script>
 (function () {{
+  {NO_SITE_JS}
   var ENDPOINT = {json.dumps(WORKER + "/check")};
   var AGENTS = {json.dumps(agents)};
   var form = document.getElementById('checker');
@@ -597,7 +599,8 @@ then ranks what to fix with the rest of its {N_CHECKS} checks.</p>
       .then(function (r) {{ return r.json().then(function (j) {{ return {{ ok: r.ok, j: j }}; }}); }})
       .then(function (res) {{
         var j = res.j;
-        if (!res.ok || j.error) {{ say(j.error || 'That address could not be checked.'); return; }}
+        var missing = j.error ? '' : noSite(j);
+        if (!res.ok || j.error || missing) {{ say(j.error || missing || 'That address could not be checked.'); [].forEach.call(tbody.querySelectorAll('.verdict'), function (c) {{ c.textContent = ''; }}); return; }}
         var refused = j.state === 'unavailable' && (j.status === 401 || j.status === 403);
         (j.results || []).forEach(function (r) {{
           var c = row(r.agent).querySelector('.verdict');

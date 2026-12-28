@@ -9,7 +9,7 @@
 <meta name="description" content="Check up to 25 pages online or audit your whole site free on Mac or Windows. Pay once for the full SEO fix plan and PDF reports across all your sites.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
-<meta name="build-id" content="a43371ada394">
+<meta name="build-id" content="82dcafd375e8">
 <link rel="canonical" href="https://checkengineseo.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
@@ -542,7 +542,12 @@ minutes so repeated checks do not hit your server, and stores nothing about you 
 </div>
 <script>
 (function () {
-  function buildCrawlerFix(results, searchNames) {
+  function noSite(j) {
+  if (j.state !== 'unreachable' || (j.status && (j.status < 520 || j.status > 530))) return '';
+  var host = String(j.site || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+  return 'No website could be reached at ' + (host || 'that address') + '. Check the address and try again.';
+}
+function buildCrawlerFix(results, searchNames) {
   var by = {};
   results.forEach(function (r) { by[r.agent] = r; });
   var googleBlocked = results.some(function (r) {
@@ -621,7 +626,8 @@ minutes so repeated checks do not hit your server, and stores nothing about you 
       .then(function (res) {
         if (current !== request) return;
         var j = res.j;
-        if (!res.ok || j.error) { status.textContent = j.error || 'That address could not be checked.'; return; }
+        var missing = j.error ? '' : noSite(j);
+        if (!res.ok || j.error || missing) { status.textContent = j.error || missing || 'That address could not be checked.'; return; }
         var refused = j.state === 'unavailable' && (j.status === 401 || j.status === 403);
         var by = {};
         (j.results || []).forEach(function (r) { by[r.agent] = r; });

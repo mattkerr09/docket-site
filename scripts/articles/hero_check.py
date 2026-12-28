@@ -112,7 +112,8 @@ minutes so repeated checks do not hit your server, and stores nothing about you 
       .then(function (res) {{
         if (current !== request) return;
         var j = res.j;
-        if (!res.ok || j.error) {{ status.textContent = j.error || 'That address could not be checked.'; return; }}
+        var missing = j.error ? '' : noSite(j);
+        if (!res.ok || j.error || missing) {{ status.textContent = j.error || missing || 'That address could not be checked.'; return; }}
         var refused = j.state === 'unavailable' && (j.status === 401 || j.status === 403);
         var by = {{}};
         (j.results || []).forEach(function (r) {{ by[r.agent] = r; }});

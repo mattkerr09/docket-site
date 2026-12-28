@@ -314,6 +314,19 @@ async function main() {
     assert.equal(one.events[1].props.props.blocked, 1);
     assert.equal(one.text('summary'), '1 crawler is blocked. Make sure you meant to block it.');
   }
+  // An address with no website behind it: the checker's host answers 530. No crawler is called blocked for that.
+  for (const status of [530, 526, undefined]) {
+    const nobody = setup(() => response(result({state: 'unreachable', status, site: 'https://no-such-site.test',
+      results: names.map(agent => ({agent, allowed: false, governedBy: 'status'}))})));
+    await nobody.submit('no-such-site.test');
+    assert.equal(nobody.text('status'), 'No website could be reached at no-such-site.test. Check the address and try again.');
+    for (const name of ['answer', 'fix', 'next']) assert.equal(nobody.hidden(name), true);
+    assert.deepEqual(nobody.events.map(e => e.name), ['check_started']);
+  }
+  const failing = setup(() => response(result({state: 'unreachable', status: 503, site: 'https://example.com',
+    results: names.map(agent => ({agent, allowed: false, governedBy: 'status'}))})));
+  await failing.submit('example.com');
+  assert.equal(failing.text('verdict-0'), 'Blocked');
   for (const status of [401, 403]) {
     const refused = setup(() => response(result({state: 'unavailable', status, results: blockedResults})));
     await refused.submit('example.com');

@@ -78,6 +78,7 @@ Start with the task below. Each link goes to the guide that explains it.</p>
 <li><a href="/learn/priority-model/">See how findings are put in order</a>.</li>
 <li><a href="/score-card/">Read a score card and see what the full report adds</a>.</li>
 <li><a href="/learn/what-docket-checks/">Look up what Docket checks</a>.</li>
+<li>To save an earlier report as a PDF, open <strong>Reports</strong> and choose <strong>PDF</strong> beside it.</li>
 </ul>
 
 <h2>Use it with an AI assistant</h2>

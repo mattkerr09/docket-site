@@ -294,7 +294,8 @@ to {F.optional_connectors_word()} optional outside checks and the rest of the au
       .then(function (res) {{
         if (current !== request) return;
         var j = res.j;
-        if (!res.ok || j.error) {{ say(j.error || 'That address could not be checked.'); [].forEach.call(cells(), function (c) {{ c.textContent = ''; }}); return; }}
+        var missing = j.error ? '' : noSite(j);
+        if (!res.ok || j.error || missing) {{ say(j.error || missing || 'That address could not be checked.'); [].forEach.call(cells(), function (c) {{ c.textContent = ''; }}); return; }}
         var by = {{}};
         (j.results || []).forEach(function (r) {{ by[r.agent] = r; }});
         [].forEach.call(document.querySelectorAll('tr[data-agent]'), function (tr) {{
