@@ -16,7 +16,7 @@
 <meta name="description" content="Free check of your robots.txt against 24 crawlers: which let ChatGPT, Claude, Perplexity, AI Overviews and Copilot read and cite you, and which only train.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
-<meta name="build-id" content="a43371ada394">
+<meta name="build-id" content="82dcafd375e8">
 <link rel="canonical" href="https://checkengineseo.com/tools/ai-crawler-checker/">
 <link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/check-engine-home.css">
@@ -508,7 +508,12 @@ to five optional outside checks and the rest of the audit.</p>
 
 <script>
 (function () {
-  function buildCrawlerFix(results, searchNames) {
+  function noSite(j) {
+  if (j.state !== 'unreachable' || (j.status && (j.status < 520 || j.status > 530))) return '';
+  var host = String(j.site || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+  return 'No website could be reached at ' + (host || 'that address') + '. Check the address and try again.';
+}
+function buildCrawlerFix(results, searchNames) {
   var by = {};
   results.forEach(function (r) { by[r.agent] = r; });
   var googleBlocked = results.some(function (r) {
@@ -605,7 +610,8 @@ to five optional outside checks and the rest of the audit.</p>
       .then(function (res) {
         if (current !== request) return;
         var j = res.j;
-        if (!res.ok || j.error) { say(j.error || 'That address could not be checked.'); [].forEach.call(cells(), function (c) { c.textContent = ''; }); return; }
+        var missing = j.error ? '' : noSite(j);
+        if (!res.ok || j.error || missing) { say(j.error || missing || 'That address could not be checked.'); [].forEach.call(cells(), function (c) { c.textContent = ''; }); return; }
         var by = {};
         (j.results || []).forEach(function (r) { by[r.agent] = r; });
         [].forEach.call(document.querySelectorAll('tr[data-agent]'), function (tr) {

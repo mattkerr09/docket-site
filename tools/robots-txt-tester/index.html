@@ -16,7 +16,7 @@
 <meta name="description" content="Free robots.txt tester and checker. Enter a page URL to see whether Googlebot, Bingbot and AI crawlers may crawl it, and the rule that decides.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
-<meta name="build-id" content="a43371ada394">
+<meta name="build-id" content="82dcafd375e8">
 <link rel="canonical" href="https://checkengineseo.com/tools/robots-txt-tester/">
 <link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/check-engine-home.css">
@@ -726,6 +726,11 @@ Google's pages change; if one has moved on from what is described here, <a href=
 
 <script>
 (function () {
+  function noSite(j) {
+  if (j.state !== 'unreachable' || (j.status && (j.status < 520 || j.status > 530))) return '';
+  var host = String(j.site || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+  return 'No website could be reached at ' + (host || 'that address') + '. Check the address and try again.';
+}
   var ENDPOINT = "https://ai-crawler-check.kerrco.workers.dev/check";
   var AGENTS = "Googlebot,Bingbot,Applebot,DuckDuckBot,OAI-SearchBot,ChatGPT-User,Claude-SearchBot,PerplexityBot,GPTBot,ClaudeBot,Google-Extended,CCBot";
   var form = document.getElementById('checker');
@@ -761,7 +766,8 @@ Google's pages change; if one has moved on from what is described here, <a href=
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         var j = res.j;
-        if (!res.ok || j.error) { say(j.error || 'That address could not be checked.'); return; }
+        var missing = j.error ? '' : noSite(j);
+        if (!res.ok || j.error || missing) { say(j.error || missing || 'That address could not be checked.'); [].forEach.call(tbody.querySelectorAll('.verdict'), function (c) { c.textContent = ''; }); return; }
         var refused = j.state === 'unavailable' && (j.status === 401 || j.status === 403);
         (j.results || []).forEach(function (r) {
           var c = row(r.agent).querySelector('.verdict');
