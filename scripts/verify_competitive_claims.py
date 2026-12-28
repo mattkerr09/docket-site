@@ -399,8 +399,12 @@ def _agency_rows_are_sourced(home_html: str) -> list:
     for row in rows:
         if not (row.get("amount") or "").strip().isdigit():
             continue
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", (row.get("checked") or "").strip()):
+            continue  # already reported above
         money = "${:,}".format(int(row["amount"]))
-        if money in text and (row.get("checked") or "") not in text:
+        day = date.fromisoformat(row["checked"])
+        shown = {day.isoformat(), f"{day:%B} {day.day}, {day.year}", f"{day.day} {day:%B} {day.year}"}
+        if money in text and not any(words in text for words in shown):
             bad.append(f"{row['slug']}: the homepage prints {money} without its "
                        f"{row.get('checked')!r} date anywhere on the page")
     return bad

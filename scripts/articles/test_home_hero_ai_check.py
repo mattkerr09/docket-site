@@ -68,7 +68,8 @@ class HomeHeroTests(unittest.TestCase):
         self.assertEqual(self.page.count('<h1'), 1)
         self.assertIn("See what to fix first on your website.", normal(self.page))
         page_tags = Markup(self.page).tags
-        [home_form] = [attrs for tag, attrs in page_tags if tag == "form"]
+        [home_form, ai_form] = [attrs for tag, attrs in page_tags if tag == "form" and attrs["method"] == "get"]
+        self.assertEqual(ai_form, {"class": "hero-check", "action": "/tools/ai-crawler-checker/", "method": "get"})
         self.assertEqual(home_form["id"], "home-check")
         self.assertEqual(home_form["action"], "/tools/website-checker/")
         self.assertEqual(home_form["method"], "get")
@@ -79,8 +80,10 @@ class HomeHeroTests(unittest.TestCase):
         self.assertIn(("label", {"class": "label", "for": "home-check-url"}), page_tags)
         ai_section = re.search(r'<section[^>]+id="ai-check".*?</section>', self.page, re.S)[0]
         self.assertIn('href="/tools/ai-crawler-checker/"', ai_section)
+        self.assertIn("Can ChatGPT, Claude and Perplexity read your site?</h2>", ai_section)
+        self.assertIn(self.fragment, ai_section)
         self.assertIn("enter your address again on the checker page", self.page)
-        # The older embedded checker and the standalone tool still share the same protocol.
+        # The checker on the home page and the standalone tool still share the same protocol.
         tags = Markup(self.fragment).tags
         form = next(attrs for tag, attrs in tags if tag == "form")
         self.assertEqual(form, {"class": "hero-check", "action": "/tools/ai-crawler-checker/", "method": "get"})
@@ -162,21 +165,11 @@ class HomeHeroTests(unittest.TestCase):
         # A new crawler is never added to a snippet people paste by its data row alone: only the curated set.
         self.assertEqual(json.loads(re.search(r"var SEARCH_NAMES = (.*?);", fragment)[1]), ["OAI-SearchBot"])
 
-    def test_platform_downloads_use_existing_helper(self):
-        for windows in (False, True):
-            with patch.object(hero_check, "WINDOWS", windows):
-                tags = Markup(hero_check.hero_check_block()).tags
-            links = [attrs for tag, attrs in tags if tag == "a" and "btn" in attrs.get("class", "").split()]
-            self.assertEqual(len(links), 2 if windows else 1)
-            self.assertEqual(links[0]["href"], render.download_url("home-hero-check"))
-            self.assertEqual("dl-mac" in links[0]["class"].split(), windows)
-            if windows:
-                self.assertIn("dl-win", links[1]["class"].split())
-                self.assertEqual(links[1]["href"], render.download_url("home-hero-check-win", to=render.WIN_SETUP))
-                query = parse_qs(urlsplit(links[1]["href"]).query)
-                self.assertEqual(query["src"], ["home-hero-check-win"])
-                self.assertEqual(query["to"], [render.WIN_SETUP])
-        self.assertEqual(self.fragment.count("Download the app to run the full audit</a>"), 2 if render.WINDOWS else 1)
+    def test_the_result_leads_to_the_download_page_for_every_computer(self):
+        [button] = [attrs for tag, attrs in Markup(self.fragment).tags
+                    if tag == "a" and "btn" in attrs.get("class", "").split()]
+        self.assertEqual(button["href"], "/download/")
+        self.assertNotIn("/dl/", self.fragment)
 
     def test_new_headline_and_metadata_match_the_page(self):
         from verify_structured_data_matches_page import blocks, problems
@@ -308,7 +301,7 @@ async function main() {
   const blocked = setup(() => response(result({results: blockedResults})));
   await blocked.submit('example.com');
   assert.deepEqual([0, 1, 2].map(i => blocked.text('verdict-' + i)), ['Blocked', 'Blocked', 'Can read']);
-  assert.equal(blocked.text('summary'), '3 crawlers are blocked. Check whether that matches your policy. The free audit shows up to one eligible fix.');
+  assert.equal(blocked.text('summary'), '3 crawlers are blocked. Make sure you meant to block them.');
   assert.equal(blocked.hidden('fix'), false);
   assert.equal(blocked.hidden('fix-server'), false);
   assert.equal(blocked.hidden('fix-wildcard'), true);
@@ -319,7 +312,7 @@ async function main() {
     const index = assistants.findIndex(a => a.agents.includes(agent));
     assert.equal(one.text('verdict-' + index), 'Blocked');
     assert.equal(one.events[1].props.props.blocked, 1);
-    assert.equal(one.text('summary'), '1 crawler is blocked. Check whether that matches your policy. The free audit shows up to one eligible fix.');
+    assert.equal(one.text('summary'), '1 crawler is blocked. Make sure you meant to block it.');
   }
   for (const status of [401, 403]) {
     const refused = setup(() => response(result({state: 'unavailable', status, results: blockedResults})));

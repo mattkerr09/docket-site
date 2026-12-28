@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 
-from render import WINDOWS, WIN_SETUP, download_url
 from crawler_fix import FIX_JS, search_names as _search_names
 from tool_ai_crawlers import CHECKER_ENDPOINT, CITATION_PURPOSES, _crawlers
 
@@ -22,12 +21,6 @@ def hero_check_block() -> str:
         f'<li>{assistant["label"]}: <strong id="hero-check-verdict-{i}"></strong></li>'
         for i, assistant in enumerate(assistants)
     )
-    downloads = (f'<a class="btn{" dl-mac" if WINDOWS else ""}" '
-                 f'href="{download_url("home-hero-check")}">Download the app to run the full audit</a>')
-    if WINDOWS:
-        downloads += (f'<a class="btn dl-win" '
-                      f'href="{download_url("home-hero-check-win", to=WIN_SETUP)}">'
-                      'Download the app to run the full audit</a>')
     return rf"""<form class="hero-check" action="/tools/ai-crawler-checker/" method="get">
   <label for="hero-check-address">Your website address</label>
   <div class="hero-check-row">
@@ -44,7 +37,7 @@ minutes so repeated checks do not hit your server, and stores nothing about you 
     <ul>{verdicts}</ul>
     <p id="hero-check-summary"></p>
     <div id="hero-check-fix" hidden>
-      <h2>How to fix it</h2>
+      <h3>How to fix it</h3>
       <p id="hero-check-fix-google" hidden>Your robots.txt blocks Googlebot as well, so start there: removing that block lets these crawlers in too. Then, if you want to refuse model training, add Disallow groups for the training crawlers only.</p>
       <div id="hero-check-fix-wildcard" hidden>
         <p>These crawlers are blocked by your * rule. Add these lines to your robots.txt. A group that names a crawler beats the * rule for that crawler.</p>
@@ -58,27 +51,9 @@ minutes so repeated checks do not hit your server, and stores nothing about you 
   </div>
 </div>
 <div class="hero-check-next" id="hero-check-next" hidden>
-  {downloads}
+  <a class="btn" href="/download/" data-ev-button="home-hero-check">Get the free app for the full audit</a>
   <a id="hero-check-every" href="/tools/ai-crawler-checker/">See every crawler</a>
 </div>
-<style>
-.hero-check{{max-width:33rem;margin:0 0 .7rem}}
-.hero-check label{{display:block;font-size:var(--t-base);margin-bottom:.4rem}}
-.hero-check-row{{display:flex;gap:.5rem}}
-.hero-check input{{min-width:0;flex:1;padding:.75rem;border:1px solid var(--border-strong);
-  border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font:inherit;font-size:1rem}}
-.hero-check button{{flex-shrink:0;padding:.75rem 1rem}}
-.hero-check-privacy{{max-width:33rem;font-size:var(--t-sm);color:var(--text-dim);line-height:1.5;margin:0 0 1rem}}
-.hero-check-result{{max-width:33rem;font-size:var(--t-base);overflow-wrap:anywhere}}
-.hero-check-result p:empty{{display:none}}
-.hero-check-result ul{{list-style:none;padding:0;margin:0 0 .7rem}}
-.hero-check-next{{margin:0 0 1.5rem}}
-#hero-check-fix{{max-width:33rem}}
-#hero-check-fix h2{{font-size:var(--t-base);margin:.8rem 0 .4rem}}
-#hero-check-fix pre{{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0}}
-.hero-check-next a{{margin:0 .5rem .5rem 0}}
-.hero-check-next a:not(.btn){{display:inline-block;text-decoration:underline}}
-</style>
 <script>
 (function () {{
   {FIX_JS}
@@ -172,7 +147,7 @@ minutes so repeated checks do not hit your server, and stores nothing about you 
         server.textContent = fix.byServer.length ? 'These crawlers were blocked by the way your server answered for robots.txt, not by a rule: ' + fix.byServer.join(', ') + '. Make /robots.txt answer 200 or 404.' : '';
         summary.textContent = '';
         if (blocked) {{
-          summary.textContent = blockedCrawlers + (blockedCrawlers === 1 ? ' crawler is blocked.' : ' crawlers are blocked.') + ' Check whether that matches your policy. The free audit shows up to one eligible fix.';
+          summary.textContent = blockedCrawlers + (blockedCrawlers === 1 ? ' crawler is blocked.' : ' crawlers are blocked.') + ' Make sure you meant to block ' + (blockedCrawlers === 1 ? 'it.' : 'them.');
           if (window.plausible) window.plausible('result_blocked', {{ props: {{ blocked: blocked }} }});
         }} else if (readable === ASSISTANTS.length) {{
           summary.textContent = 'Your robots.txt lets all three read your site. The free audit checks the rest, in order.';

@@ -52,12 +52,16 @@ class Local(SimpleHTTPRequestHandler):
         pass
 
 
-def launch(pw):
+def launch(pw, *, persistent_scrollbars=False):
     cache = Path.home() / "Library/Caches/ms-playwright"
     args = ["--mute-audio", "--disable-background-networking"]
+    options = {}
+    if persistent_scrollbars:
+        options["ignore_default_args"] = ["--hide-scrollbars"]
+        args.append("--disable-features=OverlayScrollbar")
     shell = next(cache.glob("chromium_headless_shell-*/**/chrome-headless-shell"), None)
     # Never add --single-process: it crashes the headless shell on macOS, one crash box each time.
-    return pw.chromium.launch(args=args, executable_path=shell)
+    return pw.chromium.launch(args=args, executable_path=shell, **options)
 
 
 @contextmanager

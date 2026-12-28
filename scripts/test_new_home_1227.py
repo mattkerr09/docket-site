@@ -7,16 +7,19 @@ from html import unescape
 from html.parser import HTMLParser
 from io import StringIO
 import json
+import os
 from pathlib import Path
 import hashlib
 import re
 import subprocess
+import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlsplit
 
 from articles import home
+import check_scrollbar_layout as layout
 from offer_clock import snapshot
 import render
 from test_sale_bar_tag import TAG as CHECKOUT_TAG
@@ -89,6 +92,94 @@ def node(script, fixture):
 
 
 class NewHomeTests(unittest.TestCase):
+    def test_hero_background_excludes_the_scrollbar(self):
+        shared = (SITE / CSS_PATH.lstrip("/")).read_text(encoding="utf-8")
+        inner = (SITE / "css/check-engine-inner.css").read_text(encoding="utf-8")
+        # A centered 100vw band overhangs by half the vertical scrollbar.
+        self.assertEqual(re.findall(r"\b(?:50|100)vw\b", shared + inner), [])
+        self.assertNotRegex(shared + inner,
+                            r"(?i)[{;]\s*(?:min-)?(?:width|inline-size)\s*:\s*calc\(\s*100%\s*\+")
+        self.assertRegex(shared, r"\bhtml\s*\{[^}]*overflow-x:\s*clip\b")
+        self.assertRegex(shared, r"\.hero-background\s*\{\s*background:\s*radial-gradient\(")
+        for markup in (home.body(), HTML):
+            self.assertRegex(markup, r'<div class="hero-background">\s*<section class="wrap hero"')
+            self.assertRegex(markup, r'</section>\s*</div>\s*<div class="lights">')
+
+    def test_scrollbar_layout_coverage(self):
+        pages = layout.shared_pages()
+        self.assertGreaterEqual(len(pages), 516)
+        self.assertTrue({"/", "/404.html", "/pricing/", "/vs-seomator-alternative/"} <= set(pages))
+        self.assertEqual(layout.WIDTHS, (320, 390, 820, 1280, 1512))
+        # An 8 px overhang still fits inside innerWidth with a 16 px scrollbar.
+        self.assertEqual(layout.width_errors(1280, 1264, 1264), [])
+        self.assertTrue(layout.width_errors(1280, 1264, 1272))
+        self.assertTrue(layout.width_errors(1280, 1280, 1280))
+
+    def test_scrollbar_forwarders_load_without_navigating(self):
+        pages = layout.shared_pages()
+        for route in ("/buy/", "/ig/", "/tt/", "/yt/"):
+            with self.subTest(route=route):
+                raw = (SITE / route.strip("/") / "index.html").read_text(encoding="utf-8")
+                served = pages[route]
+                self.assertEqual(Page(served).attrs("a"), Page(raw).attrs("a"))
+                self.assertNotIn('http-equiv="refresh"', served)
+                # Run the same inline scripts that execute before the load event.
+                tag = '<script id="buy-forward">' if route == "/buy/" else "<script>"
+                scripts = re.compile(tag + r"(.*?)</script>", re.S)
+
+                node(r"""
+                    const assert = require('node:assert/strict');
+                    const vm = require('node:vm');
+                    const {built, served} = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
+                    function run(scripts) {
+                      const redirects = [], link = {};
+                      const location = {search: '', replace: url => redirects.push(url)};
+                      const document = {getElementById: () => link};
+                      for (const code of scripts) vm.runInNewContext(code, {location, document, URLSearchParams});
+                      return {redirects, link};
+                    }
+                    const original = run(built);
+                    assert.equal(original.redirects.length, 1);
+                    assert.deepEqual(run(served), {redirects: [], link: original.link});
+                """, {"built": scripts.findall(raw), "served": scripts.findall(served)})
+
+    def test_scrollbar_load_timeout_stops_before_measurement(self):
+        browser = Mock()
+        page = browser.new_page.return_value
+        page.goto.side_effect = TimeoutError("load timed out")
+        with patch.object(layout, "shared_pages", return_value={"/buy/": ""}):
+            with self.assertRaises(TimeoutError):
+                layout.check_pages(browser)
+        page.set_default_timeout.assert_called_once_with(10000)
+        page.goto.assert_called_once_with(layout.ORIGIN + "/buy/", wait_until="load")
+        page.evaluate.assert_not_called()
+
+    def test_scrollbar_check_uses_cached_headless_shell(self):
+        # Python requested revision 1208 on a runner with only 1234 installed.
+        pw = Mock()
+        with tempfile.TemporaryDirectory() as folder, patch.object(Path, "home", return_value=Path(folder)):
+            shell = (Path(folder) / "Library/Caches/ms-playwright/chromium_headless_shell-1234"
+                     / "chrome-headless-shell-mac-arm64/chrome-headless-shell")
+            shell.parent.mkdir(parents=True)
+            shell.touch(mode=0o755)
+            with patch.object(layout, "check_pages") as check_pages:
+                layout.run(pw)
+            pw.chromium.launch.assert_called_once()
+            options = pw.chromium.launch.call_args.kwargs
+            self.assertEqual(options.get("executable_path"), shell)
+            self.assertEqual(options["ignore_default_args"], ["--hide-scrollbars"])
+            for flag in ("--mute-audio", "--disable-background-networking", "--disable-features=OverlayScrollbar"):
+                self.assertIn(flag, options["args"])
+            browser = pw.chromium.launch.return_value
+            check_pages.assert_called_once_with(browser)
+            browser.close.assert_called_once_with()
+
+    @unittest.skipIf(os.environ.get("KERR_CODEX_SANDBOX") == "1",
+                     "The runner checks rendered widths outside the browser-free sandbox")
+    def test_rendered_scrollbar_layout(self):
+        subprocess.run([sys.executable, "-B", str(ROOT / "scripts/check_scrollbar_layout.py")],
+                       check=True)
+
     def test_assistants_keep_the_answers_buyers_ask_for(self):
         text = " ".join((SITE / "llms.txt").read_text(encoding="utf-8").split())
         for question in ("Is Check Engine free? ", "Does it run on Windows? Yes.",
@@ -110,9 +201,9 @@ class NewHomeTests(unittest.TestCase):
         self.assertIn("top problem our company site from the free app", words)
         self.assertIn("but the app found no phone number anywhere on it.", words)
         self.assertIn("sitebulb sells desktop and cloud plans separately.", words)
-        self.assertIn("monthly plans lite to advanced: $129 to $449 a month. starter: $29.", words)
-        self.assertIn("lite to advanced pricing on december 22, 2026", words)
-        self.assertIn("starter pricing on december 27, 2026", words)
+        self.assertIn("ahrefs lite to advanced, with site audit $129 to $449 a month", words)
+        self.assertIn("we read these prices on december 28, 2026", words)
+        self.assertIn("ahrefs has a $29 starter plan too", words)
         self.assertIn("203 checks", words)
         self.assertIn("ai crawler access", words)
         self.assertIn("scheduled re-audits", words)

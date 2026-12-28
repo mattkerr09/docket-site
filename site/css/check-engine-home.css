@@ -16,6 +16,7 @@
   size-adjust:89%;
 }
 
+html { overflow-x:clip }
 .check-engine-page {
   color-scheme: light;
   --ink:#102b29;
@@ -191,7 +192,7 @@
   left:0;
   z-index:2;
   width:max-content;
-  max-width:min(265px,100vw - 60px);
+  max-width:265px;
   border:1px solid var(--ink);
   background:var(--paper);
   box-shadow:3px 4px 0 var(--ink);
@@ -325,6 +326,28 @@
 :where(.check-engine-page) th:first-child { padding-left:0; width:21% }
 :where(.check-engine-page) tr > :nth-child(2) { background:var(--wash) }
 :where(.check-engine-page) .comparison .small { padding-block:18px; max-width:820px }
+.hero-check label{display:block;margin-bottom:8px;font-weight:600;color:var(--ink)}
+.hero-check-row{display:flex;gap:10px}
+.hero-check input{flex:1;min-width:0;height:54px;padding-inline:14px;border:1px solid var(--quiet);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;font-size:18px}
+.hero-check input::placeholder{color:var(--quiet);opacity:1}
+.hero-check .btn{flex:none}
+.hero-check-privacy{margin-top:12px;font-size:16px;color:var(--quiet)}
+.hero-check-result{margin-top:18px;overflow-wrap:anywhere}
+.hero-check-result p:empty,.hero-check-result [hidden],.hero-check-next[hidden]{display:none}
+.hero-check-result ul{list-style:none;padding:0;margin:14px 0;border-top:1px solid var(--ink)}
+.hero-check-result li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.hero-check-result p{margin-top:10px}
+.hero-check-result h3{margin-top:18px}
+.hero-check-result pre{white-space:pre-wrap;margin:12px 0;padding:14px;background:var(--wash);font:var(--mono)}
+.hero-check-next{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
+:where(.check-engine-page) .prices th:first-child { width:34% }
+:where(.check-engine-page) .prices thead th { font-size:18px }
+:where(.check-engine-page) .prices tr:not(.ours) > :nth-child(2) { background:none }
+:where(.check-engine-page) .prices .ours > * { background:var(--wash) }
+:where(.check-engine-page) .prices .ours th { padding-left:16px }
+:where(.check-engine-page) .prices th .small { display:block; font-weight:400 }
+:where(.check-engine-page) .price-notes { margin-top:16px }
+:where(.check-engine-page) .more-checks { margin-top:44px }
 .comparison-links { max-width:820px; display:flex; align-items:baseline; flex-wrap:wrap; gap:0 18px; margin-top:12px }
 .comparison-links a { display:inline-flex; align-items:center; min-height:44px }
 :where(.check-engine-page) .close { display:flex; align-items:center; justify-content:space-between; gap:28px; padding-block:68px }
@@ -435,6 +458,12 @@
   :where(.check-engine-page) .price .offer, :where(.check-engine-page) h3, :where(.check-engine-page) .steps h3 { font-size:22px }
   :where(.check-engine-page) .price .button { width:100% }
   :where(.check-engine-page) .comparison { margin-top:28px }
+  :where(.check-engine-page) .prices thead th { font-size:16px }
+  :where(.check-engine-page) .prices th .small { font-size:14px }
+  :where(.check-engine-page) .prices .ours th { padding-left:8px }
+  /* The sale line is longer than the usual price. The row keeps its height when the sale ends. */
+  :where(.check-engine-page) .prices .our-price { height:93px }
+  :where(.check-engine-page) .more-checks { margin-top:32px }
   :where(.check-engine-page) .questions summary, :where(.check-engine-page) .comparison summary { font-size:18px; padding-block:16px }
   :where(.check-engine-page) .questions p { margin-right:0 }
   :where(.check-engine-page) th, :where(.check-engine-page) td, :where(.check-engine-page) thead th { font-size:14px; padding:10px 4px; line-height:1.28 }
@@ -501,7 +530,7 @@
 .check-engine-page .guide-row span { font-weight:600 }
 
 .check-engine-page .hero { position:relative; isolation:isolate }
-.check-engine-page .hero::before { content:""; position:absolute; z-index:-1; inset:0 calc(50% - 50vw); pointer-events:none; background:
+.check-engine-page .hero-background { background:
   radial-gradient(36% 62% at 78% 52%, #2dd4bf75 0, transparent 72%), radial-gradient(22% 34% at 94% 6%, #ffc24d8c 0, transparent 74%), radial-gradient(30% 50% at 0 100%, #9fd8ff80 0, transparent 72%),
   linear-gradient(#0f4a4014 1px, transparent 1px) 0 0/26px 26px, linear-gradient(90deg, #0f4a4014 1px, transparent 1px) 0 0/26px 26px, linear-gradient(#0f4a401f 1px, transparent 1px) 0 0/130px 130px, linear-gradient(90deg, #0f4a401f 1px, transparent 1px) 0 0/130px 130px, #f7fffc }
 .check-engine-page .ticket { position:relative; background:none; border-color:transparent; box-shadow:none; transform:rotate(1.1deg) }
@@ -531,3 +560,7 @@
 .lights strong { display: block; color: #fff; font-size: clamp(25px, 2.7vw, 36px); line-height: 1.1; margin-bottom: 5px; }
 @media (max-width: 720px) { .lights ul { grid-template-columns: 1fr; } .lights li { padding: 15px 0; border: 0; border-top: 1px dashed #ffffff3d; } .lights li:first-child, .lights li:last-child { border-right: 0; } }
 @media (prefers-reduced-motion: reduce) { .check-engine-page .ticket .finding::after { display: none } .gauge .needle { animation: none !important; } }
+
+@media (max-width:389px) {
+  :where(.check-engine-page) .prices .our-price { height:111px }
+}

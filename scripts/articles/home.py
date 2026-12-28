@@ -11,10 +11,12 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(1, str(Path(__file__).resolve().parent))
 import brand
 import facts
 import render as site
 from offer_clock import checkout_tag
+from hero_check import hero_check_block
 from render import BASE, DMG, DMG_SIZE, INTEL_DMG, MACOS, MS_STORE, N_CHECKS, WIN_PUBLISHER, WIN_SETUP, WIN_SETUP_SIZE
 
 DATA = site.DATA
@@ -24,7 +26,8 @@ DESCRIPTION = (
     "Check up to 25 pages online or audit your whole site free on Mac or Windows. "
     "Pay once for the full SEO fix plan and PDF reports across all your sites."
 )
-MODIFIED = "2026-12-27"
+modified = "2026-12-28"  # the name verify_datelines.py looks for
+MODIFIED = modified
 HERO = json.loads((DATA / "hero-recording.json").read_text(encoding="utf-8"))
 DEMO = json.loads((DATA / "demo-recording.json").read_text(encoding="utf-8"))
 DEMO_SITE = DEMO["target"].removeprefix("https://").removesuffix("/")
@@ -51,8 +54,19 @@ REFUND_ANSWER = (
     f"Reply to your receipt within {site.REFUND_DAYS} days for a full refund. "
     "No conditions or questions. We revoke the key and the app goes back to the free version."
 )
-# Lite to Advanced read December 22, 2026; Starter read December 27, 2026.
-AHREFS_PLANS = "Lite to Advanced: $129 to $449 a month. Starter: $29."
+# Each figure was read on the seller's own page on PRICES_READ. A price that page didn't show stays out.
+PRICES_READ = "December 28, 2026"
+SITEBULB_URL = "https://sitebulb.com/pricing/"
+AHREFS_URL = "https://ahrefs.com/pricing"
+SEMRUSH_URL = "https://www.semrush.com/pricing/"
+AGENCY_URL = "https://ahrefs.com/blog/seo-pricing/"
+# name, what it is, price, cheapest dollars a month
+RIVAL_PRICES = (
+    ("Sitebulb", "Desktop app", "$18 or $42 a month", 18),
+    ("Ahrefs", "Lite to Advanced, with Site Audit", "$129 to $449 a month", 129),
+    ("Semrush", "SEO to Advanced, with Site Audit", "$139 to $549 a month", 139),
+    ("SEO agency", "Average of the agencies Ahrefs polled", "$3,209 a month", 3209),
+)
 
 FAQ = [
     ("Does the app send you my audit?",
@@ -100,6 +114,22 @@ def offer_line(*, countdown: bool = False) -> str:
     return (f'<p class="offer checkout-price" data-offer-reserve="{reserve}"><span>'
             f'<strong data-checkout-price="checkengine">{offer["text"]}</strong>'
             f'<span data-offer-once{hidden}>.</span>{then}</span>{clock}</p>')
+
+
+def price_table() -> str:
+    offer = site.OFFER
+    hidden = "" if offer["sale"] else " hidden"
+    rows = "\n".join(
+        f'              <tr><th scope="row">{name} <span class="small">{what}</span></th>'
+        f"<td>{price}</td><td>${monthly * 12:,}</td></tr>"
+        for name, what, price, monthly in RIVAL_PRICES)
+    return f"""<table class="cmp prices" aria-label="What SEO audit tools and agencies cost in US dollars">
+            <thead><tr><th scope="col">Tool</th><th scope="col">Price</th><th scope="col">One year, from</th></tr></thead>
+            <tbody>
+              <tr class="ours"><th scope="row">Check Engine <span class="small">App for Mac and Windows</span></th><td class="our-price"><strong data-checkout-price="checkengine">{offer["text"]}</strong><span data-offer-once{hidden}>.</span>{site._then()} All your sites.</td><td>Nothing more to pay</td></tr>
+{rows}
+            </tbody>
+          </table>"""
 
 
 DOWNLOAD_ICON = ('<svg class="os-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" '
@@ -169,7 +199,8 @@ def closing_actions() -> str:
 
 
 def body() -> str:
-    return rf"""<section class="wrap hero" aria-labelledby="home-title">
+    return rf"""<div class="hero-background">
+  <section class="wrap hero" aria-labelledby="home-title">
     <div class="intro">
       <h1 id="home-title">See what to fix first<br> on your website.</h1>
       <p class="lead">Check up to 25 pages here, or run a free SEO audit of your whole site on Mac or Windows.</p>
@@ -219,6 +250,7 @@ def body() -> str:
       </div>
     </figure>
   </section>
+</div>
 <div class="lights">
   <ul class="wrap">
     <li><strong>25 pages</strong> checked here, free</li>
@@ -248,6 +280,68 @@ def body() -> str:
             </video>
             <figcaption class="small" id="recording-note">We ran Check Engine on {DEMO_SITE} on {DEMO_DATE}. Watch the app read the pages, give the site a score and open a fix with code to paste. We sped up the crawl.</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section class="entry" id="compare" aria-labelledby="elsewhere">
+        <div class="columns">
+          <div class="copy">
+            <h2 id="elsewhere">What does an SEO audit cost elsewhere?</h2>
+            <p>These tools charge by the month or the year. You pay for Check Engine once and use it on all your sites.</p>
+            <p>An agency’s fee covers the work itself. Check Engine gives you the fixes in order, so you or your developer can make them.</p>
+          </div>
+          <div>
+          {price_table()}
+          <p class="small price-notes">We read these prices on {PRICES_READ}: <a href="{SITEBULB_URL}" rel="nofollow noopener">Sitebulb</a>, <a href="{AHREFS_URL}" rel="nofollow noopener">Ahrefs</a>, <a href="{SEMRUSH_URL}" rel="nofollow noopener">Semrush</a> and <a href="{AGENCY_URL}" rel="nofollow noopener">Ahrefs’ poll of 439 people on SEO prices</a>, updated <time datetime="2024-08-15">August 15, 2024</time>. The last column is 12 months at the lowest price in each row. The three tools cost less if you pay by the year. Semrush and Ahrefs plans also track keywords and rankings. Ahrefs has a $29 Starter plan too, and free audits for sites you verify you own.</p>
+          </div>
+        </div>
+          <details class="comparison">
+            <summary>Compare what Check Engine, Sitebulb and Ahrefs do</summary>
+            <table aria-label="What each SEO audit tool does">
+              <thead><tr><th scope="col">Tool</th><th scope="col">Check Engine</th><th scope="col">Sitebulb</th><th scope="col">Ahrefs Site Audit</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Desktop</th><td>Mac or Windows</td><td>Yes</td><td>No</td></tr>
+                <tr><th scope="row">Full cloud audit</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+                <tr><th scope="row">Report</th><td>A list of fixes, in order</td><td>Visual report</td><td>Errors, warnings and notices</td></tr>
+                <tr><th scope="row">Priority</th><td>Impact and effort</td><td>Ranks issues</td><td>Severity</td></tr>
+              </tbody>
+            </table>
+            <p class="small">Sitebulb sells desktop and cloud plans separately.</p>
+            <p class="small">Screaming Frog also lets you switch agent and follow that agent’s robots.txt directives. Checked against the <a href="https://www.screamingfrog.co.uk/seo-spider/user-guide/configuration/#robots-txt" rel="nofollow noopener">Screaming Frog user guide</a> on 21 November 2026.</p>
+          </details>
+          <p class="small comparison-links">
+            <span>Compare Check Engine with</span>
+            <a href="/vs/screaming-frog-alternative/">Screaming Frog</a>
+            <a href="/vs/sitebulb-alternative/">Sitebulb</a>
+            <a href="/vs/semrush-site-audit-alternative/">Semrush</a>
+            <a href="/vs/ahrefs-site-audit-alternative/">Ahrefs</a>
+            <a href="/best/screaming-frog-alternatives/">List of alternatives</a>
+          </p>
+      </section>
+
+      <section class="entry" id="ai-check" aria-labelledby="ai-read">
+        <div class="columns">
+          <div class="copy">
+            <h2 id="ai-read">Can ChatGPT, Claude and Perplexity read your site?</h2>
+            <p>If your robots.txt blocks their search crawlers, your pages can go missing from their answers. Check your site here, free.</p>
+            <p>We measured 98 major sites on August 6, 2026. <a href="/index/">26% block at least one AI search crawler.</a></p>
+          </div>
+          <div>
+{hero_check_block()}
+          </div>
+        </div>
+        <div class="columns more-checks">
+          <div class="copy">
+            <h3 id="more-checks">What else can I check?</h3>
+            <p>Check Engine runs <a href="/checks/">{N_CHECKS} checks</a> across SEO, content, speed and more.</p>
+          </div>
+          <div class="pro-features">
+            <p><strong>AI crawler access.</strong> The app also checks what your server returns to crawlers from ChatGPT Search, Claude and Perplexity. A firewall can block a crawler that your robots.txt allows. <a href="/tools/ai-crawler-checker/" data-ev="Free check" data-ev-button="home-ai-check">See every AI crawler.</a></p>
+            <p><a href="/ai-assistants/">Also inside ChatGPT: check any page from a chat.</a></p>
+            <p><strong>Scheduled re-audits.</strong> Run them while Check Engine is open and your computer is awake.</p>
+            <p><strong>Accessibility checks with Pro.</strong> It finds common accessibility faults on a website and saves them as a PDF report. It finds faults, it does not certify that a site meets a law.</p>
+            {buy("home-after-robots", "link buy")}
+          </div>
         </div>
       </section>
 
@@ -311,22 +405,6 @@ def body() -> str:
         </div>
       </section>
 
-      <section class="entry" id="ai-check" aria-labelledby="more-checks">
-        <div class="columns">
-          <div class="copy">
-            <h2 id="more-checks">What else can I check?</h2>
-            <p>Check Engine runs <a href="/checks/">{N_CHECKS} checks</a> across SEO, content, speed and more.</p>
-          </div>
-          <div class="pro-features">
-            <p><strong>AI crawler access.</strong> Check what your server returns to crawlers from ChatGPT Search, Claude and Perplexity. <a href="/tools/ai-crawler-checker/" data-ev="Free check" data-ev-button="home-ai-check">Try the free AI crawler checker.</a></p>
-            <p><a href="/ai-assistants/">Also inside ChatGPT: check any page from a chat.</a></p>
-            <p><strong>Scheduled re-audits.</strong> Run them while Check Engine is open and your computer is awake.</p>
-            <p><strong>Accessibility checks with Pro.</strong> It finds common accessibility faults on a website and saves them as a PDF report. It finds faults, it does not certify that a site meets a law.</p>
-            {buy("home-after-robots", "link buy")}
-          </div>
-        </div>
-      </section>
-
       <section class="entry" id="client-reports" aria-labelledby="cost">
         <div>
           <div class="columns">
@@ -350,29 +428,6 @@ def body() -> str:
             </div>
             <img src="/assets/sample-report-cover.webp" width="1280" height="998" loading="lazy" decoding="async" alt="First page of our agency report with the Kerr &amp; Company name above the score and the findings grouped by severity.">
           </div>
-          <details class="comparison" id="compare">
-            <summary>Compare Check Engine with Sitebulb and Ahrefs</summary>
-            <table aria-label="SEO audit tools and published prices in US dollars">
-              <thead><tr><th scope="col">Tool</th><th scope="col">Check Engine</th><th scope="col">Sitebulb</th><th scope="col">Ahrefs Site Audit</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Desktop</th><td>Mac or Windows</td><td>Yes</td><td>No</td></tr>
-                <tr><th scope="row">Full cloud audit</th><td>No</td><td>Yes</td><td>Yes</td></tr>
-                <tr><th scope="row">Report</th><td>A list of fixes, in order</td><td>Visual report</td><td>Errors, warnings and notices</td></tr>
-                <tr><th scope="row">Priority</th><td>Impact and effort</td><td>Ranks issues</td><td>Severity</td></tr>
-                <tr><th scope="row">Paid plans</th><td>One payment</td><td>Monthly plans</td><td>{AHREFS_PLANS}</td></tr>
-              </tbody>
-            </table>
-            <p class="small">Sitebulb sells desktop and cloud plans separately. Ahrefs also offers free audits for sites you verify you own. See <a href="https://sitebulb.com/pricing/" rel="nofollow noopener">Sitebulb’s published plans</a>. Checked <a href="https://ahrefs.com/pricing" rel="nofollow noopener">Ahrefs’ Lite to Advanced pricing</a> on December 22, 2026 and <a href="https://ahrefs.com/blog/starter-plan/" rel="nofollow noopener">Starter pricing</a> on December 27, 2026.</p>
-            <p class="small">Screaming Frog also lets you switch agent and follow that agent’s robots.txt directives. Checked against the <a href="https://www.screamingfrog.co.uk/seo-spider/user-guide/configuration/#robots-txt" rel="nofollow noopener">Screaming Frog user guide</a> on 21 November 2026.</p>
-          </details>
-          <p class="small comparison-links">
-            <span>Compare Check Engine with</span>
-            <a href="/vs/screaming-frog-alternative/">Screaming Frog</a>
-            <a href="/vs/sitebulb-alternative/">Sitebulb</a>
-            <a href="/vs/semrush-site-audit-alternative/">Semrush</a>
-            <a href="/vs/ahrefs-site-audit-alternative/">Ahrefs</a>
-            <a href="/best/screaming-frog-alternatives/">List of alternatives</a>
-          </p>
         </div>
       </section>
 
