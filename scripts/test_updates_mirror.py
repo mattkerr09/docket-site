@@ -343,7 +343,12 @@ else:
         deploy = (SCRIPTS / "deploy.sh").read_text()
         start = deploy.index('echo "==> updater mirror cache gate"')
         end = deploy.index('\n\necho "==> live updater mirror gate"', start)
-        return 'set -euo pipefail\nPY="' + sys.executable + '"\n' + deploy[start:end]
+        block = deploy[start:end]
+        # The page gates between the cache gate and the push read the whole site; the two guards have their own tests.
+        gates = block.index('# These four read only the built pages')
+        block = block[:gates] + block[block.index('# Asked again: a hold placed', gates):]
+        guards = 'docket_brake_guard() { :; }\nbuyer_job_guard() { :; }\n'
+        return 'set -euo pipefail\nPY="' + sys.executable + '"\n' + guards + block
 
     def test_publish_tip_only_main_clean_and_two_versions(self):
         for version in ("1.3.99", "1.3.100", "1.3.101"):

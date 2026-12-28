@@ -19,11 +19,14 @@ SITE_BASE=$("$PY" -c 'import sys; sys.path.insert(0, "scripts"); from brand impo
 
 # The update brake: no deploy while it holds Docket, except the roll-forward (scripts/brake_guard.sh).
 "$PY" scripts/test_brake_guard.py >/dev/null || { echo "  the brake guard's own test failed; refusing to deploy"; exit 1; }
+# No update file names a new version before a buyer's whole job was done on that exact file (scripts/feed_guard.sh).
+"$PY" scripts/test_feed_guard.py >/dev/null || { echo "  the update-file guard's own test failed; refusing to deploy"; exit 1; }
 # The AI assistants landing page: its tag list, the email box in both states (off ships nothing) and the privacy text.
 "$PY" scripts/test_connector_landing.py >/dev/null || { echo "  the AI assistants landing test failed; refusing to deploy"; exit 1; }
 # The Public Site Check page: switched off writes nothing; switched on, the 15 criteria, the limits and the proof line.
 "$PY" scripts/test_public_site_check_page.py >/dev/null || { echo "  the Public Site Check page test failed; refusing to deploy"; exit 1; }
 source scripts/brake_guard.sh
+source scripts/feed_guard.sh
 docket_brake_guard || exit 1
 
 # A gate that requests a live hub or GitHub URL can lose to a read timeout (seen twice on
@@ -348,6 +351,9 @@ fi
 # Asked again: a hold placed while this deploy was building must not be published over.
 docket_brake_guard || exit 1
 
+echo "==> buyer-job gate"
+buyer_job_guard "HEAD:site/" || exit 1
+
 echo "==> push main"
 git push -q origin main
 
@@ -366,6 +372,8 @@ PAGES="$(git commit-tree "HEAD:site" ${PUBLISHED:+-p "$PUBLISHED"} -m "${1:-site
 git branch gh-pages-tmp "$PAGES"
 "$PY" scripts/stage_updates_mirror.py --publish gh-pages-tmp
 docket_brake_guard || exit 1
+# Once more on the exact files that go out: staging the mirror may have changed them.
+buyer_job_guard "gh-pages-tmp:" || exit 1
 git push -qf origin gh-pages-tmp:gh-pages
 git branch -D gh-pages-tmp >/dev/null
 
