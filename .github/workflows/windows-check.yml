@@ -7,6 +7,8 @@ run-name: ${{ inputs.part == 'update' && 'Windows update' || 'Windows check' }} 
 #            On more: files of the app held open by another program, the installer stopped halfway, and who the app contacts.
 #   byhand:  only the part where the new installer is opened over the released version.
 #   controls: every item of the app's menus, F11 and the first screen's help, pressed; nothing can leave the machine.
+#   rows:    the rows of the buyer's job that need machines of their own: odd sites, a full disk, a small screen, an end by force, and
+#            every address the app tries. On a second PC (cut): the network adapter off for a minute.
 #   update:  someone who has the released version takes the update inside the app while a site check is running.
 # The installers and the check's own files come from a DRAFT release of this repo, and each must match its SHA-256 before
 # anything runs. Results go back into that draft. A check that could not run is a failure, never a pass.
@@ -15,10 +17,10 @@ on:
   workflow_dispatch:
     inputs:
       part:
-        description: "first, byhand, update or controls"
+        description: "first, byhand, update, controls, rows or cut"
         required: true
         type: choice
-        options: [first, byhand, update, controls]
+        options: [first, byhand, update, controls, rows, cut]
       draft:
         description: "The draft release that holds the installers and the check"
         required: true
@@ -199,6 +201,36 @@ jobs:
       - name: Every menu item pressed, with nothing able to leave the machine
         id: walk
         run: python "$env:RUNNER_TEMP\check\run_check.py" controls --new $env:NEW --new-version $env:VERSION --out "$env:OUT\controls"
+      - *results
+
+  rows:
+    if: inputs.part == 'rows'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - *given
+      - *fetch
+      - *hash
+      - *python
+      - *packages
+      - name: The rows that need a machine of their own
+        id: walk
+        run: python "$env:RUNNER_TEMP\check\run_check.py" rows --new $env:NEW --new-version $env:VERSION --out "$env:OUT\rows"
+      - *results
+
+  cut:
+    if: inputs.part == 'rows' || inputs.part == 'cut'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - *given
+      - *fetch
+      - *hash
+      - *python
+      - *packages
+      - name: The network adapter is off for a minute
+        id: walk
+        run: python "$env:RUNNER_TEMP\check\run_check.py" cut --new $env:NEW --new-version $env:VERSION --out "$env:OUT\cut"
       - *results
 
   update:
