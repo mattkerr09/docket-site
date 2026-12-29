@@ -50,7 +50,9 @@ def check_built(destination):
         assert phrase in text, f"Privacy page is missing: {phrase}"
     page = words(raw)
     for phrase in (
-        "From version 1.3.181, an audit run with the box ticked contacts only the site you audit",
+        "From version 1.3.181, with the box ticked, the audit contacts only the site you audit",
+        "config.edge.skype.com", "edge.microsoft.com", "nav-edge.smartscreen.microsoft.com",
+        "What WebView2 sends is decided by Microsoft",
         "a page opened in the browser loads nothing from another site",
         "own license check and update check are separate from the audit and stay on",
     ):

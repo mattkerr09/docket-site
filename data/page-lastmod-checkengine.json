@@ -2145,9 +2145,9 @@
   "hash": "bea04a4d019b5249"
  },
  "legal/privacy/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-27",
-  "hash": "66e22d2f71c618f4"
+  "changed_in_build": true,
+  "date": "2026-12-29",
+  "hash": "ad1793bae919df64"
  },
  "legal/refunds/index.html": {
   "changed_in_build": false,

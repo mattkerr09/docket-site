@@ -2235,7 +2235,8 @@ There is no account or crash reporting. The license key is checked with our
 payment provider when you activate it and about once a day after that.</p>
 <p>This is
 every request the shipped app makes, read from its code, starting with the ones it makes
-unless you switch them off.</p>
+unless you switch them off. On Windows, the part made by Microsoft that draws the app's window makes some
+of its own, and they are listed too.</p>
 
 <h3>What it does by default</h3>
 <ul>
@@ -2292,6 +2293,12 @@ including ones served from other hosts. And it renders a small sample of your pa
 <!-- render-engine -->,
 which runs their scripts the way a browser would, so whatever those pages
 load, such as analytics or advertising pixels, is requested too.</li>
+<li><strong>Microsoft&rsquo;s WebView2, on Windows only.</strong> The app's window is drawn by WebView2, a
+part made by Microsoft. It contacts Microsoft on its own, for example at
+<code>config.edge.skype.com</code>, <code>edge.microsoft.com</code> and
+<code>nav-edge.smartscreen.microsoft.com</code>. Docket doesn't send your reports to Microsoft.
+What WebView2 sends is decided by Microsoft, and no switch in Docket turns it off, &ldquo;Keep it
+private&rdquo; included.</li>
 </ul>
 
 <h3>What turns each off</h3>
@@ -2300,12 +2307,13 @@ lookups, topic suggestions, the knowledge refresh and the edge-access checks. In
 the box labelled &ldquo;Keep it private: only contact this site&rdquo;, and on the
 command line it is <code>--offline</code>. It also keeps stylesheet fetches to the site you
 audit.</p>
-<p>From version 1.3.181, an audit run with the box ticked contacts only the site you audit. Links to
+<p>From version 1.3.181, with the box ticked, the audit contacts only the site you audit. Links to
 other sites are not checked, and a page opened in the browser loads nothing from another site: no
 pictures, styles, scripts, analytics or advertising pixels. The report says what was left out. In
 earlier versions the link check and the pages opened in the browser still contacted other sites with
 the box ticked, so update if you rely on it.</p>
-<p>The app's own license check and update check are separate from the audit and stay on. Without the
+<p>The app's own license check and update check are separate from the audit and stay on, and so do
+WebView2's own requests on Windows. Without the
 box, unticking &ldquo;Also check that links to other sites still work&rdquo; in the app, or
 <code>--no-link-check</code>, turns off the link check, and rendering can be turned off on
 the command line, with <code>--render 0</code>. There is no separate switch for each of the
