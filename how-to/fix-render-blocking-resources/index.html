@@ -16,7 +16,7 @@
 <meta name="description" content="Scripts and stylesheets that stop the first paint. Defer the scripts, load the CSS you do not need first, and what a crawler can and cannot tell you about it.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
-<meta name="build-id" content="e79adf68b81f">
+<meta name="build-id" content="52e5a7f4bdc8">
 <link rel="canonical" href="https://checkengineseo.com/how-to/fix-render-blocking-resources/">
 <link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/check-engine-home.css">
@@ -56,6 +56,7 @@ a>.bundle-slot{margin-inline-start:0}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to fix render-blocking resources", "description": "Scripts and stylesheets that stop the first paint. Defer the scripts, load the CSS you do not need first, and what a crawler can and cannot tell you about it.", "datePublished": "2026-10-10", "author": {"@type": "Person", "name": "Matthew Kerr", "description": "Builds Check Engine. Every number on this site comes from running it."}, "publisher": {"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "url": "https://checkengineseo.com/"}, "mainEntityOfPage": "https://checkengineseo.com/how-to/fix-render-blocking-resources/", "inLanguage": "en"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does render-blocking mean?", "acceptedAnswer": {"@type": "Answer", "text": "The browser has to download and read the file before it can paint anything. A plain script in the head and a stylesheet with no media restriction both do that."}}, {"@type": "Question", "name": "Should I use defer or async?", "acceptedAnswer": {"@type": "Answer", "text": "Use defer for most scripts. It runs them after the page is read, in the order written. Use async only for a script that depends on nothing and that nothing depends on."}}, {"@type": "Question", "name": "Will loading CSS with media=print and onload break my page without JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "It can, so add a noscript link to the same file. Visitors with scripts off then get the stylesheet normally."}}, {"@type": "Question", "name": "Does Check Engine measure Largest Contentful Paint?", "acceptedAnswer": {"@type": "Answer", "text": "No. It counts the blocking files in the markup of every page it crawls. The measured value for a page comes from PageSpeed Insights or Search Console."}}]}</script>
 <!-- Privacy-friendly analytics by Plausible -->
+<script src="/js/chat-clear.js?v=c2cb51b01c54" defer></script>
 <script src="https://kerr-lead-agent.kerrco.workers.dev/embed.js" defer></script>
 <script src="https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js" defer></script>
 <script async src="https://stats.kerrandcompanyholdings.com/js/pa-lagX1zI5muPHUdc7BeoCQ.js"></script>

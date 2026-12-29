@@ -16,7 +16,7 @@
 <meta name="description" content="A missing page that answers 200 makes every mistyped URL on your site indexable. How to check it in one command, what it costs, and the fix for each cause.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
-<meta name="build-id" content="e79adf68b81f">
+<meta name="build-id" content="52e5a7f4bdc8">
 <link rel="canonical" href="https://checkengineseo.com/how-to/fix-soft-404s/">
 <link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/check-engine-home.css">
@@ -57,6 +57,7 @@ a>.bundle-slot{margin-inline-start:0}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to fix soft 404s", "description": "A missing page that answers 200 makes every mistyped URL on your site indexable. How to check it in one command, what it costs, and the fix for each cause.", "datePublished": "2026-08-10", "author": {"@type": "Person", "name": "Matthew Kerr", "description": "Builds Check Engine. Every number on this site comes from running it."}, "publisher": {"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "url": "https://checkengineseo.com/"}, "mainEntityOfPage": "https://checkengineseo.com/how-to/fix-soft-404s/", "inLanguage": "en"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a soft 404?", "acceptedAnswer": {"@type": "Answer", "text": "A page that tells a person the content is missing while returning HTTP 200 to the crawler. The human message and the machine message disagree, and only the machine one affects indexing."}}, {"@type": "Question", "name": "How do I check for soft 404s?", "acceptedAnswer": {"@type": "Answer", "text": "Request a URL that cannot exist and read the status line rather than the page: curl -sI https://example.com/this-page-does-not-exist | head -1. You want a 404. A 200 means every invalid URL is an indexable page."}}, {"@type": "Question", "name": "Is redirecting unknown URLs to the homepage a fix?", "acceptedAnswer": {"@type": "Answer", "text": "No: it is the same bug with extra steps. There is still no error signal, and the homepage becomes the destination for every mistyped link."}}, {"@type": "Question", "name": "Should I use 404 or 410?", "acceptedAnswer": {"@type": "Answer", "text": "404 for anything that might come back or was never there. 410 when the removal is deliberate and permanent: it tells crawlers not to return."}}, {"@type": "Question", "name": "Can my 404 page still look nice?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Keep the navigation, the search box and the helpful links. The status code is for machines and the page is for people; only the code has to change."}}]}</script>
 <!-- Privacy-friendly analytics by Plausible -->
+<script src="/js/chat-clear.js?v=c2cb51b01c54" defer></script>
 <script src="https://kerr-lead-agent.kerrco.workers.dev/embed.js" defer></script>
 <script src="https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js" defer></script>
 <script async src="https://stats.kerrandcompanyholdings.com/js/pa-lagX1zI5muPHUdc7BeoCQ.js"></script>
