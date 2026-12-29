@@ -122,7 +122,7 @@ def free_seo_audit_tools() -> Path:
 {disclosure(read=_READ_BOTH)}
 <p id="measured-answer">A free SEO audit can find problems, but its crawl limit or locked report can leave work unseen.
 Check Engine's <a href="/vs/screaming-frog-alternative/">recorded free audit</a> read {_RUN["pages"]} pages and found {_RUN["problems"]} problems; the free download shows the score, every problem by name and the main fix, while the full plan is paid.
-Our own free run read {_RUN["pages"]} pages in {_RUN["seconds"]} seconds and put the most important of {_RUN["problems"]} problems first. On a larger site, {_LARGE["addresses"]} page addresses took Check Engine {_LARGE["version"]} {_LARGE["seconds"]} seconds on a Mac Studio M1 Ultra, 64 GB ({_LARGE["read_day"]}).
+Our own free run read {_RUN["pages"]} pages in {_RUN["seconds"]} seconds and put the most important of {_RUN["problems"]} problems first. On a larger site, {_LARGE["addresses"]} page addresses took Check Engine {_LARGE["version"]} {_LARGE["seconds"]} seconds on a {_LARGE["computer"]} ({_LARGE["read_day"]}).
 {source_link("Screaming Frog", "https://www.screamingfrog.co.uk/seo-spider/")} allows up to 500 URLs per free crawl, and {source_link("Ahrefs Free", FREE)} gives {FREE_CREDITS:,} crawl credits per verified project per month.
 {source_link("Semrush's free account", "https://www.semrush.com/prices/")} lists 1 demo project and 10 reports per day; the pages read do not state a per-audit page limit.</p>
 <p>A free SEO audit can flag problems and show you what to fix first. A Chrome add-on or SEO checker can check one page.

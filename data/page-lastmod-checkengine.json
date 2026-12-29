@@ -930,9 +930,9 @@
   "hash": "0d781699a11a8d3c"
  },
  "best/free-seo-audit-tools/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-29",
-  "hash": "d4b60c1f8d345969"
+  "hash": "f48ba84271521982"
  },
  "best/index.html": {
   "changed_in_build": false,
@@ -2292,7 +2292,7 @@
  "vs/screaming-frog-alternative/index.html": {
   "changed_in_build": true,
   "date": "2026-12-29",
-  "hash": "2334cc57185b132f"
+  "hash": "b5a9ffff23532ded"
  },
  "vs/screaming-frog-vs-semrush/index.html": {
   "changed_in_build": false,
