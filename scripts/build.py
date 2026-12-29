@@ -302,7 +302,8 @@ Linux runs the command line only.</p>
         "JavaScript rendering, page weight, URL structure and how findings are ranked.",
         "Learn",
         "Reference pages, written to be read rather than skimmed for keywords.",
-        [
+        intro='<p>Comparing tools? <a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a> and <a href="/best/free-seo-audit-tools/">free SEO audit tools and their limits</a>.</p>',
+        entries=[
             ("/learn/seo-audit-report/", "Read a real SEO audit report",
              "The score, ranked fixes and limits from a capped crawl of our own site."),
             ("/best/white-label-seo-audit-tools/", "White-label SEO audit tools compared",

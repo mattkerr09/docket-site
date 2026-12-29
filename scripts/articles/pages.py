@@ -324,6 +324,8 @@ The crawl and the report stay on your {'computer' if WINDOWS else 'Mac'}.</p>
 (<a href="https://github.com/mattkerr09/homebrew-docket">the Homebrew tap</a>).</p>
 {(f'<p class="stores">On Windows, Docket is also in the <a href="{MS_STORE}" rel="noopener" data-ev="Download" data-ev-button="download-msstore">Microsoft Store</a>{STORE_NOTE}: free to download, with the licence bought in the app.</p>') if WINDOWS else ''}
 
+<p>Comparing tools? <a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a> and <a href="/best/free-seo-audit-tools/">free SEO audit tools and their limits</a>.</p>
+
 <h2>What it will crawl</h2>
 
 <p><strong>The whole site.</strong> Unless you choose a quick look, the app reads every page it can reach, however many

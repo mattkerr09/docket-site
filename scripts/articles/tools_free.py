@@ -222,6 +222,7 @@ and store nothing about the sites checked.</p>
 <p>Docket runs {N_CHECKS} checks across a site and checks robots.txt rules for {F.ai_agents()} AI crawlers.
 A separate check requests your homepage as {len(F.probes()['ai'])} AI crawlers plus {F.probes()['search']}
 to find server refusals the file cannot show. It ranks what to fix first.</p>
+<p>Comparing tools? <a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a> and <a href="/best/free-seo-audit-tools/">free SEO audit tools and their limits</a>.</p>
 <h2>Choosing between audit tools?</h2>
 <p>These pages set Docket beside the tools people most often weigh it against. Each vendor's prices
 and limits are read from its own pages and dated, each page ends with when to pick the other tool

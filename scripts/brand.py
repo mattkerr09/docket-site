@@ -108,6 +108,7 @@ _LITERAL = re.compile(
     r"|(?:[A-Za-z]:\\|[~/%]|[\w.-]+/)[^\s<>\"'`]+"
     r"|\b[\w.-]*[Dd]ocket[\w.-]*\.[\w.-]+"
     r"|\blisted there as Docket SEO\b"
+    r"|\bformerly called Docket SEO\b"
     # The crawler's robots.txt product token is what it sends, so a rename must not touch it.
     r"|\bDocket-SEO-Audit(?:-Survey)?\b"
     r"|\bmcp\.docketseo\.app\b"

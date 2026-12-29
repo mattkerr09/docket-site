@@ -338,6 +338,7 @@ def body() -> str:
           <div class="pro-features">
             <p><strong>AI crawler access.</strong> The app also checks what your server returns to crawlers from ChatGPT Search, Claude and Perplexity. A firewall can block a crawler that your robots.txt allows. <a href="/tools/ai-crawler-checker/" data-ev="Free check" data-ev-button="home-ai-check">See every AI crawler.</a></p>
             <p><a href="/ai-assistants/">Also inside ChatGPT: check any page from a chat.</a></p>
+            <p>A free Check Engine SEO connector for Claude and ChatGPT checks one page at a time, with nothing to install.</p>
             <p><strong>Scheduled re-audits.</strong> Run them while Check Engine is open and your computer is awake.</p>
             <p><strong>Accessibility checks with Pro.</strong> It finds common accessibility faults on a website and saves them as a PDF report. It finds faults, it does not certify that a site meets a law.</p>
             {buy("home-after-robots", "link buy")}
