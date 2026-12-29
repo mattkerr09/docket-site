@@ -16,7 +16,7 @@
 <meta name="description" content="An SEO audit app for Mac and Windows. Pay once, with no subscription and a 30-day refund. The free version scores your site and names every problem.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
-<meta name="build-id" content="097859a5eea3">
+<meta name="build-id" content="2f4a168d5775">
 <link rel="canonical" href="https://checkengineseo.com/pricing/">
 <link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/check-engine-home.css">
@@ -54,7 +54,7 @@ a>.bundle-slot{margin-inline-start:0}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "alternateName": "Docket SEO", "url": "https://checkengineseo.com/", "logo": "https://checkengineseo.com/icon.png", "description": "Check Engine makes local SEO and marketing audit software for Mac and Windows.", "sameAs": ["https://github.com/mattkerr09/docket-site", "https://www.producthunt.com/products/docket-seo"]}, {"@type": "WebSite", "@id": "https://checkengineseo.com/#site", "url": "https://checkengineseo.com/", "name": "Check Engine SEO", "alternateName": "Docket SEO", "publisher": {"@id": "https://checkengineseo.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://checkengineseo.com/#app", "name": "Check Engine SEO", "alternateName": "Docket SEO", "applicationCategory": "BusinessApplication", "applicationSubCategory": "SEO audit software", "operatingSystem": "macOS 12 or later, Apple silicon or Intel; Windows, 64-bit", "description": "Check Engine crawls a website, runs 203 checks across SEO, copy, speed, structured data, local visibility, AI search visibility and marketing conversion, and returns a ranked list of what to fix. The crawl and the report stay on your computer.", "downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "Your site's score and every problem by name, worst first, with the worst one in full and its fix.", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Pro", "price": "28.47", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "The rest of the problems, the ranked fix plan and the markup to paste.", "priceValidUntil": "2027-01-31"}], "featureList": "203 checks, ranked action plan, PDF report, scheduled monitoring, competitor comparison, AI crawler access audit", "publisher": {"@id": "https://checkengineseo.com/#org"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Check Engine a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. You pay once and the license has no renewal date."}}, {"@type": "Question", "name": "How many computers can I use it on?", "acceptedAnswer": {"@type": "Answer", "text": "One license covers up to 3 computers at a time, Mac or Windows. To move it, deactivate it on one computer and activate it on another."}}, {"@type": "Question", "name": "Do I pay for updates?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every 1.x update is included, delivered inside the app. If a 2.0 ever costs money, the version you bought keeps running."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "The app runs on your computer and needs no cloud account. It uses your internet connection to read the site you audit, and to check your license. After that first check it keeps working for up to 14 days without a connection."}}, {"@type": "Question", "name": "What if it doesn't work for me?", "acceptedAnswer": {"@type": "Answer", "text": "Reply to your receipt within 30 days and you get all your money back. There are no conditions."}}]}</script>
-<script src="/checkout-offers.js?v=8f51c91f0f7ce698" data-app="checkengine" defer integrity="sha384-Dahd0bHY0YjQY/Ohxg/FnuayJbjRWBPLFsF4i+jXZQDR9aK7Fn+mDJSJ2kRB2RZL"></script>
+<script src="/checkout-offers.js?v=0722801138a0cba7" data-app="checkengine" defer integrity="sha384-aoXk1A4/6iBixuOjFVVIxDXQ00uyWtZ/nsCPuJhknyNpWq78KdR0EMtlRgzbkdGr"></script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script src="https://kerr-lead-agent.kerrco.workers.dev/embed.js" defer></script>
 <script src="https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js" defer></script>
@@ -217,10 +217,6 @@ function mountCheckoutOffers(win, offers) {
     doc.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
       var data = replace(el.textContent);
       var parsed = JSON.parse(data, function (key, value) {
-        if (value && value["@type"] === "Answer" && typeof value.text === "string") {
-          value.text = value.text.replace(/data-sale-then(?: hidden)?>[^<]*(?=<\/span>)/g,
-            info.then ? "data-sale-then> " + info.then : "data-sale-then hidden>");
-        }
         if (value && value["@type"] === "Offer" && value.name === "Pro") {
           value.price = (info.cents / 100).toFixed(2);
           if (info.valid) { value.priceValidUntil = info.valid; }
@@ -228,8 +224,7 @@ function mountCheckoutOffers(win, offers) {
         }
         return value;
       });
-      // Keep the FAQ price span paired in serialized HTML as at build time.
-      write(el, JSON.stringify(parsed).replace(/<\/(?!span>)/g, "<\\/"));
+      write(el, JSON.stringify(parsed).replace(/<\//g, "<\\/"));
     });
     compact = next;
   }
@@ -379,7 +374,7 @@ up to 3 computers at a time, Mac or Windows, and a 30-day refund.</p>
 <p class="hero-note"><a href="https://kerr-affiliate-hub.kerrco.workers.dev/buy/bundle?src=docket-pricing" rel="nofollow" data-ev="Buy" data-ev-button="pricing-bundle">All three apps, Check Engine SEO, Crisp and Outlier, <span class="offer-slot bundle-slot" data-kc-cta><span data-checkout-price="bundle" data-list-cents="6900">only $64.99 until January 31. Then $69</span></span></a>.</p>
 <p class="hero-note">Bought it already? <a rel="nofollow" href="/dl/?src=pricing-page&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-arm64.dmg" aria-label="Get the 33.2 MB download for Mac (Apple silicon)" data-ev="Download" data-ev-button="pricing-page">Get the 33.2 MB download for Mac (Apple silicon)</a> or <a rel="nofollow" href="/dl/?src=pricing-page-windows&to=https://github.com/mattkerr09/docket-site/releases/download/v1.3.181/Check-Engine-SEO-1.3.181-x64-setup.exe" aria-label="the 18.9 MB Windows installer" data-ev="Download" data-ev-button="pricing-page-windows">the 18.9 MB Windows installer</a> and paste the key from your receipt.</p>
 <p><a href="/vs/bumblecrawl-alternative/">Compare Check Engine and BumbleCrawl</a>, or see
-<a href="/best/seo-audit-software-no-subscription/">all seven SEO audit tools you pay for once</a>.</p>
+<a href="/best/seo-audit-software-no-subscription/">all eight SEO audit tools you pay for once</a>.</p>
 
 <h2>What an audit costs elsewhere</h2>
 <p><a href="https://seoprofy.com/blog/seo-audit-pricing/" rel="nofollow noopener">SEOProfy</a> quotes an SEO audit at $500 to $5,000, read 22 December 2026.

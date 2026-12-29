@@ -16,7 +16,7 @@
 <meta name="description" content="A Sitemap: line is a non-group record, so every crawler gets the same one. What our 10,000-site survey shows about blockers, and what it cannot.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
-<meta name="build-id" content="097859a5eea3">
+<meta name="build-id" content="2f4a168d5775">
 <link rel="canonical" href="https://checkengineseo.com/learn/ai-crawlers-and-sitemaps/">
 <link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/check-engine-home.css">
@@ -66,7 +66,7 @@ plausible.init()
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
-<script src="/checkout-offers.js?v=8f51c91f0f7ce698" data-app="checkengine" defer integrity="sha384-Dahd0bHY0YjQY/Ohxg/FnuayJbjRWBPLFsF4i+jXZQDR9aK7Fn+mDJSJ2kRB2RZL"></script>
+<script src="/checkout-offers.js?v=0722801138a0cba7" data-app="checkengine" defer integrity="sha384-aoXk1A4/6iBixuOjFVVIxDXQ00uyWtZ/nsCPuJhknyNpWq78KdR0EMtlRgzbkdGr"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -220,10 +220,6 @@ function mountCheckoutOffers(win, offers) {
     doc.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
       var data = replace(el.textContent);
       var parsed = JSON.parse(data, function (key, value) {
-        if (value && value["@type"] === "Answer" && typeof value.text === "string") {
-          value.text = value.text.replace(/data-sale-then(?: hidden)?>[^<]*(?=<\/span>)/g,
-            info.then ? "data-sale-then> " + info.then : "data-sale-then hidden>");
-        }
         if (value && value["@type"] === "Offer" && value.name === "Pro") {
           value.price = (info.cents / 100).toFixed(2);
           if (info.valid) { value.priceValidUntil = info.valid; }
@@ -231,8 +227,7 @@ function mountCheckoutOffers(win, offers) {
         }
         return value;
       });
-      // Keep the FAQ price span paired in serialized HTML as at build time.
-      write(el, JSON.stringify(parsed).replace(/<\/(?!span>)/g, "<\\/"));
+      write(el, JSON.stringify(parsed).replace(/<\//g, "<\\/"));
     });
     compact = next;
   }

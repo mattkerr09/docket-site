@@ -16,7 +16,7 @@
 <meta name="description" content="Netlify puts GPTBot in Crawler and ChatGPT-User in AI Agent. Test deployed category rules with User-Agent and inspect project blockers before changing access.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
-<meta name="build-id" content="097859a5eea3">
+<meta name="build-id" content="2f4a168d5775">
 <link rel="canonical" href="https://checkengineseo.com/ai-crawlers/hosts/netlify/gptbot/">
 <link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/check-engine-home.css">
@@ -56,7 +56,7 @@ a>.bundle-slot{margin-inline-start:0}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI crawlers", "item": "https://checkengineseo.com/ai-crawlers/"}, {"@type": "ListItem", "position": 2, "name": "Hosts", "item": "https://checkengineseo.com/ai-crawlers/hosts/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GPTBot on Netlify", "description": "Netlify puts GPTBot in Crawler and ChatGPT-User in AI Agent. Test deployed category rules with User-Agent and inspect project blockers before changing access.", "datePublished": "2026-11-12", "author": {"@type": "Person", "name": "Matthew Kerr", "description": "Builds Check Engine. Every number on this site comes from running it."}, "publisher": {"@type": "Organization", "@id": "https://checkengineseo.com/#org", "name": "Check Engine SEO", "url": "https://checkengineseo.com/"}, "mainEntityOfPage": "https://checkengineseo.com/ai-crawlers/hosts/netlify/gptbot/", "inLanguage": "en"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will a Netlify ai-agent-only rule catch GPTBot?", "acceptedAnswer": {"@type": "Answer", "text": "The guide explicitly puts GPTBot in Crawler. Its ai-agent examples are on-demand fetches such as ChatGPT-User. Inspect the category condition and the function action before changing either."}}, {"@type": "Question", "name": "Does category classification turn on blocking by itself?", "acceptedAnswer": {"@type": "Answer", "text": "The category header makes request information available to functions and rules. The guide’s sample function logs the user agent. Check your project’s function response or blocker setting to see what action it takes."}}, {"@type": "Question", "name": "Why did a local category test work while the deployed test differed?", "acceptedAnswer": {"@type": "Answer", "text": "Netlify treats the header differently in those environments. Locally you can set Netlify-Agent-Category directly. On the deployed site, Netlify sets it from User-Agent and overrides a client value."}}, {"@type": "Question", "name": "When does a project’s blocker begin working?", "acceptedAnswer": {"@type": "Answer", "text": "The extension instructions say it starts after a successful deployment following activation. Check the project selection, saved choices and deployed result, then repeat your request to the public domain."}}]}</script>
-<script src="/checkout-offers.js?v=8f51c91f0f7ce698" data-app="checkengine" defer integrity="sha384-Dahd0bHY0YjQY/Ohxg/FnuayJbjRWBPLFsF4i+jXZQDR9aK7Fn+mDJSJ2kRB2RZL"></script>
+<script src="/checkout-offers.js?v=0722801138a0cba7" data-app="checkengine" defer integrity="sha384-aoXk1A4/6iBixuOjFVVIxDXQ00uyWtZ/nsCPuJhknyNpWq78KdR0EMtlRgzbkdGr"></script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script src="https://kerr-lead-agent.kerrco.workers.dev/embed.js" defer></script>
 <script src="https://kerr-affiliate-hub.kerrco.workers.dev/snippet.js" defer></script>
@@ -219,10 +219,6 @@ function mountCheckoutOffers(win, offers) {
     doc.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
       var data = replace(el.textContent);
       var parsed = JSON.parse(data, function (key, value) {
-        if (value && value["@type"] === "Answer" && typeof value.text === "string") {
-          value.text = value.text.replace(/data-sale-then(?: hidden)?>[^<]*(?=<\/span>)/g,
-            info.then ? "data-sale-then> " + info.then : "data-sale-then hidden>");
-        }
         if (value && value["@type"] === "Offer" && value.name === "Pro") {
           value.price = (info.cents / 100).toFixed(2);
           if (info.valid) { value.priceValidUntil = info.valid; }
@@ -230,8 +226,7 @@ function mountCheckoutOffers(win, offers) {
         }
         return value;
       });
-      // Keep the FAQ price span paired in serialized HTML as at build time.
-      write(el, JSON.stringify(parsed).replace(/<\/(?!span>)/g, "<\\/"));
+      write(el, JSON.stringify(parsed).replace(/<\//g, "<\\/"));
     });
     compact = next;
   }

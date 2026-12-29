@@ -16,7 +16,7 @@
 <meta name="description" content="It checks noindex directives while excluding several intentional and sitemap-only cases.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
-<meta name="build-id" content="097859a5eea3">
+<meta name="build-id" content="2f4a168d5775">
 <link rel="canonical" href="https://checkengineseo.com/checks/index-noindex/">
 <link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/check-engine-home.css">
@@ -65,7 +65,7 @@ plausible.init()
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
-<script src="/checkout-offers.js?v=8f51c91f0f7ce698" data-app="checkengine" defer integrity="sha384-Dahd0bHY0YjQY/Ohxg/FnuayJbjRWBPLFsF4i+jXZQDR9aK7Fn+mDJSJ2kRB2RZL"></script>
+<script src="/checkout-offers.js?v=0722801138a0cba7" data-app="checkengine" defer integrity="sha384-aoXk1A4/6iBixuOjFVVIxDXQ00uyWtZ/nsCPuJhknyNpWq78KdR0EMtlRgzbkdGr"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -218,10 +218,6 @@ function mountCheckoutOffers(win, offers) {
     doc.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
       var data = replace(el.textContent);
       var parsed = JSON.parse(data, function (key, value) {
-        if (value && value["@type"] === "Answer" && typeof value.text === "string") {
-          value.text = value.text.replace(/data-sale-then(?: hidden)?>[^<]*(?=<\/span>)/g,
-            info.then ? "data-sale-then> " + info.then : "data-sale-then hidden>");
-        }
         if (value && value["@type"] === "Offer" && value.name === "Pro") {
           value.price = (info.cents / 100).toFixed(2);
           if (info.valid) { value.priceValidUntil = info.valid; }
@@ -229,8 +225,7 @@ function mountCheckoutOffers(win, offers) {
         }
         return value;
       });
-      // Keep the FAQ price span paired in serialized HTML as at build time.
-      write(el, JSON.stringify(parsed).replace(/<\/(?!span>)/g, "<\\/"));
+      write(el, JSON.stringify(parsed).replace(/<\//g, "<\\/"));
     });
     compact = next;
   }
@@ -372,7 +367,7 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
 </script>
 <main id="main">
 <article><div class="wrap"><div class="crumb"><a href="/">Check Engine</a> / <a href="/checks/">Checks</a> / Reference</div><h1>Are useful pages marked to stay out of search?</h1><p class="byline">By Matthew Kerr<span class="sep">·</span>Published <time datetime="2026-11-11">11 November 2026</time><span class="sep">·</span>Updated <time datetime="2026-12-20">20 December 2026</time></p>
-<p class="lede">It checks noindex directives while excluding several intentional and sitemap-only cases.</p><div class="top-buy" data-kc-cta><p>Check Engine runs this and 202 other checks on your site, then gives you the fix for each problem, worst first.</p><a rel="nofollow" class="btn buy-btn" href="/buy/?src=checks-index-noindex-top-buy" data-ev="Buy" data-ev-price="28.47" data-ev-button="checks-index-noindex-top-buy">Buy Check Engine<span class="offer-slot offer-then"><span><span data-checkout-price="checkengine">27% off, only $28.47 until January 31</span><span data-offer-once>.</span><wbr><span data-sale-then> Then $39.</span></span></span></a></div><h2>What Check Engine measures</h2><p>Successful pages with a noindex directive enter the initial set. A root homepage marked noindex is critical, with separate wording when the starting host moved elsewhere. Utility URLs and tag or author archives are excluded from the ordinary blocked-page count. Pages found only in the sitemap without observed links are also separated. Remaining blocked pages are high severity above a 0.2 share of successful pages and medium otherwise. For example, a blocked-page share of exactly 0.2 stays within the medium group after the exclusions.</p><p>The check reads meta and HTTP-header directives, homepage status, sitemap entries, redirects and observed links. A utility page can be deliberately excluded from search. Confirm the page&#x27;s purpose before removing a directive.</p><h2>How to read the result</h2><p>The report separates an accidental exclusion of important content from pages commonly kept out of search. A successful HTTP response alone does not cancel a noindex directive, and a noindex flag alone does not establish that you intended the page to rank.</p><h2>Why it matters</h2><p>The directive expresses an indexing choice. Reviewing the page&#x27;s purpose before removing it avoids exposing a confirmation, account or search-results page merely because it appeared in a crawl.</p><h2>How to fix it</h2><p>Confirm which affected pages should be public search entries. Remove unintended noindex directives from those pages in both HTML and response headers. Keep deliberate exclusions and remove inappropriate sitemap entries. Check the root homepage separately, then request the page again to confirm the served directive changed.</p>
+<p class="lede">It checks noindex directives while excluding several intentional and sitemap-only cases.</p><div class="top-buy" data-kc-cta><p>Check Engine runs this and 202 other checks on your site, then gives you the fix for each problem, worst first.</p><a rel="nofollow" class="btn buy-btn" href="/buy/?src=checks-index-noindex-top-buy" data-ev="Buy" data-ev-price="28.47" data-ev-button="checks-index-noindex-top-buy">Buy Check Engine<span class="offer-slot offer-then"><span><span data-checkout-price="checkengine">27% off, only $28.47 until January 31</span><span data-offer-once>.</span><wbr><span data-sale-then> Then $39.</span></span></span></a></div><h2>What Check Engine measures</h2><p>Successful pages with a noindex directive enter the initial set. A root homepage marked noindex is critical, with separate wording when the starting host moved elsewhere. Utility URLs and tag or author archives are excluded from the ordinary blocked-page count. Pages found only in the sitemap without observed links are also separated. When a complete sitemap leaves a page out and the homepage does not link to it, the exclusion looks deliberate and is noted at no cost to the score. Remaining blocked pages are high severity above a 0.2 share of successful pages and medium otherwise. For example, a blocked-page share of exactly 0.2 stays within the medium group after the exclusions.</p><p>The check reads meta and HTTP-header directives, homepage status, sitemap entries, redirects and observed links. A utility page can be deliberately excluded from search. Confirm the page&#x27;s purpose before removing a directive.</p><h2>How to read the result</h2><p>The report separates an accidental exclusion of important content from pages commonly kept out of search. A successful HTTP response alone does not cancel a noindex directive, and a noindex flag alone does not establish that you intended the page to rank.</p><h2>Why it matters</h2><p>The directive expresses an indexing choice. Reviewing the page&#x27;s purpose before removing it avoids exposing a confirmation, account or search-results page merely because it appeared in a crawl.</p><h2>How to fix it</h2><p>Confirm which affected pages should be public search entries. Remove unintended noindex directives from those pages in both HTML and response headers. Keep deliberate exclusions and remove inappropriate sitemap entries. Check the root homepage separately, then request the page again to confirm the served directive changed.</p>
 <h2>Which pages count towards the share?</h2>
 <p>Imagine a crawl with twenty successful pages. Four linked product pages
 carry a noindex tag left over from a preview template. The order confirmation

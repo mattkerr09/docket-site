@@ -1,10 +1,11 @@
 /* The New Year sale bar at the top of the home page. The page itself holds no price for it:
-   before the sale ends this script writes the line; a page opened after the end has no bar at all.
+   while the sale runs this script writes the line; a page opened before its start or after its end has no bar at all.
    It runs right after its empty box, before the first paint, so nothing below it moves. */
 (function () {
   var bar = document.getElementById("year-sale");
   if (!bar) return;
-  var sale = { ends: Date.UTC(2027, 1, 1, 4, 59, 59) }, timer; // January 31, midnight Eastern
+  // December 25 to January 31, midnight Eastern: the same two moments as in checkout.js.
+  var sale = { starts: Date.UTC(2026, 11, 25, 5, 0, 0), ends: Date.UTC(2027, 1, 1, 4, 59, 59) }, timer;
   function add(parent, tag, text) {
     var el = document.createElement(tag);
     el.textContent = text;
@@ -15,7 +16,7 @@
   function show() {
     var now = Date.now();
     clearTimeout(timer);
-    var on = now < sale.ends;
+    var on = now >= sale.starts && now < sale.ends;
     if (!on) {
       // A page that was open at midnight keeps the bar's height, so Buy does not move under a finger.
       if (bar.firstChild) bar.firstChild.textContent = "The New Year sale has ended.";

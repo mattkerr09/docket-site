@@ -16,7 +16,7 @@
 <meta name="description" content="Follow the ContentKing redirect to Conductor Monitoring. Compare its published scope with SE Ranking's audit limits and dated plan prices.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
-<meta name="build-id" content="097859a5eea3">
+<meta name="build-id" content="2f4a168d5775">
 <link rel="canonical" href="https://checkengineseo.com/vs/contentking-vs-se-ranking/">
 <link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/check-engine-home.css">
@@ -65,7 +65,7 @@ plausible.init()
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
-<script src="/checkout-offers.js?v=8f51c91f0f7ce698" data-app="checkengine" defer integrity="sha384-Dahd0bHY0YjQY/Ohxg/FnuayJbjRWBPLFsF4i+jXZQDR9aK7Fn+mDJSJ2kRB2RZL"></script>
+<script src="/checkout-offers.js?v=0722801138a0cba7" data-app="checkengine" defer integrity="sha384-aoXk1A4/6iBixuOjFVVIxDXQ00uyWtZ/nsCPuJhknyNpWq78KdR0EMtlRgzbkdGr"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -218,10 +218,6 @@ function mountCheckoutOffers(win, offers) {
     doc.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
       var data = replace(el.textContent);
       var parsed = JSON.parse(data, function (key, value) {
-        if (value && value["@type"] === "Answer" && typeof value.text === "string") {
-          value.text = value.text.replace(/data-sale-then(?: hidden)?>[^<]*(?=<\/span>)/g,
-            info.then ? "data-sale-then> " + info.then : "data-sale-then hidden>");
-        }
         if (value && value["@type"] === "Offer" && value.name === "Pro") {
           value.price = (info.cents / 100).toFixed(2);
           if (info.valid) { value.priceValidUntil = info.valid; }
@@ -229,8 +225,7 @@ function mountCheckoutOffers(win, offers) {
         }
         return value;
       });
-      // Keep the FAQ price span paired in serialized HTML as at build time.
-      write(el, JSON.stringify(parsed).replace(/<\/(?!span>)/g, "<\\/"));
+      write(el, JSON.stringify(parsed).replace(/<\//g, "<\\/"));
     });
     compact = next;
   }
@@ -451,7 +446,7 @@ should match the time you have to investigate, rather than creating a list that 
 </ul>
 <p>For the desktop option beside SE Ranking, read
 <a href="/vs/se-ranking-vs-screaming-frog/">SE Ranking vs Screaming Frog</a>.</p>
-<section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="questions"><details class="faq-item"><summary><h3>Where does the ContentKing web address lead today?</h3></summary><p>contentkingapp.com now redirects to Conductor's Monitoring page. <a href="https://www.contentkingapp.com" rel="nofollow noopener">ContentKing address</a>. Checked 20 November 2026.</p></details><details class="faq-item"><summary><h3>Can I compare a public Conductor dollar price with Core?</h3></summary><p>Conductor's pricing page publishes no dollar prices. SE Ranking Core is $129.00 a month on monthly billing or $103.20 a month on annual billing. <a href="https://www.conductor.com/pricing/" rel="nofollow noopener">Conductor pricing</a>. Checked 20 November 2026. <a href="https://seranking.com/subscription.html" rel="nofollow noopener">SE Ranking pricing</a></p></details><details class="faq-item"><summary><h3>Does SE Ranking's project ceiling replace its monthly audit allowance?</h3></summary><p>No. Its audit page states up to 2,000,000 pages per project. Its pricing page separately lists pages per month, so check both against your crawl plan. <a href="https://seranking.com/website-audit.html" rel="nofollow noopener">Audit scope</a>. Checked 20 November 2026. <a href="https://seranking.com/subscription.html" rel="nofollow noopener">Monthly allowances</a></p></details></div></div></section><div class="wrap read-next"><h2>Read next</h2><ul><li><a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a>: seven tools you pay for once.</li><li><a href="/vs/seomator-alternative/">Check Engine and SEOmator</a>: a tracking platform beside an installed app.</li></ul></div>
+<section class="faq" id="faq"><div class="wrap"><h2>Common questions</h2><div class="questions"><details class="faq-item"><summary><h3>Where does the ContentKing web address lead today?</h3></summary><p>contentkingapp.com now redirects to Conductor's Monitoring page. <a href="https://www.contentkingapp.com" rel="nofollow noopener">ContentKing address</a>. Checked 20 November 2026.</p></details><details class="faq-item"><summary><h3>Can I compare a public Conductor dollar price with Core?</h3></summary><p>Conductor's pricing page publishes no dollar prices. SE Ranking Core is $129.00 a month on monthly billing or $103.20 a month on annual billing. <a href="https://www.conductor.com/pricing/" rel="nofollow noopener">Conductor pricing</a>. Checked 20 November 2026. <a href="https://seranking.com/subscription.html" rel="nofollow noopener">SE Ranking pricing</a></p></details><details class="faq-item"><summary><h3>Does SE Ranking's project ceiling replace its monthly audit allowance?</h3></summary><p>No. Its audit page states up to 2,000,000 pages per project. Its pricing page separately lists pages per month, so check both against your crawl plan. <a href="https://seranking.com/website-audit.html" rel="nofollow noopener">Audit scope</a>. Checked 20 November 2026. <a href="https://seranking.com/subscription.html" rel="nofollow noopener">Monthly allowances</a></p></details></div></div></section><div class="wrap read-next"><h2>Read next</h2><ul><li><a href="/best/seo-audit-software-no-subscription/">SEO audit software with no monthly subscription</a>: eight tools you pay for once.</li><li><a href="/vs/seomator-alternative/">Check Engine and SEOmator</a>: a tracking platform beside an installed app.</li></ul></div>
 </div></article>
 </main>
 <footer><div class="foot"><div class="wrap">

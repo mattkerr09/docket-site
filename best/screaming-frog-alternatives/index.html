@@ -16,7 +16,7 @@
 <meta name="description" content="Five Screaming Frog alternatives for Mac and Windows: prices, free limits, who should stay, and what two of them found on the same site.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
-<meta name="build-id" content="097859a5eea3">
+<meta name="build-id" content="2f4a168d5775">
 <link rel="canonical" href="https://checkengineseo.com/best/screaming-frog-alternatives/">
 <link rel="preload" href="/fonts/ibmplexsanscondensed/IBMPlexSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/check-engine-home.css">
@@ -64,7 +64,7 @@ plausible.init()
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');if(!a||typeof plausible!=='function')return;if(a.getAttribute('data-ev')==='Download'&&(!e.isTrusted||e.defaultPrevented))return;var p={};if(a.getAttribute('data-ev-button'))p.button=a.getAttribute('data-ev-button');plausible(a.getAttribute('data-ev'),{props:p});if(a.getAttribute('data-ev-price')&&/dodopayments\.com/.test(a.href)){try{localStorage.setItem('dk_offer',a.getAttribute('data-ev-price'))}catch(x){}}},true);
 </script>
 
-<script src="/checkout-offers.js?v=8f51c91f0f7ce698" data-app="checkengine" defer integrity="sha384-Dahd0bHY0YjQY/Ohxg/FnuayJbjRWBPLFsF4i+jXZQDR9aK7Fn+mDJSJ2kRB2RZL"></script>
+<script src="/checkout-offers.js?v=0722801138a0cba7" data-app="checkengine" defer integrity="sha384-aoXk1A4/6iBixuOjFVVIxDXQ00uyWtZ/nsCPuJhknyNpWq78KdR0EMtlRgzbkdGr"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -217,10 +217,6 @@ function mountCheckoutOffers(win, offers) {
     doc.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
       var data = replace(el.textContent);
       var parsed = JSON.parse(data, function (key, value) {
-        if (value && value["@type"] === "Answer" && typeof value.text === "string") {
-          value.text = value.text.replace(/data-sale-then(?: hidden)?>[^<]*(?=<\/span>)/g,
-            info.then ? "data-sale-then> " + info.then : "data-sale-then hidden>");
-        }
         if (value && value["@type"] === "Offer" && value.name === "Pro") {
           value.price = (info.cents / 100).toFixed(2);
           if (info.valid) { value.priceValidUntil = info.valid; }
@@ -228,8 +224,7 @@ function mountCheckoutOffers(win, offers) {
         }
         return value;
       });
-      // Keep the FAQ price span paired in serialized HTML as at build time.
-      write(el, JSON.stringify(parsed).replace(/<\/(?!span>)/g, "<\\/"));
+      write(el, JSON.stringify(parsed).replace(/<\//g, "<\\/"));
     });
     compact = next;
   }
@@ -388,7 +383,7 @@ stay with Screaming Frog, because its free version may be all you need.</p>
 <div class="wrap-tbl"><table class="cmp"><caption>Screaming Frog and five alternatives</caption><thead><tr><th scope="col">Tool</th><th scope="col">Price</th><th scope="col">Where it runs</th><th scope="col">Free version</th><th scope="col">Good for</th><th scope="col">Dated sources</th></tr></thead><tbody><tr data-tool="Ahrefs Free"><th scope="row">Ahrefs Free</th><td>Free. The Starter plan is $29 a month.</td><td>In the browser, on any computer</td><td>5,000 crawl credits a month for each verified site.</td><td>A site you own, checked online, with its backlinks beside it.</td><td><a href="https://ahrefs.com/webmaster-tools" rel="nofollow noopener">Ahrefs Free</a>. Read 22 December 2026.</td></tr><tr data-tool="BumbleCrawl"><th scope="row">BumbleCrawl</th><td>$99 once for 1 computer, $199 for 3.</td><td>Windows, macOS and Linux</td><td>Every feature, up to 500 URLs a crawl.</td><td>The closest swap: a full crawler, bought once.</td><td><a href="https://www.bumblecrawl.com/pricing" rel="nofollow noopener">BumbleCrawl</a>. Read 22 December 2026.</td></tr><tr data-tool="Check Engine SEO"><th scope="row">Check Engine SEO</th><td>Paid once. <span class="offer-slot" data-kc-cta><span data-offer-copy="sentence">27% off, only $28.47 until January 31.</span><wbr><span data-sale-then> Then $39.</span></span></td><td>Mac (Apple silicon or Intel) and Windows</td><td>Your score, every problem by name, and the main one with its fix.</td><td>A list of repairs in the order to do them.</td><td><a href="/pricing/">Check Engine pricing</a>.</td></tr><tr data-tool="Screaming Frog SEO Spider"><th scope="row">Screaming Frog SEO Spider</th><td>$279 a year per user.</td><td>Windows, macOS and Linux</td><td>Up to 500 URLs a crawl, no sign up.</td><td>Raw crawl data and very large sites.</td><td><a href="https://www.screamingfrog.co.uk/seo-spider/" rel="nofollow noopener">Screaming Frog SEO Spider</a>, <a href="https://www.screamingfrog.co.uk/seo-spider/pricing/" rel="nofollow noopener">License prices</a>. Read 22 November 2026.</td></tr><tr data-tool="Sitebulb"><th scope="row">Sitebulb</th><td>Lite $18 a month or $180 a year (price read 30 November 2026).</td><td>Desktop app for Windows and Mac</td><td>A 14-day free trial, no lasting free version.</td><td>Client audits, with issues explained in plain visuals.</td><td><a href="https://sitebulb.com/pricing/" rel="nofollow noopener">Sitebulb</a>. Read 22 December 2026.</td></tr><tr data-tool="SiteOne Crawler"><th scope="row">SiteOne Crawler</th><td>Free and open source.</td><td>Windows, macOS and Linux</td><td>All of it.</td><td>A free technical report, security and accessibility included.</td><td><a href="https://crawler.siteone.io/" rel="nofollow noopener">SiteOne Crawler</a>. Read 22 December 2026.</td></tr></tbody></table></div>
 <p class="verified-note">In alphabetical order, not ranked. We describe every tool from its own pages, read on 22 December 2026 (Screaming Frog on 22 November 2026).</p>
 <h2>Who should stay with Screaming Frog</h2>
-<p>Stay if crawling is your job. Screaming Frog is the better choice for raw crawl data, custom extraction and very large sites, and Check Engine has no custom extraction.
+<p>Stay if crawling is your job. Screaming Frog is the better choice for raw crawl data and very large sites. Both can collect a detail of your choice from every page, by CSS selector or XPath.
 Stay, too, if the free version covers your whole site. Switch if you open the crawl, see thousands of rows and still do not know what to do next.</p>
 <p class="verified-note">Checked on Screaming Frog's own pages on 22 November 2026. Sources: <a href="https://www.screamingfrog.co.uk/seo-spider/" rel="nofollow noopener">Screaming Frog SEO Spider</a>, <a href="https://www.screamingfrog.co.uk/seo-spider/pricing/" rel="nofollow noopener">License prices</a>.</p>
 <h2>We ran two of them on the same site</h2>
