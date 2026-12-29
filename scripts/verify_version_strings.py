@@ -99,9 +99,19 @@ def without_recorded_runs(text: str, recorded: set) -> str:
     return RUN_SUMMARY.sub(keep_or_drop, text)
 
 
+#: One dated fact on the privacy page: from which version "Keep it private" contacts only the audited site. It never
+#: moves (scripts/verify_numbers.py holds the same fact). Only this sentence, on this page, may name that version.
+SINCE = {"legal/privacy/index.html": "From version 1.3.181, with the box ticked, the audit contacts only the site you audit."}
+
+
+def without_since(rel: str, text: str) -> str:
+    return text.replace(SINCE[rel], " ", 1) if rel in SINCE else text
+
+
 def stale(rel: str, text: str, release: str, past: set) -> list:
     """Versions on page `rel` that are neither the release nor a verified past release on the history page."""
     allowed = past if rel == HISTORY_PAGE else set()
+    text = without_since(rel, text)
     return sorted(m for m in set(_VERSION.findall(text)) if m != release and m not in allowed)
 
 
@@ -117,8 +127,12 @@ def _self_test() -> int:
           and stale("x", without_recorded_runs(summary, {"1.3.108"}), "1.3.110", past) == ["1.3.109"]
           and stale("x", without_recorded_runs("<p>Check Engine 1.3.109 audited.</p>", {"1.3.109"}), "1.3.110", past) == ["1.3.109"]
           and stale("x", without_recorded_runs(summary.replace("</p>", " And 1.3.5.</p>"), {"1.3.109"}), "1.3.110", past) == ["1.3.109", "1.3.5"])
+    page, since = next(iter(SINCE.items()))
+    ok = (ok and not stale(page, since, "1.3.190", past)
+          and stale(page, since + " Get 1.3.181.", "1.3.190", past) == ["1.3.181"]
+          and stale("about/index.html", since, "1.3.190", past) == ["1.3.181"])
     if not ok:
-        print("VERSION FAIL — self-test: the history-page exemption is not exactly the listed releases")
+        print("VERSION FAIL — self-test: an exemption is not exactly the listed releases, runs and sentence")
     return 0 if ok else 1
 
 
