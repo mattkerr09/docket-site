@@ -655,7 +655,7 @@ be written, and this paragraph will say so rather than promising it indefinitely
 
 
 # Recheck pages four and thirteen below and the page eleven citation in learn.py together.
-AGENCY_WALKTHROUGH_SAMPLE = "2026-12-24"
+AGENCY_WALKTHROUGH_SAMPLE = "2026-12-29"
 
 
 def agency_sample_run() -> dict:
@@ -717,8 +717,8 @@ pages and a legal disclaimer. All four returned a successful response and carrie
 Give the developer only the addresses the client wants indexed. Keep the others
 with a note explaining why the instruction should stay.</p>
 <p>End with the method on page thirteen. It explains what the audit sampled. For
-instance, the scorecard says PageSpeed Insights did not run, so this score cannot
-answer a question about real visitors’ Core Web Vitals. Before promising a follow-up
+instance, it says page speed was measured on one computer because PageSpeed Insights
+did not answer, so this report cannot answer a question about real visitors’ Core Web Vitals. Before promising a follow-up
 report, agree on the pages to recheck and any separate measurements the client needs.</p>
 
 <h2>What it costs against a white-label subscription</h2>

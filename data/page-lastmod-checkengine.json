@@ -921,8 +921,8 @@
  },
  "audit-any-website/index.html": {
   "changed_in_build": false,
-  "date": "2026-12-25",
-  "hash": "d5582bd5d9b19bb3"
+  "date": "2026-12-29",
+  "hash": "74c3d06e848b487b"
  },
  "best/free-seo-audit-plugins-wordpress/index.html": {
   "changed_in_build": false,
@@ -956,8 +956,8 @@
  },
  "best/white-label-seo-audit-tools/index.html": {
   "changed_in_build": false,
-  "date": "2026-12-25",
-  "hash": "9408d62ec745d753"
+  "date": "2026-12-29",
+  "hash": "d8df6a6fcbacd31e"
  },
  "bot/index.html": {
   "changed_in_build": false,
@@ -1485,9 +1485,9 @@
   "hash": "579b2a5be0b561db"
  },
  "for/agencies/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-29",
-  "hash": "1d44285c13641258"
+  "hash": "62b6a36f81888e41"
  },
  "for/developers/index.html": {
   "changed_in_build": false,
@@ -1862,7 +1862,7 @@
  "index.html": {
   "changed_in_build": false,
   "date": "2026-12-29",
-  "hash": "c00afc0fb36146b1"
+  "hash": "a1c3a8a5cd048a52"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,
@@ -2236,8 +2236,8 @@
  },
  "tools/website-checker/index.html": {
   "changed_in_build": false,
-  "date": "2026-12-25",
-  "hash": "980869af4fa3fe15"
+  "date": "2026-12-29",
+  "hash": "3475c4a912238a25"
  },
  "vs/ahrefs-site-audit-alternative/index.html": {
   "changed_in_build": false,
