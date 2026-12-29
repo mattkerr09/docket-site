@@ -48,6 +48,8 @@ def norm(x: str) -> str:
 
 
 def visible(page: str) -> str:
+    # A reader also sees the price that follows the sale. Structured data never names it (verify_offer_matches_clock.py).
+    page = re.sub(r"<span data-sale-then[^>]*>[^<]*</span>", "", page)
     page = re.sub(r"<(script|style|template|noscript)\b[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
     page = re.sub(r"<!--.*?-->", " ", page, flags=re.S)
     return norm(page)

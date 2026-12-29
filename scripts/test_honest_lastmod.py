@@ -76,6 +76,16 @@ class FingerprintTests(unittest.TestCase):
         self.assert_same(article('Published 2026-11-19 Updated 20 November 2026 v1.3.164 98.5 MB'),
                          article('Published 2026-11-20 Updated 21 November 2026 v1.3.165 101 MB'))
 
+    def test_the_end_of_a_sale_is_no_change_of_words(self):
+        """The home page's price line in its two states: with a sale, and without one."""
+        on = ('<strong data-checkout-price="checkengine">27% off, only $28.47 until January 31</strong><span data-offer-once>.</span>'
+              '<span data-sale-then> Then $39.</span> <small data-checkout-time>Ends at midnight Eastern.</small>')
+        off = ('<strong data-checkout-price="checkengine">$39 once.</strong><span data-offer-once hidden>.</span>'
+               '<span data-sale-then hidden> </span> <small data-checkout-time hidden> </small>')
+        self.assert_same(article(on + ' All your sites.'), article(off + ' All your sites.'))
+        self.assertNotEqual(build.page_fingerprint(article(on + ' All your sites.')),
+                            build.page_fingerprint(article(on + ' Ten of your sites.')))
+
     def test_keeps_every_kind_of_own_content(self):
         for body in ('<h2>A heading</h2>', '<p>A body paragraph.</p>',
                      '<div class="faq-item"><h3>A question?</h3><p>An answer.</p></div>',
@@ -286,8 +296,10 @@ class SpreadTests(unittest.TestCase):
 
     def test_reseeded_history_obeys_the_same_rule(self):
         records = json.loads((ROOT / 'data' / LASTMOD_FILE).read_text())
-        self.assertEqual(records['ai-crawlers/addsearchbot/index.html']['date'], '2026-11-11')
-        self.assertEqual(records['checks/ai-crawler-access/index.html']['date'], '2026-11-11')
+        # Pages move on when their content changes, so no page's day is fixed here. No day may be ahead of today.
+        today = datetime.datetime.now(datetime.timezone.utc).date()
+        for name, record in records.items():
+            self.assertLessEqual(datetime.date.fromisoformat(record['date']), today, name)
         # Real history includes pages created together. The requested strict
         # rule rejects historical clusters too; it needs the explicit reason.
         from collections import Counter

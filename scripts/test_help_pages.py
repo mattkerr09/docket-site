@@ -65,7 +65,7 @@ def check_built(root):
             assert expected in source_words.replace("licence", "license"), (item["id"], supported)
         question, marked_answer = help_pages.question_answer(item)
         questions.append(brand.text(html.unescape(question)))
-        expected_answers.append(brand.text(R.faq_answer(marked_answer)))
+        expected_answers.append(brand.text(marked_answer))
 
     sitemap = (site / "sitemap.xml").read_text()
     lastmod = json.loads((root / "data" / brand.LASTMOD_FILE).read_text())
@@ -103,9 +103,11 @@ def check_built(root):
     assert [entry["name"] for entry in schema["mainEntity"]] == questions
     assert [html.unescape(entry["acceptedAnswer"]["text"]) for entry in schema["mainEntity"]] == [
         html.unescape(answer) for answer in expected_answers]
+    # The page also says the price after the sale. Structured data never does.
+    ahead = re.compile(r"<span data-sale-then[^>]*>[^<]*</span>")
     for question, answer in zip(questions, expected_answers):
         assert question in words(faq_raw)
-        assert words(answer) in words(faq_raw)
+        assert words(answer) in words(ahead.sub("", faq_raw))
     for item in records:
         assert f'href="{item["source"]["source_path"]}"' in faq_raw
     help_raw = (site / "help/index.html").read_text()
@@ -114,10 +116,9 @@ def check_built(root):
     quick = {item["id"]: item for item in records}
     for item, key in zip(help_schema["mainEntity"], ("try", "price", "activate")):
         question, answer = help_pages.question_answer(quick[key], brief=True)
-        answer = R.faq_answer(answer)
         assert item["name"] == brand.text(html.unescape(question))
         assert html.unescape(item["acceptedAnswer"]["text"]) == html.unescape(brand.text(answer))
-        assert words(brand.text(answer)) in words(help_raw)
+        assert words(brand.text(answer)) in words(ahead.sub("", help_raw))
     assert 'href="mailto:support@checkengineseo.com"' in (site / "contact/index.html").read_text()
 
     bundle = json.loads((root / "data/bundle.json").read_text())

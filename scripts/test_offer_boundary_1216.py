@@ -3,7 +3,7 @@
 from pathlib import Path
 import tempfile
 
-from offer_browser import BUY, WIDTHS, build, check, instant, pages, playwright, snapshot
+from offer_browser import BUY, WIDTHS, build, check, instant, launch_sealed, pages, playwright, snapshot
 
 
 def press_across(page, boundary, navs):
@@ -111,7 +111,7 @@ def main():
                 assert (expected["sale"] or {}).get("code") == (sale or {}).get("code"), (ms, expected)
                 site = build(Path(temp), ms)
                 for size in WIDTHS:
-                    with pages(pw, site, size, ms) as (opened, held, navs, server):
+                    with pages(pw, site, size, ms, start=lambda pw, local: launch_sealed(pw, local)) as (opened, held, navs, server):
                         for page in opened:
                             page.wait_for_load_state("domcontentloaded")
                             check(page, expected)

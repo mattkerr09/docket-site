@@ -18,6 +18,8 @@ from test_real_questions_1120 import (
     shingles, similarity, without_price_helpers,
 )
 from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'articles'))
+from comparisons import CHECKED_HUMAN, CHECKED_ISO
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = 'vs/seomator-alternative/index.html'
@@ -25,9 +27,11 @@ PAGE = 'vs/seomator-alternative/index.html'
 # redirect. This is the only additional HTML output, and is checked below.
 REDIRECT = 'vs-seomator-alternative/index.html'
 FACTS = Path('/Users/matthewkerr/ops/research/articles/data-2026-11-24/seomator-read/FACTS.md')
-READ = 'read 16 December 2026'
+# The day the SEOmator pages were last read, as the comparison records it.
+READ = 'read ' + CHECKED_HUMAN['seomator']
+SECTION_READ = re.compile(r'\bread (\d{1,2} [A-Z][a-z]+ 20\d\d)')
 OWNERSHIP = ('We make Check Engine, one of the tools described here. We describe SEOmator from its own '
-             'pages, read on 16 December 2026, and we earn money when you buy Check Engine.')
+             f'pages, read on {CHECKED_HUMAN["seomator"]}, and we earn money when you buy Check Engine.')
 SOURCES = {
     'https://seomator.com/', 'https://seomator.com/pricing',
     'https://seomator.com/free-seo-audit-tool',
@@ -44,7 +48,7 @@ def text(raw):
 
 
 def sourced(section):
-    assert section.count(READ) == 1, 'one read date per SEOmator section'
+    assert len(SECTION_READ.findall(section)) == 1, 'one read date per SEOmator section'
     assert any(f'href="{url}"' in section for url in SOURCES), 'missing primary source'
     assert 'SEOmator' in section, 'dated section must name SEOmator'
 
@@ -89,10 +93,11 @@ def check_page(raw, facts):
     dates = schemas(raw, 'Article')[0]
     assert dates['datePublished'] == '2026-11-24'
     check_article_date(raw, dates['datePublished'])
-    assert 'Updated <time datetime="2026-12-22">' in raw, 'updated byline'
+    assert f'Updated <time datetime="{CHECKED_ISO["seomator"]}">' in raw, 'updated byline'
     ahead = re.search(r'<h2>Where SEOmator is ahead</h2>(.*?)<h2>', body, re.S).group(1)
-    assert ('Check Engine does not do AI-prompt tracking, Google rank tracking, '
-            'Search Console data or CMS publishing.') in text(ahead)
+    assert 'Check Engine does not do AI-prompt tracking, Google rank tracking or CMS publishing.' in text(ahead)
+    # The app reads a Search Console export since 1.3.170. It does not connect to an account.
+    assert "from an export file you choose, where SEOmator's account connects to Search Console itself" in text(ahead)
     for phrase in ('MIT', '398 rules', f'{render.N_CHECKS} checks', 'more rules', 'score gates', 'MCP server',
                    'Claude Code skill', 'Core Web Vitals', 'ChatGPT, Gemini and Google AI Mode',
                    'GitHub Action', 'CLI', 'MCP connector for Claude and ChatGPT'):
@@ -107,7 +112,7 @@ def check_page(raw, facts):
         'SEOmator Growth', 'SEOmator Scale', 'Check Engine']
     ours = rows[-1]
     assert ours[1] == 'One payment: <a href="#check-engine-price">see the price box</a>'
-    assert not MONEY.search(ours[1]) and 'Default 200 pages, a setting' in text(ours[3])
+    assert not MONEY.search(ours[1]) and text(ours[3]) == 'Every page of the site; no page cap'
     assert '<section id="check-engine-price">' in article and 'class="price-line"' in article
     amounts = {Decimal(value[1:].replace(',', '')) for value in MONEY.findall(facts)}
     prices = MONEY.findall(text(authored))
@@ -117,6 +122,9 @@ def check_page(raw, facts):
     assert set(monthly) == {'$49.00', '$99.00', '$249.00'}
     assert all(re.fullmatch(r'\$[\d,]+\.\d{2}', value) for value in monthly), 'monthly cents missing'
     assert SOURCES <= set(re.findall(r'href="(https?://[^"]+)"', authored))
+    # Last, so every other rule is still checked: one page, one reading day.
+    other = sorted({'read ' + day for day in SECTION_READ.findall(text(authored))} - {READ})
+    assert not other, f'the page gives {other} beside {READ!r}'
     return title, h1, text(answer.group(1)), rows
 
 
@@ -162,7 +170,7 @@ def main():
                         if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name)
                         and node.target.id == 'VERIFIED')
         note = re.search(r'<p class="verified-note">.*?</p>', raw, re.S).group()
-        assert 'Checked 16 December 2026.' in text(note)
+        assert f"Checked {CHECKED_HUMAN['seomator']}." in text(note)
         for _, url in verified['seomator']:
             assert f'href="{url}"' in note, 'VERIFIED source missing'
         assert VERIFIED_PAGES['seomator'] == PAGE

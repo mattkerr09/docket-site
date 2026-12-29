@@ -131,10 +131,6 @@ function mountCheckoutOffers(win, offers) {
     doc.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
       var data = replace(el.textContent);
       var parsed = JSON.parse(data, function (key, value) {
-        if (value && value["@type"] === "Answer" && typeof value.text === "string") {
-          value.text = value.text.replace(/data-sale-then(?: hidden)?>[^<]*(?=<\/span>)/g,
-            info.then ? "data-sale-then> " + info.then : "data-sale-then hidden>");
-        }
         if (value && value["@type"] === "Offer" && value.name === "Pro") {
           value.price = (info.cents / 100).toFixed(2);
           if (info.valid) { value.priceValidUntil = info.valid; }
@@ -142,8 +138,7 @@ function mountCheckoutOffers(win, offers) {
         }
         return value;
       });
-      // Keep the FAQ price span paired in serialized HTML as at build time.
-      write(el, JSON.stringify(parsed).replace(/<\/(?!span>)/g, "<\\/"));
+      write(el, JSON.stringify(parsed).replace(/<\//g, "<\\/"));
     });
     compact = next;
   }

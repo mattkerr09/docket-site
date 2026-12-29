@@ -26,8 +26,13 @@ it is read as modesty, so nobody questions it, and it talks a reader out of a
 feature they were about to pay for.
 
 It is deliberately narrow. It does not read prose for truth — no gate can. It
-asserts one thing: that no built page denies Docket runs JavaScript, which is a
-capability the shipped CLI documents in `--render`'s own help text.
+asserts that no built page denies a capability the shipped app has:
+
+* running JavaScript, documented in `--render`'s own help text;
+* collecting a detail from every page by CSS selector or XPath, in the paid
+  version since 1.3.179 (22 December 2026). Until 28 December six pages still
+  said Check Engine had no custom extraction, one of them in a table cell and
+  one in an answer that began with "No".
 """
 from __future__ import annotations
 
@@ -53,6 +58,17 @@ DENIALS = [
     re.compile(re.escape(SHORT) + r"[^.]{0,60}?\bno\b[^.]{0,40}?JavaScript rendering", re.I),
 ]
 
+#: Custom extraction, denied in a sentence, in a comparison row, in an answer, or by handing it to a rival as its own.
+_EXTRACT = r"(?:custom (?:XPath |CSS )?extraction|XPath extraction)"
+EXTRACTION_DENIALS = [
+    re.compile(rf"{re.escape(SHORT)}[^.]{{0,80}}?\b(?:no|not|without|lacks|doesn't|can't|cannot)\b[^.]{{0,60}}?{_EXTRACT}", re.I),
+    re.compile(rf"{_EXTRACT}[^.]{{0,30}}? No Yes\b"),
+    re.compile(r"extract prices from every product page\?\s*No\b", re.I),
+    re.compile(rf"Screaming Frog(?:'s extras are| adds| does that with)[^.]{{0,80}}?{_EXTRACT}", re.I),
+    re.compile(rf"\b(?:you need|you want)\b[^.]{{0,40}}?{_EXTRACT}", re.I),
+    re.compile(rf"{_EXTRACT}[^.:]{{0,40}}:\s*Screaming Frog", re.I),
+]
+
 
 def _text(path: Path) -> str:
     raw = path.read_text(encoding="utf-8", errors="replace")
@@ -72,7 +88,7 @@ def main() -> int:
     offenders = []
     for page in pages:
         text = _text(page)
-        for pattern in DENIALS:
+        for pattern in DENIALS + EXTRACTION_DENIALS:
             match = pattern.search(text)
             if match:
                 rel = page.relative_to(SITE).parent.as_posix() or "/"
@@ -80,8 +96,9 @@ def main() -> int:
                 break
 
     if offenders:
-        print(f"FAIL — {len(offenders)} page(s) say Docket does not run JavaScript.")
+        print(f"FAIL — {len(offenders)} page(s) deny something Check Engine does.")
         print()
+        print("It collects a detail from every page by CSS selector or XPath (paid version).")
         print("Docket renders a sample of every audit automatically where the helper")
         print("is present; `--render 0` turns it off. Conceding a shipped capability")
         print("reads as modesty, so nobody questions it, and it talks a reader out of")
@@ -90,7 +107,7 @@ def main() -> int:
         print("\n".join(offenders))
         return 1
 
-    print(f"CAPABILITY ok — {len(pages)} page(s), none denying Docket runs JavaScript")
+    print(f"CAPABILITY ok — {len(pages)} page(s), none denying that Check Engine runs JavaScript or collects details from pages")
     return 0
 
 

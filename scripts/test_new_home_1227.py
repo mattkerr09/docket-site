@@ -162,7 +162,8 @@ class NewHomeTests(unittest.TestCase):
                      / "chrome-headless-shell-mac-arm64/chrome-headless-shell")
             shell.parent.mkdir(parents=True)
             shell.touch(mode=0o755)
-            with patch.object(layout, "check_pages") as check_pages:
+            # The browser is a stand-in here, so the seal has nothing to prove. The next test runs the real one.
+            with patch.object(layout, "check_pages") as check_pages, patch("sealed._reached", return_value=False):
                 layout.run(pw)
             pw.chromium.launch.assert_called_once()
             options = pw.chromium.launch.call_args.kwargs

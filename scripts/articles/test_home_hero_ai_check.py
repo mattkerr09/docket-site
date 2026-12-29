@@ -68,8 +68,10 @@ class HomeHeroTests(unittest.TestCase):
         self.assertEqual(self.page.count('<h1'), 1)
         self.assertIn("See what to fix first on your website.", normal(self.page))
         page_tags = Markup(self.page).tags
-        [home_form, ai_form] = [attrs for tag, attrs in page_tags if tag == "form" and attrs["method"] == "get"]
+        # Two checkers, and the monthly email box lower down. No other form.
+        [home_form, ai_form, monthly] = [attrs for tag, attrs in page_tags if tag == "form"]
         self.assertEqual(ai_form, {"class": "hero-check", "action": "/tools/ai-crawler-checker/", "method": "get"})
+        self.assertIn("data-monthly", monthly)
         self.assertEqual(home_form["id"], "home-check")
         self.assertEqual(home_form["action"], "/tools/website-checker/")
         self.assertEqual(home_form["method"], "get")

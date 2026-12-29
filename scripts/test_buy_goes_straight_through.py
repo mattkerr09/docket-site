@@ -14,7 +14,7 @@ import re
 import threading
 from urllib.parse import parse_qs, urlsplit
 
-from offer_browser import BUY, SITE, WIDTHS, instant, launch, playwright, snapshot
+from offer_browser import BUY, OWN, SITE, WIDTHS, instant, launch_sealed, playwright, snapshot
 
 HUB = "https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket"
 STEP = re.compile(r'The price changed\.|Tap Buy again|data-confirm|offer-change|quote=|checkoutRevision')
@@ -32,6 +32,11 @@ def served_files_have_no_step():
     found = [str(p.relative_to(SITE)) for p in files if STEP.search(p.read_text(encoding="utf-8", errors="replace"))]
     assert not found, found[:10]
     print("PASS no second question in", len(files), "served files")
+
+
+def shown(page):
+    """The first of our own prices on the page. A comparison page marks it as a sentence, a price box as a price."""
+    return page.locator(OWN).first.text_content().rstrip(".")
 
 
 def one_press(browser, origin, size, path, ends, blocked, hash_=""):
@@ -55,11 +60,10 @@ def one_press(browser, origin, size, path, ends, blocked, hash_=""):
     page = ctx.new_page()
     page.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
     page.goto(origin + path, wait_until="commit" if path.startswith("/buy/") else "load")
-    sale, full = snapshot(instant(ends - 1))["text"], snapshot(instant(ends))["text"]
+    sale, full = (snapshot(instant(at))["text"].rstrip(".") for at in (ends - 1, ends))
     assert sale != full
     if not path.startswith("/buy/"):
-        shown = page.locator('[data-checkout-price="checkengine"]').first
-        assert shown.text_content() == sale, shown.text_content()
+        assert shown(page) == sale, shown(page)
         buy = page.locator(BUY).first
         buy.evaluate("a => a.scrollIntoView({block:'center',behavior:'instant'})")
         if hash_:
@@ -91,8 +95,7 @@ def sale_word(browser, origin, loaded, pressed, path, expected):
     page = ctx.new_page()
     page.goto(origin + path, wait_until="commit" if path.startswith("/buy/") else "load")
     if not path.startswith("/buy/"):
-        price = '[data-checkout-price="checkengine"]'
-        assert page.locator(price).first.text_content() == snapshot(instant(loaded))["text"]
+        assert shown(page) == snapshot(instant(loaded))["text"].rstrip("."), shown(page)
         # The computer slept: the clock moved on, the words on the page did not, and Buy is pressed at once.
         page.evaluate("ms => Date.now = () => ms", pressed)
         page.locator(BUY).first.click()
@@ -109,7 +112,7 @@ def main():
     runs = 0
     try:
         with playwright() as pw:
-            browser = launch(pw)
+            browser = launch_sealed(pw, [origin[len("http://"):]])
             try:
                 holiday, january = snapshot()["sales"]
                 hour = 3600000

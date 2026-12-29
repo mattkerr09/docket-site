@@ -175,6 +175,11 @@ def check_page(path, row, sources, built):
     check_identity(page, row)
     article = page.select_one("main article")
     assert len(lint.visible_text(raw).split()) >= lint.MIN_WORDS, slug
+    # The buy line is left out of the shared-text measure, so hold it to one, under the answer.
+    frames = article.select(".top-buy")
+    assert len(frames) == 1 and frames[0].find_previous_sibling("p", class_="lede"), slug
+    assert frames[0].select_one('a[href^="/buy/?src="]'), slug
+    assert len(frames[0].find_all("p")) == 1, slug
     assert not article.find(string="How we counted") and article.select_one('a[href="/learn/ai-crawler-directives/"]'), slug
     lede = article.select_one("p.lede").get_text()
     overall = row["overall"]

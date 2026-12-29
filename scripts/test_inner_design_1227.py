@@ -10,6 +10,7 @@ import render
 from test_buy_links_stay_on_our_domain import Anchors
 from test_measured_answers import FAQ_ROW, Visible
 from test_new_home_1227 import Page
+from verify_offer_matches_clock import THEN
 from verify_structured_data_matches_page import blocks
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -118,7 +119,8 @@ class InnerDesign(unittest.TestCase):
                 continue
             raw = path.read_text(encoding="utf-8")
             with self.subTest(page=path.relative_to(SITE)):
-                rows = FAQ_ROW.findall(raw)
+                # The next price stands on the page only, in its own marked element, never in the data for Google.
+                rows = FAQ_ROW.findall(THEN.sub("", raw))
                 self.assertEqual(len(rows), raw.count('class="faq-item"'))
                 actual = [(Visible(q).text(), Visible(a).text()) for q, a in rows]
                 expected = [(Visible(q["name"]).text(), Visible(q["acceptedAnswer"]["text"]).text())

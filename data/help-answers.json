@@ -64,10 +64,10 @@
     "id": "crawl-limits",
     "stage": "Before you buy",
     "question": "Is there a limit on how many pages I can audit?",
-    "answer": "You can remove the page limit. Crawls still stop at their time limit, or when there are no more pages to visit. The download guide lists the defaults and ways to raise them.",
+    "answer": "No. The app reads every page of your site it can reach, however many there are. You see the count as it goes, and you can stop at any time and get the report on what it has read so far.",
     "source": {
       "source_path": "/download/",
-      "claim": ["setting the page count to 0 removes the limit entirely.", "A crawl runs for up to", "The defaults are deliberately polite; you can raise them."]
+      "claim": ["the app reads every page it can reach, however many there are and however deep they sit.", "You see the count as it goes", "gives you the report on what it has read so far."]
     }
   },
   {

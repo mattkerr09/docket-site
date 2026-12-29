@@ -85,7 +85,7 @@ Use Screaming Frog if crawling sites is your job. On the same Windows machine, C
 <ul>
 <li><strong>A list of repairs in order, for one payment:</strong> Check Engine.</li>
 <li><strong>Free, with security headers and accessibility checked too:</strong> SiteOne Crawler.</li>
-<li><strong>Raw crawl data, custom extraction or a very large site:</strong> Screaming Frog.</li>
+<li><strong>Raw crawl data or a very large site:</strong> Screaming Frog.</li>
 <li><strong>A crawler you buy once, on Windows, Mac or Linux:</strong> BumbleCrawl.</li>
 <li><strong>The lowest one-time price, on Windows only:</strong> SEO Site Auditor.</li>
 <li><strong>Visual audits for clients:</strong> Sitebulb.</li>

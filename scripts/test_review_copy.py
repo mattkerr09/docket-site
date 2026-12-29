@@ -131,7 +131,8 @@ class ReviewCopyTests(unittest.TestCase):
                 human_host = re.search(r"(?<![\w@./])docketseo\.app\b", text)
                 self.assertEqual(text.count(phrase),
                                  1 if brand.SITE_BRAND == "checkengine" and human_host else 0)
-                if brand.SITE_BRAND == "checkengine" and route != "ai-assistants":
+                # A page that no longer names the former address has nothing to explain.
+                if brand.SITE_BRAND == "checkengine" and route != "ai-assistants" and human_host:
                     # Ignore mail addresses and retained download URLs. The note
                     # belongs in the first paragraph or caption naming the host.
                     paragraphs = re.findall(r"<(p|figcaption|li)\b[^>]*>(.*?)</\1>",
@@ -151,7 +152,11 @@ class ReviewCopyTests(unittest.TestCase):
         self.assertIn("mac and windows", self.text("vs/semrush-site-audit-alternative"))
 
     def test_company_site_captions(self):
-        self.assertIn("The free audit of our own company site, in the app. <strong>", self.raw(""))
+        # The home page (27 December 2026) labels the finding as our company site's, and the recording names its site.
+        self.assertIn("top problem our company site from the free app", self.text(""))
+        demo = json.loads((render.DATA / "demo-recording.json").read_text())
+        site = demo["target"].removeprefix("https://").removesuffix("/")
+        self.assertIn(f'id="recording-note">We ran Check Engine on {site} on ', self.raw(""))
         # The /best/ pages became plain comparisons with a published method (7dd4901bc): the caption now says the audit was
         # recorded on our own company site, and names the site in the next sentence.
         text = self.text("best/screaming-frog-alternatives")

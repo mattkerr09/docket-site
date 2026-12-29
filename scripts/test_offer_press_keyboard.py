@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """No earlier gesture may block Buy: every activation is delivered, at the current price."""
-from offer_browser import BUY, SITE, WIDTHS, instant, pages, playwright, snapshot
+from offer_browser import BUY, SITE, WIDTHS, instant, launch_sealed, pages, playwright, snapshot
 
 
 def keyboard_presses(page):
@@ -64,7 +64,7 @@ def main():
     with playwright() as pw:
         sale = snapshot()["sales"][0]
         for size in WIDTHS:
-            with pages(pw, SITE, size, sale["starts"]) as (opened, held, navs, server):
+            with pages(pw, SITE, size, sale["starts"], start=lambda pw, local: launch_sealed(pw, local)) as (opened, held, navs, server):
                 opened[0].wait_for_load_state("domcontentloaded")
                 keyboard_presses(opened[0])
                 held_middle_press(opened[0], sale["ends"])

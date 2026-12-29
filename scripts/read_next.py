@@ -4,7 +4,7 @@ The buying guides and the pages for one kind of reader had two to six links each
 listed eight of them as found but not in Google (21 December 2026). Each row below is a page where the next question really is
 the one the linked page answers. A page is never sent to itself, and every address has to exist (test_read_next.py).
 """
-NO_SUB = ("/best/seo-audit-software-no-subscription/", "SEO audit software with no monthly subscription", "seven tools you pay for once")
+NO_SUB = ("/best/seo-audit-software-no-subscription/", "SEO audit software with no monthly subscription", "eight tools you pay for once")
 WINDOWS = ("/best/seo-crawler-for-windows/", "Desktop SEO crawlers for Windows", "nine of them, with prices and a timed test")
 FREELANCE = ("/for/freelancers/", "Audit a client's website before the first call", "what to check and how to explain it")
 LOCAL = ("/for/local-businesses/", "Small business website audit", "ten fixes an owner can make")

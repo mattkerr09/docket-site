@@ -11,6 +11,7 @@ import sys
 import threading
 from urllib.parse import urlsplit
 
+import sealed
 from offer_clock import snapshot
 from verify_offer_matches_clock import SITE, problems
 
@@ -52,7 +53,8 @@ class Local(SimpleHTTPRequestHandler):
         pass
 
 
-def launch(pw, *, persistent_scrollbars=False):
+def launch_sealed(pw, local=(), *, persistent_scrollbars=False):
+    """A browser with no route to the internet, proved before it is handed over. `local` names the test's own server."""
     cache = Path.home() / "Library/Caches/ms-playwright"
     args = ["--mute-audio", "--disable-background-networking"]
     options = {}
@@ -61,13 +63,12 @@ def launch(pw, *, persistent_scrollbars=False):
         args.append("--disable-features=OverlayScrollbar")
     shell = next(cache.glob("chromium_headless_shell-*/**/chrome-headless-shell"), None)
     # Never add --single-process: it crashes the headless shell on macOS, one crash box each time.
-    return pw.chromium.launch(args=args, executable_path=shell, **options)
+    return sealed.launch_sealed(pw.chromium, local=local, args=args, executable_path=shell, **options)
 
 
 @contextmanager
-def pages(pw, site, size, ms, mode="normal"):
-    browser = launch(pw)
-    server = None
+def pages(pw, site, size, ms, mode="normal", start=launch_sealed):
+    browser = server = None
     try:
         try:
             server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=str(site)))
@@ -75,7 +76,9 @@ def pages(pw, site, size, ms, mode="normal"):
             print("Loopback bind denied, using local HTTP route fulfilment")
         if server:
             threading.Thread(target=server.serve_forever, daemon=True).start()
-        origin = "http://127.0.0.1:" + str(server.server_port if server else 8080)
+        place = f"127.0.0.1:{server.server_port if server else 8080}"
+        origin = "http://" + place
+        browser = start(pw, [place])
         ctx = browser.new_context(viewport=dict(zip(("width", "height"), size)),
                                   java_script_enabled=mode != "off", reduced_motion="reduce",
                                   is_mobile=size[0] == 375, has_touch=True, service_workers="block")
@@ -117,7 +120,8 @@ def pages(pw, site, size, ms, mode="normal"):
         yield opened, held, navs, server
         assert not errors, errors
     finally:
-        browser.close()
+        if browser:
+            browser.close()
         if server:
             server.shutdown()
             server.server_close()

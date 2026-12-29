@@ -77,7 +77,7 @@ def test_words_built_at_four_times():
 def test_the_page_script_rewrites_and_hides_it():
     rows = json.dumps(snapshot()["rows"])
     times = json.dumps([int(datetime.fromisoformat(t).timestamp() * 1000) for t, _ in TIMES])
-    answer = json.dumps({"@type": "Answer", "text": render.faq_answer(render.price_sentence())})
+    answer = json.dumps({"@type": "Answer", "text": render.price_sentence()})
     harness = CHECKOUT.read_text() + """
 const out = [];
 const price = {textContent: "", dataset: {}, getAttribute: () => "checkengine", closest: () => null};
@@ -105,8 +105,7 @@ console.log(JSON.stringify(out));
         assert text == (words or "$39 once."), (moment, text)
         assert (later.strip(), gone) == (offer["then"], not words), moment
         assert (sister.strip(), sister_gone) == (offer["sisterThen"]["crisp"], not words), moment
-        with patch.object(render, "OFFER", offer):
-            assert faq == text.rstrip(".") + "." + render._then(), (moment, faq)
+        assert faq == text.rstrip(".") + ".", (moment, faq)
 
 
 def test_fixed_height_and_tap_size():

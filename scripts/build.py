@@ -216,7 +216,7 @@ def build_hubs() -> list[Path]:
              "Decide whether you need a crawl, request records or both."),
             ("/vs/screaming-frog-alternative/", "Docket vs Screaming Frog",
              "A ranked plan versus raw crawl data. Docket is paid once and tells you what to fix "
-             "first; Screaming Frog adds custom extraction and very large crawls."),
+             "first; Screaming Frog adds raw crawl data and very large crawls."),
             ("/vs/sitebulb-alternative/", "Docket vs Sitebulb",
              "Both draw your site architecture: Sitebulb interactively, Docket as rings by "
              "depth sized by link equity. Docket covers "
@@ -949,6 +949,10 @@ _LASTMOD_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
                  "link", "meta", "param", "source", "track", "wbr"}
 
 
+# The price line's own parts: a sale that starts or ends is not a change of the page's words.
+_LASTMOD_SHARED_MARKS = {"data-sister-offer", "data-checkout-price", "data-checkout-time", "data-offer-once", "data-sale-then"}
+
+
 class _ArticleText(HTMLParser):
     """Drop complete shared subtrees, including nested divs in buy_block()."""
 
@@ -961,8 +965,7 @@ class _ArticleText(HTMLParser):
         attrs = dict(attrs)
         shared = (tag in {"script", "style", "nav"}
                   or bool(set(attrs.get("class", "").split()) & _LASTMOD_SHARED_CLASSES)
-                  or any(key.startswith("data-founding") or key == "data-sister-offer"
-                         for key in attrs)
+                  or any(key.startswith("data-founding") or key in _LASTMOD_SHARED_MARKS for key in attrs)
                   or attrs.get("aria-label", "").lower() in {"next step", "related pages"}
                   or attrs.get("id") in {"try", "bundle-sum"})
         hidden = shared or bool(self.stack and self.stack[-1][1])
@@ -1804,7 +1807,7 @@ changes, and a license bought at an earlier price is never asked to pay a differ
 <p class="hero-note"{' data-founding-until="' + bundle["founding_ends_at"] + '"' if founding else ""}>{bundle_line}.</p>
 <p class="hero-note">Bought it already? {installer_link("pricing-page", f"Get the {DMG_SIZE} download")}{(f' or {installer_link("pricing-page-windows", "the " + WIN_SETUP_SIZE + " {system} installer", to=WIN_SETUP)}') if WINDOWS else ''} and paste the key from your receipt.</p>
 <p><a href="/vs/bumblecrawl-alternative/">Compare Check Engine and BumbleCrawl</a>, or see
-<a href="/best/seo-audit-software-no-subscription/">all seven SEO audit tools you pay for once</a>.</p>
+<a href="/best/seo-audit-software-no-subscription/">all eight SEO audit tools you pay for once</a>.</p>
 
 <h2>What an audit costs elsewhere</h2>
 <p>{comparisons.source_link("SEOProfy", "https://seoprofy.com/blog/seo-audit-pricing/")} quotes an SEO audit at {comparisons.SEO_AUDIT_RANGE}, read {comparisons.CHECKED_HUMAN['audit-agency-prices-pricing']}.

@@ -308,7 +308,7 @@ The guide marks reporting platforms and planned features so you can ask for the 
 <p>A vendor's page can establish its stated price, limit and feature wording on the read date.
 It cannot establish that its audit finds more real faults on your site than another tool.
 A missing feature claim is left unknown rather than treated as proof that the tool cannot do it.</p>
-<p>We have no measured dataset that ranks these tools. For a trial, use pages you know, keep the settings and check the findings against the page.
+<p>For a trial, use pages you know, keep the settings and check the findings against the page.
 If the audit stops at a cap, keep that limit with the result. A partial crawl should not be presented as a whole-site review.</p>
 <div class="callout" id="check-engine"><h2>Check Engine is the tool we sell</h2>
 <p>Check Engine is our desktop audit app. The free result shows your score, every problem by name and the main problem with its fix.

@@ -9,6 +9,7 @@ import re
 import sys
 import tempfile
 import unittest
+from datetime import date
 from html import unescape
 from pathlib import Path
 from unittest.mock import patch
@@ -123,7 +124,9 @@ class CheckPageTests(unittest.TestCase):
     def test_catalogue_and_source_are_complete_and_deterministic(self):
         self.assertEqual(len(self.data["rows"]), 99)
         self.assertEqual(len(self.data["rows"]), len(checks.catalogue()))
-        self.assertEqual({r["id"] for r in self.rows.values()}, set(checks.registry()))
+        # The app has more checks than reference articles. Every article must be about a check it still has.
+        self.assertEqual({r["id"] for r in self.rows.values()}, set(checks.COPY))
+        self.assertLessEqual(set(checks.COPY), set(checks.registry()))
         derived = checks.derive_data()
         saved = json.loads(checks.OUTPUT.read_text())
         self.assertEqual(checks.encoded(saved), checks.OUTPUT.read_text())
@@ -155,6 +158,19 @@ class CheckPageTests(unittest.TestCase):
     def test_visible_length_and_numbers(self):
         for slug, raw in self.raw.items():
             with self.subTest(slug=slug):
+                # The one buy line under the answer is page frame. It is held to its exact
+                # words and today's offer, then left out of the article's own numbers.
+                top = re.findall(r'<div class="top-buy" data-kc-cta>.*?</div>', raw, re.S)
+                self.assertEqual(len(top), 1)
+                self.assertTrue(raw.index('class="lede"') < raw.index(top[0]) < raw.index('<h2'))
+                self.assertEqual(checks.visible(re.search(r'<p>.*?</p>', top[0], re.S)[0]),
+                                 f"Check Engine runs this and {render.N_CHECKS - 1} other checks on your site, "
+                                 "then gives you the fix for each problem, worst first.")
+                self.assertIn(render.OFFER["text"], checks.visible(top[0], include_chrome=True))
+                then = r'<(span|strong) data-sale-then>(.*?)</\1>'
+                for _tag, later in re.findall(then, raw):
+                    self.assertEqual(later, " " + render.OFFER["then"])
+                raw = re.sub(then, "", raw.replace(top[0], ""))
                 prose = checks.visible(raw)
                 self.assertGreaterEqual(len(prose.split()), 300)
                 self.assertFalse(numbers(prose) - evidence_numbers(self.rows[slug]),
@@ -164,8 +180,14 @@ class CheckPageTests(unittest.TestCase):
                 self.assertIn(render.OFFER["text"], full_page)
                 full_page = full_page.replace(render.OFFER["text"], "")
                 if self.rows[slug]["id"] in checks.WORKED_EXAMPLES:
-                    self.assertIn("Updated 9 December 2026", full_page)
-                    full_page = full_page.replace("Updated 9 December 2026", "", 1)
+                    # The worked example went in on 9 December 2026. The byline says that day
+                    # or a later one, and it is the same day the page's data gives.
+                    modified = re.search(r'"dateModified": "(\d{4}-\d{2}-\d{2})"', raw)[1]
+                    self.assertGreaterEqual(modified, "2026-12-09")
+                    day = date.fromisoformat(modified)
+                    byline = f"Updated {day.day} {day:%B %Y}"
+                    self.assertIn(byline, full_page)
+                    full_page = full_page.replace(byline, "", 1)
                 self.assertFalse(numbers(full_page) - allowed, numbers(full_page) - allowed)
 
     def test_every_render_call_has_literal_publication_date(self):

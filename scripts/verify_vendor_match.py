@@ -142,15 +142,27 @@ class _Refuse(http.server.BaseHTTPRequestHandler):
         pass
 
 
-def asks_dodo(binary: pathlib.Path) -> bool:
-    """True when `docket licence --key` sends its key check to the Dodo API.
+def address_setting() -> str:
+    """The app's own name for its licence address, read from the app's source beside dist/.
+
+    It is not written here: this repository is public. "" when it can't be read."""
+    try:
+        source = (DIST.parent / "backend/seo_engine/licence.py").read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    found = set(re.findall(r'"([A-Z][A-Z0-9_]+)",\s*"https://live\.dodopayments\.com"', source))
+    return found.pop() if len(found) == 1 else ""
+
+
+def refuse(binary: pathlib.Path, setting: str) -> tuple:
+    """(what `docket licence --key` says, whether its key check went to the Dodo API).
 
     The customer-facing refusal no longer names a vendor (2026-11-20: a person
     locked out of a key they paid for does not know what "Dodo" is), so the
-    wording cannot say which vendor the build asks. Where the request goes can:
-    the sidecar reads its API base from DOCKET_DODO_API_BASE, so point that at
-    a local listener that refuses everything and see whether it is called.
-    Nothing is ever activated (every answer is a 404) and the probe runs in a
+    wording alone cannot say which vendor the build asks. Where the request goes
+    can: the sidecar reads its API base from one setting, so point that at a
+    local listener that refuses everything and see whether it is called.
+    The made-up key never leaves this computer, and the probe runs in a
     throw-away HOME, so no real licence state is read or written.
     """
     server = _Listener(("127.0.0.1", 0), _Refuse)
@@ -159,17 +171,14 @@ def asks_dodo(binary: pathlib.Path) -> bool:
     thread.start()
     try:
         with tempfile.TemporaryDirectory(prefix="vendor-match-home.") as home:
-            env = {**os.environ, "HOME": home,
-                   "DOCKET_DODO_API_BASE": f"http://127.0.0.1:{server.server_address[1]}"}
-            try:
-                subprocess.run([str(binary), "licence", "--key", "VENDOR-MATCH-PROBE-0000"],
-                               capture_output=True, text=True, timeout=90, env=env)
-            except (subprocess.SubprocessError, OSError):
-                return False
+            r = subprocess.run([str(binary), "licence", "--key", "VENDOR-MATCH-PROBE-0000"],
+                               capture_output=True, text=True, timeout=90,
+                               env={**os.environ, "HOME": home,
+                                    setting: f"http://127.0.0.1:{server.server_address[1]}"})
     finally:
         server.shutdown()
         server.server_close()
-    return any("/licenses/" in path for path in server.seen)
+    return (r.stdout + r.stderr).lower(), any("/licenses/" in path for path in server.seen)
 
 
 def app_vendor() -> tuple:
@@ -199,17 +208,18 @@ def app_vendor() -> tuple:
     # one. Try each candidate and use the first that actually runs; only refuse
     # when NONE do, because "nothing compared" is the one thing that must never
     # print a pass.
-    said, binary, skipped = "", None, []
+    setting = address_setting()
+    if not setting:
+        return "", ("the app's source beside dist/ does not say where its key check goes, so "
+                    "nothing could be asked")
+    said, asked, binary, skipped = "", False, None, []
     for candidate in reversed(binaries):
         try:
-            with tempfile.TemporaryDirectory(prefix="vendor-match-home.") as home:
-                r = subprocess.run([str(candidate), "licence", "--key", "VENDOR-MATCH-PROBE-0000"],
-                                   capture_output=True, text=True, timeout=90,
-                                   env={**os.environ, "HOME": home})
+            said, asked = refuse(candidate, setting)
         except (subprocess.SubprocessError, OSError) as e:
             skipped.append(f"{candidate.parent.name}/{candidate.name} ({type(e).__name__})")
             continue
-        said, binary = (r.stdout + r.stderr).lower(), candidate
+        binary = candidate
         break
     if binary is None:
         return "", ("no sidecar in dist/ could be run here" +
@@ -221,7 +231,7 @@ def app_vendor() -> tuple:
         if vendor in said:
             return vendor, f"{binary.name} names {vendor} when refusing a key"
     # The refusal is vendor-free on purpose; ask where the request goes instead.
-    if asks_dodo(binary):
+    if asked:
         return "dodo", f"{binary.name} sends its key check to the Dodo licence API"
     return "", (f"{binary.name} named no vendor ({said.strip()[:80]!r}) and sent no "
                 "request to the Dodo licence API")

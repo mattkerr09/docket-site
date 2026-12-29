@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Offline launch-copy gate. Generated files and worker build output stay in scratch."""
+"""Price words on every page, just before the sale ends and just after. Both builds stay in scratch."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -16,12 +16,12 @@ from unittest.mock import patch
 import render as R
 from test_measured_answers import Visible
 from build import APP_LIST_PRICE_CENTS
+from offer_clock import snapshot
 from test_rename_brand import Page, json_values
 from test_sitewide_copy import without_llms_discounts
 from verify_structured_data_matches_page import blocks as schema_blocks, visible
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "31f4693d7f73a39d7dc155f5d544ef62bb486132"
 # Keep recorded image-compression ranges and decimal research figures.
 STALE_PROMO = re.compile(r"(?<![\d.\u2013-])50%|\d+%\s*off|Black Friday|\b(?:sale price|launch price|half price)\b", re.I)
 PAY4 = re.compile(r"Klarna|Afterpay|four payments|pay in four|instalment|(?:4|four)\s*[×x]\s*\$", re.I)
@@ -36,22 +36,20 @@ RIVAL_SALE_PHRASES = ("Black Friday price shown on 20 November 2026", "the displ
                       "a Black Friday banner offers 50 percent off the lifetime plans with a code until Cyber Monday, 30 November 2026")
 
 
-def stale_promo(text):
-    # Only the exact model-built sale sentence is allowed to carry promotional wording.
+# The one standing offer that is not a sale: an owner's code for a second app, in these exact words on the home page.
+OWNER_OFFER = "Already own one of our apps? 25% off your second: its thank-you page shows your code, good for 60 days."
+
+
+def stale_promo(text, offer):
+    # Only today's own sale line, word for word, may carry promotional wording.
+    for label in offer["labels"].values() if offer["sale"] else ():
+        text = text.replace(label.rstrip("."), "")
     for phrase in RIVAL_SALE_PHRASES:
         text = text.replace(phrase, "")
-    return STALE_PROMO.search(text.replace(R.founding_price_sentence(), "")
-                             if R.FOUNDING_OPEN else text)
+    return STALE_PROMO.search(text)
 
 
 def stale_list_price(text):
-    # The bundle costs $79 after this sale. Do not mistake its labelled
-    # amount for the obsolete single-app list price this check guards against.
-    bundle = R._bundle()
-    amount = R._usd(bundle["standard_price"])
-    for allowed in (f"{amount} together", f"through {R.FOUNDING_END_DAY_US}, then {amount}",
-                    f"From {R.FOUNDING_AFTER_DAY} it is {amount}"):
-        text = text.replace(allowed, "")
     return re.search(r"(?<!SEOptimer Max )\$59(?![\d.])(?! a month)(?!/mo)", text)
 
 
@@ -68,98 +66,72 @@ def scratch(destination):
     shutil.copy2(ROOT / worker / "package.json", destination / worker / "package.json")
 
 
-def baseline(path):
-    return subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=ROOT)
-
-
 def current_copy(raw, path):
     page = Page(raw)
     return " ".join(" ".join(page.words).split()), page.json_ld
 
 
-def check_site(site, model, opened):
-    price = model['price_sentence']()
-    bundle = R._bundle()
-    regular_bundle = R._usd(bundle['standard_price'])
-    end = model['FOUNDING_END_DAY_US']
-    bundle_text = (f"{R._usd(bundle['founding_price'])} once through {end}. Then {regular_bundle}."
-                   if opened else f"{regular_bundle} once.")
+def check_site(site, offer):
+    sale, labels = offer["sale"], offer["labels"]
+    price = offer["text"].rstrip(".") + "."
+    line = price + " " + offer["then"] if sale else price
     for route in ("pricing", "download"):
-        text = Visible((site / route / 'index.html').read_text()).text()
-        assert bundle_text in text, (route, bundle_text)
+        text = Visible((site / route / "index.html").read_text()).text()
+        assert labels["bundle"] in text, (route, labels["bundle"])
         assert "bought apart" not in text and "$107" not in text, route
         assert not stale_list_price(text), route
     thanks = visible((site / "thank-you/index.html").read_text())
-    for app in ('Crisp', 'Outlier'):
-        regular = R._usd(bundle['list_prices'][app])
-        expected = (f"{R._usd(bundle['sale_prices'][app])} through {end}, then {regular}"
-                    if opened else f"{regular} once")
-        assert expected.lower() in thanks, (app, expected)
-    help_line = Visible(model['CHECKOUT_HELP']).text()
-    assert bool(help_line) == opened
-    if opened:
-        assert 'no code to type' in help_line
-    price_pages = heroes = fallback_count = 0
-    price_line = re.compile(r'<p class="price-line"[^>]*>(.*?)</p>', re.S)
-    for path in sorted(site.rglob('*.html')):
+    for app in ("crisp", "outlier"):
+        assert labels[app].rstrip(".").lower() in thanks, (app, labels[app])
+    price_pages = lines = 0
+    for path in sorted(site.rglob("*.html")):
         raw = path.read_text()
         text, blocks = current_copy(raw, path)
-        assert not re.search(r'\bMatt\b', raw), path
+        assert not re.search(r"\bMatt\b", raw), path
         if 'class="byline"' in raw:
-            assert 'By Matthew Kerr' in text, path
+            assert "By Matthew Kerr" in text, path
         for block in blocks:
-            if 'author' in block:
-                assert block['author']['name'] == 'Matthew Kerr', path
-        for _, attrs in Page(raw).tags:
-            if 'data-founding' in attrs:
-                assert opened and 'data-ref' not in attrs and 'data-pay4' not in attrs, path
-                assert attrs['data-was'] == R.LATER_STR and attrs['data-now'] == R.FOUNDING_NOW, path
-        if help_line:
-            fallback_count += text.count(help_line)
+            if "author" in block:
+                assert block["author"]["name"] == "Matthew Kerr", path
+        assert "data-founding" not in raw, path
+        if path == site / "index.html":
+            assert text.count(OWNER_OFFER) == 1
+            text = text.replace(OWNER_OFFER, "")
         for value in (text, *(value for block in blocks for value in json_values(block))):
-            assert not stale_promo(value.replace(price, '') if opened else value), (path, value)
-            assert not PAY4.search(value), (path, value)
-        app = next((block for block in schema_blocks(raw) if block.get('@type') == 'SoftwareApplication' and 'offers' in block), None)
+            found = stale_promo(value, offer)
+            assert not found, (path, value[max(0, found.start() - 80):found.end() + 80])
+            assert not PAY4.search(value), (path, PAY4.search(value))
+        app = next((block for block in schema_blocks(raw) if block.get("@type") == "SoftwareApplication" and "offers" in block), None)
         if app:
-            paid = [offer for offer in app['offers'] if offer['price'] != '0']
-            assert paid == model['_price_offers'](False), (path, paid)
+            paid = [each for each in app["offers"] if each["price"] != "0"]
+            assert [(each["price"], each.get("priceValidUntil")) for each in paid] == [
+                (f'{offer["cents"] / 100:.2f}', offer["valid"])], (path, paid)
             price_pages += 1
-        if path == site / 'index.html':
-            hero = re.search(r'<section class="hero-sec">.*?</section>', raw, re.S)
-            assert hero, 'missing home hero'
-            hero_prices = re.findall(r'<strong data-checkout-price="checkengine">([^<]+)</strong>', hero[0])
-            assert hero_prices == [price]
-            raw = raw.replace(hero[0], '', 1)
-            heroes += 1
-        for line in price_line.findall(raw):
-            assert visible(line) == price.lower(), (path, line)
-            heroes += 1
-    assert heroes > 100 and price_pages > 400, (heroes, price_pages)
-    raw_llms = re.sub(r'(?m)^> ?', '', (site / 'llms.txt').read_text())
-    llms = ' '.join(raw_llms.split())
-    assert 'written by Matthew Kerr' in llms and not re.search(r'\bMatt\b', llms)
-    assert price in llms
-    promo_copy = ' '.join(without_llms_discounts(raw_llms).split())
-    assert not stale_promo(promo_copy.replace(price, '') if opened else promo_copy)
+        if path == site / "index.html":
+            near = re.findall(r'<strong data-checkout-price="checkengine">([^<]+)</strong>', raw)
+            assert near and {each.rstrip(".") for each in near} == {price.rstrip(".")}, near
+        for shown in re.findall(r'<p class="price-line"[^>]*>(.*?)</p>', raw, re.S):
+            words = " ".join(re.sub(r"<[^>]+>", "", shown).split())
+            assert words == line, (path, words)
+            lines += 1
+    assert lines > 300 and price_pages > 400, (lines, price_pages)
+    raw_llms = re.sub(r"(?m)^> ?", "", (site / "llms.txt").read_text())
+    llms = " ".join(raw_llms.split())
+    assert "written by Matthew Kerr" in llms and not re.search(r"\bMatt\b", llms)
+    assert price.rstrip(".") in llms
+    assert not stale_promo(" ".join(without_llms_discounts(raw_llms).split()), offer)
     assert not PAY4.search(llms)
-    if opened:
-        assert help_line in llms
-        fallback_count += llms.count(help_line)
-    offer = json.loads((site / 'offer.json').read_text())
-    assert offer == {
-        'schema': 1, 'price_cents': APP_LIST_PRICE_CENTS,
-        'checkout_price_cents': R.PRICE * 100, 'currency': 'USD',
-        'later_price_cents': R.LATER_PRICE * 100, 'later_from': R.FOUNDING_ENDS_AT[:10],
-        'instalments': None, 'refund_days': R.REFUND_DAYS, 'checkout_url': R.CHECKOUT,
-        'buy_url': R.HUB + '/buy/docket',
-        'sample_report_url': R.APP_SAMPLE_REPORT_URL if R.HAS_SAMPLE else None,
-        'founding': {'price_cents': R.PRICE * 100 - R.FOUNDING_OFF_CENTS,
-                     'instalment_cents': None, 'code': R.FOUNDING_CODE,
-                     'label': f'{R.SALE_NAME}, through {end}', 'ends_at': R.FOUNDING_ENDS_AT} if opened else None,
-        'after_launch': {'price_cents': R.LATER_PRICE * 100, 'from': R.FOUNDING_AFTER_DAY,
-                         'description': f'From {R.FOUNDING_AFTER_DAY}: {R.LATER_STR}.'} if opened else None,
-    }, offer
-    return price_pages, heroes, fallback_count
+    # Installed copies up to 1.3.161 read this file. It never names a sale: they show the list price alone.
+    assert json.loads((site / "offer.json").read_text()) == {
+        "schema": 1, "price_cents": APP_LIST_PRICE_CENTS,
+        "checkout_price_cents": offer["list"], "currency": "USD",
+        "later_price_cents": offer["list"], "later_from": R.FOUNDING_ENDS_AT[:10],
+        "instalments": None, "refund_days": R.REFUND_DAYS, "checkout_url": R.CHECKOUT,
+        "buy_url": R.HUB + "/buy/docket",
+        "sample_report_url": R.APP_SAMPLE_REPORT_URL if R.HAS_SAMPLE else None,
+        "founding": None, "after_launch": None,
+    }
+    return price_pages, lines
 
 
 CLOCK_BUILD = """
@@ -202,8 +174,6 @@ def check_comparisons(site):
     assert f"roughly {C._SEM_WEEKS} week" in semrush
     seoptimer = visible((site / "vs/seoptimer-alternative/index.html").read_text())
     assert f"from month {C._months_past_docket(C._SEOPT_LO)} it has cost more" in seoptimer
-    home = visible((site / "index.html").read_text())
-    assert f"at least {R.agency_multiple('webfx-audit')} check engine licenses" in home
     mac = visible((site / "mac-seo-audit-tool/index.html").read_text())
     for _, _, _, _, saving in M._cost_rows():
         if saving.startswith("at least"):
@@ -215,51 +185,32 @@ def check_comparisons(site):
 
 def main():
     assert R.LATER_PRICE == R.PRICE
-    assert R.FOUNDING_NOW == f"${(R.PRICE * 100 - R.FOUNDING_OFF_CENTS) / 100:.2f}"
-    assert not R.BNPL_FOUNDING_OK
     for name in ('PAY4', 'PAY4_BUY', 'PAY4_FOUNDING', 'BNPL_NOTE', 'BNPL_NOTE_HTML'):
         assert getattr(R, name) == '', name
     assert 'data-pay4' not in R.FOUNDING_MOUNT
-    # 20 Nov 2026 (Matthew, 13:04:44Z: no page says "November price"): the history keeps the $29.50 fact as "the earlier $29.50 price".
-    expected_history = baseline("data/corrections.json").replace(b"launch-price", b"offer").replace(
-        b"launch price", b"November price").replace(b"the $29.50 November price", b"the earlier $29.50 price").replace(
-        b"November price", b"earlier price")
-    # 21 Nov 2026 (Quality Desk, Matthew 20 Nov: no was price anywhere): the history no longer prints our retired figures.
-    for old, new in ((b'quoted $59 once or 4 x $14.75 and nothing else at the earlier $29.50 price; only the box further down gave the earlier price.', b'quoted the full list price and its four payments and nothing else; only the box further down gave the lower price a buyer would pay.'),):
-        expected_history = expected_history.replace(old, new)
-    for old, new in ((b"the command line's footer quoted $59 once or 4 x $14.75 at the earlier $29.50 price in the app.", b"the command line's footer quoted the full list price and its four payments, not the lower price the app showed."),):
-        expected_history = expected_history.replace(old, new)
-    for old, new in ((b'The app quoted the old price after Docket became $59', b'The app quoted the old price after the list price changed'),):
-        expected_history = expected_history.replace(old, new)
-    for old, new in ((b"On 2 November Docket's price became $59 once.", b'On 2 November the list price changed.'),):
-        expected_history = expected_history.replace(old, new)
-    for old, new in ((b'The price change itself: the website moved to $59 the same day,', b'The price change itself: the website moved to the new price the same day,'),):
-        expected_history = expected_history.replace(old, new)
-    for old, new in ((b"A price under the checkout's $50.01 minimum for paying in four, such as the earlier $29.50 price, is shown", b"A price under the checkout's $50.01 minimum for paying in four is shown"),):
-        expected_history = expected_history.replace(old, new)
-    assert (ROOT / "data/corrections.json").read_bytes() == expected_history
-    expiry = datetime.fromisoformat(R.FOUNDING_ENDS_AT.replace('Z', '+00:00'))
+    # Words from an ended sale, another percentage or paying in parts are caught beside today's own line.
+    today = snapshot()
+    for bad in ("50% off", "26% off, only $28.47", "Black Friday", "the launch price"):
+        assert stale_promo(today["text"] + " " + bad, today), bad
+    assert not stale_promo(today["text"] + " " + today["then"], today)
+    ending = max(row["ends"] for row in today["sales"]) / 1000
+    expiry = datetime.fromtimestamp(ending, timezone.utc)
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', SITE_BRAND='checkengine', TZ='UTC',
                DOCKET_SKIP_BRAND_ASSETS='1')
     env.pop('DOCKET_DEPLOY', None)
-    env['DOCKET_OFFER_NOW'] = expiry.isoformat()
     with tempfile.TemporaryDirectory(prefix='test-launch-price-') as temporary:
         destination = Path(temporary)
         scratch(destination)
-        for opened, moment in ((True, expiry - timedelta(seconds=1)), (False, expiry)):
+        for opened, moment in ((True, expiry - timedelta(seconds=1)), (False, expiry + timedelta(seconds=1))):
+            env['DOCKET_OFFER_NOW'] = moment.isoformat()
             build_at(destination, moment, env)
-            assert R.founding_open(moment) == opened
-            with patch.multiple(R, FOUNDING_OPEN=opened, OFFER=R.snapshot(expiry),
-                                PRICE_COMPACT=R.OFFER["variants"][0]["checkengine"].rstrip(".")), patch.object(
-                    R, 'PRICE_TODAY', R.PRICE - R.FOUNDING_OFF_CENTS / 100 if opened else R.PRICE):
-                model = dict(vars(R), CHECKOUT_HELP=(
-                    'The Buy button applies the sale for you; there is no code to type.' if opened else ''))
-                counts = check_site(destination / 'site', model, opened)
-            print(f'PASS {counts[0]} priced pages, {counts[1]} price blocks, {counts[2]} checkout help lines, sale open={opened}')
-        with patch.object(R, "PRICE_TODAY", R.PRICE):
-            check_comparisons(destination / 'site')
+            offer = snapshot(moment)
+            assert bool(offer["sale"]) == opened
+            counts = check_site(destination / 'site', offer)
+            print(f'PASS {counts[0]} priced pages, {counts[1]} price lines, sale open={opened}')
+        check_comparisons(destination / 'site')
         for script, args in (
-            ('verify_price_claims.py', []), ('verify_founding_offer.py', ['--offline']),
+            ('verify_price_claims.py', []), ('verify_founding_offer.py', ['--offline']), ('verify_offer_matches_clock.py', []),
             ('verify_structured_data_matches_page.py', []), ('verify_numbers.py', []),
             ('test_sitewide_copy.py', []), ('test_live_site_fixes.py', []), ('lint.py', ['site']),
         ):

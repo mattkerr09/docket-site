@@ -30,7 +30,7 @@ BLOCK = set(("address article aside blockquote dd details div dl dt fieldset "
 LAYOUT = "header, nav, footer, .crumb, .byline, .skip-link, [role=navigation]"
 PROMO = (".buy-block, .buy-strip, #try, .phone-download, .hero-cta, "
          ".home-sale-slot, .cta-band, .tool-step-up, .free-audit-path, "
-         ".sale-bar, .sale-banner, .download-block")
+         ".sale-bar, .sale-banner, .download-block, .top-buy")
 
 
 def norm(s):

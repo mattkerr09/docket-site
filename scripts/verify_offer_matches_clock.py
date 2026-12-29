@@ -15,6 +15,8 @@ NODE = re.compile(r'<(span|strong)\b[^>]*data-checkout-price=["\'](\w+)["\'][^>]
 PROMO = re.compile(r'\d+% off, (?:only )?\$[\d.]+ until \w+ \d+')
 #: The next price, after the offer line of a price box. Only this element may name an amount that is not today's.
 THEN = re.compile(r'<(span|strong)\b([^>]*\bdata-sale-then\b[^>]*)>(.*?)</\1>', re.S)
+#: The home page's sale bar, written by its own script: the sale line and the next price in one span, word for word.
+BAR = re.compile(r'(<div\b[^>]*\bid="year-sale"[^>]*>(?:(?!</div>).)*?<span>)(.*?)(</span>)', re.S)
 #: Pages a buyer decides on. Each must say the next price while a sale runs.
 PRICE_BOXES = ("index.html", "pricing/index.html", "download/index.html")
 # Competitor plans are recurring or explicitly named rows, never our one-time offer.
@@ -41,7 +43,16 @@ def problems(raw, expected):
     for _, attrs, text in THEN.findall(raw):
         if plain(text) != expected["then"] or bool(re.search(r"\bhidden\b", attrs)) == bool(expected["then"]):
             errors.add(f"wrong next price {plain(text)!r}")
+    # Data for search engines names today's price only. The next one is for a reader, on the page.
+    if any("data-sale-then" in source or expected["then"] and expected["then"] in plain(source)
+           for source in SCHEMA.findall(raw)):
+        errors.add("the next price is in structured data")
     raw = THEN.sub("", raw)
+    for _, text, _ in BAR.findall(raw):
+        if not expected["sale"] or plain(text) != f'{label}. {expected["then"]}':
+            errors.add(f"wrong sale bar {plain(text)!r}")
+    if expected["then"]:
+        raw = BAR.sub(lambda m: m[1] + m[2].replace(expected["then"], "", 1) + m[3], raw)
     for _, key, text in NODE.findall(raw):
         target = expected["labels"].get(key)
         if target is None or plain(text) != (target.rstrip(".") if key in ("crisp", "outlier") else target):
@@ -122,6 +133,16 @@ def self_test(expected):
     assert problems(right + '<span data-sale-then hidden>Then $1.</span>', expected)
     if expected["then"]:
         assert problems(f'{right} {expected["then"]}', expected), "the next price outside its own element"
+        for ahead in (f'{right} {expected["then"]}', f'{right}<span data-sale-then> {expected["then"]}</span>'):
+            answer = {"@type": "Answer", "text": ahead}
+            block = f'<script type="application/ld+json">{json.dumps(answer)}</script>'
+            assert "the next price is in structured data" in problems(right + block, expected), ahead
+    def bar(words):
+        return f'{right}<div class="year-sale" id="year-sale"><a href="/pricing/"><b>New Year sale:</b> <span>{words}</span></a></div>'
+    assert bool(problems(bar(f'{right.rstrip(".")}. {expected["then"]}'), expected)) == (not expected["sale"]), "sale bar"
+    for words in (stale, f'{right.rstrip(".")}. Then $1.', f'{right.rstrip(".")}. {expected["then"]} {expected["then"] or stale}'):
+        assert problems(bar(words), expected), words
+    assert not problems(right + '<div id="year-sale" hidden></div><p><span>Other words</span></p>', expected), "empty bar"
     sister = expected["labels"]["crisp"].rstrip(".")
     cross_sell = f'<li data-sister-offer=""><span data-checkout-price="crisp">{sister}</span>.</li>'
     assert not problems(right + cross_sell, expected)

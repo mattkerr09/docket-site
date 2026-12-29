@@ -97,7 +97,7 @@ CHECKED_ON_HUMAN = "10 August 2026"
 #:
 #: Found by fetching the deployed page and reading it, not from the source.
 CHECKED_HUMAN: dict[str, str] = {
-    "seomator": "21 December 2026",
+    "seomator": "28 December 2026",
     "bumblecrawl": "17 December 2026",
     # Host read the three market-price sources on 2026-11-12 and again on 2026-11-22 (SEOProfy: starts around $500, up to
     # $5,000, page last updated 26 Oct 2026; WebFX: $101 to $750 for 43% of 250 surveyed; Ahrefs: agencies $3,209 a month,
@@ -176,7 +176,7 @@ CHECKED_HUMAN: dict[str, str] = {
     "rq-noindex": "20 November 2026",
 }
 CHECKED_ISO: dict[str, str] = {
-    "seomator": "2026-12-21",
+    "seomator": "2026-12-28",
     "bumblecrawl": "2026-12-17",
     "audit-agency-prices-pricing": "2026-12-22",
     "audit-agency-prices-checker": "2026-11-22",
@@ -262,9 +262,9 @@ VERIFIED: dict[str, list[tuple[str, str]]] = {
          "https://seomator.com/pricing"),
         ("The platform agent connects to a CMS and ships approved changes",
          "https://seomator.com/"),
-        ("The free web audit runs on SEOmator infrastructure, reads one page with 172 checks, adds Lighthouse scores and exports PDF without an account",
+        ("The free web audit runs on SEOmator infrastructure, reads one page with 299 checks, adds Lighthouse scores and exports PDF without an account",
          "https://seomator.com/free-seo-audit-tool"),
-        ("A free account adds full-site crawls with all 251 checks, history, scheduled re-runs and Search Console integration",
+        ("A free account adds full-site crawls, audit history, scheduled re-runs and Search Console integration",
          "https://seomator.com/free-seo-audit-tool"),
         ("The MIT-licensed open-source engine runs locally for free; its README lists 398 rules for the current release, 8.1.0, while the repository short description says 332",
          "https://github.com/seo-skills/seo-audit-skill"),
@@ -1015,7 +1015,7 @@ purchase, for people who want to be told what to fix first rather than handed th
 {PRICE_COMPACT}. Screaming Frog is ${sf_year} a
 year for each user, and when we pointed the free version at this site it read {run["pages"]} pages in
 {run["seconds"]} seconds and put the most important of its {run["problems"]} problems first, with the fix.
-Screaming Frog's extras are raw crawl data, custom extraction and very large crawls.</p>
+Screaming Frog's extras are raw crawl data and very large crawls.</p>
 {top_box}
 
 <h2>What each costs, from their own price</h2>
@@ -1063,7 +1063,7 @@ and UTM parameters on internal links.</li>
 <tr><td>Runs on</td><td>Your Mac or Windows PC</td><td>Your machine</td></tr>
 <tr><td>Output</td><td>Ranked plan with fixes</td><td>Spreadsheet of crawl data</td></tr>
 <tr><td>JavaScript rendering</td><td class="yes">Sampled, via WebKit</td><td class="yes">Yes, every page</td></tr>
-<tr><td>Custom XPath extraction</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><td>Custom extraction from every page</td><td class="yes">Yes, by CSS selector or XPath, saved as CSV</td><td class="yes">Yes, by CSS, XPath or regex</td></tr>
 <tr><td>hreflang reciprocity</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
 <tr><td>AI crawler audit</td><td class="yes">Yes</td><td class="no">Not listed as a check. Its user-agent setting names AI crawlers</td></tr>
 <tr><td>Conversion audit</td><td class="yes">Yes</td><td class="no">Not listed</td></tr>
@@ -1096,8 +1096,8 @@ integrated Chromium engine across an entire crawl. Their page calls it the "inte
 Chromium WRS". Docket renders a small sample by default, with more on request through
 <code>--render</code>, enough to answer whether the site is client-rendered and what that costs.
 Rendering the whole crawl suits a large React or Vue site, or a bug that only appears in Chrome.</li>
-<li><strong>Custom extraction.</strong> XPath, CSS and regex extraction pulls arbitrary fields
-out of a crawl: product prices, author names, whatever you define.</li>
+<li><strong>Regex extraction.</strong> Both tools collect a price, an author or any other field from every page
+by CSS selector or XPath. Screaming Frog also takes a regular expression.</li>
 <li><strong>Scale.</strong> Screaming Frog's paid licence lists no crawl limit; their page says
 the maximum "is dependent on allocated memory and storage", with a hybrid engine that spills to
 disk for large sites.</li>
@@ -1108,7 +1108,7 @@ disk for large sites.</li>
 you care about AI search visibility or whether your landing pages convert, or if you want a
 client-ready PDF without building one.</p>
 <p><strong>Choose Screaming Frog</strong> if you are a technical SEO, your sites are
-JavaScript-heavy, you need custom extraction, or you are crawling hundreds of thousands of
+JavaScript-heavy, you work in the raw crawl data, or you are crawling hundreds of thousands of
 URLs.</p>
 <p>They are not mutually exclusive, and plenty of people will want both. If the other name on your list
 is a cloud platform that meters its audit, <a href="/vs/se-ranking-vs-screaming-frog/">SE Ranking against
@@ -1140,7 +1140,7 @@ Googlebot actually fetched rather than what your site would serve if asked.</p>
         faq=[
             ("Is Docket a Screaming Frog alternative?",
              "Yes. Docket runs on Mac and Windows, is paid for once, tells you what to fix first and "
-             "builds the client report for you. Screaming Frog adds custom XPath extraction, "
+             "builds the client report for you. Screaming Frog adds raw crawl data, "
              "Chrome rendering of every page and very large crawls."),
             ("Does Docket render JavaScript like Screaming Frog?",
              "Yes, through a WebKit helper, but only a small automatic sample of each "
@@ -1633,8 +1633,8 @@ performance score in continuous integration. More free options are in
     return render(
         cat="vs", slug="lighthouse-alternative",
         title="Docket vs Google Lighthouse: what its SEO score covers",
-        desc=("Docket audits your whole site and puts the fixes in order. Lighthouse is free and "
-              "scores one URL, with ten SEO checks. What each covers, and how to use both."),
+        desc=("Docket audits your whole site and ranks the fixes. Lighthouse is free and "
+              "scores one URL, with ten SEO checks. What each covers and how to use both."),
         h1="Docket vs Google Lighthouse",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / Lighthouse',
         body=body,
@@ -2232,11 +2232,11 @@ This page is built from both vendors' published feature lists.</p>
         cat="vs", slug="sitechecker-alternative",
         title="Docket vs Sitechecker: access or mentions?",
         desc=(
-            ("Docket finds what to fix first and checks whether AI crawlers can reach you, paid once. "
-             "Sitechecker is a monthly platform that tracks rankings and AI mentions.")
+            ("Docket shows what to fix first and whether AI crawlers can reach you, paid once. "
+             "Sitechecker is a monthly service that tracks rankings and AI mentions.")
             if SITE_BRAND == "checkengine"
-            else ("Docket finds what to fix first and checks whether AI crawlers can reach you, paid once. "
-                  "Sitechecker is a monthly platform that tracks rankings and AI mentions.")
+            else ("Docket shows what to fix first and whether AI crawlers can reach you, paid once. "
+                  "Sitechecker is a monthly service that tracks rankings and AI mentions.")
         ),
         h1="Docket vs Sitechecker",
         crumb='<a href="/">Docket</a> / <a href="/vs/">Compare</a> / Sitechecker',
@@ -2881,9 +2881,11 @@ def seomator() -> Path:
     blog = "https://seomator.com/blog/seomator-open-source-seo-audit-skill-cli"
     repo = "https://github.com/seo-skills/seo-audit-skill"
 
+    read = CHECKED_HUMAN["seomator"]
+
     def note(*sources: tuple[str, str]) -> str:
         links = "; ".join(source_link(label, url) for label, url in sources)
-        return f'<p class="table-note">SEOmator sources read 16 December 2026: {links}.</p>'
+        return f'<p class="table-note">SEOmator sources read {read}: {links}.</p>'
 
     body = f"""
 <p class="ownership">We make Check Engine, one of the tools described here. We describe SEOmator from its own pages, read on {CHECKED_HUMAN["seomator"]}, and we earn money when you buy Check Engine.</p>
@@ -2904,13 +2906,13 @@ Growth $99.00 a month and Scale $249.00 a month. They track 40, 120 and 320 AI p
 plus 100, 600 and 1,200 Google keywords daily. Their monthly diagnosis covers 1, 3 and 10 projects.
 They include 10,000, 20,000 and 30,000 credits a month; other projects use credits.
 Scale's reports with your own brand are marked for after launch, rather than available now.</p>
-<p><strong>The free web audit</strong> reads one page, runs 172 checks and offers a PDF without an account.
-It runs on SEOmator's infrastructure. Creating a free account adds full-site crawls described as
-251 checks, saved audits, scheduled re-runs and Search Console integration.</p>
+<p><strong>The free web audit</strong> reads one page, runs 299 checks and offers a PDF without an account.
+It runs on SEOmator's infrastructure. Creating a free account adds full-site crawls,
+saved audits, scheduled re-runs and Search Console integration.</p>
 <p><strong>The open-source engine</strong> is free, MIT-licensed software that runs on your computer.
 The README and blog list 398 rules, and the current release is 8.1.0. The repository's short description still says 332.
-SEOmator's own pages give different counts in different places: 172 for the web audit, 251 for the
-account dashboard, 398 in the current release description and 332 in the repository summary.
+SEOmator's own pages give different counts in different places: 299 for the web audit,
+398 for the engine and 332 in the repository summary.
 Those are different published counts, not interchangeable measures of audit quality.</p>
 {note(("home", home), ("plan details", pricing), ("web audit counts", web),
        ("release post", blog), ("README and repository summary", repo))}
@@ -2922,7 +2924,7 @@ tracked prompts, keywords and project diagnoses rather than a crawl page count.<
 <div class="wrap-tbl"><table class="cmp">
 <thead><tr><th>Tool and plan</th><th>Price for a year</th><th>Where it runs</th><th>What it reads</th><th>What you get</th></tr></thead>
 <tbody>
-<tr><td>SEOmator Free web audit</td><td>Free</td><td>SEOmator's cloud</td><td>One page per run</td><td>172 checks, Lighthouse scores and PDF; no account</td></tr>
+<tr><td>SEOmator Free web audit</td><td>Free</td><td>SEOmator's cloud</td><td>One page per run</td><td>299 checks, Lighthouse scores and PDF; no account</td></tr>
 <tr><td>SEOmator open-source engine</td><td>Free</td><td>Your computer</td><td>10 pages by default, up to 1,000 per command-line run</td><td>398 rules; JSON, HTML, Markdown and LLM output; local history</td></tr>
 <tr><td>SEOmator Starter</td><td>$490.00 billed yearly; or $49.00 a month</td><td>SEOmator's cloud</td><td>40 AI prompts, 100 Google keywords daily; monthly diagnosis for 1 project</td><td>Tracking, playbook and agent; 10,000 monthly credits</td></tr>
 <tr><td>SEOmator Growth</td><td>$990.00 billed yearly; or $99.00 a month</td><td>SEOmator's cloud</td><td>120 AI prompts, 600 Google keywords daily; monthly diagnosis for 3 projects</td><td>Tracking, playbook and agent; 20,000 monthly credits</td></tr>
@@ -2952,7 +2954,8 @@ Core Web Vitals run through Chrome, Chromium or Edge. Audit history and comparis
 <p>The paid platform tracks AI prompts daily on ChatGPT, Gemini and Google AI Mode, plus Google keywords.
 SEOmator also offers Search Console integration in its account dashboard, and the platform's agent ships
 changes you approve to your CMS. The local open-source audit does not include Search Console data.</p>
-<p><strong>Check Engine does not do AI-prompt tracking, Google rank tracking, Search Console data or CMS publishing.</strong>
+<p><strong>Check Engine does not do AI-prompt tracking, Google rank tracking or CMS publishing.</strong>
+It reads Search Console figures from an export file you choose, where SEOmator's account connects to Search Console itself.
 If those are the jobs you need done, choose SEOmator's platform or account features.</p>
 <p>Check Engine also has a <a href="/for/developers/">CLI and GitHub Action</a>: the CLI returns an exit code
 for critical issues, and the Action downloads the right build, checks its checksum and fails a job at the severity you set.
@@ -2973,7 +2976,7 @@ SEOmator adds score gates and a Claude Code skill.</p>
 {note(("developer tools", repo), ("platform audience", home), ("tracking plans", pricing))}
 
 <h2>Sources and read date</h2>
-{_verified_note("seomator", closing="SEOmator sources read 21 December 2026. If a detail changes, <a href='/about/'>tell us</a>.")}
+{_verified_note("seomator", closing=f"SEOmator sources read {read}. If a detail changes, <a href='/about/'>tell us</a>.")}
 <section id="check-engine-price">
 <h2>Check Engine's current price</h2>
 {buy_block("vs-seomator", anchor=False, try_app="vs-seomator-try-free")}
@@ -2981,7 +2984,7 @@ SEOmator adds score gates and a Claude Code skill.</p>
 """
     return render(
         cat="vs", slug="seomator-alternative",
-        published="2026-11-24", modified="2026-12-22",
+        published="2026-11-24", modified="2026-12-28",
         title="Check Engine SEO vs SEOmator: price, limits, uses",
         h1="Check Engine SEO vs SEOmator: price, limits, uses",
         desc=("SEOmator's paid tracking platform and free local audit engine compared with "
@@ -2989,22 +2992,22 @@ SEOmator adds score gates and a Claude Code skill.</p>
         crumb='<a href="/">Check Engine</a> / <a href="/vs/">Compare</a> / SEOmator',
         body=body,
         faq=[
-            ("Why does SEOmator show 172, 251, 332 and 398 checks?",
-             "Its web audit lists 172 checks, and its free account advertises 251. The repository summary "
+            ("Why does SEOmator show 299, 332 and 398 checks?",
+             "Its free web audit lists 299 checks. The repository summary "
              "says 332 while the README and release post list 398 rules. These are the counts SEOmator "
              "publishes in those places, not a single count we can apply to every product. SEOmator sources "
-             "read 16 December 2026: " + source_link("web audit", web) + "; "
+             f"read {read}: " + source_link("web audit", web) + "; "
              + source_link("repository", repo) + "; " + source_link("release post", blog) + "."),
             ("Does SEOmator's free engine need its paid tracking plan?",
              "No. The MIT-licensed engine runs on your computer for free, without an account. Its CLI "
              "starts with 10 pages and allows up to 1,000 in a run. The monthly platform is a separate "
-             "choice for tracking and an agent. SEOmator sources read 16 December 2026: "
+             f"choice for tracking and an agent. SEOmator sources read {read}: "
              + source_link("local engine", repo) + "; " + source_link("platform", home) + "."),
             ("Which SEOmator audit can export a PDF for a client?",
              "The free web audit lists PDF export for its one-page result. The engine README lists JSON, "
              "HTML, Markdown and LLM output, without PDF. Check Engine's paid app exports a PDF with "
              "your logo through " + '<a href="/for/agencies/">Report branding</a>' + ". SEOmator sources "
-             "read 16 December 2026: " + source_link("web PDF", web) + "; "
+             f"read {read}: " + source_link("web PDF", web) + "; "
              + source_link("CLI formats", repo) + "."),
         ],
     )

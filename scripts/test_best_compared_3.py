@@ -19,6 +19,7 @@ from test_thank_you_review_ask import environment, protected_state, run, scratch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(ROOT / 'scripts/articles'))
 from best_compared_sources import PLUGINS, WHITE_LABEL, READ as CURRENT_READ, READ_ISO, READ_WL, READ_WL_ISO
+from best_free import READ as FREE_READ, READ_SPIDER
 
 READ = '20 November 2026'
 FREE_RUN = json.loads((ROOT / 'data/free-run.json').read_text())
@@ -44,10 +45,26 @@ LISTS = {
 MONEY = re.compile(r'[$£€]\d[\d,]*(?:\.\d+)?')
 
 
+# The hub and the free-tools page were read again on 21 December 2026, all but Screaming Frog's own pages.
+FREE_PAGES = {'best/index.html', 'best/free-seo-audit-tools/index.html'}
+
+
 def source_read(name):
     if name == 'best/white-label-seo-audit-tools/index.html':
         return READ_WL
-    return CURRENT_READ if name in LISTS else READ
+    return FREE_READ if name in FREE_PAGES else CURRENT_READ
+
+
+def source_date(name, source):
+    """The day one linked source was read."""
+    return READ_SPIDER if name in FREE_PAGES and 'screamingfrog' in source else source_read(name)
+
+
+def ownership(name):
+    read = source_read(name)
+    if name in FREE_PAGES:
+        read = f'{read} (Screaming Frog on {READ_SPIDER})'
+    return OWNERSHIP.replace(READ, read)
 
 
 def check_page(name, raw):
@@ -59,7 +76,8 @@ def check_page(name, raw):
     text = prose(raw)
     assert not BANNED.search(text.replace('Best desktop SEO crawler for Windows, compared', '')
                              .replace('best desktop SEO crawler for Windows, compared', '')
-                             .replace('the top problem in full', 'the first problem in full')), 'ranking word in article'
+                             .replace('the top problem in full', 'the first problem in full')
+                             .replace('The best SEO audit tools for Mac, compared', '')), 'ranking word in article'
     assert not BANNED.search(actual), 'ranking word in title'
     assert not re.search(r'[\u2013\u2014]', Visible(without_price_helpers(body)).text()), 'plain punctuation required'
     assert not re.search(r'\b\d{4}-\d{2}-\d{2}\b|\b(?:(?i:codex)|manifest|Article Studio)\b|\b\S+\.(?:json|py)\b', text), 'internal copy'
@@ -79,7 +97,7 @@ def check_page(name, raw):
     if price is not None and price.get('id') == 'one-time-price':
         assert price.find_next_sibling('p')['class'] == ['ownership'], 'ownership before answer'
         price.decompose()
-    assert ' '.join(lead.get_text().split()) == OWNERSHIP.replace(READ, read), 'ownership before answer'
+    assert ' '.join(lead.get_text().split()) == ownership(name), 'ownership before answer'
     first = Visible(answer[1]).text()
     assert 2 <= len(re.split(r'(?<=[.!?])\s+', first)) <= 4, 'answer sentence count'
     assert set(NUMBER.findall(first)) == figures, 'unsourced answer figure'
@@ -93,17 +111,18 @@ def check_page(name, raw):
                     'vendor\'s own pages', read, 'free first', 'lowest price for a year',
                     'ties alphabetical', 'comparison of stated facts, not a test score'):
         assert wording in Visible(method[1]).text(), 'method criterion missing: ' + wording
-    check_article_date(raw, READ_WL_ISO if name == 'best/white-label-seo-audit-tools/index.html' else READ_ISO if name in LISTS else '2026-11-20')
+    check_article_date(raw, READ_WL_ISO if name == 'best/white-label-seo-audit-tools/index.html' else READ_ISO if name in LISTS else '2026-12-21')
     editorial = Visible(without_price_helpers(body)).text()
     assert not re.search(r'percent off|November price', editorial, re.I), 'sale comparison wording'
     from test_first_screens_1120 import check_monthly_cents
 
     check_monthly_cents(editorial)
     notes = re.findall(r'<p class="verified-note">.*?</p>', body, re.S)
-    assert any(f'own pages on {read}' in note for note in notes), 'rival section date missing'
+    assert any(f'own pages on {source_date(name, source)}' in note for note in notes
+               for source in sources if source.startswith('https://') and source in note), 'rival section date missing'
     for source in sources:
         if source.startswith('https://'):
-            assert any(source in note and read in note for note in notes), 'rival section date or source missing'
+            assert any(source in note and source_date(name, source) in note for note in notes), 'rival section date or source missing'
     sections = dict(re.findall(r'<section data-rival="([^"]+)">(.*?)</section>', body, re.S))
     rows = re.findall(r'<tr data-tool="([^"]+)">(.*?)</tr>', body, re.S)
     if name in LISTS:
@@ -186,11 +205,12 @@ def main():
                 assert questions[q['name'].casefold()] == [name], 'FAQ reused on site'
             print(f'PAGE /{name.removesuffix("index.html")} | {PAGES[name][0]} | rows {rows} | {len(prose(raw).split())} words | max Jaccard {pairs[0][0]:.4f} with /{pairs[0][1].removesuffix("index.html")}', flush=True)
             print('ANSWER ' + first, flush=True)
-            rejected(name, raw.replace(OWNERSHIP.replace(READ, source_read(name)), 'We make a tool.', 1), 'ownership before answer')
+            rejected(name, raw.replace(ownership(name), 'We make a tool.', 1), 'ownership before answer')
             rejected(name, raw.replace('How this comparison works', 'About the list', 1), 'method missing')
             rejected(name, raw.replace('<h1', '<h1', 1).replace('</h1>', ' winner</h1>', 1), 'ranking word')
             mutated = re.sub(r'(<p class="verified-note">.*?</p>)',
-                             lambda m: m[0].replace(source_read(name), '19 November 2026'), raw, flags=re.S)
+                             lambda m: m[0].replace(source_read(name), '19 November 2026')
+                             .replace(READ_SPIDER, '19 November 2026'), raw, flags=re.S)
             rejected(name, mutated, 'rival section date')
             match = ANSWER.search(raw)
             number = NUMBER.search(Visible(match[1]).text())[0]

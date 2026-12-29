@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check the built comparison pages and reject stale copies of their dates."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html import escape, unescape
 import re
 import sys
@@ -49,15 +49,22 @@ def check_dates(raw, stale, tag, attr, dates):
         check_control(has_expected_date, raw, stale, f'{name}: {tag} read date')
 
 
-def check_modified(raw, label):
-    # A new worksheet or answer changes the article date, not the vendor reading.
-    modified = '2026-12-16' if label == 'wl-tools' else READ_ISO
-    day = date.fromisoformat(modified)
-    byline = f'Updated <time datetime="{modified}">{day.day} {day:%B %Y}</time>'
-    schema = re.compile(rf'"dateModified":\s*"{modified}"')
-    stale = raw.replace(modified, OLD_ISO)
-    check_control(lambda page: byline in page, raw, stale, f'{label}: updated byline')
-    check_control(schema.search, raw, stale, f'{label}: dateModified')
+def check_modified(raw, label, read_iso):
+    # A later edit changes the article date, not the vendor reading. The byline and the data must give
+    # the same day, on or after the last change this test knows of, and never a day still to come.
+    def honest(page):
+        schema = set(re.findall(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})"', page))
+        if len(schema) != 1:
+            return False
+        modified = schema.pop()
+        day = date.fromisoformat(modified)
+        byline = f'Updated <time datetime="{modified}">{day.day} {day:%B %Y}</time>'
+        return byline in page and read_iso <= modified <= datetime.now(timezone.utc).date().isoformat()
+
+    modified = re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})"', raw)[1]
+    check_control(honest, raw, raw.replace(modified, OLD_ISO), f'{label}: updated date')
+    check_control(honest, raw, raw.replace(f'<time datetime="{modified}">', f'<time datetime="{OLD_ISO}">'),
+                  f'{label}: byline and data differ')
 
 
 def main():
@@ -80,7 +87,8 @@ def main():
         tag = 'aside' if key == 'wl-tools' else 'p'
         check_control(lambda page: OWNERSHIP_BLOCK.findall(unescape(page)) == [(tag, OWNERSHIP.replace(READ, read))],
                       raw, stale, f'{key}: ownership sentence')
-        check_modified(raw, key)
+        # The white-label page's answer changed on 16 December, after its rows were read.
+        check_modified(raw, key, '2026-12-16' if key == 'wl-tools' else read_iso)
 
         for registry, expected, previous in ((comparisons.CHECKED_ISO, read_iso, old_iso),
                                              (comparisons.CHECKED_HUMAN, read, old_read)):

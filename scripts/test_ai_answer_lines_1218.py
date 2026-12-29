@@ -73,12 +73,19 @@ class AnswerLines(unittest.TestCase):
                 self.assertLess(article.index(f'id="{element}"'), article.index("<h2"), path)
                 self.assertEqual(article.count(f'id="{element}"'), 1, path)
 
-    def test_the_three_buyer_pages_open_with_our_price_then_say_who_we_are(self):
-        for path, _module, element, _platforms in PAGES[:3]:
+    def test_the_three_buyer_pages_open_with_our_price_and_say_who_we_are(self):
+        # Two of them answer the question first, then say who we are and give the price (22 December 2026).
+        expected = {"best/screaming-frog-alternatives": ["measured-answer", "ownership", "one-time-price"],
+                    "best/seo-crawler-for-windows": ["measured-answer", "ownership", "check-engine-answer"],
+                    "best/seo-audit-software-no-subscription": ["check-engine-answer", "ownership"]}
+        for path, order in expected.items():
             with self.subTest(path):
-                opening = re.findall(r'<p (?:id|class)="([^"]+)">', self.article(path))
-                self.assertLess(opening.index(element), opening.index("ownership"))
-                self.assertEqual(opening.index("ownership"), opening.index(element) + 1)
+                article = self.article(path)
+                opening = [name for name in re.findall(r'<p (?:id|class)="([^"]+)">', article) if name != "byline"]
+                self.assertEqual(opening[:len(order)], order)
+                for name in order:
+                    mark = f'class="{name}"' if name == "ownership" else f'id="{name}"'
+                    self.assertLess(article.index(mark), article.index("<h2"), name)
 
     def test_the_sitebulb_page_opens_with_our_price_and_the_checker_names_the_app(self):
         with tempfile.TemporaryDirectory(prefix="test-answer-lines-") as scratch, patch.object(render, "SITE", Path(scratch)):
@@ -104,8 +111,12 @@ class AnswerLines(unittest.TestCase):
         self.assertEqual(len(lines), 2, lines)  # the Windows page says "Windows and Mac"; the others "Mac and Windows"
 
     def test_the_screaming_frog_page_keeps_its_dated_rival_price(self):
-        line = text(re.search(r'<p id="rival-price">(.*?)</p>', self.article("best/screaming-frog-alternatives"), re.S)[1])
-        self.assertRegex(line, r"Screaming Frog SEO Spider lists \$\d+ a year .* \(read \d+ \w+ \d{4}\)")
+        rows = re.findall(r'<tr data-tool="Screaming Frog SEO Spider">(.*?)</tr>',
+                          self.article("best/screaming-frog-alternatives"), re.S)
+        self.assertEqual(len(rows), 1)
+        row = text(rows[0])
+        self.assertRegex(row, r"\$\d+ a year")
+        self.assertRegex(row, r"Read \d{1,2} [A-Z][a-z]+ \d{4}")
 
     def test_the_ahrefs_page_says_the_buyers_question_and_has_the_price_row(self):
         page = self.built["vs/ahrefs-site-audit-alternative"]

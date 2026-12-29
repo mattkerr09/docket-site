@@ -20,11 +20,12 @@ BROWSER_CHECK = r"""
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const [homePath, buySelector, sendSelector, offerSelector] = process.argv.slice(1);
+const [homePath, buySelector, sendSelector, offerSelector, sealPath] = process.argv.slice(1);
 const origin = 'https://docket.test';
 const saleBarPath = path.join(path.dirname(homePath), 'sale-bar.js');
 
-async function launch() {
+// Every request is answered below. The browser itself has no route to the internet, so no press can reach the checkout.
+async function sealedBrowser() {
   let playwright;
   try {
     playwright = require('playwright');
@@ -32,11 +33,12 @@ async function launch() {
     if (error.code === 'MODULE_NOT_FOUND') return;
     throw error;
   }
+  const {launchSealed} = require(sealPath);
   const {chromium, webkit} = playwright;
   const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const args = ['--mute-audio', '--disable-background-networking'];
   // Never add --single-process: it crashes headless Chromium on macOS, one crash box each time.
-  const start = options => chromium.launch({...options, args});
+  const start = options => launchSealed(chromium, {...options, args});
   try {
     return await start({});
   } catch (error) {
@@ -44,7 +46,7 @@ async function launch() {
   }
   const chromiumPath = chromium.executablePath();
   if (fs.existsSync(chromiumPath)) return start({executablePath: chromiumPath});
-  if (fs.existsSync(webkit.executablePath())) return webkit.launch();
+  if (fs.existsSync(webkit.executablePath())) return launchSealed(webkit);
   if (fs.existsSync(chrome)) return start({executablePath: chrome});
 }
 
@@ -322,7 +324,7 @@ async function checkHomeActions(browser) {
 }
 
 async function withBrowser(check) {
-  const browser = await launch();
+  const browser = await sealedBrowser();
   if (!browser) {
     console.log('NOT RUN: no browser');
     return false;
@@ -428,7 +430,7 @@ class HomePhoneTests(unittest.TestCase):
 
     def test_in_browser(self):
         result = subprocess.run(["node", "-e", finishing(BROWSER_CHECK), str(HOME_PAGE), HERO_BUY, HERO_SEND,
-                                 OFFER], capture_output=True, text=True, timeout=60)
+                                 OFFER, str(Path(__file__).with_name("sealed.cjs"))], capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         print(result.stdout.strip())
 

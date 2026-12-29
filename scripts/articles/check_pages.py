@@ -32,7 +32,7 @@ import app_path
 import facts as F
 from render import render, with_next_step
 
-REVISION = "0bb8e8d38a7c204064544e0ee7409fba4c25b85a"
+REVISION = "e8cf27d30c01002da47fcb6e7ee3538ac7a2119e"
 OUTPUT = ROOT / "data/check-pages-2026-11-11.json"
 CHECKS = "backend/seo_engine/checks/"
 NUMBER = re.compile(r"(?<![\w])\d+(?:,\d{3})*(?:\.\d+)?(?![\w])")
@@ -327,7 +327,7 @@ Does your copy give AI answers facts to quote?
 It looks for numbers backed by words that explain where the claim comes from.
 The test needs at least 3 indexable pages with at least 250 words each and a supported prose language. A page qualifies as specific only when its prose matches both a number pattern and an attribution pattern. Currency amounts and percentages can supply the number. A bare number needs at least 2 digits, with comma-grouped forms also recognized. Research wording, a start date, a qualification or a version can supply the context. A finding appears when the share of qualifying pages is below 0.3. For example, a 250-word service page can enter the sample when it is indexable and its language is supported.
 Only substantial pages that can appear in search enter that share. A title alone cannot make a page qualify. Too few pages means this test produces no finding.
-The report marks a low share of specific claims as medium severity. Pattern matches do not establish that a claim is true, that a source is reliable or that an AI answer will cite it.
+The report marks a low share of specific claims as medium severity, or low on a site that mostly publishes articles and sells nothing. Pattern matches do not establish that a claim is true, that a source is reliable or that an AI answer will cite it.
 A bare promise gives a reader little to check. The test looks for a concrete claim with enough context to understand its basis.
 Read the affected pages and find claims you can support from your own records. Add the measurement, date or source beside the statement it explains. State any limits on what you know. Use numbers only when you can support them. Label estimates clearly.
 /learn/ai-search-visibility/
@@ -367,7 +367,7 @@ Does your markup identify your business?
 It looks for business identity markup and recognized profile links in sameAs.
 The check reads owned identity nodes in JSON-LD from the first 60 indexable pages. It collects sameAs as either a string or a list. If no identity is found there, it checks the wider indexable set for served identity types, other markup and script-built types before reporting absence. With an identity present, an empty sameAs set is reported separately from fewer than 3 recognized profile hosts. For example, an identity with fewer than 3 recognized profile hosts can need review even when sameAs is present.
 Identity declarations belong to the business described by the page. The check walks owned nodes rather than treating every organization mentioned in an article as the site's business.
-Missing business identity can be high severity, absent profile links medium and weak recognized coverage low. A recognized host is a pattern match, not proof that the account belongs to you. Existing identity elsewhere can suppress a claim that the site has none.
+Missing business identity can be high severity. It is medium on a site that mostly publishes articles, sells nothing and shows no business address. Absent profile links are medium and weak recognized coverage is low. A recognized host is a pattern match, not proof that the account belongs to you. Existing identity elsewhere can suppress a claim that the site has none.
 The distinction between your business and an organization you discuss matters here. A profile link is useful as an identity statement only when it names the same business, so adding unrelated recognized hosts would make the markup less accurate.
 Review the business node in the served HTML. Give it the correct identity type and link only to profiles your business owns. Keep those links consistent with the accounts shown to visitors. Follow the guide before copying profile URLs, because a platform homepage or another company's account does not identify your business.
 /how-to/fix-sameas-that-claims-the-wrong-accounts/
@@ -377,7 +377,7 @@ Do your pages answer clear questions?
 It counts substantial pages with question headings that are specific to the page.
 The test runs only for a supported prose language. It needs at least 3 indexable pages with at least 300 words each. Headings repeated on every substantial page are removed from consideration. Remaining subheadings qualify when they end in a question mark or match the question-word pattern within its 60-character window. A finding appears when the qualifying page share is below 0.25. For example, a 300-word article with a question subheading can qualify if that heading passes the wording test.
 Heading tests read subheadings from substantial indexable pages. A shared question in the page template does not count as a distinct answer structure on each page.
-Low question-heading coverage is medium severity. The test identifies a structure that can be read from headings. It does not grade the answer, confirm its accuracy or promise that an AI service will use it.
+Low question-heading coverage is medium severity, or low on a site that mostly publishes articles and sells nothing. The test identifies a structure that can be read from headings. It does not grade the answer, confirm its accuracy or promise that an AI service will use it.
 A heading can tell a visitor which question the next passage answers. Repeated template questions do not describe the subject of each article, which explains why the code removes headings that occur across the whole sample.
 Find real questions your page already answers. Write a short heading that names the question, then put the direct answer below it before adding detail. Leave headings as statements where that is clearer. Review the body as well as the heading so that punctuation does not become a substitute for a useful answer.
 /learn/answer-extractability/
@@ -485,11 +485,11 @@ Compare the profile links in your header or footer with the business node. Add t
 /how-to/fix-sameas-that-claims-the-wrong-accounts/
 
 content.ai_slop
-Does your copy repeat stock AI phrases?
-It flags pages containing multiple phrases from the engine's stock-copy list.
-The check runs for a supported prose language and reads indexable prose. Taxonomy archive URLs are excluded. A page matches when at least 2 distinct entries from the stored phrase list occur in its prose. Repeating the same entry does not create another distinct phrase. The list is a literal set of writing tells, not a model that determines how the text was produced. For example, repeating the same stock phrase still leaves only a single distinct match toward the required 2 phrase matches.
+Does your copy lean on stock marketing phrases?
+It flags pages that use three or more phrases any business could use.
+The check runs for a supported prose language and reads indexable prose. Taxonomy archive URLs are excluded. A page matches when at least 3 distinct entries from the stored phrase list occur in its prose. Repeating the same entry does not create another distinct phrase. The list is a literal set of stock marketing phrases, and it cannot show how the text was written. For example, repeating the same stock phrase still leaves only a single distinct match toward the required 3 phrase matches.
 Each page supplies its own prose as input. It does not inspect an author's writing history or use a probability score from an AI detector.
-Matching pages produce a medium-severity finding with the phrases that matched. Their presence does not establish that a machine wrote the page. Review quoted examples and context before rewriting a passage that may be discussing those phrases.
+Matching pages produce a low-severity finding that quotes up to three of the phrases from the first page. Their presence does not establish that a machine wrote the page. Review quoted examples and context before rewriting a passage that may be discussing those phrases.
 Stock wording can say little about the business behind a page. The useful editorial question is whether the affected passage gives the reader information, rather than whether it can be assigned to a particular authoring tool.
 Read the marked passage aloud and replace empty claims with an account of what you actually do. Keep real examples, limits and sources close to the statements they support. If the phrase is an example under discussion, review that context before changing it. A phrase list should guide an edit, not decide authorship.
 /learn/ai-sounding-copy/
@@ -577,9 +577,9 @@ Read the affected paragraphs and put the main point early. Split a sentence when
 content.thin
 Does a page have too little useful text?
 It separates short content, sparse archives and intentionally indexable utility pages.
-The main cutoffs are fewer than 60 words for very thin content and fewer than 150 words for thin content. JavaScript-dependent pages and useful hubs are treated separately. A hub needs at least 3 child targets. Archive detection uses taxonomy paths or a prose anchor share of at least 0.6 with qualifying anchor phrases of at least 4 words. Utility URLs and archive-like pages are reported differently from ordinary content. For example, a page with exactly 60 words is outside the very-thin group but remains below 150 words.
+The main cutoffs are fewer than 60 words for very thin content and fewer than 150 words for thin content. JavaScript-dependent pages and useful hubs are treated separately. A hub needs at least 3 child targets. Archive detection uses taxonomy paths or a prose anchor share of at least 0.6 with qualifying anchor phrases of at least 4 words. Utility URLs and archive-like pages are reported differently from ordinary content. A contact page with a working form, email address or phone number is left out, and a product page with a short description has its own finding. For example, a page with exactly 60 words is outside the very-thin group but remains below 150 words.
 Indexable page prose supplies word counts. The check includes caveats for pages whose browser-built content may be fuller than the served HTML, so the reported count needs to be read with its source view in mind.
-Ordinary very thin content is high severity. Thin content is medium. Utility and sparse archive findings are low. Use these cutoffs to choose pages for review. Judge whether each page answers its visitor's question before adding text.
+Ordinary very thin content is high severity. Thin content is medium. Utility, short product and sparse archive findings are low. Use these cutoffs to choose pages for review. Judge whether each page answers its visitor's question before adding text.
 Short text can mean a missing answer, a useful index or content assembled after loading. Distinguishing those cases matters before adding paragraphs, because extra words cannot repair a rendering fault or make an empty archive useful by themselves.
 Decide what the page should help a visitor do. Supply missing information on genuine content pages, improve archive listings where useful and keep utility pages out of search when that is their intended role. Check the browser view before rewriting a page whose text is absent only from the initial HTML.
 /how-to/fix-thin-content-pages/
@@ -640,7 +640,7 @@ cvr.no_cta
 Do your key pages ask for a clear next step?
 It checks for an action or useful enquiry form on the pages most likely to sell.
 The test needs a supported prose language. A recognized call to action or a form with at least 2 fields counts as a next step. Pages without either are reported separately. When actions exist, it checks whether all their labels are generic, such as Submit or Continue. Ordinary links are kept out of that label test. For example, a form with 2 fields can count as a next step without a separate action button.
-Targets are the homepage and recognized selling pages intended for search. When none match, the check uses up to 5 shallow indexable pages. It reads recorded action labels and forms. Completing a purchase or submitting an enquiry needs a separate test.
+Targets are the homepage and recognized selling pages intended for search. When none match, the check uses up to 5 shallow indexable pages. It reads recorded action labels, purchase buttons, forms and links in the page that lead to a contact, booking or product step. A site with no sign of selling or taking enquiries gets no finding. Completing a purchase or submitting an enquiry needs a separate test.
 Missing actions are high severity and weak labels medium. It does not test whether the destination completes a sale, whether an off-site service works or whether a particular button color attracts attention.
 An action label tells a visitor what they can do next. A form or link can already serve that job, which is why the presence test allows more than a single style of sales button.
 Choose the next useful action for each key page. Name it in words that explain the result, and link it to the correct form, booking page or product step. Test that route yourself. Keep labels consistent with what happens after clicking, rather than adding a vague action just to satisfy the presence test.
@@ -679,7 +679,7 @@ Inspect the full link target and compare it with the intended number. Remove pas
 cvr.value_prop
 Does your homepage say what you do?
 It reviews the saved opening text for an absent or inward-looking statement.
-The test requires a supported prose language and a successful homepage or audited page. Missing opening text, or fewer than 25 characters, produces the absent-value finding. Otherwise the code counts inward terms such as references to the company and outward terms addressing the customer. At least 3 inward matches with no outward match produce a separate medium-severity finding. It does not measure the physical fold of a rendered screen. For example, opening text shorter than 25 characters is reported as missing an offer explanation.
+The test requires a supported prose language and a successful homepage or audited page. A short headline is read together with the text right after it. Missing opening text, or fewer than 25 characters in all, produces the absent-value finding. Otherwise the code counts inward terms such as references to the company and outward terms addressing the customer. At least 3 inward matches with no outward match produce a separate medium-severity finding. It does not measure the physical fold of a rendered screen. For example, opening text shorter than 25 characters with nothing useful after it is reported as missing an offer explanation.
 Saved opening text from the homepage supplies the input. In a single-page scope, the explanation names the audited page instead of asserting that the root homepage was read.
 An absent statement is high severity. Inward-only statements are medium. Phrase counts do not establish whether the offer is useful or whether the language fits the audience.
 The opening passage gives a visitor an early account of the page's purpose. Counting pronouns can suggest a passage to review, but a clear statement of the offer matters more than adding a customer pronoun to an unclear sentence.
@@ -691,9 +691,9 @@ copy_rows("""
 index.broken
 Which pages failed during the crawl?
 It separates server errors, missing pages, refusals and requests that could not finish.
-Responses marked as challenges are excluded from the main status groups. Server responses with HTTP status from 500 up to but below HTTP status 600 are critical. Missing responses with HTTP status 404 or HTTP status 410 are separated from refusals with HTTP status 401 or HTTP status 403 and other rejected client requests. A zero status with an error is divided into timeouts, malformed links, connection refusals on otherwise answering hosts and hard failures. Prose-like URL paths are guarded against misleading missing-page claims. For example, a refusal with HTTP status 403 needs a different review from a missing-page response with HTTP status 404.
+Responses marked as challenges are excluded from the main status groups. Server responses with HTTP status from 500 up to but below HTTP status 600 are critical, except HTTP status 503. That one means temporarily unavailable, and it is high when most pages answer that way and medium otherwise. Missing responses with HTTP status 404 or HTTP status 410 are separated from refusals with HTTP status 401 or HTTP status 403 and other rejected client requests. A zero status with an error is divided into timeouts, malformed links, connection refusals on otherwise answering hosts and hard failures. Prose-like URL paths are guarded against misleading missing-page claims. For example, a refusal with HTTP status 403 needs a different review from a missing-page response with HTTP status 404.
 The check uses response statuses, errors and incoming links from the crawl. Refused or challenged requests may leave the destination unchecked. Keep those outcomes in view when deciding which link to change.
-Severity ranges from medium for several refusal or timeout cases to high for hard failures and broken internal links, and critical for server errors. A refusal means the audit could not read the page. It is not automatically proof that a visitor sees a missing page.
+Severity ranges from medium for several refusal or timeout cases to high for hard failures and broken internal links, and critical for server errors. Temporary unavailability has its own result. A refusal means the audit could not read the page. It is not automatically proof that a visitor sees a missing page.
 Different failures need different fixes. Separating a missing address from a server rejecting requests avoids telling you to delete a useful page when the real issue is access or crawl pressure.
 Open the cited source link and review the saved response. Correct a malformed destination, restore genuinely missing content or redirect an obsolete address to a relevant replacement. Investigate server errors and request refusals with logs. Retest timeouts before declaring the page dead, especially when other pages on the same host still answer.
 /how-to/pages-an-audit-could-not-reach/
@@ -713,7 +713,7 @@ Do your canonical tags name the right pages?
 It checks missing, conflicting, off-site and unusable canonical targets.
 The check reads canonical declarations from indexable pages. Distinct target strings after trailing-slash handling identify conflicts. It separates off-site targets from hosts whose last 2 domain labels match, recognizes declared syndication, and checks saved targets for indexability. Redirect aliases and default-index spellings are treated differently from a genuinely different page. A non-self canonical can produce a low-severity result when a stronger target problem was not already reported. For example, hosts sharing their last 2 domain labels receive different handling from an unrelated off-site host.
 The check compares canonical tags, redirects, measured target pages and selected wording about republished content. An uncrawled target can remain unknown. Check the intended destination before changing a declaration.
-Missing canonicals are medium, conflicts and noindex targets high, and unrelated off-site targets critical. Declared syndication is medium. Spelling aliases and other non-self targets are low. These cases preserve the difference between a deliberate relationship and a template mistake.
+Missing canonicals are medium, conflicts and noindex targets high, and unrelated off-site targets critical. A canonical that names a missing page is high, and one that names a page with a server error is medium. Declared syndication is medium. Spelling aliases and other non-self targets are low. These cases preserve the difference between a deliberate relationship and a template mistake.
 A canonical is a statement about which address should represent content. Checking the actual target matters because a syntactically valid tag can still name another domain, an excluded page or an address that redirects back to the source.
 Choose the intended representative URL for the content. Make the HTML declaration consistent, use the final address where appropriate and check that the target can be indexed. Preserve intentional syndication after confirming the agreement. Fix shared templates before editing individual pages when the same wrong host appears throughout the site.
 /how-to/fix-conflicting-canonicals/
@@ -761,7 +761,7 @@ Check the source URL, destination and reason for the move. Use a server redirect
 index.noindex
 Are useful pages marked to stay out of search?
 It checks noindex directives while excluding several intentional and sitemap-only cases.
-Successful pages with a noindex directive enter the initial set. A root homepage marked noindex is critical, with separate wording when the starting host moved elsewhere. Utility URLs and tag or author archives are excluded from the ordinary blocked-page count. Pages found only in the sitemap without observed links are also separated. Remaining blocked pages are high severity above a 0.2 share of successful pages and medium otherwise. For example, a blocked-page share of exactly 0.2 stays within the medium group after the exclusions.
+Successful pages with a noindex directive enter the initial set. A root homepage marked noindex is critical, with separate wording when the starting host moved elsewhere. Utility URLs and tag or author archives are excluded from the ordinary blocked-page count. Pages found only in the sitemap without observed links are also separated. When a complete sitemap leaves a page out and the homepage does not link to it, the exclusion looks deliberate and is noted at no cost to the score. Remaining blocked pages are high severity above a 0.2 share of successful pages and medium otherwise. For example, a blocked-page share of exactly 0.2 stays within the medium group after the exclusions.
 The check reads meta and HTTP-header directives, homepage status, sitemap entries, redirects and observed links. A utility page can be deliberately excluded from search. Confirm the page's purpose before removing a directive.
 The report separates an accidental exclusion of important content from pages commonly kept out of search. A successful HTTP response alone does not cancel a noindex directive, and a noindex flag alone does not establish that you intended the page to rank.
 The directive expresses an indexing choice. Reviewing the page's purpose before removing it avoids exposing a confirmation, account or search-results page merely because it appeared in a crawl.
@@ -781,7 +781,7 @@ Resolve loops first by choosing a final destination and removing rules that send
 index.robots_blocks_all
 Does robots.txt block a whole search crawler?
 It checks whole-site search restrictions and problems reading the robots policy.
-The check uses the saved robots file's access rules for search crawlers. A response with HTTP status 500 or above leaves the policy unreadable and produces a critical server-error finding. Blocking Googlebot across the site is critical. Bingbot blocks are high, and another supported crawler block is low. Syntax problems are low. A crawl-delay wait skipped by the audit produces a notice. For example, a robots response with HTTP status 500 produces the server-error result and leaves the policy unreadable.
+The check uses the saved robots file's access rules for search crawlers. A response with HTTP status 500 or above leaves the policy unreadable and produces a critical server-error finding. Blocking Googlebot across the site is critical. Bingbot blocks are high, and another supported crawler block is low. Syntax problems are low. When the whole site is open, a blocked section that your own pages link to is high or medium. A crawl-delay wait skipped by the audit produces a notice. For example, a robots response with HTTP status 500 produces the server-error result and leaves the policy unreadable.
 This site-wide test reads the robots response, its rules and the saved crawl-delay result. It does not need article pages to run. A failed robots request can leave the intended policy unknown.
 The report distinguishes policy restrictions, parsing problems and an audit that did not honor the requested wait. A failed robots request cannot prove which individual allow or disallow rule would apply if the file were readable.
 Robots rules state where a crawler may go. A site-wide restriction can prevent crawling when that was never intended. Check that the file loaded successfully before treating its absence or unreadability as a deliberate policy.
@@ -793,7 +793,7 @@ Does your sitemap list usable current URLs?
 It checks sitemap discovery, responses, URL quality and coverage against the crawl.
 The check separates missing or refused sitemap probes, broken declared files, malformed paths, dead entries, refused entries, redirects and noindex pages. A declared file response with HTTP status 400 or above is broken only outside the refusal set. Missing indexable entries are reported when their count exceeds the larger of 3 entries or a 0.15 share of crawled indexable pages. Redirects become medium rather than low when they exceed the larger of 1 entry or half the listed entries. For example, exactly 3 missing entries cannot exceed a threshold that is at least 3 entries.
 Saved sitemap files and entries are joined to crawled pages using the current URL and redirect history. Timeouts and connections refused on otherwise answering hosts are guarded against false dead-entry claims.
-Broken files are high severity. Missing files and dead entries are medium. Several coverage or indexing problems are low. Unreadable results are notices. Keep the response status beside the reported URL during review.
+Broken files are high severity. Missing files and dead entries are medium, although a missing file on a site of 3 pages or fewer is low. Several coverage or indexing problems are low. Unreadable results are notices. Keep the response status beside the reported URL during review.
 A sitemap is a list of addresses, so its value depends on the addresses it actually names. Comparing it with measured responses can reveal stale entries without mistaking a temporary refusal for proof that a page no longer exists.
 List final public indexable URLs. Remove obsolete, redirected and intentionally excluded entries after checking their purpose. Repair the sitemap generator if malformed paths repeat. Investigate refusals and timeouts before deleting entries, then fetch the file again and compare it with a fresh crawl of the affected pages.
 /how-to/sitemap-urls-that-are-not-stale/
@@ -1027,7 +1027,7 @@ Can your analytics tags cover the pages you need?
 It separates missing analytics, consent-gated tags, opaque containers and measured coverage gaps.
 The check uses trackers found in server responses and available browser output. Tag-manager-only setups, tags waiting for consent and recognized built-in analytics receive their own explanations. Comparable readable pages are checked for a tagged share below 0.85. Uneven browser coverage can prevent a fair comparison. Retired Universal Analytics tags are checked separately, with different wording when another analytics tool is present. For example, comparable tagged coverage of exactly 0.85 does not fall below the gap threshold.
 The check uses detected tags, code waiting to load, platform clues and measured browser coverage. It cannot access an analytics account. Check visits and conversions inside the intended service.
-Several missing-tag or coverage findings are high severity. Unclear containers or platform limits can produce notices. A retired tag can be low when another tool is present. Read which tag was found and where it was found.
+Several missing-tag or coverage findings are high severity. Unclear containers, platform limits or an audit with no readable page can produce notices. A retired tag can be low when another tool is present. Read which tag was found and where it was found.
 Finding a tag in HTML shows that it was installed. Event delivery and data quality need their own checks inside the analytics service. Use the named tag to decide what to test next.
 Confirm the analytics tool the business intends to use. Review the named tag and affected templates, checking consent and rendering before adding scripts. Use the tool's own live or debug view to verify events. Remove obsolete tags carefully and retest representative page types after changing shared code.
 /how-to/analytics-findings-name-the-tag/
@@ -1097,7 +1097,7 @@ Write a concise, specific summary of what the page gives a visitor. Remove templ
 onpage.headings
 Do your headings give the page a clear outline?
 It checks missing main headings, distinct repeated main headings and gaps in the outline.
-Pages with readable content are checked for a missing main heading or multiple different main headings. Capitalization and extra spaces are ignored when comparing heading text. A page with at least 300 words and no deeper subheadings can produce a missing-subheading finding. Using a third-level heading with no second-level heading produces a skipped-level notice. The check reads the heading markup. For example, a 300-word article with only a main heading can reach the missing-subheading finding.
+Pages with readable content are checked for a missing main heading or multiple different main headings. Capitalization and extra spaces are ignored when comparing heading text. A page with at least 300 words and no deeper subheadings can produce a missing-subheading finding, unless it is a marked-up forum thread. Using a third-level heading with no second-level heading produces a skipped-level notice. The check reads the heading markup. For example, a 300-word article with only a main heading can reach the missing-subheading finding.
 The check reads headings and word counts on pages with usable content. Repeated copies of the same main-heading text receive different treatment from different main headings. Inspect the outline before changing shared headers.
 Missing main headings are medium, multiple distinct main headings and absent subheadings low, and the skipped-level case a notice. A clean result does not establish that each heading accurately names its section.
 Heading levels describe relationships between parts of a page. Visual styling alone does not provide that structure, so the check looks at actual markup rather than assuming large text is a main heading.
@@ -1457,7 +1457,7 @@ faq_rows("""
 ai.citable_facts
 How much text does a page need for the citable-facts check?|A sampled page needs 250 words or more. The site also needs enough indexable pages and a language the test supports.|condition|250 words
 Does a number alone make my copy a citable fact?|No. Prose needs an attribution pattern as well as a numeric match. A person must still verify the resulting claim.|condition|an attribution pattern
-How serious is a lack of specific claims on my pages?|The result has medium severity when too few sampled pages qualify. It does not predict whether an AI service will quote you.|reports|medium severity
+How serious is a lack of specific claims on my pages?|The result has medium severity when too few sampled pages qualify. A site of articles with nothing for sale gets a low result. It does not predict whether an AI service will quote you.|reports|medium severity
 
 ai.crawler_access
 Which AI search crawlers does this robots check name?|Among the citation crawlers are OAI-SearchBot, PerplexityBot, Meta-WebIndexer and Claude-SearchBot. Training access is considered separately.|condition|OAI-SearchBot, PerplexityBot
@@ -1482,7 +1482,7 @@ Is missing business markup more serious than weak profile coverage?|Yes. The abs
 ai.extractability
 How long must a page be for the question-heading check?|It needs at least 300 words, must be indexable and must use supported prose. Shorter pages do not enter this comparison.|condition|300 words
 Do question headings repeated in every template count?|No. Questions appearing on every substantial page are set aside. Remaining subheadings must meet the question test.|condition|every substantial page
-Does low question-heading coverage mean my answers are wrong?|No. The result is medium severity and describes heading structure. Answer accuracy and likely use by AI services remain unmeasured.|reports|medium severity
+Does low question-heading coverage mean my answers are wrong?|No. The result is medium severity at most and describes heading structure. Answer accuracy and likely use by AI services remain unmeasured.|reports|medium severity
 
 ai.freshness_signal
 Does a date on my website node count as an article date?|No. The date test excludes site-level types. A qualifying date must describe the content itself.|condition|site-level types
@@ -1535,8 +1535,8 @@ Can a profile linked only in my footer count as relevant?|Yes. Repetition across
 Why can social declarations built by scripts produce a notice?|Script-only declarations are handled separately from served sameAs links. The notice keeps that delivery limit visible.|reports|Script-only declarations
 
 content.ai_slop
-How many stock phrases trigger the AI-sounding copy check?|A page must match 2 distinct entries or more from the phrase list. Repetition of a single entry cannot fill that count.|condition|2 distinct entries
-Does a stock-phrase match prove an AI wrote my page?|No. The check reports wording patterns with a medium-severity finding. It cannot determine who or what wrote the text.|reports|medium-severity finding
+How many stock phrases trigger the marketing-phrase check?|A page must match 3 distinct entries or more from the phrase list. Repetition of a single entry cannot fill that count.|condition|3 distinct entries
+Does a stock-phrase match prove an AI wrote my page?|No. The check reports wording patterns with a low-severity finding. It cannot determine who or what wrote the text.|reports|low-severity finding
 Are taxonomy archives included in the stock-copy phrase test?|No. Taxonomy archive URLs are excluded from the prose sample. The test also requires a language it supports.|condition|Taxonomy archive URLs
 
 content.competing_pages
@@ -1633,13 +1633,13 @@ Can a local phone link need international context?|Yes. A local-format target wi
 Does the phone-link check prove the line works?|No. It validates the written link format. Confirm the intended contact route separately.|reports|written link format
 
 cvr.value_prop
-How short can my opening text be before the offer is treated as absent?|Opening text below 25 characters reaches the absent-value finding. The test uses saved text rather than screen position.|condition|25 characters
+How short can my opening text be before the offer is treated as absent?|Opening text below 25 characters reaches the absent-value finding, after a short headline is joined with the text that follows it. The test uses saved text rather than screen position.|condition|25 characters
 Can an opening statement about only the company produce a finding?|Yes. At least 3 inward matches and no outward match can trigger the separate medium result. Adding pronouns alone will not clarify an offer.|condition|3 inward matches
 Does the value-proposition check measure what is above the fold?|No. The physical fold is outside this check. Saved opening text supplies the measured wording.|condition|physical fold
 
 index.broken
 Is an HTTP 403 response the same as a missing page?|No. HTTP status 403 represents a refusal here, while HTTP status 404 represents a missing response. Access restrictions need their own review.|condition|HTTP status 403
-How serious are server errors in the failed-page check?|The result is critical for server errors. Missing addresses, refusals and timeouts have separate treatment.|reports|critical for server errors
+How serious are server errors in the failed-page check?|The result is critical for server errors, except when a page is only temporarily unavailable. Missing addresses, refusals and timeouts have separate treatment.|reports|critical for server errors
 Are challenge pages treated as ordinary broken-page responses?|No. Responses marked as challenges are kept outside the main status groups. They can leave the destination unchecked.|condition|marked as challenges
 
 index.byte_cap
@@ -1690,7 +1690,7 @@ Does an ignored crawl-delay request mean the site blocks every crawler?|No. The 
 index.sitemap
 Can exactly three missing sitemap entries trigger the coverage finding?|No. The threshold is at least 3 entries and the count must exceed it. Larger crawls can raise that threshold through the share rule.|condition|3 entries
 Are refused sitemap requests treated as missing files?|No. Missing and refused sitemap probes are separated. An unreadable result is a notice because file presence may remain unknown.|condition|refused sitemap probes
-Are broken sitemap files more serious than missing sitemap files?|Yes. Broken files get high severity; missing files get medium. Inspect the saved response before deciding which repair applies.|reports|high severity
+Are broken sitemap files more serious than missing sitemap files?|Yes. Broken files get high severity; missing files get medium or low. Inspect the saved response before deciding which repair applies.|reports|high severity
 
 index.soft_404
 What does the saved missing-page probe flag as a soft 404?|The saved probe can identify HTTP status 200 on a missing page where HTTP status 404 was expected. This mismatch gets a medium result.|condition|HTTP status 200
@@ -1958,12 +1958,14 @@ Is a missing twitter:card declaration treated as a serious error?|It is only a n
 
 
 def catalogue() -> list[dict]:
-    """The reference articles cover the checks registered at REVISION."""
-    registered = registry()
+    """The checks with a reference article of their own. Each must still be registered at REVISION."""
+    gone = COPY.keys() - registry().keys()
+    if gone:
+        raise ValueError(f"Reference articles for checks the app no longer has: {sorted(gone)}")
     with (ROOT / "data/checks.csv").open() as handle:
-        rows = [row for row in csv.DictReader(handle) if row["id"] in registered]
-    if len(rows) != len(registered) or {row["id"] for row in rows} != registered.keys():
-        raise ValueError("Missing or duplicate catalogue entries for the pinned check registry")
+        rows = [row for row in csv.DictReader(handle) if row["id"] in COPY]
+    if len(rows) != len(COPY) or {row["id"] for row in rows} != COPY.keys():
+        raise ValueError("Missing or duplicate catalogue entries for the reference articles")
     return rows
 
 

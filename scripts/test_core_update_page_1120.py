@@ -74,11 +74,11 @@ def check_page(raw, audit):
     headings = re.findall(r'<h2>(.*?)</h2>', raw, re.S)
     assert headings[:6] == [
         'Check the dates first', 'Rule out the technical causes',
-        'What we found on a real site', 'What Check Engine cannot tell you',
+        'What we found on a real site', 'What to check by hand',
         'Choose the next check', 'Common questions',
     ], 'section order changed'
     # All cited Google sections, including the first answer, have one dated note.
-    for section in re.split(r'<h2\b[^>]*>.*?</h2>', raw.split('<article>', 1)[1], flags=re.S):
+    for section in re.split(r'<h2\b[^>]*>.*?</h2>', raw.split('<article>', 1)[1].split('</article>', 1)[0], flags=re.S):
         if 'rel="nofollow noopener"' in section and 'faq-item' not in section:
             assert section.count('<p class="verified-note">') == 1, 'expected one source note per section'
             assert "Checked on Google's own pages on 20 November 2026." in section

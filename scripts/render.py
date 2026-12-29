@@ -1106,14 +1106,6 @@ def price_sentence() -> str:
     return founding_price_sentence() if FOUNDING_OPEN else PRICE_COMPACT + "."
 
 
-def faq_answer(answer: str) -> str:
-    """Keep the same following price in FAQ markup and the structured answer."""
-    if SITE_BRAND != "checkengine" or FOUNDING_OPEN:
-        return answer
-    line = price_sentence()
-    return answer.replace(line, line + _then())
-
-
 def prices_ahead() -> str:
     """llms.txt's price line: today's price, then the next dated one, each with its year."""
     return dated_prices(OFFER) or price_sentence()
@@ -2523,7 +2515,7 @@ def render(
     if faq:
         qa = ",".join(
             '{"@type":"Question","name":"' + esc(q) + '",'
-            '"acceptedAnswer":{"@type":"Answer","text":"' + esc(faq_answer(a)) + '"}}'
+            '"acceptedAnswer":{"@type":"Answer","text":"' + esc(a) + '"}}'
             for q, a in faq
         )
         blocks.append(
@@ -2648,11 +2640,6 @@ def render(
 """
 
     html = brand_html(html)
-    if faq:
-        # The raw offer checker pairs this generated marker in both HTML
-        # and FAQ JSON-LD. Leave all other JSON closing tags escaped.
-        marker = _then()
-        html = html.replace(marker.replace("</", "<\\/"), marker)
     if FORMERLY:
         html = html.replace('<div class="foot-bottom">', '<p>' + FORMERLY + '</p><div class="foot-bottom">', 1)
         if (cat, slug) in {("", ""), ("about", "")} and filename == "index.html":

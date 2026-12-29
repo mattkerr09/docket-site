@@ -41,7 +41,7 @@ def ai_sounding_copy() -> Path:
     body = """
 <p class="lede">You drafted some pages with a language model, and now you are wondering whether
 it shows and whether that costs you anything. Docket has a check for it (
-<code>content.ai_slop</code>, "Generic AI-sounding copy"), and the first honest thing to say is
+<code>content.ai_slop</code>, "Generic marketing phrases"), and the first honest thing to say is
 what it cannot do.</p>
 
 <h2>It cannot tell you whether a machine wrote your page</h2>
@@ -58,13 +58,13 @@ unfalsifiable claims about your writing has stopped being useful.</p>
 <h2>What it actually computes</h2>
 
 <p>For every indexable page, Docket lowercases the body text and counts how many phrases from a
-fixed list appear in it. A page is reported only if it carries <strong>two distinct
-phrases</strong> from that list. One is never enough, and the reason is the most interesting thing
-about this check: see below.</p>
+fixed list appear in it. A page is reported only if it carries <strong>three distinct
+phrases</strong> from that list. One or two are never enough, and the reason is the most interesting
+thing about this check: see below.</p>
 
-<p>Where any pages qualify, the check raises a single finding at <strong>medium severity</strong>
-covering all of them, titled that those pages read as generic AI-generated copy. The detail line
-quotes the first phrase it matched and the URL it matched on, so the finding carries its own
+<p>Where any pages qualify, the check raises a single finding at <strong>low severity</strong>
+covering all of them, titled that those pages lean on stock marketing phrases. The detail line
+quotes three of the phrases it matched and the URL it matched them on, so the finding carries its own
 evidence instead of asking you to take it on trust. It is marked as a large piece of work, which
 is honest: rewriting a page is not a settings change.</p>
 
@@ -79,7 +79,7 @@ situations are the things a model cannot invent for you, because it does not kno
 those and the stock phrases tend to fall out on their own, because there is finally something for
 the sentence to be about.</p>
 
-<h2>Why two phrases, and the entry that was removed</h2>
+<h2>Why three phrases, and the entry that was removed</h2>
 
 <p>The threshold is the check's defense against convicting ordinary writing, and it was very
 nearly not enough.</p>
@@ -89,12 +89,13 @@ very long way. It was measured against human-written pages from institutional si
 credit union and a trade union, none of them named here), and it turned up on every one of them. Every other
 marker in the list turned up on none of them. That is not a tell; it is a joint in the language.</p>
 
-<p>Because the check fires on a pair, that one entry was enough to turn a single genuine cliché
+<p>At the time the check fired on a pair, so that one entry was enough to turn a single genuine cliché
 into a conviction. On a large tutorial site, one page was reported on the strength of a real
 cliché in the article and the ordinary idiom <em>in a reader's comment underneath it</em>, so the
 page was judged partly on somebody else's writing. The entry is gone, and the test that removed it
 also asserts that no remaining marker fires on plainly-written institutional English, so the next
-addition has to clear the same bar.</p>
+addition has to clear the same bar. The check now asks for three phrases, which leaves more room for
+a writer who simply likes one of them.</p>
 
 <p>The comment half of that problem is still open and is worth knowing about if you run a blog
 with comments enabled. The text Docket reads includes the comment thread, and no check currently
@@ -104,14 +105,14 @@ knows where the article stops and the readers start.</p>
 
 <p>A long phrase list produces false positives on perfectly good human writing, so the list is
 deliberately small and every entry has to earn its place. The entries that survive are the ones
-that read as machine-written to almost anybody: the stock opener, the stock transition, the stock
+that could sit on any company's page: the stock opener, the stock transition, the stock
 superlative.</p>
 
 <p>There is a small joke in the fact that this page does not quote them. This site runs its own
 copy gate over every page it builds, and that gate bans nearly all of the same phrases as visible
 text, including inside a code block. A page printing the list in full would fail the build that
-published it. If you want the entries, they are legible in the check's source rather than on a
-marketing page, which is where a claim about your writing ought to be auditable from.</p>
+published it. When the check finds them on your site, the report quotes them, which
+is where a claim about your writing ought to be checked.</p>
 
 <h2>What it does not read</h2>
 
@@ -179,7 +180,7 @@ answer can replace, and what defends one, is
 
 <h2>How much to trust this finding</h2>
 
-<p>Medium severity is the right weight for it. This is a heuristic over a small phrase list, it
+<p>Low severity is the right weight for it. This is a heuristic over a small phrase list, it
 knows nothing about authorship, it can still be fooled by a comment thread, and it will miss
 machine-written copy that avoids the stock phrases entirely, which is most of it, and increasingly
 so. A clean result here is not a certificate that your writing sounds human. It only means these
@@ -195,7 +196,7 @@ version of the question is
         cat="learn", slug="ai-sounding-copy",
         title="Does your copy read as AI-written? What Docket checks",
         desc=("Docket's content.ai_slop check detects a register, not authorship. What it "
-              "matches, why it needs two phrases, and what it cannot tell you about "
+              "matches, why it needs three phrases, and what it cannot tell you about "
               "writing."),
         h1="Copy that reads as AI-written, and what Docket can tell you",
         crumb='<a href="/">Docket</a> / <a href="/learn/">Learn</a> / AI-sounding copy',
@@ -207,12 +208,12 @@ version of the question is
              "English stock phrases against your body copy, which is a test of register "
              "rather than of authorship. A human writer fond of stock phrasing fails it; an "
              "edited model draft passes it."),
-            ("What triggers the generic AI copy check?",
-             "A page has to carry two distinct phrases from the check's fixed list before it "
-             "is reported. One is never enough. The finding is raised once at medium "
-             "severity covering every page that matched, and its detail line quotes the "
-             "phrase it found and the page it found it on."),
-            ("Why does it need two phrases rather than one?",
+            ("What triggers the marketing-phrase check?",
+             "A page has to carry three distinct phrases from the check's fixed list before it "
+             "is reported. One or two are never enough. The finding is raised once at low "
+             "severity covering every page that matched, and its detail line quotes three of "
+             "the phrases it found and the page it found them on."),
+            ("Why does it need three phrases rather than one?",
              "Because a single phrase convicts ordinary writing. One entry in the list was a "
              "common English connective that turned up on human-written pages across several "
              "institutional sites while no other marker turned up at all. It was removed, "

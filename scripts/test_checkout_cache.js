@@ -32,7 +32,8 @@ function page(html, key, ms, streaming = false) {
   const copies = Array.from(html.matchAll(/<span data-offer-copy="(\w+)">([^<]+)<\/span>/g),
     ([,kind,text]) => ({...element(text),dataset:{offerCopy:kind},getAttribute:()=>null}));
   const price = prices.find(el => el.app === (key === "download" ? "checkengine" : key));
-  if (!price) {
+  // A page may give its price in a marked sentence instead; check() reads those words too.
+  if (!price && !copies.length) {
     assert.equal(key, "checkengine");
     assert(!guard && html.includes("$39 once"), "only pre-marker pages have no price node");
   }
@@ -76,7 +77,9 @@ function page(html, key, ms, streaming = false) {
     }[s] || [])
   };
   const win = {document:doc, PointerEvent:true, addEventListener, Date:class extends Date {static now(){return ms;}},
-    clearTimeout:id=>timers.delete(id), setTimeout(fn, delay){timers.set(fn,ms+delay); return fn;},
+    clearTimeout:id=>timers.delete(id), 
+    // The same function may wait twice, once for the sale's end and once after a press.
+    setTimeout(fn, delay){const id = () => fn(); timers.set(id,ms+delay); return id;},
     setInterval(){}, clearInterval(){}};
   let onChange;
   win.MutationObserver = class {
@@ -90,12 +93,15 @@ function page(html, key, ms, streaming = false) {
   else assert(tag.includes("sale-bar.js") && !html.includes("offer-change"));
   function fire(type, extra={}) {
     let stopped = false;
+    const waiting = new Set(timers.keys());
     const e = {type, target:link, detail:1, preventDefault(){this.defaultPrevented=true;},
       stopImmediatePropagation(){stopped=true;}, ...extra};
     for (const fn of listeners[type] || []) { fn(e); if (stopped) break; }
     if (type.endsWith("click")) {
       if (!stopped) deliveries.push(link.href);
       if (!e.defaultPrevented) navs.push(link.href);
+      // Buy brings the prices up to date right after the press, in a timer without a delay.
+      for (const [fn, due] of Array.from(timers)) if (!waiting.has(fn) && due === ms) { timers.delete(fn); fn(); }
     }
   }
   return {win, prose, price, prices, copies, link, note, confirm, clock, metadata, schema, banners, fire,
@@ -115,7 +121,7 @@ function page(html, key, ms, streaming = false) {
       ms = to;
       if (wake === "timer") {
         assert(timers.size && Math.min(...timers.values()) <= ms);
-        for (const [fn, due] of Array.from(timers)) if (due <= ms) fn();
+        for (const [fn, due] of Array.from(timers)) if (due <= ms) { timers.delete(fn); fn(); }
       } else if (wake) fire(wake);
     },
     delivered(n) {
@@ -126,7 +132,8 @@ function page(html, key, ms, streaming = false) {
 }
 
 function historical() {
-  const dec = edges[0] + 1000, jan = edges[1];
+  // The dates those two old scripts carry themselves: their New Year sale began on January 1.
+  const dec = edges[0] + 1000, jan = Date.UTC(2027, 0, 1, 5);
   const old = past(legacy,"index.html"), recent = past(base,"index.html");
   const gap = page(old,"checkengine",dec);
   gap.load(oldKit);
@@ -269,8 +276,9 @@ for (const [file, key] of [["index.html","checkengine"], ["pricing/index.html","
       check(p,after);
       assert.equal(p.link.hash,undefined);
     }
-    for (const [at,q] of [[edge-1001,before],[edge-1000,before],[edge-1,before],[edge,after],[edge+1,after],
-                          [edge+999,after],[edge+1000,after],[edge+1001,after]]) {
+    // The Holiday sale ends one second before the New Year sale starts, so each moment is looked up on its own.
+    for (const at of [-1001,-1000,-1,0,1,999,1000,1001].map(ms => edge + ms)) {
+      const q = expected[edges.filter(e => e <= at).length];
       for (const app of ["checkengine","crisp","outlier"]) {
         const st = kit.state(at,app);
         assert.equal(st?.code || null,q.code);

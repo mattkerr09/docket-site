@@ -81,7 +81,7 @@ stay with Screaming Frog, because its free version may be all you need.</p>
 </ul>
 {_table()}
 <h2>Who should stay with Screaming Frog</h2>
-<p>Stay if crawling is your job. Screaming Frog is the better choice for raw crawl data, custom extraction and very large sites, and Check Engine has no custom extraction.
+<p>Stay if crawling is your job. Screaming Frog is the better choice for raw crawl data and very large sites. Both can collect a detail of your choice from every page, by CSS selector or XPath.
 Stay, too, if the free version covers your whole site. Switch if you open the crawl, see thousands of rows and still do not know what to do next.</p>
 {checked('Screaming Frog', *_SF.sources, read=_SF.read)}
 <h2>We ran two of them on the same site</h2>

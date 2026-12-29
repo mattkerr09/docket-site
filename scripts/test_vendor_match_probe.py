@@ -31,9 +31,15 @@ def sidecar(directory: pathlib.Path, body: str) -> None:
 
 
 class VendorProbe(unittest.TestCase):
-    def ask(self, body: str) -> tuple:
+    SOURCE = 'BASE = _server("MADE_UP_ADDRESS", "https://live.dodopayments.com")\n'
+
+    def ask(self, body: str, source: str = SOURCE) -> tuple:
         with tempfile.TemporaryDirectory(prefix="vendor-probe-dist.") as tmp:
-            dist = pathlib.Path(tmp)
+            app = pathlib.Path(tmp)
+            dist = app / "dist"
+            dist.mkdir()
+            (app / "backend/seo_engine").mkdir(parents=True)
+            (app / "backend/seo_engine/licence.py").write_text(source, encoding="utf-8")
             sidecar(dist, body)
             request_log = dist / 'request.log'
             shim = dist / 'sitecustomize.py'
@@ -71,9 +77,9 @@ class VendorProbe(unittest.TestCase):
     def test_a_vendor_free_refusal_is_read_from_where_the_request_goes(self):
         vendor, why = self.ask(
             "import os, urllib.request, urllib.error\n"
-            "if 'DOCKET_DODO_API_BASE' not in os.environ:\n"
+            "if 'MADE_UP_ADDRESS' not in os.environ:\n"
             f"    print({PLAIN_REFUSAL!r})\n    raise SystemExit(0)\n"
-            "req = urllib.request.Request(os.environ['DOCKET_DODO_API_BASE'] + '/licenses/activate',"
+            "req = urllib.request.Request(os.environ['MADE_UP_ADDRESS'] + '/licenses/activate',"
             " data=b'{}', method='POST')\n"
             "try:\n    urllib.request.urlopen(req, timeout=10)\nexcept urllib.error.URLError:\n    pass\n"
             f"print({PLAIN_REFUSAL!r})"
@@ -84,6 +90,12 @@ class VendorProbe(unittest.TestCase):
         vendor, why = self.ask(f"print({PLAIN_REFUSAL!r})")
         self.assertEqual(vendor, "", "nothing was compared, so it must not name a vendor")
         self.assertIn("sent no request", why)
+
+    def test_a_source_that_names_no_address_or_two_is_not_a_pass(self):
+        for source in ("", self.SOURCE + self.SOURCE.replace("MADE_UP", "SECOND")):
+            vendor, why = self.ask(f"print({PLAIN_REFUSAL!r})", source)
+            self.assertEqual(vendor, "", source)
+            self.assertIn("nothing could be asked", why)
 
     def test_the_probe_never_touches_the_real_home(self):
         with tempfile.TemporaryDirectory(prefix='vendor-probe-caller.') as home, patch.dict(os.environ, {'HOME': home}):

@@ -562,14 +562,33 @@ class HostPageTests(unittest.TestCase):
                 self.assertEqual(buy['href'], render.checkout_url(src))
                 self.assertEqual((buy['data-ev'], buy['data-ev-button']), ('Buy', src))
                 self.assertEqual(buy['data-ev-price'], str(render.PRICE_TODAY))
+                # The footer's affiliate link is on every page (22 December 2026). It is
+                # allowed there only, at that one address.
+                affiliate = [a for footer in doc.root.all('footer') for a in footer.all('a')
+                             if a.attrs.get('href') == 'https://kerrandcompanyholdings.com/affiliates/']
+                self.assertLessEqual(len(affiliate), 1)
                 for link in doc.root.all('a'):
+                    if any(link is allowed for allowed in affiliate):
+                        continue
                     href = link.attrs.get('href', '')
                     domain = (urlsplit(href).hostname or '').lower()
                     self.assertFalse(any(domain == s or domain.endswith('.' + s)
                                          for s in (*SIBLINGS, 'kerrandcompanyholdings.com')))
                     if domain.endswith('.kerrco.workers.dev'):
                         self.assertEqual(href, render.download_url(src))
-                value = normal(text(article(doc)))
+                # The one buy line near the top is page frame: it must carry today's
+                # offer and sit before the first section. The closing box carries it once more.
+                raw = self.raw[self.key(page)]
+                top = re.findall(r'<div class="top-buy" data-kc-cta>.*?</div>', raw, re.S)
+                self.assertEqual(len(top), 1)
+                self.assertLess(raw.index(top[0]), raw.index('<h2'))
+                self.assertIn(render.OFFER['text'], normal(text(Document(top[0]).root)))
+                # The price after the sale is allowed only as the exact line in its own element.
+                then = r'<(span|strong) data-sale-then>(.*?)</\1>'
+                for _tag, later in re.findall(then, raw):
+                    self.assertEqual(later, ' ' + render.OFFER['then'])
+                framed = re.sub(then, '', raw.replace(top[0], ''))
+                value = normal(text(article(Document(framed))))
                 value = value.replace("Two of the three sites may be Vercel's own products, "
                                       'so read the rows before generalising.', '')
                 self.assertIsNone(BANNED.search(value))

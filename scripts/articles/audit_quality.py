@@ -80,7 +80,7 @@ tool in that one run than in ten against a healthy site.</p>
     return render(
         cat="learn", slug="audit-tool-accuracy",
         title="How to tell whether an audit tool is lying to you",
-        desc="Four questions to ask before you act on any finding.",
+        desc="Four questions to ask before you act on any finding in an SEO audit, and how to spot a report that claims more than the tool read.",
         h1="How to tell whether an audit tool is lying to you",
         crumb='<a href="/">Docket</a> / <a href="/learn/">Learn</a> / Audit accuracy',
         body=body,

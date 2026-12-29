@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 
 from articles import comparisons as C
 from test_measured_answers import FAQ_ROW, Visible
+from verify_offer_matches_clock import THEN
 from test_real_questions_1120 import check_article_date, article_html, prose, schemas, shingles, similarity
 from test_thank_you_review_ask import environment, protected_state, run, scratch_copy
 
@@ -75,7 +76,8 @@ def check_page(raw):
     faqs = schemas(raw, 'FAQPage')
     assert len(faqs) == 1, 'FAQ schema missing'
     qa = faqs[0]['mainEntity']
-    visible = FAQ_ROW.findall(raw)
+    # The next price stands on the page only, in its own marked element, never in the data for Google.
+    visible = FAQ_ROW.findall(THEN.sub('', raw))
     expected = [(Visible(q['name']).text(), Visible(q['acceptedAnswer']['text']).text()) for q in qa]
     assert [(Visible(q).text(), Visible(a).text()) for q, a in visible] == expected, 'FAQ schema differs'
     answers = dict(expected)

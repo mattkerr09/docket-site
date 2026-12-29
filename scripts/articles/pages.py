@@ -836,8 +836,8 @@ name and logo go on the client PDF, under Reports and then Report branding.</p>
         cat="for", slug="agencies",
         title=f"White-label SEO audit tool for agencies ({year})",
         modified="2026-12-22",  # the batch-edition form came off on 16 Dec 2026 (it had collected no addresses); before that, report branding (1.3.147)
-        desc=(f"{_R.price_sentence()} White-label SEO audits for agencies. Put your name and logo on PDF and HTML reports. "
-              "Audit as many client sites as you like."),
+        desc=(f"{_R.price_sentence()} White-label SEO audits for agencies: your name and logo on PDF and HTML reports, "
+              "for as many client sites as you like."),
         h1="A white-label SEO audit tool for agencies",
         crumb='<a href="/">Docket</a> / <a href="/for/">For you</a> / Agencies',
         body=body,
@@ -1210,11 +1210,11 @@ visible rating while the rendered page is perfectly compliant. Docket marks it
 &ldquo;unconfirmed&rdquo; until it has seen the page the way a visitor does. Run <code>--render</code> and the question is settled either
 way.</p>
 
-<h2>Where a competitor is better for this</h2>
+<h2>Collect the price and the SKU from every product page</h2>
 
-<p>If what you need is to pull the price, the availability and the SKU off every product page
-and diff them against your feed, <a href="/vs/screaming-frog-alternative/">Screaming Frog</a>
-does that with custom extraction.</p>
+<p>The paid version collects up to 10 details from every page it reads. Give each one a name and a CSS selector or an
+XPath expression, such as the price, the availability and the SKU, and save them as one CSV table to compare with your
+feed. <a href="/vs/screaming-frog-alternative/">How that compares with Screaming Frog</a>.</p>
 
 <p>For keyword and competitor product research, Ahrefs and Semrush own search-volume indexes
 that Docket has no equivalent of and is not trying to build.</p>
@@ -1263,8 +1263,8 @@ and is noticed the latest.</p>
              "visible rating and the rendered page is fine. Check the rendered page before "
              "believing any tool that accuses you of this."),
             ("Can Docket extract prices from every product page?",
-             "No. Screaming Frog does that with custom extraction and it is the right tool "
-             "for auditing a catalog against a feed."),
+             "Yes. In the paid version, give the price a name and a CSS selector or an XPath "
+             "expression. Docket collects it from every page it reads and saves a CSV table."),
         ],
     )
 

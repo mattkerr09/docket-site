@@ -28,7 +28,7 @@ FACTS = {
         "anchor share of at least 0.6", "at least 4 words",
         "Indexable page prose supplies word counts.", "text arrives by JavaScript is skipped",
         "has almost no content", "are thin", "search or utility page is indexable",
-        "almost nothing", "little beyond the headlines", "Utility and sparse archive findings are low",
+        "almost nothing", "little beyond the headlines", "Utility, short product and sparse archive findings are low",
     ),
     "index-canonical-conflict": (
         "intended for search and have a canonical in both its HTTP Link header and its HTML",

@@ -5,7 +5,7 @@ import re
 from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
-from render import BASE, DMG, SITE, WIN_SETUP, PRICE_COMPACT, PRICE_STR
+from render import BASE, DMG, SITE, WIN_SETUP, PRICE_COMPACT, PRICE_STR, OFFER
 from test_buy_links_stay_on_our_domain import Anchors
 from test_real_questions_1120 import article_html, prose
 from test_sale_bar_tag import TAG as SALE_BAR_TAG
@@ -72,7 +72,11 @@ def main():
             assert link['data-ev'] == 'Download' and link['data-ev-button'] == tag, link
             downloads.add((tag, target))
         assert downloads == {(source + '-mac', DMG), (source + '-win', WIN_SETUP)}, route
-        assert PRICE_COMPACT in copy and set(re.findall(r'\$\s?\d+(?:[,.]\d+)*', copy)) == {PRICE_STR}, route
+        # The price after the sale is allowed only as the exact line in its own element.
+        after = r'<(span|strong) data-sale-then>(.*?)</\1>'
+        assert all(later == ' ' + OFFER['then'] for _, later in re.findall(after, raw)), route
+        today = prose(re.sub(after, '', raw))
+        assert PRICE_COMPACT in today and set(re.findall(r'\$\s?\d+(?:[,.]\d+)*', today)) == {PRICE_STR}, route
         assert all(char not in title + desc + copy for char in '\u2014\u2013!'), route
         assert any(all(phrase in paragraph for phrase in (
             'this is an audit of', 'website, not of', 'google listing',
@@ -99,7 +103,8 @@ def main():
         link = re.compile(r'href="' + re.escape(route) + r'["#?]')
         inbound[route] = sum(bool(link.search(page.read_text(encoding='utf-8')))
                              for page in SITE.rglob('index.html'))
-    assert inbound == {COMPARISON: 12, AGENCIES: 10}, inbound
+    # A floor, set at the number of pages linking here on 28 December 2026.
+    assert inbound[COMPARISON] >= 14 and inbound[AGENCIES] >= 13, inbound
 
     # Count links in article paragraphs separately from shared footer links.
     ahrefs = '/vs/ahrefs-site-audit-alternative/'
@@ -107,7 +112,8 @@ def main():
     crawler_guides = ('/learn/ai-crawlers-and-sitemaps/', '/tools/ai-crawler-checker/')
     referrals = {
         COMPARISON: (ahrefs, seoptimer),
-        ahrefs: ('/best/screaming-frog-alternatives/', seoptimer),
+        # The 22 December rewrite of the Screaming Frog alternatives page dropped its link here.
+        ahrefs: ('/vs/screaming-frog-alternative/', seoptimer),
         '/how-to/backlink-audit/': (ahrefs, '/learn/internal-link-equity/'),
         '/how-to/redirect-http-to-https/': ('/how-to/fix-meta-refresh-redirects/', '/how-to/fix-missing-security-headers/'),
         '/ai-crawlers/exasearchbot/': crawler_guides,

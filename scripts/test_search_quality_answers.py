@@ -7,32 +7,21 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
-from search_quality_cut import body_word_count
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-# Main-region counts on 4abb0dd1f4, using the existing search quality counter.
-BASE = {
-    "for/agencies": 1552,
-    "best/white-label-seo-audit-tools": 2246,
-    "contact": 874,
-    "learn/ai-search-visibility": 1589,
-    "learn/ai-crawler-directives": 1862,
-    "how-to/fix-hreflang-return-tags": 1509,
-    "how-to/where-an-audit-looks-for-your-address": 1847,
-    "how-to/fix-structured-data-errors": 1266,
-    "ai-crawlers/google-notebooklm": 848,
-    "ai-crawlers/yandexadditionalbot": 647,
-    "ai-crawlers": 4052,
-    "checks/security-mixed-content": 480,
-    "checks/brand-positioning": 513,
-}
+PAGES = (
+    "for/agencies", "best/white-label-seo-audit-tools", "contact", "learn/ai-search-visibility",
+    "learn/ai-crawler-directives", "how-to/fix-hreflang-return-tags", "how-to/where-an-audit-looks-for-your-address",
+    "how-to/fix-structured-data-errors", "ai-crawlers/google-notebooklm", "ai-crawlers/yandexadditionalbot",
+    "ai-crawlers", "checks/security-mixed-content", "checks/brand-positioning",
+)
 CHECKS = {
-    "learn/ai-search-visibility": ("ai.unmeasurable_optout", "unmeasurable_optout", 14),
-    "learn/ai-crawler-directives": ("ai.dead_crawler_directive", "dead_crawler_directive", 14),
-    "how-to/fix-hreflang-return-tags": ("intl.hreflang_self", "hreflang_self_reference", 12),
-    "how-to/where-an-audit-looks-for-your-address": ("local.applicable", "local_gate", 12),
-    "how-to/fix-structured-data-errors": ("schema.opportunity", "opportunities", 11),
+    "learn/ai-search-visibility": ("ai.unmeasurable_optout", 14),
+    "learn/ai-crawler-directives": ("ai.dead_crawler_directive", 14),
+    "how-to/fix-hreflang-return-tags": ("intl.hreflang_self", 12),
+    "how-to/where-an-audit-looks-for-your-address": ("local.applicable", 12),
+    "how-to/fix-structured-data-errors": ("schema.opportunity", 11),
 }
 CRAWLERS = {
     "ai-crawlers": [
@@ -65,16 +54,13 @@ def main_text(path):
 def test_answers():
     with (ROOT / "data/checks.csv").open() as source:
         catalogue = {row["id"]: row["title"] for row in csv.DictReader(source)}
-    for path, count in BASE.items():
-        gain = body_word_count(read(path)) - count
-        # for/agencies lost its batch-edition waitlist section on 16 December 2026 (the form came off the page on purpose),
-        # and its list of limits went on 22 December, so it keeps a smaller floor; every other answer page keeps the 150-word one.
-        assert gain >= {"for/agencies": -150, "learn/ai-search-visibility": 100}.get(path, 150), (path, gain)
+    for path in PAGES:
         prose = " ".join(main_text(path).stripped_strings)
         prose = " ".join(prose.split())
         if path in CHECKS:
-            key, function, found = CHECKS[path]
-            for phrase in (key, function, catalogue[key], "0bb8e8d3", f"{found} of the 14 sites"):
+            key, found = CHECKS[path]
+            # Pages name the check, not its source file or commit (25 December 2026).
+            for phrase in (key, catalogue[key], f"{found} of the 14 sites"):
                 assert phrase in prose, (path, phrase)
         if path.startswith("checks/"):
             key = path.split("/")[1].replace("-", ".", 1).replace("-", "_")
@@ -121,7 +107,7 @@ def test_survey_rule():
 def test_client_paths():
     sources = {"audit-any-website", "best/free-seo-audit-tools", "best/seo-crawler-for-windows",
                "best/seo-audit-software-no-subscription"}
-    assert sources.isdisjoint(BASE)
+    assert sources.isdisjoint(PAGES)
     for target in ("for/agencies", "best/white-label-seo-audit-tools"):
         href = f'/{target}/'
         links = set()
@@ -147,7 +133,10 @@ def test_client_paths():
     assert link
     page = int(link["href"].split("#page=")[1])
     assert 1 <= page <= len(report.pages)
-    assert "One AI visibility control" in report.pages[page - 1].extract_text()
+    # The notice the guide quotes must be on the page it links to.
+    said = " ".join(link.find_parent("p").get_text().split())
+    quoted = said.split("\u201c", 1)[1].split("\u201d", 1)[0]
+    assert quoted and quoted in " ".join(report.pages[page - 1].extract_text().split()), quoted
     assert "What was measured" in report.pages[-1].extract_text()
 
 

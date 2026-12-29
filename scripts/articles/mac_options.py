@@ -37,7 +37,7 @@ YEARS = 3
 _MORE = [next(t for t in ALTERNATIVES + CRAWLERS if t.name == name) for name in ("BumbleCrawl", "Netpeak Spider", "SiteOne Crawler")]
 _MORE_FREE = {"BumbleCrawl": "Every feature, up to 500 URLs a crawl", "Netpeak Spider": "Up to 500 URLs a crawl",
               "SiteOne Crawler": "All of it, as a desktop app or a command-line tool"}
-_MORE_FOR = {"BumbleCrawl": "you want crawl data and custom extraction, bought once for one computer",
+_MORE_FOR = {"BumbleCrawl": "you want raw crawl data, bought once for one computer",
              "Netpeak Spider": "you want a crawler with a lifetime license beside its yearly plan",
              "SiteOne Crawler": "you want a free technical report, with security headers and accessibility in it"}
 

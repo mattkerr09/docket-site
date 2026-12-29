@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from offer_browser import launch
+from offer_browser import launch_sealed
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 ORIGIN = "https://check-engine.test"
@@ -156,7 +156,7 @@ def check_pages(browser):
 
 
 def run(pw):
-    browser = launch(pw, persistent_scrollbars=True)
+    browser = launch_sealed(pw, persistent_scrollbars=True)
     try:
         check_pages(browser)
     finally:

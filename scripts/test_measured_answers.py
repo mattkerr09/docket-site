@@ -84,6 +84,25 @@ def article(raw):
 
 
 
+def without_download_frame(preceding):
+    """The download page opens with its two buttons and the price box, set beside the heading (27 December 2026).
+
+    Only that frame is left out: no heading in it, and no paragraph but its own few lines.
+    """
+    frame = re.search(r'<div class="free-dl" data-kc-cta>.*?<div id="buy" data-kc-cta>.*?<div class="wrap">',
+                      preceding, re.S)
+    if not frame:
+        return preceding
+    assert not re.search(r'<h[1-6]\b', frame[0]), 'heading in the download frame'
+    lines = [(attrs, Visible(body).text()) for attrs, body in re.findall(r'<p\b([^>]*)>(.*?)</p>', frame[0], re.S)]
+    classes = [re.search(r'class="([^"]*)"', attrs) for attrs, _ in lines]
+    assert [found[1] if found else '' for found in classes] == [
+        'free-dl-line', '', 'price-req', 'price-req', 'hero-note price-anchor', 'hero-note'], \
+        'unexpected paragraph in the download frame'
+    assert lines[1][1].startswith('Pro shows how to fix every problem'), 'unexpected paragraph in the download frame'
+    return preceding.replace(frame[0], '')
+
+
 def check_answer(raw, spec, site, published):
     _generator, label, facts = spec
     matches = list(ANSWER.finditer(raw))
@@ -96,6 +115,8 @@ def check_answer(raw, spec, site, published):
     # It is the first body paragraph after the byline, ahead of the old lede.
     preceding = raw[h1.end():match.start()]
     preceding = re.sub(r'<p class="byline">.*?</p>', '', preceding, flags=re.S)
+    if _generator == 'scripts/articles/pages.py':
+        preceding = without_download_frame(preceding)
     assert not Visible(preceding).text(), 'answer must come before other body prose'
     answer = Visible(match.group(1))
     text = answer.text()
