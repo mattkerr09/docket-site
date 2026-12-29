@@ -15,6 +15,7 @@ from __future__ import annotations
 from read_next import read_next
 
 from html import escape
+import hashlib
 from pathlib import Path
 import math
 import datetime as _dt
@@ -1969,8 +1970,14 @@ PLAUSIBLE_STUB = (
     'plausible.init()\n'
 )
 
+CHAT_CLEAR_TAG = ""
+if SITE_BRAND == "checkengine":
+    chat_clear_version = hashlib.sha256((SITE / "js/chat-clear.js").read_bytes()).hexdigest()[:12]
+    CHAT_CLEAR_TAG = f'<script src="/js/chat-clear.js?v={chat_clear_version}" defer></script>\n'
+
 WIDGETS = (
     '<!-- Privacy-friendly analytics by Plausible -->\n'
+    + CHAT_CLEAR_TAG +
     # The assistant. One widget served from the worker, one factbase per site,
     # so nothing about prices or terms is duplicated into this repo.
     '<script src="https://kerr-lead-agent.kerrco.workers.dev/embed.js" defer></script>\n'

@@ -62,6 +62,7 @@ SCRIPTS = {
     # The New Year sale bar (Matthew, 27 December); its address carries the file's own number.
     "/js/year-sale.js?v=" + hashlib.sha256((ROOT / "site/js/year-sale.js").read_bytes()).hexdigest()[:12],
 }
+CHAT_CLEAR = "/js/chat-clear.js?v=" + hashlib.sha256((ROOT / "site/js/chat-clear.js").read_bytes()).hexdigest()[:12]
 
 
 class Page(HTMLParser):
@@ -304,9 +305,21 @@ class NewHomeTests(unittest.TestCase):
         self.assertNotIn("autoplay", video)
         self.assertIn("controls", video)
 
-    def test_only_original_script_loads_and_one_preload(self):
+    def test_approved_script_loads_and_one_preload(self):
         page = Page(HTML)
-        self.assertCountEqual([attrs["src"] for attrs in page.attrs("script") if "src" in attrs], SCRIPTS)
+        sources = [attrs["src"] for attrs in page.attrs("script") if "src" in attrs]
+        self.assertCountEqual([src for src in sources if src != CHAT_CLEAR], SCRIPTS)
+        embed = "https://kerr-lead-agent.kerrco.workers.dev/embed.js"
+        if CHAT_CLEAR in sources:
+            self.assertEqual(sources.count(CHAT_CLEAR), 1)
+            self.assertLess(sources.index(CHAT_CLEAR), sources.index(embed))
+        # Source-only jobs build in scratch until the release owner syncs site/.
+        widget_scripts = Page(render.WIDGETS).attrs("script")
+        if render.SITE_BRAND == "checkengine":
+            self.assertEqual(widget_scripts[0], {"src": CHAT_CLEAR, "defer": None})
+            self.assertEqual(widget_scripts[1]["src"], embed)
+        else:
+            self.assertEqual(widget_scripts[0]["src"], embed)
         self.assertEqual(HTML.count(CHECKOUT_TAG), 1)
         links = page.attrs("link")
         [preloaded] = [a for a in links if a["rel"] == "preload"]
