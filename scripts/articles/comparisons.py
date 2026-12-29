@@ -19,7 +19,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from brand import FORMER_ADDRESS_SENTENCE  # noqa: E402
 import facts as F  # noqa: E402
-from windows_test import CE_SECONDS  # noqa: E402
 from render import SITE_BRAND, check_engine_answer, recorded_with
 from render import (_human_date, speed_words, BETA_NOTE, FREE_CLAUSE, FOUNDING_OPEN, MAC_HW, MACOS, N_CHECKS, LATER_PRICE, PRICE_COMPACT, PRICE_TODAY, RELEASE,  # noqa: E402
                     price, price_note_html, render, buy_block, rival_monthly_range, COMPETITORS,
@@ -997,6 +996,7 @@ def _verified_note(key: str, closing: str = _DEFAULT_CLOSING) -> str:
 
 _LARGE = json.loads((Path(__file__).resolve().parents[2] / "data" / "real-questions-2026-12-22-one-time" / "audit.json").read_text(encoding="utf-8"))
 
+_CE_WINDOWS_SECONDS = round(json.loads((Path(__file__).resolve().parents[2] / "data" / "windows-crawl-test-2026-12-22.json").read_text(encoding="utf-8"))["check_engine"]["seconds"])
 
 def screaming_frog() -> Path:
     # WHAT-WORKS-2026-11-02 pass (CEO, 2026-11-04: "screaming frog alternative", about 880 searches a month, rated
@@ -1076,7 +1076,7 @@ and UTM parameters on internal links.</li>
 <tr><td>Scheduled re-audits</td><td class="yes">Yes, while the app is open</td><td>Scheduling in the paid tier, and it runs headless</td></tr>
 </tbody></table></div>
 
-<p>On a larger site: Check Engine {_LARGE["version"]} read {_LARGE["addresses"]} page addresses of crispvideo.app, a site we own, in {_LARGE["seconds"]} seconds, using about {_LARGE["peak_memory_mb"]} MB of memory ({_LARGE["read_day"]}, {_LARGE["computer"]}). On a Windows cloud server it finished one of our sites in {CE_SECONDS} seconds (one run).</p>
+<p>On a larger site: Check Engine {_LARGE["version"]} read {_LARGE["addresses"]} page addresses of crispvideo.app, a site we own, in {_LARGE["seconds"]} seconds, using about {_LARGE["peak_memory_mb"]} MB of memory ({_LARGE["read_day"]}, {_LARGE["computer"]}). On a Windows cloud server it finished one of our sites in {_CE_WINDOWS_SECONDS} seconds (one run).</p>
 <p>Check Engine SEO was formerly called Docket SEO. It runs on Mac and Windows, and it is {PRICE_COMPACT}.</p>
 
 <h2>Where the technical depth is equal</h2>
