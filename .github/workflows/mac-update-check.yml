@@ -1,8 +1,9 @@
 name: mac-update-check
 
 # An installed copy updates itself on a clean Mac, Apple silicon and Intel: the released app is installed with everything a
-# customer has, an exact copy of the update file is offered on this machine only, and the app downloads the published build,
+# customer has, an exact copy of the update file is offered on this machine only, and the app downloads the new build,
 # checks its signature and reopens. Everything the person had must still be there. Runs on a push to this branch.
+# Part "audit": a site check is running when Update is pressed. Part "quiet": nothing is running.
 # The check's own files come from a DRAFT release and must match their SHA-256 before anything runs. Results go back there.
 on:
   push:
@@ -12,9 +13,9 @@ permissions:
   contents: write # a draft release can be read only with this, and the results are added to it
 
 env:
-  DRAFT: mac-check-1.3.181-177
-  PUBLISHED: v1.3.181
-  CHECK_SHA256: 6328f57fd44bb17d7ee0fa9b45439d58da4f9e29fc5cea864c02567a9b76f79c
+  DRAFT: mac-check-1.3.182-181
+  PUBLISHED: v1.3.182
+  CHECK_SHA256: 6289592b9d13fa519374e11ea6e3136be672c6d18c45b72b436ac54a6f32aa70
 
 jobs:
   check:
@@ -22,14 +23,16 @@ jobs:
       fail-fast: false
       matrix:
         machine: [macos-15-intel, macos-15]
+        part: [audit, quiet]
     runs-on: ${{ matrix.machine }}
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
-      - name: Fetch the check and the published build
+      - name: Fetch the check and the new build
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
           test "$(gh release view "$DRAFT" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
           mkdir "$RUNNER_TEMP/offered" "$RUNNER_TEMP/check" "$RUNNER_TEMP/in"
           gh release download "$DRAFT" -R "$GITHUB_REPOSITORY" -D "$RUNNER_TEMP/in" -p check.zip
@@ -41,6 +44,7 @@ jobs:
         env:
           DOCKET_NO_COUNTS: "1"
           OFFERED: ${{ runner.temp }}/offered
+          MODE: ${{ matrix.part }}
         run: python3 -u "$RUNNER_TEMP/check/run.py"
       - name: Put the results into the draft
         if: ${{ !cancelled() && steps.walk.outcome != 'skipped' }}
@@ -50,7 +54,7 @@ jobs:
           set -euo pipefail
           mkdir "$RUNNER_TEMP/out"
           cd "$RUNNER_TEMP/mac-check"
-          for f in *.png *.log kept.json; do if [ -f "$f" ]; then cp "$f" "$RUNNER_TEMP/out/"; fi; done
-          zip="$RUNNER_TEMP/result-${{ matrix.machine }}-$GITHUB_RUN_ID.zip"
+          for f in *.png *.log again-*; do if [ -f "$f" ]; then cp "$f" "$RUNNER_TEMP/out/"; fi; done
+          zip="$RUNNER_TEMP/result-${{ matrix.machine }}-${{ matrix.part }}-$GITHUB_RUN_ID.zip"
           ditto -c -k "$RUNNER_TEMP/out" "$zip"
           gh release upload "$DRAFT" "$zip" -R "$GITHUB_REPOSITORY"
