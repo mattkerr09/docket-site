@@ -76,6 +76,8 @@ def check_page(destination, route, src, lead, base_count):
         expected.update(PRICING_AUDIT_LINKS)
     if route == "download":
         expected.update(DOWNLOAD_FREE_LINKS)
+        # 29 Dec 2026 (CEO GO): one line on the download page names two pages a buyer choosing an app reads.
+        expected.update({"/best/seo-audit-software-no-subscription/": 1, "/best/free-seo-audit-tools/": 1})
         # 22 Dec 2026: the crawl size section no longer sends a buyer to a rival.
         expected.subtract({"/vs/screaming-frog-alternative/": 1})
         expected = +expected
