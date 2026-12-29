@@ -1076,7 +1076,7 @@ and UTM parameters on internal links.</li>
 <tr><td>Scheduled re-audits</td><td class="yes">Yes, while the app is open</td><td>Scheduling in the paid tier, and it runs headless</td></tr>
 </tbody></table></div>
 
-<p>On a larger site: Check Engine {_LARGE["version"]} read {_LARGE["addresses"]} page addresses of crispvideo.app, a site we own, in {_LARGE["seconds"]} seconds, using about {_LARGE["peak_memory_mb"]} MB of memory ({_LARGE["read_day"]}, {_LARGE["computer"]}). On a Windows cloud server it finished one of our sites in {_CE_WINDOWS_SECONDS} seconds (one run).</p>
+<p data-run-summary="true">On a larger site: Check Engine {_LARGE["version"]} read {_LARGE["addresses"]} page addresses of crispvideo.app, a site we own, in {_LARGE["seconds"]} seconds, using about {_LARGE["peak_memory_mb"]} MB of memory ({_LARGE["read_day"]}, {_LARGE["computer"]}). On a Windows cloud server it finished one of our sites in {_CE_WINDOWS_SECONDS} seconds (one run).</p>
 <p>Check Engine SEO was formerly called Docket SEO. It runs on Mac and Windows, and it is {PRICE_COMPACT}.</p>
 
 <h2>Where the technical depth is equal</h2>

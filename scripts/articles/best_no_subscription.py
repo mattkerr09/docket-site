@@ -171,7 +171,7 @@ def build() -> Path:
     body = f'''
 <p id="check-engine-answer">{check_engine_answer()}</p>
 <p class="ownership">{OWNERSHIP}</p>
-<p>Try it free first: the free version checks your whole site and shows your score, every problem by name and the main one with its fix. In our run on {RUN['read_day']}, Check Engine {RUN['version']} read {RUN['addresses']} page addresses in {RUN['seconds']} seconds (Mac Studio M1 Ultra, 64 GB; a smaller computer may take longer).</p>
+<p data-run-summary="true">Try it free first: the free version checks your whole site and shows your score, every problem by name and the main one with its fix. In our run on {RUN['read_day']}, Check Engine {RUN['version']} read {RUN['addresses']} page addresses in {RUN['seconds']} seconds (Mac Studio M1 Ultra, 64 GB; a smaller computer may take longer).</p>
 <p id="measured-answer">Yes, you can buy an SEO audit tool once. We found {COUNT}, for Mac, Windows or the browser, and two more that are free. Pick by what you need:</p>
 {_picks()}
 <h2>{COUNT.capitalize()} tools you pay for once</h2>
