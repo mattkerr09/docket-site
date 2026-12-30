@@ -106,6 +106,10 @@ echo "==> quality gate"
 # only thing standing between a bad edit and the live site.
 "$PY" scripts/lint.py site
 
+echo "==> selling-words gate"
+# Matthew, 29 December 2026: no page goes out that lost a fact, price, rival name or heading without the CEO's row.
+"$PY" -B "$HOME/ops/bin/ceo/selling-pages.py" --before checkengineseo.com site || { echo "  refusing to deploy: selling pages are red"; exit 1; }
+
 echo "==> contact gate"
 # The footer advertised hello@scoutseo.app on all 25 pages and the domain has
 # no MX record, so every message anyone sent bounced to them silently. A dead
