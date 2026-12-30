@@ -1963,10 +1963,9 @@ PLAUSIBLE_STUB = (
     'plausible.init()\n'
 )
 
-CHAT_CLEAR_TAG = ""
-if SITE_BRAND == "checkengine":
-    chat_clear_version = hashlib.sha256((SITE / "js/chat-clear.js").read_bytes()).hexdigest()[:12]
-    CHAT_CLEAR_TAG = f'<script src="/js/chat-clear.js?v={chat_clear_version}" defer></script>\n'
+chat_clear_version = hashlib.sha256((SITE / "js/chat-clear.js").read_bytes()).hexdigest()[:12]
+chat_footer_only = '' if SITE_BRAND == "checkengine" else ' data-footer-only'
+CHAT_CLEAR_TAG = f'<script src="/js/chat-clear.js?v={chat_clear_version}" defer{chat_footer_only}></script>\n'
 
 WIDGETS = (
     '<!-- Privacy-friendly analytics by Plausible -->\n'

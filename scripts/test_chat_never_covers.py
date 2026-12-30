@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the closed chat launcher in WebKit with every request served offline."""
+"""Check the chat launcher and footer control in WebKit with every request served offline."""
 import argparse
 import os
 from pathlib import Path
@@ -26,11 +26,14 @@ EMBED = r"""
       border:0;border-radius:100px;background:#111114;color:#fff;font-size:.88rem;font-weight:600}
     @media(max-width:640px){span{display:none}button{width:48px;height:48px;padding:0;justify-content:center}}
     @media(max-width:480px){button{width:44px;height:44px}}
+    [role="dialog"]{position:fixed;right:16px;bottom:72px;width:240px;padding:16px;background:white}
     [hidden]{display:none!important}
   </style><button class="kcw-btn" part="button" aria-label="Ask a question">
     <svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg>
-    <span>Ask a question</span></button><div role="dialog" hidden></div>`;
+    <span>Ask a question</span></button><div role="dialog" hidden>How can I help?</div>`;
   const button = root.querySelector('button');
+  const panel = root.querySelector('[role="dialog"]');
+  button.addEventListener('click', () => { panel.hidden = false; });
   const space = document.createElement('div');
   space.id = 'kc-agent-space';
   space.setAttribute('aria-hidden', 'true');
@@ -174,6 +177,26 @@ async function checkLateText(page, freeY) {
   }, freeY);
 }
 
+async function checkFooterChat(page, where) {
+  const ask = page.locator('footer').getByRole('button', {name: 'Ask a question', exact: true});
+  assert.equal(await ask.count(), 1, `${where}: missing the footer chat button`);
+  const launcher = page.locator('#kc-agent-host [part~="button"]');
+  const panel = page.locator('#kc-agent-host [role="dialog"]');
+  assert.equal(await panel.isVisible(), false, `${where}: chat must start closed`);
+  // Put text under the floating launcher so the footer is the only way in.
+  await launcher.evaluate(button => {
+    const {left, top} = button.getBoundingClientRect();
+    const text = document.createElement('span');
+    text.style.cssText = `position:fixed;left:${left + 4}px;top:${top + 4}px;font:16px sans-serif`;
+    text.textContent = 'Late';
+    document.body.append(text);
+  });
+  await launcher.waitFor({state: 'hidden'});
+  await ask.click();
+  await panel.waitFor({state: 'visible'});
+  console.log(`${where}: footer button opened the chat panel while the launcher was hidden`);
+}
+
 async function check(browser, baseline) {
   const label = baseline ? 'BASELINE' : 'FIXED';
   const problems = [];
@@ -211,9 +234,17 @@ async function check(browser, baseline) {
             problems.push(`${where}: invalid first screen ${JSON.stringify(start)}`);
           if (route === '/' && freeY !== undefined && !await checkLateText(page, freeY))
             problems.push(`${where}: chat must hide for late text and return when it clears`);
+          if (phone) await checkFooterChat(page, where);
         }
       }
       if (phone && !baseline) {
+        await page.route('https://kerr-lead-agent.kerrco.workers.dev/embed.js', route => route.abort());
+        const response = await page.goto(origin + '/');
+        assert.equal(response.status(), 200);
+        const ask = page.locator('footer button[data-chat-open]');
+        assert.equal(await ask.count(), 1, 'the local script must add the footer button');
+        assert.equal(await ask.isVisible(), false, 'the footer button must hide when chat fails to load');
+        await page.unroute('https://kerr-lead-agent.kerrco.workers.dev/embed.js');
         await page.setViewportSize({width: 320, height: viewport.height});
         for (const route of [...pages, '/ai-crawlers/gptbot/', '/ai-crawlers/google-notebooklm/',
             '/ai-crawlers/cloudflarebrowserrenderingcrawler/']) {

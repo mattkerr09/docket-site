@@ -305,21 +305,26 @@ class NewHomeTests(unittest.TestCase):
         self.assertNotIn("autoplay", video)
         self.assertIn("controls", video)
 
+    def test_footer_chat_follows_widget_loading(self):
+        node(FOOTER_CHAT_LIFECYCLE, (SITE / "js/chat-clear.js").read_text(encoding="utf-8"))
+
     def test_approved_script_loads_and_one_preload(self):
         page = Page(HTML)
         sources = [attrs["src"] for attrs in page.attrs("script") if "src" in attrs]
-        self.assertCountEqual([src for src in sources if src != CHAT_CLEAR], SCRIPTS)
+        # The checked-in HTML can still reference the previous script fingerprint.
+        chat_scripts = [src for src in sources if re.fullmatch(r"/js/chat-clear\.js\?v=[0-9a-f]{12}", src)]
+        self.assertCountEqual([src for src in sources if src not in chat_scripts], SCRIPTS)
         embed = "https://kerr-lead-agent.kerrco.workers.dev/embed.js"
-        if CHAT_CLEAR in sources:
-            self.assertEqual(sources.count(CHAT_CLEAR), 1)
-            self.assertLess(sources.index(CHAT_CLEAR), sources.index(embed))
+        if chat_scripts:
+            [chat_script] = chat_scripts
+            self.assertLess(sources.index(chat_script), sources.index(embed))
         # Source-only jobs build in scratch until the release owner syncs site/.
         widget_scripts = Page(render.WIDGETS).attrs("script")
         if render.SITE_BRAND == "checkengine":
             self.assertEqual(widget_scripts[0], {"src": CHAT_CLEAR, "defer": None})
-            self.assertEqual(widget_scripts[1]["src"], embed)
         else:
-            self.assertEqual(widget_scripts[0]["src"], embed)
+            self.assertEqual(widget_scripts[0], {"src": CHAT_CLEAR, "defer": None, "data-footer-only": None})
+        self.assertEqual(widget_scripts[1]["src"], embed)
         self.assertEqual(HTML.count(CHECKOUT_TAG), 1)
         links = page.attrs("link")
         [preloaded] = [a for a in links if a["rel"] == "preload"]
@@ -424,6 +429,55 @@ for (const delta of [-1000, -1, 0, 1]) openAt(cutoff + delta);
             "end": END,
             "during": DURING,
         })
+
+
+FOOTER_CHAT_LIFECYCLE = r"""
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const source = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
+const frames = [], observers = [], footerChildren = [];
+const panel = {hidden: true};
+let host = null;
+let presses = 0;
+const launcher = {click() { presses++; panel.hidden = false; }};
+const document = {
+  currentScript: {hasAttribute: key => key === 'data-footer-only'},
+  querySelector: selector => selector === 'footer .wrap' ? {append: el => footerChildren.push(el)} : null,
+  createElement: tag => ({tag, dataset: {}, addEventListener(event, fn) { this[event] = fn; }}),
+  head: {append() {}}, body: {}, documentElement: {},
+  getElementById: id => id === 'kc-agent-host' ? host : null,
+  createRange() {}, addEventListener() {},
+};
+vm.runInNewContext(source, {
+  document, window: {addEventListener() {}}, matchMedia() {},
+  requestAnimationFrame: callback => frames.push(callback),
+  MutationObserver: class { constructor(callback) { observers.push(callback); } observe() {} disconnect() {} },
+  ResizeObserver: class { observe() {} unobserve() {} },
+});
+frames.shift()();
+assert.equal(footerChildren.length, 1, 'the chat script adds one footer button');
+const [ask] = footerChildren;
+assert.equal(ask.tag, 'button');
+assert.equal(ask.type, 'button');
+assert.equal(ask.textContent, 'Ask a question');
+assert.equal(ask.hidden, true);
+host = {
+  shadowRoot: {querySelector: selector => selector === '[part~="button"]' ? launcher : panel},
+  contains: () => false,
+};
+const changeHost = () => {
+  observers[1]([{target: document.body}]);
+  frames.shift()();
+};
+changeHost();
+assert.equal(ask.hidden, false);
+ask.click();
+assert.equal(presses, 1);
+assert.equal(panel.hidden, false);
+host = null;
+changeHost();
+assert.equal(ask.hidden, true);
+"""
 
 
 CLOCK_AND_CLICKS = r"""
