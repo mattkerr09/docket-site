@@ -1,8 +1,8 @@
 {
-  "test_files": 871,
+  "test_files": 872,
   "files_pinning_a_past_mistake": 200,
-  "pct": 23.0,
-  "tests_total": 13021,
+  "pct": 22.9,
+  "tests_total": 13063,
   "tests_by_file": {
     "sha256:001333eb0ad21020": 10,
     "sha256:0026b90e155b8c4e": 220,
@@ -201,6 +201,7 @@
     "sha256:476d182cbfa317d7": 6,
     "sha256:482062855e8102f6": 2,
     "sha256:489566aab3c6c1f6": 7,
+    "sha256:492c6f422a7c8b6d": 7,
     "sha256:4a116be3ce36be89": 20,
     "sha256:4a1ad4a701f388ce": 4,
     "sha256:4a7bff51bcb68611": 2,
@@ -581,7 +582,7 @@
     "sha256:d8b480ee48af2411": 6,
     "sha256:d8cef6f321a64a69": 205,
     "sha256:d8eb8e30cc0ce014": 10,
-    "sha256:d932c1622687e25f": 10,
+    "sha256:d932c1622687e25f": 45,
     "sha256:d9a7963346b08e3f": 22,
     "sha256:da97cc066e01b6f7": 5,
     "sha256:dbefdec5cff2cef8": 13,
