@@ -1,11 +1,28 @@
 (() => {
   const hostId = 'kc-agent-host';
   const clear = 'data-chat-clear';
+  const guardLauncher = !document.currentScript?.hasAttribute('data-footer-only');
   const style = document.createElement('style');
-  // Hide the launcher until it has been measured. Its box stays measurable,
-  // and a hidden launcher cannot be focused or tapped.
-  style.textContent = `#${hostId}:not([${clear}]) { visibility: hidden !important }`;
+  style.textContent = `
+    footer [data-chat-open] { grid-column: 1/-1; justify-self: start; min-height: 44px; text-decoration: underline }
+    footer [data-chat-open]:focus-visible { outline-color: var(--brand) }
+  `;
+  if (guardLauncher) {
+    // Hide the launcher until it has been measured. Its box stays measurable,
+    // and a hidden launcher cannot be focused or tapped.
+    style.textContent += `#${hostId}:not([${clear}]) { visibility: hidden !important }`;
+  }
   document.head.append(style);
+
+  const footer = document.querySelector('footer .wrap');
+  const footerButton = footer && document.createElement('button');
+  if (footerButton) {
+    footerButton.type = 'button';
+    footerButton.dataset.chatOpen = '';
+    footerButton.hidden = true;
+    footerButton.textContent = 'Ask a question';
+    footer.append(footerButton);
+  }
 
   const protectedElements = 'th,td,a[href],button,summary,input,select,textarea,[role="button"],[role="link"],'
     + '[data-kc-cta],.checkout-price,[data-checkout-price],[data-offer-copy],[data-checkout-time],'
@@ -55,7 +72,7 @@
   function measure() {
     scheduled = false;
     const currentHost = document.getElementById(hostId);
-    if (host !== currentHost) {
+    if (host !== currentHost || (currentHost && !launcher)) {
       if (launcher) size.unobserve(launcher);
       widget.disconnect();
       host = currentHost;
@@ -63,9 +80,11 @@
       launcher = root?.querySelector('[part~="button"]') || root?.querySelector('button');
       panel = root?.querySelector('[role="dialog"]');
       if (launcher) size.observe(launcher);
-      if (root) widget.observe(root, {subtree: true, attributes: true, attributeFilter: ['hidden']});
+      if (root) widget.observe(root, {subtree: true, childList: true, attributes: true, attributeFilter: ['hidden']});
+      const hideFooterButton = !launcher;
+      if (footerButton && footerButton.hidden !== hideFooterButton) footerButton.hidden = hideFooterButton;
     }
-    if (!launcher) return;
+    if (!guardLauncher || !launcher) return;
     const pill = launcher.getBoundingClientRect();
     host.toggleAttribute(clear, (panel && !panel.hidden) || (pill.width > 0 && !overlapsPage(pill)));
   }
@@ -78,6 +97,9 @@
 
   const widget = new MutationObserver(queue);
   const size = new ResizeObserver(queue);
+  footerButton?.addEventListener('click', () => {
+    if (!panel || panel.hidden) launcher?.click();
+  });
   size.observe(document.body);
   new MutationObserver(changes => {
     if (changes.some(change => change.target !== host && !host?.contains(change.target))) queue();
