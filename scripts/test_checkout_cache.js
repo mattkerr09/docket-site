@@ -11,8 +11,28 @@ const read = file => fs.readFileSync("site/" + file, "utf8");
 const past = (rev, file) => execFileSync("git", ["show", rev + ":site/" + file], {encoding:"utf8"});
 const oldKit = past(legacy, "sale-bar.js"), generic = past(base, "sale-bar.js");
 const oldAdapter = past(base, "checkout-offers.js");
-const {edges, expected} = JSON.parse(fs.readFileSync(0, "utf8"));
+const {buy, edges, expected} = JSON.parse(fs.readFileSync(0, "utf8"));
 assert.equal(edges.length,3);
+
+// Model the hub's ownPrice branch for direct links from old apps as well
+// as the site's new forwarder. A legacy sb must never add a checkout code.
+function checkout(url, at) {
+  const {pathname, searchParams} = new URL(url, "https://example.test");
+  const product = buy[pathname.split("/").pop()];
+  const sale = at >= edges[1] && at < edges[2];
+  const shown = searchParams.get("sb");
+  const code = product.ownPrice || !sale ? "" : shown === "27" ? "NEWYEAR27" : "NEWYEAR";
+  return {cents: sale ? product.sale : product.after, code};
+}
+for (const app of ["docket", "crisp"]) {
+  for (const suffix of ["", "&sb=27"]) {
+    const url = "/buy/" + app + "?src=app-menu" + suffix;
+    for (const delta of [-1000, -1, 0, 1]) {
+      const cents = app === "docket" ? (delta < 0 ? 1999 : 3900) : (delta < 0 ? 999 : 2999);
+      assert.deepEqual(checkout(url, edges[2] + delta), {cents, code:""});
+    }
+  }
+}
 
 function page(html, key, ms, streaming = false) {
   const tag = html.match(/<script src="\/(sale-bar|checkout-offers)\.js(?:\?v=[a-f0-9]{16})?" [^>]*>/)[0];
@@ -171,7 +191,7 @@ for (const {ends} of kit.SALES) {
 function check(p, q) {
   assert.equal(p.banners.length,0);
   for (const el of p.copies) {
-    assert.equal(el.textContent,q.text.replace(/\.$/,"")+(el.dataset.offerCopy === "sentence" ? "." : ""));
+    assert.equal(el.textContent.toLowerCase(),q.text.toLowerCase().replace(/\.$/,"")+(el.dataset.offerCopy === "sentence" ? "." : ""));
   }
   for (const el of p.prices) {
     const label = q.labels[el.app];
@@ -181,11 +201,12 @@ function check(p, q) {
   if (p.link.dataset.evPrice) assert.equal(Math.round(Number(p.link.dataset.evPrice)*100),q.cents);
   // A page from this build has no place to ask a second question.
   assert.equal(p.note.textContent + p.confirm.textContent,"");
-  assert.equal(p.clock.hidden,!q.code);
-  assert.equal(p.clock.textContent.includes("Ends at midnight Eastern."),!!q.code);
+  assert.equal(p.clock.hidden,!q.sale);
+  assert.equal(p.clock.textContent.includes("Ends at midnight Eastern."),!!q.sale);
   function inspect(o) {
     if (typeof o === "string") {
-      if (/\d+% off, \$|\$\d+ once/.test(o)) assert(o.includes(q.text.replace(/\.$/,"")), o);
+      assert.doesNotMatch(o, /\d+% off, |Then \$39/);
+      if (/only \$[\d.]+ until|\$\d+ once/i.test(o)) assert(o.toLowerCase().includes(q.text.toLowerCase().replace(/\.$/,"")), o);
     } else if (o && typeof o === "object") {
       if (o["@type"] === "Offer") {
         const free = o.name === "Free";
@@ -281,7 +302,8 @@ for (const [file, key] of [["index.html","checkengine"], ["pricing/index.html","
       const q = expected[edges.filter(e => e <= at).length];
       for (const app of ["checkengine","crisp","outlier"]) {
         const st = kit.state(at,app);
-        assert.equal(st?.code || null,q.code);
+        assert.equal(!!st, q.sale);
+        if (st) assert.deepEqual([st.code, st.pct], ["", ""]);
         if (st) assert.equal(st.price,"$"+(q.lines[app]/100).toFixed(2));
       }
       for (const [html,bytes] of [[old,bridge],[previous,adapter],[fresh,adapter]]) {

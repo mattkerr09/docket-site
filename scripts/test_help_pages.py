@@ -145,7 +145,9 @@ def check_built(root):
     # A later rebuild must drop launch text in both the help answers and pricing.
     with patch.object(R, "FOUNDING_OPEN", False):
         closed_answer = help_pages.question_answer(quick["price"])[1]
-        assert R.FOUNDING_NOW not in closed_answer
+        # The current sale can reuse the launch amount. Only the old offer has a launch deadline.
+        assert f"{R.FOUNDING_NOW} once through {R.FOUNDING_END_DAY_US}" not in closed_answer
+        assert R.SALE_NAME not in closed_answer and "data-founding-until" not in closed_answer
         assert R.price_sentence() in closed_answer
     import datetime
     import importlib

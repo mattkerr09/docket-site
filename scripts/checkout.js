@@ -6,15 +6,12 @@ function formatOffer(row) {
   function whole(cents) { return money(cents).replace(/\.00$/, ""); }
   function label(cents) {
     if (!sale) { return whole(cents) + " once."; }
-    var pct = Math.round(sale.bp / 100) + "%";
-    return pct + " off, only " + money(cents) + " until " + sale.endsShort;
+    return "Only " + money(cents) + " until " + sale.endsShort;
   }
   var labels = {
     checkengine: label(row.cents), crisp: label(row.crisp), outlier: label(row.outlier),
-    // Where the bundle keeps its own code, its line is a price without a percentage.
     bundle: sale && row.total < row.standard
-      ? (row.bundleBp === sale.bp ? label(row.total)
-                                  : "only " + money(row.total) + " until " + sale.endsShort + ". Then " + whole(row.standard))
+      ? "only " + money(row.total) + " until " + sale.endsShort + ". Then " + whole(row.standard)
       : "for " + whole(row.standard) + " once"
   };
   return {
@@ -70,12 +67,14 @@ function mountCheckoutOffers(win, offers) {
     var walk = doc.createTreeWalker(doc.body, 4); // SHOW_TEXT
     for (var node = walk.nextNode(); node; node = walk.nextNode()) {
       if (node.parentElement.closest("script, style, noscript, code, pre, [data-checkout-price], [data-offer-copy], [data-sister-offer]")) { continue; }
-      if (labels.some(function (label) { return node.textContent.includes(label); })) { prose.push(node); }
+      if (labels.some(function (label) { return node.textContent.includes(label) || node.textContent.includes(small(label)); })) { prose.push(node); }
     }
   }
   var compact;
   var timer;
 
+  // Inside a sentence the offer line starts with a small letter.
+  function small(text) { return text.replace(/^Only /, "only "); }
   function write(el, text) {
     if (el.textContent !== text) { el.textContent = text; }
   }
@@ -92,7 +91,7 @@ function mountCheckoutOffers(win, offers) {
         if (key === "bundle") { el.dataset.listCents = String(info.bundleCents); }
         write(el, el.closest("[data-sister-offer]") ? text.replace(/\.$/, "") : text);
       } else {
-        write(el, next + (el.dataset.offerCopy === "sentence" ? "." : ""));
+        write(el, (/^only /.test(el.textContent) ? small(next) : next) + (el.dataset.offerCopy === "sentence" ? "." : ""));
       }
     });
     // One next-price marker follows each Check Engine sale line.
@@ -119,7 +118,7 @@ function mountCheckoutOffers(win, offers) {
     // Cached pages need the same change in the FAQ, social cards and paid Offer.
     function replace(text) {
       labels.forEach(function (label) {
-        if (label !== next) { text = text.split(label).join(next); }
+        if (label !== next) { text = text.split(label).join(next).split(small(label)).join(small(next)); }
       });
       return text;
     }

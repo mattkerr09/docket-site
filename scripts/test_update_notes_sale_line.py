@@ -39,15 +39,15 @@ class UpdateNotesSaleLine(unittest.TestCase):
         for before in ("", "**33% off, only $26.13 until January 31.** [Buy Check Engine](https://example.com)\n\n"):
             for version in ("1.3.181", "1.3.200", "1.4.0"):
                 self.assertEqual(self.notes(start + before + FREE, sale, version), start + FREE)
-        self.assertIn("33% off, only $26.13", self.notes(start + FREE, sale, "1.3.180"))
+        self.assertIn("Only $19.99 until January 31", self.notes(start + FREE, sale, "1.3.180"))
 
     def test_each_sale_date_changes_only_the_notes_of_the_live_feed(self):
         live = json.loads((build.SITE / "updater.json").read_text(encoding="utf-8"))
         if platform_feeds.version_key(live["version"]) > build.LAST_NOTES_WITH_A_PRICE:
-            self.assertNotIn("% off, only $", live["notes"])
+            self.assertNotRegex(live["notes"], r"[Oo]nly \$")
             return
         title, _, rest = live["notes"].partition("\n\n")
-        for moment, line in ((datetime(2026, 12, 25, 5, 0, 1, tzinfo=timezone.utc), "33% off, only $26.13 until January 31"),
+        for moment, line in ((datetime(2026, 12, 25, 5, 0, 1, tzinfo=timezone.utc), "Only $19.99 until January 31"),
                              (datetime(2027, 2, 1, 5, 0, 1, tzinfo=timezone.utc), "")):
             with TemporaryDirectory() as tmp, patch.dict(build.OFFER, snapshot(moment)):
                 path = Path(tmp) / "updater.json"
@@ -55,7 +55,7 @@ class UpdateNotesSaleLine(unittest.TestCase):
                 build.sale_line_in_update_notes(path)
                 after = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual({k: v for k, v in after.items() if k != "notes"}, {k: v for k, v in live.items() if k != "notes"})
-            self.assertEqual(after["notes"].count("% off, only $"), 1 if line else 0)
+            self.assertEqual(after["notes"].count("Only $"), 1 if line else 0)
             self.assertNotIn("$19.50", after["notes"])
             if line:
                 self.assertTrue(after["notes"].startswith(f"{title}\n\n**{line}.** [Buy Check Engine]("))

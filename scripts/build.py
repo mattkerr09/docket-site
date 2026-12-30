@@ -716,8 +716,7 @@ def write_llms_txt() -> None:
     from render import OFFER
     sale = OFFER["sale"]
     if brand.SITE_BRAND == "checkengine" and sale:
-        out.append(f'{sale["name"]}: {OFFER["text"]}. Buy applies {sale["code"]} for you. '
-                   f'{OFFER["deadline"]}')
+        out.append(f'{sale["name"]}: {OFFER["text"]}. {OFFER["deadline"]}')
     # ONE plain answer to the question a buyer asks an assistant ("is it free, what does it cost"), quoted nearly
     # word for word by ChatGPT where it names a tool. Every sentence is the home page's own: the free-version
     # paragraph from articles.home (one definition for both), the price from render.price_sentence, the platforms
@@ -923,7 +922,8 @@ def write_llms_txt() -> None:
     # machine hosts, just as it must for installed-app requests above.
     for url in (SAMPLE_REPORT_URL, f"{BASE}/bot/"):
         text = text.replace(f"]({brand.site_url(url)})", f"]({url})")
-    (SITE / "llms.txt").write_text(text, encoding="utf-8")
+    from offer_clock import offer_case
+    (SITE / "llms.txt").write_text(offer_case(text), encoding="utf-8")
 
     # Search Console's HTML-file proof of ownership for https://checkengineseo.com/ (asked for on 10 Nov 2026,
     # for the Change of Address from the docketseo.app property). Google re-checks it, so every build writes it.
@@ -999,7 +999,7 @@ _MONEY = r"\$[\d,]+(?:\.\d+)?"
 _LASTMOD_SHARED_TEXT = re.compile(
     r"Black Friday sale: " + _MONEY + r" once(?:, \d+% off our November price of "
     + _MONEY + r",)? through [A-Za-z]+ \d{1,2}\. Then " + _MONEY + r"\."
-    r"|\d+% off, (?:only )?" + _MONEY + r" until [A-Za-z]+ \d{1,2}"
+    r"|(?:\d+% off, (?:only )?|[Oo]nly )" + _MONEY + r" until [A-Za-z]+ \d{1,2}"
     r"|" + _MONEY + r" once(?:,? through [A-Za-z]+ \d{1,2}(?:,? then " + _MONEY + r")?)?"
     r"|" + _MONEY + r", paid once"
     r"|" + _MONEY + r" applies from v1\.0"
@@ -1587,8 +1587,6 @@ def buy_redirect() -> Path:
   params.set('src', src || 'site-buy');
   var ct = query.get('ct');
   if (ct !== null) params.set('ct', ct);
-  // The sale the page showed when Buy was pressed. Without it checkout gives the lower price of the apps and older pages.
-  if (query.get('sb') === '27') params.set('sb', '27');
   try {{
     var affiliate = JSON.parse(localStorage.getItem('kc_aff'));
     if (affiliate && affiliate.exp > Date.now() && affiliate.v &&
@@ -2324,9 +2322,7 @@ def main() -> int:
 
 
 
-#: The update notes keep the New Year line that the installed apps show, not the site's 27%. Their Buy link gets that price.
-UPDATE_NOTES_SALE = {"NEWYEAR27": "33% off, only $26.13 until January 31"}
-#: The last version whose notes carry a price. 1.3.181 shows 27%, and its notes are read inside an older copy that shows 33%.
+#: The last version whose notes carry a price.
 LAST_NOTES_WITH_A_PRICE = (1, 3, 180)
 
 
@@ -2338,9 +2334,9 @@ def sale_line_in_update_notes(path: Path = SITE / "updater.json") -> None:
     raw = path.read_text(encoding="utf-8")
     data = json.loads(raw)
     title, _, rest = data["notes"].partition("\n\n")
-    rest = re.sub(r"^\*\*(?:Check Engine is (?:only )?\$|\d+% off, )[^\n]*\n\n", "", rest)
+    rest = re.sub(r"^\*\*(?:Check Engine is (?:only )?\$|\d+% off, |Only \$)[^\n]*\n\n", "", rest)
     if OFFER["sale"] and platform_feeds.version_key(data["version"]) <= LAST_NOTES_WITH_A_PRICE:
-        line = UPDATE_NOTES_SALE.get(OFFER["sale"]["code"], OFFER["text"].rstrip("."))
+        line = OFFER["text"].rstrip(".")
         rest = (f"**{line}.** "
                 f"[Buy Check Engine](https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=release-notes)\n\n{rest}")
     data["notes"] = f"{title}\n\n{rest}"

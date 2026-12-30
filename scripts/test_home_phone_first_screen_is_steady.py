@@ -54,9 +54,9 @@ const site = path.dirname(homePath);
 const api = require(saleBarPath);
 const [first, second] = api.SALES;
 const offer = api.offer(first.starts, 'checkengine');
-// The discount applies to each of the three lines.
-const holidayCart = '50% off, only $48.50 until December 24';
-const januaryCart = 'only $64.99 until January 31. Then $69';
+// The bundle has its own fixed price.
+const holidayCart = 'only $34.99 until December 24. Then $69';
+const januaryCart = 'only $34.99 until January 31. Then $69';
 const standardCart = 'for $69 once';
 const hub = 'https://kerr-affiliate-hub.kerrco.workers.dev';
 const routes = { '/': 'home-hero', '/pricing/': 'pricing-page', '/download/': 'download-steps' };
@@ -159,7 +159,7 @@ async function checkOtherPages(page) {
   assert.ok(!await page.locator('#ty-pro').isVisible());
   assert.ok(await page.locator('#ty-activate').isVisible());
   assert.equal(await page.locator('[data-checkout-price="crisp"]').textContent(), api.offer(first.starts, 'crisp'));
-  assert.equal(await page.locator('[data-checkout-price="outlier"]').textContent(), offer);
+  assert.equal(await page.locator('[data-checkout-price="outlier"]').textContent(), api.offer(first.starts, 'outlier'));
   await page.goto(origin + '/learn/seo-audit/');
   const box = page.locator('main .answer-box');
   assert.equal(await box.locator('a[data-ev="Buy"]').innerText(), 'Buy Check Engine');

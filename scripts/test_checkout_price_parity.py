@@ -54,8 +54,8 @@ class CheckoutPriceParity(unittest.TestCase):
     def test_bundle(self):
         standard, holiday, january = snapshot()["variants"]
         self.assertEqual(standard["bundle"], "for $69 once")
-        self.assertEqual(holiday["bundle"], "50% off, only $48.50 until December 24")
-        self.assertEqual(january["bundle"], "only $64.99 until January 31. Then $69")
+        self.assertEqual(holiday["bundle"], "only $34.99 until December 24. Then $69")
+        self.assertEqual(january["bundle"], "only $34.99 until January 31. Then $69")
 
     def test_version(self):
         stamp = hashlib.sha256((SITE / "checkout-offers.js").read_bytes()).hexdigest()[:16]

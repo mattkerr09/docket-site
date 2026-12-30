@@ -9,6 +9,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest import mock
 
@@ -71,14 +72,17 @@ class ClosedSaleGates(unittest.TestCase):
 
     def test_checkout(self):
         url = "https://checkout.dodopayments.com/buy/pdt_test"
-        for opened in (True, False):
-            for cents, expected in (("1999", 1), (str(render.PRICE * 100), 0)):
-                with self.subTest(opened=opened, cents=cents):
-                    out = io.StringIO()
-                    with mock.patch("urllib.request.urlopen", return_value=_Page(cents)), \
-                            mock.patch.object(render, "FOUNDING_OPEN", opened), contextlib.redirect_stdout(out):
-                        code = verify_checkout._dodo(url)
-                    self.assertEqual(code, expected, out.getvalue())
+        for moment, due in (("2027-02-01T04:59:59.999+00:00", 1999), ("2027-02-01T05:00:00+00:00", 3900)):
+            offer = render.snapshot(datetime.fromisoformat(moment))
+            for opened in (True, False):
+                for cents in (1999, 2847, 3900):
+                    with self.subTest(moment=moment, opened=opened, cents=cents):
+                        out = io.StringIO()
+                        with mock.patch("urllib.request.urlopen", return_value=_Page(str(cents))), \
+                                mock.patch.object(render, "FOUNDING_OPEN", opened), \
+                                mock.patch.object(render, "OFFER", offer), contextlib.redirect_stdout(out):
+                            code = verify_checkout._dodo(url)
+                        self.assertEqual(code, int(cents != due), out.getvalue())
 
     def test_deploy_runs_the_gates_before_publish(self):
         lines = (ROOT / "scripts" / "deploy.sh").read_text(encoding="utf-8").splitlines()

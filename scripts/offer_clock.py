@@ -4,6 +4,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 
@@ -18,30 +19,30 @@ const list = Math.round(prices["Docket SEO"] * 100);
 for (const [app, key] of [["Docket SEO", "checkengine"], ["Crisp", "crisp"], ["Outlier", "outlier"]]) {
   if (Math.round(prices[app] * 100) !== api.APPS[key][1]) throw Error("List price mismatch: " + key);
 }
-const subtotal = bundle.apps.reduce((sum, app) => sum + Math.round(prices[app] * 100), 0);
-const standard = subtotal - bundle.allthree_off_cents;
-if (standard !== Math.round(bundle.standard_price * 100)) throw Error("ALLTHREE total mismatch");
-function amounts(sale) {
-  const discounted = price => api.priceWith(Math.round(price * 100), sale ? sale.bp : 0);
-  // The bundle's checkout keeps the 33% New Year code, so its line gives the price and no percentage.
-  const bundleBp = sale ? (sale.code === "NEWYEAR27" ? 3300 : sale.bp) : 0;
-  const total = bundle.apps.reduce((sum, app) => sum + api.priceWith(Math.round(prices[app] * 100), bundleBp), 0);
+// Sale prices until January 31, then the regular price: one fixed price each, for each app (the kit's FIXED and APPS) and for all
+// three (the kit's BUNDLE). No percentage and no code: checkout's own price is the price on the page.
+const standard = api.BUNDLE.after;
+if (standard !== Math.round(bundle.standard_price * 100)) throw Error("Bundle price mismatch");
+function amounts(row) {
+  const sale = row && {name: row.name, starts: row.starts, ends: row.ends, endsText: row.endsText, endsShort: row.endsShort};
+  const priceNow = key => sale ? api.FIXED[key] : api.APPS[key][1];
   return {
-    sale, standard, total, bundleBp,
-    // The price that follows this sale, in the shared kit's words: "Then $28.47."
+    sale, standard, total: sale ? api.BUNDLE.sale : standard,
+    // The price that follows this sale, in the shared kit's words: "Then $39."
     then: sale ? api.after(sale.starts, "checkengine") : "",
     sisterThen: {
       crisp: sale ? api.after(sale.starts, "crisp") : "",
       outlier: sale ? api.after(sale.starts, "outlier") : ""
     },
-    cents: discounted(prices["Docket SEO"]), crisp: discounted(prices.Crisp), outlier: discounted(prices.Outlier),
-    valid: sale && new Date(sale.ends).toLocaleDateString("sv-SE", {timeZone: "America/New_York"})
+    cents: priceNow("checkengine"), crisp: priceNow("crisp"), outlier: priceNow("outlier"),
+    // The exclusive end is midnight on the following day.
+    valid: sale && new Date(sale.ends - 1).toLocaleDateString("sv-SE", {timeZone: "America/New_York"})
   };
 }
 const rows = [null, ...api.SALES].map(amounts);
 const offers = rows.map(formatOffer);
 const active = api.state(now, "checkengine");
-const current = active ? offers.find(o => o.sale && o.sale.code === active.code) : offers[0];
+const current = active ? offers.find(o => o.sale && o.sale.ends === active.ends) : offers[0];
 console.log(JSON.stringify({
   ...current, list, sales: api.SALES, rows, offers, variants: offers.map(o => o.labels)
 }));
@@ -73,11 +74,24 @@ def snapshot(moment=None):
 
 
 def dated_prices(offer):
-    """The sale running now and the one after it, each with its year; empty when no sale is on."""
-    if not offer["sale"]:
-        return ""
-    ahead = [o for o in offer["offers"] if o["sale"] and o["sale"]["ends"] >= offer["sale"]["ends"]]
-    return " Then ".join(f'{o["text"]}, {o["valid"][:4]}.' for o in sorted(ahead, key=lambda o: o["sale"]["ends"])[:2])
+    """The sale running now with its year, and the price after it; empty when no sale is on."""
+    return f'{offer["text"]}, {offer["valid"][:4]}. {offer["then"]}' if offer["sale"] else ""
+
+
+#: The offer line and what stands before it: spaces and tags inside a line of text. A price box (offer-then) starts its own line.
+OFFER_LINE = re.compile(r'Only(?=\s+\$[\d.]+\s+until\s+[A-Z][a-z]+\s+\d)')
+BEFORE_IT = re.compile(r'(?:\s|&nbsp;|</?(?:a|b|em|i|small|span|strong|wbr)\b(?![^<>]*\boffer-then\b)[^<>]*>)+$')
+
+
+def offer_case(text):
+    """The offer line starts with a small letter inside a sentence: "Check Engine is only $19.99 until January 31."
+    checkout.js keeps the letter it finds."""
+    out, at = [], 0
+    for line in OFFER_LINE.finditer(text):
+        ahead = BEFORE_IT.sub("", text[max(0, line.start() - 1500):line.start()])
+        out += [text[at:line.start()], "only" if re.search(r"[\w,)%]$", ahead) else "Only"]
+        at = line.end()
+    return "".join(out) + text[at:]
 
 
 def checkout_runtime(offer):

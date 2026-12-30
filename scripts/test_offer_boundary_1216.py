@@ -87,7 +87,7 @@ def main():
         assert instant(first["ends"] + 999).isoformat() == "2026-12-25T04:59:59.999000+00:00"
         assert instant(second["starts"]).isoformat() == "2026-12-25T05:00:00+00:00"
         assert instant(first["ends"]).isoformat() == "2026-12-25T04:59:59+00:00"
-        assert instant(second["ends"]).isoformat() == "2027-02-01T04:59:59+00:00"
+        assert instant(second["ends"]).isoformat() == "2027-02-01T05:00:00+00:00"
         # Test both sides of every transition against the scheduled sale,
         # independently of the state the browser and build agree on.
         edges = (
@@ -108,7 +108,7 @@ def main():
         for ms, sale, crosses in edges:
             with tempfile.TemporaryDirectory() as temp:
                 expected = snapshot(instant(ms))
-                assert (expected["sale"] or {}).get("code") == (sale or {}).get("code"), (ms, expected)
+                assert (expected["sale"] or {}).get("ends") == (sale or {}).get("ends"), (ms, expected)
                 site = build(Path(temp), ms)
                 for size in WIDTHS:
                     with pages(pw, site, size, ms, start=lambda pw, local: launch_sealed(pw, local)) as (opened, held, navs, server):

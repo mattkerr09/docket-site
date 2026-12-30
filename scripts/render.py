@@ -32,7 +32,7 @@ def _json_text(value) -> str:
     return json.dumps(str(value), ensure_ascii=False)[1:-1].replace("</", "<\\/")
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from offer_clock import checkout_runtime, checkout_tag, dated_prices, snapshot
+from offer_clock import offer_case, checkout_runtime, checkout_tag, dated_prices, snapshot
 import facts as _facts  # noqa: E402
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -1926,11 +1926,6 @@ BUY_ATTRIBUTION_JS = f"""<script id="buy-attribution">
 (function () {{
   var query = new URLSearchParams(location.search);
   var params = new URLSearchParams();
-  function shows27() {{
-    var prices = document.querySelectorAll('[data-checkout-price="checkengine"], [data-offer-copy]');
-    var seen = Array.prototype.filter.call(prices, function (el) {{ return el.getClientRects().length; }});
-    return seen.length > 0 && seen.every(function (el) {{ return el.textContent.trim().indexOf('27%') === 0; }});
-  }}
   // An entry marker describes the previous hop. Confirm only this press.
   document.addEventListener('click', function (event) {{
     if (!event.isTrusted || event.defaultPrevented) return;
@@ -1938,8 +1933,6 @@ BUY_ATTRIBUTION_JS = f"""<script id="buy-attribution">
     if (!link) return;
     var press = new URLSearchParams(link.search);
     press.set('ct', '1');
-    // Say which sale this page shows, so checkout never charges more than the page did. No word means the lower price.
-    if (shows27()) press.set('sb', '27'); else press.delete('sb');
     link.setAttribute('href', '/buy/?' + press.toString() + (link.hash || ''));
   }}, true);
   var sources = /{LANDING_SOURCE_PATTERN}/;
@@ -2329,7 +2322,7 @@ def _write_page(path_parts: list[str], filename: str, html: str) -> Path:
     out_dir = SITE.joinpath(*path_parts)
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / filename
-    out.write_text(bare_css(html), encoding="utf-8")
+    out.write_text(bare_css(offer_case(html)), encoding="utf-8")
     _record_source(out)
     return out
 

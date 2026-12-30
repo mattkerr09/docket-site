@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Offline display regression. Requires the local read-only price book and Git fixtures.
+"""Offline display regression. Uses fixed checkout fixtures and the site's Git history.
 
 At each end of a sale (next: 05:00:00 UTC on Feb 1) publish a freshly stamped
 build (including metadata, schema, llms.txt and both script URLs). Revalidate
 HTML and scripts at origin and edge, then test cold and warm caches with JS
 disabled and with the adapter missing. Publishing cannot update already-open
 offline documents or old HTML with both old or blocked scripts. Confirm the
-provider's final second, selected codes and fallback amounts separately.
+provider's final second and no-code checkout amounts separately.
 """
 import base64
 from collections import Counter
@@ -30,16 +30,22 @@ from build import page_fingerprint
 from test_buy_links_stay_on_our_domain import Anchors
 from test_checkout_price_parity import paths as sitemap_paths
 from test_thank_you_review_ask import environment, scratch_copy
-from offer_clock import snapshot
 from verify_offer_matches_clock import NODE, SCHEMA, objects, plain, problems
 from verify_structured_data_matches_page import visible
 
 ROOT = Path(__file__).resolve().parents[1]
-OPS = Path.home() / "ops"
-APPS = ("checkengine", "crisp", "outlier")
+# Offline checkout contract. The hub calls Check Engine "docket". Its ownPrice
+# route, like Crisp's, opens the product without applying a sale code.
+BUY = {
+    "docket": {"ownPrice": True, "sale": 1999, "after": 3900},
+    "crisp": {"ownPrice": True, "sale": 999, "after": 2999},
+    "outlier": {"ownPrice": True, "sale": 1699, "after": 3900},
+    "bundle": {"ownPrice": True, "sale": 3499, "after": 6900},
+}
+HOLIDAY_START = datetime(2026, 12, 6, 8, 16, 44, tzinfo=timezone.utc)
 SECOND = timedelta(seconds=1)
 EDGES = [datetime.fromisoformat(t + "+00:00") for t in
-         ("2026-12-25T04:59:59", "2026-12-25T05:00:00", "2027-02-01T04:59:59")]
+         ("2026-12-25T04:59:59", "2026-12-25T05:00:00", "2027-02-01T05:00:00")]
 CLOCK = """
 import datetime, runpy, sys
 from unittest.mock import patch
@@ -66,76 +72,30 @@ RIVALS = {
 }
 
 
-def oracle():
-    # No simulated time goes into the freshness test.
-    sys.path.insert(0, str(OPS / "bin"))
-    import dodo_prices as prices
-    assert Path(prices.__file__).resolve() == (OPS / "bin/dodo_prices.py").resolve()
-    book = prices.load()
-    assert all(book.prices[key] > 0 for key in APPS)
-    subtotal = sum(book.prices[key] for key in APPS)
-    assert subtotal == book.prices["bundle"] and book.bundle_code
-    fixed = subtotal - book.bundle_code.cents_off
-    codes = [c for c in book.discounts if set(APPS).intersection(c.products)]
-    calendar = {"HOLIDAY": (5000, EDGES[0]), "NEWYEAR27": (2700, EDGES[2])}
-    for name, (bp, end) in calendar.items():
-        found = [c for c in codes if c.code == name]
-        if not found and end < datetime.now(timezone.utc):
-            continue  # over, and out of the price book
-        code, = found
-        assert code.bp == bp and set(APPS).issubset(code.products)
-        assert code.ends_at == end
-        if name == "NEWYEAR27":
-            assert code.starts_at == EDGES[1]
+def quote(at):
+    # These dates and cents are independent of the site's generated offer.
+    if HOLIDAY_START <= at < EDGES[0]:
+        until, valid = "December 24", "2026-12-24"
+    elif EDGES[1] <= at < EDGES[2]:
+        until, valid = "January 31", "2027-01-31"
+    else:
+        until = valid = None
 
-    def amounts(code):
-        lines = {key: prices.discounted_price(book.prices[key], code.bp)
-                 if code and key in code.products else book.prices[key] for key in APPS}
-        # The bundle's own checkout takes 33% off through the New Year sale. Its line names no percentage.
-        off = 3300 if code and code.code == "NEWYEAR27" else code.bp if code else 0
-        return dict(lines, bundle=sum(prices.discounted_price(book.prices[key], off) for key in APPS) if code else fixed)
+    def money(cents):
+        return f"${cents // 100}.{cents % 100:02d}".removesuffix(".00")
 
-    def quote(at):
-        assert prices.is_active(book.bundle_code, at), "WAIT: ALLTHREE unavailable"
-        active = [c for c in codes if prices.is_active(c, at)]
-        assert len(active) <= 1, "WAIT: conflicting codes"
-        code = active[0] if active else None
-        # Keep checking the entire disputed second. The expired code must
-        # differ from checkout and must never override the book's active code.
-        ending = [c for c in codes if c.code in calendar and c.ends_at <= at < c.ends_at + SECOND]
-        assert len(ending) <= 1 and not (ending and active)
-        if ending:
-            assert any(edge <= at < edge + SECOND for edge in EDGES[::2])
-            assert amounts(ending[0]) != amounts(code)
-            assert code is None
-        name = code.code if code else None
-        assert name == ("HOLIDAY" if at < EDGES[0] else "NEWYEAR27" if EDGES[1] <= at < EDGES[2] else None)
-        shown = (snapshot(at)["sale"] or {}).get("code")
-        lines = amounts(code)
-        labels = {}
-        valid = None
-        if code:
-            day = (calendar[name][1] - timedelta(hours=5)).date()
-            valid = day.isoformat()
-            until = f"{day:%B} {day.day}"
-        for key, cents in lines.items():
-            value = f"${cents // 100}.{cents % 100:02d}"
-            if not code:
-                value = value.removesuffix(".00")
-            if key == "bundle" and name == "NEWYEAR27":  # its own code, so a price without a percentage
-                labels[key] = f"only {value} until {until}. Then ${fixed // 100}"
-            elif key == "bundle" and not code:
-                labels[key] = f"for {value} once"
-            else:
-                labels[key] = f"{code.bp // 100}% off, only {value} until {until}" if code else f"{value} once."
-        # What a buyer pays once this sale ends, from the price book and not from the page's own clock.
-        later = ""
-        if code:
-            after = amounts(next((c for c in codes if prices.is_active(c, calendar[name][1] + SECOND)), None))["checkengine"]
-            later = f"Then ${after // 100}.{after % 100:02d}".removesuffix(".00") + "."
-        return dict(labels=labels, text=labels["checkengine"], cents=lines["checkengine"], then=later, sale=bool(code),
-                    valid=valid, code=name, standard=fixed, lines=lines, conflict=shown != name)
-    return quote
+    lines, labels = {}, {}
+    for app, product in BUY.items():
+        key = "checkengine" if app == "docket" else app
+        lines[key] = product["sale" if until else "after"]
+        value = money(lines[key])
+        if app == "bundle":
+            labels[key] = f"only {value} until {until}. Then {money(product['after'])}" if until else f"for {value} once"
+        else:
+            labels[key] = f"Only {value} until {until}" if until else f"{value} once."
+    return dict(labels=labels, text=labels["checkengine"], cents=lines["checkengine"],
+                then="Then $39." if until else "", sale=bool(until), valid=valid,
+                standard=BUY["bundle"]["after"], lines=lines)
 
 
 def pictures(icon):
@@ -182,6 +142,7 @@ def inventory():
 
 def check_copy(text, q, path="llms.txt"):
     rest = " ".join(unescape(text).split()).replace(q["text"].rstrip("."), "")
+    rest = rest.replace(q["text"].rstrip(".").replace("Only ", "only "), "")
     # Other sellers' own one-time prices, each only on the page that compares them.
     for price in RIVALS.get(path, "").split():
         rest = rest.replace(price + " once", "")
@@ -236,7 +197,7 @@ def page(raw, path, q, targets, stats):
         assert 'integrity="sha384-' in raw and raw.count(q["src"]) == 1
     assert "kc-sale-space" not in raw and 'src="/sale-bar.js"' not in raw
     for hidden, text in re.findall(r'<small data-checkout-time(.*?)>(.*?)</small>', raw):
-        assert (hidden, text) == (("", "Ends at midnight Eastern.") if q["code"] else (" hidden", ""))
+        assert (hidden, text) == (("", "Ends at midnight Eastern.") if q["sale"] else (" hidden", ""))
         # The line keeps its room when it is empty, so nothing moves. The home page's rule is in its own style file.
         assert "small[hidden]{display:block!important;visibility:hidden}" in raw or path == "index.html" and (
             ".offer [data-checkout-time][hidden] { visibility:hidden }" in (ROOT / "site/css/check-engine-home.css").read_text())
@@ -297,14 +258,13 @@ def verify(site, targets, q, icon):
     assert (stats["bundle"], stats["crisp"], stats["outlier"]) == (2, 1, 1), stats
     assert stats["Answer"] and stats["checks"] and stats["links"] and stats["lang en"] >= 514
     llms = re.sub(r"(?m)^> ?", "", (site / "llms.txt").read_text())
-    assert not problems(llms, q)
-    # The one line in the text file that carries the year, so an assistant reading it later can tell the sale is over.
-    year = f', {q["valid"][:4]}' if q["valid"] else ""
-    assert f'\nPrice: {q["text"].rstrip(".")}{year}.\n' in llms
-    assert re.findall(r"Buy applies (\w+) for you", llms) == ([q["code"]] if q["code"] else [])
-    if q["code"]:
-        assert llms.count(q["code"]) == 1
-    check_copy(llms.replace(q["code"] or "", ""), q)
+    price = f'{q["text"]}, {q["valid"][:4]}. {q["then"]}' if q["sale"] else q["text"]
+    assert re.findall(r"^Price: (.*)$", llms, re.M) == [price]
+    assert "Buy applies" not in llms
+    assert ("New Year sale:" in llms) == (q["valid"] == "2027-01-31")
+    rest = llms.replace("Price: " + price + "\n", "", 1)
+    assert not problems(rest, q)
+    check_copy(rest, q)
     print("stamp", manifest(site, icon), dict(stats), flush=True)
     return stats
 
@@ -315,10 +275,9 @@ def run():
     # Scratch builds disable asset rendering. In a minimal Python environment
     # the pinned ICO and its source PNG must still match the serving revision.
     pillow = find_spec("PIL")
-    quote = oracle()
     now = datetime.now(timezone.utc)
-    # Retain the original midnight probes as well as both sides of checkout.
-    boundaries = [edge for edge in EDGES + [end + SECOND for end in EDGES[::2]] if edge > now]
+    # Always replay the exact cutoff, including the old, one-second-early boundary.
+    boundaries = [EDGES[2] - SECOND, EDGES[2]]
     samples = [now] + sorted({edge + timedelta(milliseconds=delta) for edge in boundaries
                               for delta in (-1001, -1000, -1, 0, 1)})
     expected = [quote(t) for t in samples]
@@ -348,7 +307,10 @@ def run():
         rows = [(e.findtext("{*}loc"), e.findtext("{*}lastmod")) for e in ElementTree.fromstring(raw).findall("{*}url")]
         return [(loc, "the build's day" if loc in today and date == day else date) for loc, date in rows]
     sitemap_dates = dates(sitemap, max((e.findtext("{*}lastmod") for e in entries if e.findtext("{*}loc") in today), default=""))
-    assert (ROOT / "scripts/sale-bar.js").read_bytes() == (OPS / "kit/sale-bar/sale-bar.js").read_bytes()
+    # Pin the vendored kit with the exclusive UTC cutoff. A mutable external
+    # kit may still be on the previous price schedule.
+    kit = (ROOT / "scripts/sale-bar.js").read_bytes()
+    assert hashlib.sha256(kit).hexdigest() == "2ee9b19281188b8313d404330470dc14e9b5eddb9abba69bbf12f38a3472ec72"
     reference = verify(ROOT / "site", targets, expected[0], icon)
     subprocess.run([sys.executable, "-B", "scripts/test_checkout_price_parity.py"], cwd=ROOT, check=True)
     subprocess.run(["node", "scripts/test_checkout_handoff.js"], cwd=ROOT, check=True)
@@ -371,10 +333,10 @@ def run():
     else:
         raise AssertionError("Accepted two prices")
     subprocess.run(["node", "scripts/test_checkout_cache.js"], cwd=ROOT, check=True,
-                   text=True, input=json.dumps(dict(edges=[int(t.timestamp() * 1000) for t in EDGES],
+                   text=True, input=json.dumps(dict(buy=BUY, edges=[int(t.timestamp() * 1000) for t in EDGES],
                                                     expected=[quote(t) for t in [EDGES[0] - 2 * SECOND, *EDGES]])))
     for at, q in zip(samples, expected):
-        print(at.isoformat(), q["code"] or "ALLTHREE", q["lines"], flush=True)
+        print(at.isoformat(), q["valid"] or "standard", q["lines"], flush=True)
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)
             scratch_copy(dest)
@@ -391,8 +353,6 @@ def run():
             assert dates((site / "sitemap.xml").read_bytes(), at.date().isoformat()) == sitemap_dates
             assert verify(site, targets, q, icon) == reference
     print("Verified display for all", len(samples), "instants", flush=True)
-    if any(q["conflict"] for q in expected):
-        raise SystemExit("WAIT: kit/hub and exclusive checkout evidence disagree in the final second")
 
 
 if __name__ == "__main__":

@@ -63,7 +63,7 @@ def one_press(browser, origin, size, path, ends, blocked, hash_=""):
     sale, full = (snapshot(instant(at))["text"].rstrip(".") for at in (ends - 1, ends))
     assert sale != full
     if not path.startswith("/buy/"):
-        assert shown(page) == sale, shown(page)
+        assert shown(page).casefold() == sale.casefold(), shown(page)
         buy = page.locator(BUY).first
         buy.evaluate("a => a.scrollIntoView({block:'center',behavior:'instant'})")
         if hash_:
@@ -73,12 +73,12 @@ def one_press(browser, origin, size, path, ends, blocked, hash_=""):
     assert page.title() == "checkout" and not dialogs, dialogs
     assert len(opened) == 1, opened
     query = parse_qs(urlsplit(opened[0]).query)
-    assert query.get("src") and "q" not in query and not urlsplit(opened[0]).fragment, opened
+    assert query.get("src") and "sb" not in query and "q" not in query and not urlsplit(opened[0]).fragment, opened
     ctx.close()
 
 
-def sale_word(browser, origin, loaded, pressed, path, expected):
-    """The press says sb=27 only when the words on the page at that moment are the 27% ones. Everyone else pays the lower price."""
+def sale_word(browser, origin, loaded, pressed, path):
+    """A stale page or app link must not select a discount at checkout."""
     ctx = browser.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce", service_workers="block")
     ctx.set_default_timeout(8000)
     ctx.add_init_script(f"Date.now = () => location.pathname === '/buy/' ? {pressed} : {loaded}")
@@ -95,12 +95,12 @@ def sale_word(browser, origin, loaded, pressed, path, expected):
     page = ctx.new_page()
     page.goto(origin + path, wait_until="commit" if path.startswith("/buy/") else "load")
     if not path.startswith("/buy/"):
-        assert shown(page) == snapshot(instant(loaded))["text"].rstrip("."), shown(page)
+        assert shown(page).casefold() == snapshot(instant(loaded))["text"].rstrip(".").casefold(), shown(page)
         # The computer slept: the clock moved on, the words on the page did not, and Buy is pressed at once.
         page.evaluate("ms => Date.now = () => ms", pressed)
         page.locator(BUY).first.click()
     page.wait_for_url(HUB + "*")
-    assert parse_qs(urlsplit(opened[0]).query).get("sb") == expected, (path, opened)
+    assert len(opened) == 1 and "sb" not in parse_qs(urlsplit(opened[0]).query, keep_blank_values=True), (path, opened)
     ctx.close()
 
 
@@ -117,11 +117,12 @@ def main():
                 holiday, january = snapshot()["sales"]
                 hour = 3600000
                 for path in START:
-                    sale_word(browser, origin, january["starts"], january["starts"] + hour, path, ["27"])
-                    sale_word(browser, origin, holiday["ends"] - hour, january["starts"] + hour, path, None)
-                    sale_word(browser, origin, january["ends"] - hour, january["ends"] + hour, path, ["27"])
-                sale_word(browser, origin, january["starts"], january["starts"], "/buy/?src=app-menu", None)
-                print("PASS only a page showing 27% off says so")
+                    sale_word(browser, origin, january["starts"], january["starts"] + hour, path)
+                    sale_word(browser, origin, holiday["ends"] - hour, january["starts"] + hour, path)
+                    sale_word(browser, origin, january["ends"] - hour, january["ends"] + hour, path)
+                sale_word(browser, origin, january["starts"], january["starts"], "/buy/?src=app-menu")
+                sale_word(browser, origin, january["starts"], january["starts"], "/buy/?src=app-menu&sb=27")
+                print("PASS no sale selector on current or legacy presses")
                 for sale in snapshot()["sales"]:
                     for size in WIDTHS:
                         for blocked in (False, True):

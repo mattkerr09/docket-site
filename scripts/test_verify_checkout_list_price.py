@@ -39,24 +39,24 @@ def run_gate(cents: str, *, open_: bool = False, previous: int | None = None) ->
 
 
 class ListPrice(unittest.TestCase):
-    def test_the_list_price_passes(self):
-        code, text = run_gate(str(render.PRICE * 100))
+    def test_the_price_on_the_pages_passes(self):
+        code, text = run_gate(str(render.OFFER["cents"]))
         self.assertEqual(code, 0, text)
         self.assertIn("CHECKOUT ok", text)
 
-    def test_the_sale_price_fails_even_if_the_sale_is_open(self):
-        code, text = run_gate("1999", open_=True)
-        self.assertEqual(code, 1, text)
-        self.assertIn("CHECKOUT FAIL", text)
+    def test_the_list_price_fails_during_the_sale_and_passes_after_it(self):
+        for cents, price, want in ((1999, "$19.99", 1), (3900, "$39", 0)):
+            with mock.patch.dict(render.OFFER, {"cents": cents, "price": price}):
+                self.assertEqual(run_gate("3900")[0], want)
 
     def test_a_recorded_lower_price_passes_with_a_transition_note(self):
-        previous = render.PRICE - 1
+        previous = render.OFFER["cents"] // 100 - 1
         code, text = run_gate(str(previous * 100), previous=previous)
         self.assertEqual(code, 0, text)
         self.assertIn(f"TRANSITION: the checkout still charges ${previous}", text)
 
     def test_a_dearer_price_fails(self):
-        code, text = run_gate(str((render.PRICE + 1) * 100))
+        code, text = run_gate(str(render.OFFER["cents"] + 100))
         self.assertEqual(code, 1, text)
         self.assertIn("CHECKOUT FAIL", text)
 

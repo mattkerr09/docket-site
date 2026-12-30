@@ -31,8 +31,8 @@ HTML = (SITE / "index.html").read_text(encoding="utf-8")
 CSS_PATH = "/css/check-engine-home.css"
 OFFER = re.compile(r'<p class="offer checkout-price"[^>]*>(.*?)</p>', re.S)
 TIME = "2026-12-27T06:54:00+00:00"
-END = "2027-02-01T04:59:59+00:00"
-DURING = "27% off, only $28.47 until January 31"
+END = "2027-02-01T05:00:00+00:00"
+DURING = "Only $19.99 until January 31"
 ASSETS = {
     "home-result-fix.webp": (1144, 724),
     "home-result-phone.webp": (1074, 1314),
@@ -344,7 +344,7 @@ class NewHomeTests(unittest.TestCase):
 
     def test_static_price_and_structured_offer_on_both_sides(self):
         for instant, phrase, later, amount in (
-            (TIME, DURING, " Then $39.", "28.47"),
+            (TIME, DURING, " Then $39.", "19.99"),
             (END, "$39 once.", "", "39"),
         ):
             offer = snapshot(datetime.fromisoformat(instant))
@@ -371,12 +371,51 @@ class NewHomeTests(unittest.TestCase):
         self.assertEqual(float(pro["price"]), float(amount))
         self.assertEqual(pro.get("priceValidUntil"), valid or None)
 
+    def test_year_sale_bar_at_midnight(self):
+        node(r"""
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+const {script, end, during} = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+const cutoff = Date.parse(end);
+function element(tag) {
+  return {tag, children: [], style: {}, hidden: true, offsetHeight: 44,
+    appendChild(el) { this.children.push(el); },
+    get firstChild() { return this.children[0]; },
+    replaceChildren() { this.children = []; },
+    querySelector(name) { return this.firstChild.children.find(el => el.tag === name); }};
+}
+function openAt(now) {
+  const bar = element("div");
+  let wake, timer;
+  vm.runInNewContext(script, {
+    Date: class extends Date { static now() { return now; } },
+    document: {getElementById: () => bar, createElement: element, createTextNode: text => ({text})},
+    addEventListener(type, fn) { assert.equal(type, "pageshow"); wake = fn; },
+    clearTimeout() {}, setTimeout(fn, delay) { timer = {fn, delay}; }
+  });
+  if (now < cutoff) {
+    assert.equal(bar.hidden, false);
+    assert.equal(bar.querySelector("span").textContent, during + ". Then $39.");
+    assert.equal(timer.delay, cutoff - now);
+    now = cutoff;
+    timer.fn();
+    wake();
+    assert.equal(bar.style.height, "44px");
+    assert.equal(bar.style.visibility, "hidden");
+  } else {
+    assert.equal(bar.hidden, true);
+  }
+  assert.equal(bar.children.length, 0);
+}
+for (const delta of [-1000, -1, 0, 1]) openAt(cutoff + delta);
+""", {"script": (SITE / "js/year-sale.js").read_text(), "end": END, "during": DURING})
+
     def test_production_clock_and_click_handlers(self):
         node(CLOCK_AND_CLICKS, {
             "clock": inline(HTML, "function mountCheckoutOffers"),
             "deferred": (SITE / "checkout-offers.js").read_text(encoding="utf-8"),
             "events": inline(HTML, "plausible.init()"),
-            "attribution": inline(HTML, "function shows27()"),
+            "attribution": inline(HTML, "An entry marker describes the previous hop"),
             "tagger": inline(HTML, "function t(a,trusted)"),
             "schema": re.findall(r'<script type="application/ld\+json">(.*?)</script>', HTML, re.S),
             "sources": DOWNLOADS,
@@ -401,7 +440,7 @@ function element(textContent = '') {
 function link(eventName, button, value) {
   const el = element();
   const attrs = {'data-ev': eventName, 'data-ev-button': button, href: value};
-  if (eventName === 'Buy') attrs['data-ev-price'] = '28.47';
+  if (eventName === 'Buy') attrs['data-ev-price'] = '19.99';
   return {
     ...el,
     tagName: 'A',
@@ -467,7 +506,7 @@ assert.equal((docListeners.visibilitychange || []).length, 1, 'one offer clock')
 assert.deepEqual(prices.map(p => p.textContent), Array(3).fill(fixture.during));
 assert.equal(clock.textContent, 'Less than 1 minute left. Ends at midnight Eastern.');
 assert.deepEqual(thens.map(p => p.textContent), Array(3).fill(' Then $39.'));
-assert.equal(amounts()[1].price, '28.47');
+assert.equal(amounts()[1].price, '19.99');
 
 const navigations = [];
 function fire(type, target, id) {
@@ -494,7 +533,7 @@ assert.deepEqual(events, [
   ['Send Mac Link', 'phone-card'], ['Sample report', 'home-hero']
 ]);
 assert.deepEqual(navigations, [
-  '/buy/?src=home-phone-line&metadata_landing_source=chatgpt&ct=1&sb=27',
+  '/buy/?src=home-phone-line&metadata_landing_source=chatgpt&ct=1',
   '/dl/?src=home-free-block-intel&ls=chatgpt&ct=1&to=' + fixture.sources['home-free-block-intel'],
   '/download/', '/assets/docket-sample-report.pdf'
 ]);

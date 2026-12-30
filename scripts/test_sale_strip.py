@@ -17,9 +17,9 @@ EXCLUDED = ["", "pricing", "download", "buy", "dl", "thank-you", "legal/terms", 
 INCLUDED = ["learn/seo-audit", "learn/what-is-a-url", "learn/what-is-a-404-error", "tools/website-checker", "index/ai-directives"]
 
 # Four clock times: the holiday sale, the first second of the next one, its last day, and after it.
-TIMES = [("2026-12-22T12:00:00+00:00", "50% off, only $19.50 until December 24"),
-         ("2026-12-25T05:00:00+00:00", "27% off, only $28.47 until January 31"),
-         ("2027-01-31T12:00:00+00:00", "27% off, only $28.47 until January 31"),
+TIMES = [("2026-12-22T12:00:00+00:00", "Only $19.99 until December 24"),
+         ("2026-12-25T05:00:00+00:00", "Only $19.99 until January 31"),
+         ("2027-01-31T12:00:00+00:00", "Only $19.99 until January 31"),
          ("2027-02-01T05:00:00+00:00", None)]
 
 

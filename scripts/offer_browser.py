@@ -130,7 +130,7 @@ def pages(pw, site, size, ms, mode="normal", start=launch_sealed):
 def check(page, expected):
     visible = page.locator(OWN).evaluate_all("""els => els.filter(el => el.getClientRects().length &&
         getComputedStyle(el).visibility !== 'hidden').map(el => el.textContent.replace(/\\.$/, ''))""")
-    assert set(visible) == {expected["text"].rstrip(".")}, (page.url, visible)
+    assert {text.casefold() for text in visible} == {expected["text"].rstrip(".").casefold()}, (page.url, visible)
     errors = problems(page.content(), expected)
     assert not errors, (page.url, errors)
     assert page.locator(BUY).count() > 0, page.url

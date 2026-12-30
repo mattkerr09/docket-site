@@ -10,15 +10,12 @@ function formatOffer(row) {
   function whole(cents) { return money(cents).replace(/\.00$/, ""); }
   function label(cents) {
     if (!sale) { return whole(cents) + " once."; }
-    var pct = Math.round(sale.bp / 100) + "%";
-    return pct + " off, only " + money(cents) + " until " + sale.endsShort;
+    return "Only " + money(cents) + " until " + sale.endsShort;
   }
   var labels = {
     checkengine: label(row.cents), crisp: label(row.crisp), outlier: label(row.outlier),
-    // Where the bundle keeps its own code, its line is a price without a percentage.
     bundle: sale && row.total < row.standard
-      ? (row.bundleBp === sale.bp ? label(row.total)
-                                  : "only " + money(row.total) + " until " + sale.endsShort + ". Then " + whole(row.standard))
+      ? "only " + money(row.total) + " until " + sale.endsShort + ". Then " + whole(row.standard)
       : "for " + whole(row.standard) + " once"
   };
   return {
@@ -74,12 +71,14 @@ function mountCheckoutOffers(win, offers) {
     var walk = doc.createTreeWalker(doc.body, 4); // SHOW_TEXT
     for (var node = walk.nextNode(); node; node = walk.nextNode()) {
       if (node.parentElement.closest("script, style, noscript, code, pre, [data-checkout-price], [data-offer-copy], [data-sister-offer]")) { continue; }
-      if (labels.some(function (label) { return node.textContent.includes(label); })) { prose.push(node); }
+      if (labels.some(function (label) { return node.textContent.includes(label) || node.textContent.includes(small(label)); })) { prose.push(node); }
     }
   }
   var compact;
   var timer;
 
+  // Inside a sentence the offer line starts with a small letter.
+  function small(text) { return text.replace(/^Only /, "only "); }
   function write(el, text) {
     if (el.textContent !== text) { el.textContent = text; }
   }
@@ -96,7 +95,7 @@ function mountCheckoutOffers(win, offers) {
         if (key === "bundle") { el.dataset.listCents = String(info.bundleCents); }
         write(el, el.closest("[data-sister-offer]") ? text.replace(/\.$/, "") : text);
       } else {
-        write(el, next + (el.dataset.offerCopy === "sentence" ? "." : ""));
+        write(el, (/^only /.test(el.textContent) ? small(next) : next) + (el.dataset.offerCopy === "sentence" ? "." : ""));
       }
     });
     // One next-price marker follows each Check Engine sale line.
@@ -123,7 +122,7 @@ function mountCheckoutOffers(win, offers) {
     // Cached pages need the same change in the FAQ, social cards and paid Offer.
     function replace(text) {
       labels.forEach(function (label) {
-        if (label !== next) { text = text.split(label).join(next); }
+        if (label !== next) { text = text.split(label).join(next).split(small(label)).join(small(next)); }
       });
       return text;
     }
@@ -169,7 +168,7 @@ function mountCheckoutOffers(win, offers) {
   win.refreshCheckout = tick;
   tick();
 }
-mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp":0,"then":"","sisterThen":{"crisp":"","outlier":""},"cents":3900,"crisp":1900,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","code":"HOLIDAY","bp":5000,"starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":4850,"bundleBp":5000,"then":"Then $28.47.","sisterThen":{"crisp":"Then $13.87.","outlier":"Then $28.47."},"cents":1950,"crisp":950,"outlier":1950,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","code":"NEWYEAR27","bp":2700,"starts":1798174800000,"ends":1801457999000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":6499,"bundleBp":3300,"then":"Then $39.","sisterThen":{"crisp":"Then $19.","outlier":"Then $39."},"cents":2847,"crisp":1387,"outlier":2847,"valid":"2027-01-31"}].map(formatOffer));
+mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":6900,"then":"","sisterThen":{"crisp":"","outlier":""},"cents":3900,"crisp":2999,"outlier":3900,"valid":null},{"sale":{"name":"Holiday sale","starts":1796545004000,"ends":1798174799000,"endsText":"December 24 at midnight Eastern","endsShort":"December 24"},"standard":6900,"total":3499,"then":"Then $39.","sisterThen":{"crisp":"Then $29.99.","outlier":"Then $39."},"cents":1999,"crisp":999,"outlier":1699,"valid":"2026-12-24"},{"sale":{"name":"New Year sale","starts":1798174800000,"ends":1801458000000,"endsText":"January 31 at midnight Eastern","endsShort":"January 31"},"standard":6900,"total":3499,"then":"Then $39.","sisterThen":{"crisp":"Then $29.99.","outlier":"Then $39."},"cents":1999,"crisp":999,"outlier":1699,"valid":"2027-01-31"}].map(formatOffer));
 })();
 // Install before deferred scripts, including analytics and checkout decoration.
 // A Buy press is never stopped. Checkout charges the current price, so the
@@ -294,12 +293,12 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
       starts: Date.UTC(2026, 11, 6, 8, 16, 44), ends: Date.UTC(2026, 11, 25, 4, 59, 59),
       endsText: "December 24 at midnight Eastern", endsShort: "December 24" },
     { name: "New Year sale", code: "NEWYEAR27", bp: 2700,
-      starts: Date.UTC(2026, 11, 25, 5, 0, 0), ends: Date.UTC(2027, 1, 1, 4, 59, 59),
+      starts: Date.UTC(2026, 11, 25, 5, 0, 0), ends: Date.UTC(2027, 1, 1, 5, 0, 0),
       endsText: "January 31 at midnight Eastern", endsShort: "January 31" }
   ];
 
   var APPS = {
-    crisp:          ["Crisp Pro", 1900],
+    crisp:          ["Crisp Pro", 2999],
     outlier:        ["Outlier", 3900],
     checkengine:    ["Check Engine SEO", 3900],
     gridhound:      ["Grid Hound Pro", 2900],
@@ -323,8 +322,15 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
     bedsidereader: [Date.UTC(2026, 11, 10, 0, 0, 0), "December 10"]
   };
 
-  var NOT_ON_SALE = { stitchograph: true, grammarnest: true, adplaybook: true, mindtheminutes: true,
+  var NOT_ON_SALE = { grammarnest: true, adplaybook: true, mindtheminutes: true,
     neverexpireqr: true, cuelantern: true, cookbookgoat: true, chatterjabber: true, pictureoutliner: true, filetranslator: true, voicesweep: true, billloft: true };
+
+  // One fixed price for the sale, in cents, by app. The page says "Only $9.99 until January 31. Then $29.99."
+  // Such an app has no percent and no code: the checkout's own price is this price, and APPS holds the price after the sale.
+  // An app not named here takes its sale's percent and code.
+  var FIXED = { crisp: 999, outlier: 1699, checkengine: 1999, cardlifeboat: 999, gridhound: 999, stitchograph: 999 };
+  // The three-app bundle (Crisp, Check Engine SEO, Outlier): its price in the sale and after it, in cents.
+  var BUNDLE = { sale: 3499, after: 6900 };
 
   function money(cents) { return "$" + (cents / 100).toFixed(2); }
   function priceWith(cents, bp) { return cents - Math.round(cents * bp / 10000); }
@@ -360,9 +366,17 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
   function state(now, app) {
     var s = current(now), a = APPS[app];
     if (!s || !a || NOT_ON_SALE[app]) { return null; }
-    var price = money(priceWith(a[1], s.bp));
+    var fixed = FIXED[app], price = money(fixed || priceWith(a[1], s.bp));
     var pct = Math.round(s.bp / 100) + "%";
     var o = OPENS[app], soon = !!(o && now < o[0]);
+    if (fixed) {
+      return {
+        name: s.name, code: "", app: a[0], pct: "", price: price, then: plain(a[1]), ends: s.ends,
+        endsText: s.endsText, endsShort: s.endsShort, soon: soon,
+        lead: s.name + ": " + a[0] + ", only " + price + " until " + s.endsText + ". Then " + plain(a[1]) + ".",
+        tail: soon ? "On sale " + o[1] + "." : "", left: leftText(endEdge(s) - now)
+      };
+    }
     var then = plain(afterCents(s, a[1]));
     return {
       name: s.name, code: s.code, app: a[0], pct: pct, price: price, then: then, ends: s.ends,
@@ -373,7 +387,7 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
     };
   }
 
-  function offerText(st) { return st ? st.pct + " off, only " + st.price + " until " + st.endsShort : ""; }
+  function offerText(st) { return st ? (st.pct ? st.pct + " off, only " : "Only ") + st.price + " until " + st.endsShort : ""; }
 
   function offer(now, app) { return offerText(state(now, app)); }
 
@@ -401,7 +415,9 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
     var app = tag && tag.getAttribute("data-app");
     var bar = null, timer = null, shownCode, shownSoon, shownCompact;
 
-    function hiddenKey(code) { return "kc-sale-hidden-" + code; }
+    function hiddenKey(id) { return "kc-sale-hidden-" + id; }
+    // A visitor who hid the bar of an older price sees the bar of this one.
+    function barId(st) { return st.code || st.name + " " + st.price; }
 
     function ownBars(show) {
       var own = doc.querySelectorAll("[data-sale-bar]");
@@ -474,7 +490,7 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
     }
 
     function matchesBar(st, isCompact) {
-      return bar && bar.parentNode && st && shownCode === st.code && shownSoon === st.soon && shownCompact === isCompact;
+      return bar && bar.parentNode && st && shownCode === barId(st) && shownSoon === st.soon && shownCompact === isCompact;
     }
 
     function updateCountdown(st) {
@@ -491,7 +507,7 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
         var edge = st ? endEdge(st) : nextSale && nextSale.starts;
         if (edge) { boundaryTimer = win.setTimeout(render, Math.min(2147483647, edge - now)); }
       }
-      var offerLabel = st ? ", " + offerText(st) : "";
+      var offerLabel = st ? ", " + offerText(st).replace(/^Only/, "only") : "";
       var offers = doc.querySelectorAll("[data-sale-offer]");
       for (var i = 0; i < offers.length; i++) { updateSlot(offers[i], offerLabel); }
       var thenLabel = st ? " " + thenText(st) : "";
@@ -509,15 +525,15 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
         if (!pending && timer !== null) { win.clearInterval(timer); timer = null; }
         return;
       }
-      if (dismissed === st.code) { return; }
-      try { if (win.sessionStorage.getItem(hiddenKey(st.code))) { return; } } catch (e) {}
+      if (dismissed === barId(st)) { return; }
+      try { if (win.sessionStorage.getItem(hiddenKey(barId(st)))) { return; } } catch (e) {}
 
       bar = css(doc.createElement("div"), {
         background: "#111827", color: "#ffffff", font: "15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif",
         padding: "9px 44px 9px 14px", textAlign: "center", position: "sticky", top: "0", zIndex: "51"
       });
       bar.className = "kc-sale";
-      shownCode = st.code;
+      shownCode = barId(st);
       shownSoon = st.soon;
       shownCompact = isCompact;
       bar.setAttribute("role", "region");
@@ -525,7 +541,8 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
 
       var lead = doc.createElement("span");
       lead.textContent = isCompact
-        ? st.pct + " off " + st.app + ", only " + st.price + " until " + (st.endsShort || st.endsText) + ". "
+        ? (st.pct ? st.pct + " off " : "") + st.app + ", only " + st.price + " until " + (st.endsShort || st.endsText) + ". " +
+          (st.pct ? "" : "Then " + st.then + ". ")
         : st.lead + " ";
       var code = css(doc.createElement("strong"), {
         fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", letterSpacing: "0.06em",
@@ -558,8 +575,8 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
       close.textContent = "\u00d7";
       close.setAttribute("aria-label", "Hide the sale bar");
       close.addEventListener("click", function () {
-        dismissed = st.code;
-        try { win.sessionStorage.setItem(hiddenKey(st.code), "1"); } catch (e) {}
+        dismissed = barId(st);
+        try { win.sessionStorage.setItem(hiddenKey(barId(st)), "1"); } catch (e) {}
         if (bar && bar.parentNode) { bar.parentNode.removeChild(bar); }
         bar = null;
         pinStack();
@@ -571,7 +588,8 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
         left.style.display = "none";
         css(bar, { padding: "5px 38px 5px 8px", fontSize: "13px" });
       }
-      bar.appendChild(lead); bar.appendChild(code); bar.appendChild(copy);
+      bar.appendChild(lead);
+      if (st.code) { bar.appendChild(code); bar.appendChild(copy); }
       bar.appendChild(tail); bar.appendChild(left); bar.appendChild(close);
       doc.body.insertBefore(bar, doc.body.firstChild);
     }
@@ -591,7 +609,7 @@ mountCheckoutOffers(window, [{"sale":null,"standard":6900,"total":9700,"bundleBp
     if (doc.readyState === "loading") { doc.addEventListener("DOMContentLoaded", start); } else { start(); }
   }
 
-  return { SALES: SALES, APPS: APPS, OPENS: OPENS, NOT_ON_SALE: NOT_ON_SALE, state: state, leftText: leftText, priceWith: priceWith, money: money, mount: mount,
+  return { SALES: SALES, APPS: APPS, OPENS: OPENS, NOT_ON_SALE: NOT_ON_SALE, FIXED: FIXED, BUNDLE: BUNDLE, state: state, leftText: leftText, priceWith: priceWith, money: money, mount: mount,
     offer: offer, after: after };
 });
 }

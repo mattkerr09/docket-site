@@ -86,7 +86,9 @@ def _dodo(url: str) -> int:
               f"Nothing was compared, which is not a pass.")
         return 1
 
-    cents = str(render.PRICE * 100)
+    # During a sale the checkout's own price is the sale price the pages show.
+    cents = str(render.OFFER["cents"])
+    price = render.OFFER["price"]
     problems = []
     transition = ""
     if not any(name in html for name in (SHORT, "Docket")):
@@ -104,14 +106,14 @@ def _dodo(url: str) -> int:
         # So an OLD, LOWER price is accepted and announced; anything else fails.
         previous = getattr(render, "PRICE_PREVIOUS", None)
         old_cents = str(previous * 100) if previous else ""
-        if previous and previous < render.PRICE and _charges(html, old_cents):
+        if previous and previous * 100 < render.OFFER["cents"] and _charges(html, old_cents):
             transition = (
                 f"    TRANSITION: the checkout still charges ${previous} while the "
-                f"site advertises {render.PRICE_STR}. That is the agreed order — a "
+                f"site advertises {price}. That is the agreed order — a "
                 f"buyer in this window pays LESS than the page showed, never more. "
                 f"Clear render.PRICE_PREVIOUS once Dodo reads {cents}.")
         else:
-            problems.append(f"the checkout does not charge {render.PRICE_STR} "
+            problems.append(f"the checkout does not charge {price} "
                             f"({cents} in cents is absent from the page), and it is "
                             f"not the recorded previous price either. A checkout that "
                             f"charges anything other than the price on the page, or "
@@ -125,11 +127,11 @@ def _dodo(url: str) -> int:
             print(f"    {pr}")
         return 1
     if transition:
-        print(f"CHECKOUT ok (price transition) — the site says {render.PRICE_STR}.")
+        print(f"CHECKOUT ok (price transition) — the site says {price}.")
         print(transition)
         return 0
-    print(f"CHECKOUT ok — the Dodo checkout sells Docket at {render.PRICE_STR} "
-          f"with a licence key, and the site says {render.PRICE_STR}. "
+    print(f"CHECKOUT ok — the Dodo checkout sells Docket at {price} "
+          f"with a licence key, and the site says {price}. "
           f"(Dodo does not expose the organisation, so this proves the product "
           f"and price, not who is paid.)")
     return 0

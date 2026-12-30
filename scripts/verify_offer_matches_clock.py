@@ -12,7 +12,7 @@ from offer_clock import dated_prices, snapshot
 SITE = Path(__file__).resolve().parents[1] / "site"
 SCHEMA = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.I | re.S)
 NODE = re.compile(r'<(span|strong)\b[^>]*data-checkout-price=["\'](\w+)["\'][^>]*>(.*?)</\1>', re.S)
-PROMO = re.compile(r'\d+% off, (?:only )?\$[\d.]+ until \w+ \d+')
+PROMO = re.compile(r'(?:\d+% off, (?:only )?|[Oo]nly )\$[\d.]+ until \w+ \d+')
 #: The next price, after the offer line of a price box. Only this element may name an amount that is not today's.
 THEN = re.compile(r'<(span|strong)\b([^>]*\bdata-sale-then\b[^>]*)>(.*?)</\1>', re.S)
 #: The home page's sale bar, written by its own script: the sale line and the next price in one span, word for word.
@@ -20,7 +20,7 @@ BAR = re.compile(r'(<div\b[^>]*\bid="year-sale"[^>]*>(?:(?!</div>).)*?<span>)(.*
 #: Pages a buyer decides on. Each must say the next price while a sale runs.
 PRICE_BOXES = ("index.html", "pricing/index.html", "download/index.html")
 # Competitor plans are recurring or explicitly named rows, never our one-time offer.
-PLAN = re.compile(r'\$\d+, \$\d+ and \$\d+ a month|SEOptimer Pro\s*\$\d+(?=\s*10 crawls)|\$\d+ a month\b')
+PLAN = re.compile(r'\$\d+, \$\d+ and \$\d+ a month|SEOptimer Pro\s*\$\d+(?=\s*10 crawls)|\$\d+(?:\.\d\d)? a month\b')
 
 
 def plain(raw):
@@ -40,6 +40,8 @@ def objects(value):
 def problems(raw, expected):
     errors = set()
     label = expected["text"].rstrip(".")
+    # The same words inside a sentence: "Check Engine is only $19.99 until January 31."
+    inside = re.sub(r"^Only ", "only ", label)
     for _, attrs, text in THEN.findall(raw):
         if plain(text) != expected["then"] or bool(re.search(r"\bhidden\b", attrs)) == bool(expected["then"]):
             errors.add(f"wrong next price {plain(text)!r}")
@@ -58,7 +60,7 @@ def problems(raw, expected):
         if target is None or plain(text) != (target.rstrip(".") if key in ("crisp", "outlier") else target):
             errors.add(f"wrong {key} checkout text {plain(text)!r}")
     for kind, copy in re.findall(r'<span data-offer-copy="(\w+)">(.*?)</span>', raw, re.S):
-        if plain(copy) != label + ("." if kind == "sentence" else ""):
+        if plain(copy).rstrip(".") not in (label, inside) or plain(copy).endswith(".") != (kind == "sentence" or label.endswith(".")):
             errors.add("wrong offer in prose")
     # Exclude only the separately verified labels, even after a browser
     # serializes boolean attributes as empty strings.
@@ -88,9 +90,9 @@ def problems(raw, expected):
     for text in surfaces:
         text = ' '.join(unescape(text).split())
         for price in PROMO.findall(text):
-            if price != label:
+            if price not in (label, inside):
                 errors.add(f"unexpected offer {price!r}")
-        rest = text.replace(label, '')
+        rest = text.replace(label, '').replace(inside, '')
         if re.search(r'(?:Check Engine(?: SEO)?|Docket) (?:is|costs) \$\d+|^\$\d+(?:\.\d+)? once\b', rest):
             errors.add("unexpected one-time price")
         rest = PLAN.sub('', rest)
@@ -109,8 +111,8 @@ def without_dated_line(raw, expected):
 
 
 def self_test(expected):
-    for clock, words in (("2026-12-23T22:00:00", "Then $28.47."), ("2026-12-25T04:59:58", "Then $28.47."),
-                         ("2026-12-25T05:00:00", "Then $39."), ("2027-02-01T04:59:58", "Then $39."),
+    for clock, words in (("2026-12-23T22:00:00", "Then $39."), ("2026-12-25T04:59:58", "Then $39."),
+                         ("2026-12-25T05:00:00", "Then $39."), ("2027-02-01T04:59:59.999", "Then $39."),
                          ("2027-02-01T05:00:00", "")):
         assert snapshot(datetime.fromisoformat(clock + "+00:00"))["then"] == words, clock
     right = expected["text"]

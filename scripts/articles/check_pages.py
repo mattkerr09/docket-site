@@ -129,7 +129,14 @@ def origin(path: str, function: str, node: ast.AST) -> dict:
 
 
 def expression(node: ast.AST) -> str:
-    return ast.unparse(node)
+    # Python 3.9 adds parentheses to tuple targets that newer versions omit.
+    # Keep the pinned evidence identical on both, including any string literals.
+    text = ast.unparse(node)
+    if " for (" in text:
+        compact = re.sub(r" for \((\w+(?:, \w+)+)\) in ", r" for \1 in ", text)
+        if compact != text and ast.dump(ast.parse(compact)) == ast.dump(ast.parse(text)):
+            return compact
+    return text
 
 
 def numeric_value(node: ast.AST, path: str, seen=frozenset()):
