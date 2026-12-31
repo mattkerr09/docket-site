@@ -47,7 +47,10 @@ def main():
     for status in ("processing", "requires_merchant_action", "requires_capture", "partially_captured", "a_new_word"):
         got = visit({"status": status})
         assert not got["buy"] and "being processed" in got["h1"] and "pay again" in got["lede"], (status, got)
-    for status in ("failed", "cancelled", "requires_customer_action", "requires_payment_method"):
+    for status in ("requires_customer_action", "requires_confirmation"):
+        got = visit({"status": status})
+        assert not got["buy"] and "not finished yet" in got["h1"] and "pay again" in got["lede"], (status, got)
+    for status in ("failed", "cancelled", "requires_payment_method"):
         got = visit({"status": status})
         assert got["buy"] and "did not go through" in got["h1"], (status, got)
     assert visit({})["buy"] and not visit({})["h1"]

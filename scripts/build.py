@@ -1468,21 +1468,24 @@ _THANK_YOU_JS = """
   var $ = function (id) { return document.getElementById(id); };
 
   var h1 = document.querySelector('h1');
-  // Neither paid nor refused, such as a bank payment that takes a while. "Did not go through" with a Buy button under it
-  // would have somebody pay twice.
-  if (status && !/^(succeeded|failed|cancelled|requires_(customer_action|payment_method|confirmation))$/.test(status)) {
-    if (h1) h1.textContent = 'Your payment is being processed';
-    if ($('ty-lede')) $('ty-lede').textContent =
-      'Please don\u2019t pay again. Your license key comes by email as soon as it is done. Email __SUPPORT__ for help.';
-    if ($('ty-pro')) $('ty-pro').hidden = true;
-    return;
-  }
-
-  if (status && status !== 'succeeded') {
+  if (/^(failed|cancelled|canceled|requires_payment_method)$/.test(status)) {
     if (h1) h1.textContent = 'That payment did not go through';
     if ($('ty-lede')) $('ty-lede').textContent =
       'You can try Buy Pro below, or email __SUPPORT__ for help.';
     if ($('ty-activate')) $('ty-activate').hidden = true;
+    return;
+  }
+
+  // Neither paid nor refused, such as a bank payment that takes a while. "Did not go through" with a Buy button under it
+  // would have somebody pay twice.
+  if (status && status !== 'succeeded') {
+    var needsConfirmation = /^requires_(customer_action|confirmation)$/.test(status);
+    if (h1) h1.textContent = needsConfirmation ? 'Your payment is not finished yet' : 'Your payment is being processed';
+    if ($('ty-lede')) $('ty-lede').textContent = needsConfirmation
+      ? "Please don't pay again now. If your payment goes through, your license key comes by email. " +
+        "Nothing after a day, or your bank shows a charge? Email __SUPPORT__ for help."
+      : 'Please don\u2019t pay again. Your license key comes by email as soon as it is done. Email __SUPPORT__ for help.';
+    if ($('ty-pro')) $('ty-pro').hidden = true;
     return;
   }
 
