@@ -19,8 +19,8 @@ RUN = json.loads((DATA / 'real-questions-2026-12-22-one-time' / 'audit.json').re
 FREE = json.loads((DATA / 'free-run.json').read_text(encoding='utf-8'))
 
 READ_ONE_TIME = '22 December 2026'
-READ_LATER = {'Black SEO Analyzer': '28 December 2026'}
-READ_DAYS = '22 and 28 December 2026'
+READ_LATER = {'Black SEO Analyzer': '28 December 2026', 'Netpeak Spider': '31 December 2026'}
+READ_DAYS = '22, 28 and 31 December 2026'
 #: Semrush's price a month when a year is paid at once, read on its pricing page 28 December 2026.
 SEMRUSH_YEARLY = '117.33'
 OWNERSHIP = ('We make Check Engine, one of the tools listed here. We describe every tool from its own pages, read on '
@@ -45,6 +45,10 @@ TOOLS = (
      'Every feature, up to 500 URLs a crawl.', '14-day money-back guarantee on Pro.',
      'The most generous free version here: if your site has fewer than 500 URLs, you may never need to pay. The license includes all future updates. An earlier lifetime deal on Earlybird, from $69, has sold out.',
      (('BumbleCrawl pricing', 'https://www.bumblecrawl.com/pricing'), ('Earlybird deal page', 'https://earlybird.so/products/bumblecrawl/'))),
+    ('Netpeak Spider', 'Windows and macOS', 'One payment: $496 for a lifetime license for one user. Also sold at $20 a month or $193 a year.',
+     'A 3-day free trial that asks for a card and becomes a paid subscription unless you cancel.', '14 days for individuals on a first purchase.',
+     'A desktop site crawler for SEO audits from a long-standing maker. Its pricing page does not say which updates the lifetime license includes, so ask before you buy it.',
+     (('Netpeak Spider pricing', 'https://netpeaksoftware.com/pricing/spider'), ('Refund policy', 'https://netpeaksoftware.com/refund-policy'))),
     ('Scrutiny', 'macOS only', '$149 one-off license, per user.',
      '30 days, with only exporting disabled.', 'Not stated.',
      'A native Mac crawler. The page says a license from version 7 upgrades to version 12 with no upgrade fee. The page also offers bulk and educational discounts.',
@@ -96,7 +100,7 @@ def _cost_table(sf, lo):
             + '</tbody></table></div>')
 
 
-COUNT = {6: 'six', 7: 'seven', 8: 'eight'}[len(TOOLS)]
+COUNT = {6: 'six', 7: 'seven', 8: 'eight', 9: 'nine'}[len(TOOLS)]
 
 
 def _day(iso):
@@ -146,6 +150,7 @@ def _picks():
             '<li><strong>A WordPress site you would rather fix from the browser:</strong> SEOPilot, from $27.</li>'
             '<li><strong>Client reports on Windows:</strong> SiteAuditLint, $99, or $159 with your logo.</li>'
             '<li><strong>A native Mac crawler with a long history:</strong> Scrutiny, $149.</li>'
+            '<li><strong>A lifetime license for a crawler you can also rent by the month:</strong> Netpeak Spider, $496.</li>'
             '<li><strong>Free and open source, and you can read a technical report:</strong> SiteOne Crawler.</li>'
             '</ul>')
 
@@ -180,7 +185,7 @@ def build() -> Path:
 {_cost_table(sf, lo)}
 <p>Screaming Frog's paid license is ${sf['annual_low']} a year, read {sf_day}. Ahrefs plans that include Site Audit run ${lo} to ${hi} a month, read {ah_day}.
 Sitebulb's cheapest plan is ${bulb['annual_low']} a year, and Semrush's SEO plan is ${sem_lo} a month, both read {_day(sem['price_checked'])}; paid a year at once, Semrush cost ${SEMRUSH_YEARLY} a month on {READ_LATER['Black SEO Analyzer']}.
-Every one-time tool above starts at or below the price of one year of Screaming Frog. They are not the same products: Screaming Frog goes deeper for a specialist,
+Netpeak Spider's lifetime license costs more than one year of Screaming Frog; every other one-time tool above starts at or below that price. They are not the same products: Screaming Frog goes deeper for a specialist,
 and Ahrefs and Semrush add backlink and keyword data. See <a href="/best/screaming-frog-alternatives/">Screaming Frog alternatives for Mac and Windows</a>
 and <a href="/vs/ahrefs-site-audit-alternative/">the cheaper Ahrefs Site Audit alternative comparison</a>.</p>
 <h2>What Check Engine found on one of our own sites</h2>
@@ -201,7 +206,7 @@ The site scored {RUN['score']} out of 100, with {RUN['problems']} problems.</p>
 <p>Both leave the order of the work to you. Check Engine has a free version too: your score, every problem by name, and the main one with its fix.</p>
 <h2>Check three things before you pay once</h2>
 <p><strong>Updates.</strong> BumbleCrawl says its license includes all future updates. Scrutiny says a license from version 7 still works in version 12.
-A1 Website Analyzer includes every 12.x release, and version 13 if it comes out within a year. Black SEO Analyzer promises at least 12 months of fixes. Check Engine includes every 1.x update. For the other three, ask first and keep the answer.</p>
+A1 Website Analyzer includes every 12.x release, and version 13 if it comes out within a year. Black SEO Analyzer promises at least 12 months of fixes. Check Engine includes every 1.x update. For the other four, ask first and keep the answer.</p>
 <p><strong>Where it runs.</strong> A Windows app is no use on a Mac. A web service reads your site from its own servers, so it may not reach a page behind a login or on a private network.</p>
 <p><strong>How many pages the free version reads.</strong> Check Engine's free version checks your whole site. BumbleCrawl's stops at 500 addresses and SiteAuditLint's at 100, so on a bigger site you would judge them on part of it.</p>
 <p>Does the license cover the report you promised? See <a href="/for/agencies/">how agency branding works in Check Engine</a>
@@ -220,12 +225,12 @@ For free limits, see <a href="/best/free-seo-audit-tools/">free SEO audit tools 
         h1='SEO audit software without a monthly subscription',
         desc=f'{COUNT.capitalize()} SEO audit tools you pay for once and two free ones, for Mac, Windows or the browser. Prices, refunds and what a subscription costs over five years.',
         crumb='<a href="/best/">SEO tools compared</a> / SEO audit software with no monthly subscription',
-        body=body, published="2026-11-22", modified="2026-12-28",
+        body=body, published="2026-11-22", modified="2026-12-31",
         faq=[
             ('Is there SEO audit software with no monthly subscription?',
-             f'Yes. {COUNT.capitalize()} are compared on this page, each sold for a one-time price: Check Engine, A1 Website Analyzer, Black SEO Analyzer, Scrutiny, SiteAuditLint, BumbleCrawl, SEO Site Auditor and SEOPilot. Prices and terms were read from each vendor\'s own pages on ' + READ_DAYS + ' and can change. SiteOne Crawler and LibreCrawl are free and open source.'),
+             f'Yes. {COUNT.capitalize()} are compared on this page, each sold for a one-time price: Check Engine, A1 Website Analyzer, Black SEO Analyzer, Netpeak Spider, Scrutiny, SiteAuditLint, BumbleCrawl, SEO Site Auditor and SEOPilot. Prices and terms were read from each vendor\'s own pages on ' + READ_DAYS + ' and can change. SiteOne Crawler and LibreCrawl are free and open source.'),
             ('Which one-time SEO audit tool works on a Mac?',
-             'Check Engine, A1 Website Analyzer and Black SEO Analyzer run on Mac and Windows, Scrutiny runs on macOS only, and BumbleCrawl runs on Mac, Windows and Linux. SEOPilot runs in the browser. SiteAuditLint and SEO Site Auditor are Windows apps.'),
+             'Check Engine, A1 Website Analyzer, Black SEO Analyzer and Netpeak Spider run on Mac and Windows, Scrutiny runs on macOS only, and BumbleCrawl runs on Mac, Windows and Linux. SEOPilot runs in the browser. SiteAuditLint and SEO Site Auditor are Windows apps.'),
             ('Does a one-time price include future updates?',
              'It depends on the vendor. BumbleCrawl says its license includes all future updates, Scrutiny says a version 7 license upgrades to version 12 with no fee, and Check Engine includes every 1.x update. Ask the others before you buy.'),
         ])
