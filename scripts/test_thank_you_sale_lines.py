@@ -133,7 +133,14 @@ def main():
     # and keep comparing every other link to the original thank-you page.
     home = subprocess.check_output(["git", "show", "348a14df14:site/index.html"], cwd=ROOT)
     start = b'<main id="main">'
-    assert LINK.findall(raw.split(start)[0]) == LINK.findall(home.split(start)[0])
+    # 31 Dec: the plain Buy link became the filled button, last in the row. That one move is
+    # the only difference allowed; name, target, count tags and order stay pinned.
+    plain = b'<a href="/download/#buy" data-ev="Buy" data-ev-button="nav">Buy</a>'
+    button = b'<a class="btn" href="/download/#buy" data-ev="Buy" data-ev-button="nav">Get Check Engine</a>'
+    header = LINK.findall(home.split(start)[0])
+    assert header.count(plain) == 1, "Expected one plain Buy link in the pinned header"
+    header.remove(plain)
+    assert LINK.findall(raw.split(start)[0]) == [*header, button], "A header link changed from the pinned header"
     footer_added = (b'<a href="/for/">For you</a>', b'<a href="/best/">Best-of lists</a>', b'<a href="/how-to/">How-to fixes</a>',
                     b'<a href="https://kerrandcompanyholdings.com/affiliates/" rel="nofollow noopener">Earn with us</a>',
                     b'<a href="/pricing/">Price</a>', b'<a href="/facts/">Facts</a>')
