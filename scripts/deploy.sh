@@ -14,6 +14,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+bash scripts/deploy_main_guard.sh
 PY="${PYTHON:-python3}"
 SITE_BASE=$("$PY" -c 'import sys; sys.path.insert(0, "scripts"); from brand import BASE; print(BASE)')
 
