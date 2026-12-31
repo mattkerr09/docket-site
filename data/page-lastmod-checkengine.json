@@ -5,7 +5,7 @@
   "hash": "89d5410b05af16e1"
  },
  "ai-assistants/index.html": {
-  "changed_in_build": false,
+  "changed_in_build": true,
   "date": "2026-12-31",
   "hash": "ae658b4c187d5f66"
  },
@@ -945,9 +945,9 @@
   "hash": "ee96bdb3480974c2"
  },
  "best/seo-audit-software-no-subscription/index.html": {
-  "changed_in_build": true,
-  "date": "2026-12-31",
-  "hash": "567528607702b8db"
+  "changed_in_build": false,
+  "date": "2026-12-29",
+  "hash": "9e2175a02b867686"
  },
  "best/seo-crawler-for-windows/index.html": {
   "changed_in_build": false,
