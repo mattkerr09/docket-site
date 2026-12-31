@@ -5,7 +5,7 @@
   "hash": "89d5410b05af16e1"
  },
  "ai-assistants/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-31",
   "hash": "ae658b4c187d5f66"
  },
@@ -1860,9 +1860,9 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-29",
-  "hash": "318987893652d0c7"
+  "changed_in_build": true,
+  "date": "2026-12-31",
+  "hash": "f01e3f111f544776"
  },
  "index/ai-crawler-blocking-2026-10/index.html": {
   "changed_in_build": false,

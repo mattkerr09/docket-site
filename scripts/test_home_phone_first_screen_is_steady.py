@@ -258,9 +258,35 @@ async function checkHomeActions(browser) {
 
   const win = await localPage(browser, {width: 1280, height: 800},
     {userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'});
+  // Include the space taken by the New Year sale bar in the desktop measurements.
+  await win.clock.setFixedTime(new Date(second.starts));
+  await win.route(origin + '/js/year-sale.js*', route => route.fulfill({path: path.join(site, 'js/year-sale.js')}));
   await win.goto(origin + '/');
+  assert.ok(await win.locator('#year-sale').isVisible());
   await checkBothDownloads(win, '.windows', '.choose');
   assert.match(await win.locator('.hero .windows').getAttribute('href'), /-x64-setup\.exe$/);
+
+  for (const [width, height] of [[1280, 720], [1440, 900]]) {
+    await win.setViewportSize({width, height});
+    await win.evaluate(() => document.fonts.ready);
+    const where = `Home at ${width}x${height}`;
+    const field = await win.locator('.hero .checker-row').boundingBox();
+    const trust = await win.locator('.hero .trust').boundingBox();
+    assert.ok(Math.abs(trust.x - field.x) < 1 && Math.abs(trust.width - field.width) < 1, where);
+    const items = await win.locator('.hero .trust li').evaluateAll(list => list.map(li => {
+      const {left, right, top, height} = li.getBoundingClientRect();
+      return {left, right, top, height, line: parseFloat(getComputedStyle(li).lineHeight)};
+    }));
+    assert.equal(new Set(items.map(item => item.top)).size, 2, where);
+    for (const item of items) {
+      assert.ok(item.left >= field.x && item.right <= field.x + field.width &&
+        item.height <= item.line + 1, `${where}: ${JSON.stringify(item)}`);
+    }
+    for (const selector of ['.choose summary', '.windows']) {
+      const button = await win.locator('.hero ' + selector).boundingBox();
+      assert.ok(button && button.y >= 0 && button.y + button.height <= height, `${where}: ${selector}`);
+    }
+  }
 
   const phone = await localPage(browser, {width: 375, height: 667});
   await phone.addInitScript(() => {

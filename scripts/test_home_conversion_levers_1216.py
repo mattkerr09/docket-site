@@ -16,13 +16,14 @@ class HomeLevers(unittest.TestCase):
 
     def test_first_screen_names_the_product_platforms_and_price(self):
         self.assertIn("free seo audit of your whole site on mac or windows", visible(self.hero))
-        self.assertIn("one payment covers every fix on all your sites", visible(self.hero))
+        self.assertIn("pay once for every fix.", visible(self.hero))
+        self.assertIn("one license, all your sites", visible(self.hero))
         self.assertNotIn("product hunt", visible(self.hero))
         self.assertNotIn("product-hunt-welcome", HTML)
         self.assertRegex(self.hero, r'data-checkout-price="checkengine">[^<]*\$\d')
         self.assertLess(self.hero.index('id="home-check"'), self.hero.index('data-ev-button="home-hero"'))
-        self.assertLess(self.hero.index('data-ev-button="home-try-free"'),
-                        self.hero.index('data-ev-button="home-hero"'))
+        self.assertLess(self.hero.index('data-ev-button="home-hero"'),
+                        self.hero.index('data-ev-button="home-try-free"'))
 
     def test_payment_and_refund_are_stated_at_the_buy_and_faq_sections(self):
         price = HTML.split('id="client-reports"', 1)[1].split("</section>", 1)[0]
@@ -48,8 +49,8 @@ class HomeLevers(unittest.TestCase):
     def test_home_menu_has_pricing_and_the_existing_buy_destination(self):
         nav = re.search(r'<nav aria-label="Main">.*?</nav>', HTML, re.S)[0]
         self.assertEqual([a["href"] for a in Page(nav).attrs("a")],
-                         ["/tools/", "/learn/", "/pricing/", "/download/#buy", "/help/"])
-        self.assertEqual(Page(nav).attrs("a")[3]["data-ev-button"], "nav")
+                         ["/tools/", "/learn/", "/pricing/", "/help/", "/download/#buy"])
+        self.assertEqual(Page(nav).attrs("a")[4]["data-ev-button"], "nav")
         foot = re.search(r'<footer class="foot">.*?</footer>', HTML, re.S)[0]
         for href in ("/index/", "/best/", "/how-to/"):
             self.assertIn(f'href="{href}"', foot)

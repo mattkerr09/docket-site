@@ -56,7 +56,7 @@ def normal(source):
 class HomeHeroTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.fragment = hero_check.hero_check_block()
+        cls.fragment = home.ai_access_check()
         cls.script = re.search(r"<script>(.*?)</script>", cls.fragment, re.S)[1]
         cls.scratch = tempfile.TemporaryDirectory(prefix="docket-home-hero-test-")
         cls.addClassCleanup(cls.scratch.cleanup)
@@ -66,7 +66,10 @@ class HomeHeroTests(unittest.TestCase):
 
     def test_heading_form_and_no_script_fallback(self):
         self.assertEqual(self.page.count('<h1'), 1)
-        self.assertIn("See what to fix first on your website.", normal(self.page))
+        heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", self.page, re.S)
+        self.assertEqual(normal(heading[1]), "See what to fix first on your website.")
+        self.assertIn("Everything wrong with your website, in the order to fix it.",
+                      [normal(h) for h in re.findall(r"<h2\b[^>]*>(.*?)</h2>", self.page, re.S)])
         page_tags = Markup(self.page).tags
         # Two checkers, and the monthly email box lower down. No other form.
         [home_form, ai_form, monthly] = [attrs for tag, attrs in page_tags if tag == "form"]
@@ -98,7 +101,7 @@ class HomeHeroTests(unittest.TestCase):
         label = next(attrs for tag, attrs in tags if tag == "label")
         self.assertEqual(label["for"], field["id"])
         self.assertIn(">Your website address</label>", self.fragment)
-        self.assertIn('type="submit">Check it free</button>', self.fragment)
+        self.assertIn('type="submit">Check AI access</button>', self.fragment)
         self.assertEqual(form["action"] + "?" + urlencode({field["name"]: "example.com"}),
                          "/tools/ai-crawler-checker/?d=example.com")
         self.assertIn("if (!form || !window.fetch) return;", self.script)
