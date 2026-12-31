@@ -1473,6 +1473,7 @@ _THANK_YOU_JS = """
     if ($('ty-lede')) $('ty-lede').textContent =
       'You can try Buy Pro below, or email __SUPPORT__ for help.';
     if ($('ty-activate')) $('ty-activate').hidden = true;
+    if (document.documentElement) document.documentElement.setAttribute('data-checkout-retry', '');
     return;
   }
 

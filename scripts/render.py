@@ -1437,6 +1437,13 @@ RETURN_URL_SCRUB = """<script>
 })();
 </script>"""
 
+# On thank-you, reserve the header button's space and show it only when the
+# checkout script marks the payment as failed or canceled.
+THANK_YOU_BUY_STYLE = """
+<style>
+html:not([data-checkout-retry]) .masthead a[data-ev="Buy"][data-ev-button="nav"] { visibility: hidden; }
+</style>"""
+
 #: The switch runs where the mount sits, after the footer, so every founding element is already parsed. It removes
 #: them once FOUNDING_ENDS_AT has passed; the bar itself goes when the lead agent's /founding says soldOut, which it
 #: does at the code's expires_at.
@@ -2594,7 +2601,7 @@ def render(
 <meta name="color-scheme" content="light">
 <meta name="build-id" content="__BUILD_ID__">
 {robots}{f'<link rel="canonical" href="{url}">' if not noindex else ''}
-{INNER_STYLE}
+{INNER_STYLE}{THANK_YOU_BUY_STYLE if (cat, slug) == ("", "thank-you") else ""}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
