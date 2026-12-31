@@ -559,11 +559,13 @@ def check(name: str, width: int, r: dict) -> list[str]:
 #: leaving room for a deliberate design change that tightens it.
 MIN_GUTTER = 8
 
+# The nav fault is a phone Buy button far wider than its place, so it runs over the name. Since 31 Dec
+# phones show the name and that one button only, so the earlier wide gap broke nothing and proved nothing.
 INJECTIONS = [
     ("index.html", "homepage", "first screen", '<section class="wrap hero"', '<section class="wrap heroes"'),
     ("index.html", "homepage", "gutter",
      ".wrap { width:min(1184px,100% - 2 * var(--pad))", ".wrap { width:min(1184px,100%)"),
-    ("index.html", "homepage", "nav clipping", "nav { gap:clamp(8px,3vw,18px)", "nav { gap:5rem"),
+    ("index.html", "homepage", "nav clipping", "    flex:0 1 136px;\n", "    flex:0 0 340px;\n"),
     ("index.html", "homepage", "brand name",
      "  white-space:nowrap;\n  text-decoration:none;\n}", "  white-space:normal;\n  max-width:90px;\n}"),
     ("learn/googlebot-2mb-limit/index.html", "article", "link colour",
@@ -571,7 +573,7 @@ INJECTIONS = [
     # The inner pages share the home page's stylesheet, so the same faults have to be caught on them as well.
     ("download/index.html", "download", "gutter",
      ".wrap { width:min(1184px,100% - 2 * var(--pad))", ".wrap { width:min(1184px,100%)"),
-    ("download/index.html", "download", "nav clipping", "nav { gap:clamp(8px,3vw,18px)", "nav { gap:5rem"),
+    ("download/index.html", "download", "nav clipping", "    flex:0 1 136px;\n", "    flex:0 0 340px;\n"),
     ("download/index.html", "download", "brand name",
      "  white-space:nowrap;\n  text-decoration:none;\n}", "  white-space:normal;\n  max-width:90px;\n}"),
 ]
