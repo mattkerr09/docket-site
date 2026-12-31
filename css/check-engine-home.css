@@ -68,7 +68,7 @@ html { overflow-x:clip }
 :where(.check-engine-page) .copy h2 + * { margin-top:22px }
 :where(.check-engine-page) .skip { position:absolute; left:12px; top:-120px; background:white; padding:12px; z-index:41 }
 :where(.check-engine-page) .skip:focus { top:12px }
-:where(.check-engine-page) .masthead, :where(.check-engine-page) .brand, :where(.check-engine-page .masthead) nav, :where(.check-engine-page) .actions, :where(.check-engine-page) :is(.button,:where(main) .btn,:where(main) .btn-ghost), :where(.check-engine-page) .mac-list a, :where(.check-engine-page) .link, :where(.check-engine-page) .ticket-head, :where(.check-engine-page) .tear, :where(.check-engine-page) .folio {
+:where(.check-engine-page) .masthead, :where(.check-engine-page) .brand, :where(.check-engine-page .masthead) nav, :where(.check-engine-page) .actions, :where(.check-engine-page) :is(.button,:where(main,.masthead) .btn,:where(main) .btn-ghost), :where(.check-engine-page) .mac-list a, :where(.check-engine-page) .link, :where(.check-engine-page) .ticket-head, :where(.check-engine-page) .tear, :where(.check-engine-page) .folio {
   display:flex;
   align-items:center;
 }
@@ -94,8 +94,10 @@ html { overflow-x:clip }
 :where(.check-engine-page) .brand svg { margin-left:-5px }
 :where(.check-engine-page) .brand span { font:var(--mono); letter-spacing:.02em; line-height:1.18; padding:0 3px; border:1px solid currentColor; color:var(--link); border-radius:3px }
 :where(.check-engine-page .masthead) nav { gap:clamp(14px,3vw,36px) }
-:where(.check-engine-page .masthead) nav a { display:flex; align-items:center; min-height:44px; text-decoration:none; color:var(--body); font-weight:600 }
-:where(.check-engine-page .masthead) nav a:hover, :where(.check-engine-page) .foot a:hover { text-decoration:underline }
+:where(.check-engine-page .masthead) nav a { display:flex; align-items:center; min-height:44px; text-decoration:none; color:var(--body); font-weight:600; white-space:nowrap }
+:where(.check-engine-page .masthead) nav a:where(:not(.btn)):hover, :where(.check-engine-page) .foot a:hover { text-decoration:underline }
+/* Reserve the purchase button's width while the webfont loads. */
+:where(.check-engine-page .masthead) nav .btn { flex:none; inline-size:184px; padding-inline:18px }
 
 /* Intake form and the app actions */
 :where(.check-engine-page) .hero {
@@ -139,7 +141,7 @@ html { overflow-x:clip }
 :where(.check-engine-page .home-check) .checker-row button:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px }
 :where(.check-engine-page .home-check) .checker-row button:focus-visible { outline-offset:-4px }
 :where(.check-engine-page) .actions { flex-wrap:wrap; gap:6px 22px }
-:where(.check-engine-page) :is(.button,:where(main) .btn,:where(main) .btn-ghost) {
+:where(.check-engine-page) :is(.button,:where(main,.masthead) .btn,:where(main) .btn-ghost) {
   min-height:54px;
   justify-content:center;
   padding:10px 22px;
@@ -153,8 +155,8 @@ html { overflow-x:clip }
   text-align:center;
   text-decoration:none;
 }
-:where(.check-engine-page) :is(.button,:where(main) .btn,:where(main) .btn-ghost):hover, :where(.check-engine-page) .choose[open] summary { background:#65e5d0 }
-:where(.check-engine-page) :is(.button,:where(main) .btn,:where(main) .btn-ghost):active { background:#22b9a5 }
+:where(.check-engine-page) :is(.button,:where(main,.masthead) .btn,:where(main) .btn-ghost):hover, :where(.check-engine-page) .choose[open] summary { background:#65e5d0 }
+:where(.check-engine-page) :is(.button,:where(main,.masthead) .btn,:where(main) .btn-ghost):active { background:#22b9a5 }
 :where(.check-engine-page) .link { width:fit-content; min-height:44px; font-weight:600; gap:8px; line-height:1.25 }
 :where(.check-engine-page) .buy { color:var(--ink); text-decoration-color:var(--link); text-decoration-thickness:2px }
 :where(.check-engine-page) .buy:hover { color:var(--link) }
@@ -429,7 +431,7 @@ html { overflow-x:clip }
   :where(.check-engine-page .home-check) .checker-row button::before { margin-right:4px; height:26px }
   :where(.check-engine-page .home-check) .checker-row input, :where(.check-engine-page .home-check) .checker-row button { min-height:50px; height:50px }
   :where(.check-engine-page .home-check) .checker-row svg { width:18px; height:18px }
-  :where(.check-engine-page) :is(.button,:where(main) .btn,:where(main) .btn-ghost) { min-height:48px; padding:10px 14px; gap:8px }
+  :where(.check-engine-page) :is(.button,:where(main,.masthead) .btn,:where(main) .btn-ghost) { min-height:48px; padding:10px 14px; gap:8px }
   :where(.check-engine-page) .actions .buy { font-size:16px }
   :where(.check-engine-page) .offer, :where(.check-engine-page) .license-line { font-size:16px }
   :where(.check-engine-page) .actions + .offer { margin-top:12px }
@@ -443,6 +445,7 @@ html { overflow-x:clip }
   :where(.check-engine-page) .masthead { min-height:62px; gap:12px }
   :where(.check-engine-page .masthead) nav { gap:clamp(8px,3vw,18px); font-size:16px }
   :where(.check-engine-page .masthead) nav .wide { display:none }
+  :where(.check-engine-page .masthead) nav .btn { inline-size:154px; padding-inline:10px }
   :where(.check-engine-page) .brand { font-size:18px; gap:4px }
   :where(.check-engine-page) .brand svg { width:30px; height:30px }
   :where(.check-engine-page) .entry { padding-block:32px }
@@ -488,14 +491,37 @@ html { overflow-x:clip }
   :where(.check-engine-page) .ticket-head .tag { padding:2px 4px }
   :where(.check-engine-page) .ticket-head strong { flex-basis:100%; order:1 }
   :where(.check-engine-page) .actions .button { font-size:16px }
-  :where(.check-engine-page) :is(.button,:where(main) .btn,:where(main) .btn-ghost) { padding:10px }
-  :where(.check-engine-page .masthead) nav { gap:8px }
+  :where(.check-engine-page) :is(.button,:where(main,.masthead) .btn,:where(main) .btn-ghost) { padding:10px }
 }
 @media (max-width:339px) {
-  :where(.check-engine-page) .masthead { gap:8px }
   :where(.check-engine-page) .brand { font-size:16px; gap:2px }
   :where(.check-engine-page) .brand svg { width:26px; height:26px }
-  :where(.check-engine-page .masthead) nav a { white-space:nowrap }
+}
+@media (710px < width <= 830px) {
+  :where(.check-engine-page) .masthead { gap:9px }
+  :where(.check-engine-page .masthead) nav { gap:10px }
+  :where(.check-engine-page .masthead) nav .btn { inline-size:160px; padding-inline:8px }
+}
+@media (max-width:520px) {
+  :where(.check-engine-page) .masthead > .brand { flex:none }
+  /* Allow 172px for the logo with its fallback font and 12px between it and the nav.
+     The nav's 192px cap is 44px for Pricing, 12px of gap, and 136px for the button. */
+  :where(.check-engine-page .masthead) nav { inline-size:min(192px,100% - 184px); gap:12px; justify-content:flex-end; font-size:14px }
+  :where(.check-engine-page .masthead) nav a[href="/help/"] { display:none }
+  :where(.check-engine-page .masthead) nav a[href="/pricing/"] { flex:0 0 44px; justify-content:center }
+  :where(.check-engine-page .masthead) nav .btn {
+    flex:0 1 136px;
+    block-size:48px;
+    padding:0 8px;
+    line-height:1.05;
+    white-space:normal;
+    overflow-wrap:normal;
+    text-wrap:balance;
+  }
+}
+/* Up to 430px the button keeps its words on one line, as before 27 December; Pricing stays in the footer. */
+@media (max-width:430px) {
+  :where(.check-engine-page .masthead) nav a[href="/pricing/"] { display:none }
 }
 .check-engine-page[data-platform="phone"] :is(.choose,.windows,.desktop-buy) { display:none }
 .check-engine-page[data-platform="phone"] :is(.send,.mobile-buy) { display:flex }
