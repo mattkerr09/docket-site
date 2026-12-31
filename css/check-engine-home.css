@@ -102,13 +102,14 @@ html { overflow-x:clip }
 /* Intake form and the app actions */
 :where(.check-engine-page) .hero {
   display:grid;
-  grid-template-columns:44% 51.5%;
+  grid-template-columns:45% 51.5%;
   justify-content:space-between;
   align-items:center;
-  padding-block:clamp(62px,6.5vw,96px) clamp(74px,7.5vw,110px);
+  padding-block:clamp(76px,6.5vw,90px) 44px;
 }
-:where(.check-engine-page) .intro .lead { margin-top:20px; max-width:465px }
-:where(.check-engine-page) .home-check { margin:32px 0 28px }
+:where(.check-engine-page) .hero .ticket { grid-area:1/2 }
+:where(.check-engine-page) .intro .lead { margin-top:16px; max-width:465px }
+:where(.check-engine-page) .home-check { margin:24px 0 20px }
 :where(.check-engine-page) .field-label { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 10px; margin-bottom:8px }
 :where(.check-engine-page) .field-label label { color:var(--ink) }
 :where(.check-engine-page .home-check) .checker-row {
@@ -132,6 +133,7 @@ html { overflow-x:clip }
   gap:14px;
   min-height:60px;
   padding:0 18px 0 0;
+  background:transparent;
   color:var(--link);
   font-weight:700;
   font-size:22px;
@@ -202,32 +204,30 @@ html { overflow-x:clip }
 }
 :where(.check-engine-page) .mac-list a { min-height:50px; font-weight:600 }
 :where(.check-engine-page) .mac-list a + a { border-top:1px solid var(--rule) }
-:where(.check-engine-page) .phone, :where(.check-engine-page) .send, :where(.check-engine-page) .os-icon, :where(.check-engine-page) .mobile-buy { display:none }
+:where(.check-engine-page) :is(.phone,.send,.os-icon,.mobile-buy,.phone-choice) { display:none }
 :where(.check-engine-page) [hidden]:not([data-checkout-time]) { display:none !important }
 /* Both computers show side by side for everyone on a computer; the visitor's own comes first. */
 .check-engine-page[data-platform="win"] .actions .windows { order:-1 }
 .check-engine-page:is([data-platform="win"],[data-platform="mac"]) .actions { display:flex; flex-wrap:wrap; gap:12px }
-.check-engine-page:is([data-platform="win"],[data-platform="mac"]) .actions .desktop-buy { border:2px solid var(--ink); border-radius:4px; padding:10px 20px; min-height:52px; text-decoration:none }
-.check-engine-page:is([data-platform="win"],[data-platform="mac"]) .actions .desktop-buy:hover { background:var(--ink); color:#fff }
 .check-engine-page:is([data-platform="win"],[data-platform="mac"]) .os-icon { display:block }
-/* One split control for an unknown computer, including desktop without JS. */
+/* The closing row uses a split control on unknown computers, including desktop without JS. */
 @media (min-width:711px) {
-  .check-engine-page:is([data-platform="other"], :not([data-platform])) .actions {
-    column-gap:0; --action-size:16px; --inset:12px; --space:18px;
+  .check-engine-page:is([data-platform="other"], :not([data-platform])) :where(.close) .actions {
+    column-gap:0; --action-size:16px; --inset:12px;
   }
-  .check-engine-page:is([data-platform="other"], :not([data-platform])) .choose summary {
+  .check-engine-page:is([data-platform="other"], :not([data-platform])) :where(.close) .choose summary {
     border-radius:4px 0 0 4px; padding-inline:var(--inset); font-size:var(--action-size); gap:5px;
   }
-  .check-engine-page:is([data-platform="other"], :not([data-platform])) .windows {
+  .check-engine-page:is([data-platform="other"], :not([data-platform])) :where(.close) .windows {
     border-radius:0 4px 4px 0; border-left:0; padding-inline:var(--inset); font-size:var(--action-size);
   }
-  .check-engine-page:is([data-platform="other"], :not([data-platform])) .actions .buy {
-    margin-left:var(--space); font-size:var(--action-size);
+  .check-engine-page:is([data-platform="other"], :not([data-platform])) :where(.close) .actions .buy {
+    font-size:var(--action-size);
   }
 }
 @media (min-width:1001px) and (max-width:1179px) {
-  .check-engine-page:is([data-platform="other"], :not([data-platform])) .actions {
-    --action-size:14px; --inset:7px; --space:12px;
+  .check-engine-page:is([data-platform="other"], :not([data-platform])) :where(.close) .actions {
+    --action-size:14px; --inset:7px;
   }
 }
 
@@ -388,7 +388,7 @@ html { overflow-x:clip }
   :where(.check-engine-page) .price .offer { font-size:22px }
 }
 @media (max-width:1160px) {
-  :where(.check-engine-page) .hero { padding-block:54px 66px }
+  :where(.check-engine-page) .hero { padding-block:54px 44px }
   :where(.check-engine-page .home-check) .checker-row input, :where(.check-engine-page .home-check) .checker-row button { font-size:18px; min-height:52px; height:52px }
   :where(.check-engine-page .home-check) .checker-row button { gap:9px }
   :where(.check-engine-page) .ticket-head strong { font-size:18px }
@@ -420,9 +420,9 @@ html { overflow-x:clip }
 @media (max-width:710px) {
   :where(.check-engine-page) h1 { font-size:min(11.25vw,42px); line-height:1.04 }
   :where(.check-engine-page) h2 { font-size:28px }
-  :where(.check-engine-page) .hero { padding-block:32px 42px }
-  :where(.check-engine-page) .intro .lead { font-size:18px; margin-top:14px; line-height:1.4; max-width:44ch }
-  :where(.check-engine-page) .home-check { margin-block:22px 20px }
+  :where(.check-engine-page) .hero { padding-block:16px 36px }
+  :where(.check-engine-page) .intro .lead { font-size:18px; margin-top:10px; line-height:1.4; max-width:44ch }
+  :where(.check-engine-page) .home-check { margin-block:16px 14px }
   :where(.check-engine-page) .field-label { margin-bottom:6px }
   :where(.check-engine-page) .field-label .label, :where(.check-engine-page) .ticket-head .label { letter-spacing:.01em }
   :where(.check-engine-page) .field-label .small { font-size:14px }
@@ -525,10 +525,12 @@ html { overflow-x:clip }
 }
 .check-engine-page[data-platform="phone"] :is(.choose,.windows,.desktop-buy) { display:none }
 .check-engine-page[data-platform="phone"] :is(.send,.mobile-buy) { display:flex }
+.check-engine-page[data-platform="phone"] .phone-choice { display:flex }
 .check-engine-page[data-platform="phone"] .phone { display:block }
 @media (max-width:710px) {
   html.check-engine-page:not([data-platform]) :is(.choose,.windows,.desktop-buy) { display:none }
   html.check-engine-page:not([data-platform]) :is(.send,.mobile-buy) { display:flex }
+  html.check-engine-page:not([data-platform]) .phone-choice { display:flex }
   html.check-engine-page:not([data-platform]) .phone { display:block }
 }
 @media print {
@@ -557,8 +559,8 @@ html { overflow-x:clip }
 
 .check-engine-page .hero { position:relative; isolation:isolate }
 .check-engine-page .hero-background { background:
-  radial-gradient(36% 62% at 78% 52%, #2dd4bf75 0, transparent 72%), radial-gradient(22% 34% at 94% 6%, #ffc24d8c 0, transparent 74%), radial-gradient(30% 50% at 0 100%, #9fd8ff80 0, transparent 72%),
-  linear-gradient(#0f4a4014 1px, transparent 1px) 0 0/26px 26px, linear-gradient(90deg, #0f4a4014 1px, transparent 1px) 0 0/26px 26px, linear-gradient(#0f4a401f 1px, transparent 1px) 0 0/130px 130px, linear-gradient(90deg, #0f4a401f 1px, transparent 1px) 0 0/130px 130px, #f7fffc }
+  radial-gradient(36% 45% at 78% 35%, #2dd4bf75 0, transparent 72%), radial-gradient(22% 28% at 94% 6%, #ffc24d8c 0, transparent 74%), radial-gradient(30% 40% at 0 100%, #9fd8ff4d 0, transparent 72%),
+  linear-gradient(#0f4a4008 1px, transparent 1px) 0 0/26px 26px, linear-gradient(90deg, #0f4a4008 1px, transparent 1px) 0 0/26px 26px, linear-gradient(#0f4a400a 1px, transparent 1px) 0 0/130px 130px, linear-gradient(90deg, #0f4a400a 1px, transparent 1px) 0 0/130px 130px, #f7fffc }
 .check-engine-page .ticket { position:relative; background:none; border-color:transparent; box-shadow:none; transform:rotate(1.1deg) }
 .check-engine-page .ticket::before, .check-engine-page .ticket::after { content:""; position:absolute; z-index:-1; inset:0; border:1px solid #102b2926; background:#ffd98a; transform:rotate(-4.4deg) translate(-7px, 9px); box-shadow:26px 4px 0 -1px #bfe8ff }
 .check-engine-page .ticket::after { background:#fff; border-top:5px solid var(--ink); transform:none; box-shadow:0 34px 70px #0c4a3f47 }
@@ -573,10 +575,15 @@ html { overflow-x:clip }
 .gauge .ticks path { stroke:#ffffff8c; stroke-width:2 } .gauge .needle { fill:#fff; transform-origin:100px 100px; animation:needle 4.6s cubic-bezier(.3, 1.3, .5, 1) infinite alternate; transform:rotate(72deg) } .gauge .hub { fill:#ff6b5e }
 .gauge text { fill:#fff; font:700 15px/1 "IBM Plex Mono", monospace; text-anchor:middle; letter-spacing:.06em }
 @keyframes needle { from { transform:rotate(-104deg) } 45%, to { transform:rotate(72deg) } }
-.check-engine-page .home-check { filter:drop-shadow(0 12px 22px #0c4a3f29) }
+.check-engine-page .home-check .checker-row { filter:drop-shadow(0 12px 22px #0c4a3f29) }
 .check-engine-page .actions .button { box-shadow:0 1px 0 #ffffff99 inset, 0 10px 22px #0c4a3f38; transition:transform .16s } .check-engine-page .actions .button:hover { transform:translateY(-2px) }
 @media (max-width:1160px) { .check-engine-page .gauge { right:6px; top:-64px; width:104px } }
 @media (max-width:720px) { .check-engine-page .ticket { margin-top:72px } }
+@media (max-width:419px) {
+  /* The two-line ticket heading has room for more of the dial. */
+  .check-engine-page .ticket { margin-top:52px }
+  .check-engine-page .gauge { top:-44px }
+}
 
 .lights { background: #102b29; color: #bfe0d8; position: relative; }
 .lights::before { content: ""; display: block; height: 12px; background: repeating-linear-gradient(90deg, transparent 0 9px, #102b29 9px 12px), linear-gradient(90deg, #2dd4bf 0 46%, #ffc24d 46% 76%, #ff6b5e 76%); }
@@ -589,4 +596,124 @@ html { overflow-x:clip }
 
 @media (max-width:389px) {
   :where(.check-engine-page) .prices .our-price { height:111px }
+}
+
+/* Keep Buy and its clock together, independent of the visitor's download order. */
+.check-engine-page .hero .actions { display:grid; grid-template-columns:minmax(0,1fr); gap:12px }
+.hero .purchase {
+  display:grid;
+  grid-template-columns:176px minmax(0,1fr);
+  align-items:center;
+  gap:12px;
+}
+.hero .purchase .buy { padding-inline:10px }
+.hero .purchase .buy:hover { background:var(--ink); color:white }
+.hero .downloads {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.hero .actions .send { max-width:calc(100% - 60px); margin-block:-4px }
+.check-engine-page[data-platform="win"] .hero .mac-list { left:auto; right:0 }
+#downloads .platform dt { scroll-margin-top:16px }
+#downloads .platform dt:focus-visible { outline:3px solid var(--link); outline-offset:4px }
+.check-engine-page .close .actions .buy { order:-2; margin-left:0 }
+.check-engine-page .actions .button.outline {
+  background:transparent;
+  box-shadow:none;
+  padding-inline:8px;
+  gap:6px;
+  font-size:16px;
+}
+.check-engine-page .actions .button.outline:hover,
+.check-engine-page .actions .choose[open] .outline { background:var(--wash) }
+.hero .trust {
+  grid-column:1;
+  display:flex;
+  flex-wrap:wrap;
+  list-style:none;
+  gap:2px 24px;
+  margin:22px 0 0;
+  padding:0;
+  color:var(--body);
+  font-size:16px;
+  line-height:1.35;
+}
+.hero .trust li { white-space:nowrap }
+@media (min-width:1161px) {
+  .hero .ticket-head { padding-block:16px }
+  .hero .tear { margin-top:12px; padding-block:8px }
+}
+@media (min-width:1001px) and (max-height:760px) {
+  .hero .intro { align-self:start }
+}
+.hero-notes {
+  display:grid;
+  grid-template-columns:45% 51.5%;
+  justify-content:space-between;
+  padding-block:40px 56px;
+  border-top:1px solid var(--rule);
+}
+#ai-check { padding-block:44px }
+#ai-check .columns { margin-top:24px; grid-template-columns:46% 50% }
+.close .copy { max-width:48ch }
+.close .actions { margin-bottom:14px }
+
+.sheet .compare-links, .sheet .features {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:6%;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.sheet .compare-links li, .sheet .features li { border-top:1px solid var(--rule); padding:14px 0 }
+.sheet .compare-links a { display:flex; align-items:center; min-height:44px; font-weight:600 }
+.sheet .report img { border:1px solid var(--rule) }
+.sheet .split { display:grid; grid-template-columns:1fr 1fr; border-top:2px solid var(--ink) }
+.sheet .split > div { padding:18px }
+.sheet .split > div + div { background:var(--wash) }
+.sheet .split :is(ol,ul) { padding-left:1.25em; margin-bottom:0 }
+.sheet .split li + li { margin-top:6px }
+.sheet .split li::marker { color:var(--link); font-weight:700 }
+.sheet .split h3, .sheet .features h3 { margin-bottom:8px; font-size:22px }
+.sheet .features { margin-top:32px }
+.sheet .features p + p { margin-top:10px }
+.sheet .features li:last-child { grid-column:1/-1 }
+.sheet :is(.features li:last-child,#more-checks) { max-width:76ch }
+.sheet .index-chart { margin:0 0 16px; padding:0; list-style:none }
+.sheet .index-chart li { display:grid; grid-template-columns:7em 1fr 2.5em; gap:12px; align-items:center; padding:7px 0 }
+.sheet .index-chart span { background:var(--wash) }
+.sheet .index-chart i { display:block; height:14px; background:var(--link) }
+.sheet .index-chart strong { text-align:right; font-variant-numeric:tabular-nums }
+@media (max-width:1160px) {
+  .check-engine-page .hero .actions .os-icon { display:none }
+}
+@media (max-width:1000px) {
+  .hero-notes { grid-template-columns:1fr; gap:18px; max-width:660px; padding-block:32px }
+}
+@media (max-width:710px) {
+  .hero .purchase { grid-template-columns:1fr; gap:6px }
+  .check-engine-page .hero .actions, .hero .downloads { gap:8px }
+  .hero .trust { column-gap:12px; margin-top:10px }
+  .hero-notes .lead { font-size:18px }
+  #ai-check { padding-block:32px }
+  .sheet .compare-links, .sheet .features, .sheet .split { display:block }
+  .sheet .compare-links li { padding-block:5px }
+  .sheet .features { margin-top:20px }
+  .sheet .index-chart li { font-size:16px; gap:8px }
+}
+@media (max-width:480px) {
+  /* A 16px Windows label needs 158px plus padding and borders. Use one
+     full-width track when two would crowd the text, including with a scrollbar. */
+  .hero .downloads { grid-template-columns:repeat(auto-fit,minmax(min(100%,171px),1fr)) }
+  .check-engine-page .hero .downloads .button { padding-inline:5px; letter-spacing:-.01em; white-space:nowrap; height:48px }
+  .check-engine-page .close .actions :is(.choose,.windows) { flex-basis:100% }
+  .check-engine-page .actions :is(.choose summary,.windows) { white-space:nowrap; height:48px }
+}
+@media (max-width:359px) {
+  .check-engine-page .hero { padding-top:10px }
+  .hero .intro .lead { margin-top:6px }
+  .hero .home-check { margin-block:10px }
+  .hero .field-label { margin-bottom:3px }
 }
