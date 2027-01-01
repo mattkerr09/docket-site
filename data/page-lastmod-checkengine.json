@@ -945,7 +945,7 @@
   "hash": "ee96bdb3480974c2"
  },
  "best/seo-audit-software-no-subscription/index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-31",
   "hash": "567528607702b8db"
  },
@@ -1470,9 +1470,9 @@
   "hash": "e511c3d3e1591782"
  },
  "download/index.html": {
-  "changed_in_build": false,
-  "date": "2026-12-29",
-  "hash": "e6f929b36bd4e87d"
+  "changed_in_build": true,
+  "date": "2027-01-01",
+  "hash": "b7337f20d983ba72"
  },
  "facts/index.html": {
   "changed_in_build": false,
@@ -1860,7 +1860,7 @@
   "hash": "1bef76e786f181cd"
  },
  "index.html": {
-  "changed_in_build": true,
+  "changed_in_build": false,
   "date": "2026-12-31",
   "hash": "f01e3f111f544776"
  },
