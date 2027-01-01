@@ -22,7 +22,7 @@ site that offers a file and a checksum that do not match, and each of those gate
 stays green.
 
 Two tiers, for the reason `verify_updater_live.py` gives: the cheap half belongs
-in the deploy path, the 21 MB half does not.
+in the deploy path, the full download does not.
 
     python3 scripts/verify_download_path.py           # links resolve, tag agrees
     python3 scripts/verify_download_path.py --full    # downloads and compares
@@ -45,6 +45,8 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import own_hosts  # noqa: E402
+import facts  # noqa: E402
+from stage_updates_mirror import RELEASE  # noqa: E402
 SITE = ROOT / "site"
 #: Identifies as a robot (the ops convention, CEO 2026-09-29), so the download
 #: counter it HEADs never tallies this check as a person.
@@ -132,11 +134,41 @@ def _get(url: str, timeout: int = 300) -> bytes:
         return response.read()
 
 
+def checksum(sums: str, name: str) -> str | None:
+    """Exactly one SHA256SUMS entry for the file, never its .sig or a substring."""
+    entries = [parts[0] for line in sums.splitlines()
+               if len(parts := line.split()) == 2 and parts[1].removeprefix("*") == name]
+    if len(entries) == 1 and re.fullmatch(r"[0-9a-fA-F]{64}", entries[0]):
+        return entries[0].lower()
+    return None
+
+
+def release_errors(data: dict, links: set[str]) -> list[str]:
+    """Check the exact release folders, including both checksum links for a split tag."""
+    main = f"{RELEASE}/{data['tag']}"
+    windows = f"{RELEASE}/{facts.win_tag(data)}"
+    sums = {main + "/SHA256SUMS"}
+    problems = []
+    if "win_tag" in data:
+        sums.add(windows + "/SHA256SUMS")
+        for url in sorted(sums - links):
+            problems.append(f"missing checksum link {url}")
+        setup = data.get("win_setup_name")
+        if not setup or f"{windows}/{setup}" not in links:
+            problems.append(f"missing Windows installer {windows}/{setup}")
+    for url in sorted(links - sums):
+        folder, name = url.rsplit("/", 1)
+        expected = windows if name.endswith(("-x64-setup.exe", "-windows-x64.mcpb")) else main
+        if folder != expected:
+            problems.append(f"{url} is not from {expected}")
+    return problems
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true",
-                        help="download the DMG and check it against the "
-                             "SHA256SUMS the site links (about 21 MB)")
+                        help="check the DMG, and for a separate Windows tag all linked files, "
+                             "against their own release's SHA256SUMS")
     args = parser.parse_args()
 
     data_path = ROOT / "data" / "download.json"
@@ -154,18 +186,12 @@ def main() -> int:
                     "the download button is gone or its markup changed — both "
                     "are worth stopping for")
 
-    failures: list = []
-
-    # 1. every link points at the release this site is publishing
-    # Windows can stay on its last release after a Mac-only one (collect_updater.py --only mac). Only its files may.
-    windows_tag = "v" + (data.get("win_version") or tag.lstrip("v"))
-    for url, pages in sorted(links.items()):
-        windows = re.search(r"/[^/]*-(x64-setup\.exe|windows-x64\.mcpb)$", url)
-        if f"/download/{windows_tag if windows else tag}/" not in url:
-            failures.append(
-                f"{url} is linked from {', '.join(sorted(set(pages))[:3])} and "
-                f"is not from {windows_tag if windows else tag}. A visitor clicking it downloads a different "
-                f"release from the one this site describes.")
+    # 1. Only the Windows installer, extension and their checksum list may use the Windows tag.
+    failures = release_errors(data, set(links))
+    if "win_tag" in data:
+        for url, pages in links.items():
+            if url.endswith("/SHA256SUMS") and "download/index.html" not in pages:
+                failures.append(f"{url} is missing from the download page")
 
     # 2. and each one actually resolves
     for url in sorted(links):
@@ -200,7 +226,7 @@ def main() -> int:
         return 1
 
     if not args.full:
-        print(f"\nDOWNLOAD PATH ok — {len(links)} linked asset(s), all from {tag} "
+        print(f"\nDOWNLOAD PATH ok — {len(links)} linked asset(s), all on their expected tags "
               f"and all served. Run --full to download and check the checksum.")
         return 0
 
@@ -210,38 +236,32 @@ def main() -> int:
     # answer "did we build what we think we built". This answers "does what the
     # site offers agree with itself", which is the only version of the question a
     # customer can be affected by.
-    sums_url = next((u for u in links if u.endswith("SHA256SUMS")), "")
     dmg_url = next((u for u in links if u.endswith(".dmg")), "")
-    if not sums_url or not dmg_url:
-        return fail(f"the site links no {'SHA256SUMS' if not sums_url else 'DMG'}, "
-                    f"so a visitor has nothing to verify their download against")
+    if not dmg_url:
+        return fail("the site links no DMG")
+    files = [dmg_url]
+    if "win_tag" in data:
+        files = sorted(u for u in links if not u.endswith("/SHA256SUMS"))
 
-    try:
-        sums = _get(sums_url, timeout=60).decode("utf-8", "replace")
-        blob = _get(dmg_url)
-    except Exception as exc:                                  # noqa: BLE001
-        return fail(f"could not download from the site's own links: {exc}")
-
-    name = dmg_url.rsplit("/", 1)[-1]
-    published = ""
-    for line in sums.splitlines():
-        parts = line.split()
-        if len(parts) == 2 and parts[1].lstrip("*") == name:
-            published = parts[0]
-    if not published:
-        return fail(f"{name} is linked from the site and is not listed in the "
-                    f"SHA256SUMS the site also links. A visitor who checks their "
-                    f"download has nothing to check it against.")
-
-    got = hashlib.sha256(blob).hexdigest()
-    if got != published:
-        return fail(
-            f"the DMG the site links does not match the SHA256SUMS the site "
-            f"links.\n    published {published}\n    downloaded {got}\n"
-            f"  Both come from this site. One of them is from a different build.")
-
-    print(f"\nDOWNLOAD PATH ok — {name} ({len(blob):,} bytes) downloaded from the "
-          f"link on the page and matching the SHA256SUMS on the page: {got}")
+    lists = {}
+    for url in files:
+        folder, name = url.rsplit("/", 1)
+        sums_url = folder + "/SHA256SUMS"
+        if sums_url not in links:
+            return fail(f"no link to {sums_url} for {name}")
+        try:
+            if sums_url not in lists:
+                lists[sums_url] = _get(sums_url, timeout=60).decode("utf-8", "replace")
+            published = checksum(lists[sums_url], name)
+            if not published:
+                return fail(f"expected one checksum for {name} in {sums_url}")
+            blob = _get(url)
+        except Exception as exc:                                  # noqa: BLE001
+            return fail(f"could not check {url} against {sums_url}: {exc}")
+        got = hashlib.sha256(blob).hexdigest()
+        if got != published:
+            return fail(f"{name} does not match {sums_url}: published {published}, downloaded {got}")
+        print(f"DOWNLOAD PATH ok — {name} ({len(blob):,} bytes) matches {sums_url}: {got}")
     return 0
 
 

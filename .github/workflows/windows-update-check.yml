@@ -19,6 +19,12 @@ on:
       source:
         description: "The release tag that holds the new installer and its .sig, or live"
         required: true
+      tag:
+        description: "live only: the tag that holds the new installer, if not v<version>"
+        required: false
+      from_tag:
+        description: "The tag that holds the old installer, if not v<from_version>"
+        required: false
 
 permissions:
   contents: read
@@ -32,6 +38,8 @@ jobs:
       VERSION: ${{ inputs.version }}
       SHA256: ${{ inputs.sha256 }}
       SOURCE: ${{ inputs.source }}
+      TAG_IN: ${{ inputs.tag }}
+      FROM_TAG_IN: ${{ inputs.from_tag }}
       DOCKET_NO_COUNTS: "1"
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -41,6 +49,8 @@ jobs:
           for v in "$FROM_VERSION" "$VERSION"; do [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::no usable version"; exit 1; }; done
           [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::no usable SHA-256"; exit 1; }
           [[ "$SOURCE" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "::error::no usable source"; exit 1; }
+          [[ -z "$TAG_IN" || "$TAG_IN" == "v$VERSION" || "$TAG_IN" == "v$VERSION-windows" ]] || { echo "::error::no usable tag"; exit 1; }
+          [[ -z "$FROM_TAG_IN" || "$FROM_TAG_IN" == "v$FROM_VERSION" || "$FROM_TAG_IN" == "v$FROM_VERSION-windows" ]] || { echo "::error::no usable old tag"; exit 1; }
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - uses: actions/setup-python@v5
@@ -50,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           FILE="Check-Engine-SEO-$VERSION-x64-setup.exe"
-          TAG="$SOURCE"; [ "$SOURCE" = live ] && TAG="v$VERSION"
+          TAG="$SOURCE"; [ "$SOURCE" = live ] && TAG="${TAG_IN:-v$VERSION}"
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/$FILE" "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FILE"
           echo "$SHA256  $(cygpath -u "$RUNNER_TEMP")/$FILE" | sha256sum -c -
           python -m pip install --quiet cryptography pillow
@@ -59,7 +69,8 @@ jobs:
         env:
           DOCKET_SHOT_DIR: ${{ runner.temp }}\update
         run: |
-          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v$env:FROM_VERSION/Check-Engine-SEO-$env:FROM_VERSION-x64-setup.exe"
+          $fromTag = if ($env:FROM_TAG_IN) { $env:FROM_TAG_IN } else { "v$env:FROM_VERSION" }
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$fromTag/Check-Engine-SEO-$env:FROM_VERSION-x64-setup.exe"
           [string[]]$mode = if ($env:SOURCE -eq 'live') { @('--live') } else { @('--draft', $env:SOURCE, '--repo', $env:GITHUB_REPOSITORY) }
           python .github/windows-check/scripts/windows_update_proof.py --from-url $url --from-version $env:FROM_VERSION --to-version $env:VERSION @mode
           exit $LASTEXITCODE

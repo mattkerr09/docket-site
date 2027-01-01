@@ -50,6 +50,7 @@ else's outage teaches people to pass `--force`.
 from __future__ import annotations
 
 import json
+import facts
 import release_names as names
 import pathlib
 import subprocess
@@ -138,14 +139,42 @@ def main() -> None:
         fail(f"{tag} does not exist on {REPO}, and the download page offers "
              f"{tag} links on every page that mentions downloading")
 
+    if release.get("draft"):
+        fail(f"{tag} is still a draft")
     assets = release.get("assets", [])
     published = {a["name"]: a for a in assets}
     if len(published) != len(assets):
         fail(f"{tag} has duplicate asset names")
     # The Windows installer may belong to an earlier or later release than the Macs' (platform_feeds.py).
-    win, win_tag = data.get("win_setup_name", ""), "v" + (data.get("win_version") or data["version"])
-    if win and win_tag != tag:
-        published |= {a["name"]: a for a in (_release(REPO, win_tag) or {}).get("assets", []) if a["name"] == win}
+    win, win_tag = data.get("win_setup_name", ""), facts.win_tag(data)
+    if "win_tag" in data and not win:
+        fail("download.json names a Windows tag without an installer")
+    separate = bool(win and win_tag != tag)
+    if separate:
+        windows = _release(REPO, win_tag)
+        if not windows or windows.get("draft") or windows.get("tag_name", win_tag) != win_tag:
+            fail(f"{win_tag} is not published on {REPO}")
+        listing = windows.get("assets", [])
+        files = {a["name"]: a for a in listing}
+        if len(files) != len(listing):
+            fail(f"{win_tag} has duplicate asset names")
+        required = {win}
+        if "win_tag" in data:
+            version = data.get("win_version") or data["version"]
+            if win not in names.windows_setup(version):
+                fail(f"{win} is not a Windows installer for {version}")
+            required.update((win + ".sig", "SHA256SUMS"))
+            bundle = f"Docket-{version}-windows-x64.mcpb"
+            unexpected = files.keys() - required - {bundle}
+            if unexpected:
+                fail(f"{win_tag} has unexpected assets: {sorted(unexpected)}")
+            if any(asset.get("size") == 0 for asset in listing):
+                fail(f"{win_tag} has an empty asset")
+        missing = required - files.keys()
+        if missing:
+            fail(f"{win_tag} is missing {sorted(missing)}")
+        if data.get("win_setup_bytes") and files[win].get("size") != data["win_setup_bytes"]:
+            fail(f"{win} on {win_tag} has a different size from download.json")
     try:
         archive = names.select_name(published, names.apple_updater())
     except FileNotFoundError as exc:
@@ -158,7 +187,7 @@ def main() -> None:
     # the Intel DMG and the Windows installer. The last two were offered on the pages without being
     # checked here until the Windows installer was added, 2026-10-28.
     expected = [n for n in (data.get("dmg_name", ""), data.get("linux_name", ""),
-                            data.get("intel_dmg_name", ""), data.get("win_setup_name", ""))
+                            data.get("intel_dmg_name", ""), "" if separate else win)
                 if n] + [archive, signature] + list(FIXED)
 
     missing = [n for n in expected if n not in published]
@@ -183,7 +212,7 @@ def main() -> None:
     for name, key in ((data.get("dmg_name", ""), "dmg_bytes"),
                       (data.get("linux_name", ""), "linux_bytes"),
                       (data.get("intel_dmg_name", ""), "intel_dmg_bytes"),
-                      (data.get("win_setup_name", ""), "win_setup_bytes")):
+                      ("" if separate else win, "win_setup_bytes")):
         want = data.get(key)
         if not name or not want:
             continue
@@ -193,6 +222,8 @@ def main() -> None:
                  f"{want} — the page's size and the file behind it are "
                  "different files, so the published checksum cannot match")
 
+    if separate:
+        print(f"RELEASE ok — {win_tag} on {REPO} carries {', '.join(sorted(required))}")
     print(f"RELEASE ok — {tag} on {REPO} carries all "
           f"{len(expected)} advertised assets, sizes agree with download.json")
 

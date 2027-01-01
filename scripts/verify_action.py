@@ -110,11 +110,24 @@ def main() -> int:
     # -- network: the default must exist, and be current -------------------
     try:
         out = subprocess.run(
-            ["gh", "release", "list", "--repo", REPO, "--limit", "1",
+            ["gh", "release", "list", "--repo", REPO, "--limit", "100",
              "--exclude-pre-releases", "--exclude-drafts",  # files for our own update checks are pre-releases
-             "--json", "tagName"],
+             "--json", "tagName,isLatest"],
             capture_output=True, text=True, timeout=25)
-        latest = json.loads(out.stdout)[0]["tagName"] if out.returncode == 0 else None
+        latest = None
+        if out.returncode == 0:
+            # Published order still catches a stale pin even if a newer Mac
+            # release was not marked Latest. Only Windows-only tags may pass it.
+            for release in json.loads(out.stdout):
+                tag = release["tagName"]
+                if re.fullmatch(r"v\d+\.\d+\.\d+-windows", tag):
+                    if release.get("isLatest"):
+                        return _fail(f"Windows-only release {tag} is marked Latest")
+                    continue
+                if latest is None:
+                    latest = tag
+            if latest is None:
+                return _fail("no published Mac release found for the Action default")
     except Exception as e:  # noqa: BLE001 — any failure here means "could not ask"
         latest = None
         print(f"ACTION note — could not reach GitHub ({type(e).__name__}); the "

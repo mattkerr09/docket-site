@@ -59,7 +59,7 @@ class ReleaseNameTests(unittest.TestCase):
         (self.root / "data").mkdir()
         (self.root / "data/checks.csv").write_text("id\nfixture\n")
         for filename in (*[name + ".py" for name in FILES], "release_names.py", "app_path.py", "platform_feeds.py",
-                         "verify_download_path.py"):
+                         "verify_download_path.py", "facts.py"):
             shutil.copyfile(SCRIPTS / filename, self.root / "scripts" / filename)
         shutil.copyfile(SCRIPTS.parent / "action.yml", self.root / "action.yml")
         self.app = self.base / "app"
@@ -89,8 +89,8 @@ class ReleaseNameTests(unittest.TestCase):
                 member.size = len(data)
                 archive.addfile(member, io.BytesIO(data))
 
-    def fixture(self, mode):
-        version = "1.3.166" if mode == "old" else "1.3.167"
+    def fixture(self, mode, version=None):
+        version = version or ("1.3.166" if mode == "old" else "1.3.167")
         prefixes = {"old": ("Docket",), "new": ("Check-Engine-SEO",),
                     "both": names.PREFIXES, "neither": ()}[mode]
         for prefix in prefixes:

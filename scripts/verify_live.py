@@ -38,7 +38,8 @@ import urllib.request
 
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import own_hosts  # noqa: E402
-from verify_download_path import release_links  # noqa: E402
+import facts  # noqa: E402
+from verify_download_path import checksum, release_errors, release_links  # noqa: E402
 
 
 
@@ -208,7 +209,7 @@ def _fetch(path: str) -> tuple[int, str]:
         return 0, f"{type(exc).__name__}: {exc}"
 
 
-def _check_downloads(body: str) -> list:
+def _check_downloads(body: str, extensions: set[str] | None = None) -> list:
     """Every advertised download must actually be there.
 
     This project calls a 404 download link the single worst bug a product site
@@ -218,10 +219,12 @@ def _check_downloads(body: str) -> list:
     updater tarball. Nothing failed; the page simply offered a platform that had
     quietly stopped shipping.
     """
-    problems = []
-    links = sorted(release_links(body))
+    links = release_links(body)
     if not links:
         return ["the download page offers no release asset at all"]
+    if extensions:
+        links.update(extensions)
+    problems = release_errors(facts.download(), links)
 
     # The page documents `shasum -a 256 -c` against a published SHA256SUMS.
     # That command fails for every reader the moment an artifact is published
@@ -243,13 +246,11 @@ def _check_downloads(body: str) -> list:
         except Exception as exc:                              # noqa: BLE001
             sums = ""
             problems.append(f"{sums_url} could not be read: {exc}")
-        for url in (u for u in links if u.startswith(folder + "/")):
+        for url in (u for u in links if u.rsplit("/", 1)[0] == folder):
             name = url.rsplit("/", 1)[-1]
-            if name != "SHA256SUMS" and sums and name not in sums:
-                problems.append(f"{name} is offered for download but is not in "
-                                f"SHA256SUMS, so the verification command the "
-                                f"page prints fails for it")
-    for url in links:
+            if name != "SHA256SUMS" and not checksum(sums, name):
+                problems.append(f"expected one checksum for {name} in {sums_url}")
+    for url in sorted(links):
         request = urllib.request.Request(url, method="HEAD", headers={
             "User-Agent": "docketseo-live-gate/1.0"})
         try:
@@ -269,6 +270,8 @@ def main() -> None:
     expected = snapshot()
     renderer = _renderer()
     failures: list[str] = []
+    download_page = None
+    windows_extensions = set()
 
     for path in PAGES:
         status, body = _fetch(path)
@@ -291,7 +294,7 @@ def main() -> None:
                 if claim not in body:
                     failures.append(f"homepage no longer says {claim!r}")
         if path == "/download/":
-            failures.extend(_check_downloads(body))
+            download_page = body
 
     # Rendering is slow, so it runs over a representative few rather than all
     # ten — and says which, because a gate that quietly samples reads as a gate
@@ -367,10 +370,14 @@ def main() -> None:
                     failures.append("/llms.txt: the price line does not give the sale prices with their dates")
             else:
                 failures.extend(live_errors(path, body))
+                if path == "/ai-assistants/" and "win_tag" in facts.download():
+                    windows_extensions.update(u for u in release_links(body) if u.endswith("-windows-x64.mcpb"))
             failures.extend(f"{path}: {error}" for error in problems(body, expected))
         else:
             why = "404 — missing" if status == 404 else f"{status or body[:40]} after 3 tries"
             unserved.append(f"{path} was built but the CDN returns {why}")
+    if download_page is not None:
+        failures.extend(_check_downloads(download_page, windows_extensions))
     if unserved:
         failures.append(f"{len(unserved)} built page(s) are not being served "
                         f"— rule out propagation first, then check whether the "

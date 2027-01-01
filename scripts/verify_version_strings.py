@@ -156,8 +156,9 @@ def main() -> int:
     # Windows can stay on its last release after a Mac-only one. Its own file links may name that release, and the
     # sentence that says which version has the Windows installer. Nothing else on a page may.
     windows = re.escape(render._facts.win_version())
+    win_release = re.escape(render.WIN_RELEASE)
     windows_own = re.compile(
-        rf"/releases/download/v{windows}/(?:Check-Engine-SEO-{windows}-x64-setup\.exe|Docket-{windows}-windows-x64\.mcpb)"
+        rf"{win_release}/(?:Check-Engine-SEO-{windows}-x64-setup\.exe|Docket-{windows}-windows-x64\.mcpb)(?=[\"'\s<])"
         rf"|v{windows} has an installer for 64-bit Windows")
 
     for path in pages:
@@ -166,8 +167,11 @@ def main() -> int:
         # a JSON-LD softwareVersion is the worst kind and both are
         # stripped by `visible()`. The pattern is narrow enough that CSS
         # and script bodies do not trip it.
-        text = without_recorded_runs(windows_own.sub(" ", raw), recorded)
         rel = path.relative_to(SITE)
+        if render.WIN_OWN_TAG and rel.as_posix() == "download/index.html":
+            raw = raw.replace(f'href="{render.WIN_SUMS}"', " ", 1)
+            raw = raw.replace(f'<code>Get-FileHash .\\{render.WIN_SETUP_NAME}</code>', " ", 1)
+        text = without_recorded_runs(windows_own.sub(" ", raw), recorded)
         seen += len(set(_VERSION.findall(text)))
         for match in stale(str(rel), text, release, past):
             problems.append(

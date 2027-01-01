@@ -13,6 +13,7 @@ that is neither derived nor on an explicit allowlist.
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -1450,6 +1451,17 @@ def win_setup_name() -> str:
 def win_version() -> str:
     """The release the Windows installer belongs to: the site's own unless only the Macs have that one yet."""
     return download().get("win_version") or download()["version"]
+
+
+def win_tag(data: dict | None = None) -> str:
+    """GitHub folder for Windows files. The version in filenames and copy stays numeric."""
+    if data is None:
+        data = download()
+    version = data.get("win_version") or data["version"]
+    tag = data.get("win_tag", "v" + version)
+    if not isinstance(tag, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", tag):
+        raise ValueError(f"Invalid Windows release tag: {tag!r}")
+    return tag
 
 
 def speed_reader(start: bool = False) -> str:

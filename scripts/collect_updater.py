@@ -145,7 +145,26 @@ def collect_windows(args, notes: str, base_url: str, dist: pathlib.Path) -> None
     sizes.update(windows_download(win), win_version=args.version)
     if args.version == sizes["version"]:
         del sizes["win_version"]
-    written = platform_feeds.write(data, OUT.parent)
+    if args.tag != f"v{args.version}":
+        import facts
+        sizes["win_tag"] = args.tag
+        facts.win_tag(sizes)  # Validate before writing either file.
+        # A separate Windows tag never replaces the shared or Darwin feeds.
+        shared = json.loads(OUT.read_text())["version"]
+        if platform_feeds.version_key(args.version) <= platform_feeds.version_key(shared):
+            sys.exit(f"Windows {args.version} on separate tag {args.tag} must be newer than "
+                     f"{OUT.name} ({shared}). Use the shared release tag to publish the same version.")
+        darwin_feed = OUT.parent / platform_feeds.FEEDS["darwin"]
+        darwin = json.loads(darwin_feed.read_text())["version"]
+        if platform_feeds.version_key(darwin) > platform_feeds.version_key(shared):
+            sys.exit(f"Windows {args.version} on separate tag {args.tag} would leave {OUT.name} ({shared}) "
+                     f"behind both systems because {darwin_feed.name} is already on {darwin}.")
+        written = [platform_feeds.FEEDS["windows"]]
+        (OUT.parent / written[0]).write_text(json.dumps(data, indent=2) + "\n")
+    else:
+        sizes.pop("win_tag", None)
+        # Ordinary catch-up releases still advance the legacy shared feed.
+        written = platform_feeds.write(data, OUT.parent)
     path.write_text(json.dumps(sizes, indent=2) + "\n")
     print(f"  windows   : {args.version}, {win.stat().st_size / 1_000_000:.1f} MB ({win.name})")
     print(f"  written   : {', '.join(written)} in {OUT.parent}")

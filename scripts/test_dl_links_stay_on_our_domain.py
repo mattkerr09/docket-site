@@ -8,6 +8,7 @@ import unittest
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree
 
+import facts
 from render import BASE, DMG, INTEL_DMG, LANDING_SOURCE_JS, LINUX, MS_STORE, RELEASE, REPO, WIN_SETUP
 from test_buy_links_stay_on_our_domain import Anchors
 from test_sale_bar_tag import TAG as SALE_BAR_TAG
@@ -21,12 +22,14 @@ FALLBACK_PREFIX = f"{ENDPOINT}?src=site-dl&to="
 FALLBACK = FALLBACK_PREFIX + DMG
 DOWNLOAD_HREF = re.compile(r"/dl/\?src=([a-z0-9_.-]+)&to=([^&?#]+)")
 RELEASE_DIR = f"{REPO}/releases/download/{RELEASE}/"
-# Windows can be a version behind the Mac; its Claude extension comes from the same release as its installer.
-WINDOWS_RELEASE = re.search(r"/releases/download/(v[\d.]+)/", WIN_SETUP)[1]
-BUNDLES = {f"{REPO}/releases/download/{release}/Docket-{release.lstrip('v')}-{arch}.mcpb"
-           for arch, release in (("macos", RELEASE), ("windows-x64", WINDOWS_RELEASE), ("linux-x86_64", RELEASE))}
+# The Windows extension uses the installer tag and a numeric filename.
+WINDOWS_RELEASE_DIR = f"{REPO}/releases/download/{facts.win_tag()}/"
+BUNDLES = {f"{RELEASE_DIR}Docket-{RELEASE.lstrip('v')}-{arch}.mcpb" for arch in ("macos", "linux-x86_64")}
+BUNDLES.add(f"{WINDOWS_RELEASE_DIR}Docket-{facts.win_version()}-windows-x64.mcpb")
 EXPECTED_TARGETS = BUNDLES | {url for url in (DMG, INTEL_DMG, WIN_SETUP) if url}
 DIRECT_FILES = {("download/index.html", RELEASE_DIR + "SHA256SUMS"), ("download/index.html", LINUX)}
+if WIN_SETUP and "win_tag" in facts.download():
+    DIRECT_FILES.add(("download/index.html", WINDOWS_RELEASE_DIR + "SHA256SUMS"))
 
 
 class DownloadLinks(unittest.TestCase):
@@ -98,6 +101,7 @@ class DownloadLinks(unittest.TestCase):
         for change, message in (
             ({"href": FALLBACK}, "directly to the download hub"),
             ({"href": DMG}, "directly to a release file"),
+            ({"href": WINDOWS_RELEASE_DIR + "SHA256SUMS"}, "directly to a release file"),
             ({"href": BASE + href}, "expected /dl/"),
             ({"href": "/dl/?to=" + DMG + "&src=test"}, "expected /dl/"),
             ({"href": href + "&ls=reddit"}, "expected /dl/"),

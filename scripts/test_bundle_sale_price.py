@@ -6,6 +6,7 @@ import csv
 import io
 import json
 
+import facts
 import render
 from pathlib import Path
 import re
@@ -40,6 +41,7 @@ ROUTES = {
 
 
 def normalize_download(href):
+    # The reviewed baseline used numeric tags. Resolve its placeholders against the build below.
     match = re.search(r"/releases/download/v(1\.3\.[0-9]+)/([^/?&#]+)", href or "")
     if not match:
         return href
@@ -50,6 +52,18 @@ def normalize_download(href):
 
 def destinations(raw):
     return Counter(normalize_download(attrs.get("href")) for attrs, _ in Anchors(raw).anchors)
+
+
+def build_destination(href, download):
+    if not href or "/releases/download/v{release}/" not in href:
+        return href
+    prefix, filename = href.split("v{release}/", 1)
+    if filename == "Check-Engine-SEO-{release}-x64-setup.exe":
+        tag = facts.win_tag(download)
+        version = download.get("win_version") or download["version"]
+    else:
+        tag, version = download["tag"], download["version"]
+    return f"{prefix}{tag}/{filename.replace('{release}', version)}"
 
 
 def update_check_count(block, base_count, build_count):
@@ -66,7 +80,8 @@ def check_page(destination, route, src, lead, base_count):
     path = f"site/{route}/index.html"
     raw = (destination / path).read_text(encoding="utf-8")
     base = subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=ROOT, text=True)
-    links = destinations(raw)
+    download = json.loads((destination / "data/download.json").read_text())
+    links = Counter(attrs.get("href") for attrs, _ in Anchors(raw).anchors)
     expected = destinations(base)
     # 2026-12-16 (CEO, lever L13): The Index, Best and Fix it left the menu (two copies each: the desktop row and the
     # phone menu), and the footer gained Best and Fix it. /index/ was already in the footer.
@@ -89,11 +104,15 @@ def check_page(destination, route, src, lead, base_count):
     # 27 Dec: the home header replaces the two menus. For you moved to the footer.
     expected.subtract({"/tools/": 1, "/learn/": 1, "/vs/": 2, "/for/": 1, "/about/": 2})
     expected.update({"/pricing/": 1, "/help/": 1})
-    expected = +expected
+    expected = Counter(build_destination(href, download) for href in expected.elements())
+    if route == "download" and download.get("win_setup_name") and "win_tag" in download:
+        windows_tag = facts.win_tag(download)
+        if windows_tag != download["tag"]:
+            expected.update([f"https://github.com/mattkerr09/docket-site/releases/download/{windows_tag}/SHA256SUMS"])
     assert links == expected, (path, links - expected, expected - links)
     expected_ld = base.replace(render.OFFER["variants"][0]["checkengine"], render.price_sentence())
     # The structured download URL must match the build's exact release.
-    version = json.loads((destination / "data/download.json").read_text())["version"]
+    version = download["version"]
     assert re.fullmatch(r"1\.3\.[0-9]+", version)
     base_download = ('"downloadUrl": "https://github.com/mattkerr09/docket-site/releases/download/'
                      'v1.3.169/Check-Engine-SEO-1.3.169-arm64.dmg"')
@@ -124,11 +143,16 @@ def check_page(destination, route, src, lead, base_count):
     assert raw.count(SALE_BAR_TAG) == 1, path
 
 
-def main():
+def check_build(destination):
     base_catalogue = subprocess.check_output(
         ["git", "show", f"{BASE}:data/checks.csv"], cwd=ROOT, text=True
     )
     base_count = sum(1 for _ in csv.DictReader(io.StringIO(base_catalogue)))
+    for route, (src, lead) in ROUTES.items():
+        check_page(destination, route, src, lead, base_count)
+
+
+def main():
     sample = ('{"description": "Check Engine crawls a website, runs 7 checks across SEO.", '
               '"featureList": "7 checks, PDF report", "other": "7 checks", "count": 7}')
     built = ('{"description": "Check Engine crawls a website, runs 12 checks across SEO.", '
@@ -156,8 +180,7 @@ def main():
         for route in ROUTES:
             (destination / f"site/{route}/index.html").unlink(missing_ok=True)
         run(destination, [sys.executable, "-B", "scripts/build.py"], environment(destination), quiet=True)
-        for route, (src, lead) in ROUTES.items():
-            check_page(destination, route, src, lead, base_count)
+        check_build(destination)
     print("Both bundle checkout links, no-script prices, and structured data passed")
 
 

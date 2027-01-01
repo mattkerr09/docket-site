@@ -760,7 +760,10 @@ MACS = "Macs with Apple silicon or Intel" if INTEL else "Apple Silicon Macs"
 #: 64-bit Windows and the signature. Not a Windows version floor, not ARM, not SmartScreen.
 WIN_SETUP_NAME = _facts.win_setup_name()
 WINDOWS = bool(WIN_SETUP_NAME)
-WIN_SETUP = f"{REPO}/releases/download/v{_facts.win_version()}/{WIN_SETUP_NAME}" if WINDOWS else ""
+WIN_TAG = _facts.win_tag()
+WIN_OWN_TAG = "win_tag" in _facts.download()
+WIN_RELEASE = f"{REPO}/releases/download/{WIN_TAG}"
+WIN_SETUP = f"{WIN_RELEASE}/{WIN_SETUP_NAME}" if WINDOWS else ""
 WIN_SETUP_SIZE = _facts.win_setup_size_str()
 WIN_PUBLISHER = "Kerr & Company LLC"
 #: What there is no build of.
@@ -971,6 +974,7 @@ LINUX_SIZE = _facts.linux_size_str()
 #: has something to check. The Mac build has Apple's notarisation; this is
 #: weaker and the page says so rather than implying parity.
 SUMS = f"{REPO}/releases/download/{RELEASE}/SHA256SUMS"
+WIN_SUMS = f"{WIN_RELEASE}/SHA256SUMS"
 #: What the DMG actually mounts as. From 1.3.167 build_docket.sh creates it with
 #: `hdiutil create -volname "Check Engine SEO"` (1.3.166 and earlier used "Docket ${VER}"), and the about page documented
 #: a bare /Volumes/Docket — so the codesign command it told every reader to
@@ -2393,7 +2397,19 @@ def render(
     phone_download = filename == "index.html" and (cat, slug) in {("", ""), ("download", ""), ("tools", "website-checker")}
     home_page = (cat, slug, filename) == ("", "", "index.html")
     home_sale = FOUNDING_OPEN and not browser_only and home_page
+    if WIN_OWN_TAG and path_parts in (["ai-assistants"], ["dl"]):
+        # Both builders use ai_assistants._bundle(). Resolve its numeric folder
+        # in the link, the fallback choices, the target list and the retry labels together.
+        version = _facts.win_version()
+        bundle = f"Docket-{version}-windows-x64.mcpb"
+        body = body.replace(f"{REPO}/releases/download/v{version}/{bundle}", f"{WIN_RELEASE}/{bundle}")
     if (cat, slug) == ("download", ""):
+        if WINDOWS and WIN_OWN_TAG and WIN_SUMS != SUMS:
+            heading = "<h2>Checking what you downloaded</h2>"
+            body = body.replace(heading, heading + (
+                f'\n<p>On Windows, run <code>Get-FileHash .\\{WIN_SETUP_NAME}</code> in PowerShell '
+                'from your download folder. Compare the result with the installer entry in '
+                f'<a href="{WIN_SUMS}">SHA256SUMS for Windows</a>.</p>'), 1)
         # Keep the full sale sentence beside Buy, once. The other occurrences
         # precede ordinary prose; the compact prices and offers stay intact.
         if FOUNDING_OPEN:

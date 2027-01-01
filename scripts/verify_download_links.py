@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 
+import facts
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 try:
@@ -23,7 +25,7 @@ RELEASE = f"https://github.com/mattkerr09/docket-site/releases/download/v{VERSIO
 APP = RELEASE + f"Check-Engine-SEO-{VERSION}-"
 ARM = APP + "arm64.dmg"
 INTEL = APP + "x86_64.dmg"
-WIN_RELEASE = RELEASE.replace(VERSION, WIN_VERSION)
+WIN_RELEASE = f"https://github.com/mattkerr09/docket-site/releases/download/{facts.win_tag(_DATA)}/"
 WIN = WIN_RELEASE + f"Check-Engine-SEO-{WIN_VERSION}-x64-setup.exe"
 SYSTEM = {ARM: "Mac (Apple silicon)", INTEL: "Mac (Intel)", WIN: "Windows"}
 # The extension is a different product format on the same forwarding route.
@@ -61,12 +63,27 @@ class Downloads(HTMLParser):
         self.close()
         if self.anchor is not None:
             self.errors.append("unclosed download anchor")
+        if page == "/download/" and "win_tag" in _DATA:
+            for folder in {RELEASE, WIN_RELEASE}:
+                if not self.links[folder + "SHA256SUMS"]:
+                    self.errors.append(f"missing checksum link {folder}SHA256SUMS")
         if page == "/dl/":
             if self.choices != Counter(HUB_LABELS.keys()):
                 self.errors.append("dl-choices must offer each release file once")
             if self.retries != [ARM]:
                 self.errors.append("expected one dl-go link to the Apple silicon installer")
             self.check_retry("".join(self.forwarder))
+            if "win_tag" in _DATA:
+                # The fallback choices and Retry labels can be right while the
+                # script still rejects the new URL or defaults to an old installer.
+                targets = re.findall(r'<script type="application/json" id="dl-targets">(.*?)</script>', body, re.S)
+                try:
+                    urls = json.loads(targets[0]) if len(targets) == 1 else None
+                    valid = isinstance(urls, list) and Counter(urls) == Counter(HUB_LABELS.keys())
+                except (TypeError, ValueError):
+                    valid = False
+                if not valid or f"var windows = {json.dumps(WIN)};" not in "".join(self.forwarder):
+                    self.errors.append("wrong dl-targets or Windows default")
 
     def check_retry(self, script):
         maps = re.findall(r"\bvar\s+labels\s*=\s*(\{.*?\})\s*;", script, re.S)
@@ -99,6 +116,10 @@ class Downloads(HTMLParser):
         fields = dict(attrs)
         if tag == "a":
             href = fields.get("href") or ""
+            if self.page == "/download/" and "win_tag" in _DATA and href.endswith("/SHA256SUMS"):
+                self.links[href] += 1
+                if href not in {RELEASE + "SHA256SUMS", WIN_RELEASE + "SHA256SUMS"}:
+                    self.errors.append("unexpected checksum link " + href)
             if not href.startswith("/dl/") and not self.is_hub_link(fields):
                 if href.startswith("/dl?") or href == "/dl" or (
                         fields.get("data-ev") == "Download" and not href.startswith("https://apps.microsoft.com/")):
@@ -251,7 +272,8 @@ def self_test():
 
     def choice_page(choices, retry, labels):
         return (f'<div id="dl-choices">{choices}</div>{retry}'
-                f'<script id="dl-forward">var labels = {json.dumps(labels)};</script>')
+                f'<script type="application/json" id="dl-targets">{json.dumps(list(labels))}</script>'
+                f'<script id="dl-forward">var windows = {json.dumps(WIN)}; var labels = {json.dumps(labels)};</script>')
 
     def choice_links(labels):
         return "".join(f'<a href="{HUB}{target}" aria-label="{label}">{label}</a>'

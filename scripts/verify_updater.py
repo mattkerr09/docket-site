@@ -17,6 +17,7 @@ import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import app_path  # noqa: E402
+import facts  # noqa: E402
 import release_names as names  # noqa: E402
 import stage_updates_mirror as mirror  # noqa: E402
 import platform_feeds  # noqa: E402
@@ -246,10 +247,21 @@ def main() -> None:
 
     if wrong := platform_feeds.problems(SITE):
         fail("; ".join(wrong))
-    # From here on, the Macs' own file: it is the newest one, and the shared file was just held against it.
+    # Each system's own feed can be ahead of the shared one.
     offered = len(data["platforms"])
     windows = json.loads((SITE / platform_feeds.FEEDS["windows"]).read_text())
     shared, data = data, json.loads((SITE / platform_feeds.FEEDS["darwin"]).read_text())
+
+    download_path = SITE.parent / "data" / "download.json"
+    if download_path.is_file():
+        download = json.loads(download_path.read_text())
+        entry = windows["platforms"].get("windows-x86_64", {})
+        if "win_tag" in download or entry.get("url", "").startswith(mirror.RELEASE + "/"):
+            version = download.get("win_version") or download["version"]
+            setup = download.get("win_setup_name")
+            expected = f"{mirror.RELEASE}/{facts.win_tag(download)}/{setup}"
+            if not setup or windows["version"] != version or entry.get("url") != expected:
+                fail(f"updater-windows.json must offer {version} at {expected}")
 
     platforms = data["platforms"] | windows["platforms"]
     if not platforms:
@@ -334,7 +346,7 @@ def main() -> None:
     print(f"UPDATER ok — {data['version']} (tarball agrees), {crypto} "
           f"({size} KB tarball), {offered} platform(s)"
           + (f"; Windows is on {windows['version']}, and older copies are offered {shared['version']}"
-             if shared["version"] != data["version"] else ""))
+             if shared["version"] != data["version"] or windows["version"] != data["version"] else ""))
 
 
 if __name__ == "__main__":

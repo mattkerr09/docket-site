@@ -23,6 +23,9 @@ from windows_rename_verify import record_install
 PUBLISHER_CN = 'Kerr & Company LLC'
 HOST = 'docketseo.app'
 FEED_URL = 'https://docketseo.app/updater.json'
+# What an installed 1.3.178 or later asks first. A Windows-only release moves this file and not the shared one.
+LIVE_HOST = 'checkengineseo.com'
+LIVE_FEED_URL = f'https://{LIVE_HOST}/updater-windows.json'
 FEED_USER_AGENT = 'check-engine-update-proof/1'
 LIVE_ASSET_HOSTS = frozenset({'github.com'})
 DIALOG_WAIT = 150
@@ -254,11 +257,11 @@ def run_proof(a, evidence: dict, cleanup: ExitStack) -> float | None:
     evidence['installed_before'] = before
     check(before == a.from_version, f'installed {app} reports {file_version(app)} (want {a.from_version})')
     if a.live:
-        if hosts_maps(hosts_path().read_text(errors='replace'), HOST):
-            check(False, 'the hosts file maps docketseo.app; a live proof needs the real feed')
+        if any(hosts_maps(hosts_path().read_text(errors='replace'), h) for h in (HOST, LIVE_HOST)):
+            check(False, 'the hosts file maps an update host; a live proof needs the real feed')
             return None
         try:
-            raw = fetch_feed()
+            raw = fetch_feed(LIVE_FEED_URL)
             feed = read_feed(raw, a.to_version)
         except Exception as exc:
             check(False, f'the live feed offers {a.to_version}: {exc}')

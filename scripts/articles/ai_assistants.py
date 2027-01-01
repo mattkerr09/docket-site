@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from render import N_CHECKS, REPO, RELEASE, buy_block, download_url, render  # noqa: E402
 from render import ISSUES, PRICE_COMPACT, FOUNDING_LINE, FREE_LINE, price_sentence  # noqa: E402
 from brand import SITE_BRAND
-from facts import win_version
+from facts import win_tag, win_version
 from comparisons import _verified_note  # noqa: E402
 from pages import email_box, free_result_figure  # noqa: E402
 
@@ -60,8 +60,11 @@ def _day(iso: str) -> str:
 
 
 def _bundle(platform: str) -> str:
-    version = win_version() if platform.startswith("win") else RELEASE.lstrip("v")
-    return f"{REPO}/releases/download/v{version}/Docket-{version}-{platform}.mcpb"
+    if platform.startswith("win"):
+        tag, version = win_tag(), win_version()
+    else:
+        tag, version = RELEASE, RELEASE.lstrip("v")
+    return f"{REPO}/releases/download/{tag}/Docket-{version}-{platform}.mcpb"
 
 
 #: The bundles go through the hub's /dl counter like every other download, src ai-assistants-<os>. For a few hours on
