@@ -29,7 +29,7 @@ DESCRIPTION = (
     "Check up to 25 pages online or audit your whole site free on Mac or Windows. "
     "Pay once for the full SEO fix plan and PDF reports across all your sites."
 )
-modified = "2026-12-31"  # the name verify_datelines.py looks for
+modified = "2027-01-01"  # the name verify_datelines.py looks for
 MODIFIED = modified
 HERO = json.loads((DATA / "hero-recording.json").read_text(encoding="utf-8"))
 DEMO = json.loads((DATA / "demo-recording.json").read_text(encoding="utf-8"))
@@ -703,7 +703,7 @@ def body() -> str:
       But the app found no phone number anywhere on it. A missing phone number can cost a business calls.
       Adding a tap-to-call link takes minutes. The free app named all {RESULT['problems']} problems and showed us this fix in full.</p>
       <p>I'm Matthew Kerr, and I build Check Engine in Grand Rapids.
-      <a href="/assets/app-demo.mp4">Our screen recording</a> shows it auditing {escape(HERO['target'].split('//')[-1])}
+      <a href="/assets/app-demo.mp4">Our screen recording</a>, sped up, shows it auditing {escape(HERO['target'].split('//')[-1])}
       in {site.speed_words(HERO['seconds'])}. Recorded {site._human_date(HERO['recorded'])}.</p>
     </div>
   </section>

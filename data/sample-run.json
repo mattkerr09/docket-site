@@ -1,12 +1,12 @@
 {
- "engine": "1.3.182",
- "recorded": "2026-12-29",
- "report_date": "2026-12-29",
+ "engine": "1.3.186",
+ "recorded": "2027-01-01",
+ "report_date": "2027-01-01",
  "url": "https://builtbykerr.com/",
  "score": 93,
  "grade": "A",
  "pages": 86,
- "seconds": 41,
+ "seconds": 40,
  "issues": 23,
  "counts": {
   "high": 1,
@@ -29,7 +29,7 @@
   "name": "Your agency name"
  },
  "branded_pdf": {
-  "src": "/assets/agency-sample-2026-12-29.pdf",
+  "src": "/assets/agency-sample-2027-01-01.pdf",
   "pages": 13
  },
  "site_brand": "checkengine"
