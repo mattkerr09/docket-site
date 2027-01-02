@@ -1,11 +1,11 @@
 {
-  "version": "1.3.185",
-  "notes": "Check Engine SEO 1.3.185\n**Error messages now say in plain words what went wrong and what to try next, and your own name and logo now go on older reports you export.**\n\n**Check Engine is free to try: run a full audit of any site without a key and see your score, how many problems each area has, the name of every problem, and the most important problem in full with its fix. [Buy it once](https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=release-notes) to see the fix for every other problem, the ranked plan and the markup to paste. 30-day refund, no conditions.**\n\nWe recommend this version to everyone.\n\n- The price on the Buy box shows at once.\n- Your license key, settings and past reports carry over as before.\n\n203 checks across 13 areas.",
-  "pub_date": "2027-01-01T11:15:40Z",
+  "version": "1.3.186",
+  "notes": "Check Engine SEO 1.3.186\n**Repairs: pressing Activate twice quickly now activates once, watched sites keep the page count you chose, and error messages say in plain words what to try next.**\n\n**Check Engine is free to try: run a full audit of any site without a key and see your score, how many problems each area has, the name of every problem, and the most important problem in full with its fix. [Buy it once](https://kerr-affiliate-hub.kerrco.workers.dev/buy/docket?src=release-notes) to see the fix for every other problem, the ranked plan and the markup to paste. 30-day refund, no conditions.**\n\nWe recommend this version to everyone.\n\n- A report with nothing to score no longer reads as a pass.\n- Watched sites: when a language or country code the audit does not recognise is swapped for another, the change is now reported, with the old and new codes.\n- A link that is not on the page is no longer reported.\n- Windows: a retried update keeps a working copy of the app.\n- Your license key, settings and past reports carry over as before.\n\n203 checks across 13 areas.",
+  "pub_date": "2027-01-02T08:46:55Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS3ZMM21oQ2luaThlYlFVSnlhQVNaNEFxY1djTmtJSFJCM0lBaW1nMkorS2FJZTl3TGh2YUdsYlJtOXBjM0ZEeWZJWE1iSzVaVTArbExHNmNzL0ttRTlIQlpuakRLWmdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Nzc4NzU3CWZpbGU6Q2hlY2stRW5naW5lLVNFTy0xLjMuMTg1LXg2NC1zZXR1cC5leGUKMnBNc1QwMmc1T2lBbTVQajQ5TU04T3JqL05GRG1oby9qMDFBcWtGeVRvNXd4SlBVQVBWbkZwKzJGWlhtczBSVTdwNzZRUVdhT21oSE8rSzRXUXk5QlE9PQo=",
-      "url": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.185-windows/Check-Engine-SEO-1.3.185-x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTS3ZMM21oQ2luaXhyckExUSt5TDR3RUZud2hiZHFEekhNM0FSR1JkZHBPSEcvM1ROY3JnM2FvbmFUbFJRRXdkcDF4NmZJYVNGS0J4M1pCMW81N0RKN3luK2E2dFZNZVFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODQ2OTgzCWZpbGU6Q2hlY2stRW5naW5lLVNFTy0xLjMuMTg2LXg2NC1zZXR1cC5leGUKWnUvTHZkcFdNNmY2MmxzM2x0dWZ1T0J5NUxmaWpSZzlPN2Q1aFd6U1hibU0wNHpSNFFPVHBvRFpseEd0b2VEN3RMZlRML0NVRHUrL1dGcmdDZ0tsRHc9PQo=",
+      "url": "https://github.com/mattkerr09/docket-site/releases/download/v1.3.186-windows/Check-Engine-SEO-1.3.186-x64-setup.exe"
     }
   }
 }
